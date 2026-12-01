@@ -1,0 +1,2 @@
+- launch 1: 2026-10-12 09:53 local, symdescent.py start_addtlthree_F2_s147.txt 2 3 8 6
+- launch 2 (chain): 2026-10-12 10:02 local, chain.py (amendment 1)

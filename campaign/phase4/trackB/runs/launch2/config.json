@@ -1,0 +1,15 @@
+{
+ "declared": "2026-10-19 22:39:08",
+ "S": 4000000,
+ "plateau": 1000,
+ "exc": 10000,
+ "target": 22,
+ "p": 3,
+ "seeds": [
+  0,
+  9
+ ],
+ "starts": "the 14 non-HKS starts (nonhks_p3.txt)",
+ "note": "Launch 2 (declared 22:40, before the HKS pass finished, to run only after it): depth complement to the breadth-first main run \u2014 same walker, same move policy, S = 4,000,000 moves per walk (20x the main-run S, matching the 27->23 descent lengths seen in gate (a)), p = 3, 10 seeds per start. Runs on the same 3 workers once the HKS queue is empty; stops at the wall deadline (unfinished walks are not counted).",
+ "flipgfp2_sha256": "df4081eee5d29fd2f501649e59b100032d0bf380bdaf4a283b3ff8876ac22364"
+}

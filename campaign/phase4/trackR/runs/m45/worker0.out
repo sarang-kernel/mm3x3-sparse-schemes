@@ -1,0 +1,14 @@
+Exception in thread Thread-8:
+Traceback (most recent call last):
+  File "C:\Users\saran\<toolhome>\conda\envs\python\Lib\threading.py", line 1045, in _bootstrap_inner
+    self.run()
+  File "C:\Users\saran\<toolhome>\conda\envs\python\Lib\threading.py", line 1401, in run
+    self.function(*self.args, **self.kwargs)
+  File "C:\Users\saran\Documents\mm3x3-sweeps\phase4\trackR\code\rworker.py", line 28, in <lambda>
+    t = threading.Timer(TimedSolver.timeout, lambda: self.s.interrupt()); t.start()
+                                                     ^^^^^^^^^^^^^^^^^^
+  File "C:\Users\saran\<toolhome>\conda\envs\python\Lib\site-packages\pysat\solvers.py", line 1074, in interrupt
+    self.solver.interrupt()
+  File "C:\Users\saran\<toolhome>\conda\envs\python\Lib\site-packages\pysat\solvers.py", line 2169, in interrupt
+    raise NotImplementedError('Limited solve is currently unsupported by CaDiCaL.')
+NotImplementedError: Limited solve is currently unsupported by CaDiCaL.

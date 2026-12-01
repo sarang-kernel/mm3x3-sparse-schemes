@@ -1,0 +1,248 @@
+[
+ {
+  "name": "00_wait_chain",
+  "cwd": "C:\\Users\\saran\\Documents\\mm3x3-sweeps\\phase2",
+  "cmd": [
+   "C:\\Users\\saran\\<toolhome>\\orgs\\5330bd66-7c01-4afe-a32a-6ad8c1c60416\\workspaces\\1f97c38d-016c-4011-ab8c-9964b7266d0a\\.venv\\python\\Scripts\\python.exe",
+   "wait_for.py",
+   "C:\\Users\\saran\\Documents\\mm3x3-sweeps\\cyclic\\CHAIN_DONE"
+  ],
+  "running": false,
+  "started": "2026-10-12 22:33",
+  "done": true,
+  "rc": 0,
+  "finished": "2026-10-13 00:45",
+  "hours": 2.2
+ },
+ {
+  "name": "02a_route_139_to_138",
+  "cwd": "C:\\Users\\saran\\Documents\\mm3x3-sweeps\\phase2\\lab",
+  "cmd": [
+   "C:\\Users\\saran\\<toolhome>\\orgs\\5330bd66-7c01-4afe-a32a-6ad8c1c60416\\workspaces\\1f97c38d-016c-4011-ab8c-9964b7266d0a\\.venv\\python\\Scripts\\python.exe",
+   "route.py",
+   "smirnov_aligned.txt",
+   "ours138_mod3.txt",
+   "route_fwd",
+   "12",
+   "6",
+   "2026",
+   "0,2,4,8,16",
+   "72"
+  ],
+  "running": false,
+  "started": "2026-10-13 05:12",
+  "done": true,
+  "finished": "2026-10-13 09:15",
+  "hours": 4.04,
+  "rc": 0
+ },
+ {
+  "name": "02b_route_138_to_139",
+  "cwd": "C:\\Users\\saran\\Documents\\mm3x3-sweeps\\phase2\\lab",
+  "cmd": [
+   "C:\\Users\\saran\\<toolhome>\\orgs\\5330bd66-7c01-4afe-a32a-6ad8c1c60416\\workspaces\\1f97c38d-016c-4011-ab8c-9964b7266d0a\\.venv\\python\\Scripts\\python.exe",
+   "route.py",
+   "ours138_mod3.txt",
+   "smirnov_aligned.txt",
+   "route_rev",
+   "12",
+   "6",
+   "2027",
+   "0,2,4,8,16",
+   "72"
+  ],
+  "running": false,
+  "started": "2026-10-13 09:15",
+  "done": true,
+  "finished": "2026-10-13 09:15",
+  "hours": 0.0,
+  "rc": 0
+ },
+ {
+  "name": "01_cyclic_cleanup",
+  "cwd": "C:\\Users\\saran\\Documents\\mm3x3-sweeps\\phase2\\cyclic_cleanup",
+  "cmd": [
+   "C:\\Users\\saran\\<toolhome>\\orgs\\5330bd66-7c01-4afe-a32a-6ad8c1c60416\\workspaces\\1f97c38d-016c-4011-ab8c-9964b7266d0a\\.venv\\python\\Scripts\\python.exe",
+   "cleanup.py"
+  ],
+  "running": false,
+  "started": "2026-10-13 09:15",
+  "done": true,
+  "rc": 0,
+  "finished": "2026-10-14 08:05",
+  "hours": 22.84
+ },
+ {
+  "name": "02c_route_exact_k3",
+  "cwd": "C:\\Users\\saran\\Documents\\mm3x3-sweeps\\phase2\\lab",
+  "cmd": [
+   "C:\\Users\\saran\\<toolhome>\\orgs\\5330bd66-7c01-4afe-a32a-6ad8c1c60416\\workspaces\\1f97c38d-016c-4011-ab8c-9964b7266d0a\\.venv\\python\\Scripts\\python.exe",
+   "route_exact.py",
+   "3",
+   "6"
+  ],
+  "running": false,
+  "started": "2026-10-14 08:05",
+  "done": true,
+  "rc": 0,
+  "finished": "2026-10-14 09:07",
+  "hours": 1.04
+ },
+ {
+  "name": "03_m5_mod5_sweep",
+  "cwd": "C:\\Users\\saran\\Documents\\mm3x3-sweeps\\phase2\\m5_p5",
+  "cmd": [
+   "C:\\Users\\saran\\<toolhome>\\orgs\\5330bd66-7c01-4afe-a32a-6ad8c1c60416\\workspaces\\1f97c38d-016c-4011-ab8c-9964b7266d0a\\.venv\\python\\Scripts\\python.exe",
+   "sweep5p.py",
+   "5",
+   "36",
+   "6"
+  ],
+  "running": false,
+  "started": "2026-10-14 09:07",
+  "done": true,
+  "rc": 0,
+  "finished": "2026-10-15 18:00",
+  "hours": 32.88
+ },
+ {
+  "name": "03b_m5_mod5_resume",
+  "cwd": "C:\\Users\\saran\\Documents\\mm3x3-sweeps\\phase2\\m5_p5",
+  "cmd": [
+   "C:\\Users\\saran\\<toolhome>\\orgs\\5330bd66-7c01-4afe-a32a-6ad8c1c60416\\workspaces\\1f97c38d-016c-4011-ab8c-9964b7266d0a\\.venv\\python\\Scripts\\python.exe",
+   "sweep5p.py",
+   "5",
+   "30",
+   "6"
+  ],
+  "running": false,
+  "started": "2026-10-15 18:00",
+  "done": true,
+  "rc": 0,
+  "finished": "2026-10-15 19:41",
+  "hours": 1.68
+ },
+ {
+  "name": "04_05_sym_k2_p5",
+  "cwd": "C:\\Users\\saran\\Documents\\mm3x3-sweeps\\phase2\\sym_k2",
+  "cmd": [
+   "C:\\Users\\saran\\<toolhome>\\orgs\\5330bd66-7c01-4afe-a32a-6ad8c1c60416\\workspaces\\1f97c38d-016c-4011-ab8c-9964b7266d0a\\.venv\\python\\Scripts\\python.exe",
+   "symk2.py",
+   "16",
+   "6"
+  ],
+  "running": false,
+  "started": "2026-10-15 19:41",
+  "done": true,
+  "rc": 0,
+  "finished": "2026-10-16 13:57",
+  "hours": 18.28
+ },
+ {
+  "name": "06_nbhd_24h",
+  "cwd": "C:\\Users\\saran\\Documents\\mm3x3-sweeps\\phase2\\nbhd_24h",
+  "cmd": [
+   "C:\\Users\\saran\\<toolhome>\\orgs\\5330bd66-7c01-4afe-a32a-6ad8c1c60416\\workspaces\\1f97c38d-016c-4011-ab8c-9964b7266d0a\\.venv\\python\\Scripts\\python.exe",
+   "sweep_nbhd_24h.py",
+   "50",
+   "6"
+  ],
+  "running": false,
+  "started": "2026-10-16 13:57",
+  "done": true,
+  "rc": 0,
+  "finished": "2026-10-16 13:57",
+  "hours": 0.0
+ },
+ {
+  "name": "07_sym9_pilot",
+  "cwd": "C:\\Users\\saran\\Documents\\mm3x3-sweeps\\phase2\\sym9_pilot",
+  "cmd": [
+   "C:\\Users\\saran\\<toolhome>\\orgs\\5330bd66-7c01-4afe-a32a-6ad8c1c60416\\workspaces\\1f97c38d-016c-4011-ab8c-9964b7266d0a\\.venv\\python\\Scripts\\python.exe",
+   "sym9_pilot.py",
+   "4,6,7,8,9,10",
+   "6",
+   "6",
+   "14400"
+  ],
+  "running": false,
+  "started": "2026-10-16 13:57",
+  "done": true,
+  "rc": 0,
+  "finished": "2026-10-16 17:58",
+  "hours": 4.02
+ },
+ {
+  "name": "06b_nbhd_24h",
+  "cwd": "C:\\Users\\saran\\Documents\\mm3x3-sweeps\\phase2\\nbhd_24h",
+  "cmd": [
+   "C:\\Users\\saran\\<toolhome>\\orgs\\5330bd66-7c01-4afe-a32a-6ad8c1c60416\\workspaces\\1f97c38d-016c-4011-ab8c-9964b7266d0a\\.venv\\python\\Scripts\\python.exe",
+   "sweep_nbhd_24h.py",
+   "50",
+   "6"
+  ],
+  "running": false,
+  "started": "2026-10-16 17:58",
+  "done": true,
+  "rc": 0,
+  "finished": "2026-10-18 07:39",
+  "hours": 37.67
+ },
+ {
+  "name": "03c_m5_mod5_open6",
+  "cwd": "C:\\Users\\saran\\Documents\\mm3x3-sweeps\\phase2\\m5_p5",
+  "cmd": [
+   "C:\\Users\\saran\\<toolhome>\\orgs\\5330bd66-7c01-4afe-a32a-6ad8c1c60416\\workspaces\\1f97c38d-016c-4011-ab8c-9964b7266d0a\\.venv\\python\\Scripts\\python.exe",
+   "open6.py"
+  ],
+  "running": false,
+  "started": "2026-10-18 07:39",
+  "done": true,
+  "rc": 0,
+  "finished": "2026-10-18 07:39",
+  "hours": 0.0
+ },
+ {
+  "name": "02d_route_rev_big",
+  "cwd": "C:\\Users\\saran\\Documents\\mm3x3-sweeps\\phase2\\lab",
+  "cmd": [
+   "C:\\Users\\saran\\<toolhome>\\orgs\\5330bd66-7c01-4afe-a32a-6ad8c1c60416\\workspaces\\1f97c38d-016c-4011-ab8c-9964b7266d0a\\.venv\\python\\Scripts\\python.exe",
+   "-c",
+   "import os,sys,subprocess; os.environ.update(ROUTE_MS=\"6,7,8\",ROUTE_LIMIT=\"20000000\",ROUTE_WALL=\"1200\"); sys.exit(subprocess.run([sys.executable,\"route.py\",\"ours138_mod3.txt\",\"smirnov_aligned.txt\",\"route_rev_big\",\"6\",\"6\",\"41\",\"8,16,32\",\"36\"]).returncode)"
+  ],
+  "running": false,
+  "started": "2026-10-18 07:39",
+  "done": true,
+  "rc": 0,
+  "finished": "2026-10-18 14:55",
+  "hours": 7.28
+ },
+ {
+  "name": "03d_m5_mod5_open6_retry",
+  "cwd": "C:\\Users\\saran\\Documents\\mm3x3-sweeps\\phase2\\m5_p5",
+  "cmd": [
+   "C:\\Users\\saran\\<toolhome>\\orgs\\5330bd66-7c01-4afe-a32a-6ad8c1c60416\\workspaces\\1f97c38d-016c-4011-ab8c-9964b7266d0a\\.venv\\python\\Scripts\\python.exe",
+   "open6.py"
+  ],
+  "running": false,
+  "started": "2026-10-18 14:55",
+  "done": true,
+  "rc": 0,
+  "finished": "2026-10-18 16:27",
+  "hours": 1.52
+ },
+ {
+  "name": "09_cyclic_186_201",
+  "cwd": "C:\\Users\\saran\\Documents\\mm3x3-sweeps\\phase2\\cyclic_cleanup",
+  "cmd": [
+   "C:\\Users\\saran\\<toolhome>\\orgs\\5330bd66-7c01-4afe-a32a-6ad8c1c60416\\workspaces\\1f97c38d-016c-4011-ab8c-9964b7266d0a\\.venv\\python\\Scripts\\python.exe",
+   "chain_tail.py"
+  ],
+  "running": false,
+  "started": "2026-10-18 16:27",
+  "done": true,
+  "rc": 0,
+  "finished": "2026-10-18 18:34",
+  "hours": 2.13
+ }
+]

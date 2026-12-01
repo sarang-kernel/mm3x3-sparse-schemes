@@ -1,0 +1,192 @@
+{
+ "22 LLL/PSLQ lattice lift of numerical near-solutions to Z[1/2]": {
+  "method": "22 LLL/PSLQ lattice lift of numerical near-solutions to Z[1/2]",
+  "decision": "RUN",
+  "gate": "PASS (gauge-scrambled exact 138 recovered by CF+LLL lift and verified; LM-polished 1e-3 perturbation of the 138 is NOT recovered because the variety through the 138 has 45 non-gauge dimensions)",
+  "budget": "2 x 20 min, 1 core",
+  "best_result": "36 random/sparse LM restarts (0 converged) + 44 ALS-warm-started LM restarts (1 converged: dense, support 621/618 after polishing, lift fails - irrational); nothing rational to lift",
+  "points": 0,
+  "seconds": 2400,
+  "notes": "Lift implemented (continued fractions + LLL simultaneous Diophantine approximation, maxden 4096) and gated. Bottleneck is upstream: my structured LM from random starts did not converge within budget on the loaded machine; and every converged generic point lies in a positive-dimensional irrational family, so lifting requires extra sparsity conditions (see 24/82)."
+ },
+ "86 Homotopy from 24 to 23 products / 23 to 22 by parameter continuation": {
+  "method": "86 Homotopy from 24 to 23 products / 23 to 22 by parameter continuation",
+  "decision": "RUN",
+  "gate": "n/a (no planted analogue; smoke test ok)",
+  "budget": "20 min, 1 core",
+  "best_result": "Laderman start: all 23 shrink-paths fail at the first step (t=0.95), max|x| stays 1",
+  "points": 0,
+  "seconds": 1200,
+  "notes": "Ill-posed as stated: T - t*p_r is not a rank-22 tensor for t<1 (rank-22 variety has dim <= 550 < 729), so the overdetermined Brent system has no solution along the path; a least-squares path just reproduces the border-rank degeneration (#89). Not repeated from other starts."
+ },
+ "82 Gauss-Newton with sparsity-promoting reweighting (IRLS)": {
+  "method": "82 Gauss-Newton with sparsity-promoting reweighting (IRLS)",
+  "decision": "RUN",
+  "gate": "n/a (smoke test)",
+  "budget": "20 min, 1 core",
+  "best_result": "13 IRLS runs (random + Laderman/Smirnov/laneA/BILR starts): best polished exact-float support 139 (from the 139 starts), 147-177 from Laderman/BILR, 293 from random; 5 rational lifts attempted, all fail exact verify (irrational points)",
+  "points": 0,
+  "seconds": 1200,
+  "notes": "Reweighting walks into the dense irrational family instead of toward sparser rational points; never below the start's support."
+ },
+ "91 Random-restart Newton on the symmetric (Z3-cyclic) reduced system": {
+  "method": "91 Random-restart Newton on the symmetric (Z3-cyclic) reduced system",
+  "decision": "RUN",
+  "gate": "n/a (reduced parametrisation checked against full residual; converged points verified numerically to 1e-14)",
+  "budget": "3 x 20 min, 1 core (rank 23; rank 22 with 1+7x3; rank 22 with 4+6x3)",
+  "best_result": "rank 23 (2 fixed + 7 orbits, 207 unknowns): 13/85 restarts converge to exact float solutions, all dense (support 621, polished 591-621), none rational-liftable; rank 22: 1 fixed + 7 orbits (198 unknowns) 0/77 converge (min resid 0.0021); 4 fixed + 6 orbits (198 unknowns) 0/117 converge (min resid 0.0016)",
+  "points": 0,
+  "seconds": 3600,
+  "notes": "Reduced LM converges far more often (15%) than the full 621-unknown LM (0/36) but the Z3-symmetric rank-23 solution set is itself a positive-dimensional irrational family; no sparse/rational point found. Rank-22 symmetric ansatz: no numerical solution."
+ },
+ "19 Nuclear-norm / tensor-norm relaxations of rank": {
+  "method": "19 Nuclear-norm / tensor-norm relaxations of rank",
+  "decision": "RUN",
+  "gate": "n/a (smoke test)",
+  "budget": "20 min, 1 core",
+  "best_result": "10 runs (group-lasso surrogate sum_r |u_r||v_r||w_r| with lambda in [1e-3,1e-1], Laderman/Smirnov/laneA/BILR/random starts): no product norm ever below 1.0 (min 1.0002); residual 0.02-0.6; no rank-22 candidate",
+  "points": 0,
+  "seconds": 1200,
+  "notes": "As expected: the convex-surrogate penalty trades off against feasibility and spreads mass over all 23 products rather than zeroing one; loose for CP rank at this precision."
+ },
+ "83 Projected gradient onto the dyadic grid with annealed step": {
+  "method": "83 Projected gradient onto the dyadic grid with annealed step",
+  "decision": "RUN",
+  "gate": "n/a (smoke test)",
+  "budget": "20 min, 1 core",
+  "best_result": "22 anneals from LM-polished random starts: best grid-projected residual 9.0 (never < 1e-12); no exact scheme",
+  "points": 0,
+  "seconds": 1200,
+  "notes": "Pulling generic irrational points toward the grid {0, +-2^k, k=-3..3} destroys feasibility; LM cannot restore it within the anneal. Rounding schedule does not find the rational points."
+ },
+ "25 Quantisation-aware gradient descent (straight-through estimator to dyadic grid)": {
+  "method": "25 Quantisation-aware gradient descent (straight-through estimator to dyadic grid)",
+  "decision": "RUN",
+  "gate": "n/a (smoke test)",
+  "budget": "20 min, 1 core",
+  "best_result": "19 STE/Adam runs (anneal to hard rounding over 2000 steps) from LM-polished random starts: best grid-projected residual 2.99, never < 1e-12; no exact scheme",
+  "points": 0,
+  "seconds": 1200,
+  "notes": "Same failure mode as #83: quantised forward pass never becomes feasible; the latent weights drift in the dense irrational family."
+ },
+ "17 Riemannian optimisation on products of Segre manifolds": {
+  "method": "17 Riemannian optimisation on products of Segre manifolds",
+  "decision": "RUN",
+  "gate": "n/a (smoke test; projected-Newton on sphere-normalised u,v)",
+  "budget": "15 min, 1 core",
+  "best_result": "16 random restarts (unit-sphere u_r,v_r, retraction = normalise, damped projected Newton): 2 converged to exact float solutions, both dense (support 621), not rational-liftable",
+  "points": 0,
+  "seconds": 900,
+  "notes": "Same landscape as LM (as predicted in the pool note); removing the sphere gauge improves conditioning but the limit points are generic irrational points of the 45-dimensional family."
+ },
+ "84 Trust-region on the quotient manifold (gauge removed)": {
+  "method": "84 Trust-region on the quotient manifold (gauge removed)",
+  "decision": "RUN",
+  "gate": "n/a (smoke test)",
+  "budget": "15 min, 1 core",
+  "best_result": "14 random restarts (gauge projected out of the Newton system, sphere retraction): 2 converged, dense (621), not liftable",
+  "points": 0,
+  "seconds": 900,
+  "notes": "Indistinguishable in outcome from #17; the quotient only removes the 46 trivial directions, not the 45 non-trivial ones."
+ },
+ "87 Algebraic-geometric dimension of the rank-23 variety at each known scheme (tangent space)": {
+  "method": "87 Algebraic-geometric dimension of the rank-23 variety at each known scheme (tangent space)",
+  "decision": "RUN (analysis)",
+  "gate": "PASS (Jacobian = structured J^T J cross-checked against dense Jacobian to 1e-13; nullity at Laderman from both agrees)",
+  "budget": "10 s",
+  "best_result": "47 exact rank-23 schemes analysed (11 archive + 6 BILR + 30 HKS): full first-order family dim (nullity-46) ranges 30 (Laderman) to 48 (BILR addtlthree); support-preserving family dim (gauge removed) 6-13 at every scheme (Laderman 12, Smirnov/laneA/ours139 9, HKS 7-13). No scheme is first-order isolated.",
+  "points": 0,
+  "seconds": 10,
+  "notes": "Analysis only, 0 points by construction. Every known scheme sits on a positive-dimensional family even inside its own zero pattern, which is why LM/IRLS land on irrational generic points. Dimensions are first-order (tangent) upper bounds; table in analysis_87_117.json."
+ },
+ "117 Dimension/tangent-space argument for isolation of the 138 at support 138": {
+  "method": "117 Dimension/tangent-space argument for isolation of the 138 at support 138",
+  "decision": "RUN (analysis)",
+  "gate": "same Jacobian check as #87",
+  "budget": "10 s",
+  "best_result": "138 (used for analysis only, no scored search): full first-order family dim 45, support-preserving tangent dim 7 beyond gauge -> the 138 is NOT first-order isolated within its support pattern; first-order rigidity argument fails",
+  "points": 0,
+  "seconds": 10,
+  "notes": "Isolation at support 138 would need second-order (obstruction) analysis of the 7 pattern-preserving directions; consistent with phase 2's finding that the deformation family never reaches a finite 137. 0 points by construction."
+ },
+ "24 Hamiltonian Monte Carlo on the rank-23 solution manifold": {
+  "method": "24 Hamiltonian Monte Carlo on the rank-23 solution manifold",
+  "decision": "RUN",
+  "gate": "n/a (walk verified to stay on the variety: residual <1e-10 at every accepted point)",
+  "budget": "3 x 20 min random walk + ~4.5 h systematic coordinate descent (24b) + 4 x 25 min pattern-extension (24c), 1 core each",
+  "best_result": "Random walk inside the support-preserving family (Laderman dim 12 / Smirnov 9 / laneA 9): near-vanishings only, none exact. Systematic projected descent (24b): Smirnov 139/139 coords (+94 from random family points), laneA 139/139 (+94), HKS-139 c235e 114/139, Laderman 153/153 (+7): every coordinate that can be driven to |x_c|<1e-3 (76/77/38/64 cases) does so only as max|x| diverges (checked to 300 steps: |x_c| 1e-9, max|x| 15-31, residual stalls ~1e-9); 0 exact vanishings; min residual after fixing the coordinate 7.6e-8. Pattern extension (24c, free one off-support coordinate, 364 of 2x482 tested): the freed coordinate can never be activated (|x_f| stays < 1e-6 after the restoring solve) - the extra first-order tangent direction is obstructed. No point with support <= 138. Final 20-min passes on C01_144 (68/144 coords) and BILR addtlthree (59/147): same picture, 0 exact.",
+  "points": 0,
+  "seconds": 25500,
+  "notes": "Implemented as Metropolis random walk + deterministic projected descent on the exact variety (Hamiltonian dynamics add nothing to 'does a coordinate vanish at a finite point'). Every vanishing is a degeneration (entries diverge) - the continuous analogue of border rank; one-coordinate flips are not continuous deformations. Allowed starts only (Smirnov/laneA/HKS/Laderman/C01/BILR)."
+ },
+ "85 Deflation to find multiple distinct exact solutions": {
+  "method": "85 Deflation to find multiple distinct exact solutions",
+  "decision": "RUN",
+  "gate": "n/a (deflated objective verified to reject re-convergence: all limits >= 6.9 from every anchor in gauge-normalised coordinates)",
+  "budget": "20 min, 1 core",
+  "best_result": "249 deflated LM runs started 0.3-perturbed from Laderman/Smirnov/laneA/BILR anchors: 238 converge to exact float solutions distinct from all anchors (distance 6.9-237), all dense (support 621; polished 579-613), none rational-liftable",
+  "points": 0,
+  "seconds": 1200,
+  "notes": "Deflation works mechanically but the 'new' solutions are generic points of the irrational families through the anchors (first-order family dims 30-48); no sparse point."
+ },
+ "116 Field-independent rank-rigidity via Nullstellensatz for the 18 m=4 survivors": {
+  "method": "116 Field-independent rank-rigidity via Nullstellensatz for the 18 m=4 survivors",
+  "decision": "RUN (analysis, exact)",
+  "gate": "PASS: 3 gates - generic rank-3 tensor -> 'rank 3'; Jordan-block pencil -> 'rank>=4'; commuting pencil with irrational spectrum -> 'rank 3 over C, not over Q'. Indexing gate: all 18 survivors reproduce flattening ranks [3,3,3].",
+  "budget": "13 s (sympy exact)",
+  "best_result": "All 18 m=4 survivors (4 of the 138, 1 C01_144, 5 flipgraph143, 3 BILR addtlthree, 3 BILR twofix, 2 BILR zfzt): residual is a concise 3x3x3 tensor whose slice pencil is NOT simultaneously diagonalisable -> rank >= 4 over every field of characteristic 0 -> no rank-22 scheme over Q or C shares 19 products with any of these schemes",
+  "points": 0,
+  "seconds": 13,
+  "notes": "Implemented as the exact algebraic equivalent of a Nullstellensatz certificate at this size (concise reduction + simultaneous-diagonalisability of the 3x3 slice pencil, exact over Q); it lifts track R's mod-3/5/7 UNSAT for the m=4 survivors to characteristic 0. 0 points by construction. Output charzero_116.json."
+ },
+ "46 Field-independent UNSAT via Nullstellensatz certificates": {
+  "method": "46 Field-independent UNSAT via Nullstellensatz certificates",
+  "decision": "RUN (analysis, exact) - via the #116 computation",
+  "gate": "as #116",
+  "budget": "13 s",
+  "best_result": "Char-0 infeasibility established for the 18 m=4 residual systems (see #116). A general Nullstellensatz-certificate search for larger residual systems (m=5: 147+124+48+... survivors, residual dims up to 4) was not attempted: degree-1 certificates need ~1e5-unknown exact sparse linear systems per instance, degree bound unknown",
+  "points": 0,
+  "seconds": 13,
+  "notes": "Same exact pencil certificate as #116; m=5 survivors would need a 4x4x4 rank<=4 decision (no closed criterion) and are left open. 0 points by construction."
+ },
+ "89 Border-rank-20 algorithm construction by numerical optimisation then eps-recognition": {
+  "method": "89 Border-rank-20 algorithm construction by numerical optimisation then eps-recognition",
+  "decision": "RUN",
+  "gate": "n/a",
+  "budget": "10 min, 1 core",
+  "best_result": "61 rank-20 fits (200 ALS sweeps + LM, random starts): best residual 1.0061 (|T|=sqrt(27)=5.2) with max|x| 55; no approximation sequence with residual -> 0, no eps-family to fit",
+  "points": 0,
+  "seconds": 600,
+  "notes": "Plain ALS/LM does not find the border-rank-20 regime (needs norm-growing families with controlled cancellation); Smirnov's border-rank-20 algorithm is not in the archive. Blocks #21 and #88."
+ },
+ "21 Border-rank algorithms evaluated at eps = 2^-k + error-rank measurement": {
+  "method": "21 Border-rank algorithms evaluated at eps = 2^-k + error-rank measurement",
+  "decision": "NOT-RUNNABLE",
+  "gate": "n/a",
+  "budget": "n/a",
+  "best_result": "none",
+  "points": 0,
+  "seconds": 60,
+  "notes": "Needs an explicit border-rank-20 algorithm (Smirnov 2013) as input; not in the campaign archive, not obtainable from the sandbox, and #89 did not construct one numerically within budget. Note also: the idea needs rank(E(eps)) <= 2 at a dyadic eps, i.e. a rank-22 scheme over Q, which would be a 100-point result; the dimension count makes a generic eps-slice of the error tensor rank > 2."
+ },
+ "88 Newton-Puiseux expansion of degenerating families": {
+  "method": "88 Newton-Puiseux expansion of degenerating families",
+  "decision": "NOT-RUNNABLE (partial data only)",
+  "gate": "n/a",
+  "budget": "n/a",
+  "best_result": "No eps-family from #89 to expand. The only degenerations observed are the #24b coordinate-vanishing limits (e.g. Smirnov coord 62: |x_c| -> 0 while max|x| -> 31, residual 1e-9 at support 138), which indicate a border-rank-type limit, not a finite point",
+  "points": 0,
+  "seconds": 60,
+  "notes": "A Puiseux fit of the m24b paths would characterise the degeneration order but cannot yield a finite scheme; skipped under the coverage budget."
+ },
+ "23 Interval-arithmetic / Krawczyk certification of isolated real solutions": {
+  "method": "23 Interval-arithmetic / Krawczyk certification of isolated real solutions",
+  "decision": "RUN (gate only - no numerical hit to certify)",
+  "gate": "PASS: LM-polished 1e-4 perturbation of Laderman; after fixing 46 gauge + 12 family coordinates the 95x95 square Brent subsystem is certified by the Krawczyk operator at radius 1e-7 (|I-YJ(X)| = 8e-6)",
+  "budget": "1 s",
+  "best_result": "Tool ready; no float hit with support <= 138 or rank 22 was produced by any method in this slice, so nothing to certify",
+  "points": 0,
+  "seconds": 60,
+  "notes": "Scope caveat recorded in the code: Krawczyk certifies a zero of the chosen square subsystem; a full-system statement still needs the remaining 634 equations (for rational points the exact verifier settles it). Interval Jacobian uses the bilinear entrywise bound."
+ }
+}

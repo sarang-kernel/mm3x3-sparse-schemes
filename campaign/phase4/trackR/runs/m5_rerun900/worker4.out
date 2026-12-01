@@ -1,0 +1,5 @@
+Traceback (most recent call last):
+  File "C:\Users\saran\Documents\mm3x3-sweeps\phase4\trackR\code\rworker900.py", line 48, in <module>
+    job = json.load(open(mine)); t0 = time.time(); rec = dict(job)
+                    ^^^^^^^^^^
+PermissionError: [Errno 13] Permission denied: 'C:\\Users\\saran\\Documents\\mm3x3-sweeps\\phase4\\trackR\\runs\\m5_rerun900\\queue\\138_m5_3-9-14-21-22_p3.json.running.4'

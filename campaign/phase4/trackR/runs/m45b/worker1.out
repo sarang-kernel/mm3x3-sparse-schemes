@@ -1,0 +1,5 @@
+Traceback (most recent call last):
+  File "C:\Users\saran\Documents\mm3x3-sweeps\phase4\trackR\code\rworker.py", line 48, in <module>
+    job = json.load(open(mine)); t0 = time.time(); rec = dict(job)
+                    ^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: 'C:\\Users\\saran\\Documents\\mm3x3-sweeps\\phase4\\trackR\\runs\\m45b\\queue\\3_5_001215.json.running.1'

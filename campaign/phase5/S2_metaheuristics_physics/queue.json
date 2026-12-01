@@ -1,0 +1,643 @@
+[
+ {
+  "name": "m16_NOV",
+  "cmd": [
+   "C:\\Users\\saran\\Documents\\mm3x3-sweeps\\phase5\\S2_metaheuristics_physics\\bin\\flipx3.exe",
+   "C:\\Users\\saran\\Documents\\mm3x3-sweeps\\phase5\\S2_metaheuristics_physics\\data\\smirnov.txt",
+   "C:\\Users\\saran\\Documents\\mm3x3-sweeps\\phase5\\S2_metaheuristics_physics\\runs\\m16_NOV",
+   "1",
+   "200",
+   "23",
+   "0",
+   "1000000",
+   "1.0",
+   "0.2",
+   "0.0",
+   "0",
+   "138"
+  ],
+  "env": {
+   "MODE": "NOV",
+   "NOVW": 0.5,
+   "WALL": 1200
+  },
+  "wall": 1200
+ },
+ {
+  "name": "m79_PARETO",
+  "cmd": [
+   "C:\\Users\\saran\\Documents\\mm3x3-sweeps\\phase5\\S2_metaheuristics_physics\\bin\\flipxd.exe",
+   "C:\\Users\\saran\\Documents\\mm3x3-sweeps\\phase5\\S2_metaheuristics_physics\\data\\smirnov.txt",
+   "C:\\Users\\saran\\Documents\\mm3x3-sweeps\\phase5\\S2_metaheuristics_physics\\runs\\m79_PARETO",
+   "1",
+   "200",
+   "23",
+   "0",
+   "1000000",
+   "1.0",
+   "0.2",
+   "0.0",
+   "0",
+   "138"
+  ],
+  "env": {
+   "EMODE": "PARETO",
+   "WALL": 1200,
+   "DEN": 8
+  },
+  "wall": 1200
+ },
+ {
+  "name": "m73_HH",
+  "cmd": [
+   "C:\\Users\\saran\\Documents\\mm3x3-sweeps\\phase5\\S2_metaheuristics_physics\\bin\\flipx3.exe",
+   "C:\\Users\\saran\\Documents\\mm3x3-sweeps\\phase5\\S2_metaheuristics_physics\\data\\smirnov.txt",
+   "C:\\Users\\saran\\Documents\\mm3x3-sweeps\\phase5\\S2_metaheuristics_physics\\runs\\m73_HH",
+   "1",
+   "200",
+   "23",
+   "0",
+   "1000000",
+   "1.0",
+   "0.2",
+   "0.0",
+   "30",
+   "138"
+  ],
+  "env": {
+   "MODE": "HH",
+   "WALL": 1200,
+   "KBEST": 8
+  },
+  "wall": 1200
+ },
+ {
+  "name": "m15_NMCS",
+  "cmd": [
+   "C:\\Users\\saran\\Documents\\mm3x3-sweeps\\phase5\\S2_metaheuristics_physics\\bin\\flipx3.exe",
+   "C:\\Users\\saran\\Documents\\mm3x3-sweeps\\phase5\\S2_metaheuristics_physics\\data\\smirnov.txt",
+   "C:\\Users\\saran\\Documents\\mm3x3-sweeps\\phase5\\S2_metaheuristics_physics\\runs\\m15_NMCS",
+   "1",
+   "200",
+   "23",
+   "0",
+   "1000000",
+   "1.0",
+   "0.2",
+   "0.0",
+   "0",
+   "138"
+  ],
+  "env": {
+   "MODE": "NMCS",
+   "WALL": 1200,
+   "KC": 6,
+   "RR": 300
+  },
+  "wall": 1200
+ },
+ {
+  "name": "m74_PR_a",
+  "cmd": [
+   "C:\\Users\\saran\\Documents\\mm3x3-sweeps\\phase5\\S2_metaheuristics_physics\\bin\\flipx3.exe",
+   "C:\\Users\\saran\\Documents\\mm3x3-sweeps\\phase5\\S2_metaheuristics_physics\\data\\smirnov.txt",
+   "C:\\Users\\saran\\Documents\\mm3x3-sweeps\\phase5\\S2_metaheuristics_physics\\runs\\m74_PR_a",
+   "1",
+   "200",
+   "23",
+   "0",
+   "1000000",
+   "1.0",
+   "0.2",
+   "0.0",
+   "0",
+   "138"
+  ],
+  "env": {
+   "MODE": "PR",
+   "TARGET": "C:\\Users\\saran\\Documents\\mm3x3-sweeps\\phase5\\S2_metaheuristics_physics\\data\\laneA_139.txt",
+   "PRA": 3,
+   "WALL": 600
+  },
+  "wall": 600
+ },
+ {
+  "name": "m74_PR_b",
+  "cmd": [
+   "C:\\Users\\saran\\Documents\\mm3x3-sweeps\\phase5\\S2_metaheuristics_physics\\bin\\flipx3.exe",
+   "C:\\Users\\saran\\Documents\\mm3x3-sweeps\\phase5\\S2_metaheuristics_physics\\data\\laneA_139.txt",
+   "C:\\Users\\saran\\Documents\\mm3x3-sweeps\\phase5\\S2_metaheuristics_physics\\runs\\m74_PR_b",
+   "1",
+   "200",
+   "23",
+   "0",
+   "1000000",
+   "1.0",
+   "0.2",
+   "0.0",
+   "0",
+   "138"
+  ],
+  "env": {
+   "MODE": "PR",
+   "TARGET": "C:\\Users\\saran\\Documents\\mm3x3-sweeps\\phase5\\S2_metaheuristics_physics\\data\\new139b_eq_HKS_i41w163c235e.txt",
+   "PRA": 3,
+   "WALL": 600
+  },
+  "wall": 600
+ },
+ {
+  "name": "m77_Z15",
+  "cmd": [
+   "C:\\Users\\saran\\Documents\\mm3x3-sweeps\\phase5\\S2_metaheuristics_physics\\bin\\flipxd.exe",
+   "C:\\Users\\saran\\Documents\\mm3x3-sweeps\\phase5\\S2_metaheuristics_physics\\data\\smirnov.txt",
+   "C:\\Users\\saran\\Documents\\mm3x3-sweeps\\phase5\\S2_metaheuristics_physics\\runs\\m77_Z15",
+   "1",
+   "200",
+   "23",
+   "0",
+   "1000000",
+   "1.0",
+   "0.2",
+   "0.0",
+   "0",
+   "138"
+  ],
+  "env": {
+   "EMODE": "SUP",
+   "WALL": 1200,
+   "DEN": 25,
+   "CAPN": 200
+  },
+  "wall": 1200
+ },
+ {
+  "name": "m108_PA",
+  "cmd": [
+   "C:\\Users\\saran\\<toolhome>\\conda\\envs\\python\\python.exe",
+   "C:\\Users\\saran\\Documents\\mm3x3-sweeps\\phase5\\S2_metaheuristics_physics\\src\\vns_driver.py",
+   "PA",
+   "C:\\Users\\saran\\Documents\\mm3x3-sweeps\\phase5\\S2_metaheuristics_physics\\data\\smirnov.txt",
+   "C:\\Users\\saran\\Documents\\mm3x3-sweeps\\phase5\\S2_metaheuristics_physics\\runs\\m108_PA",
+   "1200",
+   "1"
+  ],
+  "env": {},
+  "wall": 1200
+ },
+ {
+  "name": "m13_EDA",
+  "cmd": [
+   "C:\\Users\\saran\\<toolhome>\\conda\\envs\\python\\python.exe",
+   "C:\\Users\\saran\\Documents\\mm3x3-sweeps\\phase5\\S2_metaheuristics_physics\\src\\eda_driver.py",
+   "C:\\Users\\saran\\Documents\\mm3x3-sweeps\\phase5\\S2_metaheuristics_physics\\data\\smirnov.txt",
+   "C:\\Users\\saran\\Documents\\mm3x3-sweeps\\phase5\\S2_metaheuristics_physics\\runs\\m13_EDA",
+   "1200",
+   "1"
+  ],
+  "env": {},
+  "wall": 1200
+ },
+ {
+  "name": "m80_CYC_a",
+  "cmd": [
+   "C:\\Users\\saran\\Documents\\mm3x3-sweeps\\phase5\\S2_metaheuristics_physics\\bin\\flipcyc.exe",
+   "C:\\Users\\saran\\Documents\\mm3x3-sweeps\\phase5\\S2_metaheuristics_physics\\data\\cyclic_bilr_addtlthree.txt",
+   "C:\\Users\\saran\\Documents\\mm3x3-sweeps\\phase5\\S2_metaheuristics_physics\\runs\\m80_CYC_a",
+   "1",
+   "200",
+   "23",
+   "0",
+   "300000",
+   "1.0",
+   "0.2",
+   "0",
+   "0",
+   "138"
+  ],
+  "env": {
+   "WALL": 600
+  },
+  "wall": 600
+ },
+ {
+  "name": "m80_CYC_b",
+  "cmd": [
+   "C:\\Users\\saran\\Documents\\mm3x3-sweeps\\phase5\\S2_metaheuristics_physics\\bin\\flipcyc.exe",
+   "C:\\Users\\saran\\Documents\\mm3x3-sweeps\\phase5\\S2_metaheuristics_physics\\data\\cyclic_bilr_twofix.txt",
+   "C:\\Users\\saran\\Documents\\mm3x3-sweeps\\phase5\\S2_metaheuristics_physics\\runs\\m80_CYC_b",
+   "1",
+   "200",
+   "23",
+   "0",
+   "300000",
+   "1.0",
+   "0.2",
+   "0",
+   "0",
+   "138"
+  ],
+  "env": {
+   "WALL": 600
+  },
+  "wall": 600
+ },
+ {
+  "name": "m37_QUBO",
+  "cmd": [
+   "C:\\Users\\saran\\<toolhome>\\conda\\envs\\python\\python.exe",
+   "C:\\Users\\saran\\Documents\\mm3x3-sweeps\\phase5\\S2_metaheuristics_physics\\src\\qubo3_anneal.py",
+   "C:\\Users\\saran\\Documents\\mm3x3-sweeps\\phase5\\S2_metaheuristics_physics\\runs\\m37_QUBO",
+   "1200",
+   "1",
+   "random",
+   "138"
+  ],
+  "env": {},
+  "wall": 1200
+ },
+ {
+  "name": "m107_BP",
+  "cmd": [
+   "C:\\Users\\saran\\<toolhome>\\conda\\envs\\python\\python.exe",
+   "C:\\Users\\saran\\Documents\\mm3x3-sweeps\\phase5\\S2_metaheuristics_physics\\src\\bp3_decimate.py",
+   "C:\\Users\\saran\\Documents\\mm3x3-sweeps\\phase5\\S2_metaheuristics_physics\\runs\\m107_BP",
+   "1200",
+   "1",
+   "0.5",
+   "15",
+   "20"
+  ],
+  "env": {},
+  "wall": 1200
+ },
+ {
+  "name": "m109_REPLICA",
+  "cmd": [
+   "C:\\Users\\saran\\<toolhome>\\conda\\envs\\python\\python.exe",
+   "C:\\Users\\saran\\Documents\\mm3x3-sweeps\\phase5\\S2_metaheuristics_physics\\src\\replica_rings.py",
+   "C:\\Users\\saran\\Documents\\mm3x3-sweeps\\phase5\\S2_metaheuristics_physics\\data\\smirnov.txt",
+   "C:\\Users\\saran\\Documents\\mm3x3-sweeps\\phase5\\S2_metaheuristics_physics\\runs\\m109_REPLICA",
+   "1200",
+   "150000"
+  ],
+  "env": {},
+  "wall": 1200
+ },
+ {
+  "name": "m111_BFS_cap139",
+  "cmd": [
+   "C:\\Users\\saran\\Documents\\mm3x3-sweeps\\phase5\\S2_metaheuristics_physics\\bin\\flipbfs.exe",
+   "C:\\Users\\saran\\Documents\\mm3x3-sweeps\\phase5\\S2_metaheuristics_physics\\data\\smirnov.txt",
+   "C:\\Users\\saran\\Documents\\mm3x3-sweeps\\phase5\\S2_metaheuristics_physics\\runs\\m111_BFS",
+   "139",
+   "300000",
+   "C:\\Users\\saran\\Documents\\mm3x3-sweeps\\phase5\\S2_metaheuristics_physics\\data\\laneA_139.txt"
+  ],
+  "env": {},
+  "wall": 600
+ },
+ {
+  "name": "m111_BFS_cap141",
+  "cmd": [
+   "C:\\Users\\saran\\Documents\\mm3x3-sweeps\\phase5\\S2_metaheuristics_physics\\bin\\flipbfs.exe",
+   "C:\\Users\\saran\\Documents\\mm3x3-sweeps\\phase5\\S2_metaheuristics_physics\\data\\smirnov.txt",
+   "C:\\Users\\saran\\Documents\\mm3x3-sweeps\\phase5\\S2_metaheuristics_physics\\runs\\m111_BFS",
+   "141",
+   "300000",
+   "C:\\Users\\saran\\Documents\\mm3x3-sweeps\\phase5\\S2_metaheuristics_physics\\data\\laneA_139.txt"
+  ],
+  "env": {},
+  "wall": 600
+ },
+ {
+  "name": "m111_BFS_cap143",
+  "cmd": [
+   "C:\\Users\\saran\\Documents\\mm3x3-sweeps\\phase5\\S2_metaheuristics_physics\\bin\\flipbfs.exe",
+   "C:\\Users\\saran\\Documents\\mm3x3-sweeps\\phase5\\S2_metaheuristics_physics\\data\\smirnov.txt",
+   "C:\\Users\\saran\\Documents\\mm3x3-sweeps\\phase5\\S2_metaheuristics_physics\\runs\\m111_BFS",
+   "143",
+   "300000",
+   "C:\\Users\\saran\\Documents\\mm3x3-sweeps\\phase5\\S2_metaheuristics_physics\\data\\laneA_139.txt"
+  ],
+  "env": {},
+  "wall": 600
+ },
+ {
+  "name": "m111_BFS_cap145",
+  "cmd": [
+   "C:\\Users\\saran\\Documents\\mm3x3-sweeps\\phase5\\S2_metaheuristics_physics\\bin\\flipbfs.exe",
+   "C:\\Users\\saran\\Documents\\mm3x3-sweeps\\phase5\\S2_metaheuristics_physics\\data\\smirnov.txt",
+   "C:\\Users\\saran\\Documents\\mm3x3-sweeps\\phase5\\S2_metaheuristics_physics\\runs\\m111_BFS",
+   "145",
+   "300000",
+   "C:\\Users\\saran\\Documents\\mm3x3-sweeps\\phase5\\S2_metaheuristics_physics\\data\\laneA_139.txt"
+  ],
+  "env": {},
+  "wall": 600
+ },
+ {
+  "name": "m111_BFS_cap147",
+  "cmd": [
+   "C:\\Users\\saran\\Documents\\mm3x3-sweeps\\phase5\\S2_metaheuristics_physics\\bin\\flipbfs.exe",
+   "C:\\Users\\saran\\Documents\\mm3x3-sweeps\\phase5\\S2_metaheuristics_physics\\data\\smirnov.txt",
+   "C:\\Users\\saran\\Documents\\mm3x3-sweeps\\phase5\\S2_metaheuristics_physics\\runs\\m111_BFS",
+   "147",
+   "300000",
+   "C:\\Users\\saran\\Documents\\mm3x3-sweeps\\phase5\\S2_metaheuristics_physics\\data\\laneA_139.txt"
+  ],
+  "env": {},
+  "wall": 600
+ },
+ {
+  "name": "m111_BFS_cap150",
+  "cmd": [
+   "C:\\Users\\saran\\Documents\\mm3x3-sweeps\\phase5\\S2_metaheuristics_physics\\bin\\flipbfs.exe",
+   "C:\\Users\\saran\\Documents\\mm3x3-sweeps\\phase5\\S2_metaheuristics_physics\\data\\smirnov.txt",
+   "C:\\Users\\saran\\Documents\\mm3x3-sweeps\\phase5\\S2_metaheuristics_physics\\runs\\m111_BFS",
+   "150",
+   "300000",
+   "C:\\Users\\saran\\Documents\\mm3x3-sweeps\\phase5\\S2_metaheuristics_physics\\data\\laneA_139.txt"
+  ],
+  "env": {},
+  "wall": 600
+ },
+ {
+  "name": "m69b_BH_cap150",
+  "cmd": [
+   "C:\\Users\\saran\\Documents\\mm3x3-sweeps\\phase5\\S2_metaheuristics_physics\\bin\\flipx3sf.exe",
+   "C:\\Users\\saran\\Documents\\mm3x3-sweeps\\phase5\\S2_metaheuristics_physics\\data\\smirnov.txt",
+   "C:\\Users\\saran\\Documents\\mm3x3-sweeps\\phase5\\S2_metaheuristics_physics\\runs\\m69b_BH_cap150",
+   "1",
+   "400",
+   "23",
+   "0",
+   "2000000",
+   "2",
+   "2",
+   "0.0",
+   "0",
+   "138"
+  ],
+  "env": {
+   "MODE": "BH",
+   "CAP": 150,
+   "KHOT": 400,
+   "KCOLD": 4000,
+   "WALL": 1200
+  },
+  "wall": 1200
+ },
+ {
+  "name": "m69c_BH_cap156",
+  "cmd": [
+   "C:\\Users\\saran\\Documents\\mm3x3-sweeps\\phase5\\S2_metaheuristics_physics\\bin\\flipx3sf.exe",
+   "C:\\Users\\saran\\Documents\\mm3x3-sweeps\\phase5\\S2_metaheuristics_physics\\data\\smirnov.txt",
+   "C:\\Users\\saran\\Documents\\mm3x3-sweeps\\phase5\\S2_metaheuristics_physics\\runs\\m69c_BH_cap156",
+   "1",
+   "400",
+   "23",
+   "0",
+   "2000000",
+   "3",
+   "3",
+   "0.0",
+   "0",
+   "138"
+  ],
+  "env": {
+   "MODE": "BH",
+   "CAP": 156,
+   "KHOT": 600,
+   "KCOLD": 5000,
+   "WALL": 1200
+  },
+  "wall": 1200
+ },
+ {
+  "name": "m76b_XDBH_cap152",
+  "cmd": [
+   "C:\\Users\\saran\\Documents\\mm3x3-sweeps\\phase5\\S2_metaheuristics_physics\\bin\\flipxdbh.exe",
+   "C:\\Users\\saran\\Documents\\mm3x3-sweeps\\phase5\\S2_metaheuristics_physics\\data\\smirnov.txt",
+   "C:\\Users\\saran\\Documents\\mm3x3-sweeps\\phase5\\S2_metaheuristics_physics\\runs\\m76b_XDBH_cap152",
+   "1",
+   "400",
+   "23",
+   "0",
+   "2000000",
+   "2",
+   "2",
+   "0",
+   "0",
+   "138"
+  ],
+  "env": {
+   "EMODE": "BH",
+   "CAP": 152,
+   "KHOT": 400,
+   "KCOLD": 4000,
+   "WALL": 1200,
+   "DEN": 8
+  },
+  "wall": 1200
+ },
+ {
+  "name": "m111_BFS_cap153",
+  "cmd": [
+   "C:\\Users\\saran\\Documents\\mm3x3-sweeps\\phase5\\S2_metaheuristics_physics\\bin\\flipbfs.exe",
+   "C:\\Users\\saran\\Documents\\mm3x3-sweeps\\phase5\\S2_metaheuristics_physics\\data\\smirnov.txt",
+   "C:\\Users\\saran\\Documents\\mm3x3-sweeps\\phase5\\S2_metaheuristics_physics\\runs\\m111_BFS",
+   "153",
+   "1000000",
+   "C:\\Users\\saran\\Documents\\mm3x3-sweeps\\phase5\\S2_metaheuristics_physics\\data\\laneA_139.txt"
+  ],
+  "env": {},
+  "wall": 900
+ },
+ {
+  "name": "m111_BFS_cap156",
+  "cmd": [
+   "C:\\Users\\saran\\Documents\\mm3x3-sweeps\\phase5\\S2_metaheuristics_physics\\bin\\flipbfs.exe",
+   "C:\\Users\\saran\\Documents\\mm3x3-sweeps\\phase5\\S2_metaheuristics_physics\\data\\smirnov.txt",
+   "C:\\Users\\saran\\Documents\\mm3x3-sweeps\\phase5\\S2_metaheuristics_physics\\runs\\m111_BFS",
+   "156",
+   "1000000",
+   "C:\\Users\\saran\\Documents\\mm3x3-sweeps\\phase5\\S2_metaheuristics_physics\\data\\laneA_139.txt"
+  ],
+  "env": {},
+  "wall": 900
+ },
+ {
+  "name": "m111_BFS_cap160",
+  "cmd": [
+   "C:\\Users\\saran\\Documents\\mm3x3-sweeps\\phase5\\S2_metaheuristics_physics\\bin\\flipbfs.exe",
+   "C:\\Users\\saran\\Documents\\mm3x3-sweeps\\phase5\\S2_metaheuristics_physics\\data\\smirnov.txt",
+   "C:\\Users\\saran\\Documents\\mm3x3-sweeps\\phase5\\S2_metaheuristics_physics\\runs\\m111_BFS",
+   "160",
+   "1000000",
+   "C:\\Users\\saran\\Documents\\mm3x3-sweeps\\phase5\\S2_metaheuristics_physics\\data\\laneA_139.txt"
+  ],
+  "env": {},
+  "wall": 900
+ },
+ {
+  "name": "m111_BFS_laneA_cap150",
+  "cmd": [
+   "C:\\Users\\saran\\Documents\\mm3x3-sweeps\\phase5\\S2_metaheuristics_physics\\bin\\flipbfs.exe",
+   "C:\\Users\\saran\\Documents\\mm3x3-sweeps\\phase5\\S2_metaheuristics_physics\\data\\laneA_139.txt",
+   "C:\\Users\\saran\\Documents\\mm3x3-sweeps\\phase5\\S2_metaheuristics_physics\\runs\\m111_BFS_laneA",
+   "150",
+   "1000000",
+   "C:\\Users\\saran\\Documents\\mm3x3-sweeps\\phase5\\S2_metaheuristics_physics\\data\\smirnov.txt"
+  ],
+  "env": {},
+  "wall": 900
+ },
+ {
+  "name": "m111_BFS_c235e_cap150",
+  "cmd": [
+   "C:\\Users\\saran\\Documents\\mm3x3-sweeps\\phase5\\S2_metaheuristics_physics\\bin\\flipbfs.exe",
+   "C:\\Users\\saran\\Documents\\mm3x3-sweeps\\phase5\\S2_metaheuristics_physics\\data\\new139b_eq_HKS_i41w163c235e.txt",
+   "C:\\Users\\saran\\Documents\\mm3x3-sweeps\\phase5\\S2_metaheuristics_physics\\runs\\m111_BFS_c235e",
+   "150",
+   "1000000",
+   "C:\\Users\\saran\\Documents\\mm3x3-sweeps\\phase5\\S2_metaheuristics_physics\\data\\smirnov.txt"
+  ],
+  "env": {},
+  "wall": 900
+ },
+ {
+  "name": "m111_BFS_138_cap150",
+  "cmd": [
+   "C:\\Users\\saran\\Documents\\mm3x3-sweeps\\phase5\\S2_metaheuristics_physics\\bin\\flipbfs.exe",
+   "C:\\Users\\saran\\Documents\\mm3x3-sweeps\\phase5\\S2_metaheuristics_physics\\gate_only\\ours138_mod3.txt",
+   "C:\\Users\\saran\\Documents\\mm3x3-sweeps\\phase5\\S2_metaheuristics_physics\\runs\\m111_BFS_138",
+   "150",
+   "1000000",
+   "C:\\Users\\saran\\Documents\\mm3x3-sweeps\\phase5\\S2_metaheuristics_physics\\data\\smirnov.txt"
+  ],
+  "env": {},
+  "wall": 900
+ },
+ {
+  "name": "m111_BFS_laneA_cap156",
+  "cmd": [
+   "C:\\Users\\saran\\Documents\\mm3x3-sweeps\\phase5\\S2_metaheuristics_physics\\bin\\flipbfs.exe",
+   "C:\\Users\\saran\\Documents\\mm3x3-sweeps\\phase5\\S2_metaheuristics_physics\\data\\laneA_139.txt",
+   "C:\\Users\\saran\\Documents\\mm3x3-sweeps\\phase5\\S2_metaheuristics_physics\\runs\\m111_BFS_laneA",
+   "156",
+   "1000000",
+   "C:\\Users\\saran\\Documents\\mm3x3-sweeps\\phase5\\S2_metaheuristics_physics\\data\\smirnov.txt"
+  ],
+  "env": {},
+  "wall": 900
+ },
+ {
+  "name": "m111_BFS_c235e_cap156",
+  "cmd": [
+   "C:\\Users\\saran\\Documents\\mm3x3-sweeps\\phase5\\S2_metaheuristics_physics\\bin\\flipbfs.exe",
+   "C:\\Users\\saran\\Documents\\mm3x3-sweeps\\phase5\\S2_metaheuristics_physics\\data\\new139b_eq_HKS_i41w163c235e.txt",
+   "C:\\Users\\saran\\Documents\\mm3x3-sweeps\\phase5\\S2_metaheuristics_physics\\runs\\m111_BFS_c235e",
+   "156",
+   "1000000",
+   "C:\\Users\\saran\\Documents\\mm3x3-sweeps\\phase5\\S2_metaheuristics_physics\\data\\smirnov.txt"
+  ],
+  "env": {},
+  "wall": 900
+ },
+ {
+  "name": "m111_BFS_138_cap156",
+  "cmd": [
+   "C:\\Users\\saran\\Documents\\mm3x3-sweeps\\phase5\\S2_metaheuristics_physics\\bin\\flipbfs.exe",
+   "C:\\Users\\saran\\Documents\\mm3x3-sweeps\\phase5\\S2_metaheuristics_physics\\gate_only\\ours138_mod3.txt",
+   "C:\\Users\\saran\\Documents\\mm3x3-sweeps\\phase5\\S2_metaheuristics_physics\\runs\\m111_BFS_138",
+   "156",
+   "1000000",
+   "C:\\Users\\saran\\Documents\\mm3x3-sweeps\\phase5\\S2_metaheuristics_physics\\data\\smirnov.txt"
+  ],
+  "env": {},
+  "wall": 900
+ },
+ {
+  "name": "m111_BFS_cap165",
+  "cmd": [
+   "C:\\Users\\saran\\Documents\\mm3x3-sweeps\\phase5\\S2_metaheuristics_physics\\bin\\flipbfs.exe",
+   "C:\\Users\\saran\\Documents\\mm3x3-sweeps\\phase5\\S2_metaheuristics_physics\\data\\smirnov.txt",
+   "C:\\Users\\saran\\Documents\\mm3x3-sweeps\\phase5\\S2_metaheuristics_physics\\runs\\m111_BFS",
+   "165",
+   "1000000",
+   "C:\\Users\\saran\\Documents\\mm3x3-sweeps\\phase5\\S2_metaheuristics_physics\\data\\laneA_139.txt"
+  ],
+  "env": {},
+  "wall": 1500
+ },
+ {
+  "name": "m111_BFS_cap170",
+  "cmd": [
+   "C:\\Users\\saran\\Documents\\mm3x3-sweeps\\phase5\\S2_metaheuristics_physics\\bin\\flipbfs.exe",
+   "C:\\Users\\saran\\Documents\\mm3x3-sweeps\\phase5\\S2_metaheuristics_physics\\data\\smirnov.txt",
+   "C:\\Users\\saran\\Documents\\mm3x3-sweeps\\phase5\\S2_metaheuristics_physics\\runs\\m111_BFS",
+   "170",
+   "1000000",
+   "C:\\Users\\saran\\Documents\\mm3x3-sweeps\\phase5\\S2_metaheuristics_physics\\data\\laneA_139.txt"
+  ],
+  "env": {},
+  "wall": 1500
+ },
+ {
+  "name": "m111_BFSdy_smirnov_cap141",
+  "cmd": [
+   "C:\\Users\\saran\\Documents\\mm3x3-sweeps\\phase5\\S2_metaheuristics_physics\\bin\\flipbfs_dy.exe",
+   "C:\\Users\\saran\\Documents\\mm3x3-sweeps\\phase5\\S2_metaheuristics_physics\\data\\smirnov.txt",
+   "C:\\Users\\saran\\Documents\\mm3x3-sweeps\\phase5\\S2_metaheuristics_physics\\runs\\m111_BFSdy",
+   "141",
+   "400000",
+   "C:\\Users\\saran\\Documents\\mm3x3-sweeps\\phase5\\S2_metaheuristics_physics\\gate_only\\exact138.txt"
+  ],
+  "env": {
+   "DEN": 8
+  },
+  "wall": 1500
+ },
+ {
+  "name": "m111_BFSdy_smirnov_cap143",
+  "cmd": [
+   "C:\\Users\\saran\\Documents\\mm3x3-sweeps\\phase5\\S2_metaheuristics_physics\\bin\\flipbfs_dy.exe",
+   "C:\\Users\\saran\\Documents\\mm3x3-sweeps\\phase5\\S2_metaheuristics_physics\\data\\smirnov.txt",
+   "C:\\Users\\saran\\Documents\\mm3x3-sweeps\\phase5\\S2_metaheuristics_physics\\runs\\m111_BFSdy",
+   "143",
+   "400000",
+   "C:\\Users\\saran\\Documents\\mm3x3-sweeps\\phase5\\S2_metaheuristics_physics\\gate_only\\exact138.txt"
+  ],
+  "env": {
+   "DEN": 8
+  },
+  "wall": 1500
+ },
+ {
+  "name": "m110_spectral",
+  "cmd": [
+   "C:\\Users\\saran\\<toolhome>\\conda\\envs\\python\\python.exe",
+   "C:\\Users\\saran\\Documents\\mm3x3-sweeps\\phase5\\S2_metaheuristics_physics\\src\\spectral_gap.py",
+   "C:\\Users\\saran\\Documents\\mm3x3-sweeps\\phase5\\S2_metaheuristics_physics\\runs\\m111_BFS",
+   "C:\\Users\\saran\\Documents\\mm3x3-sweeps\\phase5\\S2_metaheuristics_physics\\runs\\m110_spectral\\gaps_smirnov.json"
+  ],
+  "env": {},
+  "wall": 1500
+ },
+ {
+  "name": "m111_BFSdy_smirnov_cap145",
+  "cmd": [
+   "C:\\Users\\saran\\Documents\\mm3x3-sweeps\\phase5\\S2_metaheuristics_physics\\bin\\flipbfs_dy.exe",
+   "C:\\Users\\saran\\Documents\\mm3x3-sweeps\\phase5\\S2_metaheuristics_physics\\data\\smirnov.txt",
+   "C:\\Users\\saran\\Documents\\mm3x3-sweeps\\phase5\\S2_metaheuristics_physics\\runs\\m111_BFSdy",
+   "145",
+   "1000000",
+   "C:\\Users\\saran\\Documents\\mm3x3-sweeps\\phase5\\S2_metaheuristics_physics\\gate_only\\exact138.txt"
+  ],
+  "env": {
+   "DEN": 8
+  },
+  "wall": 1500
+ }
+]

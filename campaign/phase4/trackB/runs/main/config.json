@@ -1,0 +1,40 @@
+{
+ "declared": "2026-10-19 20:57:05",
+ "S": 200000,
+ "plateau": 1000,
+ "exc": 10000,
+ "target": 22,
+ "primary_p": 3,
+ "secondary_p": [
+  5,
+  7
+ ],
+ "hks_seeds": [
+  0,
+  0
+ ],
+ "nonhks_seeds": [
+  0,
+  9
+ ],
+ "chunk": 100,
+ "rationale": "S chosen so that 17,376 HKS starts x S steps fit in ~6 h on 3 workers at the measured ~65-75k steps/s per worker (~2.8 s per start, ~4.5 h projected); plateau/exc as in gate (a) which passed 7/10 seeds at 4M steps.",
+ "walker": "flipgfp2.c (sha256 below)",
+ "nonhks_starts": [
+  "ours138",
+  "smirnov139",
+  "laderman",
+  "laneA_139",
+  "hks_c235e_139",
+  "hks142_C01class",
+  "hks142_nonperfect",
+  "C01_144",
+  "bilr_addtlone",
+  "bilr_addtlthree",
+  "bilr_addtltwo",
+  "bilr_lad",
+  "bilr_twofix",
+  "bilr_zfzt"
+ ],
+ "flipgfp2_sha256": "df4081eee5d29fd2f501649e59b100032d0bf380bdaf4a283b3ff8876ac22364"
+}

@@ -1,0 +1,29 @@
+#,field,approach,mechanism,status,feasibility,promise,note,already_run_by_lead
+10,B. Local search & metaheuristics,"Flip graphs directly over Z[1/2] (exact rationals, denominator cap 2^k)","same moves with exact dyadic arithmetic; no shadow, no lifting",UNTRIED,H,4,the obvious next walker: the 138 lives here; reductions need exact proportionality,yes
+11,B. Local search & metaheuristics,"Flip graphs over Z[1/6] or Z[1/2,1/3]",allow denominators 2 and 3,UNTRIED,H,2,"wider ring, same walker",no
+12,B. Local search & metaheuristics,Tabu search over flips,forbid recently undone flips; escape plateaus deterministically,UNTRIED,H,2,cheap variant of the walker,no
+13,B. Local search & metaheuristics,Cross-entropy / estimation-of-distribution methods,"learn a product-level distribution from good schemes, resample",UNTRIED,M,2,needs a scheme-level generative model (see ML),no
+14,B. Local search & metaheuristics,Beam search over partial schemes (product by product),grow a scheme by adding rank-one terms that reduce residual rank most,UNTRIED,M,2,greedy construction; residual-rank oracle is the bottleneck,no
+15,B. Local search & metaheuristics,Monte-Carlo tree search over flips (AlphaTensor-style without the net),UCT over move sequences with a rank/support reward,UNTRIED,M,2,compute-heavy; the plain walker already visits 10^6 states/s,no
+16,B. Local search & metaheuristics,Novelty search,reward unseen scheme hashes rather than support,UNTRIED,H,2,addresses the small-component problem found in track B,no
+36,F. Physics-inspired,Tensor-network (MPS/PEPS/DMRG) optimisation of the 9×9×9 tensor,variational minimisation over structured networks; CP is the extreme case,UNTRIED,M,1,bond dimension ≠ CP rank; unlikely to bite,no
+37,F. Physics-inspired,Qudit QUBO over F_3 on simulators,ternary variables; small symmetric instances,UNTRIED,L,1,no hardware advantage expected,no
+38,F. Physics-inspired,Variational quantum eigensolver on a Brent Hamiltonian,"encode residual as Hamiltonian, minimise",UNTRIED,L,0,no advantage over classical annealing at this size,no
+68,B. Local search & metaheuristics,Tabu search over flips with aspiration,forbid reversing recent flips; accept non-improving moves,UNTRIED,H,2,,yes
+69,B. Local search & metaheuristics,Iterated local search with kick moves (plus-transitions as kicks),perturb then descend,UNTRIED,H,2,,no
+70,B. Local search & metaheuristics,Variable-neighbourhood search over m-product rebuilds,"alternate SAT rebuilds of size 3,4,5 around the incumbent",UNTRIED,H,2,LNS with adaptive m,no
+71,B. Local search & metaheuristics,Late-acceptance hill climbing on support,accept if better than the state L steps ago,UNTRIED,H,2,,yes
+72,B. Local search & metaheuristics,Great-deluge / threshold accepting,water-level schedule on support,UNTRIED,H,2,,no
+73,B. Local search & metaheuristics,Hyper-heuristic selecting among move types online,bandit over flip/reduce/plus/rebuild operators,UNTRIED,M,2,,no
+74,B. Local search & metaheuristics,Scatter search / path relinking between elite schemes,interpolate along flip paths between two schemes,UNTRIED,M,2,components analysis makes this hard between 138 and Smirnov,no
+75,B. Local search & metaheuristics,Restart portfolio with learned seed classes,"seed from each HKS class, short runs, keep the best classes",UNTRIED,H,2,,yes
+76,B. Local search & metaheuristics,Walks over Z[1/2] with denominator-aware energy,penalise 2-adic poles as well as support,UNTRIED,H,3,requires the dyadic walker,no
+77,B. Local search & metaheuristics,"Walks over Z[1/3], Z[1/5] rings",other singular rings,UNTRIED,M,2,,no
+78,B. Local search & metaheuristics,Self-avoiding walks with a visited-hash exclusion,never revisit a state,UNTRIED,H,2,addresses small components,yes
+79,B. Local search & metaheuristics,"Multi-objective (support, 2-adic depth, shape) Pareto search",NSGA-style archive over schemes,UNTRIED,M,2,,no
+80,B. Local search & metaheuristics,Walks in the dual (transpose/cyclic) roles simultaneously,apply moves to all three cyclic images at once,UNTRIED,M,2,,no
+107,F. Physics-inspired,Belief propagation / survey propagation on the Brent CSP mod 3,message passing to guide decimation,UNTRIED,M,1,laneB1 BP over reals gave pseudo-solutions; mod-3 decimation untried,no
+108,F. Physics-inspired,Population annealing with exact repair,"anneal populations, repair invalid states by SAT rebuild",UNTRIED,M,2,laneB1 population annealing without repair failed,no
+109,F. Physics-inspired,"Replica-exchange over primes (p=3,5,7 shadows exchanged)","run walks mod different primes, exchange lifted states",UNTRIED,M,1,,no
+110,F. Physics-inspired,"Dynamical-systems view: flip graph as Markov chain, spectral gap per component",measure mixing; target poorly mixed components,UNTRIED,H,1,,no
+111,F. Physics-inspired,Percolation analysis of the low-support flip graph,where do components connect as the cap rises,UNTRIED,H,2,extends the components analysis,no

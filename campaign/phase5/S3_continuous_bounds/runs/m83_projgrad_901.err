@@ -1,0 +1,5 @@
+Traceback (most recent call last):
+  File "C:\Users\saran\Documents\mm3x3-sweeps\phase5\S3_continuous_bounds\methods.py", line 118, in <module>
+    log(event="pg_start", n=n, final_resid=float(rn), grid_resid=float(rg), exact=ok, support_grid=int((xg != 0).sum())); n += 1
+                                                 ^^
+NameError: name 'rn' is not defined. Did you mean: 're'?
