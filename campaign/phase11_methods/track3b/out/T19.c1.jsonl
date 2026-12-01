@@ -1,0 +1,8 @@
+{"event": "control_setup", "perturbed_support": 146, "start": "smirnov139", "seed": 191, "t": 0.57}
+{"event": "level", "label": "ctl_smirnov139_3flips", "k": 1, "vars": 7804, "clauses": 149667, "verdict": "UNSAT", "t": 1.2}
+{"event": "level", "label": "ctl_smirnov139_3flips", "k": 2, "vars": 9404, "clauses": 214406, "verdict": "UNSAT", "t": 6.9}
+{"event": "level", "label": "ctl_smirnov139_3flips", "k": 3, "vars": 11004, "clauses": 279145, "verdict": "SAT", "t": 18.9, "mod3_support": 139, "path": [[6, 17, [2, 1, 0], 1, 1], [22, 12, [2, 0, 1], 1, 0], [15, 3, [2, 1, 0], 0, 0]], "replay_ok": true, "z_valid": true, "z_support": 139, "z_rank": 23, "saved": "C:\\Users\\saran\\Documents\\Development\\mm3x3-sparse-schemes\\campaign\\phase11_methods\\track3b\\out\\controls\\T19.c1_ctrl_1.json", "verify": true}
+{"event": "control_end", "cpu": 18.7, "passed": true, "perturbed_support": 146, "levels": [[1, "UNSAT", null], [2, "UNSAT", null], [3, "SAT", 139]], "t": 23.31}
+{"event": "built", "label": "smirnov139", "k": 5, "vars": 14196, "clauses": 407654, "t": 2.5}
+{"event": "level", "label": "smirnov139", "k": 5, "verdict": "UNSAT", "slices": 5, "t": 273.6}
+{"event": "end", "cpu": 274.0, "start": "smirnov139", "k": 5, "budget": 137, "verdict": "UNSAT", "t": 297.05}

@@ -1,0 +1,87 @@
+{
+ "tag": "T35_control",
+ "best_support": 139,
+ "best_time_s": 0.39881372451782227,
+ "n_le138": 0,
+ "n_reductions": 0,
+ "n_distinct139": 1,
+ "wall_s": 120.0,
+ "cpu_s": 68.4,
+ "steps": 306100,
+ "trace": [
+  [
+   0.1,
+   166
+  ],
+  [
+   0.1,
+   164
+  ],
+  [
+   0.1,
+   160
+  ],
+  [
+   0.1,
+   156
+  ],
+  [
+   0.1,
+   153
+  ],
+  [
+   0.1,
+   151
+  ],
+  [
+   0.1,
+   147
+  ],
+  [
+   0.1,
+   144
+  ],
+  [
+   0.1,
+   143
+  ],
+  [
+   0.1,
+   142
+  ],
+  [
+   0.4,
+   140
+  ],
+  [
+   0.4,
+   139
+  ]
+ ],
+ "control_class": "smirnov139",
+ "control_start_support": 166,
+ "control_K": 200,
+ "halvings": 27,
+ "final_lnf": 0.0078125,
+ "energies": [
+  139,
+  140,
+  141,
+  142,
+  143
+ ],
+ "method": "T35",
+ "phase": "control",
+ "wall_budget_s": 120.0,
+ "seed": 304,
+ "params": {
+  "W": 12,
+  "flat": 0.8,
+  "check": 4000,
+  "cmax": 2
+ },
+ "best_valid_int": true,
+ "saved": [],
+ "control_passed": true,
+ "cpu_s_total": 68.6
+}

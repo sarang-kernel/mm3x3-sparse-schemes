@@ -1,0 +1,137 @@
+{
+ "build": {
+  "ok": true,
+  "seconds": 3
+ },
+ "transcription": {
+  "check": "transcription_summary",
+  "files": 70,
+  "mismatches": 0
+ },
+ "schemes": {
+  "files": 70,
+  "valid": 70
+ },
+ "provenance": {
+  "check": "provenance",
+  "file": "data_src/provenance/smirnov333-23-139",
+  "blocks": 3,
+  "identical_to_embedded": true,
+  "rank": 23,
+  "support": 139,
+  "brent_identities_hold": true,
+  "equals_smirnov_txt": true,
+  "equals_smirnov139_solution_json": false,
+  "equals_laneA_139": false
+ },
+ "jacobian": {
+  "R": true,
+  "A": true,
+  "B": true,
+  "Smirnov": true
+ },
+ "monomial": {
+  "R>A": 0,
+  "R>B": 0,
+  "A>B": 1,
+  "B>A": 1,
+  "R>R": 2,
+  "A>A": 1,
+  "R>G_maxsat_m4": 2,
+  "R>G_rc2_m4": 2
+ },
+ "gl_conditions": {
+  "R>A": {
+   "full": [
+    0,
+    0,
+    0
+   ],
+   "rank1_only_agrees_with_phase8": true
+  },
+  "R>B": {
+   "full": [
+    0,
+    0,
+    0
+   ],
+   "rank1_only_agrees_with_phase8": true
+  },
+  "A>B": {
+   "full": [
+    0,
+    0,
+    0
+   ],
+   "rank1_only_agrees_with_phase8": true
+  },
+  "R>G_maxsat_m4": {
+   "full": [
+    1,
+    1,
+    1
+   ],
+   "rank1_only_agrees_with_phase8": true
+  },
+  "R>G_rc2_m4": {
+   "full": [
+    1,
+    1,
+    1
+   ],
+   "rank1_only_agrees_with_phase8": true
+  }
+ },
+ "f3orbit": {
+  "scans": 5,
+  "agree": 5
+ },
+ "bfs": {
+  "runs": 93,
+  "all_agree": 93,
+  "differ": [],
+  "lean_wall_s": 13018.9
+ },
+ "lrat_sample": {
+  "mode": "sample",
+  "instances": 56,
+  "certified": 56,
+  "not_certified": [],
+  "answers": {
+   "SAT": 8,
+   "UNSAT": 48
+  },
+  "solver_cpu_s": 444.8,
+  "lean_check_cpu_s": 84.3
+ },
+ "lrat_negative_controls": [
+  {
+   "control": "proof of R138_m4_b137_3-10-16-20 checked against CNF of R138_m4_b137_3-7-17-19",
+   "accepted": false,
+   "expected_accepted": false
+  },
+  {
+   "control": "proof of R138_m4_b137_3-10-16-20 checked against the same CNF without its last clause",
+   "accepted": false,
+   "expected_accepted": false
+  },
+  {
+   "control": "first half of the proof of R138_m4_b137_3-10-16-20",
+   "accepted": false,
+   "expected_accepted": false,
+   "note": "uncaught exception: offset 5277210: unexpected end of input\n"
+  }
+ ],
+ "lrat_all_R138": {
+  "mode": "all-R138",
+  "instances": 8855,
+  "certified": 8855,
+  "not_certified": [],
+  "answers": {
+   "UNSAT": 8855
+  },
+  "solver_cpu_s": 134861.6,
+  "lean_check_cpu_s": 27406.5
+ },
+ "wall_seconds": 84
+}

@@ -1,0 +1,208 @@
+{
+ "frame_id": "4118c244-0c61-4b5c-b377-a41d511b5472",
+ "agent_name": "OPERON",
+ "name": "Slice 3",
+ "wall_s": 17866,
+ "status": "completed",
+ "structured_output": {
+  "methods": [
+   {
+    "method_id": "T31",
+    "algorithm": "Nested Monte Carlo Search (Cazenave 2009), level 2, over flip sequences",
+    "principle": "Each move of a sequence is chosen by scoring every sampled candidate with a lower-level nested search (level 0 = random playout) and following the memorised best sequence, with score = minimum support along the sequence.",
+    "replaced_plan_entry": "T31 Monte Carlo tree search over flip sequences (duplicate of P5-pool #15, run in Phase 5)",
+    "closest_previous": "P5-pool #15 Monte-Carlo tree search over flips (UCT); NMCS has no tree statistics or UCB, it uses nested rollouts with sequence memorisation",
+    "control_passed": true,
+    "control_what": "smirnov139 perturbed by 200 seeded random flips (support 157) -> best support 139 after 0.6 s (wall budget 120 s, cpu 107.5 s, 485757 flips)",
+    "outcome": "best_support_139",
+    "best_support": 139,
+    "best_rank": 23,
+    "cpu_seconds": 693.1,
+    "schemes": [],
+    "notes": "start: the four support-139 classes smirnov139, laneA139, c235e139, classD139 (P11/starts), 3 min each. Scored: 4 starts x 3 min, 2570 level-2 NMCS iterations in total (L=8, B=5), 2.64M flips evaluated, no state of support <= 138 and no rank reduction; the only support-139 states visited were the four start files themselves (none saved, none new). Control caveat: the recovery control is weak; a plain greedy+plateau baseline (not a registered method) also recovered 139 from 200-flip perturbations in 8 s, and with K=30 all ten methods recovered within 12 s, so passing shows the implementation is correct and can descend, not that it can cross the barrier below 139."
+   },
+   {
+    "method_id": "T32",
+    "algorithm": "Variable-depth search (Kernighan-Lin / ejection chains) over flips",
+    "principle": "Chains of up to 30 best-available flips, possibly uphill, lock every modified (product, slot); the chain is cut at its best prefix, with plateau prefixes accepted to new states and random kicks when no prefix gains.",
+    "replaced_plan_entry": "T32 variable neighbourhood search (duplicate of P5-pool #70, run in Phase 5)",
+    "closest_previous": "P5-pool #70 variable-neighbourhood search over m-product rebuilds; #68 tabu with aspiration",
+    "control_passed": true,
+    "control_what": "laneA139 perturbed by 200 seeded random flips (support 159) -> best support 139 after 0.1 s (wall budget 120 s, cpu 62.7 s, 79154 flips)",
+    "outcome": "best_support_139",
+    "best_support": 139,
+    "best_rank": 23,
+    "cpu_seconds": 457.7,
+    "schemes": [
+     "campaign/phase11_methods/schemes/T32_1.json",
+     "campaign/phase11_methods/schemes/T32_2.json",
+     "campaign/phase11_methods/schemes/T32_3.json"
+    ],
+    "notes": "start: the four support-139 classes and hks_all.npy schemes of support 139-145, cycled, 90 s each. Scored: 8 starts (the four 139 classes, then hks schemes of support 143-145), 90 s each, 488589 flips applied in chains; best support 139, no state <= 138, no rank reduction; 7 distinct support-139 states visited, 3 with support patterns different from the four start files saved and verified (support 139, not a scoring result; class not determined here). Control caveat: the recovery control is weak; a plain greedy+plateau baseline (not a registered method) also recovered 139 from 200-flip perturbations in 8 s, and with K=30 all ten methods recovered within 12 s, so passing shows the implementation is correct and can descend, not that it can cross the barrier below 139."
+   },
+   {
+    "method_id": "T33",
+    "algorithm": "GRASP (greedy randomised adaptive search procedure) over flips",
+    "principle": "Repeated iterations of a semi-greedy construction (25 flips each drawn from the restricted candidate list within alpha of the best support change) followed by steepest descent with breadth-first plateau exit search, from a random allowed start each iteration.",
+    "replaced_plan_entry": "none (kept as planned)",
+    "closest_previous": "P5 M7 restart portfolio over 48 HKS classes mod 3 (multi-start, but no semi-greedy RCL construction)",
+    "control_passed": true,
+    "control_what": "c235e139 perturbed by 200 seeded random flips (support 154) -> best support 139 after 0.1 s (wall budget 120 s, cpu 85.6 s, 68426 flips)",
+    "outcome": "best_support_139",
+    "best_support": 139,
+    "best_rank": 23,
+    "cpu_seconds": 553.7,
+    "schemes": [
+     "campaign/phase11_methods/schemes/T33_1.json",
+     "campaign/phase11_methods/schemes/T33_2.json",
+     "campaign/phase11_methods/schemes/T33_3.json",
+     "campaign/phase11_methods/schemes/T33_4.json",
+     "campaign/phase11_methods/schemes/T33_5.json"
+    ],
+    "notes": "start: random members of hks_all.npy with support <= 150 plus the P11/starts files that admit flips. Scored: 14039 GRASP iterations from a pool of 1197 hks schemes (support <= 150) plus 10 start files; 365301 flips applied; best support 139, no state <= 138, no rank reduction; 78 distinct support-139 states visited, 5 with distinct support patterns saved and verified (support 139, not a scoring result; class not determined here). Control caveat: the recovery control is weak; a plain greedy+plateau baseline (not a registered method) also recovered 139 from 200-flip perturbations in 8 s, and with K=30 all ten methods recovered within 12 s, so passing shows the implementation is correct and can descend, not that it can cross the barrier below 139."
+   },
+   {
+    "method_id": "T34",
+    "algorithm": "MAX-MIN ant system over flip moves",
+    "principle": "Ants walk 30 flips chosen with probability proportional to pheromone on the move feature (pivot slot, shared factor, receiving slot) times exp(-1.2 delta support); the iteration-best ant reinforces the features of its walk up to its best point, with evaporation and MAX-MIN bounds.",
+    "replaced_plan_entry": "none (kept as planned)",
+    "closest_previous": "P5 #39 learned flip-move selection (supervised model, not pheromone reinforcement)",
+    "control_passed": true,
+    "control_what": "classD139 perturbed by 200 seeded random flips (support 170) -> best support 139 after 0.1 s (wall budget 120 s, cpu 95.0 s, 75120 flips)",
+    "outcome": "best_support_139",
+    "best_support": 139,
+    "best_rank": 23,
+    "cpu_seconds": 685.5,
+    "schemes": [],
+    "notes": "start: the four support-139 classes, one colony each, 3 min each. Scored: four colonies (one per 139 class, 3 min each, pheromone reset per colony), 1934 colony iterations of 8 ants x 30 flips, 464160 flips applied; best support 139, no state <= 138, no rank reduction; the only support-139 states visited were the four start files (none saved). Control caveat: the recovery control is weak; a plain greedy+plateau baseline (not a registered method) also recovered 139 from 200-flip perturbations in 8 s, and with K=30 all ten methods recovered within 12 s, so passing shows the implementation is correct and can descend, not that it can cross the barrier below 139."
+   },
+   {
+    "method_id": "T35",
+    "algorithm": "Wang-Landau flat-histogram random walk over the flip graph (energy = support)",
+    "principle": "A random flip E -> E' is accepted with probability min(1, g(E)/g(E')) where ln g is learned on the fly and the modification factor is halved whenever the visit histogram is flat, so the walk is pushed towards rarely visited (low) support levels.",
+    "replaced_plan_entry": "T35 cross-entropy method over move distributions (duplicate of P5-pool #13, run in Phase 5)",
+    "closest_previous": "P5-pool #108 population annealing / #110 Markov-chain spectral analysis (neither learns a density of states)",
+    "control_passed": true,
+    "control_what": "smirnov139 perturbed by 200 seeded random flips (support 166) -> best support 139 after 0.4 s (wall budget 120 s, cpu 68.4 s, 306100 flips)",
+    "outcome": "best_support_139",
+    "best_support": 139,
+    "best_rank": 23,
+    "cpu_seconds": 473,
+    "schemes": [],
+    "notes": "start: laneA139 and classD139 (P11/starts), 6 min each, energy window up to start support + 12. Scored: laneA139 and classD139, 6 min each, energy window up to 151; 1931086 random-flip proposals; the histogram became flat repeatedly (159 and 158 halvings of ln f, with ln f reset to 1 after falling below 1e-3), i.e. the window 139-151 reachable from each start was sampled evenly, and no energy below 139 was ever visited; no rank reduction; the only support-139 states were the two start files (none saved). Control caveat: the recovery control is weak; a plain greedy+plateau baseline (not a registered method) also recovered 139 from 200-flip perturbations in 8 s, and with K=30 all ten methods recovered within 12 s, so passing shows the implementation is correct and can descend, not that it can cross the barrier below 139."
+   },
+   {
+    "method_id": "T36",
+    "algorithm": "tau-extremal optimisation (Boettcher-Percus) over flips",
+    "principle": "Products are ranked by their number of nonzeros, a rank r is drawn with probability ~ r^-1.4 and a random flip modifying that product is applied unconditionally, with a return to the best state when support exceeds best + 20.",
+    "replaced_plan_entry": "T36 iterated local search with plus-transition kicks (duplicate of P5-pool #69, run in Phase 5)",
+    "closest_previous": "P5-pool #16 novelty search / M3 self-avoiding novelty walk (acceptance-free walks, but no rank-based selection of the worst component)",
+    "control_passed": true,
+    "control_what": "laneA139 perturbed by 200 seeded random flips (support 159) -> best support 139 after 0.4 s (wall budget 120 s, cpu 69.2 s, 170431 flips)",
+    "outcome": "best_support_139",
+    "best_support": 139,
+    "best_rank": 23,
+    "cpu_seconds": 548.5,
+    "schemes": [],
+    "notes": "start: smirnov139 and c235e139 (P11/starts), 6 min each. Scored: smirnov139 and c235e139, 6 min each, 1184496 unconditional EO flips (tau = 1.4) with 42749 returns to the best state (support > best + 20 or no admissible flip); best support 139, no state <= 138, no rank reduction; the only support-139 states visited were the two start files (none saved). Control caveat: the recovery control is weak; a plain greedy+plateau baseline (not a registered method) also recovered 139 from 200-flip perturbations in 8 s, and with K=30 all ten methods recovered within 12 s, so passing shows the implementation is correct and can descend, not that it can cross the barrier below 139."
+   },
+   {
+    "method_id": "T37",
+    "algorithm": "Annealed bounded demon algorithm (Creutz microcanonical Monte Carlo) over flips",
+    "principle": "A demon with energy D >= 0 accepts a flip of support change d iff d <= D and absorbs it (D -= d), with D capped by a bound decreasing linearly from 10 to 0 over each 30,000-step cycle and the walk restarted from the cycle's best state.",
+    "replaced_plan_entry": "T37 great deluge (duplicate of P5-pool #72, run in Phase 5)",
+    "closest_previous": "P5-pool #72 great deluge / threshold accepting (level or threshold based, no conserved demon energy)",
+    "control_passed": true,
+    "control_what": "c235e139 perturbed by 200 seeded random flips (support 159) -> best support 139 after 2.1 s (wall budget 120 s, cpu 72.0 s, 341874 flips)",
+    "outcome": "best_support_142",
+    "best_support": 142,
+    "best_rank": 23,
+    "cpu_seconds": 540.3,
+    "schemes": [],
+    "notes": "start: hks142_C01, hks142_nonperfect, the BILR files that admit flips, and hks_all.npy schemes of support 140-142, cycled, 120 s each. Scored: six file starts at 120 s each (hks142_C01, hks142_nonperfect, bilr_addtlthree 147, bilr_twofix 150, bilr_addtlone 186, bilr_addtltwo 183), 2055872 demon proposals in about 11 annealing cycles per start; best support 142 overall (attained from the 142 collection starts, i.e. no improvement on the start support), no state <= 141, no rank reduction. The pool of hks schemes of support 140-142 listed in the registration was never reached because the six file starts used the whole 12 min; per-start best supports were not logged (only the global best). Control caveat: the recovery control is weak; a plain greedy+plateau baseline (not a registered method) also recovered 139 from 200-flip perturbations in 8 s, and with K=30 all ten methods recovered within 12 s, so passing shows the implementation is correct and can descend, not that it can cross the barrier below 139."
+   },
+   {
+    "method_id": "T38",
+    "algorithm": "Stochastic tunnelling (Wenzel-Hamacher) over flips",
+    "principle": "Metropolis sampling on the transformed energy 1 - exp(-0.5 (support - best support so far)), which flattens everything above the record so the walk tunnels through barriers, with the inverse temperature adapted to keep the mean transformed energy near 0.35.",
+    "replaced_plan_entry": "T38 record-to-record travel (a configuration of the great-deluge / threshold-accepting family of P5-pool #72)",
+    "closest_previous": "P5-pool #72 great deluge / threshold accepting and #71 late-acceptance hill climbing",
+    "control_passed": false,
+    "control_what": "classD139 perturbed by 200 seeded random flips (support 160) -> best support 140 after 0.4 s (wall budget 120 s, cpu 84.1 s, 293726 flips)",
+    "outcome": "control_failed",
+    "best_support": 139,
+    "best_rank": 23,
+    "cpu_seconds": 630.2,
+    "schemes": [
+     "campaign/phase11_methods/schemes/T38_1.json",
+     "campaign/phase11_methods/schemes/T38_2.json",
+     "campaign/phase11_methods/schemes/T38_3.json",
+     "campaign/phase11_methods/schemes/T38_4.json",
+     "campaign/phase11_methods/schemes/T38_5.json"
+    ],
+    "notes": "start: hks_all.npy schemes of support 140-146 in order of support, 120 s each. CONTROL FAILED: from classD139 perturbed by 200 flips (support 160) STUN reached 140 within 0.4 s but never 139 in 120 s; the adaptive inverse temperature ran down to its floor 0.05 (the mean transformed energy stayed above the 0.35 target), so the walk was effectively an unbiased random walk above the record. Scored run made anyway: six hks schemes (indices 2690, 2689, 2688 of support 140 and 1889, 2970, 1888 of support 141), 120 s each, 1859117 proposals, beta again at the floor 0.05 throughout; each start reached support 139 (6 distinct support-139 states; 5 with support patterns different from the four start files saved and verified; support 139 is not a scoring result, class not determined here); no state <= 138, no rank reduction. The scored process wall was 766 s including verification of the saved schemes (search itself 720 s). "
+   },
+   {
+    "method_id": "T39",
+    "algorithm": "Guided local search (Voudouris-Tsang) with factor-vector feature penalties",
+    "principle": "Best-improvement descent on support plus lambda times the penalties of the present factor features (slot, factor up to sign); at each local minimum the features of maximal utility nnz/(1+penalty) are penalised.",
+    "replaced_plan_entry": "none (kept as planned)",
+    "closest_previous": "P5-pool #68 tabu search over flips with aspiration (memory-based, but no augmented objective)",
+    "control_passed": true,
+    "control_what": "smirnov139 perturbed by 200 seeded random flips (support 163) -> best support 139 after 0.1 s (wall budget 120 s, cpu 86.1 s, 28638 flips)",
+    "outcome": "best_support_139",
+    "best_support": 139,
+    "best_rank": 23,
+    "cpu_seconds": 616.9,
+    "schemes": [],
+    "notes": "start: the four support-139 classes, 3 min each. Scored: four 139 classes, 3 min each, 172642 descent moves on the augmented cost and 74547 penalty updates (local minima of h); only 129 distinct factor features were ever penalised per start, i.e. the walk stayed in a small region of the flip graph; best support 139, no state <= 138, no rank reduction; the only support-139 states visited were the four start files (none saved). Control caveat: the recovery control is weak; a plain greedy+plateau baseline (not a registered method) also recovered 139 from 200-flip perturbations in 8 s, and with K=30 all ten methods recovered within 12 s, so passing shows the implementation is correct and can descend, not that it can cross the barrier below 139."
+   },
+   {
+    "method_id": "T40",
+    "algorithm": "Go With the Winners (Aldous-Vazirani) over the flip graph",
+    "principle": "Sixteen walkers do unbiased random flips inside the level set support <= LEVEL; the level is lowered by one each stage, walkers above it are replaced by copies of survivors, and the level is raised by 4 after 6 stalled stages.",
+    "replaced_plan_entry": "T40 scatter search / path relinking between allowed schemes (duplicate of P5-pool #74, run in Phase 5)",
+    "closest_previous": "P5-pool #108 population annealing with exact repair (temperature and Boltzmann reweighting; GWW has neither)",
+    "control_passed": true,
+    "control_what": "laneA139 perturbed by 200 seeded random flips (support 149) -> best support 139 after 0.8 s (wall budget 120 s, cpu 105.7 s, 3381600 flips)",
+    "outcome": "best_support_139",
+    "best_support": 139,
+    "best_rank": 23,
+    "cpu_seconds": 673.6,
+    "schemes": [
+     "campaign/phase11_methods/schemes/T40_1.json",
+     "campaign/phase11_methods/schemes/T40_2.json",
+     "campaign/phase11_methods/schemes/T40_3.json",
+     "campaign/phase11_methods/schemes/T40_4.json",
+     "campaign/phase11_methods/schemes/T40_5.json"
+    ],
+    "notes": "start: populations of 16 drawn from the four support-139 classes and hks_all.npy schemes of support 139-145, new population every 180 s. Scored: 4 populations of 16 walkers from a pool of 125 flip-admitting states (four 139 classes + hks schemes of support 139-145), 180 s each; 18511200 walk proposals in total; every round drove the level down to 139 and then stalled (2075/206, 2014/199, 1927/191, 1697/169 stages / level raises per round), never reaching 138; no rank reduction; 15 distinct support-139 states visited, 5 with support patterns different from the four start files saved and verified (support 139 is not a scoring result, class not determined here). Scored process wall 761 s including verification (search 720 s). Control caveat: the recovery control is weak; a plain greedy+plateau baseline (not a registered method) also recovered 139 from 200-flip perturbations in 8 s, and with K=30 all ten methods recovered within 12 s, so passing shows the implementation is correct and can descend, not that it can cross the barrier below 139."
+   }
+  ],
+  "fragment_file": "C:\\Users\\saran\\Documents\\Development\\mm3x3-sparse-schemes\\campaign\\phase11_methods\\fragments\\slice3.jsonl",
+  "code_dir": "C:\\Users\\saran\\Documents\\Development\\mm3x3-sparse-schemes\\campaign\\phase11_methods\\slice3"
+ },
+ "deviations": [
+  "Seven plan entries were replaced as duplicates or configurations of already-run methods: T31 MCTS -> nested Monte Carlo search (P5 #15), T32 VNS -> variable-depth search (#70), T35 cross-entropy -> Wang-Landau (#13), T36 ILS with plus-transition kicks -> tau-extremal optimisation (#69), T37 great deluge -> demon algorithm (#72), T38 record-to-record travel -> stochastic tunnelling (great-deluge/threshold family of #72), T40 scatter search/path relinking -> Go With the Winners (#74).",
+  "Scored runs were declared and run at 12 min wall each (not the 20 min maximum) and controls at 2 min, one process at a time, to fit the session time; the machine was saturated at the start (all 8 cores at 100%), so cpu_seconds per run were 395-591 s out of 720 s of wall time.",
+  "All search used exact integer flips with |coefficient| <= 2 and t = +-1 only (no rational flips and no plus-transitions); results show what this move set reaches, not what richer rings or moves could reach.",
+  "The positive control (recover support <= 139 from a 139 class perturbed by 200 random flips) is weak: a plain greedy baseline also passed in 8 s, and with 30-flip perturbations all methods passed within 12 s. Passing confirms the implementation is correct; it does not show a method can cross the barrier below 139. T38's control failed (best 140).",
+  "Saving was capped: in each scored run at most 5 support-139 states were saved as schemes files (only those with support patterns different from the four 139 start files). T33 visited 78 distinct 139 states, T40 15, T32 7 and T38 6. The remaining 139 states are archived in slice3/out/<MID>_scored/*_139states.jsonl and were not re-verified one by one (flips are exact, so validity is inherited). Support-139 states recovered during control runs were not saved.",
+  "T37 never reached the hks support-140-142 part of its registered start pool, because its six file starts used the whole 12 min.",
+  "Whether the saved support-139 schemes are new classes was not determined, because the class tool (pattern_canon) imports phase9_more138 code, which the strict track forbids; the lead should classify them."
+ ],
+ "reviewer_findings": [
+  {
+   "verdict": "warn",
+   "severity": "medium",
+   "claim": "Control depth raised to K=200, though the worker's own calibration shows greedy recovers 139 there too",
+   "evidence": "msg[3] rejected K=30 as 'too easy (every method recovers 139 in 12 s)' and ran a calibration; the msg[4] tool_result shows the simple greedy+plateau baseline reaching 139 on all four seeds at BOTH K=100 and K=200 within an 8 s budget ('100 [139, 139, 139, 139]' / '200 [139, 139, 139, 139]'). The msg\u2026 [+388 chars elided]"
+  }
+ ],
+ "_completion_bullets": [
+  "Registered, ran and recorded all 10 strict slice-3 methods (T31-T40) in fragments/slice3.jsonl (20 lines)",
+  "No state of support <= 138 and no rank-22 reduction found; best support 139 (T37: 142)",
+  "Saved 23 verified support-139 schemes (T32_1-3, T33_1-5, T38_1-5, T40_1-5); T38 control failed",
+  "Replaced 7 plan entries that duplicated already-run methods (T31, T32, T35-T38, T40)"
+ ]
+}

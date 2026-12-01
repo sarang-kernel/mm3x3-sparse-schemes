@@ -1,0 +1,79 @@
+{
+ "id": "T32.c2",
+ "parent": "T32",
+ "script": "t32_vds.py",
+ "core": "search",
+ "consts": {
+  "D": 30
+ },
+ "engine": {
+  "ring": "Q",
+  "cmax": 3,
+  "tset": [
+   [
+    1,
+    1
+   ],
+   [
+    1,
+    -1
+   ],
+   [
+    1,
+    2
+   ],
+   [
+    1,
+    -2
+   ],
+   [
+    2,
+    1
+   ],
+   [
+    2,
+    -1
+   ]
+  ],
+  "pplus": 0.0
+ },
+ "control": {
+  "instances": "control_set",
+  "wall": 140,
+  "need": 2
+ },
+ "scored": {
+  "mode": "sequential",
+  "starts": [
+   {
+    "file": "smirnov139"
+   },
+   {
+    "file": "laneA139"
+   },
+   {
+    "file": "c235e139"
+   },
+   {
+    "file": "classD139"
+   },
+   {
+    "file": "hks142_C01"
+   },
+   {
+    "file": "hks142_nonperfect"
+   },
+   {
+    "hks_range": [
+     139,
+     143
+    ],
+    "n": 4,
+    "order": "random"
+   }
+  ],
+  "per_start_s": 60,
+  "wall": 420
+ },
+ "seed": 7030
+}

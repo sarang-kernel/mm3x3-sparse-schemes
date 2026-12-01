@@ -1,0 +1,133 @@
+{
+ "config_id": "T38.c2",
+ "phase": "scored",
+ "seed": 7150,
+ "starts_used": [
+  [
+   "smirnov139",
+   139,
+   {
+    "steps": 181031,
+    "accepted": 46201,
+    "final_beta": 42.989,
+    "best": 139,
+    "restarts": 0,
+    "beta_trace": [
+     65.38
+    ]
+   }
+  ],
+  [
+   "laneA139",
+   139,
+   {
+    "steps": 185006,
+    "accepted": 46934,
+    "final_beta": 49.437,
+    "best": 139,
+    "restarts": 0,
+    "beta_trace": [
+     100.131
+    ]
+   }
+  ],
+  [
+   "c235e139",
+   139,
+   {
+    "steps": 185816,
+    "accepted": 48774,
+    "final_beta": 114.351,
+    "best": 139,
+    "restarts": 0,
+    "beta_trace": [
+     24.751
+    ]
+   }
+  ],
+  [
+   "classD139",
+   139,
+   {
+    "steps": 180851,
+    "accepted": 46123,
+    "final_beta": 75.187,
+    "best": 139,
+    "restarts": 0,
+    "beta_trace": [
+     100.131
+    ]
+   }
+  ]
+ ],
+ "n_starts_used": 4,
+ "tag": "T38.c2_scored",
+ "best_support": 139,
+ "best_time_s": 1.0515918731689453,
+ "n_le138": 0,
+ "n_reductions": 0,
+ "n_distinct139": 4,
+ "wall_s": 240.0,
+ "cpu_s": 207.5,
+ "steps": 732704,
+ "trace": [
+  [
+   1.1,
+   139
+  ]
+ ],
+ "plus_stats": {
+  "plus_tried": 0,
+  "plus_ok": 0,
+  "plus_rank22": 0
+ },
+ "saved": [],
+ "lift_stats": {
+  "tried": 0,
+  "symmetric_valid": 0
+ },
+ "best_valid": true,
+ "cpu_s_total": 207.5,
+ "engine": {
+  "ring": "Q",
+  "cmax": 3,
+  "tset": [
+   [
+    1,
+    1
+   ],
+   [
+    1,
+    -1
+   ],
+   [
+    1,
+    2
+   ],
+   [
+    1,
+    -2
+   ],
+   [
+    2,
+    1
+   ],
+   [
+    2,
+    -1
+   ]
+  ],
+  "p": 3,
+  "pplus": 0.0,
+  "plus_k": 60,
+  "plus_w": 12,
+  "lcap": 4096
+ },
+ "consts": {
+  "FEEDBACK": "corrected",
+  "ANCHOR": 137,
+  "GAMMA": 0.3,
+  "FT": 0.6,
+  "BETA0": 2.0
+ }
+}

@@ -1,0 +1,31 @@
+{
+ "method_id": "T06.c2",
+ "wall": 381.0,
+ "cpu_seconds": 345.2,
+ "best_support": 139,
+ "best_rank": 23,
+ "schemes": [
+  "C:\\Users\\saran\\<toolhome>\\orgs\\5330bd66-7c01-4afe-a32a-6ad8c1c60416\\workspaces\\dd3318ef-d372-4105-bfae-cd6feabd2d04\\schemes\\T06.c2_1.json",
+  "C:\\Users\\saran\\<toolhome>\\orgs\\5330bd66-7c01-4afe-a32a-6ad8c1c60416\\workspaces\\dd3318ef-d372-4105-bfae-cd6feabd2d04\\schemes\\T06.c2_2.json"
+ ],
+ "stats": {
+  "duplicate_low_schemes": 7,
+  "schemes_run": 11,
+  "lowest_final": 139,
+  "final_hist": {
+   "139": 9,
+   "140": 1,
+   "141": 1
+  }
+ },
+ "positive_control": {
+  "passed": true,
+  "what": "HKS_p0:5: alternating descent path [('start', 143), ('toric', 139)] ends at a valid scheme of support 139",
+  "seconds": 4.9,
+  "run": "control run once per parent on 2026-11-04 with this code (shared by its configurations)"
+ },
+ "result": {
+  "complete": false
+ },
+ "config": "alternating descent (plateau 3) from the Z[1/2] cap-141 flip-component states of the four 139 classes"
+}

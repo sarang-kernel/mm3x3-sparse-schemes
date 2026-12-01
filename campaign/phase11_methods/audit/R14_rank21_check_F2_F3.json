@@ -1,0 +1,40 @@
+{
+ "description": "Lead's independent check (4 Nov 2026) of the three R14 k=4 budget-137 SAT representatives (21 nonzero products): F2 parity and CP-SAT over F3 with +-1 entries. Infeasibility over F2 and F3 does not decide them over Q; the exact decision is requested as way R17.",
+ "source": "track2/logs/R14_k4_sat_patterns.json",
+ "sha256": "7d2dfc0d97d818be20d2bafca6198b1ccf04a287f0ba01f52d6833d52aeb6f4b",
+ "patterns": [
+  {
+   "index": 0,
+   "products": 21,
+   "support": 137,
+   "result": [
+    23,
+    137,
+    false,
+    "INFEASIBLE"
+   ]
+  },
+  {
+   "index": 1,
+   "products": 21,
+   "support": 137,
+   "result": [
+    23,
+    137,
+    false,
+    "INFEASIBLE"
+   ]
+  },
+  {
+   "index": 2,
+   "products": 21,
+   "support": 135,
+   "result": [
+    23,
+    135,
+    false,
+    "INFEASIBLE"
+   ]
+  }
+ ]
+}

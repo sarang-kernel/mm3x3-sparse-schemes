@@ -1,0 +1,80 @@
+{
+ "tag": "T34_control",
+ "best_support": 139,
+ "best_time_s": 0.06876826286315918,
+ "n_le138": 0,
+ "n_reductions": 0,
+ "n_distinct139": 1,
+ "wall_s": 120.2,
+ "cpu_s": 95.0,
+ "steps": 75120,
+ "trace": [
+  [
+   0.1,
+   170
+  ],
+  [
+   0.1,
+   164
+  ],
+  [
+   0.1,
+   158
+  ],
+  [
+   0.1,
+   154
+  ],
+  [
+   0.1,
+   151
+  ],
+  [
+   0.1,
+   147
+  ],
+  [
+   0.1,
+   143
+  ],
+  [
+   0.1,
+   142
+  ],
+  [
+   0.1,
+   141
+  ],
+  [
+   0.1,
+   140
+  ],
+  [
+   0.1,
+   139
+  ]
+ ],
+ "control_class": "classD139",
+ "control_start_support": 170,
+ "control_K": 200,
+ "iterations": 313,
+ "method": "T34",
+ "phase": "control",
+ "wall_budget_s": 120.0,
+ "seed": 303,
+ "params": {
+  "NA": 8,
+  "LA": 30,
+  "alpha": 1.0,
+  "beta": 1.2,
+  "rho": 0.1,
+  "Q": 1.0,
+  "tmin": 0.05,
+  "tmax": 5.0,
+  "cmax": 2
+ },
+ "best_valid_int": true,
+ "saved": [],
+ "control_passed": true,
+ "cpu_s_total": 95.2
+}

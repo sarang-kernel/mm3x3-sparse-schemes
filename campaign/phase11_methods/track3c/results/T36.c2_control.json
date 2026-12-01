@@ -1,0 +1,232 @@
+{
+ "config_id": "T36.c2",
+ "phase": "control",
+ "seed": 8110,
+ "instances": [
+  {
+   "tag": "T36.c2_control_0",
+   "best_support": 141,
+   "best_time_s": 5.589590072631836,
+   "n_le138": 0,
+   "n_reductions": 0,
+   "n_distinct139": 0,
+   "wall_s": 15.0,
+   "cpu_s": 8.3,
+   "steps": 14441,
+   "trace": [
+    [
+     0.0,
+     148
+    ],
+    [
+     0.0,
+     147
+    ],
+    [
+     0.3,
+     144
+    ],
+    [
+     0.6,
+     142
+    ],
+    [
+     5.6,
+     141
+    ]
+   ],
+   "plus_stats": {
+    "plus_tried": 0,
+    "plus_ok": 0,
+    "plus_rank22": 0
+   },
+   "instance": "hks5269",
+   "start_support": 148,
+   "target": 141,
+   "passed": true,
+   "out": {
+    "steps": 14441,
+    "resets": 7323
+   }
+  },
+  {
+   "tag": "T36.c2_control_1",
+   "best_support": 141,
+   "best_time_s": 5.490442752838135,
+   "n_le138": 0,
+   "n_reductions": 0,
+   "n_distinct139": 0,
+   "wall_s": 15.0,
+   "cpu_s": 10.0,
+   "steps": 17865,
+   "trace": [
+    [
+     0.0,
+     147
+    ],
+    [
+     0.0,
+     146
+    ],
+    [
+     1.5,
+     145
+    ],
+    [
+     3.5,
+     144
+    ],
+    [
+     4.4,
+     143
+    ],
+    [
+     5.5,
+     141
+    ]
+   ],
+   "plus_stats": {
+    "plus_tried": 0,
+    "plus_ok": 0,
+    "plus_rank22": 0
+   },
+   "instance": "hks10204",
+   "start_support": 147,
+   "target": 141,
+   "passed": true,
+   "out": {
+    "steps": 17865,
+    "resets": 9177
+   }
+  },
+  {
+   "tag": "T36.c2_control_2",
+   "best_support": 141,
+   "best_time_s": 10.299165725708008,
+   "n_le138": 0,
+   "n_reductions": 0,
+   "n_distinct139": 0,
+   "wall_s": 15.0,
+   "cpu_s": 7.7,
+   "steps": 13653,
+   "trace": [
+    [
+     0.0,
+     149
+    ],
+    [
+     0.0,
+     148
+    ],
+    [
+     0.3,
+     147
+    ],
+    [
+     0.7,
+     146
+    ],
+    [
+     1.0,
+     143
+    ],
+    [
+     2.6,
+     142
+    ],
+    [
+     10.3,
+     141
+    ]
+   ],
+   "plus_stats": {
+    "plus_tried": 0,
+    "plus_ok": 0,
+    "plus_rank22": 0
+   },
+   "instance": "hks395",
+   "start_support": 149,
+   "target": 141,
+   "passed": true,
+   "out": {
+    "steps": 13653,
+    "resets": 6873
+   }
+  },
+  {
+   "tag": "T36.c2_control_3",
+   "best_support": 142,
+   "best_time_s": 0.657412052154541,
+   "n_le138": 0,
+   "n_reductions": 0,
+   "n_distinct139": 0,
+   "wall_s": 15.0,
+   "cpu_s": 7.8,
+   "steps": 20444,
+   "trace": [
+    [
+     0.0,
+     150
+    ],
+    [
+     0.1,
+     146
+    ],
+    [
+     0.4,
+     145
+    ],
+    [
+     0.4,
+     144
+    ],
+    [
+     0.5,
+     143
+    ],
+    [
+     0.7,
+     142
+    ]
+   ],
+   "plus_stats": {
+    "plus_tried": 0,
+    "plus_ok": 0,
+    "plus_rank22": 0
+   },
+   "instance": "hks14213",
+   "start_support": 150,
+   "target": 142,
+   "passed": true,
+   "out": {
+    "steps": 20444,
+    "resets": 2145
+   }
+  }
+ ],
+ "n_passed": 4,
+ "n_instances": 4,
+ "control_passed": true,
+ "wall_budget_s": 60.0,
+ "cpu_s": 34.8,
+ "saved": [],
+ "engine": {
+  "ring": "F",
+  "cmax": 2,
+  "tset": [
+   1,
+   -1
+  ],
+  "p": 5,
+  "pplus": 0.0,
+  "plus_k": 60,
+  "plus_w": 12,
+  "lcap": 4096,
+  "ps_timeout": 60,
+  "max_ps": 5
+ },
+ "consts": {
+  "TAU": 2.0,
+  "WMAX": 20
+ }
+}

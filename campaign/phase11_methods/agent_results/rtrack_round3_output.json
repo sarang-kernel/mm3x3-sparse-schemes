@@ -1,0 +1,43 @@
+{
+ "frame_id": "2757d924-765f-4d69-a483-8720278a3346",
+ "name": "R-allowed",
+ "round": 3,
+ "status": "completed",
+ "structured_output": {
+  "ways": [
+   {
+    "way_id": "R17",
+    "algorithm": "exact decision of the admissible rank-21 patterns of R14 (k=4, budget 137): integer certificates over the binomial row lattice and Groebner bases over QQ with a Rabinowitsch variable on the torus-reduced moduli system (T09.c4 method, adapted)",
+    "principle": "Term monomials whose exponents lie in the integer row lattice of the binomial cells are constants +-1 on every solution over any field; a multi-term cell reducing to +-1 = 0 or +-1*monomial = 0 refutes the pattern in every characteristic; independently, with a saturated lattice, a Groebner basis {1} refutes it over C.",
+    "results": 0,
+    "new_classes": 0,
+    "best_support": null,
+    "schemes": [],
+    "j_values": [],
+    "notes": "Control passed (R pattern: no certificate, basis not {1}; R minus one coefficient: certificate). All four admissible patterns refuted over every field: freed {3,8,11,16} (support 137, 21 products): 20 of 24 multi-term cells give a contradiction; {3,8,16,20} (137): 21 of 25; {3,8,16,22} (135): 24 of 26; {8,16,20,22} (137, found by the R14 continuation): 23 of 27; all D = +-1. For the first three the binomial lattices are saturated (torus dim 63/65/65, moduli 15/17/17) and Groebner over QQ gives {1} on 2 constant cells. Certificates in track2/logs/R17_<n>_certificate.json."
+   },
+   {
+    "way_id": "R14",
+    "algorithm": "continuation of the registered R14 run: CDCL SAT (CaDiCaL) admissibility, k=4, budget 137, representatives 2936..4464, SAT cases decided at once by the R17 certificate",
+    "principle": "Same registered run and code as R14 (lexicographic symmetry breaking, totalizer budget), finishing the representatives left at the round-2 wall budget.",
+    "results": 0,
+    "new_classes": 0,
+    "best_support": null,
+    "schemes": [],
+    "j_values": [],
+    "notes": "1529 representatives: 1528 UNSAT, 1 SAT (freed {8,16,20,22}) refuted by R17. With round 2 all 4465 representatives of the 8855 four-subsets (up to the order-2 automorphism of R's pattern) are decided: 4461 UNSAT and 4 SAT, all 4 refuted. No scheme over any field with support <= 137 (rank <= 23, freed products may vanish) keeps the supports of any 19 of R's 23 products."
+   }
+  ],
+  "fragment_file": "C:\\Users\\saran\\Documents\\Development\\mm3x3-sparse-schemes\\campaign\\phase11_methods\\fragments\\track2.jsonl",
+  "code_dir": "C:\\Users\\saran\\Documents\\Development\\mm3x3-sparse-schemes\\campaign\\phase11_methods\\track2",
+  "total_new_classes": 0
+ },
+ "deviations": [
+  "The Groebner (Q-bar) test of R17 was run on the three registered patterns only; the fourth admissible pattern found by the R14 continuation was decided by the integer certificate alone (D = +-1, already a proof over every field)."
+ ],
+ "completion_bullets": [
+  "Refuted all four admissible rank-21 patterns over every field by integer certificates (R17)",
+  "Completed R14 k=4 budget 137 over all 4465 representatives",
+  "Established that no support<=137 scheme keeps the supports of any 19 of R's products"
+ ]
+}

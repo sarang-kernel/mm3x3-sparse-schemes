@@ -1,0 +1,527 @@
+{
+ "family": {
+  "new_members": 40,
+  "pq": 12,
+  "candidates": 115,
+  "all_ok": true,
+  "max_height": 13,
+  "total_classes": 62,
+  "sources": {
+   "phase9": 21,
+   "phase8": 1,
+   "phase10_family_more": 40
+  },
+  "distinct_j": 62
+ },
+ "modp": {
+  "description": "Support patterns of the 39 mod-p rank-23 schemes of support <= 138 in the Phase 8 inventory (22 mod 3, 16 mod 5, 1 mod 7), compared with R's pattern by canonical form under the 1,296 slot and basis-permutation maps (pattern_canon.canon_fast).",
+  "files": 39,
+  "distinct_patterns": 33,
+  "sizes": {
+   "138": 33
+  },
+  "r_pattern": 33,
+  "other": 0
+ },
+ "screen": {
+  "R_component_Z[1/2]_cap142": {
+   "states": 2546,
+   "errors": 0,
+   "support_min": 138,
+   "support_max": 142,
+   "moduli": {
+    "2": 5,
+    "3": 92,
+    "4": 300,
+    "5": 2149
+   },
+   "multi_cells": {
+    "4": 77,
+    "5": 2245,
+    "6": 130,
+    "7": 94
+   },
+   "with_same_support_pairs": 94,
+   "generic_proportional": 0,
+   "special_candidates": 94,
+   "merges": 0,
+   "merges_valid": 0,
+   "product_vanish_directions": 94,
+   "product_vanish_valid": 0,
+   "degeneration_directions": 2541,
+   "valid_limits": 92,
+   "valid_limit_support": {
+    "138": 44,
+    "139": 48
+   },
+   "subpattern_le_budget_states": 2375,
+   "subpattern_sizes": {
+    "138": 2375
+   },
+   "subpattern_stop": {
+    "infeasible": 2546
+   }
+  },
+  "R_component_Z[1/24]_cap141": {
+   "states": 872,
+   "errors": 0,
+   "support_min": 138,
+   "support_max": 141,
+   "moduli": {
+    "2": 5,
+    "3": 72,
+    "4": 795
+   },
+   "multi_cells": {
+    "4": 77,
+    "5": 576,
+    "6": 219
+   },
+   "with_same_support_pairs": 0,
+   "generic_proportional": 0,
+   "special_candidates": 0,
+   "merges": 0,
+   "merges_valid": 0,
+   "product_vanish_directions": 0,
+   "product_vanish_valid": 0,
+   "degeneration_directions": 867,
+   "valid_limits": 72,
+   "valid_limit_support": {
+    "138": 72
+   },
+   "subpattern_le_budget_states": 858,
+   "subpattern_sizes": {
+    "138": 858
+   },
+   "subpattern_stop": {
+    "infeasible": 872
+   }
+  },
+  "139_components_Z[1/2]_cap141": {
+   "states": 996,
+   "errors": 0,
+   "support_min": 139,
+   "support_max": 141,
+   "moduli": {
+    "3": 52,
+    "5": 944
+   },
+   "multi_cells": {
+    "0": 52,
+    "1": 944
+   },
+   "with_same_support_pairs": 0,
+   "generic_proportional": 0,
+   "special_candidates": 0,
+   "merges": 0,
+   "merges_valid": 0,
+   "product_vanish_directions": 0,
+   "product_vanish_valid": 0,
+   "degeneration_directions": 944,
+   "valid_limits": 0,
+   "valid_limit_support": {},
+   "subpattern_le_budget_states": 0,
+   "subpattern_sizes": {},
+   "subpattern_stop": {
+    "infeasible": 996
+   }
+  },
+  "HKS_sparsest_4000": {
+   "states": 4000,
+   "errors": 0,
+   "support_min": 139,
+   "support_max": 155,
+   "moduli": {
+    "0": 1,
+    "1": 46,
+    "2": 272,
+    "3": 718,
+    "4": 1385,
+    "5": 992,
+    "6": 313,
+    "7": 173,
+    "8": 71,
+    "9": 24,
+    "10": 4,
+    "11": 1
+   },
+   "multi_cells": {
+    "0": 2501,
+    "1": 674,
+    "2": 371,
+    "3": 226,
+    "4": 141,
+    "5": 58,
+    "6": 16,
+    "7": 12,
+    "8": 1
+   },
+   "with_same_support_pairs": 2263,
+   "generic_proportional": 2957,
+   "special_candidates": 206,
+   "merges": 0,
+   "merges_valid": 0,
+   "product_vanish_directions": 0,
+   "product_vanish_valid": 0,
+   "degeneration_directions": 3696,
+   "valid_limits": 3055,
+   "valid_limit_support": {
+    "139": 2,
+    "140": 14,
+    "141": 84,
+    "142": 229,
+    "143": 294,
+    "144": 408,
+    "145": 411,
+    "146": 419,
+    "147": 384,
+    "148": 276,
+    "149": 286,
+    "150": 129,
+    "151": 90,
+    "152": 29
+   },
+   "subpattern_le_budget_states": 0,
+   "subpattern_sizes": {},
+   "subpattern_stop": {
+    "infeasible": 4000
+   }
+  },
+  "HKS_remaining": {
+   "states": 4822,
+   "errors": 0,
+   "support_min": 155,
+   "support_max": 163,
+   "moduli": {
+    "1": 7,
+    "2": 48,
+    "3": 303,
+    "4": 691,
+    "5": 1342,
+    "6": 1239,
+    "7": 683,
+    "8": 308,
+    "9": 147,
+    "10": 37,
+    "11": 14,
+    "12": 2,
+    "13": 1
+   },
+   "multi_cells": {
+    "0": 1621,
+    "1": 1291,
+    "2": 691,
+    "3": 480,
+    "4": 378,
+    "5": 199,
+    "6": 95,
+    "7": 36,
+    "8": 19,
+    "9": 11,
+    "11": 1
+   },
+   "with_same_support_pairs": 3669,
+   "generic_proportional": 6762,
+   "special_candidates": 372,
+   "merges": 0,
+   "merges_valid": 0,
+   "product_vanish_directions": 0,
+   "product_vanish_valid": 0,
+   "degeneration_directions": 4794,
+   "valid_limits": 3771,
+   "valid_limit_support": {
+    "141": 3,
+    "142": 18,
+    "143": 60,
+    "144": 139,
+    "145": 232,
+    "146": 268,
+    "147": 367,
+    "148": 465,
+    "149": 688,
+    "150": 407,
+    "151": 371,
+    "152": 266,
+    "153": 150,
+    "154": 138,
+    "155": 64,
+    "156": 62,
+    "157": 35,
+    "158": 22,
+    "159": 10,
+    "160": 5,
+    "161": 1
+   },
+   "subpattern_le_budget_states": 0,
+   "subpattern_sizes": {},
+   "subpattern_stop": {
+    "infeasible": 4822
+   }
+  }
+ },
+ "special_R": {
+  "candidates": 94,
+  "status": {
+   "infeasible": 94
+  },
+  "reasons": {
+   "no solution with all coordinates nonzero, over C, for any si": 94
+  },
+  "explored": 0,
+  "low_support": 0,
+  "low_valid": 0,
+  "low_new_pattern": 0
+ },
+ "special_HKS": {
+  "candidates": 206,
+  "status": {
+   "solved": 206
+  },
+  "reasons": {
+   "": 206
+  },
+  "explored": 25849,
+  "low_support": 0,
+  "low_valid": 0,
+  "low_new_pattern": 0
+ },
+ "descent": {
+  "schemes": 2000,
+  "errors": 0,
+  "final_min": 139,
+  "final_hist": {
+   "139": 13,
+   "140": 33,
+   "141": 92,
+   "142": 156,
+   "143": 177,
+   "144": 237,
+   "145": 246,
+   "146": 265,
+   "147": 203,
+   "148": 165,
+   "149": 181,
+   "150": 107,
+   "151": 63,
+   "152": 28,
+   "153": 17,
+   "154": 12,
+   "155": 5
+  },
+  "drop_hist": {
+   "0": 189,
+   "2": 124,
+   "3": 222,
+   "4": 227,
+   "5": 206,
+   "6": 262,
+   "7": 187,
+   "8": 185,
+   "9": 138,
+   "10": 143,
+   "11": 45,
+   "12": 46,
+   "13": 13,
+   "14": 12,
+   "16": 1
+  },
+  "all_valid": true,
+  "rank_reduced": 0
+ },
+ "descent2": {
+  "schemes": 193,
+  "errors": 0,
+  "final_min": 141,
+  "final_hist": {
+   "141": 1,
+   "142": 1,
+   "143": 3,
+   "144": 18,
+   "145": 39,
+   "146": 39,
+   "147": 35,
+   "148": 22,
+   "149": 20,
+   "150": 6,
+   "151": 7,
+   "152": 2
+  },
+  "special_flip_steps": 109,
+  "all_valid": true
+ },
+ "r_component_patterns": {
+  "description": "R's flip components (Z[1/2] cap 142, Z[1/24] cap 141): canonical patterns of the admissible sub-patterns of at most 138 coefficients and of the valid degeneration limits",
+  "distinct_subpatterns": 4,
+  "subpatterns_on_R_pattern": 4,
+  "distinct_limit_patterns": 3,
+  "limit_patterns": {
+   "support_138": "R pattern",
+   "support_139": "R neighbour [0, 1]"
+  },
+  "rank22_candidate_patterns": 5,
+  "rank22_status": {
+   "infeasible": 5
+  }
+ },
+ "support139_classes": {
+  "description": "support-139 schemes reached by descent or degeneration, by canonical pattern",
+  "count": 15,
+  "classes": {
+   "pattern shared by Smirnov, LaneA, C235e, ClassD": 15
+  }
+ },
+ "rebuild": {
+  "C235e_k2_b138": {
+   "subsets": 253,
+   "ilp": {
+    "infeasible": 253
+   },
+   "patterns": {},
+   "solved_valid": 0
+  },
+  "C235e_k2_rank22": {
+   "subsets": 253,
+   "ilp": {
+    "infeasible": 253
+   },
+   "patterns": {},
+   "solved_valid": 0
+  },
+  "C235e_k3_b138_sample": {
+   "subsets": 20,
+   "ilp": {
+    "infeasible": 20
+   },
+   "patterns": {},
+   "solved_valid": 0
+  },
+  "ClassD_k2_b138": {
+   "subsets": 253,
+   "ilp": {
+    "infeasible": 253
+   },
+   "patterns": {},
+   "solved_valid": 0
+  },
+  "ClassD_k2_rank22": {
+   "subsets": 253,
+   "ilp": {
+    "infeasible": 253
+   },
+   "patterns": {},
+   "solved_valid": 0
+  },
+  "ClassD_k3_b138_sample": {
+   "subsets": 20,
+   "ilp": {
+    "infeasible": 20
+   },
+   "patterns": {},
+   "solved_valid": 0
+  },
+  "LaneA_k2_b138": {
+   "subsets": 253,
+   "ilp": {
+    "infeasible": 253
+   },
+   "patterns": {},
+   "solved_valid": 0
+  },
+  "LaneA_k2_rank22": {
+   "subsets": 253,
+   "ilp": {
+    "infeasible": 253
+   },
+   "patterns": {},
+   "solved_valid": 0
+  },
+  "LaneA_k3_b138_sample": {
+   "subsets": 20,
+   "ilp": {
+    "infeasible": 20
+   },
+   "patterns": {},
+   "solved_valid": 0
+  },
+  "R_k2_rank22": {
+   "subsets": 253,
+   "ilp": {
+    "infeasible": 253
+   },
+   "patterns": {},
+   "solved_valid": 0
+  },
+  "Smirnov_k2_b138": {
+   "subsets": 253,
+   "ilp": {
+    "infeasible": 253
+   },
+   "patterns": {},
+   "solved_valid": 0
+  },
+  "Smirnov_k2_rank22": {
+   "subsets": 253,
+   "ilp": {
+    "infeasible": 253
+   },
+   "patterns": {},
+   "solved_valid": 0
+  },
+  "Smirnov_k3_b138_sample": {
+   "subsets": 20,
+   "ilp": {
+    "infeasible": 20
+   },
+   "patterns": {},
+   "solved_valid": 0
+  }
+ },
+ "rank_deficiency": {
+  "rank_deficiency_62": {
+   "schemes": 62,
+   "K2": {
+    "subsets": 15686,
+    "float_pass": 0,
+    "exact_pass": 0,
+    "core": {}
+   },
+   "K3": {
+    "subsets": 109802,
+    "float_pass": 0,
+    "exact_pass": 0,
+    "core": {}
+   },
+   "K4": {
+    "subsets": 549010,
+    "float_pass": 248,
+    "exact_pass": 248,
+    "core": {
+     "rank >= K": 248
+    }
+   },
+   "K5": {
+    "subsets": 2086238,
+    "float_pass": 9114,
+    "exact_pass": 9114,
+    "core": {
+     "rank >= K": 9114
+    }
+   }
+  },
+  "rank_deficiency_HKS4000": {
+   "schemes": 4000,
+   "K2": {
+    "subsets": 1012000,
+    "float_pass": 0,
+    "exact_pass": 0,
+    "core": {}
+   },
+   "K3": {
+    "subsets": 7084000,
+    "float_pass": 0,
+    "exact_pass": 0,
+    "core": {}
+   }
+  }
+ }
+}

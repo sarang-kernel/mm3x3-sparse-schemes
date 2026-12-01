@@ -1,0 +1,24 @@
+{
+ "method_id": "T02.c1",
+ "wall": 600.2,
+ "cpu_seconds": 279.5,
+ "best_support": 142,
+ "best_rank": 23,
+ "schemes": [],
+ "stats": {
+  "directions": 655,
+  "valid_limits": 506,
+  "schemes_read": 667,
+  "lowest_valid_limit": 142
+ },
+ "positive_control": {
+  "passed": true,
+  "what": "HKS_p0:5 (support 143): the max-count LP direction gives an exactly valid limit of support 139 (a support-139 scheme recovered from a support-raised one)",
+  "seconds": 3.3,
+  "run": "control run once per parent on 2026-11-04 with this code (shared by its configurations)"
+ },
+ "result": {
+  "complete": false
+ },
+ "config": "max-count degeneration LP with exact limits on the 8,554 unscreened collection schemes"
+}

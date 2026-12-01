@@ -1,0 +1,82 @@
+{
+ "tag": "T38_control",
+ "best_support": 140,
+ "best_time_s": 0.3669726848602295,
+ "n_le138": 0,
+ "n_reductions": 0,
+ "n_distinct139": 0,
+ "wall_s": 120.0,
+ "cpu_s": 84.1,
+ "steps": 293726,
+ "trace": [
+  [
+   0.1,
+   160
+  ],
+  [
+   0.1,
+   158
+  ],
+  [
+   0.1,
+   154
+  ],
+  [
+   0.1,
+   150
+  ],
+  [
+   0.1,
+   149
+  ],
+  [
+   0.1,
+   148
+  ],
+  [
+   0.1,
+   147
+  ],
+  [
+   0.1,
+   146
+  ],
+  [
+   0.1,
+   145
+  ],
+  [
+   0.1,
+   144
+  ],
+  [
+   0.4,
+   143
+  ],
+  [
+   0.4,
+   140
+  ]
+ ],
+ "control_class": "classD139",
+ "control_start_support": 160,
+ "control_K": 200,
+ "accepted": 196630,
+ "final_beta": 0.05,
+ "best": 140,
+ "method": "T38",
+ "phase": "control",
+ "wall_budget_s": 120.0,
+ "seed": 307,
+ "params": {
+  "gamma": 0.5,
+  "f_target": 0.35,
+  "adapt": 500,
+  "per_start_s": 120,
+  "cmax": 2
+ },
+ "best_valid_int": true,
+ "saved": [],
+ "control_passed": false,
+ "cpu_s_total": 84.2
+}

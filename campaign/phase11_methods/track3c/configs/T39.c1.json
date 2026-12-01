@@ -1,0 +1,41 @@
+{
+ "id": "T39.c1",
+ "parent": "T39",
+ "script": "t39_gls.py",
+ "core": "gls",
+ "consts": {
+  "A": 0.4
+ },
+ "engine": {
+  "ring": "Z",
+  "cmax": 3,
+  "tset": [
+   1,
+   -1,
+   2,
+   -2
+  ],
+  "pplus": 0.0
+ },
+ "control": {
+  "instances": "control_set",
+  "wall": 60,
+  "need": 2
+ },
+ "scored": {
+  "mode": "sequential",
+  "starts": [
+   {
+    "hks_range": [
+     140,
+     145
+    ],
+    "n": 6,
+    "order": "random"
+   }
+  ],
+  "per_start_s": 45,
+  "wall": 180
+ },
+ "seed": 7170
+}

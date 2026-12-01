@@ -1,0 +1,235 @@
+{
+ "config_id": "T38.c2",
+ "phase": "control",
+ "seed": 8150,
+ "instances": [
+  {
+   "tag": "T38.c2_control_0",
+   "best_support": 141,
+   "best_time_s": 11.072313785552979,
+   "n_le138": 0,
+   "n_reductions": 0,
+   "n_distinct139": 0,
+   "wall_s": 15.0,
+   "cpu_s": 10.0,
+   "steps": 31067,
+   "trace": [
+    [
+     0.0,
+     148
+    ],
+    [
+     7.1,
+     147
+    ],
+    [
+     11.0,
+     146
+    ],
+    [
+     11.0,
+     144
+    ],
+    [
+     11.1,
+     141
+    ]
+   ],
+   "plus_stats": {
+    "plus_tried": 0,
+    "plus_ok": 0,
+    "plus_rank22": 0
+   },
+   "instance": "hks5269",
+   "start_support": 148,
+   "target": 141,
+   "passed": true,
+   "out": {
+    "steps": 31067,
+    "accepted": 10107,
+    "final_beta": 200.0,
+    "best": 141,
+    "restarts": 0,
+    "beta_trace": []
+   }
+  },
+  {
+   "tag": "T38.c2_control_1",
+   "best_support": 141,
+   "best_time_s": 7.368642568588257,
+   "n_le138": 0,
+   "n_reductions": 0,
+   "n_distinct139": 0,
+   "wall_s": 15.0,
+   "cpu_s": 11.0,
+   "steps": 35645,
+   "trace": [
+    [
+     0.0,
+     147
+    ],
+    [
+     7.2,
+     146
+    ],
+    [
+     7.2,
+     144
+    ],
+    [
+     7.4,
+     141
+    ]
+   ],
+   "plus_stats": {
+    "plus_tried": 0,
+    "plus_ok": 0,
+    "plus_rank22": 0
+   },
+   "instance": "hks10204",
+   "start_support": 147,
+   "target": 141,
+   "passed": true,
+   "out": {
+    "steps": 35645,
+    "accepted": 8266,
+    "final_beta": 200.0,
+    "best": 141,
+    "restarts": 0,
+    "beta_trace": []
+   }
+  },
+  {
+   "tag": "T38.c2_control_2",
+   "best_support": 141,
+   "best_time_s": 7.975883722305298,
+   "n_le138": 0,
+   "n_reductions": 0,
+   "n_distinct139": 0,
+   "wall_s": 15.0,
+   "cpu_s": 11.1,
+   "steps": 36055,
+   "trace": [
+    [
+     0.0,
+     149
+    ],
+    [
+     2.7,
+     148
+    ],
+    [
+     7.8,
+     145
+    ],
+    [
+     7.8,
+     144
+    ],
+    [
+     8.0,
+     141
+    ]
+   ],
+   "plus_stats": {
+    "plus_tried": 0,
+    "plus_ok": 0,
+    "plus_rank22": 0
+   },
+   "instance": "hks395",
+   "start_support": 149,
+   "target": 141,
+   "passed": true,
+   "out": {
+    "steps": 36055,
+    "accepted": 9038,
+    "final_beta": 200.0,
+    "best": 141,
+    "restarts": 0,
+    "beta_trace": []
+   }
+  },
+  {
+   "tag": "T38.c2_control_3",
+   "best_support": 150,
+   "best_time_s": 0.008056402206420898,
+   "n_le138": 0,
+   "n_reductions": 0,
+   "n_distinct139": 0,
+   "wall_s": 15.0,
+   "cpu_s": 9.9,
+   "steps": 29125,
+   "trace": [
+    [
+     0.0,
+     150
+    ]
+   ],
+   "plus_stats": {
+    "plus_tried": 0,
+    "plus_ok": 0,
+    "plus_rank22": 0
+   },
+   "instance": "hks14213",
+   "start_support": 150,
+   "target": 142,
+   "passed": false,
+   "out": {
+    "steps": 29125,
+    "accepted": 14640,
+    "final_beta": 200.0,
+    "best": 150,
+    "restarts": 0,
+    "beta_trace": []
+   }
+  }
+ ],
+ "n_passed": 3,
+ "n_instances": 4,
+ "control_passed": true,
+ "wall_budget_s": 60.0,
+ "cpu_s": 43.0,
+ "saved": [],
+ "engine": {
+  "ring": "Q",
+  "cmax": 3,
+  "tset": [
+   [
+    1,
+    1
+   ],
+   [
+    1,
+    -1
+   ],
+   [
+    1,
+    2
+   ],
+   [
+    1,
+    -2
+   ],
+   [
+    2,
+    1
+   ],
+   [
+    2,
+    -1
+   ]
+  ],
+  "p": 3,
+  "pplus": 0.0,
+  "plus_k": 60,
+  "plus_w": 12,
+  "lcap": 4096
+ },
+ "consts": {
+  "FEEDBACK": "corrected",
+  "ANCHOR": 137,
+  "GAMMA": 0.3,
+  "FT": 0.6,
+  "BETA0": 2.0
+ }
+}

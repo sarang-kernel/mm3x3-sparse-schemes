@@ -1,0 +1,84 @@
+[
+ {
+  "type": "experiment",
+  "phase": "lean",
+  "family": "verification",
+  "status": "success",
+  "title": "Lean 4 re-verification of the study: kernel certificates, flip-graph BFS, F3 orbit scans, Jacobian, equivalence tests, LRAT",
+  "summary": "Lean 4.35.0 (core only) codebase re-checks the study. Kernel (decide +kernel): 70 of 70 schemes valid with rank/support, mod-p images, gauge copies, A~B witness, provenance of Smirnov; no sorry, no native_decide; axioms propext/Classical.choice/Quot.sound. Compiled re-implementations: BFS 93 of 93 runs agree with bfsp.c in all six fields; F3 orbit scans 5 of 5 agree; Jacobian ranks agree for R, A, B, Smirnov; transcription 70 files 0 mismatches. LRAT (Lean's verified checker, CaDiCaL proofs, original gf3lns_sb encoder): sample 56 of 56 certified (48 UNSAT, 8 SAT controls), 3 negative controls rejected. nanoda (independent Rust kernel) accepted 10 of 10 main theorems; leanchecker replay ok in 1073 s.",
+  "lesson": "A second implementation in Lean found two errors that the original tests missed (A~B and the Smirnov JSON label); re-verify every pairwise claim with the full symmetry group.",
+  "paths": [
+   "Documents/mm3x3-sweeps/lean/mm3x3_lean_verification/results/summary.json",
+   "Documents/mm3x3-sweeps/lean/mm3x3_lean_verification/results/bfs_compare.json",
+   "Documents/mm3x3-sweeps/lean/mm3x3_lean_verification/results/f3orbit_compare.json",
+   "Documents/mm3x3-sweeps/lean/mm3x3_lean_verification/results/second_kernel.json",
+   "Documents/mm3x3-sweeps/lean/mm3x3_lean_verification/VERIFICATION_REPORT.md"
+  ]
+ },
+ {
+  "type": "failure",
+  "phase": "8",
+  "family": "gauge_symmetry",
+  "status": "wrong_claim_corrected",
+  "title": "Variants A and B of the 138 are ONE scheme under the tensor symmetry group (three exact 138 files, two classes)",
+  "summary": "B = diag gauge after permutation matrices after slot map tr.cyc2 applied to A: perms X [0, 2, 1], Y [2, 1, 0], Z [0, 2, 1]; X=diag(1/8, 1/8, 1/8), Y=diag(1/8, 1/8, 1/32), Z=diag(1/4, 1/16, 1). Kernel theorem Mm3x3.Equivalence.A_equiv_B; R fixed by the same symmetry (R_fixed_by_same_symmetry). Monomial search over 1296 slot/permutation combos: R>A 0, R>B 0, A>B 1 solvable. Paper Sections 12.2.1 and 14 ('three pairwise inequivalent 138s') are wrong.",
+  "cause": "Phase 8 ran the slot-map monomial test only between R and each variant; A vs B was tested only with the identity slot map (GL conditions under the mod-3 correspondence).",
+  "lesson": "Run every equivalence test on every pair of candidates, with all six slot maps, before counting classes.",
+  "do_not_repeat": true,
+  "paths": [
+   "Documents/mm3x3-sweeps/lean/mm3x3_lean_verification/results/monomial.jsonl",
+   "Documents/mm3x3-sweeps/lean/mm3x3_lean_verification/results/witness_A_to_B.json",
+   "Documents/mm3x3-sweeps/lean/mm3x3_lean_verification/Mm3x3Verify/Equivalence.lean"
+  ]
+ },
+ {
+  "type": "failure",
+  "phase": "inherited",
+  "family": "provenance",
+  "status": "wrong_claim_corrected",
+  "title": "smirnov139_solution.json (handover label 'Smirnov 2013') is Lane A's 139, not Smirnov's; smirnov.txt is Smirnov's published scheme",
+  "summary": "Kernel theorems: Relations.smirnov_json_is_laneA (JSON = laneA_139.txt = ours139.txt as product sets), Provenance.benson_is_smirnov_txt (Benson-Ballard fast-matmul codegen/algorithms/smirnov333-23-139, commit 132358be, equals smirnov.txt), benson_ne_smirnov_json. gl3equiv.py over all six role maps found no GL3(F3)^3 relation between the JSON and smirnov.txt. The four 139 classes and their names stand; the paper Section 3.1.2 and the unsubmitted package mm3x3-submission-139-smirnov carry the wrong label.",
+  "cause": "Reference-file label taken from the handover without comparison with an independent published copy.",
+  "lesson": "Check every reference scheme against an independent third-party copy before using its name.",
+  "do_not_repeat": true,
+  "paths": [
+   "Documents/mm3x3-sweeps/lean/mm3x3_lean_verification/results/provenance.jsonl",
+   "Documents/mm3x3-sweeps/lean/mm3x3_lean_verification/Mm3x3Verify/Provenance.lean",
+   "Documents/mm3x3-sweeps/lean/mm3x3_lean_verification/Mm3x3Verify/Relations.lean"
+  ]
+ },
+ {
+  "type": "fact",
+  "phase": "8",
+  "family": "gauge_symmetry",
+  "status": "info",
+  "title": "GL linear conditions: Phase 8 used rank-one factors only; full subspace conditions give dims 0,0,0 for R/A/B pairs",
+  "summary": "Lean glcond: full conditions R>A [0, 0, 0], R>B [0, 0, 0], A>B [0, 0, 0]; rank-one-only reproduces Phase 8 (1,0,1) exactly; controls R>G_maxsat_m4 and R>G_rc2_m4 give (1,1,1). Both versions have dim Y = 0, so the Phase 8 conclusion for the identity slot map stands; the test cannot see equivalences that use another slot map.",
+  "paths": [
+   "Documents/mm3x3-sweeps/lean/mm3x3_lean_verification/results/glcond.jsonl"
+  ]
+ },
+ {
+  "type": "tool",
+  "phase": "lean",
+  "family": "verification",
+  "status": "info",
+  "title": "Lean re-verification codebase and drivers (mm3x3_lean_verification)",
+  "summary": "Project at Documents/mm3x3-sweeps/lean/mm3x3_lean_verification (lean-toolchain v4.35.0). lake build checks all kernel theorems (Certificates ~8 min). Executable .lake/build/bin/mm3x3verify: transcription, schemes, provenance, bfs NAME P CAP, f3orbit NAME THR TASKS, f3check, jacobian, monomial A B, glcond A B, lrat CNF PROOF. Drivers: tools/run_all.py (all checks, cached long stages), run_bfs.py, run_f3orbit.py, make_cnf.py (original gf3lns_sb encoder, Solver replaced by recorder), run_lrat.py (sample | all-R138, resumable, deletes CNF/proofs, records SHA-256), second_kernel.py (nanoda + leanchecker), build_report.py, package.py.",
+  "paths": [
+   "Documents/mm3x3-sweeps/lean/mm3x3_lean_verification/README.md"
+  ]
+ },
+ {
+  "type": "open_question",
+  "phase": "lean",
+  "family": "sat",
+  "status": "info",
+  "title": "Full LRAT certification of all 8,855 four-product rebuilds of the 138 at budget 137 (in progress)",
+  "summary": "tools/run_lrat.py all-R138 7 running; at KB update 460 processed, 460 certified UNSAT, 0 failures. Resume by rerunning the same command; results in results/lrat_all-R138.jsonl.",
+  "retry_only_if": "the sweep was interrupted (rerun resumes)",
+  "paths": [
+   "Documents/mm3x3-sweeps/lean/mm3x3_lean_verification/results/lrat_all-R138.jsonl"
+  ]
+ }
+]

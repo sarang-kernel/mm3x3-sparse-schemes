@@ -1,0 +1,10 @@
+{"event": "control_setup", "seed": 121, "deleted": [[3, 10], [9, 7], [16, 13]], "added": [[15, 7], [22, 11], [4, 9]], "t": 0.2}
+{"event": "sub", "label": "ctl_smirnov_pert", "it": 1, "support": 139, "dist": 6, "status": "solved", "info": {"reason": null, "multi": 0, "moduli": null, "seconds": 0.0}, "t": 68.88}
+{"event": "solved", "label": "ctl_smirnov_pert", "support": 139, "rank": 23, "saved": "C:\\Users\\saran\\Documents\\Development\\mm3x3-sparse-schemes\\campaign\\phase11_methods\\track3b\\out\\controls\\T12.c1_ctrl_1.json", "verify": true, "t": 72.96}
+{"event": "control_end", "cpu": 58.8, "label": "ctl_smirnov_pert", "status": "found", "iterations": 1, "core_cuts": 0, "nogoods": 1, "undecided": 0, "found": [[139, 23]], "seconds": 72.8, "passed": true, "t": 73.26}
+{"event": "setup", "centres": ["smirnov139", "laneA139", "c235e139", "classD139"], "share": 276.7, "budget": 137, "radius": 6, "centre_supports": {"smirnov139": 139, "laneA139": 139, "c235e139": 139, "classD139": 139}, "t": 73.27}
+{"event": "centre_end", "label": "smirnov139", "status": "master_unknown_time", "iterations": 1, "core_cuts": 0, "nogoods": 0, "undecided": 0, "found": [], "seconds": 283.7, "t": 356.98}
+{"event": "centre_end", "label": "laneA139", "status": "master_unknown_time", "iterations": 1, "core_cuts": 0, "nogoods": 0, "undecided": 0, "found": [], "seconds": 283.2, "t": 640.22}
+{"event": "centre_end", "label": "c235e139", "status": "master_unknown_time", "iterations": 1, "core_cuts": 0, "nogoods": 0, "undecided": 0, "found": [], "seconds": 282.5, "t": 922.77}
+{"event": "centre_end", "label": "classD139", "status": "master_infeasible", "iterations": 1, "core_cuts": 0, "nogoods": 0, "undecided": 0, "found": [], "seconds": 204.0, "t": 1126.84}
+{"event": "end", "cpu": 1010.7, "centres": 4, "statuses": {"master_infeasible": 1, "master_unknown_time": 3}, "found": 0, "t": 1126.84}

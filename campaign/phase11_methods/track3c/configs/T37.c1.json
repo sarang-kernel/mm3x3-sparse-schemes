@@ -1,0 +1,40 @@
+{
+ "id": "T37.c1",
+ "parent": "T37",
+ "script": "t37_demon.py",
+ "core": "demon",
+ "consts": {
+  "DHI": 16,
+  "CYC": 10000
+ },
+ "engine": {
+  "ring": "Z",
+  "cmax": 3,
+  "tset": [
+   1,
+   -1
+  ],
+  "pplus": 0.0
+ },
+ "control": {
+  "instances": "control_set",
+  "wall": 60,
+  "need": 2
+ },
+ "scored": {
+  "mode": "sequential",
+  "starts": [
+   {
+    "hks_range": [
+     140,
+     145
+    ],
+    "n": 8,
+    "order": "support"
+   }
+  ],
+  "per_start_s": 30,
+  "wall": 180
+ },
+ "seed": 7120
+}

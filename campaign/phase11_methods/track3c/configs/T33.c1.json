@@ -1,0 +1,59 @@
+{
+ "id": "T33.c1",
+ "parent": "T33",
+ "script": "t33_grasp.py",
+ "core": "grasp",
+ "consts": {
+  "LC": 60,
+  "PL": 1500
+ },
+ "engine": {
+  "ring": "Z",
+  "cmax": 4,
+  "tset": [
+   1,
+   -1,
+   2,
+   -2
+  ],
+  "pplus": 0.0
+ },
+ "control": {
+  "instances": "control_set",
+  "wall": 60,
+  "need": 2
+ },
+ "scored": {
+  "mode": "pool",
+  "starts": [
+   {
+    "hks_range": [
+     146,
+     170
+    ],
+    "n": null,
+    "order": "random"
+   },
+   {
+    "file": "hks142_C01"
+   },
+   {
+    "file": "hks142_nonperfect"
+   },
+   {
+    "file": "bilr_addtlthree"
+   },
+   {
+    "file": "bilr_twofix"
+   },
+   {
+    "file": "bilr_addtlone"
+   },
+   {
+    "file": "bilr_addtltwo"
+   }
+  ],
+  "wall": 180
+ },
+ "seed": 7040
+}

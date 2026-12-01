@@ -1,0 +1,77 @@
+{
+ "id": "T38.c2",
+ "parent": "T38",
+ "script": "track3c/t38x.py",
+ "core": "stun",
+ "consts": {
+  "FEEDBACK": "corrected",
+  "ANCHOR": 137,
+  "GAMMA": 0.3,
+  "FT": 0.6,
+  "BETA0": 2.0
+ },
+ "engine": {
+  "ring": "Q",
+  "cmax": 3,
+  "tset": [
+   [
+    1,
+    1
+   ],
+   [
+    1,
+    -1
+   ],
+   [
+    1,
+    2
+   ],
+   [
+    1,
+    -2
+   ],
+   [
+    2,
+    1
+   ],
+   [
+    2,
+    -1
+   ]
+  ],
+  "pplus": 0.0
+ },
+ "control": {
+  "instances": "control_set",
+  "wall": 60,
+  "need": 2
+ },
+ "scored": {
+  "mode": "sequential",
+  "starts": [
+   {
+    "file": "smirnov139"
+   },
+   {
+    "file": "laneA139"
+   },
+   {
+    "file": "c235e139"
+   },
+   {
+    "file": "classD139"
+   },
+   {
+    "hks_range": [
+     139,
+     142
+    ],
+    "n": 4,
+    "order": "random"
+   }
+  ],
+  "per_start_s": 60,
+  "wall": 240
+ },
+ "seed": 7150
+}

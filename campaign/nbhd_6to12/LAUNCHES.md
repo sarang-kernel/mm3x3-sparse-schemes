@@ -1,0 +1,3 @@
+- launch 1: 2026-10-09 23:33 local, sweep_nbhd.py 24 6
+- launch 1 result: stopped, gate C TIMEOUT (12-product control)
+- launch 2: 2026-10-10 03:18 local, sweep_nbhd_l2.py 12 6, sizes 6-7 only (amendment 1)

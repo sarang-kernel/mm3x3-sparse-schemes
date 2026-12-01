@@ -1,0 +1,68 @@
+{
+ "id": "T35.c2",
+ "parent": "T35",
+ "script": "t35_wanglandau.py",
+ "core": "wl",
+ "consts": {
+  "W": 16
+ },
+ "engine": {
+  "ring": "Q",
+  "cmax": 3,
+  "tset": [
+   [
+    1,
+    1
+   ],
+   [
+    1,
+    -1
+   ],
+   [
+    1,
+    2
+   ],
+   [
+    1,
+    -2
+   ],
+   [
+    2,
+    1
+   ],
+   [
+    2,
+    -1
+   ]
+  ],
+  "pplus": 0.02,
+  "plus_k": 60,
+  "plus_w": 12,
+  "plus_enum": 1
+ },
+ "control": {
+  "instances": "control_set",
+  "wall": 60,
+  "need": 2
+ },
+ "scored": {
+  "mode": "sequential",
+  "starts": [
+   {
+    "file": "smirnov139"
+   },
+   {
+    "file": "laneA139"
+   },
+   {
+    "file": "c235e139"
+   },
+   {
+    "file": "classD139"
+   }
+  ],
+  "per_start_s": 45,
+  "wall": 180
+ },
+ "seed": 7090
+}

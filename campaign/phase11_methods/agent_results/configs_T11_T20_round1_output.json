@@ -1,0 +1,229 @@
+{
+ "frame_id": "50b49645-3aab-4b4d-90e6-c89d794d4eaa",
+ "name": "Configs T11-T20",
+ "round": 1,
+ "status": "completed",
+ "structured_output": {
+  "submethods": [
+   {
+    "submethod_id": "T11.c1",
+    "parent": "T11",
+    "config": "local instead of global: the parent's encoder in fixed mode (16 products of a 139 class as unit clauses, 7 freed products with arbitrary patterns and signs, possibly empty) at budget 137, looped over random 7-subsets of the four 139 classes in turn; CaDiCaL 1.5.3 in conflict slices of 50,000, 150 s cap per instance; each instance covers 7 of the parent control's 6-product neighbourhoods",
+    "outcome": "timeout",
+    "best_support": null,
+    "best_rank": null,
+    "cpu_seconds": 991.2,
+    "schemes": [],
+    "notes": "control passed: Budget 137, random 7-subsets (seed 111): 7 instances; 1 decided UNSAT (laneA139 freed [0, 6, 7, 10, 13, 16, 18], 104.8 s: no valid +-1 binomial scheme agreeing with laneA139 on the other 16 products has support <= 137), 6 OPEN at the 150 s cap (smirnov139 x2, laneA139, c235e139 x2, classD139). Coverage: 1 decided 7-subset (7 six-product neighbourhoods) of 4 x 245,157; sampled and mostly undecided."
+   },
+   {
+    "submethod_id": "T11.c2",
+    "parent": "T11",
+    "config": "as T11.c1 but 6 freed products (the parent control's neighbourhood size, 17 fixed) at budget 137, 90 s cap per instance, 10-min wall; T11.c1's 7-product instances stayed open at 150 s",
+    "outcome": "infeasible",
+    "best_support": null,
+    "best_rank": null,
+    "cpu_seconds": 514.4,
+    "schemes": [],
+    "notes": "control passed: Budget 137, random 6-subsets (seed 113): 13 instances, all UNSAT (19.7-87.9 s each; smirnov139 4, laneA139 3, c235e139 3, classD139 3): for these subsets no valid +-1 binomial scheme agreeing with the class on the other 17 products has support <= 137 (rank <= 23, freed products may vanish). Coverage: 13 of 4 x 100,947 6-subsets (sampled); 'infeasible' refers to these instances only."
+   },
+   {
+    "submethod_id": "T12.c1",
+    "parent": "T12",
+    "config": "CP-SAT master (one worker) without the slice-1 per-call cap of 120 s: each centre's whole time share (about 270 s) goes to the master; centres = the four 139 classes (the seven parent centres left undecided were all support-139; the three hks 139s follow in T12.c2); budget 137, radius 6",
+    "outcome": "timeout",
+    "best_support": null,
+    "best_rank": null,
+    "cpu_seconds": 1012.9,
+    "schemes": [],
+    "notes": "control passed: Master without the 120 s per-call cap, share 277 s per centre (parent: about 70 s effective). classD139: master INFEASIBLE in 204 s, i.e. no pattern within Hamming distance 6 of classD139's pattern meets the necessary cell conditions at support <= 137 (valid relaxation constraints only, no cut added: a statement for every field). smirnov139, laneA139, c235e139: master UNKNOWN at 283 s each (no proposal, no verdict). No subproblem reached, no cut generated. Coverage: 1 of 4 radius-6 neighbourhoods decided."
+   },
+   {
+    "submethod_id": "T12.c2",
+    "parent": "T12",
+    "config": "other centres: the three support-139 collection schemes hks3, hks1783, hks1784 (parent: master undecided in 60 s) and the collection schemes 16..39 in support order (not used as centres by the parent; supports 141-143), CP-SAT master without the 120 s cap, equal shares, radius 6, budget 137",
+    "outcome": "timeout",
+    "best_support": null,
+    "best_rank": null,
+    "cpu_seconds": 384.3,
+    "schemes": [],
+    "notes": "control passed: 27 centres, share 43.7 s, radius 6, budget 137, CP-SAT master without cap. Master INFEASIBLE for all 24 collection centres at support-order indices 16..39 (stored supports 142:2, 143:13, 144:9): no pattern within Hamming distance 6 of any of them meets the necessary cell conditions at support <= 137 (a statement for every field). hks3, hks1783, hks1784 (support 139): master UNKNOWN at 43.7 s, undecided as in the parent. Job ended after 460 s (the per-centre shares were not redistributed). With the parent and T12.c1: radius-6 neighbourhoods decided infeasible for classD139 and the collection indices 3..39 except none open; open: smirnov139, laneA139, c235e139, hks3, hks1783, hks1784."
+   },
+   {
+    "submethod_id": "T13.c1",
+    "parent": "T13",
+    "config": "small libraries that one CP-SAT worker can decide: control library = products of 20 random collection schemes + smirnov139 (about 470 products), budget 139 hard; scored = a sequence of libraries, each the 92 products of the four 139 classes plus the products of 16 consecutive collection schemes in support order (sparsest first), budget 137 hard, 150 s cap per library; no hint, no minimisation",
+    "outcome": "infeasible",
+    "best_support": null,
+    "best_rank": null,
+    "cpu_seconds": 966.6,
+    "schemes": [],
+    "notes": "control passed: 169 libraries, each = the 92 products of the four 139 classes + the products of 16 consecutive collection schemes in support order (indices 0..2,703, stored supports 139..153; 205-442 distinct products per library): every library INFEASIBLE at support <= 137 (1.2-22.9 s each). So no exact assembly of at most 23 products with scalars in {-2,-1,1,2} and support <= 137 exists inside any one of these libraries. Assemblies mixing products of different blocks, other scalars, and the collection beyond index 2,703 are not covered. Configuration that made the control pass: libraries of a few hundred products instead of 5,352-14,653."
+   },
+   {
+    "submethod_id": "T13.c2",
+    "parent": "T13",
+    "config": "as T13.c1 (control re-run with seed 134), but each library mixes 16 collection schemes drawn at random (seed 135) from the 2,704 sparsest (support <= 153) together with the four 139 classes' products, so assemblies across the consecutive blocks of T13.c1 are tested; budget 137 hard, 150 s cap per library",
+    "outcome": "infeasible",
+    "best_support": null,
+    "best_rank": null,
+    "cpu_seconds": 507.4,
+    "schemes": [],
+    "notes": "control passed: 70 libraries, each = the 92 products of the four 139 classes + the products of 16 collection schemes drawn at random (seed 135) from the 2,704 sparsest (support <= 153): all INFEASIBLE at support <= 137 (assemblies of <= 23 products, scalars in {-2,-1,1,2}). Wall shortened to 10 min by an amendment before the run. Coverage: 70 random 16-subsets of 2,704 schemes (sampled); assemblies across libraries not covered."
+   },
+   {
+    "submethod_id": "T14.c1",
+    "parent": "T14",
+    "config": "pairs not run by the parent: each 139 class with each of the other nine allowed starts (hks142_C01, hks142_nonperfect, laderman, six BILR schemes; 36 pairs), plus the parent's open pair laneA139 x hks4658 with a 240 s share; integer program (HiGHS) per-call cap replaced by the pair's remaining share; budget 137",
+    "outcome": "timeout",
+    "best_support": null,
+    "best_rank": null,
+    "cpu_seconds": 1040.5,
+    "schemes": [],
+    "notes": "control passed: 37 pairs at budget 137. The parent's open pair laneA139 x hks4658 is now decided: integer program INFEASIBLE in 46.8 s (no sub-pattern with <= 23 products and support <= 137 of the 45-product union meets the necessary cell conditions; a statement for every field). Of the 36 new pairs (139 class x other allowed start), 16 more are IP-infeasible: smirnov139_x_hks142_C01, smirnov139_x_hks142_nonperfect, smirnov139_x_bilr_addtlone, smirnov139_x_bilr_addtlthree, smirnov139_x_bilr_twofix, laneA139_x_hks142_nonperfect, laneA139_x_bilr_addtlone, laneA139_x_bilr_addtlthree, laneA139_x_bilr_twofix, c235e139_x_hks142_C01, c235e139_x_hks142_nonperfect, c235e139_x_bilr_addtlone, c235e139_x_bilr_addtlthree, c235e139_x_bilr_twofix, classD139_x_bilr_addtlthree, classD139_x_bilr_twofix; 20 hit their share of about 31-38 s (HiGHS status 1, no proposal): smirnov139_x_laderman, smirnov139_x_bilr_addtltwo, smirnov139_x_bilr_lad, smirnov139_x_bilr_zfzt, laneA139_x_hks142_C01, laneA139_x_laderman, laneA139_x_bilr_addtltwo, laneA139_x_bilr_lad, laneA139_x_bilr_zfzt, c235e139_x_laderman, c235e139_x_bilr_addtltwo, c235e139_x_bilr_lad, c235e139_x_bilr_zfzt, classD139_x_hks142_C01, classD139_x_hks142_nonperfect, classD139_x_laderman, classD139_x_bilr_addtlone, classD139_x_bilr_addtltwo, classD139_x_bilr_lad, classD139_x_bilr_zfzt. No sub-pattern reached the exact solver. 'infeasible' holds for 17 of 37 pairs; 20 open."
+   },
+   {
+    "submethod_id": "T15.c1",
+    "parent": "T15",
+    "config": "SAT master (CaDiCaL 1.9.5, conflict slices, blocking clauses) instead of the integer-program master, same Z3-invariant pattern space and necessary cell conditions, ties by variable identification, support bound on representatives (support of a Z3-invariant pattern is divisible by 3, so <= 137 means <= 135), lex order on orbit representatives and fixed products; streamliner: at most 4 nonzeros per factor (the parent's proposals were degenerate, up to 25 of 27 positions per product); exact pattern solver 40 s per pattern; orbit types m=7,f=2 / m=6,f=5 / m=5,f=8 with equal shares",
+    "outcome": "timeout",
+    "best_support": null,
+    "best_rank": null,
+    "cpu_seconds": 429.6,
+    "schemes": [],
+    "notes": "control passed: Scored (budget 137, i.e. 135 for Z3-invariant patterns; at most 4 nonzeros per factor): m=7,f=2: 16 patterns; m=6,f=5: 11; m=5,f=8: 13 (about 390 s each). Supports 120-135 (135:23, 132:4, 126:1, 123:11, 120:1), 17-21 used products. None was rejected by the F_2 sign system; all 40 are 'undecided' for the exact solver because of too many sign classes (2^16 to 2^43; the solver stops above its limit), so no verdict over Q. The 40 patterns are logged as undecided_pattern events and were handed to T18.c1. The SAT master removes the parent's control failure; the decision bottleneck moves to the sign classes. CPU 9.3 s (control) + 420.3 s (scored; the job got about a third of a core under the machine load)."
+   },
+   {
+    "submethod_id": "T15.c2",
+    "parent": "T15",
+    "config": "SAT master of T15.c1 WITHOUT the factor cap (the parent's full Z3-invariant pattern space), each proposed pattern decided over R by the single Boolean nlsat query of T18.c1 (60 s z3 cap; real-infeasible -> blocking clause; real-feasible -> exact rational solver, scheme saved if found) instead of the Groebner pattern solver, which left every T15/T15.c1 proposal undecided; orbit types m=7,f=2 / m=6,f=5 / m=5,f=8, equal shares, budget 137",
+    "outcome": "timeout",
+    "best_support": null,
+    "best_rank": null,
+    "cpu_seconds": 1001.1,
+    "schemes": [],
+    "notes": "control passed: No factor cap (the parent's full Z3-invariant pattern space), budget 137. m=7,f=2 (384 s): 50 patterns proposed (supports 126-135), all decided REAL-INFEASIBLE by the single Boolean nlsat query. m=6,f=5 (389 s): the first proposal (support 135, 117 moduli, 729 non-binomial cells, 2^117 sign classes) was not decided (z3 'unknown' after 387 s; the z3 timeout was not honoured promptly), so this type got no further proposal. m=5,f=8: 19 patterns (supports 84-96) decided real-infeasible before the job was killed at the 20-min wall (no type_end record). Total 69 patterns real-infeasible, 1 undecided, 0 real-feasible; each verdict covers one pattern (blocking clause), so the orbit types are not exhausted."
+   },
+   {
+    "submethod_id": "T16.c1",
+    "parent": "T16",
+    "config": "smaller instances: 4 freed products instead of 6 (19 fixed), lookahead depth 4 instead of 6, conflict budget 200,000 per cube; control at budget 139, scored loop at budget 137 over random 4-subsets of the four 139 classes in turn",
+    "outcome": "infeasible",
+    "best_support": null,
+    "best_rank": null,
+    "cpu_seconds": 855.4,
+    "schemes": [],
+    "notes": "control passed: 111 random 4-subsets of freed products (seed 161; 28/28/28/27 for smirnov139/laneA139/c235e139/classD139), budget 137: every instance decided UNSAT (all 14-16 cubes UNSAT, no cube at the conflict limit; 3-17 s per instance). So for these 111 subsets no mod-3 scheme agrees with the class on the other 19 products and has support <= 137, whatever the patterns of the 4 freed products (rank <= 23, freed products may vanish). Coverage: 111 of 4 x 8,855 = 35,420 4-subsets (0.31%, sampled); 'infeasible' refers to the sampled instances only. Configuration that made the control pass: 4 freed products and depth 4 instead of 6 and 6."
+   },
+   {
+    "submethod_id": "T16.c2",
+    "parent": "T16",
+    "config": "5 freed products (18 fixed), lookahead depth 5, conflict budget 300,000 per cube; control at budget 139 on three 5-subsets, scored loop at budget 137 over random 5-subsets of the four 139 classes in turn (each 5-subset covers five 4-subsets)",
+    "outcome": "infeasible",
+    "best_support": null,
+    "best_rank": null,
+    "cpu_seconds": 1012.4,
+    "schemes": [],
+    "notes": "control passed: Budget 137, random 5-subsets (seed 163): 5 instances decided UNSAT (smirnov139, laneA139, c235e139, classD139, smirnov139 in turn; 47-121 s each, no cube at its conflict limit); a sixth instance was cut by the 20-min wall (the loop checks the wall between instances, so the final 'end' record is missing; its verdict is unknown). Coverage: 5 of 4 x 33,649 5-subsets (sampled; each covers five 4-subsets). 'infeasible' refers to the 5 decided instances only."
+   },
+   {
+    "submethod_id": "T17.c1",
+    "parent": "T17",
+    "config": "exhaustive instead of sampled: all C(support,2) deletion pairs of the whole scheme (covers every 6-subset of freed products, 100,947 per class), all deletion triples inside the deletable positions (positions on no single-term target cell), each tested with the unchanged slice-1 necessary cell conditions and any admissible set passed to XL+FXL; plus a CP-SAT closure model asking for an admissible deletion set of any size >= support-137 (and >= 1)",
+    "outcome": "infeasible",
+    "best_support": null,
+    "best_rank": null,
+    "cpu_seconds": 406,
+    "schemes": [],
+    "notes": "control passed: Exhaustive, for nine starts (smirnov139, laneA139, c235e139, classD139, hks3, hks1783, hks1784, hks142_C01, hks142_nonperfect): all C(support,2) deletion pairs (9,591 per 139 scheme, 10,011 per 142 scheme) and all triples inside the deletable positions (58 per 139 scheme, 61/65 for the 142s) violate the necessary cell conditions; the CP-SAT closure model finds no admissible deletion set of any size >= 1 (INFEASIBLE for every start), nor of size >= support-137. So the T17 instance space (freed products restricted to the original support minus a deletion set) is empty for EVERY subset of freed products and every budget <= 138 (139 schemes) / <= 141 (142 schemes); XL was never needed. This replaces the parent's sampled 691 subsets by complete coverage for these starts. Positions on single-term target cells (81 of 139) can never be deleted; the remaining 58 are tied together by the two-term zero cells. CPU: first launch 320.7 s (control + 7 starts; it stopped with a loader error on 'hks142_C01'), continuation 85.3 s (2 starts; registered as an amendment line)."
+   },
+   {
+    "submethod_id": "T18.c1",
+    "parent": "T18",
+    "config": "sign classes as Boolean unknowns in ONE z3 query per pattern (sig_i = If(parity of the class bits, -1, 1); tactics simplify, elim-term-ite, qfnra-nlsat; u > 0) instead of one nlsat call per enumerated or sampled sign class, so patterns with 2^45 classes are decided over R exactly; reduction reproduced verbatim from the parent; candidates: the patterns left undecided by T15 (parent: 11 support-135 patterns, undecided by Groebner and only sampled by T18) and by T15.c1; 60 s z3 cap per pattern",
+    "outcome": "infeasible",
+    "best_support": null,
+    "best_rank": null,
+    "cpu_seconds": 479,
+    "schemes": [],
+    "notes": "control passed: All 51 candidate patterns decided REAL-INFEASIBLE (no real scheme with all pattern coordinates nonzero, for any of the 2^16..2^60 sign classes): the 11 Z3-invariant support-135/132 patterns that the parent T15 left undecided (the parent T18 had only sampled 128 of their sign classes) and the 40 support-120..135 patterns of T15.c1, 0.8-37.1 s per pattern including the reduction. No pattern was real-feasible, so the exact rational solver was not needed and no scheme was found. The decision is over R (hence also over Q); it covers exactly these 51 patterns. CPU: control 105.4 s, scored 298.8 s, negative control 74.8 s."
+   },
+   {
+    "submethod_id": "T19.c1",
+    "parent": "T19",
+    "config": "single depth k = 5 with the whole 20-min budget on one start (smirnov139), CaDiCaL 1.9.5 in conflict slices of 100,000 until the wall; depths 1-4 were decided UNSAT by the parent and are not repeated",
+    "outcome": "infeasible",
+    "best_support": null,
+    "best_rank": null,
+    "cpu_seconds": 275.9,
+    "schemes": [],
+    "notes": "control passed: k = 5 for smirnov139 decided UNSAT in 274 s (5 conflict slices of 100,000): together with the parent's k = 1..4, no sequence of at most 5 flips mod 3 in this move set (single flips, multiplier 1 or 2) leads from smirnov139 to a state of support <= 137 or to a product with a zero slot (rank 22). 'infeasible' refers to smirnov139, depth <= 5, this move set, mod 3."
+   },
+   {
+    "submethod_id": "T19.c2",
+    "parent": "T19",
+    "config": "single depth k = 5 on the other three 139 classes (laneA139, c235e139, classD139), wall shared equally (about 390 s each, unused time passed on), CaDiCaL 1.9.5 in conflict slices",
+    "outcome": "infeasible",
+    "best_support": null,
+    "best_rank": null,
+    "cpu_seconds": 658.9,
+    "schemes": [],
+    "notes": "control passed: k = 5 decided UNSAT for laneA139 (268 s), c235e139 (262 s) and classD139 (319 s). With T19.c1 and the parent's k = 1..4: for all four 139 classes no sequence of at most 5 flips mod 3 (single flips, multiplier 1 or 2) reaches a state of support <= 137 or a product with a zero slot (rank 22). 'infeasible' refers to depth <= 5, this move set, mod 3."
+   },
+   {
+    "submethod_id": "T19.c3",
+    "parent": "T19",
+    "config": "single depth k = 6 (the registered k_max) on smirnov139 with the whole 20-min budget, CaDiCaL 1.9.5 in conflict slices; depths 1-5 decided UNSAT by the parent and T19.c1",
+    "outcome": "infeasible",
+    "best_support": null,
+    "best_rank": null,
+    "cpu_seconds": 553.8,
+    "schemes": [],
+    "notes": "control passed: k = 6 (the registered k_max) decided UNSAT for smirnov139 in 678 s (10 conflict slices of 100,000). With the parent (k = 1..4) and T19.c1 (k = 5): no sequence of at most 6 flips mod 3 (single flips, multiplier 1 or 2) leads from smirnov139 to a state of support <= 137 or to a product with a zero slot. For laneA139, c235e139, classD139 the decided depth is 5 (T19.c2); k = 6 not run for them."
+   },
+   {
+    "submethod_id": "T20.c1",
+    "parent": "T20",
+    "config": "collection range not reached by the parent: schemes 5,859.. (support order, support >= 157) with the unchanged parent search (restarts 2, walk 3) and degeneration LP on images <= 142; as many as 20 min allow",
+    "outcome": "best_support_143",
+    "best_support": 143,
+    "best_rank": 23,
+    "cpu_seconds": 1065.5,
+    "schemes": [],
+    "notes": "control passed: Collection schemes 5,859..11,733 in support order (5,875 schemes, stored supports 157..162) processed with the unchanged parent search in 1,170 s; 2,052 have a sparser gauge image; best image support 143 (hks1618); no image <= 142, so the toric degeneration LP was never called. Histogram of best image support (lowest bins): 143:1, 145:2, 147:3, 148:9, 149:6, 150:9, 151:20, 152:29, 153:35, 154:93, 155:214, 156:314. Coverage: with the parent, collection indices 0..11,733 of 17,376 in support order done; 5,642 remain (T20.c2)."
+   },
+   {
+    "submethod_id": "T20.c2",
+    "parent": "T20",
+    "config": "the rest of the collection not reached by T20 and T20.c1: schemes 11,734..17,375 in support order (support >= 162), unchanged parent search (restarts 2, walk 3) and degeneration LP on images <= 142",
+    "outcome": "best_support_148",
+    "best_support": 148,
+    "best_rank": 23,
+    "cpu_seconds": 868.4,
+    "schemes": [],
+    "notes": "control passed: Collection schemes 11,734..15,008 in support order (3,275 schemes, stored supports 162..166) processed in 1,170 s (slower than T20.c1 under the machine load); 1,708 have a sparser gauge image; best image support 148 (hks1627); no image <= 142, degeneration LP never called. Lowest bins: 148:1, 150:1, 151:3, 152:1, 153:4, 154:3, 155:12, 156:9. Coverage with the parent and T20.c1: indices 0..15,008 of 17,376; 2,367 schemes (support 166-186) not reached."
+   },
+   {
+    "submethod_id": "T20.c3",
+    "parent": "T20",
+    "config": "deeper search on the sparsest part of the collection: schemes 0..399 in support order (support 139-148) with 12 restarts from random gauges of 6 moves each (parent: 2 restarts, walk 3), degeneration LP on images <= 142",
+    "outcome": "not_runnable",
+    "best_support": null,
+    "best_rank": null,
+    "cpu_seconds": null,
+    "schemes": [],
+    "notes": "control not passed/not run: Registered but not started: removed from the queue at 20:15 to keep the track within its 6-hour budget (the remaining queue T11.c1, T14.c1, T12.c2, T13.c2 filled the time). No run, no result."
+   }
+  ],
+  "fragment_file": "C:\\Users\\saran\\Documents\\Development\\mm3x3-sparse-schemes\\campaign\\phase11_methods\\fragments\\track3_T11_T20.jsonl",
+  "code_dir": "C:\\Users\\saran\\Documents\\Development\\mm3x3-sparse-schemes\\campaign\\phase11_methods\\track3b"
+ },
+ "deviations": [
+  "Coverage is sampled for T11.c1/c2 (7 instances of 4x245,157 7-subsets, only 1 decided; 13 of 4x100,947 6-subsets), T16.c1/c2 (111 of 35,420 4-subsets; 5 of 134,596 5-subsets), T13.c1/c2 (169 consecutive and 70 random 16-scheme libraries), T15.c1/c2 (individual patterns, orbit types not exhausted); those infeasible/UNSAT calls are provisional for the unsampled space",
+  "T20 collection coverage stops at support-order index 15,008: 2,367 schemes (support 166-186) not reached; T20.c3 (deep gauge search) was registered but not run because of the 6-hour budget",
+  "T12: radius-6 neighbourhoods of smirnov139, laneA139, c235e139, hks3, hks1783, hks1784 remain undecided; T14.c1: 20 of 37 pairs undecided; T15.c2: one m=6,f=5 pattern undecided and m=5,f=8 cut by the wall; T16.c2: one instance cut by the wall; T19 depth 6 run for smirnov139 only",
+  "T13.c2 wall shortened from 20 to 10 min and T17.c1 resumed for two starts after a loader error (both registered as amendment lines); T18.c1's negative control was re-run with a certified construction after the scored run, also by amendment",
+  "Several configurations reuse the parent's or a sibling configuration's positive control instead of re-running it (T12.c2, T14.c1, T15.c2, T19.c2, T19.c3, T20.c2); this is stated in each result line",
+  "Probe and dry-run files (not records) were left in track3b/out/controls: T13_ctrl_1.json, _TEST15b_ctrl_1.json, _PROBE11_ctrl_1.json, plus _probe/_TEST logs in track3b/out"
+ ]
+}

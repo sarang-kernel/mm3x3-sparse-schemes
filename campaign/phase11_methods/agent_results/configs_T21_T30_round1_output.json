@@ -1,0 +1,174 @@
+{
+ "frame_id": "25ad8aa5-edcb-4896-8541-cf735f67b52a",
+ "name": "Configs T21-T30",
+ "round": 1,
+ "status": "completed",
+ "structured_output": {
+  "submethods": [
+   {
+    "submethod_id": "T25.c1",
+    "parent": "T25",
+    "config": "parent algorithm and parent pattern sampler unchanged (drop/add k=0..3 positions, coverage test, LM from base+N(0,0.1^2) and N(0,1)); NEW: exact landing land2 (t3lib): the support pattern of the numerical solution goes to the Phase-10 exact pattern solver (signs over F_2, torus, Groebner with nonvanishing; 60 s timeout), then the slice-2 library s2lib.land (rounding, factor-solve, zero-snap, sequential), then a zero-snap boundary walk with the pattern solver after each zero; pattern sizes 137 AND 138 (budget-138 rung added, parent sampled 137 only); seed 2511",
+    "outcome": "timeout",
+    "best_support": null,
+    "best_rank": null,
+    "cpu_seconds": 819.1,
+    "schemes": [],
+    "notes": "All three slice-2 failing controls now pass with pattern-solver landing (this one: 7/7 residual-zero LM solutions on 139+2 superpatterns landed). Scored sizes 137 and 138: no restricted system reached residual 0. | positive control PASSED: full pattern of each 139 class plus 2 random extra positions (141 coordinates), random N(0,0.5^2) and N(0,1) values, LM then land2: 78 patterns, residual 0 in 7, exact landings 7 (supports [139, 139, 139, 139, 139, 139, 139], routes {'pattern-solver': 7}). scored 11.9 min wall (584.5 CPU-s main process); stats {\"patterns_solved_by_lm\": 181, \"patterns_rejected\": 29090, \"residual_zero\": 0, \"best\": {\"res2\": 1.1108898260096639e-07, \"base\": \"hks1784\", \"k\": 0, \"size\": 138}, \"by_size\": {\"138\": [127, 1.1108898260096639e-07], \"137\": [54, 3.911170282361385e-07]}}; scored landings (support, rank) []; saved 0 scheme(s); pattern-solver worker {\"calls\": 7, \"solved\": 7, \"timeouts\": 0, \"restarts\": 1, \"cpu\": 10.4, \"wall\": 25.3} (CPU included in cpu_seconds)"
+   },
+   {
+    "submethod_id": "T27.c1",
+    "parent": "T27",
+    "config": "parent MPCC augmented Lagrangian unchanged (s0=0, rho0=0.1, 25 outer, L-BFGS-B 200 inner); NEW: exact landing land2 (t3lib): the support pattern of the numerical solution goes to the Phase-10 exact pattern solver (signs over F_2, torus, Groebner with nonvanishing; 60 s timeout), then the slice-2 library s2lib.land (rounding, factor-solve, zero-snap, sequential), then a zero-snap boundary walk with the pattern solver after each zero; landing at every rung 139/138/137 (parent landed only at <=138), support-139 landings kept as diagnostics (<=5 saved if not a start pattern); seed 2711",
+    "outcome": "best_support_139",
+    "best_support": 139,
+    "best_rank": 23,
+    "cpu_seconds": 841.1,
+    "schemes": [],
+    "notes": "Control now passes (10/10 residual-zero solutions landed by the pattern solver; parent 0/4). Scored: 2 landings at the 139 rung, both on allowed-start pattern invariants (not saved); K=138 best res2 6.8e-7. | positive control PASSED: dense N(0,0.20^2) noise on all 621 coordinates of each 139 class (pattern not given), K=139, this configuration's solver and landing: 32 attempts, residual 0 in 10, exact landings 10 (routes {'pattern-solver': 10}), land failures 0. scored 12.0 min wall (604.1 CPU-s main process); stats {\"attempts\": 58, \"numeric_ok\": {\"139\": 2, \"138\": 0, \"137\": 0}, \"best_res2\": {\"139\": 2.610020260633582e-30, \"138\": 6.772476877360873e-07, \"137\": null}, \"landed\": {\"139\": 2, \"138\": 0, \"137\": 0}, \"land_fail\": {\"139\": 0, \"138\": 0, \"137\": 0}}; scored landings (support, rank) [(139, 23), (139, 23)]; saved 0 scheme(s); pattern-solver worker {\"calls\": 12, \"solved\": 12, \"timeouts\": 0, \"restarts\": 1, \"cpu\": 14.1, \"wall\": 34.0} (CPU included in cpu_seconds)"
+   },
+   {
+    "submethod_id": "T29.c1",
+    "parent": "T29",
+    "config": "log-barrier interior point on reweighted l1 with a faster barrier schedule: mu 1e-3 -> 1e-9 by factor 0.1 (parent 0.3), 12 Newton steps per mu level (parent 25), ONE reweighting round (parent 2), lam 0.01, Levenberg-damped Gauss-Newton block as parent; NEW: exact landing land2 (t3lib): the support pattern of the numerical solution goes to the Phase-10 exact pattern solver (signs over F_2, torus, Groebner with nonvanishing; 60 s timeout), then the slice-2 library s2lib.land (rounding, factor-solve, zero-snap, sequential), then a zero-snap boundary walk with the pattern solver after each zero; landing at every rung; per-attempt cap 240 s; seed 2911",
+    "outcome": "best_support_139",
+    "best_support": 139,
+    "best_rank": 23,
+    "cpu_seconds": 779.4,
+    "schemes": [],
+    "notes": "Control now passes (23/23 landed; parent fitted only 2 attempts and landed none). Scored: 4 landings at 139 (start-pattern invariants, not saved); K=138 best res2 3.4e-7. | positive control PASSED: dense N(0,0.20^2) noise on all 621 coordinates of each 139 class (pattern not given), K=139, this configuration's solver and landing: 23 attempts, residual 0 in 23, exact landings 23 (routes {'pattern-solver': 23}), land failures 0. scored 12.0 min wall (541.6 CPU-s main process); stats {\"attempts\": 58, \"numeric_ok\": {\"139\": 4, \"138\": 0, \"137\": 0}, \"best_res2\": {\"139\": 2.3665827156630354e-30, \"138\": 3.4432948884588194e-07, \"137\": null}, \"landed\": {\"139\": 4, \"138\": 0, \"137\": 0}, \"land_fail\": {\"139\": 0, \"138\": 0, \"137\": 0}}; scored landings (support, rank) [(139, 23), (139, 23), (139, 23), (139, 23)]; saved 0 scheme(s); pattern-solver worker {\"calls\": 27, \"solved\": 27, \"timeouts\": 0, \"restarts\": 1, \"cpu\": 25.7, \"wall\": 50.3} (CPU included in cpu_seconds)"
+   },
+   {
+    "submethod_id": "T24.c1",
+    "parent": "T24",
+    "config": "parent CMA-ES gauge sparsifier unchanged (cancellation penalty, cond <= 1e3, eps 0.3 -> 0.001); scored run consists ONLY of the random-gauge restarts the parent declared but never reached: every job starts CMA-ES at a random gauge X,Y,Z = I + N(0,s^2), s in {0.25,0.5}; landing (land2) whenever the numeric support is <= 140; seed 2411",
+    "outcome": "best_support_139",
+    "best_support": 139,
+    "best_rank": 23,
+    "cpu_seconds": 820.2,
+    "schemes": [],
+    "notes": "Random-gauge restarts (declared by parent, never reached): 47 CMA-ES runs over 33 bases; numeric supports returned to the input support at best (139s back to 139, 140-143 schemes back to themselves), Laderman 153->155, bilr_twofix 150->150, bilr_zfzt 201->173; 4 landings at 139 and one at 140, all start-pattern invariants. | positive control PASSED: the four 139 classes under random integer gauges (two +-1 shears per slot, support raised), CMA-ES from the identity, landing land2: 11 states, numeric supports reached [139, 163, 167, 177, 193, 195, 196, 205, 209, 377, 547], exact landings 1 (supports [139]). scored 12.7 min wall (651.6 CPU-s main process); stats {\"attempts\": 47, \"best_numeric_support\": {\"smirnov139\": 502, \"laderman\": 155, \"hks2689(s140)\": 166, \"hks11418(s142)\": 142, \"hks1888(s141)\": 141, \"hks15784(s142)\": 167, \"classD139\": 233, \"hks647(s143)\": 143, \"bilr_twofix\": 150, \"bilr_lad\": 155, \"hks3(s139)\": 139, \"hks1784(s139)\": 139, \"bilr_zfzt\": 173, \"bilr_addtltwo\": 385, \"hks2934(s142)\": 142, \"hks2970(s141)\": 390, \"laneA139\": 158, \"hks1889(s141)\": 141, \"hks2952(s142)\": 142, \"hks142_nonperfect\": 142, \"hks2953(s142)\": 157, \"c235e139\": 139, \"hks2690(s140)\": 162, \"hks13903(s142)\": 151, \"hks648(s143)\": 143, \"hks1783(s139)\": 139, \"hks2688(s140)\": 140, \"hks10188(s141)\": 141, \"hks142_C01\": 142, \"hks2935(s142)\": 188, \"bilr_addtlthree\": 174, \"bilr_addtlone\": 207, \"hks4269(s141)\": 141}}; scored landings (support, rank) [(139, 23), (139, 23), (139, 23), (139, 23), (140, 23)]; saved 0 scheme(s); pattern-solver worker {\"calls\": 6, \"solved\": 6, \"timeouts\": 0, \"restarts\": 1, \"cpu\": 9.7, \"wall\": 28.6} (CPU included in cpu_seconds)"
+   },
+   {
+    "submethod_id": "T26.c1",
+    "parent": "T26",
+    "config": "parent path tracker unchanged (set size 8, tangent predictor, Gauss-Newton corrector); scored run consists ONLY of the shear-raised descents the parent declared but did not reach: every start is raised by 1-3 random real shears (size 0.25-0.75, random slots) before the descent; 75 s per descent; NEW: exact landing land2 (t3lib): the support pattern of the numerical solution goes to the Phase-10 exact pattern solver (signs over F_2, torus, Groebner with nonvanishing; 60 s timeout), then the slice-2 library s2lib.land (rounding, factor-solve, zero-snap, sequential), then a zero-snap boundary walk with the pattern solver after each zero at every support <= 139 reached; seed 2611",
+    "outcome": "timeout",
+    "best_support": null,
+    "best_rank": null,
+    "cpu_seconds": 827.5,
+    "schemes": [],
+    "notes": "Shear-raised descents (declared by parent, never reached): 10 descents, raised 170-227 -> 143-185; two went below their unraised base support (hks487 150->143, hks4668 150->146) but none reached <=139, so nothing to land. | positive control PASSED: each 139 class under one random real shear in one slot (support raised), descent with set size 8, landing land2: 3 descents, supports in -> reached [(161, 139), (160, 139), (166, 139)], exact landings 3 (supports [139, 139, 139]). scored 12.5 min wall (617.6 CPU-s main process); stats {\"attempts\": 10, \"min_reached\": 143, \"reductions\": 10, \"results\": [[\"hks4668 shear-raised (2 slots)\", 200, 146], [\"hks5964 shear-raised (3 slots)\", 226, 155], [\"hks11441 shear-raised (2 slots)\", 203, 150], [\"hks487 shear-raised (1 slot)\", 170, 143], [\"hks5305 shear-raised (3 slots)\", 227, 157], [\"hks1910 shear-raised (3 slots)\", 221, 143], [\"hks15831 shear-raised (3 slots)\", 220, 153], [\"hks10037 shear-raised (1 slot)\", 170, 150], [\"hks1588 shear-raised (2 slots)\", 201, 185], [\"hks6157 shear-raised (3 slots)\", 221, 165]]}; scored landings (support, rank) []; saved 0 scheme(s); pattern-solver worker {\"calls\": 3, \"solved\": 3, \"timeouts\": 0, \"restarts\": 1, \"cpu\": 7.3, \"wall\": 23.5} (CPU included in cpu_seconds)"
+   },
+   {
+    "submethod_id": "T21.c1",
+    "parent": "T21",
+    "config": "parent IHT-ALS unchanged (decay 0.99, 600 iterations, 3 inner masked sweeps); NEW: current exact landing (exact landing land2 (t3lib): the support pattern of the numerical solution goes to the Phase-10 exact pattern solver (signs over F_2, torus, Groebner with nonvanishing; 60 s timeout), then the slice-2 library s2lib.land (rounding, factor-solve, zero-snap, sequential), then a zero-snap boundary walk with the pattern solver after each zero) at every rung 139/138/137; starts outside the parent pool: hks_all.npy schemes of support 151-186 (16,179 schemes; parent runs used only support <= 150 / <= 146), Laderman and the six BILR schemes, small noise s in {0.05,0.1}, 15% random states; seed 2111",
+    "outcome": "timeout",
+    "best_support": null,
+    "best_rank": null,
+    "cpu_seconds": 862.1,
+    "schemes": [],
+    "notes": "High-support / Laderman / BILR starts: IHT-ALS never reached residual 0 even at K=139 (best res2 1.2e-5); 79 attempts. | positive control PASSED: dense N(0,0.20^2) noise on all 621 coordinates of each 139 class (pattern not given), K=139, this configuration's solver and landing: 30 attempts, residual 0 in 28, exact landings 28 (routes {'pattern-solver': 28}), land failures 0. scored 13.0 min wall (684.7 CPU-s main process); stats {\"attempts\": 79, \"numeric_ok\": {\"139\": 0, \"138\": 0, \"137\": 0}, \"best_res2\": {\"139\": 1.180782593506687e-05, \"138\": null, \"137\": null}, \"landed\": {\"139\": 0, \"138\": 0, \"137\": 0}, \"land_fail\": {\"139\": 0, \"138\": 0, \"137\": 0}}; scored landings (support, rank) []; saved 0 scheme(s); pattern-solver worker {\"calls\": 28, \"solved\": 28, \"timeouts\": 0, \"restarts\": 1, \"cpu\": 26.7, \"wall\": 43.0} (CPU included in cpu_seconds)"
+   },
+   {
+    "submethod_id": "T22.c1",
+    "parent": "T22",
+    "config": "ADMM l1 splitting with other penalties and step: lam drawn per attempt from {0.003, 0.03} (parent fixed 0.01), rho 2.0 (parent 1.0); NEW: exact landing land2 (t3lib): the support pattern of the numerical solution goes to the Phase-10 exact pattern solver (signs over F_2, torus, Groebner with nonvanishing; 60 s timeout), then the slice-2 library s2lib.land (rounding, factor-solve, zero-snap, sequential), then a zero-snap boundary walk with the pattern solver after each zero at every rung; starts: all P11/starts, hks_all.npy schemes of support 151-186 (16,179 schemes; parent runs used only support <= 150 / <= 146), 30% random states; seed 2211",
+    "outcome": "best_support_139",
+    "best_support": 139,
+    "best_rank": 23,
+    "cpu_seconds": 858.8,
+    "schemes": [],
+    "notes": "220 attempts; 15 landings at the 139 rung, all on start-pattern invariants (not saved); K=138 best res2 3.4e-7. | positive control PASSED: dense N(0,0.20^2) noise on all 621 coordinates of each 139 class (pattern not given), K=139, this configuration's solver and landing: 48 attempts, residual 0 in 23, exact landings 23 (routes {'pattern-solver': 23}), land failures 0. scored 13.0 min wall (670.9 CPU-s main process); stats {\"attempts\": 220, \"numeric_ok\": {\"139\": 15, \"138\": 0, \"137\": 0}, \"best_res2\": {\"139\": 1.858137210344805e-30, \"138\": 3.442731062898786e-07, \"137\": null}, \"landed\": {\"139\": 15, \"138\": 0, \"137\": 0}, \"land_fail\": {\"139\": 0, \"138\": 0, \"137\": 0}}; scored landings (support, rank) [(139, 23), (139, 23), (139, 23), (139, 23), (139, 23), (139, 23), (139, 23), (139, 23), (139, 23), (139, 23), (139, 23), (139, 23), (139, 23), (139, 23), (139, 23)]; saved 0 scheme(s); pattern-solver worker {\"calls\": 38, \"solved\": 38, \"timeouts\": 0, \"restarts\": 1, \"cpu\": 33.9, \"wall\": 53.8} (CPU included in cpu_seconds)"
+   },
+   {
+    "submethod_id": "T23.c1",
+    "parent": "T23",
+    "config": "group-lasso FISTA with pure group penalty (lam1 = 0, parent 1e-3) and faster continuation (lam_g x1.05 every 5 iterations, parent 1.03), LM refit 300 iterations; NEW: exact landing land2 (t3lib): the support pattern of the numerical solution goes to the Phase-10 exact pattern solver (signs over F_2, torus, Groebner with nonvanishing; 60 s timeout), then the slice-2 library s2lib.land (rounding, factor-solve, zero-snap, sequential), then a zero-snap boundary walk with the pattern solver after each zero; rank-22 target from starts outside the parent pool (Laderman, BILR, hks_all.npy schemes of support 151-186 (16,179 schemes; parent runs used only support <= 150 / <= 146), random); seed 2311",
+    "outcome": "timeout",
+    "best_support": null,
+    "best_rank": null,
+    "cpu_seconds": 939.6,
+    "schemes": [],
+    "notes": "27 rank-22 attempts (one product removed each); LM refit best res2 2.1e-5 with max |coef| 8.9 (growing coefficients); no rank 22. | positive control PASSED: valid 24-product states (one product of a 139 class split along w) + N(0,0.05^2), group lasso with lam1=0, grow=1.05: 16 attempts, one product removed in 16, residual 0 after refit in 13, exact landings 12 (supports [139, 139, 140, 140, 140, 142, 142, 142, 142, 142, 142, 142], routes {'pattern-solver': 11, 's2lib.zero-snap': 1}). scored 13.3 min wall (737.4 CPU-s main process); stats {\"attempts\": 27, \"removed\": 27, \"residual_zero\": 0, \"best\": {\"res2\": 2.1004903528889152e-05, \"label\": \"hks9898(s167)+N(0.10)\", \"rank\": 22, \"maxabs\": 8.90246297407023}}; scored landings (support, rank) []; saved 0 scheme(s); pattern-solver worker {\"calls\": 12, \"solved\": 11, \"timeouts\": 0, \"restarts\": 1, \"cpu\": 16.0, \"wall\": 21.6} (CPU included in cpu_seconds)"
+   },
+   {
+    "submethod_id": "T26.c2",
+    "parent": "T26",
+    "config": "path tracking with vanishing-set size 4 (parent 8) on UNRAISED integer-collection schemes of support 151-186 (larger pattern varieties than the parent's support <= 150 starts, which were all blocked); 60 s per descent; landing land2 at every support <= 139 reached; seed 2621",
+    "outcome": "timeout",
+    "best_support": null,
+    "best_rank": null,
+    "cpu_seconds": 925,
+    "schemes": [],
+    "notes": "Unraised collection schemes of support 154-166 with vanishing-set size 4: 8 of 13 descents reduced the support numerically (best hks2803 157->145, hks14509 158->147); none reached <=139. | positive control PASSED: each 139 class under one random real shear in one slot (support raised), descent with set size 4, landing land2: 3 descents, supports in -> reached [(160, 139), (168, 139), (162, 139)], exact landings 3 (supports [139, 139, 139]). scored 13.0 min wall (715.4 CPU-s main process); stats {\"attempts\": 13, \"min_reached\": 145, \"reductions\": 8, \"results\": [[\"hks17064(s160)\", 160, 160], [\"hks7295(s161)\", 161, 157], [\"hks15358(s161)\", 161, 161], [\"hks4508(s160)\", 160, 160], [\"hks15336(s166)\", 166, 157], [\"hks14509(s158)\", 158, 147], [\"hks6932(s157)\", 157, 152], [\"hks2803(s157)\", 157, 145], [\"hks11111(s154)\", 154, 148], [\"hks5498(s159)\", 159, 159], [\"hks15204(s159)\", 159, 153], [\"hks17135(s157)\", 157, 157], [\"hks12498(s163)\", 163, 159]]}; scored landings (support, rank) []; saved 0 scheme(s); pattern-solver worker {\"calls\": 3, \"solved\": 3, \"timeouts\": 0, \"restarts\": 1, \"cpu\": 6.9, \"wall\": 15.3} (CPU included in cpu_seconds)"
+   },
+   {
+    "submethod_id": "T28.c1",
+    "parent": "T28",
+    "config": "DCA top-k with slower penalty continuation (lam0 0.002, x1.2 per outer step, 60 outer; parent 0.005, x1.4, 40) and the support budget applied directly at 138 then 137 (no 139 rung); starts include hks_all.npy schemes of support 151-186 (16,179 schemes; parent runs used only support <= 150 / <= 146); landing land2; seed 2811",
+    "outcome": "timeout",
+    "best_support": null,
+    "best_rank": null,
+    "cpu_seconds": 920.1,
+    "schemes": [],
+    "notes": "Budget applied directly at 138: 52 attempts, best res2 1.0e-6 at K=138, never zero. | positive control PASSED: dense N(0,0.20^2) noise on all 621 coordinates of each 139 class (pattern not given), K=139, this configuration's solver and landing: 34 attempts, residual 0 in 34, exact landings 34 (routes {'pattern-solver': 34}), land failures 0. scored 13.0 min wall (714.9 CPU-s main process); stats {\"attempts\": 52, \"numeric_ok\": {\"138\": 0, \"137\": 0}, \"best_res2\": {\"138\": 1.034529579212279e-06, \"137\": null}, \"landed\": {\"138\": 0, \"137\": 0}, \"land_fail\": {\"138\": 0, \"137\": 0}}; scored landings (support, rank) []; saved 0 scheme(s); pattern-solver worker {\"calls\": 34, \"solved\": 34, \"timeouts\": 0, \"restarts\": 1, \"cpu\": 30.9, \"wall\": 48.4} (CPU included in cpu_seconds)"
+   },
+   {
+    "submethod_id": "T30.c1",
+    "parent": "T30",
+    "config": "Frank-Wolfe re-completion at budget 138 (parent 137) with m in {6..9} products removed (parent 5-8), bases: P11/starts and 400 random hks_all.npy schemes of support 147-170 (parent: support <= 146); no from-nothing runs; landing land2; seed 3011",
+    "outcome": "timeout",
+    "best_support": null,
+    "best_rank": null,
+    "cpu_seconds": 936.2,
+    "schemes": [],
+    "notes": "65 re-completions at budget 138; one reached residual 0 numerically (hks11997 minus 6) but its support exceeded the landing window (budget+13); no landing <=151. | positive control PASSED: re-completion of each 139 class with 4 random products removed, budget 139, landing land2: 36 attempts, exact landings 20 (supports [139, 139, 139, 139, 139, 139, 139, 139, 139, 139, 139, 139, 139, 139, 139, 139, 139, 139, 139, 139]). scored 12.8 min wall (722.2 CPU-s main process); stats {\"attempts\": 65, \"best\": {\"res2\": 2.9582283945787943e-31, \"label\": \"hks11997(s169) minus 6\"}}; scored landings (support, rank) []; saved 0 scheme(s); pattern-solver worker {\"calls\": 20, \"solved\": 20, \"timeouts\": 0, \"restarts\": 1, \"cpu\": 18.7, \"wall\": 30.6} (CPU included in cpu_seconds)"
+   },
+   {
+    "submethod_id": "T27.c2",
+    "parent": "T27",
+    "config": "MPCC augmented Lagrangian with other penalty settings: rho0 = 1.0 (parent 0.1), 40 outer iterations (parent 25), L-BFGS-B 150 inner (parent 200), s0 = 0; landing land2 at every rung; starts outside the parent pool: hks_all.npy schemes of support 151-186 (16,179 schemes; parent runs used only support <= 150 / <= 146) with small noise s in {0.05,0.15}, all P11/starts, 20% random; seed 2721",
+    "outcome": "control_failed",
+    "best_support": null,
+    "best_rank": null,
+    "cpu_seconds": 932.5,
+    "schemes": [],
+    "notes": "rho0=1.0 collapses products (control res2 7-14 in 88/88 attempts), the failure mode the parent amendment had already seen with rho0=1; negative configuration, recorded as control_failed. Scored: never below res2 1.0. | positive control FAILED: dense N(0,0.20^2) noise on all 621 coordinates of each 139 class (pattern not given), K=139, this configuration's solver and landing: 88 attempts, residual 0 in 0, exact landings 0 (routes {}), land failures 0. scored 13.0 min wall (709.0 CPU-s main process); stats {\"attempts\": 281, \"numeric_ok\": {\"139\": 0, \"138\": 0, \"137\": 0}, \"best_res2\": {\"139\": 1.0000895499165123, \"138\": null, \"137\": null}, \"landed\": {\"139\": 0, \"138\": 0, \"137\": 0}, \"land_fail\": {\"139\": 0, \"138\": 0, \"137\": 0}}; scored landings (support, rank) []; saved 0 scheme(s); pattern-solver worker {\"calls\": 0, \"solved\": 0, \"timeouts\": 0, \"restarts\": 0, \"cpu\": 0.0, \"wall\": 0.0} (CPU included in cpu_seconds)"
+   },
+   {
+    "submethod_id": "T29.c2",
+    "parent": "T29",
+    "config": "barrier interior point with the fast schedule of T29.c1 and a smaller l1 weight lam = 0.003 (parent and T29.c1: 0.01); starts outside the parent pool: hks_all.npy schemes of support 151-186 (16,179 schemes; parent runs used only support <= 150 / <= 146), Laderman, BILR, the two 142s, small noise s in {0.05,0.1}; landing land2 at every rung; seed 2921",
+    "outcome": "timeout",
+    "best_support": null,
+    "best_rank": null,
+    "cpu_seconds": 934.9,
+    "schemes": [],
+    "notes": "lam=0.003 from high-support starts: best res2 2.3e-10 at K=139 (not zero), nothing at 138/137. | positive control PASSED: dense N(0,0.20^2) noise on all 621 coordinates of each 139 class (pattern not given), K=139, this configuration's solver and landing: 22 attempts, residual 0 in 21, exact landings 21 (routes {'pattern-solver': 21}), land failures 0. scored 12.9 min wall (720.7 CPU-s main process); stats {\"attempts\": 89, \"numeric_ok\": {\"139\": 0, \"138\": 0, \"137\": 0}, \"best_res2\": {\"139\": 2.2693974666158866e-10, \"138\": null, \"137\": null}, \"landed\": {\"139\": 0, \"138\": 0, \"137\": 0}, \"land_fail\": {\"139\": 0, \"138\": 0, \"137\": 0}}; scored landings (support, rank) []; saved 0 scheme(s); pattern-solver worker {\"calls\": 21, \"solved\": 21, \"timeouts\": 0, \"restarts\": 1, \"cpu\": 20.3, \"wall\": 32.9} (CPU included in cpu_seconds)"
+   },
+   {
+    "submethod_id": "T30.c2",
+    "parent": "T30",
+    "config": "Frank-Wolfe with a stronger oracle (80 LMO starts, parent 40) alternating (a) from-nothing builds at rank 23, support cap 138, 120 rounds / 150 s each, and (b) re-completion of Laderman and the six BILR schemes with 10-12 products removed at budget 138 (parent: 5-8 removed, budget 137, sparse bases); landing land2; seed 3021",
+    "outcome": "timeout",
+    "best_support": null,
+    "best_rank": null,
+    "cpu_seconds": 936.4,
+    "schemes": [],
+    "notes": "Stronger oracle from nothing / Laderman-BILR minus 10-12: best res2 4.0 (from nothing); no landing. | positive control PASSED: re-completion of each 139 class with 4 random products removed, budget 139, landing land2: 29 attempts, exact landings 17 (supports [139, 139, 139, 139, 139, 139, 139, 139, 139, 139, 139, 139, 139, 139, 139, 139, 139]). scored 13.1 min wall (733.9 CPU-s main process); stats {\"attempts\": 18, \"best\": {\"res2\": 4.0, \"label\": \"from nothing\", \"fw_res2\": 2.0}}; scored landings (support, rank) []; saved 0 scheme(s); pattern-solver worker {\"calls\": 17, \"solved\": 17, \"timeouts\": 0, \"restarts\": 1, \"cpu\": 17.3, \"wall\": 31.4} (CPU included in cpu_seconds)"
+   }
+  ],
+  "fragment_file": "C:\\Users\\saran\\Documents\\Development\\mm3x3-sparse-schemes\\campaign\\phase11_methods\\fragments\\track3_T21_T30.jsonl",
+  "code_dir": "C:\\Users\\saran\\Documents\\Development\\mm3x3-sparse-schemes\\campaign\\phase11_methods\\track3e"
+ },
+ "deviations": [
+  "Scored budgets were 12-13 min per configuration plus 3-5 min controls (17 min wall each), not the full 20 min, so 14 configurations fit in about 6 h. Every negative is a sample within that budget, not an exhaustive scan.",
+  "Planned configuration T25.c2 (admissibility-aware drop sampler) was built but abandoned before registration. In development every single-coordinate drop from an allowed pattern (smirnov139 and 8 collection schemes of support 146-160) cascaded to a lost target cell or factor, so the sampler produced no patterns. T27.c2 replaced it.",
+  "The integer collection was sampled, not covered: runs drew tens of the 16,179 support-151-186 schemes at random. T30.c1 used 400 random schemes of support 147-170, and T24.c1 used 33 bases (13 starts + the 20 lowest-support hks) in 47 CMA-ES runs.",
+  "The exact landing added the Phase-10 pattern_solver, which imports family138/classify138 helpers; nothing was called on R and no 138 file was opened.",
+  "Support-139 novelty was judged with a cheap symmetry invariant (factor-weight triples + cell term-count histogram), not the full canon_fast/class test. All scored 139 landings matched an allowed start's invariant, so none was saved; their novelty status is provisional.",
+  "Short development smoke tests (15-40 s per configuration function, plus a landing test in the kernel) ran outside the registered runs. They wrote only to track3e/smoke (scratch fragment and one scratch scheme file, a classD139 image), never to fragments/ or schemes/."
+ ]
+}

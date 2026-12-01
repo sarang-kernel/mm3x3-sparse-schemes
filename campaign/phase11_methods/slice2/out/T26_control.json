@@ -1,0 +1,195 @@
+{
+ "control_passed": true,
+ "attempts": 4,
+ "min_reached": 139,
+ "results": [
+  [
+   "smirnov139 shear-raised",
+   166,
+   162
+  ],
+  [
+   "laneA139 shear-raised",
+   160,
+   151
+  ],
+  [
+   "c235e139 shear-raised",
+   161,
+   139
+  ],
+  [
+   "classD139 shear-raised",
+   168,
+   139
+  ]
+ ],
+ "method_id": "T26",
+ "mode": "control",
+ "cpu_seconds": 182.5,
+ "wall_seconds": 300.1,
+ "best_support": 139,
+ "best_rank": 23,
+ "schemes": [
+  "C:\\Users\\saran\\Documents\\Development\\mm3x3-sparse-schemes\\campaign\\phase11_methods\\schemes\\T26_1.json",
+  "C:\\Users\\saran\\Documents\\Development\\mm3x3-sparse-schemes\\campaign\\phase11_methods\\schemes\\T26_2.json"
+ ],
+ "landings": [
+  {
+   "label": "c235e139 shear-raised support 139",
+   "rank": 23,
+   "support": 139,
+   "valid": true,
+   "new_in_run": true,
+   "file": "C:\\Users\\saran\\Documents\\Development\\mm3x3-sparse-schemes\\campaign\\phase11_methods\\schemes\\T26_1.json"
+  },
+  {
+   "label": "classD139 shear-raised support 139",
+   "rank": 23,
+   "support": 139,
+   "valid": true,
+   "new_in_run": true,
+   "file": "C:\\Users\\saran\\Documents\\Development\\mm3x3-sparse-schemes\\campaign\\phase11_methods\\schemes\\T26_2.json"
+  }
+ ],
+ "events": [
+  {
+   "kind": "descent",
+   "label": "smirnov139 shear-raised",
+   "support": 164,
+   "wall": 5.3
+  },
+  {
+   "kind": "descent",
+   "label": "smirnov139 shear-raised",
+   "support": 163,
+   "wall": 36.6
+  },
+  {
+   "kind": "descent",
+   "label": "smirnov139 shear-raised",
+   "support": 162,
+   "wall": 36.6
+  },
+  {
+   "kind": "attempt",
+   "label": "smirnov139 shear-raised",
+   "support_in": 166,
+   "support_reached": 162,
+   "wall": 90.3
+  },
+  {
+   "kind": "descent",
+   "label": "laneA139 shear-raised",
+   "support": 159,
+   "wall": 92.8
+  },
+  {
+   "kind": "descent",
+   "label": "laneA139 shear-raised",
+   "support": 158,
+   "wall": 106.4
+  },
+  {
+   "kind": "descent",
+   "label": "laneA139 shear-raised",
+   "support": 151,
+   "wall": 106.4
+  },
+  {
+   "kind": "attempt",
+   "label": "laneA139 shear-raised",
+   "support_in": 160,
+   "support_reached": 151,
+   "wall": 180.5
+  },
+  {
+   "kind": "descent",
+   "label": "c235e139 shear-raised",
+   "support": 153,
+   "wall": 183.3
+  },
+  {
+   "kind": "descent",
+   "label": "c235e139 shear-raised",
+   "support": 151,
+   "wall": 183.3
+  },
+  {
+   "kind": "descent",
+   "label": "c235e139 shear-raised",
+   "support": 146,
+   "wall": 183.3
+  },
+  {
+   "kind": "descent",
+   "label": "c235e139 shear-raised",
+   "support": 139,
+   "wall": 183.4
+  },
+  {
+   "kind": "landing",
+   "label": "c235e139 shear-raised support 139",
+   "rank": 23,
+   "support": 139,
+   "valid": true,
+   "new_in_run": true,
+   "file": "C:\\Users\\saran\\Documents\\Development\\mm3x3-sparse-schemes\\campaign\\phase11_methods\\schemes\\T26_1.json",
+   "wall": 186.4
+  },
+  {
+   "kind": "attempt",
+   "label": "c235e139 shear-raised",
+   "support_in": 161,
+   "support_reached": 139,
+   "wall": 270.7
+  },
+  {
+   "kind": "descent",
+   "label": "classD139 shear-raised",
+   "support": 160,
+   "wall": 272.6
+  },
+  {
+   "kind": "descent",
+   "label": "classD139 shear-raised",
+   "support": 152,
+   "wall": 272.6
+  },
+  {
+   "kind": "descent",
+   "label": "classD139 shear-raised",
+   "support": 144,
+   "wall": 272.6
+  },
+  {
+   "kind": "descent",
+   "label": "classD139 shear-raised",
+   "support": 141,
+   "wall": 289.6
+  },
+  {
+   "kind": "descent",
+   "label": "classD139 shear-raised",
+   "support": 139,
+   "wall": 289.6
+  },
+  {
+   "kind": "landing",
+   "label": "classD139 shear-raised support 139",
+   "rank": 23,
+   "support": 139,
+   "valid": true,
+   "new_in_run": true,
+   "file": "C:\\Users\\saran\\Documents\\Development\\mm3x3-sparse-schemes\\campaign\\phase11_methods\\schemes\\T26_2.json",
+   "wall": 292.5
+  },
+  {
+   "kind": "attempt",
+   "label": "classD139 shear-raised",
+   "support_in": 168,
+   "support_reached": 139,
+   "wall": 300.1
+  }
+ ]
+}

@@ -1,0 +1,75 @@
+{
+ "description": "Two-pair mirror-symmetric cases of the 138 at p = 5, budget 137 (paper Sections 6.5 and 7.3.4).",
+ "inputs": {
+  "artifacts/k2_p5_shape3.jsonl": "6036a1ac04b8665f28f396e5d46adab06e170f3dcb42139d2a197cbac89fad16",
+  "campaign/phase2/sym_k2/symk2.jsonl": "5affffa687376fa8356effc3909b57e5ec34e5a4bde7df467f227a627308f0f5",
+  "campaign/phase3/trackP/cubes/cases.json": "68e69be99968a3fe5a104910d96c2340ffa9ff22df616533d97577e78805cd73",
+  "campaign/archive_work/mm3x3_campaign_archive/hpc/jobs/J6_phase2_leftovers/symk2_cases.json": "68e69be99968a3fe5a104910d96c2340ffa9ff22df616533d97577e78805cd73"
+ },
+ "cases": 45,
+ "earlier_unsat_with_shape_cap": [
+  "1,4;13,15",
+  "13,15;18,21",
+  "6,11;13,15"
+ ],
+ "gate_rerun_without_cap": [
+  "1,4;13,15"
+ ],
+ "job04": {
+  "run": 42,
+  "unsat": 18,
+  "timeout": 24
+ },
+ "job05": {
+  "run": 23,
+  "unsat": 10,
+  "timeout": 13
+ },
+ "unsat_in_both": 9,
+ "gauge_free_only": [
+  "1,4;14,16"
+ ],
+ "unsat_without_cap": 20,
+ "unsat_every_multiplier": 10,
+ "unsat_only_with_shape_cap": [
+  "13,15;18,21",
+  "6,11;13,15"
+ ],
+ "open": 23,
+ "open_cases": [
+  "1,4;3,5",
+  "1,4;8,10",
+  "1,4;12,20",
+  "1,4;18,21",
+  "3,5;8,10",
+  "3,5;7,19",
+  "3,5;9,17",
+  "3,5;12,20",
+  "3,5;14,16",
+  "3,5;18,21",
+  "7,19;8,10",
+  "7,19;9,17",
+  "7,19;12,20",
+  "7,19;14,16",
+  "7,19;18,21",
+  "8,10;12,20",
+  "8,10;14,16",
+  "8,10;18,21",
+  "9,17;12,20",
+  "9,17;14,16",
+  "9,17;18,21",
+  "12,20;14,16",
+  "12,20;18,21"
+ ],
+ "specs_in_phase2_log": 43,
+ "open_among_log": 23,
+ "open_standard_variant_only": 24,
+ "track_cases": 23,
+ "track_cases_equal_open": true,
+ "j6_cases_equal_open": true,
+ "earlier_counts": {
+  "empty": 21,
+  "open": 24,
+  "note": "version 1.2: the 18 UNSAT of job 04 plus the 3 earlier UNSAT with the shape cap; the 42 cases of job 04 minus its 18 UNSAT"
+ }
+}

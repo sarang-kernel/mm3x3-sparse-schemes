@@ -1,0 +1,95 @@
+{
+ "config_id": "T31.c1",
+ "phase": "scored",
+ "seed": 7000,
+ "starts_used": [
+  [
+   "hks10316",
+   150,
+   92
+  ],
+  [
+   "hks14192",
+   146,
+   90
+  ],
+  [
+   "hks5300",
+   148,
+   91
+  ],
+  [
+   "hks2750",
+   148,
+   83
+  ]
+ ],
+ "n_starts_used": 4,
+ "tag": "T31.c1_scored",
+ "best_support": 141,
+ "best_time_s": 93.44768166542053,
+ "n_le138": 0,
+ "n_reductions": 0,
+ "n_distinct139": 0,
+ "wall_s": 180.1,
+ "cpu_s": 139.5,
+ "steps": 325469,
+ "trace": [
+  [
+   1.4,
+   150
+  ],
+  [
+   1.5,
+   149
+  ],
+  [
+   1.5,
+   146
+  ],
+  [
+   1.5,
+   144
+  ],
+  [
+   4.4,
+   142
+  ],
+  [
+   93.4,
+   141
+  ]
+ ],
+ "plus_stats": {
+  "plus_tried": 0,
+  "plus_ok": 0,
+  "plus_rank22": 0
+ },
+ "saved": [],
+ "lift_stats": {
+  "tried": 0,
+  "symmetric_valid": 0
+ },
+ "best_valid": true,
+ "cpu_s_total": 139.5,
+ "engine": {
+  "ring": "Z",
+  "cmax": 3,
+  "tset": [
+   1,
+   -1,
+   2,
+   -2
+  ],
+  "p": 3,
+  "pplus": 0.0,
+  "plus_k": 60,
+  "plus_w": 12,
+  "lcap": 4096
+ },
+ "consts": {
+  "L": 6,
+  "B": 4,
+  "LEVEL": 3
+ }
+}

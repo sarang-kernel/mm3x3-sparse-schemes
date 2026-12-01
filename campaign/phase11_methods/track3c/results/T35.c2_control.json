@@ -1,0 +1,276 @@
+{
+ "config_id": "T35.c2",
+ "phase": "control",
+ "seed": 8090,
+ "instances": [
+  {
+   "tag": "T35.c2_control_0",
+   "best_support": 141,
+   "best_time_s": 7.873340129852295,
+   "n_le138": 0,
+   "n_reductions": 0,
+   "n_distinct139": 0,
+   "wall_s": 15.0,
+   "cpu_s": 12.3,
+   "steps": 14846,
+   "trace": [
+    [
+     0.0,
+     148
+    ],
+    [
+     1.0,
+     147
+    ],
+    [
+     1.0,
+     144
+    ],
+    [
+     1.1,
+     143
+    ],
+    [
+     7.7,
+     142
+    ],
+    [
+     7.9,
+     141
+    ]
+   ],
+   "plus_stats": {
+    "plus_tried": 295,
+    "plus_ok": 239,
+    "plus_rank22": 0
+   },
+   "instance": "hks5269",
+   "start_support": 148,
+   "target": 141,
+   "passed": true,
+   "out": {
+    "steps": 14846,
+    "halvings": 0,
+    "final_lnf": 1.0,
+    "energies": [
+     141,
+     142,
+     143,
+     144,
+     145
+    ]
+   }
+  },
+  {
+   "tag": "T35.c2_control_1",
+   "best_support": 141,
+   "best_time_s": 1.5326268672943115,
+   "n_le138": 0,
+   "n_reductions": 0,
+   "n_distinct139": 0,
+   "wall_s": 15.0,
+   "cpu_s": 11.4,
+   "steps": 14304,
+   "trace": [
+    [
+     0.0,
+     147
+    ],
+    [
+     0.4,
+     146
+    ],
+    [
+     0.5,
+     144
+    ],
+    [
+     1.1,
+     143
+    ],
+    [
+     1.5,
+     142
+    ],
+    [
+     1.5,
+     141
+    ]
+   ],
+   "plus_stats": {
+    "plus_tried": 563,
+    "plus_ok": 457,
+    "plus_rank22": 0
+   },
+   "instance": "hks10204",
+   "start_support": 147,
+   "target": 141,
+   "passed": true,
+   "out": {
+    "steps": 14304,
+    "halvings": 0,
+    "final_lnf": 1.0,
+    "energies": [
+     141,
+     142,
+     143,
+     144,
+     145
+    ]
+   }
+  },
+  {
+   "tag": "T35.c2_control_2",
+   "best_support": 141,
+   "best_time_s": 3.0352683067321777,
+   "n_le138": 0,
+   "n_reductions": 0,
+   "n_distinct139": 0,
+   "wall_s": 15.0,
+   "cpu_s": 11.7,
+   "steps": 13031,
+   "trace": [
+    [
+     0.0,
+     149
+    ],
+    [
+     0.2,
+     148
+    ],
+    [
+     2.1,
+     146
+    ],
+    [
+     2.1,
+     143
+    ],
+    [
+     3.0,
+     141
+    ]
+   ],
+   "plus_stats": {
+    "plus_tried": 834,
+    "plus_ok": 687,
+    "plus_rank22": 0
+   },
+   "instance": "hks395",
+   "start_support": 149,
+   "target": 141,
+   "passed": true,
+   "out": {
+    "steps": 13031,
+    "halvings": 0,
+    "final_lnf": 1.0,
+    "energies": [
+     141,
+     142,
+     143,
+     144,
+     145
+    ]
+   }
+  },
+  {
+   "tag": "T35.c2_control_3",
+   "best_support": 142,
+   "best_time_s": 2.027324914932251,
+   "n_le138": 0,
+   "n_reductions": 0,
+   "n_distinct139": 0,
+   "wall_s": 15.0,
+   "cpu_s": 11.5,
+   "steps": 13476,
+   "trace": [
+    [
+     0.0,
+     150
+    ],
+    [
+     1.3,
+     147
+    ],
+    [
+     1.9,
+     146
+    ],
+    [
+     2.0,
+     144
+    ],
+    [
+     2.0,
+     142
+    ]
+   ],
+   "plus_stats": {
+    "plus_tried": 1106,
+    "plus_ok": 908,
+    "plus_rank22": 0
+   },
+   "instance": "hks14213",
+   "start_support": 150,
+   "target": 142,
+   "passed": true,
+   "out": {
+    "steps": 13476,
+    "halvings": 1,
+    "final_lnf": 0.5,
+    "energies": [
+     142,
+     143,
+     144,
+     145,
+     146
+    ]
+   }
+  }
+ ],
+ "n_passed": 4,
+ "n_instances": 4,
+ "control_passed": true,
+ "wall_budget_s": 60.0,
+ "cpu_s": 47.7,
+ "saved": [],
+ "engine": {
+  "ring": "Q",
+  "cmax": 3,
+  "tset": [
+   [
+    1,
+    1
+   ],
+   [
+    1,
+    -1
+   ],
+   [
+    1,
+    2
+   ],
+   [
+    1,
+    -2
+   ],
+   [
+    2,
+    1
+   ],
+   [
+    2,
+    -1
+   ]
+  ],
+  "p": 3,
+  "pplus": 0.02,
+  "plus_k": 60,
+  "plus_w": 12,
+  "lcap": 4096,
+  "plus_enum": 1
+ },
+ "consts": {
+  "W": 16
+ }
+}

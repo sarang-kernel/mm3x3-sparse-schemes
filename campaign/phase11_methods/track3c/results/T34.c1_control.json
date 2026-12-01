@@ -1,0 +1,192 @@
+{
+ "config_id": "T34.c1",
+ "phase": "control",
+ "seed": 8060,
+ "instances": [
+  {
+   "tag": "T34.c1_control_0",
+   "best_support": 141,
+   "best_time_s": 0.09084057807922363,
+   "n_le138": 0,
+   "n_reductions": 0,
+   "n_distinct139": 0,
+   "wall_s": 16.0,
+   "cpu_s": 13.0,
+   "steps": 10560,
+   "trace": [
+    [
+     0.0,
+     148
+    ],
+    [
+     0.0,
+     144
+    ],
+    [
+     0.0,
+     143
+    ],
+    [
+     0.1,
+     141
+    ]
+   ],
+   "plus_stats": {
+    "plus_tried": 0,
+    "plus_ok": 0,
+    "plus_rank22": 0
+   },
+   "instance": "hks5269",
+   "start_support": 148,
+   "target": 141,
+   "passed": true,
+   "out": 11
+  },
+  {
+   "tag": "T34.c1_control_1",
+   "best_support": 141,
+   "best_time_s": 0.01619434356689453,
+   "n_le138": 0,
+   "n_reductions": 0,
+   "n_distinct139": 0,
+   "wall_s": 14.2,
+   "cpu_s": 11.4,
+   "steps": 9600,
+   "trace": [
+    [
+     0.0,
+     147
+    ],
+    [
+     0.0,
+     144
+    ],
+    [
+     0.0,
+     142
+    ],
+    [
+     0.0,
+     141
+    ]
+   ],
+   "plus_stats": {
+    "plus_tried": 0,
+    "plus_ok": 0,
+    "plus_rank22": 0
+   },
+   "instance": "hks10204",
+   "start_support": 147,
+   "target": 141,
+   "passed": true,
+   "out": 10
+  },
+  {
+   "tag": "T34.c1_control_2",
+   "best_support": 141,
+   "best_time_s": 0.006393909454345703,
+   "n_le138": 0,
+   "n_reductions": 0,
+   "n_distinct139": 0,
+   "wall_s": 15.2,
+   "cpu_s": 12.1,
+   "steps": 9600,
+   "trace": [
+    [
+     0.0,
+     149
+    ],
+    [
+     0.0,
+     146
+    ],
+    [
+     0.0,
+     143
+    ],
+    [
+     0.0,
+     141
+    ]
+   ],
+   "plus_stats": {
+    "plus_tried": 0,
+    "plus_ok": 0,
+    "plus_rank22": 0
+   },
+   "instance": "hks395",
+   "start_support": 149,
+   "target": 141,
+   "passed": true,
+   "out": 10
+  },
+  {
+   "tag": "T34.c1_control_3",
+   "best_support": 142,
+   "best_time_s": 0.11818170547485352,
+   "n_le138": 0,
+   "n_reductions": 0,
+   "n_distinct139": 0,
+   "wall_s": 15.7,
+   "cpu_s": 11.7,
+   "steps": 8640,
+   "trace": [
+    [
+     0.0,
+     150
+    ],
+    [
+     0.0,
+     146
+    ],
+    [
+     0.0,
+     145
+    ],
+    [
+     0.1,
+     143
+    ],
+    [
+     0.1,
+     142
+    ]
+   ],
+   "plus_stats": {
+    "plus_tried": 0,
+    "plus_ok": 0,
+    "plus_rank22": 0
+   },
+   "instance": "hks14213",
+   "start_support": 150,
+   "target": 142,
+   "passed": true,
+   "out": 9
+  }
+ ],
+ "n_passed": 4,
+ "n_instances": 4,
+ "control_passed": true,
+ "wall_budget_s": 60.0,
+ "cpu_s": 49.1,
+ "saved": [],
+ "engine": {
+  "ring": "Z",
+  "cmax": 3,
+  "tset": [
+   1,
+   -1
+  ],
+  "p": 3,
+  "pplus": 0.0,
+  "plus_k": 60,
+  "plus_w": 12,
+  "lcap": 4096
+ },
+ "consts": {
+  "NA": 16,
+  "LA": 60,
+  "BETA": 0.6,
+  "RHO": 0.05
+ }
+}

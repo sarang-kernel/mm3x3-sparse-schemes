@@ -1,0 +1,41 @@
+{
+ "control_passed": false,
+ "patterns_tested": 24,
+ "patterns_rejected_coverage": 0,
+ "best": {
+  "res2": 6.779273486956172e-30,
+  "base": "c235e139",
+  "k": 2,
+  "size": 141
+ },
+ "method_id": "T25",
+ "mode": "control",
+ "cpu_seconds": 94.8,
+ "wall_seconds": 382.5,
+ "best_support": null,
+ "best_rank": null,
+ "schemes": [],
+ "landings": [],
+ "events": [
+  {
+   "kind": "land_fail",
+   "base": "laneA139",
+   "info": {
+    "stage": "tabu_exhausted",
+    "fixed": 133,
+    "fails": 8
+   },
+   "wall": 164.7
+  },
+  {
+   "kind": "land_fail",
+   "base": "c235e139",
+   "info": {
+    "stage": "fail",
+    "fixed": 97,
+    "fails": 41
+   },
+   "wall": 382.5
+  }
+ ]
+}

@@ -1,0 +1,30 @@
+{
+ "method_id": "T10.c4",
+ "wall": 363.1,
+ "cpu_seconds": 115.3,
+ "best_support": null,
+ "best_rank": null,
+ "schemes": [],
+ "stats": {
+  "K2_subsets": 9867,
+  "K2_float_pass": 0,
+  "K2_exact_pass": 0,
+  "K3_subsets": 69069,
+  "K3_float_pass": 0,
+  "K3_exact_pass": 0,
+  "K4_subsets": 345345,
+  "K4_float_pass": 0,
+  "K4_exact_pass": 0,
+  "schemes_read": 39
+ },
+ "positive_control": {
+  "passed": true,
+  "what": "rank-24 split of Smirnov 139: K=2 exact passes [[22, 23]] cores ['rank K-1 possible'], K=3 passes 22",
+  "seconds": 12.2,
+  "run": "control run once per parent on 2026-11-04 with this code (shared by its configurations)"
+ },
+ "result": {
+  "complete": false
+ },
+ "config": "local rank test K <= 4 on the 139-class flip-component states over Z[1/3], cap 142"
+}

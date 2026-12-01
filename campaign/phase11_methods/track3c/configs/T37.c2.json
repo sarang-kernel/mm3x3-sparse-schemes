@@ -1,0 +1,59 @@
+{
+ "id": "T37.c2",
+ "parent": "T37",
+ "script": "t37_demon.py",
+ "core": "demon",
+ "consts": {
+  "DHI": 8,
+  "CYC": 50000
+ },
+ "engine": {
+  "ring": "F",
+  "p": 3,
+  "ps_timeout": 60,
+  "max_ps": 5,
+  "pplus": 0.01,
+  "plus_k": 60,
+  "plus_w": 12,
+  "plus_enum": 1
+ },
+ "control": {
+  "instances": "control_set",
+  "wall": 100,
+  "need": 2
+ },
+ "scored": {
+  "mode": "sequential",
+  "starts": [
+   {
+    "file": "hks142_C01"
+   },
+   {
+    "file": "hks142_nonperfect"
+   },
+   {
+    "file": "bilr_addtlthree"
+   },
+   {
+    "file": "bilr_twofix"
+   },
+   {
+    "file": "bilr_addtlone"
+   },
+   {
+    "file": "bilr_addtltwo"
+   },
+   {
+    "hks_range": [
+     140,
+     142
+    ],
+    "n": 2,
+    "order": "random"
+   }
+  ],
+  "per_start_s": 40,
+  "wall": 240
+ },
+ "seed": 7130
+}

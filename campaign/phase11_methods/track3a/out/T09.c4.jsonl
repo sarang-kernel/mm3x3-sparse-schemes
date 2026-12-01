@@ -1,0 +1,70 @@
+{"step": "regen", "start": "smirnov139", "freed": [0, 12, 14], "patterns": 3, "sizes": [143, 143, 143], "ilp": "max solutions", "seconds": 136.2}
+{"step": "regen", "start": "smirnov139", "freed": [13, 14, 20], "patterns": 3, "sizes": [144, 144, 144], "ilp": "max solutions", "seconds": 102.4}
+{"step": "regen", "start": "bilr_addtlone", "freed": [1, 2], "patterns": 2, "sizes": [183, 183], "ilp": "infeasible", "seconds": 4.3}
+{"step": "fp", "pattern": 1, "p": 2, "status": "infeasible", "reason": "15 cells with the wrong parity of terms"}
+{"step": "fp", "pattern": 2, "p": 2, "status": "infeasible", "reason": "15 cells with the wrong parity of terms"}
+{"step": "fp", "pattern": 3, "p": 2, "status": "infeasible", "reason": "15 cells with the wrong parity of terms"}
+{"step": "fp", "pattern": 4, "p": 2, "status": "infeasible", "reason": "17 cells with the wrong parity of terms"}
+{"step": "fp", "pattern": 5, "p": 2, "status": "infeasible", "reason": "17 cells with the wrong parity of terms"}
+{"step": "fp", "pattern": 6, "p": 2, "status": "infeasible", "reason": "17 cells with the wrong parity of terms"}
+{"step": "fp", "pattern": 7, "p": 2, "status": "infeasible", "reason": "31 cells with the wrong parity of terms"}
+{"step": "fp", "pattern": 8, "p": 2, "status": "infeasible", "reason": "31 cells with the wrong parity of terms"}
+{"step": "info", "pattern": 1, "support": 143, "products": 22, "binomial_cells": 110, "other_cells": 15, "f2_signs": true, "torus_dim": 66, "binomial_rank": 77, "binomial_lattice_index": 1, "moduli": 13, "equations": 15, "vars_per_eq": [0, 0, 0, 0, 1, 1, 1, 1, 1, 1, 1, 2, 2, 2, 2]}
+{"step": "info", "pattern": 2, "support": 143, "products": 22, "binomial_cells": 110, "other_cells": 15, "f2_signs": true, "torus_dim": 66, "binomial_rank": 77, "binomial_lattice_index": 1, "moduli": 13, "equations": 15, "vars_per_eq": [0, 0, 0, 0, 0, 1, 1, 1, 1, 1, 2, 2, 2, 2, 2]}
+{"step": "info", "pattern": 3, "support": 143, "products": 22, "binomial_cells": 110, "other_cells": 15, "f2_signs": true, "torus_dim": 66, "binomial_rank": 77, "binomial_lattice_index": 1, "moduli": 13, "equations": 15, "vars_per_eq": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 2, 2]}
+{"step": "info", "pattern": 4, "support": 144, "products": 22, "binomial_cells": 110, "other_cells": 21, "f2_signs": true, "torus_dim": 68, "binomial_rank": 76, "binomial_lattice_index": 1, "moduli": 15, "equations": 17, "vars_per_eq": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 1, 1]}
+{"step": "info", "pattern": 5, "support": 144, "products": 22, "binomial_cells": 110, "other_cells": 21, "f2_signs": true, "torus_dim": 68, "binomial_rank": 76, "binomial_lattice_index": 1, "moduli": 15, "equations": 17, "vars_per_eq": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 1, 1]}
+{"step": "info", "pattern": 6, "support": 144, "products": 22, "binomial_cells": 110, "other_cells": 21, "f2_signs": true, "torus_dim": 68, "binomial_rank": 76, "binomial_lattice_index": 1, "moduli": 15, "equations": 17, "vars_per_eq": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 2, 2]}
+{"step": "info", "pattern": 7, "support": 183, "products": 22, "binomial_cells": 169, "other_cells": 44, "f2_signs": true, "torus_dim": 84, "binomial_rank": 99, "binomial_lattice_index": 1, "moduli": 34, "equations": 41, "vars_per_eq": [0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 6, 6, 6, 6, 7, 7, 8, 8, 8, 8, 8, 9, 13]}
+{"step": "info", "pattern": 8, "support": 183, "products": 22, "binomial_cells": 169, "other_cells": 44, "f2_signs": true, "torus_dim": 84, "binomial_rank": 99, "binomial_lattice_index": 1, "moduli": 34, "equations": 41, "vars_per_eq": [0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 6, 6, 6, 6, 7, 7, 8, 8, 8, 8, 8, 9, 13]}
+{"step": "control", "F2_smirnov": "feasible", "F3_smirnov": "feasible", "F5_smirnov": "feasible", "F2_minus1": "infeasible", "F3_minus1": "infeasible", "F5_minus1": "infeasible", "qbar_smirnov": "feasible_over_C_or_positive_dimensional", "qbar_smirnov_info": {"moduli": 0, "binomial_lattice_index": 1, "equations": 0}, "cert_smirnov": "no_certificate", "cert_minus1": "no_certificate", "qbar_minus1": "infeasible_over_C"}
+{"step": "certificate", "pattern": 1, "multi_cells": 15, "certificate_cells": 0, "D_values": [], "status": "no_certificate"}
+{"step": "certificate", "pattern": 2, "multi_cells": 15, "certificate_cells": 0, "D_values": [], "status": "no_certificate"}
+{"step": "certificate", "pattern": 3, "multi_cells": 15, "certificate_cells": 0, "D_values": [], "status": "no_certificate"}
+{"step": "certificate", "pattern": 4, "multi_cells": 21, "certificate_cells": 0, "D_values": [], "status": "no_certificate"}
+{"step": "certificate", "pattern": 5, "multi_cells": 21, "certificate_cells": 0, "D_values": [], "status": "no_certificate"}
+{"step": "certificate", "pattern": 6, "multi_cells": 21, "certificate_cells": 0, "D_values": [], "status": "no_certificate"}
+{"step": "certificate", "pattern": 7, "multi_cells": 44, "certificate_cells": 0, "D_values": [], "status": "no_certificate"}
+{"step": "certificate", "pattern": 8, "multi_cells": 44, "certificate_cells": 0, "D_values": [], "status": "no_certificate"}
+{"step": "qbar", "pattern": 1, "mode": "full", "support": 143, "products": 22, "binomial_cells": 110, "other_cells": 15, "f2_signs": true, "torus_dim": 66, "binomial_rank": 77, "binomial_lattice_index": 1, "moduli": 13, "equations": 15, "status": "infeasible_over_C", "basis_size": 1, "seconds": 25.9}
+{"step": "qbar", "pattern": 2, "mode": "full", "support": 143, "products": 22, "binomial_cells": 110, "other_cells": 15, "f2_signs": true, "torus_dim": 66, "binomial_rank": 77, "binomial_lattice_index": 1, "moduli": 13, "equations": 15, "status": "infeasible_over_C", "basis_size": 1, "seconds": 23.4}
+{"step": "qbar", "pattern": 3, "mode": "full", "support": 143, "products": 22, "binomial_cells": 110, "other_cells": 15, "f2_signs": true, "torus_dim": 66, "binomial_rank": 77, "binomial_lattice_index": 1, "moduli": 13, "equations": 15, "status": "infeasible_over_C", "basis_size": 1, "seconds": 30.1}
+{"step": "qbar", "pattern": 4, "mode": "full", "support": 144, "products": 22, "binomial_cells": 110, "other_cells": 21, "f2_signs": true, "torus_dim": 68, "binomial_rank": 76, "binomial_lattice_index": 1, "moduli": 15, "equations": 17, "status": "infeasible_over_C", "basis_size": 1, "seconds": 26.6}
+{"step": "qbar", "pattern": 5, "mode": "full", "support": 144, "products": 22, "binomial_cells": 110, "other_cells": 21, "f2_signs": true, "torus_dim": 68, "binomial_rank": 76, "binomial_lattice_index": 1, "moduli": 15, "equations": 17, "status": "infeasible_over_C", "basis_size": 1, "seconds": 31.5}
+{"step": "qbar", "pattern": 6, "mode": "full", "support": 144, "products": 22, "binomial_cells": 110, "other_cells": 21, "f2_signs": true, "torus_dim": 68, "binomial_rank": 76, "binomial_lattice_index": 1, "moduli": 15, "equations": 17, "status": "infeasible_over_C", "basis_size": 1, "seconds": 29.6}
+{"step": "qbar", "pattern": 7, "mode": "full", "support": 183, "products": 22, "binomial_cells": 169, "other_cells": 44, "f2_signs": true, "torus_dim": 84, "binomial_rank": 99, "binomial_lattice_index": 1, "moduli": 34, "equations": 41, "status": "infeasible_over_C", "basis_size": 1, "seconds": 48.5}
+{"step": "qbar", "pattern": 8, "mode": "full", "support": 183, "products": 22, "binomial_cells": 169, "other_cells": 44, "f2_signs": true, "torus_dim": 84, "binomial_rank": 99, "binomial_lattice_index": 1, "moduli": 34, "equations": 41, "status": "infeasible_over_C", "basis_size": 1, "seconds": 41.4}
+{"step": "certificate", "pattern": 1, "multi_cells": 15, "certificate_cells": 0, "D_values": [], "status": "no_certificate"}
+{"step": "certificate", "pattern": 2, "multi_cells": 15, "certificate_cells": 0, "D_values": [], "status": "no_certificate"}
+{"step": "certificate", "pattern": 3, "multi_cells": 15, "certificate_cells": 0, "D_values": [], "status": "no_certificate"}
+{"step": "certificate", "pattern": 4, "multi_cells": 21, "certificate_cells": 0, "D_values": [], "status": "no_certificate"}
+{"step": "certificate", "pattern": 5, "multi_cells": 21, "certificate_cells": 0, "D_values": [], "status": "no_certificate"}
+{"step": "certificate", "pattern": 6, "multi_cells": 21, "certificate_cells": 0, "D_values": [], "status": "no_certificate"}
+{"step": "certificate", "pattern": 7, "multi_cells": 44, "certificate_cells": 0, "D_values": [], "status": "no_certificate"}
+{"step": "certificate", "pattern": 8, "multi_cells": 44, "certificate_cells": 0, "D_values": [], "status": "no_certificate"}
+{"step": "certificate", "pattern": 1, "multi_cells": 15, "certificate_cells": 15, "D_values": [-1, 1], "status": "infeasible_char0"}
+{"step": "certificate", "pattern": 2, "multi_cells": 15, "certificate_cells": 15, "D_values": [-1, 1], "status": "infeasible_char0"}
+{"step": "certificate", "pattern": 3, "multi_cells": 15, "certificate_cells": 15, "D_values": [-1, 1], "status": "infeasible_char0"}
+{"step": "certificate", "pattern": 4, "multi_cells": 21, "certificate_cells": 17, "D_values": [-1, 1], "status": "infeasible_char0"}
+{"step": "certificate", "pattern": 5, "multi_cells": 21, "certificate_cells": 17, "D_values": [-1, 1], "status": "infeasible_char0"}
+{"step": "certificate", "pattern": 6, "multi_cells": 21, "certificate_cells": 17, "D_values": [-1, 1], "status": "infeasible_char0"}
+{"step": "certificate", "pattern": 7, "multi_cells": 44, "certificate_cells": 28, "D_values": [-1, 1], "status": "infeasible_char0"}
+{"step": "certificate", "pattern": 8, "multi_cells": 44, "certificate_cells": 28, "D_values": [-1, 1], "status": "infeasible_char0"}
+{"step": "fp", "pattern": 1, "p": 3, "status": "infeasible", "solver": "INFEASIBLE", "seconds": 0.4}
+{"step": "fp", "pattern": 1, "p": 5, "status": "infeasible", "solver": "INFEASIBLE", "seconds": 2.6}
+{"step": "fp", "pattern": 2, "p": 3, "status": "infeasible", "solver": "INFEASIBLE", "seconds": 0.3}
+{"step": "fp", "pattern": 2, "p": 5, "status": "infeasible", "solver": "INFEASIBLE", "seconds": 5.6}
+{"step": "fp", "pattern": 3, "p": 3, "status": "infeasible", "solver": "INFEASIBLE", "seconds": 0.3}
+{"step": "fp", "pattern": 3, "p": 5, "status": "infeasible", "solver": "INFEASIBLE", "seconds": 3.7}
+{"step": "fp", "pattern": 4, "p": 3, "status": "infeasible", "solver": "INFEASIBLE", "seconds": 0.2}
+{"step": "fp", "pattern": 4, "p": 5, "status": "infeasible", "solver": "INFEASIBLE", "seconds": 2.6}
+{"step": "fp", "pattern": 5, "p": 3, "status": "infeasible", "solver": "INFEASIBLE", "seconds": 0.2}
+{"step": "fp", "pattern": 5, "p": 5, "status": "infeasible", "solver": "INFEASIBLE", "seconds": 3.0}
+{"step": "fp", "pattern": 6, "p": 3, "status": "infeasible", "solver": "INFEASIBLE", "seconds": 0.4}
+{"step": "fp", "pattern": 6, "p": 5, "status": "infeasible", "solver": "INFEASIBLE", "seconds": 1.5}
+{"step": "fp", "pattern": 7, "p": 3, "status": "infeasible", "solver": "INFEASIBLE", "seconds": 0.1}
+{"step": "fp", "pattern": 7, "p": 5, "status": "infeasible", "solver": "INFEASIBLE", "seconds": 3.6}
+{"step": "fp", "pattern": 8, "p": 3, "status": "infeasible", "solver": "INFEASIBLE", "seconds": 0.4}
+{"step": "fp", "pattern": 8, "p": 5, "status": "infeasible", "solver": "INFEASIBLE", "seconds": 2.6}
+{"step": "control", "F2_smirnov": "feasible", "F3_smirnov": "feasible", "F5_smirnov": "feasible", "F2_minus1": "infeasible", "F3_minus1": "infeasible", "F5_minus1": "infeasible", "qbar_smirnov": "feasible_over_C_or_positive_dimensional", "qbar_smirnov_info": {"moduli": 0, "binomial_lattice_index": 1, "equations": 0}, "cert_smirnov": "no_certificate", "cert_minus1": "infeasible_char0", "qbar_minus1": "infeasible_over_C"}
+{"step": "control_feasible_collection_patterns", "HKS_p0:5": {"support": 143, "moduli": 0, "equations": 0, "qbar": "feasible_over_C_or_positive_dimensional", "cert": "no_certificate", "F3": "feasible"}, "HKS_p0:0": {"support": 139, "moduli": 0, "equations": 0, "qbar": "feasible_over_C_or_positive_dimensional", "cert": "no_certificate", "F3": "feasible"}, "HKS_p0:20": {"support": 145, "moduli": 2, "equations": 1, "qbar": "feasible_over_C_or_positive_dimensional", "cert": "no_certificate", "F3": "feasible"}}

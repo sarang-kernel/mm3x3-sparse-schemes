@@ -1,0 +1,52 @@
+{
+ "run": "img139_06_cap150",
+ "start": "Img139_06",
+ "p": 3,
+ "cap": 150,
+ "ref": {
+  "closed": true,
+  "size": 2563,
+  "edges": 57400,
+  "over_cap": 46872,
+  "rank_drops": 0,
+  "min_support": 139
+ },
+ "ref_source": "phase8/runs/img139_06_cap150/out.txt",
+ "lean": {
+  "check": "bfs",
+  "name": "Img139_06",
+  "p": 3,
+  "cap": 150,
+  "closed": true,
+  "size": 2563,
+  "edges": 57400,
+  "over_cap": 46872,
+  "rank_drops": 0,
+  "min_support": 139,
+  "hist": {
+   "139": 1,
+   "140": 4,
+   "141": 12,
+   "142": 22,
+   "143": 42,
+   "144": 72,
+   "145": 129,
+   "146": 194,
+   "147": 293,
+   "148": 424,
+   "149": 602,
+   "150": 768
+  },
+  "seconds": 24
+ },
+ "wall_s": 24.7,
+ "agree": {
+  "closed": true,
+  "size": true,
+  "edges": true,
+  "over_cap": true,
+  "rank_drops": true,
+  "min_support": true
+ },
+ "all_agree": true
+}

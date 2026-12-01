@@ -1,0 +1,61 @@
+{
+ "control_passed": false,
+ "stats": {
+  "attempts": 2,
+  "numeric_ok": {
+   "139": 2
+  },
+  "best_res2": {
+   "139": 4.363964660987038e-30
+  }
+ },
+ "extra": {},
+ "method_id": "T29",
+ "mode": "control",
+ "cpu_seconds": 167.8,
+ "wall_seconds": 312.1,
+ "best_support": null,
+ "best_rank": null,
+ "schemes": [],
+ "landings": [],
+ "events": [
+  {
+   "kind": "attempt",
+   "label": "smirnov139+N(0.20) dense",
+   "K": 139,
+   "res2": 5.365e-30,
+   "support": 139,
+   "wall": 105.8
+  },
+  {
+   "kind": "land_fail",
+   "label": "smirnov139+N(0.20) dense",
+   "K": 139,
+   "info": {
+    "stage": "tabu_exhausted",
+    "fixed": 136,
+    "fails": 3
+   },
+   "wall": 152.6
+  },
+  {
+   "kind": "attempt",
+   "label": "laneA139+N(0.20) dense",
+   "K": 139,
+   "res2": 4.364e-30,
+   "support": 139,
+   "wall": 242.8
+  },
+  {
+   "kind": "land_fail",
+   "label": "laneA139+N(0.20) dense",
+   "K": 139,
+   "info": {
+    "stage": "tabu_exhausted",
+    "fixed": 120,
+    "fails": 19
+   },
+   "wall": 312.1
+  }
+ ]
+}

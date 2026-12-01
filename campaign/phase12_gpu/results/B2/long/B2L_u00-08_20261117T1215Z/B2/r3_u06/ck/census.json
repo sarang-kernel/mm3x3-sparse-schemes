@@ -1,0 +1,99 @@
+{
+ "source": "/data/ruchita-v2/runs/B2L_u00-08_20261117T1215Z/B2/B2L_u00-08_20261117T1215Z/r3_u06_ckpt.npz",
+ "tgt": 23,
+ "max_support": 141,
+ "walks": 262144,
+ "P": 3,
+ "current": {
+  "states": 0,
+  "support_mismatch": 0,
+  "distinct_raw": 0,
+  "by_support": {}
+ },
+ "best": {
+  "states": 53282,
+  "support_mismatch": 0,
+  "distinct_raw": 705,
+  "by_support": {
+   "139": {
+    "K139": 49057
+   },
+   "140": {
+    "other": 555
+   },
+   "141": {
+    "other": 3670
+   }
+  }
+ },
+ "best_by_category": {
+  "seed139": {
+   "walks": 45535,
+   "hist": {
+    "139": 44638,
+    "140": 497,
+    "141": 108,
+    "142": 8,
+    "143": 8,
+    "145": 2
+   },
+   "distinct_starts_reaching_139": 4,
+   "rank_hist": {
+    "23": 5,
+    "24": 45530
+   }
+  },
+  "named": {
+   "walks": 68722,
+   "hist": {
+    "139": 74,
+    "141": 17,
+    "142": 22457,
+    "143": 91,
+    "144": 73,
+    "145": 58,
+    "146": 7,
+    "147": 11103,
+    "148": 142,
+    "149": 362,
+    "150": 10826,
+    "151": 22
+   },
+   "distinct_starts_reaching_139": 1,
+   "rank_hist": {
+    "23": 11,
+    "24": 68711
+   }
+  },
+  "immobile": {
+   "walks": 0,
+   "hist": {},
+   "distinct_starts_reaching_139": 0,
+   "rank_hist": {}
+  },
+  "hks": {
+   "walks": 147887,
+   "hist": {
+    "139": 4345,
+    "140": 58,
+    "141": 3545,
+    "142": 8440,
+    "143": 4659,
+    "144": 23546,
+    "145": 7597,
+    "146": 11062,
+    "147": 10988,
+    "148": 16587,
+    "149": 31524,
+    "150": 9160
+   },
+   "distinct_starts_reaching_139": 1817,
+   "rank_hist": {
+    "23": 22,
+    "24": 147865
+   }
+  }
+ },
+ "off_known_states_written": 0,
+ "off_known_states_dropped_cap": 0
+}

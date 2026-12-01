@@ -1,0 +1,49 @@
+{
+ "run": "blaneA_139_p7_cap147",
+ "start": "LaneA139_mod7",
+ "p": 7,
+ "cap": 147,
+ "ref": {
+  "closed": true,
+  "size": 14817,
+  "edges": 588864,
+  "over_cap": 1289424,
+  "rank_drops": 0,
+  "min_support": 139
+ },
+ "ref_source": "phase8/runs/blaneA_139_p7_cap147/out.txt",
+ "lean": {
+  "check": "bfs",
+  "name": "LaneA139_mod7",
+  "p": 7,
+  "cap": 147,
+  "closed": true,
+  "size": 14817,
+  "edges": 588864,
+  "over_cap": 1289424,
+  "rank_drops": 0,
+  "min_support": 139,
+  "hist": {
+   "139": 1,
+   "140": 4,
+   "141": 28,
+   "142": 78,
+   "143": 298,
+   "144": 656,
+   "145": 1825,
+   "146": 3522,
+   "147": 8405
+  },
+  "seconds": 370
+ },
+ "wall_s": 370.3,
+ "agree": {
+  "closed": true,
+  "size": true,
+  "edges": true,
+  "over_cap": true,
+  "rank_drops": true,
+  "min_support": true
+ },
+ "all_agree": true
+}

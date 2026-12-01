@@ -1,0 +1,83 @@
+{
+ "config_id": "T36.c2",
+ "phase": "scored",
+ "seed": 7110,
+ "starts_used": [
+  [
+   "smirnov139",
+   139,
+   {
+    "steps": 89745,
+    "resets": 3902
+   }
+  ],
+  [
+   "laneA139",
+   139,
+   {
+    "steps": 91884,
+    "resets": 3903
+   }
+  ],
+  [
+   "c235e139",
+   139,
+   {
+    "steps": 92119,
+    "resets": 3953
+   }
+  ],
+  [
+   "classD139",
+   139,
+   {
+    "steps": 98993,
+    "resets": 4276
+   }
+  ]
+ ],
+ "n_starts_used": 4,
+ "tag": "T36.c2_scored",
+ "best_support": 139,
+ "best_time_s": 0.004029035568237305,
+ "n_le138": 0,
+ "n_reductions": 0,
+ "n_distinct139": 4,
+ "wall_s": 180.0,
+ "cpu_s": 132.1,
+ "steps": 372741,
+ "trace": [
+  [
+   0.0,
+   139
+  ]
+ ],
+ "plus_stats": {
+  "plus_tried": 0,
+  "plus_ok": 0,
+  "plus_rank22": 0
+ },
+ "saved": [],
+ "lift_stats": {
+  "tried": 0,
+  "symmetric_valid": 0
+ },
+ "best_valid": null,
+ "cpu_s_total": 132.1,
+ "engine": {
+  "ring": "F",
+  "cmax": 2,
+  "tset": null,
+  "p": 5,
+  "pplus": 0.0,
+  "plus_k": 60,
+  "plus_w": 12,
+  "lcap": 4096,
+  "ps_timeout": 60,
+  "max_ps": 5
+ },
+ "consts": {
+  "TAU": 2.0,
+  "WMAX": 20
+ }
+}

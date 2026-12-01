@@ -1,0 +1,115 @@
+{
+ "description": "Lead's independent check (4 Nov 2026) of the 8 rank-22 candidate patterns of T09.c4: F2 parity of every cell and a CP-SAT model over F3 with +-1 entries, written separately from the worker's code. Controls: smirnov139 pattern feasible over F3, smirnov139 minus one coefficient infeasible.",
+ "controls": {
+  "smirnov139": [
+   23,
+   139,
+   true,
+   "OPTIMAL"
+  ],
+  "smirnov139_minus_one": [
+   23,
+   138,
+   false,
+   "INFEASIBLE"
+  ]
+ },
+ "patterns": {
+  "1": {
+   "file": "track3a/rank22_candidates/1.json",
+   "sha256": "4fef477ef22ede0eb6c7277b8fa3416050ebb3b26d12e5f8bb4808862c9c8520",
+   "support": 143,
+   "source": "T09.c1",
+   "result": [
+    22,
+    143,
+    false,
+    "INFEASIBLE"
+   ]
+  },
+  "2": {
+   "file": "track3a/rank22_candidates/2.json",
+   "sha256": "b4b10c52a8f20df46bfa28b0d584bf041755b0906d4a3b9d163a598dc962c08f",
+   "support": 143,
+   "source": "T09.c1",
+   "result": [
+    22,
+    143,
+    false,
+    "INFEASIBLE"
+   ]
+  },
+  "3": {
+   "file": "track3a/rank22_candidates/3.json",
+   "sha256": "83f4d856e8e560b28c5c594292317a11b181f298caa419f80d3260500de53df4",
+   "support": 143,
+   "source": "T09.c1",
+   "result": [
+    22,
+    143,
+    false,
+    "INFEASIBLE"
+   ]
+  },
+  "4": {
+   "file": "track3a/rank22_candidates/4.json",
+   "sha256": "0de82e3e3dcc1844acc3cd7e27dc909385b2078c47a5b7a68f719f8c6ee0a9f0",
+   "support": 144,
+   "source": "T09.c1",
+   "result": [
+    22,
+    144,
+    false,
+    "INFEASIBLE"
+   ]
+  },
+  "5": {
+   "file": "track3a/rank22_candidates/5.json",
+   "sha256": "7f0d5b3bdca4751059afa52eb6b3073e46612cb39e448746f1505cb438f6ccde",
+   "support": 144,
+   "source": "T09.c1",
+   "result": [
+    22,
+    144,
+    false,
+    "INFEASIBLE"
+   ]
+  },
+  "6": {
+   "file": "track3a/rank22_candidates/6.json",
+   "sha256": "021946da05f439b165f8172a23893e7a183e43420e4dc7e5ad137b414ed21b49",
+   "support": 144,
+   "source": "T09.c1",
+   "result": [
+    22,
+    144,
+    false,
+    "INFEASIBLE"
+   ]
+  },
+  "7": {
+   "file": "track3a/rank22_candidates/7.json",
+   "sha256": "5ed3ebeb62ac5fec223844c1f740963c06124e2fbe4743f53bea7b2bd404d30f",
+   "support": 183,
+   "source": "T09.c2",
+   "result": [
+    22,
+    183,
+    false,
+    "INFEASIBLE"
+   ]
+  },
+  "8": {
+   "file": "track3a/rank22_candidates/8.json",
+   "sha256": "62ff7fdb502c26136ba035df28003e439401a0e15c57fca09b0d5c980a0a2ccd",
+   "support": 183,
+   "source": "T09.c2",
+   "result": [
+    22,
+    183,
+    false,
+    "INFEASIBLE"
+   ]
+  }
+ }
+}

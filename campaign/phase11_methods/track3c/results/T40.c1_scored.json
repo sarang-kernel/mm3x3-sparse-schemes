@@ -1,0 +1,99 @@
+{
+ "config_id": "T40.c1",
+ "phase": "scored",
+ "seed": 7190,
+ "pool": 10037,
+ "starts_used": [
+  {
+   "stages": 82,
+   "raises": 4,
+   "lowest_level": 142
+  },
+  {
+   "stages": 53,
+   "raises": 2,
+   "lowest_level": 141
+  }
+ ],
+ "n_starts_used": 2,
+ "tag": "T40.c1_scored",
+ "best_support": 141,
+ "best_time_s": 141.44887804985046,
+ "n_le138": 0,
+ "n_reductions": 0,
+ "n_distinct139": 0,
+ "wall_s": 180.3,
+ "cpu_s": 142.7,
+ "steps": 3456000,
+ "trace": [
+  [
+   25.7,
+   158
+  ],
+  [
+   25.7,
+   152
+  ],
+  [
+   25.7,
+   148
+  ],
+  [
+   26.5,
+   147
+  ],
+  [
+   27.7,
+   146
+  ],
+  [
+   38.0,
+   145
+  ],
+  [
+   41.5,
+   144
+  ],
+  [
+   43.5,
+   142
+  ],
+  [
+   141.4,
+   141
+  ]
+ ],
+ "plus_stats": {
+  "plus_tried": 0,
+  "plus_ok": 0,
+  "plus_rank22": 0
+ },
+ "saved": [],
+ "lift_stats": {
+  "tried": 0,
+  "symmetric_valid": 0
+ },
+ "best_valid": true,
+ "cpu_s_total": 142.7,
+ "engine": {
+  "ring": "Z",
+  "cmax": 4,
+  "tset": [
+   1,
+   -1,
+   2,
+   -2
+  ],
+  "p": 3,
+  "pplus": 0.0,
+  "plus_k": 60,
+  "plus_w": 12,
+  "lcap": 4096
+ },
+ "consts": {
+  "N": 64,
+  "S": 400,
+  "STALL": 10,
+  "RAISE": 6
+ }
+}

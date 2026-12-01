@@ -1,0 +1,109 @@
+{
+ "method": "T47.c1",
+ "tag": "control",
+ "best_rank": 23,
+ "best_support": 139,
+ "best_new_rank": 23,
+ "best_new_support": 139,
+ "new_hist": {
+  "139": 1
+ },
+ "n_candidates": 1,
+ "candidates": [
+  "C:\\Users\\saran\\Documents\\Development\\mm3x3-sparse-schemes\\campaign\\phase11_methods\\track3d\\cand\\T47.c1_control_1.json"
+ ],
+ "unsaved_extra": 0,
+ "wall": 6.671475172042847,
+ "cpu_seconds": 2.828125,
+ "mode": "control",
+ "seed": 471,
+ "config": "T47.c1",
+ "n_universes": 2,
+ "n_listed": 2,
+ "results": {
+  "exhausted": 2
+ },
+ "leaves_by_size": {
+  "139": 2,
+  "140": 1
+ },
+ "oracle": {
+  "pm1_sat": 3
+ },
+ "nonroot_universes": [
+  {
+   "universe": "ctl_a_smirnov139_plus20",
+   "budget": 139,
+   "vars": 159,
+   "result": "exhausted",
+   "found": [
+    [
+     "pm1",
+     139
+    ]
+   ],
+   "decisions": 4,
+   "conflicts": 5,
+   "learned": 4,
+   "leaves": 1
+  },
+  {
+   "universe": "ctl_b_cap2_walk_s141",
+   "budget": 141,
+   "vars": 141,
+   "result": "exhausted",
+   "found": [
+    [
+     "pm1",
+     139
+    ],
+    [
+     "pm1",
+     140
+    ]
+   ],
+   "decisions": 1,
+   "conflicts": 2,
+   "learned": 0,
+   "leaves": 2
+  }
+ ],
+ "control": {
+  "ctl_a_smirnov139_plus20": {
+   "result": "exhausted",
+   "found": [
+    [
+     "pm1",
+     139
+    ]
+   ],
+   "leaves": 1,
+   "budget": 139
+  },
+  "ctl_b_cap2_walk_s141": {
+   "result": "exhausted",
+   "found": [
+    [
+     "pm1",
+     139
+    ],
+    [
+     "pm1",
+     140
+    ]
+   ],
+   "leaves": 2,
+   "budget": 141
+  },
+  "cpsat_direct": {
+   "result": "sat",
+   "valid": true,
+   "odd": 140,
+   "support": 141,
+   "n_pm2": 1,
+   "parity_ok": true
+  }
+ },
+ "control_passed": true,
+ "time_to_hit": null
+}

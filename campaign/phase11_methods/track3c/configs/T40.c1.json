@@ -1,0 +1,62 @@
+{
+ "id": "T40.c1",
+ "parent": "T40",
+ "script": "t40_gww.py",
+ "core": "gww",
+ "consts": {
+  "N": 64,
+  "S": 400,
+  "STALL": 10,
+  "RAISE": 6
+ },
+ "engine": {
+  "ring": "Z",
+  "cmax": 4,
+  "tset": [
+   1,
+   -1,
+   2,
+   -2
+  ],
+  "pplus": 0.0
+ },
+ "control": {
+  "instances": "control_set",
+  "wall": 60,
+  "need": 2
+ },
+ "scored": {
+  "mode": "population",
+  "starts": [
+   {
+    "hks_range": [
+     145,
+     160
+    ],
+    "n": null,
+    "order": "random"
+   },
+   {
+    "file": "hks142_C01"
+   },
+   {
+    "file": "hks142_nonperfect"
+   },
+   {
+    "file": "bilr_addtlthree"
+   },
+   {
+    "file": "bilr_twofix"
+   },
+   {
+    "file": "bilr_addtlone"
+   },
+   {
+    "file": "bilr_addtltwo"
+   }
+  ],
+  "per_start_s": 90,
+  "wall": 180
+ },
+ "seed": 7190
+}

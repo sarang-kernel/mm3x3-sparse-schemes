@@ -1,0 +1,43 @@
+{
+ "id": "T31.c1",
+ "parent": "T31",
+ "script": "t31_nmcs.py",
+ "core": "search",
+ "consts": {
+  "L": 6,
+  "B": 4,
+  "LEVEL": 3
+ },
+ "engine": {
+  "ring": "Z",
+  "cmax": 3,
+  "tset": [
+   1,
+   -1,
+   2,
+   -2
+  ],
+  "pplus": 0.0
+ },
+ "control": {
+  "instances": "control_set",
+  "wall": 60,
+  "need": 2
+ },
+ "scored": {
+  "mode": "sequential",
+  "starts": [
+   {
+    "hks_range": [
+     140,
+     150
+    ],
+    "n": 30,
+    "order": "random"
+   }
+  ],
+  "per_start_s": 45,
+  "wall": 180
+ },
+ "seed": 7000
+}

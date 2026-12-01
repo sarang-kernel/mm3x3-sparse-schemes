@@ -1,0 +1,59 @@
+{
+ "run": "b138_p3_cap156",
+ "start": "Ours138_mod3",
+ "p": 3,
+ "cap": 156,
+ "ref": {
+  "closed": true,
+  "size": 952,
+  "edges": 25056,
+  "over_cap": 384,
+  "rank_drops": 0,
+  "min_support": 138
+ },
+ "ref_source": "phase8/runs/b138_p3_cap156/out.txt",
+ "lean": {
+  "check": "bfs",
+  "name": "Ours138_mod3",
+  "p": 3,
+  "cap": 156,
+  "closed": true,
+  "size": 952,
+  "edges": 25056,
+  "over_cap": 384,
+  "rank_drops": 0,
+  "min_support": 138,
+  "hist": {
+   "138": 1,
+   "139": 2,
+   "140": 4,
+   "141": 7,
+   "142": 17,
+   "143": 30,
+   "144": 34,
+   "145": 52,
+   "146": 86,
+   "147": 92,
+   "148": 86,
+   "149": 114,
+   "150": 120,
+   "151": 80,
+   "152": 69,
+   "153": 74,
+   "154": 44,
+   "155": 19,
+   "156": 21
+  },
+  "seconds": 7
+ },
+ "wall_s": 7.3,
+ "agree": {
+  "closed": true,
+  "size": true,
+  "edges": true,
+  "over_cap": true,
+  "rank_drops": true,
+  "min_support": true
+ },
+ "all_agree": true
+}

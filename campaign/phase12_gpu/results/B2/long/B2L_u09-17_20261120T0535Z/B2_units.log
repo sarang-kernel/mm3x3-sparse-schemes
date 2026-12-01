@@ -1,0 +1,15 @@
+B2/r3_u09 try 1 pplus 0.002 cap 165 seed 5309 gpu 1: 51 %, 1595 MiB, 79487 MiB
+B2/r3_u09 rc=0
+B2/r3_u10 try 1 pplus 0.002 cap 165 seed 5310 gpu 1: 45 %, 1533 MiB, 79549 MiB
+B2/r3_u10 rc=143
+B2/r3_u10 stopped after its first checkpoint: kept as partial (not ranked)
+B2/r3_u10 hitcheck: NO_SUMMARY
+B2/r3_u11 try 1 pplus 0.002 cap 165 seed 5311 gpu 7: 49 %, 2487 MiB, 78595 MiB
+B2/r3_u11 rc=0
+B2/r3_u11 hitcheck: HIT summary min_best_support 138
+HIT summary records_by_rank_support [[23, 138]]
+HIT records.jsonl rows 1
+!!! B2/r3_u11: HIT summary min_best_support 138
+HIT summary records_by_rank_support [[23, 138]]
+HIT records.jsonl rows 1
+B2/r3_u11 reported a hit: the long-run job stops after this unit (its states go to W2 first)

@@ -1,0 +1,31 @@
+{
+ "control_passed": false,
+ "patterns_tested": 22,
+ "patterns_rejected_coverage": 0,
+ "best": {
+  "res2": 6.97062660054342e-30,
+  "base": "laneA139",
+  "k": 2,
+  "size": 141
+ },
+ "method_id": "T25",
+ "mode": "control",
+ "cpu_seconds": 83.7,
+ "wall_seconds": 303.9,
+ "best_support": null,
+ "best_rank": null,
+ "schemes": [],
+ "landings": [],
+ "events": [
+  {
+   "kind": "land_fail",
+   "base": "laneA139",
+   "info": {
+    "stage": "tabu_exhausted",
+    "fixed": 133,
+    "fails": 8
+   },
+   "wall": 278.6
+  }
+ ]
+}

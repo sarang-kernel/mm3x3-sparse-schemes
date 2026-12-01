@@ -1,0 +1,42 @@
+{
+ "id": "T36.c1",
+ "parent": "T36",
+ "script": "t36_eo.py",
+ "core": "eo",
+ "consts": {
+  "TAU": 1.2,
+  "WMAX": 40
+ },
+ "engine": {
+  "ring": "Z",
+  "cmax": 4,
+  "tset": [
+   1,
+   -1,
+   2,
+   -2
+  ],
+  "pplus": 0.0
+ },
+ "control": {
+  "instances": "control_set",
+  "wall": 140,
+  "need": 2
+ },
+ "scored": {
+  "mode": "sequential",
+  "starts": [
+   {
+    "hks_range": [
+     146,
+     160
+    ],
+    "n": 6,
+    "order": "random"
+   }
+  ],
+  "per_start_s": 80,
+  "wall": 420
+ },
+ "seed": 7100
+}

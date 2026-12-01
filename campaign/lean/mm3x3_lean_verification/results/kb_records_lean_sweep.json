@@ -1,0 +1,16 @@
+[
+ {
+  "type": "experiment",
+  "phase": "lean",
+  "family": "proof_certificate",
+  "status": "negative_complete",
+  "title": "All 8,855 four-product rebuilds of the 138 mod 3 at budget 137 certified UNSAT by LRAT proofs checked with Lean's verified checker",
+  "summary": "tools/run_lrat.py all-R138: 8855 instances (every 4-subset of 23 products), 8855 certified, answers {'UNSAT': 8855}. CNFs from the original gf3lns_sb encoder (unchanged), CaDiCaL 2.1.2 LRAT proofs (28358 to 261976 steps, 62.9 GB total, deleted after checking, SHA-256 kept), Std.Tactic.BVDecide.LRAT.check (check_sound). Solver CPU 134861.6 s, Lean check CPU 27406.5 s. Supersedes the open item 'Full LRAT certification ... (in progress)'. Trust: Lean compiler and the correctness of the encoder (positive controls only).",
+  "lesson": "The Phase 1 four-product isolation of the 138 mod 3 now rests on verified-checker certificates; mod 5 and m=5 rebuilds were not re-certified.",
+  "do_not_repeat": true,
+  "paths": [
+   "Documents/mm3x3-sweeps/lean/mm3x3_lean_verification/results/lrat_all-R138_summary.json",
+   "Documents/mm3x3-sweeps/lean/mm3x3_lean_verification/results/lrat_all-R138.jsonl"
+  ]
+ }
+]

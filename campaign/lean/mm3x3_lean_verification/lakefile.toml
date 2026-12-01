@@ -1,0 +1,10 @@
+name = "mm3x3_verify"
+version = "1.0.0"
+defaultTargets = ["Mm3x3Verify", "mm3x3verify"]
+
+[[lean_lib]]
+name = "Mm3x3Verify"
+
+[[lean_exe]]
+name = "mm3x3verify"
+root = "Main"

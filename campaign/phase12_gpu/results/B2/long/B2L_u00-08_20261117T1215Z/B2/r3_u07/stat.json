@@ -1,0 +1,42 @@
+{
+ "config": {
+  "pplus": 0.002,
+  "cap": 165,
+  "cap_plus": 170,
+  "seed": 5307,
+  "max_steps": 30000000,
+  "starts": "starts_strict_v2.npz"
+ },
+ "ranked": true,
+ "summary_present": true,
+ "steps_per_walk": 30000000,
+ "busy_s": 2968.4,
+ "levels": {
+  "cand": 0,
+  "N138": 0,
+  "N139": 0,
+  "D139": 1775,
+  "N140": 1
+ },
+ "events": {
+  "walks_le138": 0,
+  "walks_le137": 0,
+  "low_rank": 0,
+  "N139_all": 0
+ },
+ "descriptive": {
+  "N141": 4,
+  "mobile_walks": 216632,
+  "mobile_walks_reaching_23": 215383,
+  "final_rank23_fraction": 0.0001,
+  "final_rank23_fraction_mobile": 0.0001,
+  "raw_patterns_le141": 642,
+  "counters": {
+   "flip_try": 7864308009449,
+   "accepted": 377890716963,
+   "no_partner": 5458747977037,
+   "plus": 11333415
+  }
+ },
+ "source": "/data/ruchita-v2/runs/B2L_u00-08_20261117T1215Z/B2/B2L_u00-08_20261117T1215Z/r3_u07_ckpt.npz"
+}

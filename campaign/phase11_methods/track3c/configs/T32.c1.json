@@ -1,0 +1,51 @@
+{
+ "id": "T32.c1",
+ "parent": "T32",
+ "script": "t32_vds.py",
+ "core": "search",
+ "consts": {
+  "D": 60
+ },
+ "engine": {
+  "ring": "Z",
+  "cmax": 3,
+  "tset": [
+   1,
+   -1
+  ],
+  "pplus": 0.0
+ },
+ "control": {
+  "instances": "control_set",
+  "wall": 60,
+  "need": 2
+ },
+ "scored": {
+  "mode": "sequential",
+  "starts": [
+   {
+    "hks_range": [
+     146,
+     160
+    ],
+    "n": 20,
+    "order": "random"
+   },
+   {
+    "file": "bilr_addtlthree"
+   },
+   {
+    "file": "bilr_twofix"
+   },
+   {
+    "file": "bilr_addtlone"
+   },
+   {
+    "file": "bilr_addtltwo"
+   }
+  ],
+  "per_start_s": 30,
+  "wall": 180
+ },
+ "seed": 7020
+}

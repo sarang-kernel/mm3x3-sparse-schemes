@@ -1,0 +1,13 @@
+{"kind": "attempt", "label": "smirnov139 minus 4", "rank": 23, "support": 139, "res2_fw": null, "res2_lm": 7.889e-31, "wall": 1.5}
+{"kind": "landing", "label": "smirnov139 minus 4", "rank": 23, "support": 139, "valid": true, "new_in_run": true, "start_pattern": true, "route": "pattern-solver", "wall": 32.2}
+SMOKE T30.c1 control ok 32.2 landings 1 passed True {'attempts': 1, 'best': {'res2': 7.888609052210118e-31, 'label': 'smirnov139 minus 4'}}
+{"kind": "attempt", "label": "hks274(s154) minus 8", "rank": 23, "support": 152, "res2_fw": null, "res2_lm": 2.0, "wall": 12.6}
+{"kind": "attempt", "label": "hks10166(s154) minus 9", "rank": 23, "support": 148, "res2_fw": null, "res2_lm": 2.0, "wall": 28.3}
+{"kind": "attempt", "label": "hks7844(s159) minus 6", "rank": 23, "support": 154, "res2_fw": null, "res2_lm": 2.0, "wall": 41.6}
+SMOKE T30.c1 scored ok 41.6 landings 0 passed None {'attempts': 3, 'best': {'res2': 2.0, 'label': 'hks274(s154) minus 8'}}
+{"kind": "attempt", "label": "smirnov139 gauge-raised to 231", "gauge_sigma": 0.0, "support_in": 231, "support_numeric": 163, "wall": 16.7}
+{"kind": "attempt", "label": "laneA139 gauge-raised to 277", "gauge_sigma": 0.0, "support_in": 277, "support_numeric": 217, "wall": 31.9}
+SMOKE T24.c1 control ok 31.9 landings 0 passed False {'attempts': 2, 'best_numeric_support': {'smirnov139 gauge-raised to 231': 163, 'laneA139 gauge-raised to 277': 217}}
+{"kind": "attempt", "label": "classD139", "gauge_sigma": 0.5, "support_in": 139, "support_numeric": 139, "wall": 19.1}
+{"kind": "landing", "label": "classD139 gauge sigma 0.50", "rank": 23, "support": 139, "valid": true, "new_in_run": true, "start_pattern": false, "route": "pattern-solver", "file": "C:\\Users\\saran\\Documents\\Development\\mm3x3-sparse-schemes\\campaign\\phase11_methods\\track3e\\smoke\\schemes\\T24.c1_smoke_1.json", "wall": 24.7}
+SMOKE T24.c1 scored ok 24.7 landings 1 passed None {'attempts': 1, 'best_numeric_support': {'classD139': 139}}

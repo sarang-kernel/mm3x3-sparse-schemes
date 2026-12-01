@@ -1,0 +1,213 @@
+{
+ "config_id": "T31.c1",
+ "phase": "control",
+ "seed": 8000,
+ "instances": [
+  {
+   "tag": "T31.c1_control_0",
+   "best_support": 141,
+   "best_time_s": 0.44600582122802734,
+   "n_le138": 0,
+   "n_reductions": 0,
+   "n_distinct139": 0,
+   "wall_s": 15.0,
+   "cpu_s": 12.4,
+   "steps": 29438,
+   "trace": [
+    [
+     0.0,
+     148
+    ],
+    [
+     0.0,
+     147
+    ],
+    [
+     0.1,
+     146
+    ],
+    [
+     0.1,
+     144
+    ],
+    [
+     0.1,
+     142
+    ],
+    [
+     0.4,
+     141
+    ]
+   ],
+   "plus_stats": {
+    "plus_tried": 0,
+    "plus_ok": 0,
+    "plus_rank22": 0
+   },
+   "instance": "hks5269",
+   "start_support": 148,
+   "target": 141,
+   "passed": true,
+   "out": 32
+  },
+  {
+   "tag": "T31.c1_control_1",
+   "best_support": 141,
+   "best_time_s": 0.2573273181915283,
+   "n_le138": 0,
+   "n_reductions": 0,
+   "n_distinct139": 0,
+   "wall_s": 15.1,
+   "cpu_s": 11.8,
+   "steps": 29653,
+   "trace": [
+    [
+     0.0,
+     147
+    ],
+    [
+     0.0,
+     146
+    ],
+    [
+     0.0,
+     144
+    ],
+    [
+     0.0,
+     142
+    ],
+    [
+     0.3,
+     141
+    ]
+   ],
+   "plus_stats": {
+    "plus_tried": 0,
+    "plus_ok": 0,
+    "plus_rank22": 0
+   },
+   "instance": "hks10204",
+   "start_support": 147,
+   "target": 141,
+   "passed": true,
+   "out": 33
+  },
+  {
+   "tag": "T31.c1_control_2",
+   "best_support": 141,
+   "best_time_s": 0.7008323669433594,
+   "n_le138": 0,
+   "n_reductions": 0,
+   "n_distinct139": 0,
+   "wall_s": 15.0,
+   "cpu_s": 11.5,
+   "steps": 28353,
+   "trace": [
+    [
+     0.0,
+     149
+    ],
+    [
+     0.0,
+     146
+    ],
+    [
+     0.1,
+     145
+    ],
+    [
+     0.2,
+     143
+    ],
+    [
+     0.7,
+     141
+    ]
+   ],
+   "plus_stats": {
+    "plus_tried": 0,
+    "plus_ok": 0,
+    "plus_rank22": 0
+   },
+   "instance": "hks395",
+   "start_support": 149,
+   "target": 141,
+   "passed": true,
+   "out": 31
+  },
+  {
+   "tag": "T31.c1_control_3",
+   "best_support": 142,
+   "best_time_s": 0.8787801265716553,
+   "n_le138": 0,
+   "n_reductions": 0,
+   "n_distinct139": 0,
+   "wall_s": 15.0,
+   "cpu_s": 12.2,
+   "steps": 29268,
+   "trace": [
+    [
+     0.0,
+     150
+    ],
+    [
+     0.0,
+     149
+    ],
+    [
+     0.1,
+     147
+    ],
+    [
+     0.4,
+     145
+    ],
+    [
+     0.7,
+     144
+    ],
+    [
+     0.9,
+     142
+    ]
+   ],
+   "plus_stats": {
+    "plus_tried": 0,
+    "plus_ok": 0,
+    "plus_rank22": 0
+   },
+   "instance": "hks14213",
+   "start_support": 150,
+   "target": 142,
+   "passed": true,
+   "out": 32
+  }
+ ],
+ "n_passed": 4,
+ "n_instances": 4,
+ "control_passed": true,
+ "wall_budget_s": 60.0,
+ "cpu_s": 49.0,
+ "saved": [],
+ "engine": {
+  "ring": "Z",
+  "cmax": 3,
+  "tset": [
+   1,
+   -1,
+   2,
+   -2
+  ],
+  "p": 3,
+  "pplus": 0.0,
+  "plus_k": 60,
+  "plus_w": 12,
+  "lcap": 4096
+ },
+ "consts": {
+  "L": 6,
+  "B": 4,
+  "LEVEL": 3
+ }
+}

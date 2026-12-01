@@ -1,0 +1,380 @@
+{
+ "frame_id": "dd3318ef-d372-4105-bfae-cd6feabd2d04",
+ "name": "Configs T01-T10",
+ "round": 1,
+ "status": "completed",
+ "structured_output": {
+  "submethods": [
+   {
+    "submethod_id": "T01.c1",
+    "parent": "T01",
+    "config": "admissible sub-pattern IP at budget 138 (5 solutions max) on the 8,554 collection schemes not screened in Phase 10, by support",
+    "outcome": "timeout",
+    "best_support": null,
+    "best_rank": null,
+    "cpu_seconds": 308.2,
+    "schemes": [],
+    "notes": "every one of the 2,372 schemes processed (the sparsest of the unscreened part, supports 155 upward) has an infeasible sub-pattern IP at 138, so no scheme over any field with support <= 138 has a pattern inside theirs; the other 6,182 unscreened schemes were not reached; declared wall 12 min; wall 720.3 s, cpu 308.2 s (cpu includes child solver/BFS wall time); the machine was fully loaded (about 8.4 busy cores), so this one-core process received only part of a core and covered less per wall minute than planned; coverage partial (wall cap reached; see stats for the count processed)"
+   },
+   {
+    "submethod_id": "T01.c2",
+    "parent": "T01",
+    "config": "sub-pattern IP at budget 138 on the flip components of the four 139 classes over Z[1/3] (cap 142) and Z[1/24] (cap 142), patterns deduplicated",
+    "outcome": "timeout",
+    "best_support": null,
+    "best_rank": null,
+    "cpu_seconds": 227.3,
+    "schemes": [],
+    "notes": "Z[1/3] cap-142 components: 2,025 states per class (closed), Z[1/24] cap 142: 1,123 per class (closed); 2,527 states read (Smirnov and part of LaneA), 21 distinct canonical patterns, all IP-infeasible at 138; declared wall 7 min; wall 420.0 s, cpu 227.3 s (cpu includes child solver/BFS wall time); the machine was fully loaded (about 8.4 busy cores), so this one-core process received only part of a core and covered less per wall minute than planned; coverage partial (wall cap reached; see stats for the count processed)"
+   },
+   {
+    "submethod_id": "T01.c3",
+    "parent": "T01",
+    "config": "sub-pattern IP at budget 138 on the Z[1/2] flip components (cap start+2, <=3000 states) of the six BILR schemes and Laderman",
+    "outcome": "infeasible",
+    "best_support": null,
+    "best_rank": null,
+    "cpu_seconds": 144.8,
+    "schemes": [],
+    "notes": "complete: 6,575 states (BILR addtlone/addtltwo truncated at 3,000 states; addtlthree 379, twofix 193 closed; Laderman, bilr_lad, bilr_zfzt isolated vertices), 54 distinct patterns, all IP-infeasible at 138; declared wall 7 min; wall 212.8 s, cpu 144.8 s (cpu includes child solver/BFS wall time); the machine was fully loaded (about 8.4 busy cores), so this one-core process received only part of a core and covered less per wall minute than planned; coverage complete"
+   },
+   {
+    "submethod_id": "T02.c1",
+    "parent": "T02",
+    "config": "max-count degeneration LP with exact limits on the 8,554 unscreened collection schemes",
+    "outcome": "best_support_142",
+    "best_support": 142,
+    "best_rank": 23,
+    "cpu_seconds": 279.5,
+    "schemes": [],
+    "notes": "667 of 8,554 unscreened schemes; 506 valid limits, lowest 142; declared wall 10 min; wall 600.2 s, cpu 279.5 s (cpu includes child solver/BFS wall time); the machine was fully loaded (about 8.4 busy cores), so this one-core process received only part of a core and covered less per wall minute than planned; coverage partial (wall cap reached; see stats for the count processed)"
+   },
+   {
+    "submethod_id": "T02.c2",
+    "parent": "T02",
+    "config": "20 randomly weighted LP objectives (weights u^3, u in [0.05,1]) per scheme plus the max-count one, exact limits, on the 4,000 sparsest collection schemes",
+    "outcome": "best_support_139",
+    "best_support": 139,
+    "best_rank": 23,
+    "cpu_seconds": 278.2,
+    "schemes": [
+     "C:\\Users\\saran\\Documents\\Development\\mm3x3-sparse-schemes\\campaign\\phase11_methods\\schemes\\T02.c2_1.json"
+    ],
+    "notes": "200 of the 4,000 sparsest; lowest valid limit 139 (T02.c2_1, from collection dump HKS_p0 index 5, the same scheme as the positive control, on the shared 139 pattern); declared wall 8 min, run with wall cap 6 min (reduced for the shared machine load); wall 361.1 s, cpu 278.2 s (cpu includes child solver/BFS wall time); the machine was fully loaded (about 8.4 busy cores), so this one-core process received only part of a core and covered less per wall minute than planned; coverage partial (wall cap reached; see stats for the count processed); 1 non-trivial kept schemes, supports [139], all on the support pattern of the four 139 classes: True"
+   },
+   {
+    "submethod_id": "T02.c3",
+    "parent": "T02",
+    "config": "per-coefficient forced degenerations (one LP per coefficient not yet covered) on the 139-class flip components over Z[1/3] and Z[1/24], cap 142",
+    "outcome": "timeout",
+    "best_support": null,
+    "best_rank": null,
+    "cpu_seconds": 131.8,
+    "schemes": [],
+    "notes": "26 states only (per-coefficient LPs are costly); no direction gave a valid limit; declared wall 7 min; wall 420.3 s, cpu 131.8 s (cpu includes child solver/BFS wall time); the machine was fully loaded (about 8.4 busy cores), so this one-core process received only part of a core and covered less per wall minute than planned; coverage partial (wall cap reached; see stats for the count processed)"
+   },
+   {
+    "submethod_id": "T03.c1",
+    "parent": "T03",
+    "config": "the special-point candidates of the denser collection part left unsolved in Phase 10, solved on the full variety (90 s), flips depth 2 cap 141",
+    "outcome": "timeout",
+    "best_support": null,
+    "best_rank": null,
+    "cpu_seconds": 321.3,
+    "schemes": [],
+    "notes": "7 Phase-10-unsolved candidates solved on the full variety (all verified points), but the flip cap 141 is below the support of these denser-part schemes (155 upward), so no flip could be taken from the solved points: this configuration tested only the special-point solves (configuration flaw, stated here); declared wall 10 min, run with wall cap 5 min (reduced for the shared machine load); wall 328.0 s, cpu 321.3 s (cpu includes child solver/BFS wall time); the machine was fully loaded (about 8.4 busy cores), so this one-core process received only part of a core and covered less per wall minute than planned; coverage partial (wall cap reached; see stats for the count processed)"
+   },
+   {
+    "submethod_id": "T03.c2",
+    "parent": "T03",
+    "config": "special points on the 139-class flip components over Z[1/3] and Z[1/24] (cap 142), flips depth 2 cap 141",
+    "outcome": "infeasible",
+    "best_support": null,
+    "best_rank": null,
+    "cpu_seconds": 232.8,
+    "schemes": [],
+    "notes": "complete: all 12,592 states of the Z[1/3] and Z[1/24] cap-142 components scanned; no non-generic special point exists on any of them, so nothing to solve; declared wall 7 min; wall 412.3 s, cpu 232.8 s (cpu includes child solver/BFS wall time); the machine was fully loaded (about 8.4 busy cores), so this one-core process received only part of a core and covered less per wall minute than planned; coverage complete"
+   },
+   {
+    "submethod_id": "T03.c3",
+    "parent": "T03",
+    "config": "special points found by scanning the unscreened collection schemes, solved (60 s), flips depth 2 cap 141",
+    "outcome": "timeout",
+    "best_support": null,
+    "best_rank": null,
+    "cpu_seconds": 330.2,
+    "schemes": [],
+    "notes": "44 unscreened schemes scanned, 5 candidates, all 5 undecided by the solver within 60 s; the flip cap 141 is below these schemes' supports (same flaw as T03.c1); declared wall 7 min; wall 457.9 s, cpu 330.2 s (cpu includes child solver/BFS wall time); the machine was fully loaded (about 8.4 busy cores), so this one-core process received only part of a core and covered less per wall minute than planned; coverage partial (wall cap reached; see stats for the count processed)"
+   },
+   {
+    "submethod_id": "T04.c1",
+    "parent": "T04",
+    "config": "3 freed products restricted to pairwise-interacting triples (share a tensor cell), 8 sampled per 139 class, budget 137",
+    "outcome": "timeout",
+    "best_support": null,
+    "best_rank": null,
+    "cpu_seconds": 141.4,
+    "schemes": [],
+    "notes": "5 triples (smirnov139 only): 2 IP-infeasible at 137 (a proof over every field for those triples), 3 hit the 120 s IP time limit (undecided); declared wall 12 min, run with wall cap 9 min (reduced for the shared machine load); wall 623.6 s, cpu 141.4 s (cpu includes child solver/BFS wall time); the machine was fully loaded (about 8.4 busy cores), so this one-core process received only part of a core and covered less per wall minute than planned; coverage partial (wall cap reached; see stats for the count processed)"
+   },
+   {
+    "submethod_id": "T04.c2",
+    "parent": "T04",
+    "config": "2 freed products, all pairs, budget 138, on the six BILR schemes and Laderman",
+    "outcome": "timeout",
+    "best_support": null,
+    "best_rank": null,
+    "cpu_seconds": 269.1,
+    "schemes": [],
+    "notes": "bilr_addtlone all 253 pairs and bilr_addtlthree 249 of 253: IP infeasible at 138; the other five starts not reached; declared wall 7 min; wall 420.7 s, cpu 269.1 s (cpu includes child solver/BFS wall time); the machine was fully loaded (about 8.4 busy cores), so this one-core process received only part of a core and covered less per wall minute than planned; coverage partial (wall cap reached; see stats for the count processed)"
+   },
+   {
+    "submethod_id": "T04.c3",
+    "parent": "T04",
+    "config": "2 freed products, all pairs, budget 138, on the collection schemes of support 140 to 142, by support",
+    "outcome": "timeout",
+    "best_support": null,
+    "best_rank": null,
+    "cpu_seconds": 242,
+    "schemes": [],
+    "notes": "361 pairs on the collection schemes of support 140-142 in support order, all IP-infeasible at 138; declared wall 8 min, run with wall cap 6 min (reduced for the shared machine load); wall 360.0 s, cpu 242.0 s (cpu includes child solver/BFS wall time); the machine was fully loaded (about 8.4 busy cores), so this one-core process received only part of a core and covered less per wall minute than planned; coverage partial (wall cap reached; see stats for the count processed)"
+   },
+   {
+    "submethod_id": "T04.c4",
+    "parent": "T04",
+    "config": "4 freed products (pairwise-interacting quadruples), 3 sampled per 139 class, budget 137",
+    "outcome": "not_runnable",
+    "best_support": null,
+    "best_rank": null,
+    "cpu_seconds": 0.2,
+    "schemes": [],
+    "notes": "no quadruple of pairwise-interacting products exists in the 139 classes, so the configuration has no subsets; replaced by T04.c5; declared wall 8 min, run with wall cap 6 min (reduced for the shared machine load); wall 1.4 s, cpu 0.2 s (cpu includes child solver/BFS wall time); the machine was fully loaded (about 8.4 busy cores), so this one-core process received only part of a core and covered less per wall minute than planned; coverage complete"
+   },
+   {
+    "submethod_id": "T04.c5",
+    "parent": "T04",
+    "config": "4 freed products whose interaction graph is connected (replaces T04.c4: no pairwise-interacting quadruple exists), 2 sampled per 139 class, budget 137",
+    "outcome": "timeout",
+    "best_support": null,
+    "best_rank": null,
+    "cpu_seconds": 234,
+    "schemes": [],
+    "notes": "280 connected quadruples per 139 class; 3 done (smirnov139 [13,14,18,19]: 120 s IP limit, undecided; smirnov139 [5,8,9,21] and laneA139 [7,12,13,15]: IP infeasible at 137); 3 done: 2 IP-infeasible at 137, 1 hit the 120 s IP limit; declared wall 6 min, run with wall cap 5 min (reduced for the shared machine load); wall 328.4 s, cpu 234.0 s (cpu includes child solver/BFS wall time); the machine was fully loaded (about 8.4 busy cores), so this one-core process received only part of a core and covered less per wall minute than planned; coverage partial (wall cap reached; see stats for the count processed)"
+   },
+   {
+    "submethod_id": "T05.c1",
+    "parent": "T05",
+    "config": "iterated toric descent (6 weighted directions per step, sub-pattern fallback) on the 2,000 sparsest-collection schemes not descended in Phase 10 (parts p2, p3), by support",
+    "outcome": "best_support_139",
+    "best_support": 139,
+    "best_rank": 23,
+    "cpu_seconds": 410.6,
+    "schemes": [
+     "C:\\Users\\saran\\Documents\\Development\\mm3x3-sparse-schemes\\campaign\\phase11_methods\\schemes\\T05.c1_1.json",
+     "C:\\Users\\saran\\Documents\\Development\\mm3x3-sparse-schemes\\campaign\\phase11_methods\\schemes\\T05.c1_2.json",
+     "C:\\Users\\saran\\Documents\\Development\\mm3x3-sparse-schemes\\campaign\\phase11_methods\\schemes\\T05.c1_3.json"
+    ],
+    "notes": "66 of the 2,000 schemes (p2, p3) descended; 3 reached support 139 (T05.c1_1..3, all on the shared 139 pattern), none lower; declared wall 12 min, run with wall cap 7 min (reduced for the shared machine load); wall 451.0 s, cpu 410.6 s (cpu includes child solver/BFS wall time); the machine was fully loaded (about 8.4 busy cores), so this one-core process received only part of a core and covered less per wall minute than planned; coverage partial (wall cap reached; see stats for the count processed); 3 non-trivial kept schemes, supports [139, 139, 139], all on the support pattern of the four 139 classes: True"
+   },
+   {
+    "submethod_id": "T05.c2",
+    "parent": "T05",
+    "config": "descent with 25 weighted directions per step and 8 sub-pattern solutions, from the 139-class flip-component states over Z[1/3], cap 142",
+    "outcome": "best_support_139",
+    "best_support": 139,
+    "best_rank": 23,
+    "cpu_seconds": 345.8,
+    "schemes": [
+     "C:\\Users\\saran\\Documents\\Development\\mm3x3-sparse-schemes\\campaign\\phase11_methods\\schemes\\T05.c2_2.json"
+    ],
+    "notes": "8 states descended; finals 139 to 142; one 139 equal to Smirnov itself (state 0, not counted), one other 139 point on the same pattern (T05.c2_2); declared wall 7 min; wall 431.3 s, cpu 345.8 s (cpu includes child solver/BFS wall time); the machine was fully loaded (about 8.4 busy cores), so this one-core process received only part of a core and covered less per wall minute than planned; coverage partial (wall cap reached; see stats for the count processed); 1 non-trivial kept schemes, supports [139], all on the support pattern of the four 139 classes: True; 1 kept file(s) equal to an allowed start up to product order and rescaling (not reported as finds): ['T05.c2_1.json']"
+   },
+   {
+    "submethod_id": "T06.c1",
+    "parent": "T06",
+    "config": "alternating descent with plateau 10 and 60 rounds (Phase 10: plateau 3, 30 rounds) on the 193 collection schemes with special candidates",
+    "outcome": "best_support_145",
+    "best_support": 145,
+    "best_rank": 23,
+    "cpu_seconds": 383.1,
+    "schemes": [],
+    "notes": "22 of the 193 schemes; lowest final 145; declared wall 12 min, run with wall cap 7 min (reduced for the shared machine load); wall 446.1 s, cpu 383.1 s (cpu includes child solver/BFS wall time); the machine was fully loaded (about 8.4 busy cores), so this one-core process received only part of a core and covered less per wall minute than planned; coverage partial (wall cap reached; see stats for the count processed)"
+   },
+   {
+    "submethod_id": "T06.c2",
+    "parent": "T06",
+    "config": "alternating descent (plateau 3) from the Z[1/2] cap-141 flip-component states of the four 139 classes",
+    "outcome": "best_support_139",
+    "best_support": 139,
+    "best_rank": 23,
+    "cpu_seconds": 345.2,
+    "schemes": [
+     "C:\\Users\\saran\\Documents\\Development\\mm3x3-sparse-schemes\\campaign\\phase11_methods\\schemes\\T06.c2_2.json"
+    ],
+    "notes": "11 states; 9 ended at 139 (one equal to Smirnov, one other point kept as T06.c2_2, the rest duplicates), none lower; declared wall 8 min, run with wall cap 6 min (reduced for the shared machine load); wall 381.0 s, cpu 345.2 s (cpu includes child solver/BFS wall time); the machine was fully loaded (about 8.4 busy cores), so this one-core process received only part of a core and covered less per wall minute than planned; coverage partial (wall cap reached; see stats for the count processed); 1 non-trivial kept schemes, supports [139], all on the support pattern of the four 139 classes: True; 1 kept file(s) equal to an allowed start up to product order and rescaling (not reported as finds): ['T06.c2_1.json']"
+   },
+   {
+    "submethod_id": "T07.c1",
+    "parent": "T07",
+    "config": "merges at special points (two slots of equal support, size-1 slots included) on the 8,554 unscreened collection schemes",
+    "outcome": "infeasible",
+    "best_support": null,
+    "best_rank": null,
+    "cpu_seconds": 135.4,
+    "schemes": [],
+    "notes": "complete: none of the 8,554 unscreened schemes has a pair of products with equal supports in two slots, so no merge candidate exists; declared wall 8 min; wall 218.3 s, cpu 135.4 s (cpu includes child solver/BFS wall time); the machine was fully loaded (about 8.4 busy cores), so this one-core process received only part of a core and covered less per wall minute than planned; coverage complete"
+   },
+   {
+    "submethod_id": "T07.c2",
+    "parent": "T07",
+    "config": "merges at special points on the 139-class flip components over Z[1/3] and Z[1/24], cap 142",
+    "outcome": "timeout",
+    "best_support": null,
+    "best_rank": null,
+    "cpu_seconds": 197,
+    "schemes": [],
+    "notes": "8,326 of 12,592 component states; none has a two-slot equal-support pair; declared wall 6 min; wall 360.0 s, cpu 197.0 s (cpu includes child solver/BFS wall time); the machine was fully loaded (about 8.4 busy cores), so this one-core process received only part of a core and covered less per wall minute than planned; coverage partial (wall cap reached; see stats for the count processed)"
+   },
+   {
+    "submethod_id": "T07.c3",
+    "parent": "T07",
+    "config": "merges at special points on the BILR and Laderman flip components over Z[1/2]",
+    "outcome": "timeout",
+    "best_support": null,
+    "best_rank": null,
+    "cpu_seconds": 151.3,
+    "schemes": [],
+    "notes": "3,465 states; one merge candidate, undecided on the full variety within 90 s; declared wall 6 min; wall 390.2 s, cpu 151.3 s (cpu includes child solver/BFS wall time); the machine was fully loaded (about 8.4 busy cores), so this one-core process received only part of a core and covered less per wall minute than planned; coverage partial (wall cap reached; see stats for the count processed)"
+   },
+   {
+    "submethod_id": "T08.c1",
+    "parent": "T08",
+    "config": "per-product forced-vanishing LPs (23 per scheme, every product, not only when the max-count LP vanishes) on the unscreened collection schemes",
+    "outcome": "timeout",
+    "best_support": null,
+    "best_rank": null,
+    "cpu_seconds": 179.3,
+    "schemes": [],
+    "notes": "189 schemes; no forced-vanishing LP was feasible for any product; declared wall 10 min; wall 600.9 s, cpu 179.3 s (cpu includes child solver/BFS wall time); the machine was fully loaded (about 8.4 busy cores), so this one-core process received only part of a core and covered less per wall minute than planned; coverage partial (wall cap reached; see stats for the count processed)"
+   },
+   {
+    "submethod_id": "T08.c2",
+    "parent": "T08",
+    "config": "per-product forced vanishing on the 139-class flip components over Z[1/3] and Z[1/24], cap 142",
+    "outcome": "timeout",
+    "best_support": null,
+    "best_rank": null,
+    "cpu_seconds": 133,
+    "schemes": [],
+    "notes": "164 states; no product can vanish along any torus direction; declared wall 6 min; wall 360.3 s, cpu 133.0 s (cpu includes child solver/BFS wall time); the machine was fully loaded (about 8.4 busy cores), so this one-core process received only part of a core and covered less per wall minute than planned; coverage partial (wall cap reached; see stats for the count processed)"
+   },
+   {
+    "submethod_id": "T08.c3",
+    "parent": "T08",
+    "config": "two-stage: max-count degeneration to a valid limit, then per-product forced vanishing on the limit's own torus, 4,000 sparsest collection schemes",
+    "outcome": "timeout",
+    "best_support": null,
+    "best_rank": null,
+    "cpu_seconds": 249.5,
+    "schemes": [],
+    "notes": "228 schemes, 126 with a valid first-stage limit; no product can vanish on any limit torus; declared wall 7 min; wall 421.2 s, cpu 249.5 s (cpu includes child solver/BFS wall time); the machine was fully loaded (about 8.4 busy cores), so this one-core process received only part of a core and covered less per wall minute than planned; coverage partial (wall cap reached; see stats for the count processed)"
+   },
+   {
+    "submethod_id": "T09.c1",
+    "parent": "T09",
+    "config": "rank-22 rebuild with 3 freed products (one forced to vanish), pairwise-interacting triples, 10 sampled per 139 class",
+    "outcome": "timeout",
+    "best_support": null,
+    "best_rank": null,
+    "cpu_seconds": 420.6,
+    "schemes": [],
+    "notes": "2 interacting triples of smirnov139: the IP is feasible (rank-22 candidate patterns of support 143 and 144, 3 each), and the solver left all 6 undecided (8,192 and 32,768 sign patterns); these are open candidates, not exclusions; declared wall 12 min, run with wall cap 9 min (reduced for the shared machine load); wall 728.2 s, cpu 420.6 s (cpu includes child solver/BFS wall time); the machine was fully loaded (about 8.4 busy cores), so this one-core process received only part of a core and covered less per wall minute than planned; coverage partial (wall cap reached; see stats for the count processed)"
+   },
+   {
+    "submethod_id": "T09.c2",
+    "parent": "T09",
+    "config": "rank-22 rebuild, 2 freed products (one vanishing), all pairs, on the six BILR schemes and Laderman",
+    "outcome": "timeout",
+    "best_support": null,
+    "best_rank": null,
+    "cpu_seconds": 267,
+    "schemes": [],
+    "notes": "223 of the 253 pairs of bilr_addtlone only (no other start reached): the IP returned 2 candidate rank-22 patterns (support 183) for the pair [1, 2], both left undecided by the solver, and was infeasible for every other pair, so 222 pairs are exclusions over every field and 1 pair is open; declared wall 7 min; wall 420.3 s, cpu 267.0 s (cpu includes child solver/BFS wall time); the machine was fully loaded (about 8.4 busy cores), so this one-core process received only part of a core and covered less per wall minute than planned; coverage partial (wall cap reached; see stats for the count processed)"
+   },
+   {
+    "submethod_id": "T09.c3",
+    "parent": "T09",
+    "config": "rank-22 rebuild, 2 freed products (one vanishing), all pairs, on the collection schemes of support 140 to 142",
+    "outcome": "timeout",
+    "best_support": null,
+    "best_rank": null,
+    "cpu_seconds": 222.6,
+    "schemes": [],
+    "notes": "326 pairs of the support-140-142 collection schemes, all IP-infeasible (no rank-22 scheme keeps the other 21 supports); declared wall 8 min, run with wall cap 6 min (reduced for the shared machine load); wall 362.2 s, cpu 222.6 s (cpu includes child solver/BFS wall time); the machine was fully loaded (about 8.4 busy cores), so this one-core process received only part of a core and covered less per wall minute than planned; coverage partial (wall cap reached; see stats for the count processed)"
+   },
+   {
+    "submethod_id": "T10.c1",
+    "parent": "T10",
+    "config": "local rank test at K = 4 (Phase 10: K <= 3) on the 4,000 sparsest collection schemes",
+    "outcome": "timeout",
+    "best_support": null,
+    "best_rank": null,
+    "cpu_seconds": 247.7,
+    "schemes": [],
+    "notes": "97 of the 4,000 sparsest at K = 4: 74 subsets pass float and exact rank tests, all 74 cores decided rank >= K; declared wall 12 min, run with wall cap 6 min (reduced for the shared machine load); wall 362.3 s, cpu 247.7 s (cpu includes child solver/BFS wall time); the machine was fully loaded (about 8.4 busy cores), so this one-core process received only part of a core and covered less per wall minute than planned; coverage partial (wall cap reached; see stats for the count processed)"
+   },
+   {
+    "submethod_id": "T10.c2",
+    "parent": "T10",
+    "config": "local rank test K <= 3 on the 13,376 remaining collection schemes (not tested in Phase 10)",
+    "outcome": "timeout",
+    "best_support": null,
+    "best_rank": null,
+    "cpu_seconds": 250.3,
+    "schemes": [],
+    "notes": "the first launch was killed after its control line by the session outage at about 16:20 and produced no results; it was relaunched unchanged except wall 5 min; 499 schemes, no subset passes at K = 2 or 3; declared wall 10 min, run with wall cap 5 min (reduced for the shared machine load); wall 300.4 s, cpu 250.3 s (cpu includes child solver/BFS wall time); the machine was fully loaded (about 8.4 busy cores), so this one-core process received only part of a core and covered less per wall minute than planned; coverage partial (wall cap reached; see stats for the count processed)"
+   },
+   {
+    "submethod_id": "T10.c3",
+    "parent": "T10",
+    "config": "local rank test K <= 6 on the allowed starts (four 139 classes, Laderman, six BILR)",
+    "outcome": "timeout",
+    "best_support": null,
+    "best_rank": null,
+    "cpu_seconds": 563.3,
+    "schemes": [],
+    "notes": "ran 708 s, above its registered 8-minute wall, because the per-scheme deadline check cannot interrupt the exact core decisions of one scheme at K = 6; K5: 76 exact passes all rank >= K; K6: 1,875 exact passes, 1,853 rank >= K, 22 undecided (core decision needs two modes of rank K-1); declared wall 8 min, run with wall cap 5 min (reduced for the shared machine load); wall 707.9 s, cpu 563.3 s (cpu includes child solver/BFS wall time); the machine was fully loaded (about 8.4 busy cores), so this one-core process received only part of a core and covered less per wall minute than planned; coverage partial (wall cap reached; see stats for the count processed)"
+   },
+   {
+    "submethod_id": "T10.c4",
+    "parent": "T10",
+    "config": "local rank test K <= 4 on the 139-class flip-component states over Z[1/3], cap 142",
+    "outcome": "timeout",
+    "best_support": null,
+    "best_rank": null,
+    "cpu_seconds": 115.3,
+    "schemes": [],
+    "notes": "39 states at K <= 4; no subset passes the float test; declared wall 6 min; wall 363.1 s, cpu 115.3 s (cpu includes child solver/BFS wall time); the machine was fully loaded (about 8.4 busy cores), so this one-core process received only part of a core and covered less per wall minute than planned; coverage partial (wall cap reached; see stats for the count processed)"
+   }
+  ],
+  "fragment_file": "C:\\Users\\saran\\Documents\\Development\\mm3x3-sparse-schemes\\campaign\\phase11_methods\\fragments\\track3_T01_T10.jsonl",
+  "code_dir": "C:\\Users\\saran\\Documents\\Development\\mm3x3-sparse-schemes\\campaign\\phase11_methods\\track3a"
+ },
+ "deviations": [
+  "Coverage was partial in 27 of 31 configurations: the machine was fully loaded (about 8.4 busy cores), so each one-core run received only 25-60% of a core and hit its wall cap. Examples: T01.c1 covered 2,372 of 8,554 unscreened schemes, T02.c1 667, T08.c1 189, T05.c1 66 of 2,000, T06.c1 22 of 193, T10.c1 97 of 4,000, T10.c2 499 of 13,376. Counts are in each result line. All negatives from these configurations are provisional, limited to the inputs actually processed.",
+  "Wall caps were lowered below the registered values for 14 configurations, by 1-6 minutes each, so the session would fit the time budget. The registered and applied caps are in each result line's notes and budget_used.",
+  "T10.c3 ran 708 s, above its registered 8-minute wall, because the per-scheme deadline check cannot interrupt the K=6 exact core decisions for a single scheme.",
+  "T10.c2's first launch was killed by the 16:20 session outage after writing only its control line. It was relaunched unchanged, with a 5-minute wall.",
+  "T04.c4 was not runnable: the 139 classes contain no quadruple of pairwise-interacting products. It was replaced by the newly registered T04.c5, which uses connected quadruples.",
+  "T03.c1 and T03.c3 had a configuration flaw: the flip cap of 141 was below the supports (155 and up) of the denser-part schemes, so no flip was explored. These two runs tested only the special-point solves.",
+  "Positive controls ran once per parent and were reused by every configuration of that parent, because the control code is identical across configurations.",
+  "The sandboxed kernels could not access Documents. Starts were therefore rebuilt and verified from archive copies (the campaign archive for Laderman and the six BILR schemes, phase10_search/states for the four 139 classes), not read from P11/starts. Phase 10 instruments came from the phase10_search.tgz artifact, with the R-derived members excluded.",
+  "cpu_seconds counts the child solver and BFS processes by their wall time, not their measured CPU time.",
+  "The T09.c2 and T04.c5 result lines had wrong notes. Corrected lines were appended; the original lines remain."
+ ],
+ "completion_bullets": [
+  "Registered and ran 31 configurations of T01-T10 on allowed starts only; every positive control passed",
+  "No scheme of support <= 138 and none of rank 22; six verified support-139 schemes (all on the shared 139 pattern) saved to P11/schemes",
+  "Appended 31 result lines plus 2 correction lines to the fragment; copied code, logs and results_track3a.json to P11/track3a"
+ ]
+}

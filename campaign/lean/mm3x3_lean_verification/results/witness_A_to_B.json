@@ -1,0 +1,60 @@
+{
+ "source": "data_src/A.json",
+ "target": "data_src/B.json",
+ "pattern_matches": 2,
+ "results": [
+  {
+   "slot": "id",
+   "perm_X": [
+    0,
+    1,
+    2
+   ],
+   "perm_Y": [
+    0,
+    1,
+    2
+   ],
+   "perm_Z": [
+    0,
+    1,
+    2
+   ],
+   "result": "exponents inconsistent"
+  },
+  {
+   "slot": "tr.cyc2",
+   "perm_X": [
+    0,
+    2,
+    1
+   ],
+   "perm_Y": [
+    2,
+    1,
+    0
+   ],
+   "perm_Z": [
+    0,
+    2,
+    1
+   ],
+   "result": "witness verified exactly",
+   "diag_X": [
+    "1/8",
+    "1/8",
+    "1/8"
+   ],
+   "diag_Y": [
+    "1/8",
+    "1/8",
+    "1/32"
+   ],
+   "diag_Z": [
+    "1/4",
+    "1/16",
+    "1"
+   ]
+  }
+ ]
+}

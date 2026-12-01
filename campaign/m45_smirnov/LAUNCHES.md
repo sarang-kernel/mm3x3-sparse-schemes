@@ -1,0 +1,2 @@
+- launch 1: 2026-10-09 09:54 local, sweep45.py 30 6
+- launch 2 (resumption, declared): 2026-10-09 23:12 local; the 1 TIMEOUT set [2, 4, 11, 18, 20] at budget 138, same worker/encoding, conflict limit 1e9, no wall limit; output resume1.out

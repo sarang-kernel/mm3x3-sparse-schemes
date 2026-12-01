@@ -1,0 +1,54 @@
+{
+ "tag": "T35_scored",
+ "best_support": 139,
+ "best_time_s": 0.0024077892303466797,
+ "n_le138": 0,
+ "n_reductions": 0,
+ "n_distinct139": 2,
+ "wall_s": 720.0,
+ "cpu_s": 404.6,
+ "steps": 1931086,
+ "trace": [
+  [
+   0.0,
+   139
+  ]
+ ],
+ "laneA139": {
+  "steps": 984752,
+  "halvings": 159,
+  "final_lnf": 0.001953125,
+  "energies": [
+   139,
+   140,
+   141,
+   142,
+   143
+  ]
+ },
+ "classD139": {
+  "steps": 946334,
+  "halvings": 158,
+  "final_lnf": 0.00390625,
+  "energies": [
+   139,
+   140,
+   141,
+   142,
+   143
+  ]
+ },
+ "method": "T35",
+ "phase": "scored",
+ "wall_budget_s": 720.0,
+ "seed": 504,
+ "params": {
+  "W": 12,
+  "flat": 0.8,
+  "check": 4000,
+  "cmax": 2
+ },
+ "best_valid_int": true,
+ "saved": [],
+ "cpu_s_total": 404.8
+}

@@ -1,0 +1,113 @@
+{
+ "frame_id": "2757d924-765f-4d69-a483-8720278a3346",
+ "name": "R-allowed",
+ "round": 2,
+ "status": "completed",
+ "structured_output": {
+  "ways": [
+   {
+    "way_id": "R14",
+    "algorithm": "complete admissibility decisions for rebuilds of R by CDCL SAT (CaDiCaL 1.5.3): Tseitin coverage variables, totalizer budget, lexicographic symmetry breaking between freed products",
+    "principle": "Same field-independent question as R08 decided by a different procedure; with symmetry breaking and R's own supports excluded, the budget-138 new-pattern search is exhaustive per subset.",
+    "results": 0,
+    "new_classes": 0,
+    "best_support": null,
+    "schemes": [],
+    "j_values": [],
+    "notes": "Control passed. k=3 budget 138 new patterns: 901/901 representatives UNSAT -> keeping the supports of any 20 of R's products, R's own pattern is the only admissible pattern of support <= 138 over any field (complete). k=3 budget 137: 901/901 UNSAT (agrees with R08). k=4 budget 137: 2936 of 4465 representatives decided before the wall budget: 2933 UNSAT, 3 SAT (freed {3,8,11,16}, {3,8,16,20}, {3,8,16,22}) with rank-21 patterns of support 137, 137, 135; the exact pattern solver leaves them undecided (2^15 to 2^17 sign patterns) and complex LM from 30 starts each finds no solution (evidence only). Representatives 2936..4464 not decided."
+   },
+   {
+    "way_id": "R15",
+    "algorithm": "exact rational interpolation of the family from finitely many members along one slice of R's pattern variety, evaluated at new parameters",
+    "principle": "Seven members on the R12 slice determine every coordinate as a rational function (here Moebius) of the slice parameter; exact fits over Q validated on a held-out node, evaluation without solving any scheme equation, exact verification.",
+    "results": 12,
+    "new_classes": 3,
+    "best_support": 138,
+    "schemes": [
+     "C:\\Users\\saran\\Documents\\Development\\mm3x3-sparse-schemes\\campaign\\phase11_methods\\schemes\\R15_1.json",
+     "C:\\Users\\saran\\Documents\\Development\\mm3x3-sparse-schemes\\campaign\\phase11_methods\\schemes\\R15_2.json",
+     "C:\\Users\\saran\\Documents\\Development\\mm3x3-sparse-schemes\\campaign\\phase11_methods\\schemes\\R15_3.json",
+     "C:\\Users\\saran\\Documents\\Development\\mm3x3-sparse-schemes\\campaign\\phase11_methods\\schemes\\R15_4.json",
+     "C:\\Users\\saran\\Documents\\Development\\mm3x3-sparse-schemes\\campaign\\phase11_methods\\schemes\\R15_5.json",
+     "C:\\Users\\saran\\Documents\\Development\\mm3x3-sparse-schemes\\campaign\\phase11_methods\\schemes\\R15_6.json",
+     "C:\\Users\\saran\\Documents\\Development\\mm3x3-sparse-schemes\\campaign\\phase11_methods\\schemes\\R15_7.json",
+     "C:\\Users\\saran\\Documents\\Development\\mm3x3-sparse-schemes\\campaign\\phase11_methods\\schemes\\R15_8.json",
+     "C:\\Users\\saran\\Documents\\Development\\mm3x3-sparse-schemes\\campaign\\phase11_methods\\schemes\\R15_9.json",
+     "C:\\Users\\saran\\Documents\\Development\\mm3x3-sparse-schemes\\campaign\\phase11_methods\\schemes\\R15_10.json",
+     "C:\\Users\\saran\\Documents\\Development\\mm3x3-sparse-schemes\\campaign\\phase11_methods\\schemes\\R15_11.json",
+     "C:\\Users\\saran\\Documents\\Development\\mm3x3-sparse-schemes\\campaign\\phase11_methods\\schemes\\R15_12.json"
+    ],
+    "j_values": [
+     "25/16",
+     "9/5",
+     "81/56",
+     "169/144",
+     "25/21",
+     "25/24",
+     "49/48",
+     "49/48",
+     "16/15",
+     "36/35",
+     "49/45",
+     "225/176"
+    ],
+    "notes": "Control passed (node r = 3 removed and rebuilt exactly). 12 targets, 12 valid support-138 schemes on R's positions, heights 32-72; 3 new j (169/144, 49/45, 225/176), 9 known."
+   },
+   {
+    "way_id": "R16",
+    "algorithm": "prescribed class invariant from the rational parametrisation of the conic j^2 - j = s^2 (j = 1/(1 - m^2)), imposed as a trace equation; continuation from R, 120-digit Newton, rational recognition",
+    "principle": "The invariant is chosen first and imposed through the trace tr(A_3 B_10 C_10 A_10 B_3 C_3) = (1 - m)/2 on a slice of R's pattern variety; the landed scheme's j is recomputed from all traces.",
+    "results": 6,
+    "new_classes": 5,
+    "best_support": 138,
+    "schemes": [
+     "C:\\Users\\saran\\Documents\\Development\\mm3x3-sparse-schemes\\campaign\\phase11_methods\\schemes\\R16_1.json",
+     "C:\\Users\\saran\\Documents\\Development\\mm3x3-sparse-schemes\\campaign\\phase11_methods\\schemes\\R16_2.json",
+     "C:\\Users\\saran\\Documents\\Development\\mm3x3-sparse-schemes\\campaign\\phase11_methods\\schemes\\R16_3.json",
+     "C:\\Users\\saran\\Documents\\Development\\mm3x3-sparse-schemes\\campaign\\phase11_methods\\schemes\\R16_4.json",
+     "C:\\Users\\saran\\Documents\\Development\\mm3x3-sparse-schemes\\campaign\\phase11_methods\\schemes\\R16_5.json",
+     "C:\\Users\\saran\\Documents\\Development\\mm3x3-sparse-schemes\\campaign\\phase11_methods\\schemes\\R16_6.json"
+    ],
+    "j_values": [
+     "49/45",
+     "64/55",
+     "81/77",
+     "100/91",
+     "121/105",
+     "64/63"
+    ],
+    "notes": "Control passed (m = 1/3 gives j = 9/8). 6 of 6 targets landed with recomputed j equal to the prescribed one; 5 new j (64/55, 81/77, 100/91, 121/105, 64/63); j = 49/45 duplicates R15_11 and is not counted. The first attempt was held by the platform safety check and repeated unchanged."
+   }
+  ],
+  "fragment_file": "C:\\Users\\saran\\Documents\\Development\\mm3x3-sparse-schemes\\campaign\\phase11_methods\\fragments\\track2.jsonl",
+  "code_dir": "C:\\Users\\saran\\Documents\\Development\\mm3x3-sparse-schemes\\campaign\\phase11_methods\\track2",
+  "total_new_classes": 8
+ },
+ "deviations": [
+  "R14 k=4 budget 137 covered 2936 of the 4465 representatives (index order) before the declared wall budget; representatives 2936-4464 are undecided, so the k=4 statement remains partial.",
+  "R14 k=4: three representatives are SAT (admissible rank-21 patterns of support 137, 137, 135); the exact pattern solver could not decide them (sign patterns above its cap) and the complex Levenberg-Marquardt check is evidence only, not a proof of infeasibility.",
+  "About 12 minutes of compute went to an incremental assumption-based SAT variant of R14 (30 subsets), abandoned as 8 times slower; it produced no ledger result.",
+  "The first R14 result line used a non-ledger outcome code; a correction line (outcome timeout) was appended. The R16 run was held once by the platform safety check and repeated unchanged.",
+  "Only three new ways (R14-R16) were run in round 2; lattice-reduction recognition, p-adic Newton from other residue fields, special fibres of degenerations and the k=4 budget-138 new-pattern search were not attempted for lack of time.",
+  "New-class checks used the 62 known classes, the 19 of round 1 and the j fields of audit/audit_rows.jsonl (122 rows) as of 15:50; other fragments written after that were not consulted."
+ ],
+ "completion_bullets": [
+  "Completed the k=3 budget-138 new-pattern search over all 901 representatives by SAT (none outside R's pattern)",
+  "Decided 2936 of 4465 k=4 budget-137 representatives (3 admissible rank-21 patterns left undecided)",
+  "Produced 18 verified support-138 schemes, 8 with new class invariants (R15, R16)"
+ ],
+ "reviewer_findings": [
+  {
+   "verdict": "warn",
+   "severity": "low",
+   "claim": "README attributes an 8x slowdown to incremental SAT, but the tested variant also changed the cardinality encoding",
+   "evidence": "The README round-2 section (appended at msg[62], saved as README_track2.md v2) and the memory note at msg[68] state \"An incremental assumption-based SAT variant of R14 was tried on 30 subsets and was 8 times slower\". The timing is traceable (msg[22]: incremental total 585.8 s vs \"per-query first 30:\u2026 [+419 chars elided]"
+  },
+  {
+   "verdict": "warn",
+   "severity": "low",
+   "claim": "Saved fragment ledger begins with a UTF-8 BOM despite the summary saying it was written without one",
+   "evidence": "track2_fragment.jsonl (207a6fd5-cb50-4205-a9be-588d7ccc42f9) starts with bytes EF BB BF, so json.loads on line 1 raises 'Unexpected UTF-8 BOM'. The seven round-2 lines the worker appended are themselves BOM-free (the BOM is at the file head, from the earlier round-1 writing), so the claim is true as \u2026 [+143 chars elided]"
+  }
+ ]
+}

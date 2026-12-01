@@ -1,0 +1,65 @@
+{
+ "id": "T39.c2",
+ "parent": "T39",
+ "script": "t39_gls.py",
+ "core": "gls",
+ "consts": {
+  "A": 0.1
+ },
+ "engine": {
+  "ring": "Q",
+  "cmax": 3,
+  "tset": [
+   [
+    1,
+    1
+   ],
+   [
+    1,
+    -1
+   ],
+   [
+    1,
+    2
+   ],
+   [
+    1,
+    -2
+   ],
+   [
+    2,
+    1
+   ],
+   [
+    2,
+    -1
+   ]
+  ],
+  "pplus": 0.0
+ },
+ "control": {
+  "instances": "control_set",
+  "wall": 140,
+  "need": 2
+ },
+ "scored": {
+  "mode": "sequential",
+  "starts": [
+   {
+    "file": "smirnov139"
+   },
+   {
+    "file": "laneA139"
+   },
+   {
+    "file": "c235e139"
+   },
+   {
+    "file": "classD139"
+   }
+  ],
+  "per_start_s": 120,
+  "wall": 420
+ },
+ "seed": 7180
+}

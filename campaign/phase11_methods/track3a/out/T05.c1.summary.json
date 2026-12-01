@@ -1,0 +1,36 @@
+{
+ "method_id": "T05.c1",
+ "wall": 451.0,
+ "cpu_seconds": 410.6,
+ "best_support": 139,
+ "best_rank": 23,
+ "schemes": [
+  "C:\\Users\\saran\\<toolhome>\\orgs\\5330bd66-7c01-4afe-a32a-6ad8c1c60416\\workspaces\\dd3318ef-d372-4105-bfae-cd6feabd2d04\\schemes\\T05.c1_1.json",
+  "C:\\Users\\saran\\<toolhome>\\orgs\\5330bd66-7c01-4afe-a32a-6ad8c1c60416\\workspaces\\dd3318ef-d372-4105-bfae-cd6feabd2d04\\schemes\\T05.c1_2.json",
+  "C:\\Users\\saran\\<toolhome>\\orgs\\5330bd66-7c01-4afe-a32a-6ad8c1c60416\\workspaces\\dd3318ef-d372-4105-bfae-cd6feabd2d04\\schemes\\T05.c1_3.json"
+ ],
+ "stats": {
+  "schemes_descended": 66,
+  "lowest_final": 139,
+  "final_hist": {
+   "139": 3,
+   "140": 6,
+   "141": 16,
+   "142": 17,
+   "143": 10,
+   "144": 6,
+   "145": 6,
+   "146": 2
+  }
+ },
+ "positive_control": {
+  "passed": true,
+  "what": "HKS_p0:5: descent path [143, 139] ends at a valid scheme of support 139",
+  "seconds": 2.8,
+  "run": "control run once per parent on 2026-11-04 with this code (shared by its configurations)"
+ },
+ "result": {
+  "complete": false
+ },
+ "config": "iterated toric descent (6 weighted directions per step, sub-pattern fallback) on the 2,000 sparsest-collection schemes not descended in Phase 10 (parts p2, p3), by support"
+}

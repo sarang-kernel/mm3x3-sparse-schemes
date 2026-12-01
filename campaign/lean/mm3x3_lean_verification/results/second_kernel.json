@@ -1,0 +1,107 @@
+{
+ "nanoda": [
+  {
+   "theorem": "Mm3x3.Equivalence.A_equiv_B",
+   "checker": "nanoda",
+   "ok": true,
+   "export_s": 34.1,
+   "check_s": 113.3,
+   "export_bytes": 5425537,
+   "output": "Checked 2017 declarations with no typechecker errors, 1 pretty printer errors: [\n    \"Unable to print axioms\",\n]\n"
+  },
+  {
+   "theorem": "Mm3x3.correct",
+   "checker": "nanoda",
+   "ok": true,
+   "export_s": 10.3,
+   "check_s": 2.9,
+   "export_bytes": 8857010,
+   "output": "Checked 2157 declarations with no typechecker errors, 1 pretty printer errors: [\n    \"Unable to print axioms\",\n]\n"
+  },
+  {
+   "theorem": "Mm3x3.Equivalence.R_fixed_by_same_symmetry",
+   "checker": "nanoda",
+   "ok": true,
+   "export_s": 10.5,
+   "check_s": 64.0,
+   "export_bytes": 5408846,
+   "output": "Checked 2016 declarations with no typechecker errors, 1 pretty printer errors: [\n    \"Unable to print axioms\",\n]\n"
+  },
+  {
+   "theorem": "Mm3x3.Relations.smirnov_json_is_laneA",
+   "checker": "nanoda",
+   "ok": true,
+   "export_s": 12.0,
+   "check_s": 2.7,
+   "export_bytes": 5378244,
+   "output": "Checked 1996 declarations with no typechecker errors, 1 pretty printer errors: [\n    \"Unable to print axioms\",\n]\n"
+  },
+  {
+   "theorem": "Mm3x3.Provenance.benson_is_smirnov_txt",
+   "checker": "nanoda",
+   "ok": true,
+   "export_s": 13.5,
+   "check_s": 6.7,
+   "export_bytes": 5411341,
+   "output": "Checked 2007 declarations with no typechecker errors, 1 pretty printer errors: [\n    \"Unable to print axioms\",\n]\n"
+  },
+  {
+   "theorem": "Mm3x3.Relations.gate_maxsat_m4_is_gauge_of_R",
+   "checker": "nanoda",
+   "ok": true,
+   "export_s": 11.7,
+   "check_s": 24.8,
+   "export_bytes": 5417659,
+   "output": "Checked 2012 declarations with no typechecker errors, 1 pretty printer errors: [\n    \"Unable to print axioms\",\n]\n"
+  },
+  {
+   "theorem": "Mm3x3.Certificates.R_correct",
+   "checker": "nanoda",
+   "ok": true,
+   "export_s": 12.3,
+   "check_s": 14.0,
+   "export_bytes": 8882944,
+   "output": "Checked 2162 declarations with no typechecker errors, 1 pretty printer errors: [\n    \"Unable to print axioms\",\n]\n"
+  },
+  {
+   "theorem": "Mm3x3.Certificates.A_correct",
+   "checker": "nanoda",
+   "ok": true,
+   "export_s": 14.3,
+   "check_s": 13.5,
+   "export_bytes": 8883405,
+   "output": "Checked 2162 declarations with no typechecker errors, 1 pretty printer errors: [\n    \"Unable to print axioms\",\n]\n"
+  },
+  {
+   "theorem": "Mm3x3.Certificates.B_correct",
+   "checker": "nanoda",
+   "ok": true,
+   "export_s": 12.0,
+   "check_s": 13.5,
+   "export_bytes": 8882300,
+   "output": "Checked 2162 declarations with no typechecker errors, 1 pretty printer errors: [\n    \"Unable to print axioms\",\n]\n"
+  },
+  {
+   "theorem": "Mm3x3.Certificates.Smirnov_correct",
+   "checker": "nanoda",
+   "ok": true,
+   "export_s": 11.9,
+   "check_s": 15.3,
+   "export_bytes": 8877494,
+   "output": "Checked 2162 declarations with no typechecker errors, 1 pretty printer errors: [\n    \"Unable to print axioms\",\n]\n"
+  }
+ ],
+ "leanchecker": {
+  "checker": "leanchecker",
+  "modules": [
+   "Mm3x3Verify.Basic",
+   "Mm3x3Verify.Certificates",
+   "Mm3x3Verify.Relations",
+   "Mm3x3Verify.Provenance",
+   "Mm3x3Verify.Equivalence"
+  ],
+  "ok": true,
+  "seconds": 1073,
+  "output": ""
+ }
+}

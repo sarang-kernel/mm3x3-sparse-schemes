@@ -1,0 +1,17 @@
+{"start": "smirnov139", "support": 139, "deletable_positions": 58, "pairs": 9591, "pairs_admissible": 0, "triples_in_deletable": 30856, "triples_admissible": 0, "xl": [], "any_size_closure": "INFEASIBLE", "closure_to_137": "INFEASIBLE", "closure_to_137_set": null, "closure_set": null, "t": 117.5}
+{"start": "laneA139", "support": 139, "deletable_positions": 58, "pairs": 9591, "pairs_admissible": 0, "triples_in_deletable": 30856, "triples_admissible": 0, "xl": [], "any_size_closure": "INFEASIBLE", "closure_to_137": "INFEASIBLE", "closure_to_137_set": null, "closure_set": null, "t": 157.3}
+{"start": "c235e139", "support": 139, "deletable_positions": 58, "pairs": 9591, "pairs_admissible": 0, "triples_in_deletable": 30856, "triples_admissible": 0, "xl": [], "any_size_closure": "INFEASIBLE", "closure_to_137": "INFEASIBLE", "closure_to_137_set": null, "closure_set": null, "t": 197.4}
+{"start": "classD139", "support": 139, "deletable_positions": 58, "pairs": 9591, "pairs_admissible": 0, "triples_in_deletable": 30856, "triples_admissible": 0, "xl": [], "any_size_closure": "INFEASIBLE", "closure_to_137": "INFEASIBLE", "closure_to_137_set": null, "closure_set": null, "t": 237.2}
+{"start": "hks3", "support": 139, "deletable_positions": 58, "pairs": 9591, "pairs_admissible": 0, "triples_in_deletable": 30856, "triples_admissible": 0, "xl": [], "any_size_closure": "INFEASIBLE", "closure_to_137": "INFEASIBLE", "closure_to_137_set": null, "closure_set": null, "t": 277.0}
+{"start": "hks1783", "support": 139, "deletable_positions": 58, "pairs": 9591, "pairs_admissible": 0, "triples_in_deletable": 30856, "triples_admissible": 0, "xl": [], "any_size_closure": "INFEASIBLE", "closure_to_137": "INFEASIBLE", "closure_to_137_set": null, "closure_set": null, "t": 316.8}
+{"start": "hks1784", "support": 139, "deletable_positions": 58, "pairs": 9591, "pairs_admissible": 0, "triples_in_deletable": 30856, "triples_admissible": 0, "xl": [], "any_size_closure": "INFEASIBLE", "closure_to_137": "INFEASIBLE", "closure_to_137_set": null, "closure_set": null, "t": 356.4}
+Traceback (most recent call last):
+  File "C:\Users\saran\Documents\Development\mm3x3-sparse-schemes\campaign\phase11_methods\track3b\t17c.py", line 171, in <module>
+    main()
+  File "C:\Users\saran\Documents\Development\mm3x3-sparse-schemes\campaign\phase11_methods\track3b\t17c.py", line 137, in main
+    s = common.clean(load(nm, S, H))
+                     ^^^^^^^^^^^^^^
+  File "C:\Users\saran\Documents\Development\mm3x3-sparse-schemes\campaign\phase11_methods\track3b\t17c.py", line 32, in load
+    return common.from_int(H[int(name[3:])])
+                             ^^^^^^^^^^^^^
+ValueError: invalid literal for int() with base 10: '142_C01'

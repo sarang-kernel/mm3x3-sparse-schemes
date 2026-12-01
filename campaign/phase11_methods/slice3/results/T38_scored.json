@@ -1,0 +1,138 @@
+{
+ "tag": "T38_scored",
+ "best_support": 139,
+ "best_time_s": 2.1088054180145264,
+ "n_le138": 0,
+ "n_reductions": 0,
+ "n_distinct139": 6,
+ "wall_s": 720.0,
+ "cpu_s": 546.1,
+ "steps": 1859117,
+ "trace": [
+  [
+   2.1,
+   140
+  ],
+  [
+   2.1,
+   139
+  ]
+ ],
+ "starts_used": [
+  [
+   2690,
+   140,
+   {
+    "steps": 288710,
+    "accepted": 192581,
+    "final_beta": 0.05,
+    "best": 139
+   }
+  ],
+  [
+   2689,
+   140,
+   {
+    "steps": 290970,
+    "accepted": 194152,
+    "final_beta": 0.05,
+    "best": 139
+   }
+  ],
+  [
+   2688,
+   140,
+   {
+    "steps": 304600,
+    "accepted": 202657,
+    "final_beta": 0.05,
+    "best": 139
+   }
+  ],
+  [
+   1889,
+   141,
+   {
+    "steps": 308996,
+    "accepted": 206458,
+    "final_beta": 0.05,
+    "best": 139
+   }
+  ],
+  [
+   2970,
+   141,
+   {
+    "steps": 336543,
+    "accepted": 224163,
+    "final_beta": 0.05,
+    "best": 139
+   }
+  ],
+  [
+   1888,
+   141,
+   {
+    "steps": 329298,
+    "accepted": 219551,
+    "final_beta": 0.05,
+    "best": 139
+   }
+  ]
+ ],
+ "method": "T38",
+ "phase": "scored",
+ "wall_budget_s": 720.0,
+ "seed": 507,
+ "params": {
+  "gamma": 0.5,
+  "f_target": 0.35,
+  "adapt": 500,
+  "per_start_s": 120,
+  "cmax": 2
+ },
+ "best_valid_int": true,
+ "saved": [
+  {
+   "kind": "support139",
+   "rank": 23,
+   "support": 139,
+   "valid": true,
+   "tmp": "C:\\Users\\saran\\Documents\\Development\\mm3x3-sparse-schemes\\campaign\\phase11_methods\\slice3\\out\\T38_scored\\cand_T38_scored_1.json",
+   "path": "C:\\Users\\saran\\Documents\\Development\\mm3x3-sparse-schemes\\campaign\\phase11_methods\\schemes\\T38_1.json"
+  },
+  {
+   "kind": "support139",
+   "rank": 23,
+   "support": 139,
+   "valid": true,
+   "tmp": "C:\\Users\\saran\\Documents\\Development\\mm3x3-sparse-schemes\\campaign\\phase11_methods\\slice3\\out\\T38_scored\\cand_T38_scored_2.json",
+   "path": "C:\\Users\\saran\\Documents\\Development\\mm3x3-sparse-schemes\\campaign\\phase11_methods\\schemes\\T38_2.json"
+  },
+  {
+   "kind": "support139",
+   "rank": 23,
+   "support": 139,
+   "valid": true,
+   "tmp": "C:\\Users\\saran\\Documents\\Development\\mm3x3-sparse-schemes\\campaign\\phase11_methods\\slice3\\out\\T38_scored\\cand_T38_scored_3.json",
+   "path": "C:\\Users\\saran\\Documents\\Development\\mm3x3-sparse-schemes\\campaign\\phase11_methods\\schemes\\T38_3.json"
+  },
+  {
+   "kind": "support139",
+   "rank": 23,
+   "support": 139,
+   "valid": true,
+   "tmp": "C:\\Users\\saran\\Documents\\Development\\mm3x3-sparse-schemes\\campaign\\phase11_methods\\slice3\\out\\T38_scored\\cand_T38_scored_4.json",
+   "path": "C:\\Users\\saran\\Documents\\Development\\mm3x3-sparse-schemes\\campaign\\phase11_methods\\schemes\\T38_4.json"
+  },
+  {
+   "kind": "support139",
+   "rank": 23,
+   "support": 139,
+   "valid": true,
+   "tmp": "C:\\Users\\saran\\Documents\\Development\\mm3x3-sparse-schemes\\campaign\\phase11_methods\\slice3\\out\\T38_scored\\cand_T38_scored_5.json",
+   "path": "C:\\Users\\saran\\Documents\\Development\\mm3x3-sparse-schemes\\campaign\\phase11_methods\\schemes\\T38_5.json"
+  }
+ ],
+ "cpu_s_total": 546.5
+}

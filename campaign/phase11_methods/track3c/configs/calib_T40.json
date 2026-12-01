@@ -1,0 +1,63 @@
+{
+ "id": "calib_T40",
+ "parent": "T40",
+ "script": "t40_gww.py",
+ "core": "gww",
+ "engine": {
+  "ring": "Z",
+  "cmax": 2,
+  "tset": [
+   1,
+   -1
+  ]
+ },
+ "consts": {},
+ "control": {
+  "instances": [
+   {
+    "kind": "deep",
+    "seed": 0,
+    "K": 3000,
+    "hi": 165,
+    "lo": 150
+   },
+   {
+    "kind": "deep",
+    "seed": 1,
+    "K": 3000,
+    "hi": 165,
+    "lo": 150
+   },
+   {
+    "kind": "deep",
+    "seed": 2,
+    "K": 3000,
+    "hi": 165,
+    "lo": 150
+   },
+   {
+    "kind": "deep",
+    "seed": 3,
+    "K": 3000,
+    "hi": 165,
+    "lo": 150
+   },
+   {
+    "kind": "hks",
+    "seed": 0,
+    "lo": 150,
+    "hi": 156
+   },
+   {
+    "kind": "hks",
+    "seed": 1,
+    "lo": 150,
+    "hi": 156
+   }
+  ],
+  "wall": 450,
+  "target": 139,
+  "need": 1
+ },
+ "seed": 12
+}

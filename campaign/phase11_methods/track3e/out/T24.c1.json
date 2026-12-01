@@ -1,0 +1,675 @@
+{
+ "method_id": "T24.c1",
+ "control": {
+  "cpu_seconds": 158.8,
+  "wall_seconds": 226.3,
+  "best_support": 139,
+  "best_rank": 23,
+  "schemes": [],
+  "landings": [
+   {
+    "label": "laneA139 gauge-raised to 190 gauge sigma 0.00",
+    "rank": 23,
+    "support": 139,
+    "valid": true,
+    "new_in_run": true,
+    "start_pattern": true,
+    "route": "pattern-solver"
+   }
+  ],
+  "events": [
+   {
+    "kind": "attempt",
+    "label": "smirnov139 gauge-raised to 254",
+    "gauge_sigma": 0.0,
+    "support_in": 254,
+    "support_numeric": 167,
+    "wall": 17.4
+   },
+   {
+    "kind": "attempt",
+    "label": "laneA139 gauge-raised to 311",
+    "gauge_sigma": 0.0,
+    "support_in": 311,
+    "support_numeric": 195,
+    "wall": 33.3
+   },
+   {
+    "kind": "attempt",
+    "label": "c235e139 gauge-raised to 251",
+    "gauge_sigma": 0.0,
+    "support_in": 251,
+    "support_numeric": 205,
+    "wall": 49.2
+   },
+   {
+    "kind": "attempt",
+    "label": "classD139 gauge-raised to 276",
+    "gauge_sigma": 0.0,
+    "support_in": 276,
+    "support_numeric": 547,
+    "wall": 77.2
+   },
+   {
+    "kind": "attempt",
+    "label": "smirnov139 gauge-raised to 249",
+    "gauge_sigma": 0.0,
+    "support_in": 249,
+    "support_numeric": 163,
+    "wall": 97.3
+   },
+   {
+    "kind": "attempt",
+    "label": "laneA139 gauge-raised to 227",
+    "gauge_sigma": 0.0,
+    "support_in": 227,
+    "support_numeric": 196,
+    "wall": 113.9
+   },
+   {
+    "kind": "attempt",
+    "label": "c235e139 gauge-raised to 245",
+    "gauge_sigma": 0.0,
+    "support_in": 245,
+    "support_numeric": 177,
+    "wall": 128.4
+   },
+   {
+    "kind": "attempt",
+    "label": "classD139 gauge-raised to 292",
+    "gauge_sigma": 0.0,
+    "support_in": 292,
+    "support_numeric": 377,
+    "wall": 143.2
+   },
+   {
+    "kind": "attempt",
+    "label": "smirnov139 gauge-raised to 288",
+    "gauge_sigma": 0.0,
+    "support_in": 288,
+    "support_numeric": 193,
+    "wall": 160.4
+   },
+   {
+    "kind": "attempt",
+    "label": "laneA139 gauge-raised to 190",
+    "gauge_sigma": 0.0,
+    "support_in": 190,
+    "support_numeric": 139,
+    "wall": 179.4
+   },
+   {
+    "kind": "landing",
+    "label": "laneA139 gauge-raised to 190 gauge sigma 0.00",
+    "rank": 23,
+    "support": 139,
+    "valid": true,
+    "new_in_run": true,
+    "start_pattern": true,
+    "route": "pattern-solver",
+    "wall": 206.8
+   },
+   {
+    "kind": "attempt",
+    "label": "c235e139 gauge-raised to 302",
+    "gauge_sigma": 0.0,
+    "support_in": 302,
+    "support_numeric": 209,
+    "wall": 226.3
+   }
+  ],
+  "stats": {
+   "attempts": 11,
+   "best_numeric_support": {
+    "smirnov139 gauge-raised to 254": 167,
+    "laneA139 gauge-raised to 311": 195,
+    "c235e139 gauge-raised to 251": 205,
+    "classD139 gauge-raised to 276": 547,
+    "smirnov139 gauge-raised to 249": 163,
+    "laneA139 gauge-raised to 227": 196,
+    "c235e139 gauge-raised to 245": 177,
+    "classD139 gauge-raised to 292": 377,
+    "smirnov139 gauge-raised to 288": 193,
+    "laneA139 gauge-raised to 190": 139,
+    "c235e139 gauge-raised to 302": 209
+   }
+  },
+  "control_passed": true,
+  "control_what": "the four 139 classes under random integer gauges (two +-1 shears per slot, support raised), CMA-ES from the identity, landing land2: 11 states, numeric supports reached [139, 163, 167, 177, 193, 195, 196, 205, 209, 377, 547], exact landings 1 (supports [139])"
+ },
+ "scored": {
+  "cpu_seconds": 651.6,
+  "wall_seconds": 761.3,
+  "best_support": 139,
+  "best_rank": 23,
+  "schemes": [],
+  "landings": [
+   {
+    "label": "hks3(s139) gauge sigma 0.25",
+    "rank": 23,
+    "support": 139,
+    "valid": true,
+    "new_in_run": true,
+    "start_pattern": true,
+    "route": "pattern-solver"
+   },
+   {
+    "label": "hks1784(s139) gauge sigma 0.25",
+    "rank": 23,
+    "support": 139,
+    "valid": true,
+    "new_in_run": true,
+    "start_pattern": true,
+    "route": "pattern-solver"
+   },
+   {
+    "label": "c235e139 gauge sigma 0.50",
+    "rank": 23,
+    "support": 139,
+    "valid": true,
+    "new_in_run": true,
+    "start_pattern": true,
+    "route": "pattern-solver"
+   },
+   {
+    "label": "hks1783(s139) gauge sigma 0.25",
+    "rank": 23,
+    "support": 139,
+    "valid": true,
+    "new_in_run": true,
+    "start_pattern": true,
+    "route": "pattern-solver"
+   },
+   {
+    "label": "hks2688(s140) gauge sigma 0.25",
+    "rank": 23,
+    "support": 140,
+    "valid": true,
+    "new_in_run": true,
+    "start_pattern": true,
+    "route": "pattern-solver"
+   }
+  ],
+  "events": [
+   {
+    "kind": "attempt",
+    "label": "smirnov139",
+    "gauge_sigma": 0.25,
+    "support_in": 139,
+    "support_numeric": 502,
+    "wall": 15.3
+   },
+   {
+    "kind": "attempt",
+    "label": "laderman",
+    "gauge_sigma": 0.5,
+    "support_in": 153,
+    "support_numeric": 155,
+    "wall": 30.5
+   },
+   {
+    "kind": "attempt",
+    "label": "hks2689(s140)",
+    "gauge_sigma": 0.5,
+    "support_in": 140,
+    "support_numeric": 166,
+    "wall": 45.3
+   },
+   {
+    "kind": "attempt",
+    "label": "hks11418(s142)",
+    "gauge_sigma": 0.5,
+    "support_in": 142,
+    "support_numeric": 142,
+    "wall": 59.8
+   },
+   {
+    "kind": "attempt",
+    "label": "hks1888(s141)",
+    "gauge_sigma": 0.25,
+    "support_in": 141,
+    "support_numeric": 273,
+    "wall": 74.3
+   },
+   {
+    "kind": "attempt",
+    "label": "hks15784(s142)",
+    "gauge_sigma": 0.5,
+    "support_in": 142,
+    "support_numeric": 167,
+    "wall": 88.7
+   },
+   {
+    "kind": "attempt",
+    "label": "classD139",
+    "gauge_sigma": 0.25,
+    "support_in": 139,
+    "support_numeric": 233,
+    "wall": 103.2
+   },
+   {
+    "kind": "attempt",
+    "label": "hks647(s143)",
+    "gauge_sigma": 0.25,
+    "support_in": 143,
+    "support_numeric": 143,
+    "wall": 118.0
+   },
+   {
+    "kind": "attempt",
+    "label": "bilr_twofix",
+    "gauge_sigma": 0.5,
+    "support_in": 150,
+    "support_numeric": 173,
+    "wall": 132.4
+   },
+   {
+    "kind": "attempt",
+    "label": "bilr_lad",
+    "gauge_sigma": 0.5,
+    "support_in": 153,
+    "support_numeric": 155,
+    "wall": 153.5
+   },
+   {
+    "kind": "attempt",
+    "label": "hks3(s139)",
+    "gauge_sigma": 0.25,
+    "support_in": 139,
+    "support_numeric": 139,
+    "wall": 169.5
+   },
+   {
+    "kind": "landing",
+    "label": "hks3(s139) gauge sigma 0.25",
+    "rank": 23,
+    "support": 139,
+    "valid": true,
+    "new_in_run": true,
+    "start_pattern": true,
+    "route": "pattern-solver",
+    "wall": 173.3
+   },
+   {
+    "kind": "attempt",
+    "label": "hks1784(s139)",
+    "gauge_sigma": 0.25,
+    "support_in": 139,
+    "support_numeric": 139,
+    "wall": 187.4
+   },
+   {
+    "kind": "landing",
+    "label": "hks1784(s139) gauge sigma 0.25",
+    "rank": 23,
+    "support": 139,
+    "valid": true,
+    "new_in_run": true,
+    "start_pattern": true,
+    "route": "pattern-solver",
+    "wall": 192.8
+   },
+   {
+    "kind": "attempt",
+    "label": "bilr_zfzt",
+    "gauge_sigma": 0.25,
+    "support_in": 201,
+    "support_numeric": 173,
+    "wall": 207.6
+   },
+   {
+    "kind": "attempt",
+    "label": "bilr_addtltwo",
+    "gauge_sigma": 0.5,
+    "support_in": 186,
+    "support_numeric": 404,
+    "wall": 223.4
+   },
+   {
+    "kind": "attempt",
+    "label": "hks2934(s142)",
+    "gauge_sigma": 0.25,
+    "support_in": 142,
+    "support_numeric": 142,
+    "wall": 237.7
+   },
+   {
+    "kind": "attempt",
+    "label": "hks2970(s141)",
+    "gauge_sigma": 0.5,
+    "support_in": 141,
+    "support_numeric": 390,
+    "wall": 252.0
+   },
+   {
+    "kind": "attempt",
+    "label": "laneA139",
+    "gauge_sigma": 0.25,
+    "support_in": 139,
+    "support_numeric": 383,
+    "wall": 265.9
+   },
+   {
+    "kind": "attempt",
+    "label": "hks1889(s141)",
+    "gauge_sigma": 0.5,
+    "support_in": 141,
+    "support_numeric": 168,
+    "wall": 280.1
+   },
+   {
+    "kind": "attempt",
+    "label": "hks2952(s142)",
+    "gauge_sigma": 0.25,
+    "support_in": 142,
+    "support_numeric": 146,
+    "wall": 294.5
+   },
+   {
+    "kind": "attempt",
+    "label": "hks142_nonperfect",
+    "gauge_sigma": 0.5,
+    "support_in": 142,
+    "support_numeric": 142,
+    "wall": 310.4
+   },
+   {
+    "kind": "attempt",
+    "label": "hks2953(s142)",
+    "gauge_sigma": 0.5,
+    "support_in": 142,
+    "support_numeric": 157,
+    "wall": 325.2
+   },
+   {
+    "kind": "attempt",
+    "label": "c235e139",
+    "gauge_sigma": 0.5,
+    "support_in": 139,
+    "support_numeric": 139,
+    "wall": 340.2
+   },
+   {
+    "kind": "landing",
+    "label": "c235e139 gauge sigma 0.50",
+    "rank": 23,
+    "support": 139,
+    "valid": true,
+    "new_in_run": true,
+    "start_pattern": true,
+    "route": "pattern-solver",
+    "wall": 344.2
+   },
+   {
+    "kind": "attempt",
+    "label": "hks2690(s140)",
+    "gauge_sigma": 0.5,
+    "support_in": 140,
+    "support_numeric": 162,
+    "wall": 359.2
+   },
+   {
+    "kind": "attempt",
+    "label": "hks13903(s142)",
+    "gauge_sigma": 0.5,
+    "support_in": 142,
+    "support_numeric": 151,
+    "wall": 374.9
+   },
+   {
+    "kind": "attempt",
+    "label": "hks648(s143)",
+    "gauge_sigma": 0.25,
+    "support_in": 143,
+    "support_numeric": 143,
+    "wall": 390.2
+   },
+   {
+    "kind": "attempt",
+    "label": "hks1783(s139)",
+    "gauge_sigma": 0.25,
+    "support_in": 139,
+    "support_numeric": 139,
+    "wall": 407.3
+   },
+   {
+    "kind": "landing",
+    "label": "hks1783(s139) gauge sigma 0.25",
+    "rank": 23,
+    "support": 139,
+    "valid": true,
+    "new_in_run": true,
+    "start_pattern": true,
+    "route": "pattern-solver",
+    "wall": 412.9
+   },
+   {
+    "kind": "attempt",
+    "label": "hks2688(s140)",
+    "gauge_sigma": 0.25,
+    "support_in": 140,
+    "support_numeric": 140,
+    "wall": 427.9
+   },
+   {
+    "kind": "landing",
+    "label": "hks2688(s140) gauge sigma 0.25",
+    "rank": 23,
+    "support": 140,
+    "valid": true,
+    "new_in_run": true,
+    "start_pattern": true,
+    "route": "pattern-solver",
+    "wall": 433.7
+   },
+   {
+    "kind": "attempt",
+    "label": "hks10188(s141)",
+    "gauge_sigma": 0.25,
+    "support_in": 141,
+    "support_numeric": 141,
+    "wall": 450.1
+   },
+   {
+    "kind": "attempt",
+    "label": "hks142_C01",
+    "gauge_sigma": 0.5,
+    "support_in": 142,
+    "support_numeric": 142,
+    "wall": 465.0
+   },
+   {
+    "kind": "attempt",
+    "label": "hks2935(s142)",
+    "gauge_sigma": 0.25,
+    "support_in": 142,
+    "support_numeric": 188,
+    "wall": 481.3
+   },
+   {
+    "kind": "attempt",
+    "label": "bilr_addtlthree",
+    "gauge_sigma": 0.25,
+    "support_in": 147,
+    "support_numeric": 174,
+    "wall": 501.2
+   },
+   {
+    "kind": "attempt",
+    "label": "bilr_addtlone",
+    "gauge_sigma": 0.5,
+    "support_in": 186,
+    "support_numeric": 207,
+    "wall": 517.3
+   },
+   {
+    "kind": "attempt",
+    "label": "hks4269(s141)",
+    "gauge_sigma": 0.25,
+    "support_in": 141,
+    "support_numeric": 141,
+    "wall": 533.9
+   },
+   {
+    "kind": "attempt",
+    "label": "hks3(s139)",
+    "gauge_sigma": 0.25,
+    "support_in": 139,
+    "support_numeric": 189,
+    "wall": 549.4
+   },
+   {
+    "kind": "attempt",
+    "label": "laneA139",
+    "gauge_sigma": 0.5,
+    "support_in": 139,
+    "support_numeric": 158,
+    "wall": 565.6
+   },
+   {
+    "kind": "attempt",
+    "label": "hks1889(s141)",
+    "gauge_sigma": 0.25,
+    "support_in": 141,
+    "support_numeric": 141,
+    "wall": 582.0
+   },
+   {
+    "kind": "attempt",
+    "label": "bilr_addtltwo",
+    "gauge_sigma": 0.25,
+    "support_in": 186,
+    "support_numeric": 385,
+    "wall": 597.1
+   },
+   {
+    "kind": "attempt",
+    "label": "laderman",
+    "gauge_sigma": 0.5,
+    "support_in": 153,
+    "support_numeric": 387,
+    "wall": 615.3
+   },
+   {
+    "kind": "attempt",
+    "label": "hks142_C01",
+    "gauge_sigma": 0.5,
+    "support_in": 142,
+    "support_numeric": 153,
+    "wall": 631.9
+   },
+   {
+    "kind": "attempt",
+    "label": "hks2690(s140)",
+    "gauge_sigma": 0.5,
+    "support_in": 140,
+    "support_numeric": 164,
+    "wall": 648.0
+   },
+   {
+    "kind": "attempt",
+    "label": "hks1888(s141)",
+    "gauge_sigma": 0.5,
+    "support_in": 141,
+    "support_numeric": 141,
+    "wall": 664.7
+   },
+   {
+    "kind": "attempt",
+    "label": "bilr_twofix",
+    "gauge_sigma": 0.5,
+    "support_in": 150,
+    "support_numeric": 150,
+    "wall": 681.7
+   },
+   {
+    "kind": "attempt",
+    "label": "classD139",
+    "gauge_sigma": 0.5,
+    "support_in": 139,
+    "support_numeric": 404,
+    "wall": 696.6
+   },
+   {
+    "kind": "attempt",
+    "label": "hks2934(s142)",
+    "gauge_sigma": 0.5,
+    "support_in": 142,
+    "support_numeric": 142,
+    "wall": 712.0
+   },
+   {
+    "kind": "attempt",
+    "label": "hks2952(s142)",
+    "gauge_sigma": 0.5,
+    "support_in": 142,
+    "support_numeric": 142,
+    "wall": 730.1
+   },
+   {
+    "kind": "attempt",
+    "label": "hks11418(s142)",
+    "gauge_sigma": 0.25,
+    "support_in": 142,
+    "support_numeric": 168,
+    "wall": 746.6
+   },
+   {
+    "kind": "attempt",
+    "label": "hks648(s143)",
+    "gauge_sigma": 0.5,
+    "support_in": 143,
+    "support_numeric": 143,
+    "wall": 761.3
+   }
+  ],
+  "stats": {
+   "attempts": 47,
+   "best_numeric_support": {
+    "smirnov139": 502,
+    "laderman": 155,
+    "hks2689(s140)": 166,
+    "hks11418(s142)": 142,
+    "hks1888(s141)": 141,
+    "hks15784(s142)": 167,
+    "classD139": 233,
+    "hks647(s143)": 143,
+    "bilr_twofix": 150,
+    "bilr_lad": 155,
+    "hks3(s139)": 139,
+    "hks1784(s139)": 139,
+    "bilr_zfzt": 173,
+    "bilr_addtltwo": 385,
+    "hks2934(s142)": 142,
+    "hks2970(s141)": 390,
+    "laneA139": 158,
+    "hks1889(s141)": 141,
+    "hks2952(s142)": 142,
+    "hks142_nonperfect": 142,
+    "hks2953(s142)": 157,
+    "c235e139": 139,
+    "hks2690(s140)": 162,
+    "hks13903(s142)": 151,
+    "hks648(s143)": 143,
+    "hks1783(s139)": 139,
+    "hks2688(s140)": 140,
+    "hks10188(s141)": 141,
+    "hks142_C01": 142,
+    "hks2935(s142)": 188,
+    "bilr_addtlthree": 174,
+    "bilr_addtlone": 207,
+    "hks4269(s141)": 141
+   }
+  },
+  "control_passed": null,
+  "control_what": null
+ },
+ "pattern_solver_worker": {
+  "calls": 6,
+  "solved": 6,
+  "timeouts": 0,
+  "restarts": 1,
+  "cpu": 9.7,
+  "wall": 28.6
+ }
+}

@@ -1,0 +1,49 @@
+{
+ "run": "gate_smirnov_p3_cap147",
+ "start": "Smirnov",
+ "p": 3,
+ "cap": 147,
+ "ref": {
+  "closed": true,
+  "size": 769,
+  "edges": 13888,
+  "over_cap": 18288,
+  "rank_drops": 0,
+  "min_support": 139
+ },
+ "ref_source": "phase8/runs/gate_smirnov_p3_cap147/out.txt",
+ "lean": {
+  "check": "bfs",
+  "name": "Smirnov",
+  "p": 3,
+  "cap": 147,
+  "closed": true,
+  "size": 769,
+  "edges": 13888,
+  "over_cap": 18288,
+  "rank_drops": 0,
+  "min_support": 139,
+  "hist": {
+   "139": 1,
+   "140": 4,
+   "141": 12,
+   "142": 22,
+   "143": 42,
+   "144": 72,
+   "145": 129,
+   "146": 194,
+   "147": 293
+  },
+  "seconds": 6
+ },
+ "wall_s": 6.7,
+ "agree": {
+  "closed": true,
+  "size": true,
+  "edges": true,
+  "over_cap": true,
+  "rank_drops": true,
+  "min_support": true
+ },
+ "all_agree": true
+}

@@ -1,0 +1,48 @@
+{
+ "id": "T36.c2",
+ "parent": "T36",
+ "script": "t36_eo.py",
+ "core": "eo",
+ "consts": {
+  "TAU": 2.0,
+  "WMAX": 20
+ },
+ "engine": {
+  "ring": "F",
+  "p": 5,
+  "ps_timeout": 60,
+  "max_ps": 5,
+  "pplus": 0.0
+ },
+ "control": {
+  "instances": "control_set",
+  "wall": 60,
+  "need": 2
+ },
+ "scored": {
+  "mode": "sequential",
+  "starts": [
+   {
+    "file": "smirnov139"
+   },
+   {
+    "file": "laneA139"
+   },
+   {
+    "file": "c235e139"
+   },
+   {
+    "file": "classD139"
+   },
+   {
+    "file": "hks142_C01"
+   },
+   {
+    "file": "hks142_nonperfect"
+   }
+  ],
+  "per_start_s": 45,
+  "wall": 180
+ },
+ "seed": 7110
+}

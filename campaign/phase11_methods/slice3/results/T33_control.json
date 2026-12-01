@@ -1,0 +1,68 @@
+{
+ "tag": "T33_control",
+ "best_support": 139,
+ "best_time_s": 0.10248565673828125,
+ "n_le138": 0,
+ "n_reductions": 0,
+ "n_distinct139": 1,
+ "wall_s": 120.0,
+ "cpu_s": 85.6,
+ "steps": 68426,
+ "trace": [
+  [
+   0.1,
+   154
+  ],
+  [
+   0.1,
+   152
+  ],
+  [
+   0.1,
+   148
+  ],
+  [
+   0.1,
+   146
+  ],
+  [
+   0.1,
+   142
+  ],
+  [
+   0.1,
+   141
+  ],
+  [
+   0.1,
+   140
+  ],
+  [
+   0.1,
+   139
+  ]
+ ],
+ "control_class": "c235e139",
+ "control_start_support": 154,
+ "control_K": 200,
+ "iterations": 2606,
+ "method": "T33",
+ "phase": "control",
+ "wall_budget_s": 120.0,
+ "seed": 302,
+ "params": {
+  "LC": 25,
+  "PL": 300,
+  "alphas": [
+   0,
+   0.1,
+   0.2,
+   0.3
+  ],
+  "cmax": 2
+ },
+ "best_valid_int": true,
+ "saved": [],
+ "control_passed": true,
+ "cpu_s_total": 85.9
+}

@@ -1,0 +1,42 @@
+{
+ "tag": "T31_scored",
+ "best_support": 139,
+ "best_time_s": 0.0030536651611328125,
+ "n_le138": 0,
+ "n_reductions": 0,
+ "n_distinct139": 4,
+ "wall_s": 720.0,
+ "cpu_s": 585.6,
+ "steps": 2637610,
+ "trace": [
+  [
+   0.0,
+   139
+  ]
+ ],
+ "starts": [
+  "smirnov139",
+  "laneA139",
+  "c235e139",
+  "classD139"
+ ],
+ "iterations": {
+  "smirnov139": 639,
+  "laneA139": 669,
+  "c235e139": 646,
+  "classD139": 616
+ },
+ "method": "T31",
+ "phase": "scored",
+ "wall_budget_s": 720.0,
+ "seed": 500,
+ "params": {
+  "L": 8,
+  "B": 5,
+  "level": 2,
+  "cmax": 2
+ },
+ "best_valid_int": true,
+ "saved": [],
+ "cpu_s_total": 585.8
+}

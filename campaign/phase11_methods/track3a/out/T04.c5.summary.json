@@ -1,0 +1,25 @@
+{
+ "method_id": "T04.c5",
+ "wall": 328.4,
+ "cpu_seconds": 234.0,
+ "best_support": null,
+ "best_rank": null,
+ "schemes": [],
+ "stats": {
+  "connected_subsets_available": 560,
+  "ilp_status_1": 1,
+  "ilp_infeasible": 2,
+  "subsets_done": 3,
+  "feasible_patterns": 0
+ },
+ "positive_control": {
+  "passed": true,
+  "what": "Smirnov 139 with the interacting products [0, 1, 10] freed: the rebuild IP at budget 139 (max solutions, 3 patterns) and the exact solver re-complete a valid scheme (True)",
+  "seconds": 270.2,
+  "run": "control run once per parent on 2026-11-04 with this code (shared by its configurations)"
+ },
+ "result": {
+  "complete": false
+ },
+ "config": "4 freed products whose interaction graph is connected (replaces T04.c4: no pairwise-interacting quadruple exists), 2 sampled per 139 class, budget 137"
+}

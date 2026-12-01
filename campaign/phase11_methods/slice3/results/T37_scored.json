@@ -1,0 +1,86 @@
+{
+ "tag": "T37_scored",
+ "best_support": 142,
+ "best_time_s": 2.6323342323303223,
+ "n_le138": 0,
+ "n_reductions": 0,
+ "n_distinct139": 0,
+ "wall_s": 720.0,
+ "cpu_s": 468.3,
+ "steps": 2055872,
+ "trace": [
+  [
+   2.6,
+   142
+  ]
+ ],
+ "starts_used": [
+  [
+   "start",
+   "hks142_C01",
+   142,
+   {
+    "steps": 353200,
+    "cycles": 11
+   }
+  ],
+  [
+   "start",
+   "hks142_nonperfect",
+   142,
+   {
+    "steps": 339733,
+    "cycles": 11
+   }
+  ],
+  [
+   "start",
+   "bilr_addtlthree",
+   147,
+   {
+    "steps": 333926,
+    "cycles": 11
+   }
+  ],
+  [
+   "start",
+   "bilr_twofix",
+   150,
+   {
+    "steps": 371419,
+    "cycles": 12
+   }
+  ],
+  [
+   "start",
+   "bilr_addtlone",
+   186,
+   {
+    "steps": 317729,
+    "cycles": 10
+   }
+  ],
+  [
+   "start",
+   "bilr_addtltwo",
+   183,
+   {
+    "steps": 339865,
+    "cycles": 11
+   }
+  ]
+ ],
+ "method": "T37",
+ "phase": "scored",
+ "wall_budget_s": 720.0,
+ "seed": 506,
+ "params": {
+  "DHI": 10,
+  "CYC": 30000,
+  "per_start_s": 120,
+  "cmax": 2
+ },
+ "best_valid_int": true,
+ "saved": [],
+ "cpu_s_total": 468.5
+}

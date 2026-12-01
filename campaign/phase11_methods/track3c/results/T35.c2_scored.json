@@ -1,0 +1,138 @@
+{
+ "config_id": "T35.c2",
+ "phase": "scored",
+ "seed": 7090,
+ "starts_used": [
+  [
+   "smirnov139",
+   139,
+   {
+    "steps": 39736,
+    "halvings": 5,
+    "final_lnf": 0.03125,
+    "energies": [
+     139,
+     140,
+     141,
+     142,
+     143
+    ]
+   }
+  ],
+  [
+   "laneA139",
+   139,
+   {
+    "steps": 47405,
+    "halvings": 6,
+    "final_lnf": 0.015625,
+    "energies": [
+     139,
+     140,
+     141,
+     142,
+     143
+    ]
+   }
+  ],
+  [
+   "c235e139",
+   139,
+   {
+    "steps": 40539,
+    "halvings": 5,
+    "final_lnf": 0.03125,
+    "energies": [
+     139,
+     140,
+     141,
+     142,
+     143
+    ]
+   }
+  ],
+  [
+   "classD139",
+   139,
+   {
+    "steps": 37113,
+    "halvings": 3,
+    "final_lnf": 0.125,
+    "energies": [
+     139,
+     140,
+     141,
+     142,
+     143
+    ]
+   }
+  ]
+ ],
+ "n_starts_used": 4,
+ "tag": "T35.c2_scored",
+ "best_support": 139,
+ "best_time_s": 0.00862884521484375,
+ "n_le138": 0,
+ "n_reductions": 0,
+ "n_distinct139": 4,
+ "wall_s": 180.1,
+ "cpu_s": 131.1,
+ "steps": 164793,
+ "trace": [
+  [
+   0.0,
+   139
+  ]
+ ],
+ "plus_stats": {
+  "plus_tried": 3241,
+  "plus_ok": 2705,
+  "plus_rank22": 0
+ },
+ "saved": [],
+ "lift_stats": {
+  "tried": 0,
+  "symmetric_valid": 0
+ },
+ "best_valid": true,
+ "cpu_s_total": 131.1,
+ "engine": {
+  "ring": "Q",
+  "cmax": 3,
+  "tset": [
+   [
+    1,
+    1
+   ],
+   [
+    1,
+    -1
+   ],
+   [
+    1,
+    2
+   ],
+   [
+    1,
+    -2
+   ],
+   [
+    2,
+    1
+   ],
+   [
+    2,
+    -1
+   ]
+  ],
+  "p": 3,
+  "pplus": 0.02,
+  "plus_k": 60,
+  "plus_w": 12,
+  "lcap": 4096,
+  "plus_enum": 1
+ },
+ "consts": {
+  "W": 16
+ }
+}

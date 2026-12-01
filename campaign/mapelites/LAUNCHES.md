@@ -1,0 +1,2 @@
+- launch 1: 2026-10-10 23:12 local, mapelites.py 8 6
+- launch 2: 2026-10-11 20:26 local, mapelites.py 8 6, + seeds2 (28 HKS census cell bests)

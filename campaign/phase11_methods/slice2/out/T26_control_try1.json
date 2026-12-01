@@ -1,0 +1,123 @@
+{
+ "control_passed": false,
+ "attempts": 3,
+ "min_reached": 139,
+ "results": [
+  [
+   "smirnov139 shear-raised",
+   166,
+   162
+  ],
+  [
+   "laneA139 shear-raised",
+   163,
+   161
+  ],
+  [
+   "c235e139 shear-raised",
+   158,
+   139
+  ]
+ ],
+ "method_id": "T26",
+ "mode": "control",
+ "cpu_seconds": 112.4,
+ "wall_seconds": 334.9,
+ "best_support": null,
+ "best_rank": null,
+ "schemes": [],
+ "landings": [],
+ "events": [
+  {
+   "kind": "descent",
+   "label": "smirnov139 shear-raised",
+   "support": 164,
+   "wall": 14.7
+  },
+  {
+   "kind": "descent",
+   "label": "smirnov139 shear-raised",
+   "support": 163,
+   "wall": 61.1
+  },
+  {
+   "kind": "descent",
+   "label": "smirnov139 shear-raised",
+   "support": 162,
+   "wall": 61.1
+  },
+  {
+   "kind": "attempt",
+   "label": "smirnov139 shear-raised",
+   "support_in": 166,
+   "support_reached": 162,
+   "wall": 90.7
+  },
+  {
+   "kind": "descent",
+   "label": "laneA139 shear-raised",
+   "support": 162,
+   "wall": 95.9
+  },
+  {
+   "kind": "descent",
+   "label": "laneA139 shear-raised",
+   "support": 161,
+   "wall": 150.7
+  },
+  {
+   "kind": "attempt",
+   "label": "laneA139 shear-raised",
+   "support_in": 163,
+   "support_reached": 161,
+   "wall": 180.9
+  },
+  {
+   "kind": "descent",
+   "label": "c235e139 shear-raised",
+   "support": 154,
+   "wall": 184.4
+  },
+  {
+   "kind": "descent",
+   "label": "c235e139 shear-raised",
+   "support": 149,
+   "wall": 184.4
+  },
+  {
+   "kind": "descent",
+   "label": "c235e139 shear-raised",
+   "support": 141,
+   "wall": 184.4
+  },
+  {
+   "kind": "descent",
+   "label": "c235e139 shear-raised",
+   "support": 140,
+   "wall": 184.8
+  },
+  {
+   "kind": "descent",
+   "label": "c235e139 shear-raised",
+   "support": 139,
+   "wall": 184.8
+  },
+  {
+   "kind": "land_fail",
+   "label": "c235e139 shear-raised",
+   "info": {
+    "stage": "wall",
+    "fixed": 94,
+    "fails": 29
+   },
+   "wall": 334.9
+  },
+  {
+   "kind": "attempt",
+   "label": "c235e139 shear-raised",
+   "support_in": 158,
+   "support_reached": 139,
+   "wall": 334.9
+  }
+ ]
+}

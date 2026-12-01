@@ -1,0 +1,334 @@
+{
+ "method_id": "T25.c1",
+ "control": {
+  "cpu_seconds": 224.1,
+  "wall_seconds": 298.3,
+  "best_support": 139,
+  "best_rank": 23,
+  "schemes": [],
+  "landings": [
+   {
+    "label": "classD139 pattern k=2 size=141",
+    "rank": 23,
+    "support": 139,
+    "valid": true,
+    "new_in_run": true,
+    "start_pattern": true,
+    "route": "pattern-solver"
+   },
+   {
+    "label": "laneA139 pattern k=2 size=141",
+    "rank": 23,
+    "support": 139,
+    "valid": true,
+    "new_in_run": true,
+    "start_pattern": true,
+    "route": "pattern-solver"
+   },
+   {
+    "label": "c235e139 pattern k=2 size=141",
+    "rank": 23,
+    "support": 139,
+    "valid": true,
+    "new_in_run": true,
+    "start_pattern": true,
+    "route": "pattern-solver"
+   },
+   {
+    "label": "c235e139 pattern k=2 size=141",
+    "rank": 23,
+    "support": 139,
+    "valid": true,
+    "new_in_run": false,
+    "start_pattern": true,
+    "route": "pattern-solver"
+   },
+   {
+    "label": "smirnov139 pattern k=2 size=141",
+    "rank": 23,
+    "support": 139,
+    "valid": true,
+    "new_in_run": true,
+    "start_pattern": true,
+    "route": "pattern-solver"
+   },
+   {
+    "label": "laneA139 pattern k=2 size=141",
+    "rank": 23,
+    "support": 139,
+    "valid": true,
+    "new_in_run": false,
+    "start_pattern": true,
+    "route": "pattern-solver"
+   },
+   {
+    "label": "laneA139 pattern k=2 size=141",
+    "rank": 23,
+    "support": 139,
+    "valid": true,
+    "new_in_run": false,
+    "start_pattern": true,
+    "route": "pattern-solver"
+   }
+  ],
+  "events": [
+   {
+    "kind": "landing",
+    "label": "classD139 pattern k=2 size=141",
+    "rank": 23,
+    "support": 139,
+    "valid": true,
+    "new_in_run": true,
+    "start_pattern": true,
+    "route": "pattern-solver",
+    "wall": 34.1
+   },
+   {
+    "kind": "landing",
+    "label": "laneA139 pattern k=2 size=141",
+    "rank": 23,
+    "support": 139,
+    "valid": true,
+    "new_in_run": true,
+    "start_pattern": true,
+    "route": "pattern-solver",
+    "wall": 44.2
+   },
+   {
+    "kind": "landing",
+    "label": "c235e139 pattern k=2 size=141",
+    "rank": 23,
+    "support": 139,
+    "valid": true,
+    "new_in_run": true,
+    "start_pattern": true,
+    "route": "pattern-solver",
+    "wall": 63.3
+   },
+   {
+    "kind": "landing",
+    "label": "c235e139 pattern k=2 size=141",
+    "rank": 23,
+    "support": 139,
+    "valid": true,
+    "new_in_run": false,
+    "start_pattern": true,
+    "route": "pattern-solver",
+    "wall": 99.1
+   },
+   {
+    "kind": "progress",
+    "patterns": 25,
+    "rejected": 0,
+    "best": {
+     "res2": 6.436457874142142e-30,
+     "base": "c235e139",
+     "k": 2,
+     "size": 141
+    },
+    "wall": 111.5
+   },
+   {
+    "kind": "landing",
+    "label": "smirnov139 pattern k=2 size=141",
+    "rank": 23,
+    "support": 139,
+    "valid": true,
+    "new_in_run": true,
+    "start_pattern": true,
+    "route": "pattern-solver",
+    "wall": 119.5
+   },
+   {
+    "kind": "landing",
+    "label": "laneA139 pattern k=2 size=141",
+    "rank": 23,
+    "support": 139,
+    "valid": true,
+    "new_in_run": false,
+    "start_pattern": true,
+    "route": "pattern-solver",
+    "wall": 145.0
+   },
+   {
+    "kind": "progress",
+    "patterns": 50,
+    "rejected": 0,
+    "best": {
+     "res2": 6.436457874142142e-30,
+     "base": "c235e139",
+     "k": 2,
+     "size": 141
+    },
+    "wall": 206.1
+   },
+   {
+    "kind": "landing",
+    "label": "laneA139 pattern k=2 size=141",
+    "rank": 23,
+    "support": 139,
+    "valid": true,
+    "new_in_run": false,
+    "start_pattern": true,
+    "route": "pattern-solver",
+    "wall": 248.2
+   },
+   {
+    "kind": "progress",
+    "patterns": 75,
+    "rejected": 0,
+    "best": {
+     "res2": 6.436457874142142e-30,
+     "base": "c235e139",
+     "k": 2,
+     "size": 141
+    },
+    "wall": 285.4
+   }
+  ],
+  "stats": {
+   "patterns_solved_by_lm": 78,
+   "patterns_rejected": 0,
+   "residual_zero": 7,
+   "best": {
+    "res2": 6.436457874142142e-30,
+    "base": "c235e139",
+    "k": 2,
+    "size": 141
+   },
+   "by_size": {
+    "141": [
+     78,
+     6.436457874142142e-30
+    ]
+   }
+  },
+  "control_passed": true,
+  "control_what": "full pattern of each 139 class plus 2 random extra positions (141 coordinates), random N(0,0.5^2) and N(0,1) values, LM then land2: 78 patterns, residual 0 in 7, exact landings 7 (supports [139, 139, 139, 139, 139, 139, 139], routes {'pattern-solver': 7})"
+ },
+ "scored": {
+  "cpu_seconds": 584.5,
+  "wall_seconds": 716.4,
+  "best_support": null,
+  "best_rank": null,
+  "schemes": [],
+  "landings": [],
+  "events": [
+   {
+    "kind": "progress",
+    "patterns": 25,
+    "rejected": 3782,
+    "best": {
+     "res2": 6.374135819891524e-07,
+     "base": "laneA139",
+     "k": 1,
+     "size": 138
+    },
+    "wall": 90.6
+   },
+   {
+    "kind": "progress",
+    "patterns": 50,
+    "rejected": 8699,
+    "best": {
+     "res2": 3.798171375053287e-07,
+     "base": "c235e139",
+     "k": 0,
+     "size": 138
+    },
+    "wall": 188.7
+   },
+   {
+    "kind": "progress",
+    "patterns": 75,
+    "rejected": 12660,
+    "best": {
+     "res2": 1.1108898260096639e-07,
+     "base": "hks1784",
+     "k": 0,
+     "size": 138
+    },
+    "wall": 290.1
+   },
+   {
+    "kind": "progress",
+    "patterns": 100,
+    "rejected": 16732,
+    "best": {
+     "res2": 1.1108898260096639e-07,
+     "base": "hks1784",
+     "k": 0,
+     "size": 138
+    },
+    "wall": 401.9
+   },
+   {
+    "kind": "progress",
+    "patterns": 125,
+    "rejected": 20529,
+    "best": {
+     "res2": 1.1108898260096639e-07,
+     "base": "hks1784",
+     "k": 0,
+     "size": 138
+    },
+    "wall": 508.0
+   },
+   {
+    "kind": "progress",
+    "patterns": 150,
+    "rejected": 24745,
+    "best": {
+     "res2": 1.1108898260096639e-07,
+     "base": "hks1784",
+     "k": 0,
+     "size": 138
+    },
+    "wall": 606.0
+   },
+   {
+    "kind": "progress",
+    "patterns": 175,
+    "rejected": 27817,
+    "best": {
+     "res2": 1.1108898260096639e-07,
+     "base": "hks1784",
+     "k": 0,
+     "size": 138
+    },
+    "wall": 695.0
+   }
+  ],
+  "stats": {
+   "patterns_solved_by_lm": 181,
+   "patterns_rejected": 29090,
+   "residual_zero": 0,
+   "best": {
+    "res2": 1.1108898260096639e-07,
+    "base": "hks1784",
+    "k": 0,
+    "size": 138
+   },
+   "by_size": {
+    "138": [
+     127,
+     1.1108898260096639e-07
+    ],
+    "137": [
+     54,
+     3.911170282361385e-07
+    ]
+   }
+  },
+  "control_passed": null,
+  "control_what": null
+ },
+ "pattern_solver_worker": {
+  "calls": 7,
+  "solved": 7,
+  "timeouts": 0,
+  "restarts": 1,
+  "cpu": 10.4,
+  "wall": 25.3
+ }
+}

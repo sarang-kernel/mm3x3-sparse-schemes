@@ -1,0 +1,74 @@
+{
+ "tag": "T36_control",
+ "best_support": 139,
+ "best_time_s": 0.9069437980651855,
+ "n_le138": 0,
+ "n_reductions": 0,
+ "n_distinct139": 1,
+ "wall_s": 12.0,
+ "cpu_s": 2.6,
+ "steps": 5910,
+ "trace": [
+  [
+   0.0,
+   163
+  ],
+  [
+   0.0,
+   159
+  ],
+  [
+   0.0,
+   153
+  ],
+  [
+   0.0,
+   147
+  ],
+  [
+   0.0,
+   146
+  ],
+  [
+   0.0,
+   145
+  ],
+  [
+   0.1,
+   144
+  ],
+  [
+   0.2,
+   142
+  ],
+  [
+   0.3,
+   141
+  ],
+  [
+   0.5,
+   140
+  ],
+  [
+   0.9,
+   139
+  ]
+ ],
+ "control_class": "classD139",
+ "control_start_support": 163,
+ "control_K": 30,
+ "resets": 213,
+ "method": "T36",
+ "phase": "control",
+ "wall_budget_s": 12.0,
+ "seed": 999,
+ "params": {
+  "tau": 1.4,
+  "wmax": 20,
+  "cmax": 2
+ },
+ "best_valid_int": true,
+ "saved": [],
+ "control_passed": true,
+ "cpu_s_total": 2.8
+}

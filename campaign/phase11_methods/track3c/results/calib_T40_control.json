@@ -1,0 +1,231 @@
+{
+ "config_id": "calib_T40",
+ "phase": "control",
+ "seed": 1012,
+ "instances": [
+  {
+   "tag": "calib_T40_control_0",
+   "best_support": 139,
+   "best_time_s": 1.0125758647918701,
+   "n_le138": 0,
+   "n_reductions": 0,
+   "n_distinct139": 1,
+   "wall_s": 56.2,
+   "cpu_s": 47.8,
+   "steps": 1377600,
+   "trace": [
+    [
+     0.0,
+     153
+    ],
+    [
+     0.0,
+     149
+    ],
+    [
+     0.0,
+     147
+    ],
+    [
+     0.0,
+     143
+    ],
+    [
+     0.0,
+     141
+    ],
+    [
+     0.7,
+     140
+    ],
+    [
+     1.0,
+     139
+    ]
+   ],
+   "plus_stats": {
+    "plus_tried": 0,
+    "plus_ok": 0,
+    "plus_rank22": 0
+   },
+   "instance": "smirnov139",
+   "start_support": 153,
+   "passed": true,
+   "out": {
+    "stages": 574,
+    "raises": 56,
+    "lowest_level": 139
+   }
+  },
+  {
+   "tag": "calib_T40_control_1",
+   "best_support": 155,
+   "best_time_s": 0.006398677825927734,
+   "n_le138": 0,
+   "n_reductions": 0,
+   "n_distinct139": 0,
+   "wall_s": 0.0,
+   "cpu_s": 0.0,
+   "steps": 0,
+   "trace": [
+    [
+     0.0,
+     155
+    ]
+   ],
+   "plus_stats": {
+    "plus_tried": 0,
+    "plus_ok": 0,
+    "plus_rank22": 0
+   },
+   "instance": "laneA139",
+   "start_support": 155,
+   "passed": false,
+   "out": {
+    "stages": 0,
+    "raises": 0,
+    "lowest_level": 155
+   }
+  },
+  {
+   "tag": "calib_T40_control_2",
+   "best_support": 157,
+   "best_time_s": 0.004026889801025391,
+   "n_le138": 0,
+   "n_reductions": 0,
+   "n_distinct139": 0,
+   "wall_s": 0.0,
+   "cpu_s": 0.0,
+   "steps": 0,
+   "trace": [
+    [
+     0.0,
+     157
+    ]
+   ],
+   "plus_stats": {
+    "plus_tried": 0,
+    "plus_ok": 0,
+    "plus_rank22": 0
+   },
+   "instance": "c235e139",
+   "start_support": 157,
+   "passed": false,
+   "out": {
+    "stages": 0,
+    "raises": 0,
+    "lowest_level": 157
+   }
+  },
+  {
+   "tag": "calib_T40_control_3",
+   "best_support": 153,
+   "best_time_s": 0.0020143985748291016,
+   "n_le138": 0,
+   "n_reductions": 0,
+   "n_distinct139": 0,
+   "wall_s": 0.0,
+   "cpu_s": 0.0,
+   "steps": 0,
+   "trace": [
+    [
+     0.0,
+     153
+    ]
+   ],
+   "plus_stats": {
+    "plus_tried": 0,
+    "plus_ok": 0,
+    "plus_rank22": 0
+   },
+   "instance": "classD139",
+   "start_support": 153,
+   "passed": false,
+   "out": {
+    "stages": 0,
+    "raises": 0,
+    "lowest_level": 153
+   }
+  },
+  {
+   "tag": "calib_T40_control_4",
+   "best_support": 153,
+   "best_time_s": 0.0020165443420410156,
+   "n_le138": 0,
+   "n_reductions": 0,
+   "n_distinct139": 0,
+   "wall_s": 0.0,
+   "cpu_s": 0.0,
+   "steps": 0,
+   "trace": [
+    [
+     0.0,
+     153
+    ]
+   ],
+   "plus_stats": {
+    "plus_tried": 0,
+    "plus_ok": 0,
+    "plus_rank22": 0
+   },
+   "instance": "hks10173",
+   "start_support": 153,
+   "passed": false,
+   "out": {
+    "stages": 0,
+    "raises": 0,
+    "lowest_level": 153
+   }
+  },
+  {
+   "tag": "calib_T40_control_5",
+   "best_support": 153,
+   "best_time_s": 0.0028107166290283203,
+   "n_le138": 0,
+   "n_reductions": 0,
+   "n_distinct139": 0,
+   "wall_s": 0.0,
+   "cpu_s": 0.0,
+   "steps": 0,
+   "trace": [
+    [
+     0.0,
+     153
+    ]
+   ],
+   "plus_stats": {
+    "plus_tried": 0,
+    "plus_ok": 0,
+    "plus_rank22": 0
+   },
+   "instance": "hks2812",
+   "start_support": 153,
+   "passed": false,
+   "out": {
+    "stages": 0,
+    "raises": 0,
+    "lowest_level": 153
+   }
+  }
+ ],
+ "n_passed": 1,
+ "n_instances": 6,
+ "control_passed": true,
+ "wall_budget_s": 450.0,
+ "cpu_s": 50.6,
+ "saved": [],
+ "engine": {
+  "ring": "Z",
+  "cmax": 2,
+  "tset": [
+   1,
+   -1
+  ],
+  "p": 3,
+  "pplus": 0.0,
+  "plus_k": 60,
+  "plus_w": 12,
+  "lcap": 4096
+ },
+ "consts": {}
+}

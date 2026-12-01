@@ -1,0 +1,1170 @@
+{
+ "T01.c1": {
+  "summary": {
+   "method_id": "T01.c1",
+   "wall": 720.3,
+   "cpu_seconds": 308.2,
+   "best_support": null,
+   "best_rank": null,
+   "schemes": [],
+   "stats": {
+    "states_read": 2372,
+    "unique_patterns": 2372,
+    "ip_stop": {
+     "infeasible": 2372
+    }
+   },
+   "positive_control": {
+    "passed": true,
+    "what": "Smirnov 139: the sub-pattern IP at budget 139 returns its own pattern and the exact solver rebuilds a valid 139 from the pattern alone (True); at budget 138 the IP is infeasible",
+    "seconds": 37.7,
+    "run": "control run once per parent on 2026-11-04 with this code (shared by its configurations)"
+   },
+   "result": {
+    "complete": false
+   },
+   "config": "admissible sub-pattern IP at budget 138 (5 solutions max) on the 8,554 collection schemes not screened in Phase 10, by support"
+  },
+  "runner": {
+   "method_id": "T01.c1",
+   "rc": 0,
+   "wall": 778.8,
+   "verified": []
+  }
+ },
+ "T01.c2": {
+  "summary": {
+   "method_id": "T01.c2",
+   "wall": 420.0,
+   "cpu_seconds": 227.3,
+   "best_support": null,
+   "best_rank": null,
+   "schemes": [],
+   "stats": {
+    "states_read": 2527,
+    "unique_patterns": 21,
+    "ip_stop": {
+     "infeasible": 21
+    }
+   },
+   "positive_control": {
+    "passed": true,
+    "what": "Smirnov 139: the sub-pattern IP at budget 139 returns its own pattern and the exact solver rebuilds a valid 139 from the pattern alone (True); at budget 138 the IP is infeasible",
+    "seconds": 37.7,
+    "run": "control run once per parent on 2026-11-04 with this code (shared by its configurations)"
+   },
+   "result": {
+    "complete": false
+   },
+   "config": "sub-pattern IP at budget 138 on the flip components of the four 139 classes over Z[1/3] (cap 142) and Z[1/24] (cap 142), patterns deduplicated"
+  },
+  "runner": {
+   "method_id": "T01.c2",
+   "rc": 0,
+   "wall": 563.6,
+   "verified": []
+  }
+ },
+ "T01.c3": {
+  "summary": {
+   "method_id": "T01.c3",
+   "wall": 212.8,
+   "cpu_seconds": 144.8,
+   "best_support": null,
+   "best_rank": null,
+   "schemes": [],
+   "stats": {
+    "states_read": 6575,
+    "unique_patterns": 54,
+    "ip_stop": {
+     "infeasible": 54
+    }
+   },
+   "positive_control": {
+    "passed": true,
+    "what": "Smirnov 139: the sub-pattern IP at budget 139 returns its own pattern and the exact solver rebuilds a valid 139 from the pattern alone (True); at budget 138 the IP is infeasible",
+    "seconds": 37.7,
+    "run": "control run once per parent on 2026-11-04 with this code (shared by its configurations)"
+   },
+   "result": {
+    "complete": true
+   },
+   "config": "sub-pattern IP at budget 138 on the Z[1/2] flip components (cap start+2, <=3000 states) of the six BILR schemes and Laderman"
+  },
+  "runner": {
+   "method_id": "T01.c3",
+   "rc": 0,
+   "wall": 346.1,
+   "verified": []
+  }
+ },
+ "T02.c1": {
+  "summary": {
+   "method_id": "T02.c1",
+   "wall": 600.2,
+   "cpu_seconds": 279.5,
+   "best_support": 142,
+   "best_rank": 23,
+   "schemes": [],
+   "stats": {
+    "directions": 655,
+    "valid_limits": 506,
+    "schemes_read": 667,
+    "lowest_valid_limit": 142
+   },
+   "positive_control": {
+    "passed": true,
+    "what": "HKS_p0:5 (support 143): the max-count LP direction gives an exactly valid limit of support 139 (a support-139 scheme recovered from a support-raised one)",
+    "seconds": 3.3,
+    "run": "control run once per parent on 2026-11-04 with this code (shared by its configurations)"
+   },
+   "result": {
+    "complete": false
+   },
+   "config": "max-count degeneration LP with exact limits on the 8,554 unscreened collection schemes"
+  },
+  "runner": {
+   "method_id": "T02.c1",
+   "rc": 0,
+   "wall": 703.6,
+   "verified": []
+  }
+ },
+ "T02.c2": {
+  "summary": {
+   "method_id": "T02.c2",
+   "wall": 361.1,
+   "cpu_seconds": 278.2,
+   "best_support": 139,
+   "best_rank": 23,
+   "schemes": [
+    "C:\\Users\\saran\\<toolhome>\\orgs\\5330bd66-7c01-4afe-a32a-6ad8c1c60416\\workspaces\\dd3318ef-d372-4105-bfae-cd6feabd2d04\\schemes\\T02.c2_1.json"
+   ],
+   "stats": {
+    "directions": 121,
+    "valid_limits": 105,
+    "schemes_read": 200,
+    "lowest_valid_limit": 139
+   },
+   "positive_control": {
+    "passed": true,
+    "what": "HKS_p0:5 (support 143): the max-count LP direction gives an exactly valid limit of support 139 (a support-139 scheme recovered from a support-raised one)",
+    "seconds": 3.3,
+    "run": "control run once per parent on 2026-11-04 with this code (shared by its configurations)"
+   },
+   "result": {
+    "complete": false
+   },
+   "config": "20 randomly weighted LP objectives (weights u^3, u in [0.05,1]) per scheme plus the max-count one, exact limits, on the 4,000 sparsest collection schemes"
+  },
+  "runner": {
+   "method_id": "T02.c2",
+   "rc": 0,
+   "wall": 430.9,
+   "verified": [
+    {
+     "rank": 23,
+     "support": 139,
+     "identities": true,
+     "products": true,
+     "file": "C:\\Users\\saran\\<toolhome>\\orgs\\5330bd66-7c01-4afe-a32a-6ad8c1c60416\\workspaces\\dd3318ef-d372-4105-bfae-cd6feabd2d04\\schemes\\T02.c2_1.json",
+     "valid": true
+    }
+   ]
+  }
+ },
+ "T02.c3": {
+  "summary": {
+   "method_id": "T02.c3",
+   "wall": 420.3,
+   "cpu_seconds": 131.8,
+   "best_support": null,
+   "best_rank": null,
+   "schemes": [],
+   "stats": {
+    "directions": 21,
+    "schemes_read": 26,
+    "lowest_valid_limit": null
+   },
+   "positive_control": {
+    "passed": true,
+    "what": "HKS_p0:5 (support 143): the max-count LP direction gives an exactly valid limit of support 139 (a support-139 scheme recovered from a support-raised one)",
+    "seconds": 3.3,
+    "run": "control run once per parent on 2026-11-04 with this code (shared by its configurations)"
+   },
+   "result": {
+    "complete": false
+   },
+   "config": "per-coefficient forced degenerations (one LP per coefficient not yet covered) on the 139-class flip components over Z[1/3] and Z[1/24], cap 142"
+  },
+  "runner": {
+   "method_id": "T02.c3",
+   "rc": 0,
+   "wall": 552.0,
+   "verified": []
+  }
+ },
+ "T03.c1": {
+  "summary": {
+   "method_id": "T03.c1",
+   "wall": 328.0,
+   "cpu_seconds": 321.3,
+   "best_support": null,
+   "best_rank": null,
+   "schemes": [],
+   "stats": {
+    "solved_attempts": 7,
+    "point_solved": 7,
+    "flip_states": 7,
+    "lowest_flip_state": null
+   },
+   "positive_control": {
+    "passed": true,
+    "what": "HKS_den1_p0:116 pair [5, 20] slot 2: the special point (slot made proportional) is re-solved on the full variety and verified (True)",
+    "seconds": 60.2,
+    "run": "control run once per parent on 2026-11-04 with this code (shared by its configurations)"
+   },
+   "result": {
+    "complete": false
+   },
+   "config": "the special-point candidates of the denser collection part left unsolved in Phase 10, solved on the full variety (90 s), flips depth 2 cap 141"
+  },
+  "runner": {
+   "method_id": "T03.c1",
+   "rc": 0,
+   "wall": 396.2,
+   "verified": []
+  }
+ },
+ "T03.c2": {
+  "summary": {
+   "method_id": "T03.c2",
+   "wall": 412.3,
+   "cpu_seconds": 232.8,
+   "best_support": null,
+   "best_rank": null,
+   "schemes": [],
+   "stats": {
+    "schemes_read": 12592,
+    "lowest_flip_state": null
+   },
+   "positive_control": {
+    "passed": true,
+    "what": "HKS_den1_p0:116 pair [5, 20] slot 2: the special point (slot made proportional) is re-solved on the full variety and verified (True)",
+    "seconds": 60.2,
+    "run": "control run once per parent on 2026-11-04 with this code (shared by its configurations)"
+   },
+   "result": {
+    "complete": true
+   },
+   "config": "special points on the 139-class flip components over Z[1/3] and Z[1/24] (cap 142), flips depth 2 cap 141"
+  },
+  "runner": {
+   "method_id": "T03.c2",
+   "rc": 0,
+   "wall": 491.8,
+   "verified": []
+  }
+ },
+ "T03.c3": {
+  "summary": {
+   "method_id": "T03.c3",
+   "wall": 457.9,
+   "cpu_seconds": 330.2,
+   "best_support": null,
+   "best_rank": null,
+   "schemes": [],
+   "stats": {
+    "schemes_read": 44,
+    "candidates": 5,
+    "solved_attempts": 5,
+    "point_undecided": 5,
+    "lowest_flip_state": null
+   },
+   "positive_control": {
+    "passed": true,
+    "what": "HKS_den1_p0:116 pair [5, 20] slot 2: the special point (slot made proportional) is re-solved on the full variety and verified (True)",
+    "seconds": 60.2,
+    "run": "control run once per parent on 2026-11-04 with this code (shared by its configurations)"
+   },
+   "result": {
+    "complete": false
+   },
+   "config": "special points found by scanning the unscreened collection schemes, solved (60 s), flips depth 2 cap 141"
+  },
+  "runner": {
+   "method_id": "T03.c3",
+   "rc": 0,
+   "wall": 601.6,
+   "verified": []
+  }
+ },
+ "T04.c1": {
+  "summary": {
+   "method_id": "T04.c1",
+   "wall": 623.6,
+   "cpu_seconds": 141.4,
+   "best_support": null,
+   "best_rank": null,
+   "schemes": [],
+   "stats": {
+    "ilp_infeasible": 2,
+    "ilp_status_1": 3,
+    "subsets_done": 5,
+    "feasible_patterns": 0
+   },
+   "positive_control": {
+    "passed": true,
+    "what": "Smirnov 139 with the interacting products [0, 1, 10] freed: the rebuild IP at budget 139 (max solutions, 3 patterns) and the exact solver re-complete a valid scheme (True)",
+    "seconds": 270.2,
+    "run": "control run once per parent on 2026-11-04 with this code (shared by its configurations)"
+   },
+   "result": {
+    "complete": false
+   },
+   "config": "3 freed products restricted to pairwise-interacting triples (share a tensor cell), 8 sampled per 139 class, budget 137"
+  },
+  "runner": {
+   "method_id": "T04.c1",
+   "rc": 0,
+   "wall": 740.6,
+   "verified": []
+  }
+ },
+ "T04.c2": {
+  "summary": {
+   "method_id": "T04.c2",
+   "wall": 420.7,
+   "cpu_seconds": 269.1,
+   "best_support": null,
+   "best_rank": null,
+   "schemes": [],
+   "stats": {
+    "ilp_infeasible": 502,
+    "subsets_done": 502,
+    "feasible_patterns": 0
+   },
+   "positive_control": {
+    "passed": true,
+    "what": "Smirnov 139 with the interacting products [0, 1, 10] freed: the rebuild IP at budget 139 (max solutions, 3 patterns) and the exact solver re-complete a valid scheme (True)",
+    "seconds": 270.2,
+    "run": "control run once per parent on 2026-11-04 with this code (shared by its configurations)"
+   },
+   "result": {
+    "complete": false
+   },
+   "config": "2 freed products, all pairs, budget 138, on the six BILR schemes and Laderman"
+  },
+  "runner": {
+   "method_id": "T04.c2",
+   "rc": 0,
+   "wall": 531.0,
+   "verified": []
+  }
+ },
+ "T04.c3": {
+  "summary": {
+   "method_id": "T04.c3",
+   "wall": 360.0,
+   "cpu_seconds": 242.0,
+   "best_support": null,
+   "best_rank": null,
+   "schemes": [],
+   "stats": {
+    "ilp_infeasible": 361,
+    "subsets_done": 361,
+    "feasible_patterns": 0
+   },
+   "positive_control": {
+    "passed": true,
+    "what": "Smirnov 139 with the interacting products [0, 1, 10] freed: the rebuild IP at budget 139 (max solutions, 3 patterns) and the exact solver re-complete a valid scheme (True)",
+    "seconds": 270.2,
+    "run": "control run once per parent on 2026-11-04 with this code (shared by its configurations)"
+   },
+   "result": {
+    "complete": false
+   },
+   "config": "2 freed products, all pairs, budget 138, on the collection schemes of support 140 to 142, by support"
+  },
+  "runner": {
+   "method_id": "T04.c3",
+   "rc": 0,
+   "wall": 457.5,
+   "verified": []
+  }
+ },
+ "T04.c4": {
+  "summary": {
+   "method_id": "T04.c4",
+   "wall": 1.4,
+   "cpu_seconds": 0.2,
+   "best_support": null,
+   "best_rank": null,
+   "schemes": [],
+   "stats": {
+    "subsets_done": 0,
+    "feasible_patterns": 0
+   },
+   "positive_control": {
+    "passed": true,
+    "what": "Smirnov 139 with the interacting products [0, 1, 10] freed: the rebuild IP at budget 139 (max solutions, 3 patterns) and the exact solver re-complete a valid scheme (True)",
+    "seconds": 270.2,
+    "run": "control run once per parent on 2026-11-04 with this code (shared by its configurations)"
+   },
+   "result": {
+    "complete": true
+   },
+   "config": "4 freed products (pairwise-interacting quadruples), 3 sampled per 139 class, budget 137"
+  },
+  "runner": {
+   "method_id": "T04.c4",
+   "rc": 0,
+   "wall": 132.9,
+   "verified": []
+  }
+ },
+ "T04.c5": {
+  "summary": {
+   "method_id": "T04.c5",
+   "wall": 328.4,
+   "cpu_seconds": 234.0,
+   "best_support": null,
+   "best_rank": null,
+   "schemes": [],
+   "stats": {
+    "connected_subsets_available": 560,
+    "ilp_status_1": 1,
+    "ilp_infeasible": 2,
+    "subsets_done": 3,
+    "feasible_patterns": 0
+   },
+   "positive_control": {
+    "passed": true,
+    "what": "Smirnov 139 with the interacting products [0, 1, 10] freed: the rebuild IP at budget 139 (max solutions, 3 patterns) and the exact solver re-complete a valid scheme (True)",
+    "seconds": 270.2,
+    "run": "control run once per parent on 2026-11-04 with this code (shared by its configurations)"
+   },
+   "result": {
+    "complete": false
+   },
+   "config": "4 freed products whose interaction graph is connected (replaces T04.c4: no pairwise-interacting quadruple exists), 2 sampled per 139 class, budget 137"
+  },
+  "runner": {
+   "method_id": "T04.c5",
+   "rc": 0,
+   "wall": 368.2,
+   "verified": []
+  }
+ },
+ "T05.c1": {
+  "summary": {
+   "method_id": "T05.c1",
+   "wall": 451.0,
+   "cpu_seconds": 410.6,
+   "best_support": 139,
+   "best_rank": 23,
+   "schemes": [
+    "C:\\Users\\saran\\<toolhome>\\orgs\\5330bd66-7c01-4afe-a32a-6ad8c1c60416\\workspaces\\dd3318ef-d372-4105-bfae-cd6feabd2d04\\schemes\\T05.c1_1.json",
+    "C:\\Users\\saran\\<toolhome>\\orgs\\5330bd66-7c01-4afe-a32a-6ad8c1c60416\\workspaces\\dd3318ef-d372-4105-bfae-cd6feabd2d04\\schemes\\T05.c1_2.json",
+    "C:\\Users\\saran\\<toolhome>\\orgs\\5330bd66-7c01-4afe-a32a-6ad8c1c60416\\workspaces\\dd3318ef-d372-4105-bfae-cd6feabd2d04\\schemes\\T05.c1_3.json"
+   ],
+   "stats": {
+    "schemes_descended": 66,
+    "lowest_final": 139,
+    "final_hist": {
+     "139": 3,
+     "140": 6,
+     "141": 16,
+     "142": 17,
+     "143": 10,
+     "144": 6,
+     "145": 6,
+     "146": 2
+    }
+   },
+   "positive_control": {
+    "passed": true,
+    "what": "HKS_p0:5: descent path [143, 139] ends at a valid scheme of support 139",
+    "seconds": 2.8,
+    "run": "control run once per parent on 2026-11-04 with this code (shared by its configurations)"
+   },
+   "result": {
+    "complete": false
+   },
+   "config": "iterated toric descent (6 weighted directions per step, sub-pattern fallback) on the 2,000 sparsest-collection schemes not descended in Phase 10 (parts p2, p3), by support"
+  },
+  "runner": {
+   "method_id": "T05.c1",
+   "rc": 0,
+   "wall": 563.5,
+   "verified": [
+    {
+     "rank": 23,
+     "support": 139,
+     "identities": true,
+     "products": true,
+     "file": "C:\\Users\\saran\\<toolhome>\\orgs\\5330bd66-7c01-4afe-a32a-6ad8c1c60416\\workspaces\\dd3318ef-d372-4105-bfae-cd6feabd2d04\\schemes\\T05.c1_1.json",
+     "valid": true
+    },
+    {
+     "rank": 23,
+     "support": 139,
+     "identities": true,
+     "products": true,
+     "file": "C:\\Users\\saran\\<toolhome>\\orgs\\5330bd66-7c01-4afe-a32a-6ad8c1c60416\\workspaces\\dd3318ef-d372-4105-bfae-cd6feabd2d04\\schemes\\T05.c1_2.json",
+     "valid": true
+    },
+    {
+     "rank": 23,
+     "support": 139,
+     "identities": true,
+     "products": true,
+     "file": "C:\\Users\\saran\\<toolhome>\\orgs\\5330bd66-7c01-4afe-a32a-6ad8c1c60416\\workspaces\\dd3318ef-d372-4105-bfae-cd6feabd2d04\\schemes\\T05.c1_3.json",
+     "valid": true
+    }
+   ]
+  }
+ },
+ "T05.c2": {
+  "summary": {
+   "method_id": "T05.c2",
+   "wall": 431.3,
+   "cpu_seconds": 345.8,
+   "best_support": 139,
+   "best_rank": 23,
+   "schemes": [
+    "C:\\Users\\saran\\<toolhome>\\orgs\\5330bd66-7c01-4afe-a32a-6ad8c1c60416\\workspaces\\dd3318ef-d372-4105-bfae-cd6feabd2d04\\schemes\\T05.c2_1.json",
+    "C:\\Users\\saran\\<toolhome>\\orgs\\5330bd66-7c01-4afe-a32a-6ad8c1c60416\\workspaces\\dd3318ef-d372-4105-bfae-cd6feabd2d04\\schemes\\T05.c2_2.json"
+   ],
+   "stats": {
+    "duplicate_low_schemes": 3,
+    "schemes_descended": 8,
+    "lowest_final": 139,
+    "final_hist": {
+     "139": 5,
+     "140": 1,
+     "141": 1,
+     "142": 1
+    }
+   },
+   "positive_control": {
+    "passed": true,
+    "what": "HKS_p0:5: descent path [143, 139] ends at a valid scheme of support 139",
+    "seconds": 2.8,
+    "run": "control run once per parent on 2026-11-04 with this code (shared by its configurations)"
+   },
+   "result": {
+    "complete": false
+   },
+   "config": "descent with 25 weighted directions per step and 8 sub-pattern solutions, from the 139-class flip-component states over Z[1/3], cap 142"
+  },
+  "runner": {
+   "method_id": "T05.c2",
+   "rc": 0,
+   "wall": 538.1,
+   "verified": [
+    {
+     "rank": 23,
+     "support": 139,
+     "identities": true,
+     "products": true,
+     "file": "C:\\Users\\saran\\<toolhome>\\orgs\\5330bd66-7c01-4afe-a32a-6ad8c1c60416\\workspaces\\dd3318ef-d372-4105-bfae-cd6feabd2d04\\schemes\\T05.c2_1.json",
+     "valid": true
+    },
+    {
+     "rank": 23,
+     "support": 139,
+     "identities": true,
+     "products": true,
+     "file": "C:\\Users\\saran\\<toolhome>\\orgs\\5330bd66-7c01-4afe-a32a-6ad8c1c60416\\workspaces\\dd3318ef-d372-4105-bfae-cd6feabd2d04\\schemes\\T05.c2_2.json",
+     "valid": true
+    }
+   ]
+  }
+ },
+ "T06.c1": {
+  "summary": {
+   "method_id": "T06.c1",
+   "wall": 446.1,
+   "cpu_seconds": 383.1,
+   "best_support": 145,
+   "best_rank": 23,
+   "schemes": [],
+   "stats": {
+    "schemes_run": 22,
+    "lowest_final": 145,
+    "final_hist": {
+     "145": 7,
+     "146": 8,
+     "147": 6,
+     "148": 1
+    }
+   },
+   "positive_control": {
+    "passed": true,
+    "what": "HKS_p0:5: alternating descent path [('start', 143), ('toric', 139)] ends at a valid scheme of support 139",
+    "seconds": 4.9,
+    "run": "control run once per parent on 2026-11-04 with this code (shared by its configurations)"
+   },
+   "result": {
+    "complete": false
+   },
+   "config": "alternating descent with plateau 10 and 60 rounds (Phase 10: plateau 3, 30 rounds) on the 193 collection schemes with special candidates"
+  },
+  "runner": {
+   "method_id": "T06.c1",
+   "rc": 0,
+   "wall": 507.4,
+   "verified": []
+  }
+ },
+ "T06.c2": {
+  "summary": {
+   "method_id": "T06.c2",
+   "wall": 381.0,
+   "cpu_seconds": 345.2,
+   "best_support": 139,
+   "best_rank": 23,
+   "schemes": [
+    "C:\\Users\\saran\\<toolhome>\\orgs\\5330bd66-7c01-4afe-a32a-6ad8c1c60416\\workspaces\\dd3318ef-d372-4105-bfae-cd6feabd2d04\\schemes\\T06.c2_1.json",
+    "C:\\Users\\saran\\<toolhome>\\orgs\\5330bd66-7c01-4afe-a32a-6ad8c1c60416\\workspaces\\dd3318ef-d372-4105-bfae-cd6feabd2d04\\schemes\\T06.c2_2.json"
+   ],
+   "stats": {
+    "duplicate_low_schemes": 7,
+    "schemes_run": 11,
+    "lowest_final": 139,
+    "final_hist": {
+     "139": 9,
+     "140": 1,
+     "141": 1
+    }
+   },
+   "positive_control": {
+    "passed": true,
+    "what": "HKS_p0:5: alternating descent path [('start', 143), ('toric', 139)] ends at a valid scheme of support 139",
+    "seconds": 4.9,
+    "run": "control run once per parent on 2026-11-04 with this code (shared by its configurations)"
+   },
+   "result": {
+    "complete": false
+   },
+   "config": "alternating descent (plateau 3) from the Z[1/2] cap-141 flip-component states of the four 139 classes"
+  },
+  "runner": {
+   "method_id": "T06.c2",
+   "rc": 0,
+   "wall": 472.6,
+   "verified": [
+    {
+     "rank": 23,
+     "support": 139,
+     "identities": true,
+     "products": true,
+     "file": "C:\\Users\\saran\\<toolhome>\\orgs\\5330bd66-7c01-4afe-a32a-6ad8c1c60416\\workspaces\\dd3318ef-d372-4105-bfae-cd6feabd2d04\\schemes\\T06.c2_1.json",
+     "valid": true
+    },
+    {
+     "rank": 23,
+     "support": 139,
+     "identities": true,
+     "products": true,
+     "file": "C:\\Users\\saran\\<toolhome>\\orgs\\5330bd66-7c01-4afe-a32a-6ad8c1c60416\\workspaces\\dd3318ef-d372-4105-bfae-cd6feabd2d04\\schemes\\T06.c2_2.json",
+     "valid": true
+    }
+   ]
+  }
+ },
+ "T07.c1": {
+  "summary": {
+   "method_id": "T07.c1",
+   "wall": 218.3,
+   "cpu_seconds": 135.4,
+   "best_support": null,
+   "best_rank": null,
+   "schemes": [],
+   "stats": {
+    "schemes_read": 8554
+   },
+   "positive_control": {
+    "passed": true,
+    "what": "rank-24 split of Smirnov 139: merge pairs found [(22, 23, 23, 139)] (a merge back to a valid rank-23 scheme: True)",
+    "seconds": 1.5,
+    "run": "control run once per parent on 2026-11-04 with this code (shared by its configurations)"
+   },
+   "result": {
+    "complete": true
+   },
+   "config": "merges at special points (two slots of equal support, size-1 slots included) on the 8,554 unscreened collection schemes"
+  },
+  "runner": {
+   "method_id": "T07.c1",
+   "rc": 0,
+   "wall": 327.5,
+   "verified": []
+  }
+ },
+ "T07.c2": {
+  "summary": {
+   "method_id": "T07.c2",
+   "wall": 360.0,
+   "cpu_seconds": 197.0,
+   "best_support": null,
+   "best_rank": null,
+   "schemes": [],
+   "stats": {
+    "schemes_read": 8326
+   },
+   "positive_control": {
+    "passed": true,
+    "what": "rank-24 split of Smirnov 139: merge pairs found [(22, 23, 23, 139)] (a merge back to a valid rank-23 scheme: True)",
+    "seconds": 1.5,
+    "run": "control run once per parent on 2026-11-04 with this code (shared by its configurations)"
+   },
+   "result": {
+    "complete": false
+   },
+   "config": "merges at special points on the 139-class flip components over Z[1/3] and Z[1/24], cap 142"
+  },
+  "runner": {
+   "method_id": "T07.c2",
+   "rc": 0,
+   "wall": 453.0,
+   "verified": []
+  }
+ },
+ "T07.c3": {
+  "summary": {
+   "method_id": "T07.c3",
+   "wall": 390.2,
+   "cpu_seconds": 151.3,
+   "best_support": null,
+   "best_rank": null,
+   "schemes": [],
+   "stats": {
+    "schemes_with_pairs": 1,
+    "merge_candidates": 1,
+    "merge_full_variety_undecided": 1,
+    "schemes_read": 3465
+   },
+   "positive_control": {
+    "passed": true,
+    "what": "rank-24 split of Smirnov 139: merge pairs found [(22, 23, 23, 139)] (a merge back to a valid rank-23 scheme: True)",
+    "seconds": 1.5,
+    "run": "control run once per parent on 2026-11-04 with this code (shared by its configurations)"
+   },
+   "result": {
+    "complete": false
+   },
+   "config": "merges at special points on the BILR and Laderman flip components over Z[1/2]"
+  },
+  "runner": {
+   "method_id": "T07.c3",
+   "rc": 0,
+   "wall": 568.6,
+   "verified": []
+  }
+ },
+ "T08.c1": {
+  "summary": {
+   "method_id": "T08.c1",
+   "wall": 600.9,
+   "cpu_seconds": 179.3,
+   "best_support": null,
+   "best_rank": null,
+   "schemes": [],
+   "stats": {
+    "schemes_read": 189
+   },
+   "positive_control": {
+    "passed": true,
+    "what": "Smirnov 139 plus a cancelling pair (rank 25): forcing the last product to vanish gives a valid limit of rank 23",
+    "seconds": 1.6,
+    "run": "control run once per parent on 2026-11-04 with this code (shared by its configurations)"
+   },
+   "result": {
+    "complete": false
+   },
+   "config": "per-product forced-vanishing LPs (23 per scheme, every product, not only when the max-count LP vanishes) on the unscreened collection schemes"
+  },
+  "runner": {
+   "method_id": "T08.c1",
+   "rc": 0,
+   "wall": 760.4,
+   "verified": []
+  }
+ },
+ "T08.c2": {
+  "summary": {
+   "method_id": "T08.c2",
+   "wall": 360.3,
+   "cpu_seconds": 133.0,
+   "best_support": null,
+   "best_rank": null,
+   "schemes": [],
+   "stats": {
+    "schemes_read": 164
+   },
+   "positive_control": {
+    "passed": true,
+    "what": "Smirnov 139 plus a cancelling pair (rank 25): forcing the last product to vanish gives a valid limit of rank 23",
+    "seconds": 1.6,
+    "run": "control run once per parent on 2026-11-04 with this code (shared by its configurations)"
+   },
+   "result": {
+    "complete": false
+   },
+   "config": "per-product forced vanishing on the 139-class flip components over Z[1/3] and Z[1/24], cap 142"
+  },
+  "runner": {
+   "method_id": "T08.c2",
+   "rc": 0,
+   "wall": 470.1,
+   "verified": []
+  }
+ },
+ "T08.c3": {
+  "summary": {
+   "method_id": "T08.c3",
+   "wall": 421.2,
+   "cpu_seconds": 249.5,
+   "best_support": null,
+   "best_rank": null,
+   "schemes": [],
+   "stats": {
+    "valid_first_stage": 126,
+    "schemes_read": 228
+   },
+   "positive_control": {
+    "passed": true,
+    "what": "Smirnov 139 plus a cancelling pair (rank 25): forcing the last product to vanish gives a valid limit of rank 23",
+    "seconds": 1.6,
+    "run": "control run once per parent on 2026-11-04 with this code (shared by its configurations)"
+   },
+   "result": {
+    "complete": false
+   },
+   "config": "two-stage: max-count degeneration to a valid limit, then per-product forced vanishing on the limit's own torus, 4,000 sparsest collection schemes"
+  },
+  "runner": {
+   "method_id": "T08.c3",
+   "rc": 0,
+   "wall": 480.4,
+   "verified": []
+  }
+ },
+ "T09.c1": {
+  "summary": {
+   "method_id": "T09.c1",
+   "wall": 728.2,
+   "cpu_seconds": 420.6,
+   "best_support": null,
+   "best_rank": null,
+   "schemes": [],
+   "stats": {
+    "ilp_max_solutions": 2,
+    "pattern_undecided": 6,
+    "subsets_done": 2,
+    "feasible_patterns": 6
+   },
+   "positive_control": {
+    "passed": true,
+    "what": "rank-24 split of Smirnov 139: freeing the two halves with one forced to vanish, the IP (infeasible) and the solver return a valid rank-23 scheme (True)",
+    "seconds": 36.5,
+    "run": "control run once per parent on 2026-11-04 with this code (shared by its configurations)"
+   },
+   "result": {
+    "complete": false
+   },
+   "config": "rank-22 rebuild with 3 freed products (one forced to vanish), pairwise-interacting triples, 10 sampled per 139 class"
+  },
+  "runner": {
+   "method_id": "T09.c1",
+   "rc": 0,
+   "wall": 846.7,
+   "verified": []
+  }
+ },
+ "T09.c2": {
+  "summary": {
+   "method_id": "T09.c2",
+   "wall": 420.3,
+   "cpu_seconds": 267.0,
+   "best_support": null,
+   "best_rank": null,
+   "schemes": [],
+   "stats": {
+    "ilp_infeasible": 223,
+    "pattern_undecided": 2,
+    "subsets_done": 223,
+    "feasible_patterns": 2
+   },
+   "positive_control": {
+    "passed": true,
+    "what": "rank-24 split of Smirnov 139: freeing the two halves with one forced to vanish, the IP (infeasible) and the solver return a valid rank-23 scheme (True)",
+    "seconds": 36.5,
+    "run": "control run once per parent on 2026-11-04 with this code (shared by its configurations)"
+   },
+   "result": {
+    "complete": false
+   },
+   "config": "rank-22 rebuild, 2 freed products (one vanishing), all pairs, on the six BILR schemes and Laderman"
+  },
+  "runner": {
+   "method_id": "T09.c2",
+   "rc": 0,
+   "wall": 541.5,
+   "verified": []
+  }
+ },
+ "T09.c3": {
+  "summary": {
+   "method_id": "T09.c3",
+   "wall": 362.2,
+   "cpu_seconds": 222.6,
+   "best_support": null,
+   "best_rank": null,
+   "schemes": [],
+   "stats": {
+    "ilp_infeasible": 326,
+    "subsets_done": 326,
+    "feasible_patterns": 0
+   },
+   "positive_control": {
+    "passed": true,
+    "what": "rank-24 split of Smirnov 139: freeing the two halves with one forced to vanish, the IP (infeasible) and the solver return a valid rank-23 scheme (True)",
+    "seconds": 36.5,
+    "run": "control run once per parent on 2026-11-04 with this code (shared by its configurations)"
+   },
+   "result": {
+    "complete": false
+   },
+   "config": "rank-22 rebuild, 2 freed products (one vanishing), all pairs, on the collection schemes of support 140 to 142"
+  },
+  "runner": {
+   "method_id": "T09.c3",
+   "rc": 0,
+   "wall": 487.6,
+   "verified": []
+  }
+ },
+ "T10.c1": {
+  "summary": {
+   "method_id": "T10.c1",
+   "wall": 362.3,
+   "cpu_seconds": 247.7,
+   "best_support": null,
+   "best_rank": null,
+   "schemes": [],
+   "stats": {
+    "K4_subsets": 858935,
+    "K4_float_pass": 74,
+    "K4_exact_pass": 74,
+    "K4_core_rank_ge_K": 74,
+    "schemes_read": 97
+   },
+   "positive_control": {
+    "passed": true,
+    "what": "rank-24 split of Smirnov 139: K=2 exact passes [[22, 23]] cores ['rank K-1 possible'], K=3 passes 22",
+    "seconds": 12.2,
+    "run": "control run once per parent on 2026-11-04 with this code (shared by its configurations)"
+   },
+   "result": {
+    "complete": false
+   },
+   "config": "local rank test at K = 4 (Phase 10: K <= 3) on the 4,000 sparsest collection schemes"
+  },
+  "runner": {
+   "method_id": "T10.c1",
+   "rc": 0,
+   "wall": 432.4,
+   "verified": []
+  }
+ },
+ "T10.c2": {
+  "summary": {
+   "method_id": "T10.c2",
+   "wall": 300.4,
+   "cpu_seconds": 250.3,
+   "best_support": null,
+   "best_rank": null,
+   "schemes": [],
+   "stats": {
+    "K2_subsets": 126247,
+    "K2_float_pass": 0,
+    "K2_exact_pass": 0,
+    "K3_subsets": 883729,
+    "K3_float_pass": 0,
+    "K3_exact_pass": 0,
+    "schemes_read": 499
+   },
+   "positive_control": {
+    "passed": true,
+    "what": "rank-24 split of Smirnov 139: K=2 exact passes [[22, 23]] cores ['rank K-1 possible'], K=3 passes 22",
+    "seconds": 12.2,
+    "run": "control run once per parent on 2026-11-04 with this code (shared by its configurations)"
+   },
+   "result": {
+    "complete": false
+   },
+   "config": "local rank test K <= 3 on the 13,376 remaining collection schemes (not tested in Phase 10)"
+  },
+  "runner": {
+   "method_id": "T10.c2",
+   "rc": 0,
+   "wall": 335.8,
+   "verified": []
+  }
+ },
+ "T10.c3": {
+  "summary": {
+   "method_id": "T10.c3",
+   "wall": 707.9,
+   "cpu_seconds": 563.3,
+   "best_support": null,
+   "best_rank": null,
+   "schemes": [],
+   "stats": {
+    "K2_subsets": 253,
+    "K2_float_pass": 0,
+    "K2_exact_pass": 0,
+    "K3_subsets": 1771,
+    "K3_float_pass": 0,
+    "K3_exact_pass": 0,
+    "K4_subsets": 8855,
+    "K4_float_pass": 0,
+    "K4_exact_pass": 0,
+    "K5_subsets": 33649,
+    "K5_float_pass": 76,
+    "K5_exact_pass": 76,
+    "K5_core_rank_ge_K": 76,
+    "K6_subsets": 100947,
+    "K6_float_pass": 1875,
+    "K6_exact_pass": 1875,
+    "K6_core_rank_ge_K": 1853,
+    "K6_core_undecided": 22,
+    "schemes_read": 1
+   },
+   "positive_control": {
+    "passed": true,
+    "what": "rank-24 split of Smirnov 139: K=2 exact passes [[22, 23]] cores ['rank K-1 possible'], K=3 passes 22",
+    "seconds": 12.2,
+    "run": "control run once per parent on 2026-11-04 with this code (shared by its configurations)"
+   },
+   "result": {
+    "complete": false
+   },
+   "config": "local rank test K <= 6 on the allowed starts (four 139 classes, Laderman, six BILR)"
+  },
+  "runner": {
+   "method_id": "T10.c3",
+   "rc": "killed",
+   "wall": 631.2,
+   "verified": []
+  }
+ },
+ "T10.c4": {
+  "summary": {
+   "method_id": "T10.c4",
+   "wall": 363.1,
+   "cpu_seconds": 115.3,
+   "best_support": null,
+   "best_rank": null,
+   "schemes": [],
+   "stats": {
+    "K2_subsets": 9867,
+    "K2_float_pass": 0,
+    "K2_exact_pass": 0,
+    "K3_subsets": 69069,
+    "K3_float_pass": 0,
+    "K3_exact_pass": 0,
+    "K4_subsets": 345345,
+    "K4_float_pass": 0,
+    "K4_exact_pass": 0,
+    "schemes_read": 39
+   },
+   "positive_control": {
+    "passed": true,
+    "what": "rank-24 split of Smirnov 139: K=2 exact passes [[22, 23]] cores ['rank K-1 possible'], K=3 passes 22",
+    "seconds": 12.2,
+    "run": "control run once per parent on 2026-11-04 with this code (shared by its configurations)"
+   },
+   "result": {
+    "complete": false
+   },
+   "config": "local rank test K <= 4 on the 139-class flip-component states over Z[1/3], cap 142"
+  },
+  "runner": {
+   "method_id": "T10.c4",
+   "rc": 0,
+   "wall": 495.4,
+   "verified": []
+  }
+ },
+ "_scheme_check": {
+  "T02.c2_1.json": {
+   "support": 139,
+   "rank": 23,
+   "valid": true,
+   "equals_start": null,
+   "pattern_of_139_classes": true,
+   "tag": "HKS_p0:5"
+  },
+  "T05.c1_1.json": {
+   "support": 139,
+   "rank": 23,
+   "valid": true,
+   "equals_start": null,
+   "pattern_of_139_classes": true,
+   "tag": "HKS_p2:0"
+  },
+  "T05.c1_2.json": {
+   "support": 139,
+   "rank": 23,
+   "valid": true,
+   "equals_start": null,
+   "pattern_of_139_classes": true,
+   "tag": "HKS_p2:4"
+  },
+  "T05.c1_3.json": {
+   "support": 139,
+   "rank": 23,
+   "valid": true,
+   "equals_start": null,
+   "pattern_of_139_classes": true,
+   "tag": "HKS_p3:4"
+  },
+  "T05.c2_1.json": {
+   "support": 139,
+   "rank": 23,
+   "valid": true,
+   "equals_start": "smirnov139",
+   "pattern_of_139_classes": true,
+   "tag": "smirnov139_d3_c142:0"
+  },
+  "T05.c2_2.json": {
+   "support": 139,
+   "rank": 23,
+   "valid": true,
+   "equals_start": null,
+   "pattern_of_139_classes": true,
+   "tag": "smirnov139_d3_c142:1"
+  },
+  "T06.c2_1.json": {
+   "support": 139,
+   "rank": 23,
+   "valid": true,
+   "equals_start": "smirnov139",
+   "pattern_of_139_classes": true,
+   "tag": "smirnov139_d8_c141:0"
+  },
+  "T06.c2_2.json": {
+   "support": 139,
+   "rank": 23,
+   "valid": true,
+   "equals_start": null,
+   "pattern_of_139_classes": true,
+   "tag": "smirnov139_d8_c141:3"
+  }
+ },
+ "_note": "track3a (sub-method track T01-T10), 4 November 2026; produced by track3a/submethods.py via track3a/runq.py; per-config logs in track3a/out/"
+}

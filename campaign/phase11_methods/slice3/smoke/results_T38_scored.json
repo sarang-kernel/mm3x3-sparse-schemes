@@ -1,0 +1,56 @@
+{
+ "tag": "T38_scored",
+ "best_support": 139,
+ "best_time_s": 3.28290057182312,
+ "n_le138": 0,
+ "n_reductions": 0,
+ "n_distinct139": 1,
+ "wall_s": 10.0,
+ "cpu_s": 2.0,
+ "steps": 3706,
+ "trace": [
+  [
+   3.2,
+   140
+  ],
+  [
+   3.3,
+   139
+  ]
+ ],
+ "starts_used": [
+  [
+   2690,
+   140,
+   {
+    "steps": 3706,
+    "accepted": 2528,
+    "final_beta": 1.88,
+    "best": 139
+   }
+  ]
+ ],
+ "method": "T38",
+ "phase": "scored",
+ "wall_budget_s": 10.0,
+ "seed": 999,
+ "params": {
+  "gamma": 0.5,
+  "f_target": 0.35,
+  "adapt": 500,
+  "per_start_s": 120,
+  "cmax": 2
+ },
+ "best_valid_int": true,
+ "saved": [
+  {
+   "kind": "support139",
+   "rank": 23,
+   "support": 139,
+   "valid": true,
+   "tmp": "C:\\Users\\saran\\Documents\\Development\\mm3x3-sparse-schemes\\campaign\\phase11_methods\\slice3\\out\\T38_scored\\cand_T38_scored_1.json",
+   "path": "C:\\Users\\saran\\Documents\\Development\\mm3x3-sparse-schemes\\campaign\\phase11_methods\\slice3\\smoke\\schemes\\T38_1.json"
+  }
+ ],
+ "cpu_s_total": 2.2
+}

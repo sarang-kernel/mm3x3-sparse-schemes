@@ -1,0 +1,39 @@
+{
+ "rule": "choose_control.py -- builds the shared stronger positive control C2 for the T31-T40 sub-methods (run once, before any\nconfiguration).  Rule (declared before running): draw 8 integer-collection schemes of support 144-150 (seed 20261104,\nallowed starts); run the greedy+plateau baseline (run_config.baseline_greedy, integer flips |entry| <= 2, t = +-1) for 15 s on\neach; on the schemes it does NOT bring to <= 139, run two reference searches (parent GWW T40 config and STUN with the corrected\ntemperature feedback, 30 s each); the control set is the first 4 schemes that the baseline fails on and a reference search\nbrings to <= 139 (reachability shown by a run, never told to the configurations).  If fewer than 4 qualify, the set is filled\nwith baseline-failed schemes whose best reference value is lowest, and the target of those is that value.\nOutput: track3c/control_set.json (selection log in logs/choose_control.jsonl).",
+ "instances": [
+  {
+   "kind": "hksidx",
+   "hks": 5269,
+   "target": 141,
+   "support": 148,
+   "baseline_best": 141,
+   "ref_best": 141
+  },
+  {
+   "kind": "hksidx",
+   "hks": 10204,
+   "target": 141,
+   "support": 147,
+   "baseline_best": 141,
+   "ref_best": 141
+  },
+  {
+   "kind": "hksidx",
+   "hks": 395,
+   "target": 141,
+   "support": 149,
+   "baseline_best": 141,
+   "ref_best": 141
+  },
+  {
+   "kind": "hksidx",
+   "hks": 14213,
+   "target": 142,
+   "support": 150,
+   "baseline_best": 142,
+   "ref_best": 142
+  }
+ ],
+ "created": "2026-11-04 22:07:52",
+ "note": "choose_control.py found no scheme that the baseline fails on and a reference search brings to <= 139 (all 8 candidates: baseline = GWW = STUN floor, 141-147). Its fallback branch also required ref < baseline, which the declared rule does not; this file is the declared fallback rebuilt from logs/choose_control.jsonl: the 4 candidates with the lowest reference value, target = that value. NOT stronger than the greedy baseline."
+}

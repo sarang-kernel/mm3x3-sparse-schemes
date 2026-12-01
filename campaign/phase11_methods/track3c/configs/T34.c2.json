@@ -1,0 +1,35 @@
+{
+ "id": "T34.c2",
+ "parent": "T34",
+ "script": "t34_aco.py",
+ "core": "colony",
+ "consts": {},
+ "engine": {
+  "ring": "F",
+  "p": 3,
+  "ps_timeout": 60,
+  "max_ps": 5,
+  "pplus": 0.0
+ },
+ "control": {
+  "instances": "control_set",
+  "wall": 140,
+  "need": 2
+ },
+ "scored": {
+  "mode": "sequential",
+  "starts": [
+   {
+    "hks_range": [
+     140,
+     150
+    ],
+    "n": 8,
+    "order": "random"
+   }
+  ],
+  "per_start_s": 60,
+  "wall": 420
+ },
+ "seed": 7070
+}

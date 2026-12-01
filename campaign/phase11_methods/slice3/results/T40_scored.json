@@ -1,0 +1,108 @@
+{
+ "tag": "T40_scored",
+ "best_support": 139,
+ "best_time_s": 1.847663164138794,
+ "n_le138": 0,
+ "n_reductions": 0,
+ "n_distinct139": 15,
+ "wall_s": 720.0,
+ "cpu_s": 567.9,
+ "steps": 18511200,
+ "trace": [
+  [
+   1.8,
+   145
+  ],
+  [
+   1.8,
+   144
+  ],
+  [
+   1.8,
+   142
+  ],
+  [
+   1.8,
+   139
+  ]
+ ],
+ "rounds": [
+  {
+   "stages": 2075,
+   "raises": 206,
+   "lowest_level": 139
+  },
+  {
+   "stages": 2014,
+   "raises": 199,
+   "lowest_level": 139
+  },
+  {
+   "stages": 1927,
+   "raises": 191,
+   "lowest_level": 139
+  },
+  {
+   "stages": 1697,
+   "raises": 169,
+   "lowest_level": 139
+  }
+ ],
+ "pool": 125,
+ "method": "T40",
+ "phase": "scored",
+ "wall_budget_s": 720.0,
+ "seed": 509,
+ "params": {
+  "N": 16,
+  "S": 150,
+  "stall": 6,
+  "raise_": 4,
+  "round_s": 180,
+  "cmax": 2
+ },
+ "best_valid_int": true,
+ "saved": [
+  {
+   "kind": "support139",
+   "rank": 23,
+   "support": 139,
+   "valid": true,
+   "tmp": "C:\\Users\\saran\\Documents\\Development\\mm3x3-sparse-schemes\\campaign\\phase11_methods\\slice3\\out\\T40_scored\\cand_T40_scored_1.json",
+   "path": "C:\\Users\\saran\\Documents\\Development\\mm3x3-sparse-schemes\\campaign\\phase11_methods\\schemes\\T40_1.json"
+  },
+  {
+   "kind": "support139",
+   "rank": 23,
+   "support": 139,
+   "valid": true,
+   "tmp": "C:\\Users\\saran\\Documents\\Development\\mm3x3-sparse-schemes\\campaign\\phase11_methods\\slice3\\out\\T40_scored\\cand_T40_scored_2.json",
+   "path": "C:\\Users\\saran\\Documents\\Development\\mm3x3-sparse-schemes\\campaign\\phase11_methods\\schemes\\T40_2.json"
+  },
+  {
+   "kind": "support139",
+   "rank": 23,
+   "support": 139,
+   "valid": true,
+   "tmp": "C:\\Users\\saran\\Documents\\Development\\mm3x3-sparse-schemes\\campaign\\phase11_methods\\slice3\\out\\T40_scored\\cand_T40_scored_3.json",
+   "path": "C:\\Users\\saran\\Documents\\Development\\mm3x3-sparse-schemes\\campaign\\phase11_methods\\schemes\\T40_3.json"
+  },
+  {
+   "kind": "support139",
+   "rank": 23,
+   "support": 139,
+   "valid": true,
+   "tmp": "C:\\Users\\saran\\Documents\\Development\\mm3x3-sparse-schemes\\campaign\\phase11_methods\\slice3\\out\\T40_scored\\cand_T40_scored_4.json",
+   "path": "C:\\Users\\saran\\Documents\\Development\\mm3x3-sparse-schemes\\campaign\\phase11_methods\\schemes\\T40_4.json"
+  },
+  {
+   "kind": "support139",
+   "rank": 23,
+   "support": 139,
+   "valid": true,
+   "tmp": "C:\\Users\\saran\\Documents\\Development\\mm3x3-sparse-schemes\\campaign\\phase11_methods\\slice3\\out\\T40_scored\\cand_T40_scored_5.json",
+   "path": "C:\\Users\\saran\\Documents\\Development\\mm3x3-sparse-schemes\\campaign\\phase11_methods\\schemes\\T40_5.json"
+  }
+ ],
+ "cpu_s_total": 568.3
+}

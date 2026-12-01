@@ -1,0 +1,99 @@
+{
+ "control_passed": true,
+ "best_numeric_support": {
+  "smirnov139 gauge-raised to 269": 166,
+  "laneA139 gauge-raised to 238": 166,
+  "c235e139 gauge-raised to 286": 186,
+  "classD139 gauge-raised to 247": 171,
+  "smirnov139 gauge-raised to 192": 139,
+  "laneA139 gauge-raised to 253": 322,
+  "c235e139 gauge-raised to 191": 347
+ },
+ "method_id": "T24",
+ "mode": "control",
+ "cpu_seconds": 102.7,
+ "wall_seconds": 285.1,
+ "best_support": 139,
+ "best_rank": 23,
+ "schemes": [
+  "C:\\Users\\saran\\Documents\\Development\\mm3x3-sparse-schemes\\campaign\\phase11_methods\\schemes\\T24_1.json"
+ ],
+ "landings": [
+  {
+   "label": "smirnov139 gauge-raised to 192 identity",
+   "rank": 23,
+   "support": 139,
+   "valid": true,
+   "new_in_run": true,
+   "file": "C:\\Users\\saran\\Documents\\Development\\mm3x3-sparse-schemes\\campaign\\phase11_methods\\schemes\\T24_1.json"
+  }
+ ],
+ "events": [
+  {
+   "kind": "attempt",
+   "label": "smirnov139 gauge-raised to 269",
+   "start": "identity",
+   "support_in": 269,
+   "support_numeric": 166,
+   "wall": 41.5
+  },
+  {
+   "kind": "attempt",
+   "label": "laneA139 gauge-raised to 238",
+   "start": "identity",
+   "support_in": 238,
+   "support_numeric": 166,
+   "wall": 64.8
+  },
+  {
+   "kind": "attempt",
+   "label": "c235e139 gauge-raised to 286",
+   "start": "identity",
+   "support_in": 286,
+   "support_numeric": 186,
+   "wall": 125.3
+  },
+  {
+   "kind": "attempt",
+   "label": "classD139 gauge-raised to 247",
+   "start": "identity",
+   "support_in": 247,
+   "support_numeric": 171,
+   "wall": 139.0
+  },
+  {
+   "kind": "attempt",
+   "label": "smirnov139 gauge-raised to 192",
+   "start": "identity",
+   "support_in": 192,
+   "support_numeric": 139,
+   "wall": 152.5
+  },
+  {
+   "kind": "landing",
+   "label": "smirnov139 gauge-raised to 192 identity",
+   "rank": 23,
+   "support": 139,
+   "valid": true,
+   "new_in_run": true,
+   "file": "C:\\Users\\saran\\Documents\\Development\\mm3x3-sparse-schemes\\campaign\\phase11_methods\\schemes\\T24_1.json",
+   "wall": 159.5
+  },
+  {
+   "kind": "attempt",
+   "label": "laneA139 gauge-raised to 253",
+   "start": "identity",
+   "support_in": 253,
+   "support_numeric": 322,
+   "wall": 236.2
+  },
+  {
+   "kind": "attempt",
+   "label": "c235e139 gauge-raised to 191",
+   "start": "identity",
+   "support_in": 191,
+   "support_numeric": 347,
+   "wall": 285.1
+  }
+ ]
+}

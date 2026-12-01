@@ -1,0 +1,63 @@
+{
+ "tag": "T32_control",
+ "best_support": 139,
+ "best_time_s": 0.09902739524841309,
+ "n_le138": 0,
+ "n_reductions": 0,
+ "n_distinct139": 1,
+ "wall_s": 120.0,
+ "cpu_s": 62.7,
+ "steps": 79154,
+ "trace": [
+  [
+   0.0,
+   159
+  ],
+  [
+   0.0,
+   153
+  ],
+  [
+   0.0,
+   150
+  ],
+  [
+   0.0,
+   148
+  ],
+  [
+   0.1,
+   147
+  ],
+  [
+   0.1,
+   144
+  ],
+  [
+   0.1,
+   143
+  ],
+  [
+   0.1,
+   139
+  ]
+ ],
+ "control_class": "laneA139",
+ "control_start_support": 159,
+ "control_K": 200,
+ "chains": 9470,
+ "kicks": 4321,
+ "method": "T32",
+ "phase": "control",
+ "wall_budget_s": 120.0,
+ "seed": 301,
+ "params": {
+  "D": 30,
+  "per_start_s": 90,
+  "cmax": 2
+ },
+ "best_valid_int": true,
+ "saved": [],
+ "control_passed": true,
+ "cpu_s_total": 62.9
+}

@@ -1,0 +1,66 @@
+{
+ "tag": "T36_control",
+ "best_support": 139,
+ "best_time_s": 0.3945610523223877,
+ "n_le138": 0,
+ "n_reductions": 0,
+ "n_distinct139": 1,
+ "wall_s": 120.0,
+ "cpu_s": 69.2,
+ "steps": 170431,
+ "trace": [
+  [
+   0.1,
+   159
+  ],
+  [
+   0.1,
+   153
+  ],
+  [
+   0.1,
+   152
+  ],
+  [
+   0.1,
+   148
+  ],
+  [
+   0.1,
+   147
+  ],
+  [
+   0.1,
+   143
+  ],
+  [
+   0.2,
+   142
+  ],
+  [
+   0.2,
+   141
+  ],
+  [
+   0.4,
+   139
+  ]
+ ],
+ "control_class": "laneA139",
+ "control_start_support": 159,
+ "control_K": 200,
+ "resets": 6086,
+ "method": "T36",
+ "phase": "control",
+ "wall_budget_s": 120.0,
+ "seed": 305,
+ "params": {
+  "tau": 1.4,
+  "wmax": 20,
+  "cmax": 2
+ },
+ "best_valid_int": true,
+ "saved": [],
+ "control_passed": true,
+ "cpu_s_total": 69.4
+}

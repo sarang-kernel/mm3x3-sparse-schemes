@@ -1,0 +1,79 @@
+{
+ "tag": "T37_control",
+ "best_support": 139,
+ "best_time_s": 2.1064772605895996,
+ "n_le138": 0,
+ "n_reductions": 0,
+ "n_distinct139": 1,
+ "wall_s": 120.0,
+ "cpu_s": 72.0,
+ "steps": 341874,
+ "trace": [
+  [
+   0.1,
+   159
+  ],
+  [
+   0.1,
+   155
+  ],
+  [
+   0.1,
+   152
+  ],
+  [
+   0.1,
+   150
+  ],
+  [
+   0.1,
+   149
+  ],
+  [
+   0.2,
+   148
+  ],
+  [
+   0.2,
+   146
+  ],
+  [
+   0.2,
+   144
+  ],
+  [
+   0.2,
+   143
+  ],
+  [
+   0.5,
+   141
+  ],
+  [
+   0.5,
+   140
+  ],
+  [
+   2.1,
+   139
+  ]
+ ],
+ "control_class": "c235e139",
+ "control_start_support": 159,
+ "control_K": 200,
+ "cycles": 11,
+ "method": "T37",
+ "phase": "control",
+ "wall_budget_s": 120.0,
+ "seed": 306,
+ "params": {
+  "DHI": 10,
+  "CYC": 30000,
+  "per_start_s": 120,
+  "cmax": 2
+ },
+ "best_valid_int": true,
+ "saved": [],
+ "control_passed": true,
+ "cpu_s_total": 72.3
+}

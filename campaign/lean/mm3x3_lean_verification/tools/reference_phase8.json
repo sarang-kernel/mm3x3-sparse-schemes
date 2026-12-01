@@ -1,0 +1,115 @@
+{
+ "source": "archive_work/mm3x3_campaign_archive/phase8/results/phase8_summary.json (keys tangent, variant_equivalence, f3orbit, f3orbit_138_thr146)",
+ "jacobian": {
+  "R": {
+   "nonzeros": 138,
+   "jacobian_rank": 85,
+   "trivial_rank": 52,
+   "nontrivial_directions": 1
+  },
+  "A": {
+   "nonzeros": 138,
+   "jacobian_rank": 85,
+   "trivial_rank": 52,
+   "nontrivial_directions": 1
+  },
+  "B": {
+   "nonzeros": 138,
+   "jacobian_rank": 85,
+   "trivial_rank": 52,
+   "nontrivial_directions": 1
+  },
+  "Smirnov": {
+   "nonzeros": 139,
+   "jacobian_rank": 84,
+   "trivial_rank": 52,
+   "nontrivial_directions": 3
+  }
+ },
+ "gl_conditions_rank1_only": {
+  "R>A": [
+   1,
+   0,
+   1
+  ],
+  "R>B": [
+   1,
+   0,
+   1
+  ],
+  "A>B": [
+   1,
+   0,
+   1
+  ],
+  "R>G_maxsat_m4": [
+   1,
+   1,
+   1
+  ],
+  "R>G_rc2_m4": [
+   1,
+   1,
+   1
+  ]
+ },
+ "monomial": {
+  "R>A": {
+   "solvable": 0,
+   "phase8": "monomial_or_diagonal false"
+  },
+  "R>B": {
+   "solvable": 0,
+   "phase8": "monomial_or_diagonal false"
+  },
+  "R>G_maxsat_m4": {
+   "solvable_at_least": 1,
+   "phase8": "diagonal gauge diag(4,-2,1), diag(-2,1,1), diag(-1/2,1,1)"
+  },
+  "R>G_rc2_m4": {
+   "solvable_at_least": 1,
+   "phase8": "diagonal gauge diag(4,-8,1), I, diag(1/4,1,1)"
+  },
+  "A>B": {
+   "solvable": null,
+   "phase8": "not tested under slot maps in Phase 8"
+  }
+ },
+ "f3orbit": {
+  "R": {
+   "thr": 146,
+   "orbit_min": 138,
+   "hist": {
+    "138": 13824
+   }
+  },
+  "Smirnov": {
+   "thr": 141,
+   "orbit_min": 139,
+   "hist": {
+    "139": 13824
+   }
+  },
+  "LaneA139": {
+   "thr": 141,
+   "orbit_min": 139,
+   "hist": {
+    "139": 13824
+   }
+  },
+  "C235e": {
+   "thr": 141,
+   "orbit_min": 139,
+   "hist": {
+    "139": 13824
+   }
+  },
+  "ClassD": {
+   "thr": 141,
+   "orbit_min": 139,
+   "hist": {
+    "139": 13824
+   }
+  }
+ }
+}

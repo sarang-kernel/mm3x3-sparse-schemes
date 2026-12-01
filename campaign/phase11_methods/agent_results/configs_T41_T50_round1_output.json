@@ -1,0 +1,250 @@
+{
+ "frame_id": "ca32e47a-8af0-44f0-96fb-fab6aa228372",
+ "name": "Configs T41-T50",
+ "round": 1,
+ "status": "completed",
+ "structured_output": {
+  "submethods": [
+   {
+    "submethod_id": "T46.c1",
+    "parent": "T46",
+    "config": "zero-temperature limit with hinge energy E = max(0,|P|-B) + 8 viol + wasted (B = 139 control, 138 scored), full-neighbourhood steepest descent over all 621 toggles with random tie-breaking; cycles start from an allowed pattern with K in [6,16] random toggles (scored) or the fixed perturbed control pattern; admissible local minima <= B decided by the sign oracle",
+    "outcome": "timeout",
+    "best_support": null,
+    "best_rank": null,
+    "cpu_seconds": 516.8,
+    "schemes": [
+     "phase11_methods/schemes/T46.c1_1.json"
+    ],
+    "notes": "Control passed: Smirnov 139 pattern with 10 random toggles (seed 461), target <= 139: hinge zero-temperature descent reached a parity-admissible 139 pattern that the sign oracle decided SAT after 1.1 s (0.72 cpu s). The parent's control (same task) failed in both of its versions. Scored run 600 s wall, seed 461, 914 quench cycles from 90 allowed start patterns (shared 139 pattern, Laderman, BILR x6, hks142 x2, 80 collection patterns <= 150) each perturbed by 6-16 random toggles. 772 cycles ended at parity-admissible local minima; admissible minima occurred only at sizes 139, 142-151, 153, 186, 201 (none <= 138), so the sign oracle was never called (oracle bound 138). The saved T46.c1_1 is the control recovery on Smirnov's 139 pattern (a sign solution on that pattern), not a scored find. Statement is heuristic: no admissible pattern <= 138 was met near these starts. cpu_seconds = control + scored run."
+   },
+   {
+    "submethod_id": "T50.c1",
+    "parent": "T50",
+    "config": "PBIL as the parent but each sample repaired by the hinge steepest descent of T46.c1 (instead of 120 rounds of best-of-40 toggles with the size-rewarding energy); K 8 samples/generation, NB 2, LR 0.12, PM 0.02, MS 0.05, re-initialisation every 15 generations with p = 0.95 on / 0.01 off the start pattern",
+    "outcome": "timeout",
+    "best_support": null,
+    "best_rank": null,
+    "cpu_seconds": 393.6,
+    "schemes": [
+     "phase11_methods/schemes/T50.c1_1.json"
+    ],
+    "notes": "Control passed: probability vector 0.95 on Smirnov's 139 pattern, 0.01 off (seed 501), target <= 139: a repaired sample was decided sign-SAT at 139 after 3.6 s (1.83 cpu s). Relaxed relative to the parent's 0.85/0.03 (about 12 instead of about 35 bits off). Scored run 600 s wall, seed 501, 89 generations x 8 samples, 6 re-initialisations; repaired samples were parity-admissible only at sizes 139, 147, 150, 153, 186 (none <= 138), oracle never called. The saved T50.c1_1 is the control recovery on Smirnov's 139 pattern, not a scored find. cpu_seconds = control + scored run."
+   },
+   {
+    "submethod_id": "T47.c1",
+    "parent": "T47",
+    "config": "budget 138 (parent 137); values widened to Z_(2) (integers and odd-denominator rationals, in particular {-2..2}): the DPLL over parity-admissible sub-patterns O is the necessary condition (odd entries form an F2 scheme), leaves decided by the +-1 sign oracle and then by exact CP-SAT with +-1 on O and {-2,0,2} on U minus O; universes: 13 rank-23 start files, 62 slice-4 strict 139 schemes, all 17,376 collection supports; 10 s per universe",
+    "outcome": "infeasible",
+    "best_support": null,
+    "best_rank": null,
+    "cpu_seconds": 93.9,
+    "schemes": [
+     "phase11_methods/schemes/T47.c1_1.json"
+    ],
+    "notes": "Control passed: (a) Smirnov 139 support + 20 random positions at budget 139: exhausted, found [['pm1', 139]]; (b) allowed +-2 scheme (Smirnov walked by exact cap-2 flips, support 141, 1 entries of absolute value 2): DPLL at budget 141 exhausted with found [['pm1', 139], ['pm1', 140]]; direct check of the widened CP-SAT leaf step on the odd part (140 entries, parity law holds: True) returned sat, valid True. Scored run 108 s wall (the 10-minute budget was not needed), seed 471, budget 138: all 17,451 universes decided (13 rank-23 start files, 62 slice-4 strict 139 schemes, 17,376 collection supports): 17,353 refuted at the root by parity propagation, 98 searched to exhaustion with no admissible leaf; 0 leaves, 0 oracle calls. Exact statement (by reduction mod 2): no scheme of rank <= 23 and support <= 138 with entries in Z_(2) (all integers, in particular {-2..2}, and rationals with odd denominators) has its support inside any of these 17,451 supports. This extends the parent's +-1 / budget-137 statement; schemes with entries of even denominator (e.g. 1/2) are not covered. The saved T47.c1_1 is the control (a) recovery on Smirnov's pattern, not a scored find. cpu_seconds = control + scored run."
+   },
+   {
+    "submethod_id": "T44.c1",
+    "parent": "T44",
+    "config": "parent's version-3 walk (cap 1, accept d <= 2 or prob 0.15, no plus) with walk cap 6M steps, control budget 15 wall min, descent 4 restarts x 50k steps T 1.5 -> 0.2 with plus 0.003",
+    "outcome": "best_support_139",
+    "best_support": 139,
+    "best_rank": 23,
+    "cpu_seconds": 664.8,
+    "schemes": [
+     "phase11_methods/schemes/T44.c1_1.json"
+    ],
+    "notes": "Control passed: relaxed target: a valid rank-23 scheme from the schoolbook reached after 55.8 s wall (support 150) within the 15-minute budget. Scored run 720 s wall, seed 441: 4 fresh rank-23 integer schemes from the schoolbook (walks of 517k, 356k, 952k, 4,196k steps; supports at arrival 150, 150, 149, 154); the longer descent lowered them to 139, 142, 145, 149 (a fifth walk was at rank 24 when time ran out). T44.c1_1 (support 139, reached from the schoolbook alone) is NOT a sign-gauge copy of a 139 start file, and not equal to one under permutation matrices with the identity slot order, but equals classD139 under the slot map cyc^2 composed with permutation-matrix changes of basis and sign gauges (checked by classify_cands on the 6 slot images). So the strict schoolbook route reaches a known 139 class; nothing <= 138, no rank 22. Note: the control passed at 56 s with the parent's own walk, i.e. the parent's control failure was a matter of budget and luck at its seed, not of the walk. cpu_seconds = control + scored run."
+   },
+   {
+    "submethod_id": "T41.c1",
+    "parent": "T41",
+    "config": "terminal (episode-minimum) reward instead of per-step reward, H 300, alpha 0.05, cap 1",
+    "outcome": "best_support_139",
+    "best_support": 139,
+    "best_rank": 23,
+    "cpu_seconds": 603.7,
+    "schemes": [
+     "phase11_methods/schemes/T41.c1_1.json",
+     "phase11_methods/schemes/T41.c1_2.json",
+     "phase11_methods/schemes/T41.c1_3.json"
+    ],
+    "notes": "Control passed: stronger control (30 integer-collection schemes of support 150-160, seed 777, no 139 given): reached support 139 after 147.2 s wall (129.4 cpu s for the whole control run). Yardstick: plain Metropolis walks (T 0.3) on the same pool reached 139 after 27.5 s (CAL.cs). Scored run 540 s wall, seed 411, 969 episodes x 300 steps (290,624 policy steps) from 15,676 collection schemes of support 151-170; mean episode minimum 149.6; 2 support-139 states (canonically new relative to the start files' sign forms). Final theta (support change, decrease, zero, increase, vanish, weight, shared y, shared z, d>=3, scaled increase) = [-0.176, 0.114, 0.000, -0.114, 0.0, -0.044, 0.065, 0.046, -0.090, -0.123]. No support <= 138, no rank 22. cpu_seconds = control + scored run."
+   },
+   {
+    "submethod_id": "T41.c2",
+    "parent": "T41",
+    "config": "coefficient cap 2 (flip graph over entries in {-2..2}), per-step reward, theta0[support change] = -2 (initial bias to support-decreasing moves), H 200",
+    "outcome": "best_support_139",
+    "best_support": 139,
+    "best_rank": 23,
+    "cpu_seconds": 434.8,
+    "schemes": [
+     "phase11_methods/schemes/T41.c2_1.json",
+     "phase11_methods/schemes/T41.c2_2.json",
+     "phase11_methods/schemes/T41.c2_3.json",
+     "phase11_methods/schemes/T41.c2_4.json",
+     "phase11_methods/schemes/T41.c2_5.json",
+     "phase11_methods/schemes/T41.c2_6.json",
+     "phase11_methods/schemes/T41.c2_7.json",
+     "phase11_methods/schemes/T41.c2_8.json",
+     "phase11_methods/schemes/T41.c2_9.json",
+     "phase11_methods/schemes/T41.c2_10.json",
+     "phase11_methods/schemes/T41.c2_11.json",
+     "phase11_methods/schemes/T41.c2_12.json",
+     "phase11_methods/schemes/T41.c2_13.json",
+     "phase11_methods/schemes/T41.c2_14.json",
+     "phase11_methods/schemes/T41.c2_15.json",
+     "phase11_methods/schemes/T41.c2_16.json",
+     "phase11_methods/schemes/T41.c2_17.json",
+     "phase11_methods/schemes/T41.c2_18.json",
+     "phase11_methods/schemes/T41.c2_19.json",
+     "phase11_methods/schemes/T41.c2_20.json",
+     "phase11_methods/schemes/T41.c2_21.json",
+     "phase11_methods/schemes/T41.c2_22.json",
+     "phase11_methods/schemes/T41.c2_23.json",
+     "phase11_methods/schemes/T41.c2_24.json",
+     "phase11_methods/schemes/T41.c2_25.json",
+     "phase11_methods/schemes/T41.c2_26.json",
+     "phase11_methods/schemes/T41.c2_27.json",
+     "phase11_methods/schemes/T41.c2_28.json",
+     "phase11_methods/schemes/T41.c2_29.json",
+     "phase11_methods/schemes/T41.c2_30.json",
+     "phase11_methods/schemes/T41.c2_31.json",
+     "phase11_methods/schemes/T41.c2_32.json",
+     "phase11_methods/schemes/T41.c2_33.json",
+     "phase11_methods/schemes/T41.c2_34.json",
+     "phase11_methods/schemes/T41.c2_35.json",
+     "phase11_methods/schemes/T41.c2_36.json",
+     "phase11_methods/schemes/T41.c2_37.json",
+     "phase11_methods/schemes/T41.c2_38.json",
+     "phase11_methods/schemes/T41.c2_39.json",
+     "phase11_methods/schemes/T41.c2_40.json",
+     "phase11_methods/schemes/T41.c2_41.json",
+     "phase11_methods/schemes/T41.c2_42.json",
+     "phase11_methods/schemes/T41.c2_43.json",
+     "phase11_methods/schemes/T41.c2_44.json",
+     "phase11_methods/schemes/T41.c2_45.json",
+     "phase11_methods/schemes/T41.c2_46.json",
+     "phase11_methods/schemes/T41.c2_47.json",
+     "phase11_methods/schemes/T41.c2_48.json",
+     "phase11_methods/schemes/T41.c2_49.json",
+     "phase11_methods/schemes/T41.c2_50.json",
+     "phase11_methods/schemes/T41.c2_51.json",
+     "phase11_methods/schemes/T41.c2_52.json",
+     "phase11_methods/schemes/T41.c2_53.json",
+     "phase11_methods/schemes/T41.c2_54.json",
+     "phase11_methods/schemes/T41.c2_55.json"
+    ],
+    "notes": "Control passed: stronger control (30 integer-collection schemes of support 150-160, seed 777, no 139 given): reached support 139 after 0.5 s wall (0.8 cpu s for the whole control run). Yardstick: plain Metropolis walks (T 0.3) on the same pool reached 139 after 27.5 s (CAL.cs). Scored run 540 s wall, seed 412, 919 episodes x 200 steps on the cap-2 flip graph from 1,203 starts (BILR x6, hks142 x2, Laderman, collection 140-150); first 139 after 1.1 s; 54 canonically distinct support-139 states met and saved (all entries in {-1,0,1}); none is a sign-gauge copy of a 139 start file (512 gauges); permutation and slot maps were not tested, so they may be known classes in other frames. No support <= 138, no rank 22. cpu_seconds = control + scored run."
+   },
+   {
+    "submethod_id": "T42.c1",
+    "parent": "T42",
+    "config": "MU 20, LAM 8, SLACK 0 (repairs must not raise support), 2 transplanted products + 5 removed, SAT re-completion of 3 products, mutation 1000 Metropolis steps T 0.5 with plus 0.003",
+    "outcome": "control_failed",
+    "best_support": 142,
+    "best_rank": 23,
+    "cpu_seconds": 697,
+    "schemes": [],
+    "notes": "Control FAILED: stronger control (30 integer-collection schemes of support 150-160, seed 777): support <= 139 NOT reached within 300 s wall (best support 144, 251.5 cpu s). Yardstick: plain Metropolis walks (T 0.3) on the same pool reached 139 after 27.5 s (CAL.cs), so this configuration is slower than the yardstick. Scored run 552 s wall, seed 421, 123 generations x 8 children; exact repairs 48 SAT / 858 UNSAT at SLACK 0; final population 142 x3, 143 x6, 144 x11 from collection schemes 146-160. No support <= 139. Control failed (best 144 in 300 s). cpu_seconds = control + scored run."
+   },
+   {
+    "submethod_id": "T43.c1",
+    "parent": "T43",
+    "config": "lineage population: 3 seed schemes x 4 members spawned by 3000-step walks (T 0.7, plus 0.01) so members share products and block exchange can act; block size <= 4 on difference sets <= 14; local search 5000 steps T 0.3 plus 0.005",
+    "outcome": "control_failed",
+    "best_support": 144,
+    "best_rank": 23,
+    "cpu_seconds": 783.6,
+    "schemes": [],
+    "notes": "Control FAILED: stronger control (30 integer-collection schemes of support 150-160, seed 777): support <= 139 NOT reached within 300 s wall (best support 148, 276.4 cpu s). Yardstick: plain Metropolis walks (T 0.3) on the same pool reached 139 after 27.5 s (CAL.cs), so this configuration is slower than the yardstick. Scored run 548 s wall, seed 431, 1,804 children; the lineage design did not work: every one of the 1,804 parent pairs had a difference set larger than 14 products (spawn walks of 3,000 steps with plus moves diverged too far), so no block exchange happened and the run reduced to independent local search; initial and final supports 144 x4, 145 x4, 146 x4. Configuration defect recorded as such. Control failed (best 148). cpu_seconds = control + scored run."
+   },
+   {
+    "submethod_id": "T45.c1",
+    "parent": "T45",
+    "config": "epsilon decaying 0.3 -> 0.05 over the run, alpha 0.02, gamma 0.97, H 400, cap 1",
+    "outcome": "best_support_139",
+    "best_support": 139,
+    "best_rank": 23,
+    "cpu_seconds": 501.6,
+    "schemes": [
+     "phase11_methods/schemes/T45.c1_1.json",
+     "phase11_methods/schemes/T45.c1_2.json",
+     "phase11_methods/schemes/T45.c1_3.json",
+     "phase11_methods/schemes/T45.c1_4.json",
+     "phase11_methods/schemes/T45.c1_5.json",
+     "phase11_methods/schemes/T45.c1_6.json",
+     "phase11_methods/schemes/T45.c1_7.json",
+     "phase11_methods/schemes/T45.c1_8.json",
+     "phase11_methods/schemes/T45.c1_9.json",
+     "phase11_methods/schemes/T45.c1_10.json"
+    ],
+    "notes": "Control passed: stronger control (30 integer-collection schemes of support 150-160, seed 777, no 139 given): reached support 139 after 8.5 s wall (8.5 cpu s for the whole control run). Yardstick: plain Metropolis walks (T 0.3) on the same pool reached 139 after 27.5 s (CAL.cs). Scored run 540 s wall, seed 451, 645 episodes x 400 steps (257,984 steps) from 16,138 collection schemes of support 151-175, epsilon 0.3 -> 0.05; 9 support-139 states (not sign-gauge copies of start files; other maps not tested). No support <= 138, no rank 22. cpu_seconds = control + scored run."
+   },
+   {
+    "submethod_id": "T48.c1",
+    "parent": "T48",
+    "config": "(mu, lambda) = (4, 12), 3 evaluation walks x 20000 steps, cap gene in {1, 2, 3}, T_hi up to 10^0.5",
+    "outcome": "best_support_142",
+    "best_support": 142,
+    "best_rank": 23,
+    "cpu_seconds": 487.5,
+    "schemes": [
+     "phase11_methods/schemes/T48.c1_1.json"
+    ],
+    "notes": "Control passed: stronger control (30 integer-collection schemes of support 150-160, seed 777, no 139 given): reached support 139 after 20.6 s wall (18.5 cpu s for the whole control run). Yardstick: plain Metropolis walks (T 0.3) on the same pool reached 139 after 27.5 s (CAL.cs). Scored run 547 s wall, seed 481, 12 generations of (4, 12) with 3 walks x 20,000 steps per evaluation from 7,278 collection schemes of support 161-186 (high-support part); best configuration T_hi 0.21, T_lo 0.01, p_plus 0.028, cap 1, 1 segment; best support 142 from these starts. The saved T48.c1_1 comes from the control run (collection start of support 150-160). cpu_seconds = control + scored run."
+   },
+   {
+    "submethod_id": "T49.c1",
+    "parent": "T49",
+    "config": "N 20, NSEL 8, BETA 0.6, MMAX 150, RHO 0.5, receptor editing D 4, hypermutation accepts flips with support change <= +2, plus transitions 0.08 (rank-24 excursions with reductions)",
+    "outcome": "control_failed",
+    "best_support": 144,
+    "best_rank": 23,
+    "cpu_seconds": 717,
+    "schemes": [],
+    "notes": "Control FAILED: stronger control (30 integer-collection schemes of support 150-160, seed 777): support <= 139 NOT reached within 300 s wall (best support 143, 251.9 cpu s). Yardstick: plain Metropolis walks (T 0.3) on the same pool reached 139 after 27.5 s (CAL.cs), so this configuration is slower than the yardstick. Scored run 551 s wall, seed 491, 5,599 generations, 22,396 receptor edits (collection 151-170); best antibody 144 throughout the last generations; final repertoire 144-159. Control failed (best 143). cpu_seconds = control + scored run."
+   },
+   {
+    "submethod_id": "T49.c2",
+    "parent": "T49",
+    "config": "parent parameters (N 12, NSEL 5, BETA 0.5, MMAX 60, RHO 1, D 2, accept <= +1, plus 0.03) on the cap-2 flip graph; receptor editing by 2000-step T 1.0 walks of the starts",
+    "outcome": "control_failed",
+    "best_support": 142,
+    "best_rank": 23,
+    "cpu_seconds": 731.7,
+    "schemes": [],
+    "notes": "Control FAILED: stronger control (30 integer-collection schemes of support 150-160, seed 777): support <= 139 NOT reached within 300 s wall (best support 143, 267.3 cpu s). Yardstick: plain Metropolis walks (T 0.3) on the same pool reached 139 after 27.5 s (CAL.cs), so this configuration is slower than the yardstick. Scored run 541 s wall, seed 492, cap-2 flip graph, 2,121 generations from the BILR, hks142 and Laderman starts only; best 142 (the hks142 starts; nothing below their own support). Control failed (best 143). cpu_seconds = control + scored run."
+   },
+   {
+    "submethod_id": "T44.c2",
+    "parent": "T44",
+    "config": "reduction walk accepting d <= 1 or with probability 0.10 (lower-support walk than the parent's d <= 2 / 0.15, no plus), walk cap 6M steps; descent 6 restarts x 60k steps T 1.2 -> 0.15 with plus 0.005; control budget 15 wall min",
+    "outcome": "control_failed",
+    "best_support": null,
+    "best_rank": null,
+    "cpu_seconds": 1526.7,
+    "schemes": [],
+    "notes": "Control FAILED: relaxed target: no rank-23 scheme from the schoolbook within 900 s wall (769.5 cpu s). Scored run 900 s wall, seed 442: the lower-support reduction walk (accept d <= 1 or prob 0.10) made almost no reductions: walk 1 used its full 6,000,000 steps and stayed at rank 27, walk 2 reached rank 26 after 5,395,888 steps when time ran out; no rank-23 scheme, so nothing to descend. The tighter acceptance suppresses the support growth that the parent's walk (d <= 2 / 0.15) needs before reductions occur; c1 with the parent's acceptance reached rank 23 four times in 12 minutes. No scheme <= 139. cpu_seconds = control + scored run."
+   }
+  ],
+  "fragment_file": "C:\\Users\\saran\\Documents\\Development\\mm3x3-sparse-schemes\\campaign\\phase11_methods\\fragments\\track3_T41_T50.jsonl",
+  "code_dir": "C:\\Users\\saran\\Documents\\Development\\mm3x3-sparse-schemes\\campaign\\phase11_methods\\track3d"
+ },
+ "deviations": [
+  "13 configurations, not every combination: flip-method configurations at explicit support budgets 137/138 were not run (budget 138 was used only by T46.c1, T50.c1 and T47.c1); scored budgets were 9-15 wall min (registered), below the 20-min maximum",
+  "T50.c1 control relaxed relative to the parent (p 0.95/0.01 instead of 0.85/0.03, about 12 instead of about 35 bits off); T44.c1/T44.c2 control budget 15 min instead of the parent's 5 (both declared at registration)",
+  "T47.c1 control (b) was tightened after registration but before the run by a direct CP-SAT check of the {-2,0,2} leaf step, because the DPLL leaves in (b) were already decided by the +-1 oracle",
+  "Only T44.c1_1 was classified under permutation matrices and slot maps (equals classD139 via cyc^2); the other 72 saved 139 schemes were only compared with the four 139 start files under the 512 sign gauges, so they may be known classes in other frames (provisional)",
+  "Post-processing and classification (about 15 min in total) ran as a second process while the T44.c2 run was in progress, so for those minutes two cores were used",
+  "T43.c1 configuration defect: its lineage population diverged too far, so block exchange never acted and the run reduced to local search"
+ ],
+ "completion_bullets": [
+  "Registered and ran 13 sub-method configurations of T41-T50 (one core, sequential queue)",
+  "Made the failed T44, T46 and T50 controls pass; T47 widened to Z_(2) values at budget 138 (exact, no scheme)",
+  "Replaced funnel controls by a collection-start control with a timed yardstick; 4 of 8 flip configurations failed it",
+  "Saved 73 verified support-139 schemes; nothing <= 138, no rank 22"
+ ]
+}

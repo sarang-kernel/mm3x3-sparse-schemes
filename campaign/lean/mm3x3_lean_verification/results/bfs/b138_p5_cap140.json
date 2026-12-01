@@ -1,0 +1,43 @@
+{
+ "run": "b138_p5_cap140",
+ "start": "Ours138_mod5",
+ "p": 5,
+ "cap": 140,
+ "ref": {
+  "closed": true,
+  "size": 11,
+  "edges": 96,
+  "over_cap": 576,
+  "rank_drops": 0,
+  "min_support": 138
+ },
+ "ref_source": "phase8/runs/b138_p5_cap140/out.txt",
+ "lean": {
+  "check": "bfs",
+  "name": "Ours138_mod5",
+  "p": 5,
+  "cap": 140,
+  "closed": true,
+  "size": 11,
+  "edges": 96,
+  "over_cap": 576,
+  "rank_drops": 0,
+  "min_support": 138,
+  "hist": {
+   "138": 1,
+   "139": 2,
+   "140": 8
+  },
+  "seconds": 0
+ },
+ "wall_s": 0.5,
+ "agree": {
+  "closed": true,
+  "size": true,
+  "edges": true,
+  "over_cap": true,
+  "rank_drops": true,
+  "min_support": true
+ },
+ "all_agree": true
+}

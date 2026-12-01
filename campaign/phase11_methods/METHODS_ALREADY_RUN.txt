@@ -1,0 +1,283 @@
+# Methods already run (do not repeat as a new algorithm; a new configuration belongs to the sub-method track)
+
+## Phase 5 scored sweep (campaign/phase5/scoreboard_phase5_master.jsonl, UNTRIED_methods.csv)
+P5 | M1 dyadic CP-SAT finder (exact over Z[1/2])
+P5 | M2 Levenberg–Marquardt + dyadic rounding
+P5 | M3 self-avoiding novelty flip walk mod 3
+P5 | M4 late-acceptance hill climbing mod 3
+P5 | M5 exact dyadic flip-graph walker over Z[1/2]
+P5 | M6 tabu flip walk mod 3
+P5 | M7 restart portfolio over 48 HKS classes mod 3
+P5 | 56 PB solver with exact rational sums
+P5 | 55 Dyadic CP-SAT finder
+P5 | 4 Triangular decomposition / regular chains
+P5 | 9 Substitution-method bounds over F_3
+P5 | 57 Lazy-clause-generation CP (Chuffed/Gecode)
+P5 | 60 QBF / 2QBF 'no completion exists'
+P5 | 61 Knowledge compilation (d-DNNF)
+P5 | 67 Monodromy solving of residual systems over C
+P5 | 7 Positivstellensatz / SOS infeasibility over R
+P5 | 5 Resultants and elimination on small residual systems
+P5 | 6 Nullstellensatz infeasibility certificates (degree-bounded LP)
+P5 | 1 SMT Z3 integer theory over Z[1/2]
+P5 | 3 MaxSAT / weighted support minimisation (LSU)
+P5 | 8 BDD/ZDD enumeration of factor patterns
+P5 | 65 Exact cover (DLX) with cancellation columns
+P5 | 62 Core-guided MaxSAT (RC2), fixed core
+P5 | 63 Incremental SAT with assumption-based neighbourhood sweeps
+P5 | 64 Streamliners from the shape law (<=3 nonzeros per factor) as hard constraints, global
+P5 | 2 CP-SAT with integer domains {-8..8} and table constraints
+P5 | 59 Mixed-integer trilinear programming (SCIP spatial B&B)
+P5 | 58 Answer-set programming (clingo)
+P5 | 66 Groebner bases of residual systems mod p then lift
+P5 | 1 SMT Z3 integer theory over Z[1/2] (extra run)
+P5 | 3 MaxSAT LSU (extra run, descent mode)
+P5 | 10
+P5 | 68
+P5 | 71
+P5 | 75
+P5 | 78
+P5 | 72
+P5 | 69
+P5 | 76
+P5 | 11
+P5 | 70
+P5 | 12
+P5 | 14
+P5 | 77
+P5 | 16
+P5 | 79
+P5 | 73
+P5 | 15
+P5 | 74
+P5 | 108
+P5 | 13
+P5 | 80
+P5 | 37
+P5 | 107
+P5 | 109
+P5 | 111
+P5 | 36
+P5 | 38
+P5 | 110
+P5 | 81 LM + LLL/PSLQ rounding
+P5 | 18 Homotopy continuation of the Brent system (HomotopyContinuation.jl / Bertini)
+P5 | 20 Lasserre / SOS lower bounds on rank
+P5 | 90 Semidefinite lower bounds on sparse rank (RIP-type)
+P5 | 45 Lean formalisation of our exclusions
+P5 | 22 LLL/PSLQ lattice lift of numerical near-solutions to Z[1/2]
+P5 | 86 Homotopy from 24 to 23 products / 23 to 22 by parameter continuation
+P5 | 82 Gauss-Newton with sparsity-promoting reweighting (IRLS)
+P5 | 91 Random-restart Newton on the symmetric (Z3-cyclic) reduced system
+P5 | 19 Nuclear-norm / tensor-norm relaxations of rank
+P5 | 83 Projected gradient onto the dyadic grid with annealed step
+P5 | 25 Quantisation-aware gradient descent (straight-through estimator to dyadic grid)
+P5 | 17 Riemannian optimisation on products of Segre manifolds
+P5 | 84 Trust-region on the quotient manifold (gauge removed)
+P5 | 87 Algebraic-geometric dimension of the rank-23 variety at each known scheme (tangent space)
+P5 | 117 Dimension/tangent-space argument for isolation of the 138 at support 138
+P5 | 24 Hamiltonian Monte Carlo on the rank-23 solution manifold
+P5 | 85 Deflation to find multiple distinct exact solutions
+P5 | 116 Field-independent rank-rigidity via Nullstellensatz for the 18 m=4 survivors
+P5 | 46 Field-independent UNSAT via Nullstellensatz certificates
+P5 | 89 Border-rank-20 algorithm construction by numerical optimisation then eps-recognition
+P5 | 21 Border-rank algorithms evaluated at eps = 2^-k + error-rank measurement
+P5 | 88 Newton-Puiseux expansion of degenerating families
+P5 | 23 Interval-arithmetic / Krawczyk certification of isolated real solutions
+P5 | 29
+P5 | 30
+P5 | 32
+P5 | 34
+P5 | 93
+P5 | 97
+P5 | 100
+P5 | 104
+P5 | 101
+P5 | 26
+P5 | 92
+P5 | 31
+P5 | 96
+P5 | 94
+P5 | 99
+P5 | 95
+P5 | 27
+P5 | 33
+P5 | 103
+P5 | 98
+P5 | 35
+P5 | 105
+P5 | 102
+P5 | 106
+P5 | 28
+P5 | #52 cluster/cloud F_3 enumeration
+P5 | #51 contact the field
+P5 | #53 open problem page
+P5 | #54 SAT benchmark submission
+P5 | #121 public rank-22 F_3 benchmark set
+P5 | #122 cost model F_3 enumeration
+P5 | #119 rank-24/25 waypoints (attempt 1: school->24)
+P5 | #39 learned flip-move selection (v1: label=future-min<current, high-T data)
+P5 | #48 restriction from larger formats <3,3,4>/<3,4,3>/<4,4,4>
+P5 | #50 approximate-algorithm catalogue -> exact 22 at special eps
+P5 | #113 imitation learning of the 139->138 step
+P5 | #114 contrastive embedding for flip-component membership
+P5 | #39 learned flip-move selection (v2: label=new low vs pre-move support, T 1.0->0.3 data)
+P5 | #41 generative model over HKS + SAT repair (v1)
+P5 | #43 Bayesian optimisation of flipgf3 streamliners (T0,T1,pplus,L)
+P5 | #47 matrix-pencil / Jennrich-seeded ALS + dyadic rounding
+P5 | #40 surrogate SAT/UNSAT classifier for cube ordering
+P5 | #115 active learning over cube ordering (v1: 3M-conflict cap)
+P5 | #42 latent interpolation between known schemes (product-set interpolation + SAT repair)
+P5 | #44 program synthesis of index-pattern rules (index-shift-invariant schemes via exact mod-3 SAT, idxsat.py)
+P5 | #119 rank-24 waypoints (attempt 2: split-based waypoints from Smirnov/Laderman/laneA139)
+P5 | #115 active learning over cube ordering (v2: 150k-conflict cap, predicted-fast vs random arms)
+P5 | #43 BO streamliners -- scored re-run with finishing step budgets
+P5 | #119 rank-24 waypoints (v3: finishing step budgets)
+P5 | #41 generative model over HKS + SAT repair (v2: sparse-biased sampling, 20k/40k conflict caps)
+P5 | #112 generator-guided program search over move-scoring heuristics (proposal generator)
+P5 | #49 census of coefficient rings in public catalogues
+P5 | #118 census of non-2-integral schemes in public catalogues
+P5 | #120 transposition/cyclic-image canonicalisation of the 17,376 HKS schemes
+P5 | #44 extended: index-shift-invariant exact search, F=2,5,8 at 40 min each (cadical153)
+P5-pool | #1 | A. Exact search & logic | SMT with bit-vector/integer theory (Z3, cvc5) over Z[1/2]
+P5-pool | #2 | A. Exact search & logic | CP-SAT (OR-Tools) with integer domains {−8..8}
+P5-pool | #3 | A. Exact search & logic | MaxSAT / weighted support minimisation
+P5-pool | #4 | A. Exact search & logic | Triangular decomposition / regular chains
+P5-pool | #5 | A. Exact search & logic | Resultants and elimination on small residual systems
+P5-pool | #6 | A. Exact search & logic | Nullstellensatz infeasibility certificates (degree-bounded LP)
+P5-pool | #7 | A. Exact search & logic | Positivstellensatz / SOS infeasibility over R
+P5-pool | #8 | A. Exact search & logic | BDD/ZDD enumeration of factor patterns
+P5-pool | #9 | A. Exact search & logic | Substitution-method bounds computed over F_3
+P5-pool | #10 | B. Local search & metaheuristics | Flip graphs directly over Z[1/2] (exact rationals, denominator cap 2^k)
+P5-pool | #11 | B. Local search & metaheuristics | Flip graphs over Z[1/6] or Z[1/2,1/3]
+P5-pool | #12 | B. Local search & metaheuristics | Tabu search over flips
+P5-pool | #13 | B. Local search & metaheuristics | Cross-entropy / estimation-of-distribution methods
+P5-pool | #14 | B. Local search & metaheuristics | Beam search over partial schemes (product by product)
+P5-pool | #15 | B. Local search & metaheuristics | Monte-Carlo tree search over flips (AlphaTensor-style without the net)
+P5-pool | #16 | B. Local search & metaheuristics | Novelty search
+P5-pool | #17 | C. Continuous optimisation & numerical a | Riemannian optimisation on products of Segre manifolds
+P5-pool | #18 | C. Continuous optimisation & numerical a | Homotopy continuation of the Brent system (HomotopyContinuation.jl / Bertini)
+P5-pool | #19 | C. Continuous optimisation & numerical a | Nuclear-norm / tensor-norm relaxations of rank
+P5-pool | #20 | C. Continuous optimisation & numerical a | Lasserre / SOS lower bounds on rank
+P5-pool | #21 | C. Continuous optimisation & numerical a | Border-rank algorithms evaluated at ε = 2^{-k} + error-rank measurement
+P5-pool | #22 | C. Continuous optimisation & numerical a | LLL / PSLQ lattice reduction to lift numerical near-solutions to Z[1/2]
+P5-pool | #23 | C. Continuous optimisation & numerical a | Interval-arithmetic / Krawczyk certification of isolated real solutions
+P5-pool | #24 | C. Continuous optimisation & numerical a | Hamiltonian Monte Carlo on the rank-23 solution manifold
+P5-pool | #25 | C. Continuous optimisation & numerical a | Quantisation-aware gradient descent (round-while-training)
+P5-pool | #26 | D. Algebra, representation theory & numb | Larger symmetry groups (Z3×Z3, Z9, A4, S4 sub-actions of GL3^3)
+P5-pool | #27 | D. Algebra, representation theory & numb | Schemes over quadratic extensions Q(√2), Q(i), Q(√−3)
+P5-pool | #28 | D. Algebra, representation theory & numb | Cyclotomic / DFT bases (Winograd-style)
+P5-pool | #29 | D. Algebra, representation theory & numb | Structure-tensor view: M3(K) ⊗ L ≅ algebra isomorphisms
+P5-pool | #30 | D. Algebra, representation theory & numb | Quiver / module-theoretic reformulation
+P5-pool | #31 | D. Algebra, representation theory & numb | Shadow-first search: fix a mod-2 collision pattern, solve mod 3
+P5-pool | #32 | D. Algebra, representation theory & numb | Galois-cohomology / descent of a scheme over an extension to Q
+P5-pool | #33 | E. Combinatorics, designs & coding | Latin-square / design constructions (Laderman's index patterns)
+P5-pool | #34 | E. Combinatorics, designs & coding | Polyhedral/zonotope view of support vectors
+P5-pool | #35 | E. Combinatorics, designs & coding | Difference sets / finite-geometry (PG(2,2), Fano plane) ansätze
+P5-pool | #36 | F. Physics-inspired | Tensor-network (MPS/PEPS/DMRG) optimisation of the 9×9×9 tensor
+P5-pool | #37 | F. Physics-inspired | Qudit QUBO over F_3 on simulators
+P5-pool | #38 | F. Physics-inspired | Variational quantum eigensolver on a Brent Hamiltonian
+P5-pool | #39 | G. Machine learning | Learned flip-move selection (idea 7)
+P5-pool | #40 | G. Machine learning | Surrogate model predicting SAT/UNSAT of subsets to order cubes
+P5-pool | #41 | G. Machine learning | Generative model over the 17,376 HKS schemes
+P5-pool | #42 | G. Machine learning | Latent interpolation between known schemes
+P5-pool | #43 | G. Machine learning | Bayesian optimisation of solver streamliners
+P5-pool | #44 | G. Machine learning | Program synthesis of index-pattern rules
+P5-pool | #45 | H. Lower bounds & impossibility (knowing | Lean formalisation of our exclusions
+P5-pool | #46 | H. Lower bounds & impossibility (knowing | Field-independent UNSAT via Nullstellensatz certificates
+P5-pool | #47 | I. Reformulations & external structure | Matrix-pencil / simultaneous-diagonalisation view of slices
+P5-pool | #48 | I. Reformulations & external structure | Restriction from larger formats (⟨3,3,4⟩, ⟨3,4,3⟩, ⟨4,4,4⟩ schemes)
+P5-pool | #49 | I. Reformulations & external structure | Census of coefficient rings in public catalogues (FMM Lille, Perminov)
+P5-pool | #50 | I. Reformulations & external structure | Approximate-algorithm catalogue → exact 22 via error cancellation at special ε
+P5-pool | #51 | J. Process, people & compute | Contact the field (Smirnov, Kauers, Heule, Tomar, Perminov) for data and compute
+P5-pool | #52 | J. Process, people & compute | Cloud or cluster compute for a Tomar-style F_3 enumeration
+P5-pool | #53 | J. Process, people & compute | Crowd / Polymath-style open problem page
+P5-pool | #54 | J. Process, people & compute | Submit the exclusions to the matrix-challenges SAT benchmark community
+P5-pool | #55 | A. Exact search & logic | Dyadic CP-SAT finder (coefficients ±2^k as integers scaled by 8)
+P5-pool | #56 | A. Exact search & logic | Pseudo-Boolean (PB) solver with exact rational sums
+P5-pool | #57 | A. Exact search & logic | Lazy-clause-generation CP (Chuffed/Gecode) on the support objective
+P5-pool | #58 | A. Exact search & logic | Answer-set programming (clingo) formulation
+P5-pool | #59 | A. Exact search & logic | Mixed-integer bilinear programming (Gurobi/SCIP spatial B&B)
+P5-pool | #60 | A. Exact search & logic | QBF / 2QBF formulation of "no completion exists"
+P5-pool | #61 | A. Exact search & logic | Knowledge compilation (d-DNNF) of factor-pattern feasibility
+P5-pool | #62 | A. Exact search & logic | Core-guided MaxSAT (RC2) for minimum support given a fixed core
+P5-pool | #63 | A. Exact search & logic | Incremental SAT with assumption-based neighbourhood sweeps
+P5-pool | #64 | A. Exact search & logic | Streamliners from the shape law (≤3 nonzeros per factor) as hard constraints
+P5-pool | #65 | A. Exact search & logic | Exact cover (Knuth DLX) over needed terms with cancellation columns
+P5-pool | #66 | A. Exact search & logic | Gröbner bases of residual systems mod p then lift
+P5-pool | #67 | A. Exact search & logic | Sparse-polynomial system solving via monodromy (numerical) for residuals
+P5-pool | #68 | B. Local search & metaheuristics | Tabu search over flips with aspiration
+P5-pool | #69 | B. Local search & metaheuristics | Iterated local search with kick moves (plus-transitions as kicks)
+P5-pool | #70 | B. Local search & metaheuristics | Variable-neighbourhood search over m-product rebuilds
+P5-pool | #71 | B. Local search & metaheuristics | Late-acceptance hill climbing on support
+P5-pool | #72 | B. Local search & metaheuristics | Great-deluge / threshold accepting
+P5-pool | #73 | B. Local search & metaheuristics | Hyper-heuristic selecting among move types online
+P5-pool | #74 | B. Local search & metaheuristics | Scatter search / path relinking between elite schemes
+P5-pool | #75 | B. Local search & metaheuristics | Restart portfolio with learned seed classes
+P5-pool | #76 | B. Local search & metaheuristics | Walks over Z[1/2] with denominator-aware energy
+P5-pool | #77 | B. Local search & metaheuristics | Walks over Z[1/3], Z[1/5] rings
+P5-pool | #78 | B. Local search & metaheuristics | Self-avoiding walks with a visited-hash exclusion
+P5-pool | #79 | B. Local search & metaheuristics | Multi-objective (support, 2-adic depth, shape) Pareto search
+P5-pool | #80 | B. Local search & metaheuristics | Walks in the dual (transpose/cyclic) roles simultaneously
+P5-pool | #81 | C. Continuous optimisation & numerical a | Levenberg–Marquardt + LLL/PSLQ rounding to dyadics
+P5-pool | #82 | C. Continuous optimisation & numerical a | Gauss–Newton with sparsity-promoting reweighting (IRLS)
+P5-pool | #83 | C. Continuous optimisation & numerical a | Projected gradient onto the dyadic grid with annealed step
+P5-pool | #84 | C. Continuous optimisation & numerical a | Trust-region on the quotient manifold (gauge removed)
+P5-pool | #85 | C. Continuous optimisation & numerical a | Deflation to find multiple distinct exact solutions
+P5-pool | #86 | C. Continuous optimisation & numerical a | Homotopy from a scheme with 24 products to 23 (and 22) by parameter continuation
+P5-pool | #87 | C. Continuous optimisation & numerical a | Algebraic-geometric dimension of the rank-23 variety at each known scheme (tangent space)
+P5-pool | #88 | C. Continuous optimisation & numerical a | Newton–Puiseux expansion of degenerating families
+P5-pool | #89 | C. Continuous optimisation & numerical a | Border-rank-20 algorithm construction by numerical optimisation then ε-recognition
+P5-pool | #90 | C. Continuous optimisation & numerical a | Semidefinite lower bounds on sparse rank (restricted isometry-type)
+P5-pool | #91 | C. Continuous optimisation & numerical a | Random-restart Newton on the symmetric (S3) reduced system
+P5-pool | #92 | D. Algebra, representation theory & numb | Exhaustive stabiliser-subgroup ansätze under GL3^3 (non-monomial)
+P5-pool | #93 | D. Algebra, representation theory & numb | Twisted symmetries (invariance up to a nontrivial permutation of products with scalars)
+P5-pool | #94 | D. Algebra, representation theory & numb | Schemes over Q(√2) with Galois-conjugate pairs of products
+P5-pool | #95 | D. Algebra, representation theory & numb | Schemes over Q(ζ_3) / Eisenstein integers
+P5-pool | #96 | D. Algebra, representation theory & numb | Trace-form (Waring) decompositions of tr(XYZ) of length 22–23
+P5-pool | #97 | D. Algebra, representation theory & numb | Group-algebra search over all groups of order ≤ 60 (triple product property)
+P5-pool | #98 | D. Algebra, representation theory & numb | Structured matrices: Toeplitz/circulant/Hankel-indexed products
+P5-pool | #99 | D. Algebra, representation theory & numb | Modular lifting from F_9, F_25 (extension fields)
+P5-pool | #100 | D. Algebra, representation theory & numb | Hensel lifting of F_3 pseudo-solutions with free denominators
+P5-pool | #101 | D. Algebra, representation theory & numb | Invariant-theory degree bounds and syzygies of the leading 2-adic level
+P5-pool | #102 | E. Combinatorics, designs & coding | Exhaustive index-pattern designs for the 27 needed terms (Laderman-style)
+P5-pool | #103 | E. Combinatorics, designs & coding | Steiner-system / block-design indexing of products
+P5-pool | #104 | E. Combinatorics, designs & coding | Graph-colouring formulation of cancellation structure
+P5-pool | #105 | E. Combinatorics, designs & coding | Sparse-code constraint: factor vectors as low-weight codewords of a ternary code
+P5-pool | #106 | E. Combinatorics, designs & coding | Integer-partition enumeration of shape multisets with the slot-rank lemma
+P5-pool | #107 | F. Physics-inspired | Belief propagation / survey propagation on the Brent CSP mod 3
+P5-pool | #108 | F. Physics-inspired | Population annealing with exact repair
+P5-pool | #109 | F. Physics-inspired | Replica-exchange over primes (p=3,5,7 shadows exchanged)
+P5-pool | #110 | F. Physics-inspired | Dynamical-systems view: flip graph as Markov chain, spectral gap per component
+P5-pool | #111 | F. Physics-inspired | Percolation analysis of the low-support flip graph
+P5-pool | #112 | G. Machine learning | generator-guided program search (AlphaEvolve-style) over search heuristics
+P5-pool | #113 | G. Machine learning | Imitation learning of the 139→138 step from aligned pairs
+P5-pool | #114 | G. Machine learning | Contrastive embedding of schemes to predict flip-component membership
+P5-pool | #115 | G. Machine learning | Active learning over cube ordering for 7-product neighbourhoods
+P5-pool | #116 | H. Lower bounds & impossibility (knowing | Field-independent rank-rigidity via Nullstellensatz for the 18 m=4 survivors
+P5-pool | #117 | H. Lower bounds & impossibility (knowing | Dimension/tangent-space argument for isolation of the 138 at support 138
+P5-pool | #118 | I. Reformulations & external structure | Census of non-2-integral schemes in public catalogues
+P5-pool | #119 | I. Reformulations & external structure | Rank-24 and rank-25 low-support schemes as intermediate waypoints
+P5-pool | #120 | I. Reformulations & external structure | Transposition/cyclic-image canonicalisation to dedupe 17,376 HKS schemes into true classes
+P5-pool | #121 | J. Process, people & compute | Public rank-22 F_3 benchmark set
+P5-pool | #122 | J. Process, people & compute | Cost model for a Tomar-style F_3 enumeration
+
+## Phase 10 strict methods (ledger T01-T10)
+T01 | admissible sub-pattern integer program + exact rational pattern solver
+T02 | toric degeneration with exact limits (LP)
+T03 | special points of solution tori + flips opened there
+T04 | pattern-level rebuild over Q (2 freed products all pairs, 3 freed sampled), budget 138
+T05 | iterated toric descent with exact steps
+T06 | descent alternating toric steps and special-point flips
+T07 | rank 22: merge of two products at special points
+T08 | rank 22: product-vanishing degeneration
+T09 | rank 22: pattern rebuild with one freed product vanishing (2 freed, all pairs)
+T10 | local rank-reduction test with exact core decision (K<=3)
+
+## Phase 10 R-based ways (ledger R01-R06)
+R01 | exact parametrisation of R's pattern variety
+R02 | admissible sub-patterns + exact solver on R's flip components (Z[1/2] cap 142, Z[1/24] cap 141)
+R03 | special points on R's components
+R04 | local rank test with exact cores on the 62 classes (K<=5)
+R05 | pattern lifting of mod-p support-138 schemes
+R06 | rank-22 pattern rebuild of R (2 freed, one vanishing)

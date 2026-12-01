@@ -1,0 +1,167 @@
+{
+ "run_id": "B2L_u09-17_20261120T0535Z",
+ "job_id": "9625c6ee-cf40-4de3-a07c-22db2ed30c73",
+ "archive": "B2L_u09-17_20261120T0535Z.tgz",
+ "archive_sha256": "d2be363a4331e4e8f07b7d208a314d1581b6bf3c4620278bc9be31a15c93db4e",
+ "ladder_exit": 7,
+ "end_utc": "2026-11-20T07:35:35Z",
+ "control": "CONTROL_OK 139 {\"sample\": 4096, \"current_valid\": 4096, \"current_support_consistent\": 4096, \"best_written\": 200, \"best_valid\": 200, \"records\": 21746, \"records_valid\": 21746}",
+ "units": {
+  "9": {
+   "status": "ranked",
+   "tries": 1,
+   "rc": "0",
+   "events": {
+    "walks_le138": 0,
+    "walks_le137": 0,
+    "low_rank": 0,
+    "N139_all": 0
+   },
+   "D139": 1812,
+   "hit": false,
+   "alarms": [],
+   "three_tries_no_checkpoint": false,
+   "summary": true,
+   "notes": []
+  },
+  "10": {
+   "status": "not ranked",
+   "tries": 1,
+   "rc": "143",
+   "events": {
+    "walks_le138": 0,
+    "walks_le137": 0,
+    "low_rank": 0,
+    "N139_all": 0
+   },
+   "D139": 1665,
+   "hit": false,
+   "alarms": [],
+   "three_tries_no_checkpoint": false,
+   "summary": false,
+   "notes": [
+    "stopped after its first checkpoint: kept as partial (not ranked)",
+    "hitcheck: NO_SUMMARY"
+   ]
+  },
+  "11": {
+   "status": "ranked",
+   "tries": 1,
+   "rc": "0",
+   "events": {
+    "walks_le138": 1,
+    "walks_le137": 0,
+    "low_rank": 0,
+    "N139_all": 0
+   },
+   "D139": 1815,
+   "hit": true,
+   "alarms": [],
+   "three_tries_no_checkpoint": false,
+   "summary": true,
+   "notes": [
+    "hitcheck: HIT summary min_best_support 138",
+    "!!! B2/r3_u11: HIT summary min_best_support 138",
+    "HIT summary records_by_rank_support [[23, 138]]",
+    "HIT records.jsonl rows 1"
+   ]
+  },
+  "12": {
+   "status": "not started",
+   "tries": 0,
+   "rc": null,
+   "events": null,
+   "D139": null,
+   "hit": false,
+   "alarms": [],
+   "three_tries_no_checkpoint": false,
+   "summary": false,
+   "notes": []
+  },
+  "13": {
+   "status": "not started",
+   "tries": 0,
+   "rc": null,
+   "events": null,
+   "D139": null,
+   "hit": false,
+   "alarms": [],
+   "three_tries_no_checkpoint": false,
+   "summary": false,
+   "notes": []
+  },
+  "14": {
+   "status": "not started",
+   "tries": 0,
+   "rc": null,
+   "events": null,
+   "D139": null,
+   "hit": false,
+   "alarms": [],
+   "three_tries_no_checkpoint": false,
+   "summary": false,
+   "notes": []
+  },
+  "15": {
+   "status": "not started",
+   "tries": 0,
+   "rc": null,
+   "events": null,
+   "D139": null,
+   "hit": false,
+   "alarms": [],
+   "three_tries_no_checkpoint": false,
+   "summary": false,
+   "notes": []
+  },
+  "16": {
+   "status": "not started",
+   "tries": 0,
+   "rc": null,
+   "events": null,
+   "D139": null,
+   "hit": false,
+   "alarms": [],
+   "three_tries_no_checkpoint": false,
+   "summary": false,
+   "notes": []
+  },
+  "17": {
+   "status": "not started",
+   "tries": 0,
+   "rc": null,
+   "events": null,
+   "D139": null,
+   "hit": false,
+   "alarms": [],
+   "three_tries_no_checkpoint": false,
+   "summary": false,
+   "notes": []
+  }
+ },
+ "events_total": {
+  "walks_le138": 1,
+  "low_rank": 0,
+  "N139_all": 0
+ },
+ "hit_units": [
+  11
+ ],
+ "alarm_units": [],
+ "busy_gpu_h": 1.183,
+ "walk_steps": 15728640000000,
+ "units_with_summary": 2,
+ "started": [
+  9,
+  10,
+  11
+ ],
+ "not_started": [
+  12,
+  13,
+  14,
+  15,
+  16,
+  17
+ ]
+}

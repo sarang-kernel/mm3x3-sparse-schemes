@@ -1,0 +1,97 @@
+{
+ "config_id": "T39.c1",
+ "phase": "scored",
+ "seed": 7170,
+ "starts_used": [
+  [
+   "hks10189",
+   143,
+   {
+    "moves": 6452,
+    "local_minima": 5050,
+    "lam": 0.829,
+    "penalised_features": 567
+   }
+  ],
+  [
+   "hks11067",
+   145,
+   {
+    "moves": 5824,
+    "local_minima": 4654,
+    "lam": 0.841,
+    "penalised_features": 386
+   }
+  ],
+  [
+   "hks7545",
+   145,
+   {
+    "moves": 5887,
+    "local_minima": 4666,
+    "lam": 0.841,
+    "penalised_features": 386
+   }
+  ],
+  [
+   "hks10195",
+   145,
+   {
+    "moves": 6340,
+    "local_minima": 5326,
+    "lam": 0.841,
+    "penalised_features": 606
+   }
+  ]
+ ],
+ "n_starts_used": 4,
+ "tag": "T39.c1_scored",
+ "best_support": 141,
+ "best_time_s": 1.6459641456604004,
+ "n_le138": 0,
+ "n_reductions": 0,
+ "n_distinct139": 0,
+ "wall_s": 180.0,
+ "cpu_s": 151.2,
+ "steps": 24503,
+ "trace": [
+  [
+   1.6,
+   143
+  ],
+  [
+   1.6,
+   141
+  ]
+ ],
+ "plus_stats": {
+  "plus_tried": 0,
+  "plus_ok": 0,
+  "plus_rank22": 0
+ },
+ "saved": [],
+ "lift_stats": {
+  "tried": 0,
+  "symmetric_valid": 0
+ },
+ "best_valid": true,
+ "cpu_s_total": 151.3,
+ "engine": {
+  "ring": "Z",
+  "cmax": 3,
+  "tset": [
+   1,
+   -1,
+   2,
+   -2
+  ],
+  "p": 3,
+  "pplus": 0.0,
+  "plus_k": 60,
+  "plus_w": 12,
+  "lcap": 4096
+ },
+ "consts": {
+  "A": 0.4
+ }
+}

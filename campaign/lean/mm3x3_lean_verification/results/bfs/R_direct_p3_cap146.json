@@ -1,0 +1,49 @@
+{
+ "run": "R_direct_p3_cap146",
+ "start": "R",
+ "p": 3,
+ "cap": 146,
+ "ref": {
+  "closed": true,
+  "size": 233,
+  "edges": 3904,
+  "over_cap": 2768,
+  "rank_drops": 0,
+  "min_support": 138
+ },
+ "ref_source": "phase8/runs/gate_138_p3_cap146/out.txt",
+ "lean": {
+  "check": "bfs",
+  "name": "R",
+  "p": 3,
+  "cap": 146,
+  "closed": true,
+  "size": 233,
+  "edges": 3904,
+  "over_cap": 2768,
+  "rank_drops": 0,
+  "min_support": 138,
+  "hist": {
+   "138": 1,
+   "139": 2,
+   "140": 4,
+   "141": 7,
+   "142": 17,
+   "143": 30,
+   "144": 34,
+   "145": 52,
+   "146": 86
+  },
+  "seconds": 1
+ },
+ "wall_s": 1.7,
+ "agree": {
+  "closed": true,
+  "size": true,
+  "edges": true,
+  "over_cap": true,
+  "rank_drops": true,
+  "min_support": true
+ },
+ "all_agree": true
+}

@@ -1,0 +1,185 @@
+{
+ "control_passed": true,
+ "attempts": 6,
+ "best_rank22_res2": null,
+ "best": {
+  "res2": 4.797075332075076e-30,
+  "label": "smirnov139 split product 0 +N(0.05)",
+  "maxnorm": 1.387913637944019
+ },
+ "method_id": "T23",
+ "mode": "control",
+ "cpu_seconds": 117.5,
+ "wall_seconds": 364.1,
+ "best_support": 139,
+ "best_rank": 23,
+ "schemes": [
+  "C:\\Users\\saran\\Documents\\Development\\mm3x3-sparse-schemes\\campaign\\phase11_methods\\schemes\\T23_1.json",
+  "C:\\Users\\saran\\Documents\\Development\\mm3x3-sparse-schemes\\campaign\\phase11_methods\\schemes\\T23_2.json"
+ ],
+ "landings": [
+  {
+   "label": "smirnov139 split product 0 +N(0.05) K=150",
+   "rank": 23,
+   "support": 139,
+   "valid": true,
+   "new_in_run": true,
+   "file": "C:\\Users\\saran\\Documents\\Development\\mm3x3-sparse-schemes\\campaign\\phase11_methods\\schemes\\T23_1.json"
+  },
+  {
+   "label": "c235e139 split product 9 +N(0.05) K=150",
+   "rank": 23,
+   "support": 140,
+   "valid": true,
+   "new_in_run": true
+  },
+  {
+   "label": "classD139 split product 12 +N(0.05) K=139",
+   "rank": 23,
+   "support": 139,
+   "valid": true,
+   "new_in_run": true,
+   "file": "C:\\Users\\saran\\Documents\\Development\\mm3x3-sparse-schemes\\campaign\\phase11_methods\\schemes\\T23_2.json"
+  }
+ ],
+ "events": [
+  {
+   "kind": "attempt",
+   "label": "smirnov139 split product 0 +N(0.05)",
+   "removed": 0,
+   "rank": 23,
+   "res2": 4.797e-30,
+   "maxabs": 1.39,
+   "wall": 13.2
+  },
+  {
+   "kind": "landing",
+   "label": "smirnov139 split product 0 +N(0.05) K=150",
+   "rank": 23,
+   "support": 139,
+   "valid": true,
+   "new_in_run": true,
+   "file": "C:\\Users\\saran\\Documents\\Development\\mm3x3-sparse-schemes\\campaign\\phase11_methods\\schemes\\T23_1.json",
+   "wall": 19.2
+  },
+  {
+   "kind": "attempt",
+   "label": "laneA139 split product 15 +N(0.05)",
+   "removed": 15,
+   "rank": 23,
+   "res2": 8.482e-29,
+   "maxabs": 1.38,
+   "wall": 23.2
+  },
+  {
+   "kind": "land_fail",
+   "label": "laneA139 split product 15 +N(0.05)",
+   "K": 170,
+   "info": {
+    "stage": "tabu_exhausted",
+    "fixed": 134,
+    "fails": 36
+   },
+   "wall": 61.2
+  },
+  {
+   "kind": "attempt",
+   "label": "c235e139 split product 9 +N(0.05)",
+   "removed": 9,
+   "rank": 23,
+   "res2": 7.78e-30,
+   "maxabs": 1.35,
+   "wall": 65.9
+  },
+  {
+   "kind": "landing",
+   "label": "c235e139 split product 9 +N(0.05) K=150",
+   "rank": 23,
+   "support": 140,
+   "valid": true,
+   "new_in_run": true,
+   "wall": 71.5
+  },
+  {
+   "kind": "attempt",
+   "label": "classD139 split product 12 +N(0.05)",
+   "removed": 12,
+   "rank": 23,
+   "res2": 5.981e-30,
+   "maxabs": 1.34,
+   "wall": 75.7
+  },
+  {
+   "kind": "landing",
+   "label": "classD139 split product 12 +N(0.05) K=139",
+   "rank": 23,
+   "support": 139,
+   "valid": true,
+   "new_in_run": true,
+   "file": "C:\\Users\\saran\\Documents\\Development\\mm3x3-sparse-schemes\\campaign\\phase11_methods\\schemes\\T23_2.json",
+   "wall": 78.9
+  },
+  {
+   "kind": "attempt",
+   "label": "smirnov139 split product 12 +N(0.05)",
+   "removed": 12,
+   "rank": 23,
+   "res2": 1.222e-29,
+   "maxabs": 1.45,
+   "wall": 89.3
+  },
+  {
+   "kind": "land_fail",
+   "label": "smirnov139 split product 12 +N(0.05)",
+   "K": 150,
+   "info": {
+    "stage": "tabu_exhausted",
+    "fixed": 131,
+    "fails": 19
+   },
+   "wall": 131.6
+  },
+  {
+   "kind": "land_fail",
+   "label": "smirnov139 split product 12 +N(0.05)",
+   "K": 170,
+   "info": {
+    "stage": "fail",
+    "fixed": 122,
+    "fails": 41
+   },
+   "wall": 227.0
+  },
+  {
+   "kind": "attempt",
+   "label": "laneA139 split product 13 +N(0.05)",
+   "removed": 13,
+   "rank": 23,
+   "res2": 1.006e-29,
+   "maxabs": 1.43,
+   "wall": 232.3
+  },
+  {
+   "kind": "land_fail",
+   "label": "laneA139 split product 13 +N(0.05)",
+   "K": 150,
+   "info": {
+    "stage": "tabu_exhausted",
+    "fixed": 123,
+    "fails": 27
+   },
+   "wall": 306.3
+  },
+  {
+   "kind": "land_fail",
+   "label": "laneA139 split product 13 +N(0.05)",
+   "K": 170,
+   "info": {
+    "stage": "tabu_exhausted",
+    "fixed": 142,
+    "fails": 28
+   },
+   "wall": 364.1
+  }
+ ]
+}

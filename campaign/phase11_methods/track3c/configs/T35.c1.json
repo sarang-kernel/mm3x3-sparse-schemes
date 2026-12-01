@@ -1,0 +1,49 @@
+{
+ "id": "T35.c1",
+ "parent": "T35",
+ "script": "t35_wanglandau.py",
+ "core": "wl",
+ "consts": {
+  "W": 24,
+  "CHECK": 20000,
+  "FLAT": 0.7
+ },
+ "engine": {
+  "ring": "Z",
+  "cmax": 4,
+  "tset": [
+   1,
+   -1,
+   2,
+   -2
+  ],
+  "pplus": 0.0
+ },
+ "control": {
+  "instances": "control_set",
+  "wall": 140,
+  "need": 2
+ },
+ "scored": {
+  "mode": "sequential",
+  "starts": [
+   {
+    "file": "hks142_C01"
+   },
+   {
+    "file": "hks142_nonperfect"
+   },
+   {
+    "hks_range": [
+     140,
+     145
+    ],
+    "n": 4,
+    "order": "random"
+   }
+  ],
+  "per_start_s": 80,
+  "wall": 420
+ },
+ "seed": 7080
+}

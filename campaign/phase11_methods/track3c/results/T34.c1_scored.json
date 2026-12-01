@@ -1,0 +1,115 @@
+{
+ "config_id": "T34.c1",
+ "phase": "scored",
+ "seed": 7060,
+ "starts_used": [
+  [
+   "hks11067",
+   145,
+   27
+  ],
+  [
+   "hks1893",
+   145,
+   30
+  ],
+  [
+   "hks1891",
+   145,
+   31
+  ],
+  [
+   "hks4271",
+   145,
+   29
+  ]
+ ],
+ "n_starts_used": 4,
+ "tag": "T34.c1_scored",
+ "best_support": 139,
+ "best_time_s": 46.92119860649109,
+ "n_le138": 0,
+ "n_reductions": 0,
+ "n_distinct139": 3,
+ "wall_s": 181.4,
+ "cpu_s": 141.1,
+ "steps": 112320,
+ "trace": [
+  [
+   1.3,
+   145
+  ],
+  [
+   1.3,
+   144
+  ],
+  [
+   46.9,
+   141
+  ],
+  [
+   46.9,
+   140
+  ],
+  [
+   46.9,
+   139
+  ]
+ ],
+ "plus_stats": {
+  "plus_tried": 0,
+  "plus_ok": 0,
+  "plus_rank22": 0
+ },
+ "saved": [
+  {
+   "kind": "support139",
+   "rank": 23,
+   "support": 139,
+   "valid": true,
+   "tmp": "C:\\Users\\saran\\Documents\\Development\\mm3x3-sparse-schemes\\campaign\\phase11_methods\\track3c\\out\\T34.c1_scored\\cand_T34.c1_scored_1.json",
+   "path": "C:\\Users\\saran\\Documents\\Development\\mm3x3-sparse-schemes\\campaign\\phase11_methods\\schemes\\T34.c1_1.json"
+  },
+  {
+   "kind": "support139",
+   "rank": 23,
+   "support": 139,
+   "valid": true,
+   "tmp": "C:\\Users\\saran\\Documents\\Development\\mm3x3-sparse-schemes\\campaign\\phase11_methods\\track3c\\out\\T34.c1_scored\\cand_T34.c1_scored_2.json",
+   "path": "C:\\Users\\saran\\Documents\\Development\\mm3x3-sparse-schemes\\campaign\\phase11_methods\\schemes\\T34.c1_2.json"
+  },
+  {
+   "kind": "support139",
+   "rank": 23,
+   "support": 139,
+   "valid": true,
+   "tmp": "C:\\Users\\saran\\Documents\\Development\\mm3x3-sparse-schemes\\campaign\\phase11_methods\\track3c\\out\\T34.c1_scored\\cand_T34.c1_scored_3.json",
+   "path": "C:\\Users\\saran\\Documents\\Development\\mm3x3-sparse-schemes\\campaign\\phase11_methods\\schemes\\T34.c1_3.json"
+  }
+ ],
+ "lift_stats": {
+  "tried": 0,
+  "symmetric_valid": 0
+ },
+ "best_valid": true,
+ "cpu_s_total": 141.1,
+ "engine": {
+  "ring": "Z",
+  "cmax": 3,
+  "tset": [
+   1,
+   -1
+  ],
+  "p": 3,
+  "pplus": 0.0,
+  "plus_k": 60,
+  "plus_w": 12,
+  "lcap": 4096
+ },
+ "consts": {
+  "NA": 16,
+  "LA": 60,
+  "BETA": 0.6,
+  "RHO": 0.05
+ }
+}

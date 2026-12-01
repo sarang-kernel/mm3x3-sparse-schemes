@@ -1,0 +1,45 @@
+{
+ "run": "bnew139_classD_flip_of_hks_10a4b4dj4n_p5_cap143",
+ "start": "ClassD_mod5",
+ "p": 5,
+ "cap": 143,
+ "ref": {
+  "closed": true,
+  "size": 221,
+  "edges": 3888,
+  "over_cap": 15856,
+  "rank_drops": 0,
+  "min_support": 139
+ },
+ "ref_source": "phase8/runs/bnew139_classD_flip_of_hks_10a4b4dj4n_p5_cap143/out.txt",
+ "lean": {
+  "check": "bfs",
+  "name": "ClassD_mod5",
+  "p": 5,
+  "cap": 143,
+  "closed": true,
+  "size": 221,
+  "edges": 3888,
+  "over_cap": 15856,
+  "rank_drops": 0,
+  "min_support": 139,
+  "hist": {
+   "139": 1,
+   "140": 4,
+   "141": 20,
+   "142": 50,
+   "143": 146
+  },
+  "seconds": 3
+ },
+ "wall_s": 4.0,
+ "agree": {
+  "closed": true,
+  "size": true,
+  "edges": true,
+  "over_cap": true,
+  "rank_drops": true,
+  "min_support": true
+ },
+ "all_agree": true
+}

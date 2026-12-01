@@ -1,0 +1,41 @@
+{
+ "tag": "T34_scored",
+ "best_support": 139,
+ "best_time_s": 0.0020143985748291016,
+ "n_le138": 0,
+ "n_reductions": 0,
+ "n_distinct139": 4,
+ "wall_s": 720.3,
+ "cpu_s": 590.5,
+ "steps": 464160,
+ "trace": [
+  [
+   0.0,
+   139
+  ]
+ ],
+ "iterations": {
+  "smirnov139": 435,
+  "laneA139": 441,
+  "c235e139": 512,
+  "classD139": 546
+ },
+ "method": "T34",
+ "phase": "scored",
+ "wall_budget_s": 720.0,
+ "seed": 503,
+ "params": {
+  "NA": 8,
+  "LA": 30,
+  "alpha": 1.0,
+  "beta": 1.2,
+  "rho": 0.1,
+  "Q": 1.0,
+  "tmin": 0.05,
+  "tmax": 5.0,
+  "cmax": 2
+ },
+ "best_valid_int": true,
+ "saved": [],
+ "cpu_s_total": 590.8
+}

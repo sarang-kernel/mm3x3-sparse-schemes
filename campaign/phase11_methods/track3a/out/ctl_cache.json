@@ -1,0 +1,62 @@
+{
+ "T01": {
+  "passed": true,
+  "what": "Smirnov 139: the sub-pattern IP at budget 139 returns its own pattern and the exact solver rebuilds a valid 139 from the pattern alone (True); at budget 138 the IP is infeasible",
+  "seconds": 37.7,
+  "run": "control run once per parent on 2026-11-04 with this code (shared by its configurations)"
+ },
+ "T02": {
+  "passed": true,
+  "what": "HKS_p0:5 (support 143): the max-count LP direction gives an exactly valid limit of support 139 (a support-139 scheme recovered from a support-raised one)",
+  "seconds": 3.3,
+  "run": "control run once per parent on 2026-11-04 with this code (shared by its configurations)"
+ },
+ "T10": {
+  "passed": true,
+  "what": "rank-24 split of Smirnov 139: K=2 exact passes [[22, 23]] cores ['rank K-1 possible'], K=3 passes 22",
+  "seconds": 12.2,
+  "run": "control run once per parent on 2026-11-04 with this code (shared by its configurations)"
+ },
+ "T07": {
+  "passed": true,
+  "what": "rank-24 split of Smirnov 139: merge pairs found [(22, 23, 23, 139)] (a merge back to a valid rank-23 scheme: True)",
+  "seconds": 1.5,
+  "run": "control run once per parent on 2026-11-04 with this code (shared by its configurations)"
+ },
+ "T08": {
+  "passed": true,
+  "what": "Smirnov 139 plus a cancelling pair (rank 25): forcing the last product to vanish gives a valid limit of rank 23",
+  "seconds": 1.6,
+  "run": "control run once per parent on 2026-11-04 with this code (shared by its configurations)"
+ },
+ "T05": {
+  "passed": true,
+  "what": "HKS_p0:5: descent path [143, 139] ends at a valid scheme of support 139",
+  "seconds": 2.8,
+  "run": "control run once per parent on 2026-11-04 with this code (shared by its configurations)"
+ },
+ "T06": {
+  "passed": true,
+  "what": "HKS_p0:5: alternating descent path [('start', 143), ('toric', 139)] ends at a valid scheme of support 139",
+  "seconds": 4.9,
+  "run": "control run once per parent on 2026-11-04 with this code (shared by its configurations)"
+ },
+ "T03": {
+  "passed": true,
+  "what": "HKS_den1_p0:116 pair [5, 20] slot 2: the special point (slot made proportional) is re-solved on the full variety and verified (True)",
+  "seconds": 60.2,
+  "run": "control run once per parent on 2026-11-04 with this code (shared by its configurations)"
+ },
+ "T09": {
+  "passed": true,
+  "what": "rank-24 split of Smirnov 139: freeing the two halves with one forced to vanish, the IP (infeasible) and the solver return a valid rank-23 scheme (True)",
+  "seconds": 36.5,
+  "run": "control run once per parent on 2026-11-04 with this code (shared by its configurations)"
+ },
+ "T04": {
+  "passed": true,
+  "what": "Smirnov 139 with the interacting products [0, 1, 10] freed: the rebuild IP at budget 139 (max solutions, 3 patterns) and the exact solver re-complete a valid scheme (True)",
+  "seconds": 270.2,
+  "run": "control run once per parent on 2026-11-04 with this code (shared by its configurations)"
+ }
+}
