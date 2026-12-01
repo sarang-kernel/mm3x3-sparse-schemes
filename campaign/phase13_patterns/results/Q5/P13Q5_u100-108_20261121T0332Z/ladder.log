@@ -1,0 +1,49 @@
+temperature range 0.5 to 3.0
+e0a6c2dc09c73ee8cfa4ffa13641afe6304bdcecec4bd0a24005d8d119c0a65d  PREREG_phase12.md
+9f083e897b2538e36b27408fd1733d256b5e25d7480399bc7d973b3f231d4127  b2_ladder_cmd.sh
+a4371a0cd0975d2afff5b7415b235daac3a60359db9337d5edcf84f08229f3f3  flipgpu.py
+ffeed43393a34efc25ad8a48eefbfc10fdfd8f8d9eff01c3cb1eecffa16646b1  flipgpu_kernel.cu
+b16952c466735f613b59f224491ce6bbcdac75f14e0fb0f84ce1785545cd1609  starts_strict_v2.npz
+cb13dcecf0acf6162887979e9155b83fb74e508ff4ec3db4e3098aaa46256451  starts_school.npz
+e10ee05dc524500eea49705442b1005e2b07c73153a3b07bb5044eed9b53c7f8  ckpt_census.py
+52b46d1bb1b6eb339317d667da1eaea11fa8fb7c086bda918816ee3a2eacd5f2  rec_census.py
+22cfb77f6cd8d4528c82a04fdf74467c037a59a22b4ab0d43c95e04ebc52444c  hitcheck.py
+7b5ef6da798494070db4a52a205f3105fc993955d3516c19963492014e628477  b2_stat.py
+b7b9bbd62061530def843d17785658cabf441a1a0a143ae8dc708c2bd3565623  canon_maps.npy
+fc844694c99629a7f5057ac822741f13c8df983c64b5657178262ae4039b029b  R_key.json
+b43097dcadc2f63ff4e8e1b5beaead1a43a6067c9be89f59092e3a34571b4a1d  known_keys.json
+control on GPU 1, GPU_DUTY 0.9
+{"walk_steps": 480116736000, "busy_s": 157.5, "walk_steps_per_busy_s": 3047860859, "min_best_support": 139, "min_rank_now": 23, "min_recorded_rank": 23, "records_dropped_buffer": 0, "records_dropped_low_rank": 0, "scramble_min_best_support": null, "verify": {"sample": 4096, "current_valid": 4096, "current_support_consistent": 4096, "best_written": 200, "best_valid": 200, "records": 27429, "records_valid": 27429}}
+CONTROL_OK 139 {"sample": 4096, "current_valid": 4096, "current_support_consistent": 4096, "best_written": 200, "best_valid": 200, "records": 27429, "records_valid": 27429}
+!!! B2/r3_u105: HIT summary min_best_support 138
+HIT summary records_by_rank_support [[23, 138]]
+HIT records.jsonl rows 1
+B2/r3_u105 reported a hit: the long-run job stops after this unit (its states go to W2 first)
+== units
+B2/r3_u100 try 1 pplus 0.0005 cap 165 T 0.5-3.0 seed 5400 gpu 1: 0 %, 533 MiB, 80549 MiB
+B2/r3_u100 rc=0
+B2/r3_u101 try 1 pplus 0.0005 cap 165 T 0.5-3.0 seed 5401 gpu 1: 0 %, 533 MiB, 80549 MiB
+B2/r3_u101 rc=0
+B2/r3_u102 try 1 pplus 0.0005 cap 165 T 0.5-3.0 seed 5402 gpu 1: 0 %, 533 MiB, 80549 MiB
+B2/r3_u102 rc=0
+B2/r3_u103 try 1 pplus 0.0005 cap 165 T 0.5-3.0 seed 5403 gpu 1: 0 %, 533 MiB, 80549 MiB
+B2/r3_u103 rc=0
+B2/r3_u104 try 1 pplus 0.0005 cap 165 T 0.5-3.0 seed 5404 gpu 1: 0 %, 533 MiB, 80549 MiB
+B2/r3_u104 rc=0
+B2/r3_u105 try 1 pplus 0.0005 cap 165 T 0.5-3.0 seed 5405 gpu 1: 0 %, 533 MiB, 80549 MiB
+B2/r3_u105 rc=0
+B2/r3_u105 hitcheck: HIT summary min_best_support 138
+HIT summary records_by_rank_support [[23, 138]]
+HIT records.jsonl rows 1
+!!! B2/r3_u105: HIT summary min_best_support 138
+HIT summary records_by_rank_support [[23, 138]]
+HIT records.jsonl rows 1
+B2/r3_u105 reported a hit: the long-run job stops after this unit (its states go to W2 first)
+== statistics (config, ranked, levels)
+B2/r3_u100/ 0.0005 165 True {"cand": 0, "N138": 0, "N139": 0, "D139": 3695, "N140": 3}
+B2/r3_u101/ 0.0005 165 True {"cand": 0, "N138": 0, "N139": 0, "D139": 3648, "N140": 3}
+B2/r3_u102/ 0.0005 165 True {"cand": 0, "N138": 0, "N139": 0, "D139": 3677, "N140": 3}
+B2/r3_u103/ 0.0005 165 True {"cand": 0, "N138": 0, "N139": 0, "D139": 3670, "N140": 3}
+B2/r3_u104/ 0.0005 165 True {"cand": 0, "N138": 0, "N139": 0, "D139": 3696, "N140": 3}
+B2/r3_u105/ 0.0005 165 True {"cand": 0, "N138": 1, "N139": 0, "D139": 3655, "N140": 3}
+/data/ruchita-v2/runs/P13Q5_u100-108_20261121T0332Z/B2/P13Q5_u100-108_20261121T0332Z/HIT_r3_u105

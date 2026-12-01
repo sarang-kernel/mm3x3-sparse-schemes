@@ -1,0 +1,171 @@
+{
+ "reference": [
+  0.002,
+  155
+ ],
+ "configs": {
+  "0.0001/155": {
+   "units": 3,
+   "ranked_units": 3,
+   "ranked": true,
+   "events": 0,
+   "levels": {
+    "cand": [
+     0,
+     0,
+     0
+    ],
+    "N138": [
+     0,
+     0,
+     0
+    ],
+    "N139": [
+     0,
+     0,
+     0
+    ],
+    "D139": [
+     1715,
+     1721,
+     1719
+    ],
+    "N140": [
+     0,
+     2,
+     2
+    ]
+   },
+   "ranked_flags": [
+    true,
+    true,
+    true
+   ]
+  },
+  "0.0005/155": {
+   "units": 3,
+   "ranked_units": 3,
+   "ranked": true,
+   "events": 0,
+   "levels": {
+    "cand": [
+     0,
+     0,
+     0
+    ],
+    "N138": [
+     0,
+     0,
+     0
+    ],
+    "N139": [
+     0,
+     0,
+     0
+    ],
+    "D139": [
+     1707,
+     1694,
+     1718
+    ],
+    "N140": [
+     1,
+     1,
+     3
+    ]
+   },
+   "ranked_flags": [
+    true,
+    true,
+    true
+   ]
+  },
+  "0.002/155": {
+   "units": 3,
+   "ranked_units": 3,
+   "ranked": true,
+   "events": 0,
+   "levels": {
+    "cand": [
+     0,
+     0,
+     0
+    ],
+    "N138": [
+     0,
+     0,
+     0
+    ],
+    "N139": [
+     0,
+     0,
+     0
+    ],
+    "D139": [
+     1657,
+     1692,
+     1641
+    ],
+    "N140": [
+     2,
+     2,
+     3
+    ]
+   },
+   "ranked_flags": [
+    true,
+    true,
+    true
+   ]
+  }
+ },
+ "pairs": [
+  {
+   "a": "0.0001/155",
+   "b": "0.0005/155",
+   "winner": null,
+   "level": null
+  },
+  {
+   "a": "0.0001/155",
+   "b": "0.002/155",
+   "winner": "0.0001/155",
+   "level": "D139"
+  },
+  {
+   "a": "0.0005/155",
+   "b": "0.0001/155",
+   "winner": null,
+   "level": null
+  },
+  {
+   "a": "0.0005/155",
+   "b": "0.002/155",
+   "winner": "0.0005/155",
+   "level": "D139"
+  },
+  {
+   "a": "0.002/155",
+   "b": "0.0001/155",
+   "winner": "0.0001/155",
+   "level": "D139"
+  },
+  {
+   "a": "0.002/155",
+   "b": "0.0005/155",
+   "winner": "0.0005/155",
+   "level": "D139"
+  }
+ ],
+ "choice": "0.002/155",
+ "reason": "no configuration ranks above every other: reference carried forward",
+ "skipped_without_config": [],
+ "futility": {
+  "futile": true,
+  "walks_le138_total": 0,
+  "low_rank_total": 0,
+  "N139_all_total": 0,
+  "units": 9,
+  "scope": "these units only: give every ladder unit of both rungs, and add G03, G04 and other tracks"
+ }
+}

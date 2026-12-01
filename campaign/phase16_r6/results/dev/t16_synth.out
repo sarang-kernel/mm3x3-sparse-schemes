@@ -1,0 +1,114 @@
+summarize16.py sha256 8a55d30d133402c1587a7c90ec613a8042ae0f8845331cba211cf7433ee2f91f
+{"qdir": "E16_G0", "clean": true, "header_ok": true, "rows_with_cores_without_xcheck_unsat": 0, "clean_but_hit_files": false, "rows": 2, "agree": 2, "disagree": [], "hits": [], "not_compared": [], "mirror_images": 1, "missing": 0, "compared_fraction_without_costliest": 1.0, "compared_fraction": 1.0}
+PASS agree passes (with a mirror image)
+{"qdir": "E16_G0", "clean": true, "header_ok": true, "rows_with_cores_without_xcheck_unsat": 0, "clean_but_hit_files": false, "rows": 2, "agree": 2, "disagree": [], "hits": [], "not_compared": [], "mirror_images": 1, "missing": 0, "compared_fraction_without_costliest": 1.0, "compared_fraction": 1.0}
+PASS agree: fewer patterns than Q3 agree
+{"qdir": "E16_G0", "clean": true, "header_ok": true, "rows_with_cores_without_xcheck_unsat": 0, "clean_but_hit_files": false, "rows": 2, "agree": 1, "disagree": [{"freed": [1, 2, 4, 6, 13, 15], "new": "UNSAT", "q3": "ALL_REFUTED", "patterns_new": null, "patterns_q3": 3}], "hits": [], "not_compared": [], "mirror_images": 1, "missing": 0, "compared_fraction_without_costliest": 0.5, "compared_fraction": 0.5}
+PASS agree: Q3 ALL_REFUTED against UNSAT is a disagreement (exit 3)
+{"qdir": "E16_G0", "clean": true, "header_ok": true, "rows_with_cores_without_xcheck_unsat": 0, "clean_but_hit_files": false, "rows": 2, "agree": 1, "disagree": [{"freed": [1, 2, 4, 6, 11, 15], "new": "ALL_REFUTED", "q3": "UNSAT", "patterns_new": null, "patterns_q3": 0}], "hits": [], "not_compared": [], "mirror_images": 1, "missing": 0, "compared_fraction_without_costliest": 0.5, "compared_fraction": 0.5}
+PASS agree: Q3 UNSAT against ALL_REFUTED is a disagreement (exit 3)
+{"qdir": "E16_G0", "clean": true, "header_ok": true, "rows_with_cores_without_xcheck_unsat": 0, "clean_but_hit_files": false, "rows": 2, "agree": 1, "disagree": [{"freed": [1, 2, 4, 6, 13, 15], "new": "ALL_REFUTED", "q3": "ALL_REFUTED", "patterns_new": 4, "patterns_q3": 3}], "hits": [], "not_compared": [], "mirror_images": 1, "missing": 0, "compared_fraction_without_costliest": 0.5, "compared_fraction": 0.5}
+PASS agree: more patterns than Q3 is a disagreement (exit 3)
+{"qdir": "E16_G0", "clean": true, "header_ok": true, "rows_with_cores_without_xcheck_unsat": 0, "clean_but_hit_files": false, "rows": 2, "agree": 1, "disagree": [{"freed": [1, 2, 4, 6, 13, 15], "new": "SOLVED", "q3": "ALL_REFUTED", "patterns_new": null, "patterns_q3": 3}], "hits": [{"freed": [1, 2, 4, 6, 13, 15], "kind": "R", "support": 137}], "not_compared": [], "mirror_images": 1, "missing": 0, "compared_fraction_without_costliest": 0.5, "compared_fraction": 0.5}
+PASS agree: a valid support-137 scheme is a hit (exit 4)
+{"qdir": "E16_G0", "clean": true, "header_ok": true, "rows_with_cores_without_xcheck_unsat": 0, "clean_but_hit_files": false, "rows": 2, "agree": 1, "disagree": [], "hits": [], "not_compared": [{"freed": [1, 2, 4, 6, 13, 15], "new": "NOT_EXHAUSTED", "q3": "ALL_REFUTED"}], "mirror_images": 1, "missing": 0, "compared_fraction_without_costliest": 0.5, "compared_fraction": 0.5}
+PASS agree: under 95 per cent compared exits 2
+{"qdir": "E16_G0", "clean": true, "header_ok": true, "rows_with_cores_without_xcheck_unsat": 0, "clean_but_hit_files": false, "rows": 1, "agree": 1, "disagree": [], "hits": [], "not_compared": [{"freed": [1, 2, 4, 6, 11, 15], "new": null, "q3": null}], "mirror_images": 0, "missing": 1, "compared_fraction_without_costliest": 0.5, "compared_fraction": 1.0}
+PASS agree: a G0 set with no row counts as not compared (exit 2)
+{"qdir": "E16_G0", "clean": true, "header_ok": true, "rows_with_cores_without_xcheck_unsat": 0, "clean_but_hit_files": false, "rows": 2, "agree": 1, "disagree": [], "hits": [], "not_compared": [{"freed": [1, 2, 4, 6, 13, 15], "new": "NOT_EXHAUSTED", "q3": "ALL_REFUTED"}], "mirror_images": 1, "missing": 0, "compared_fraction_without_costliest": 1.0, "compared_fraction": 0.5}
+PASS agree: an uncompared row among the costliest sets does not count against the 95 per cent
+PASS an UNDECIDED row after a second-solver time-out leaves the folder clean
+{"qdir": "E16_G0", "clean": true, "header_ok": true, "rows_with_cores_without_xcheck_unsat": 0, "clean_but_hit_files": false, "rows": 2, "agree": 1, "disagree": [], "hits": [], "not_compared": [{"freed": [1, 2, 4, 6, 13, 15], "new": "UNDECIDED", "q3": "ALL_REFUTED"}], "mirror_images": 1, "missing": 0, "compared_fraction_without_costliest": 0.5, "compared_fraction": 0.5}
+PASS agree: that row is not compared (one of two: under 95 per cent, exit 2)
+PASS a refuted row with cores without the second solver's UNSAT makes the folder unclean
+{"qdir": "E16_G0", "clean": false, "header_ok": false, "rows_with_cores_without_xcheck_unsat": 0, "clean_but_hit_files": false, "rows": 2, "agree": 2, "disagree": [], "hits": [], "not_compared": [], "mirror_images": 1, "missing": 0, "compared_fraction_without_costliest": 1.0, "compared_fraction": 1.0}
+PASS agree: a header with the wrong budget is unclean (exit 2)
+{"qdir": "E16_G0", "clean": false, "header_ok": false, "rows_with_cores_without_xcheck_unsat": 0, "clean_but_hit_files": false, "rows": 2, "agree": 2, "disagree": [], "hits": [], "not_compared": [], "mirror_images": 1, "missing": 0, "compared_fraction_without_costliest": 1.0, "compared_fraction": 1.0}
+PASS agree: a header with another set digest is unclean (exit 2)
+{"qdir": "E16_TC", "clean": true, "header_ok": true, "rows_with_cores_without_xcheck_unsat": 0, "clean_but_hit_files": false, "rows": [{"freed": [0, 1, 2, 3, 4, 5], "status": "SOLVED", "kinds": ["R", "new"], "ok": true}], "contradictions": [], "new_pattern_hits": [{"freed": [0, 1, 2, 3, 4, 5], "kind": "new", "support": 138, "valid": true}], "hits": [], "passed": true}
+PASS control passes, a new pattern listed
+{"qdir": "E16_TC", "clean": true, "header_ok": true, "rows_with_cores_without_xcheck_unsat": 0, "clean_but_hit_files": false, "rows": [{"freed": [0, 1, 2, 3, 4, 5], "status": "UNSAT", "kinds": [], "ok": false}], "contradictions": [], "new_pattern_hits": [], "hits": [], "passed": false}
+PASS control fails on an UNSAT row
+{"qdir": "E16_TC", "clean": true, "header_ok": true, "rows_with_cores_without_xcheck_unsat": 0, "clean_but_hit_files": false, "rows": [{"freed": [0, 1, 2, 3, 4, 5], "status": "SOLVED", "kinds": ["R", "R"], "ok": true}], "contradictions": [{"freed": [0, 1, 2, 3, 4, 5], "kind": "R", "support": 139, "valid": true}], "new_pattern_hits": [], "hits": [], "passed": false}
+PASS control fails on support above 138
+{"qdir": "E16_TC", "clean": true, "header_ok": true, "rows_with_cores_without_xcheck_unsat": 0, "clean_but_hit_files": false, "rows": [{"freed": [0, 1, 2, 3, 4, 5], "status": "SOLVED", "kinds": ["R", "new"], "ok": true}], "contradictions": [], "new_pattern_hits": [], "hits": [{"freed": [0, 1, 2, 3, 4, 5], "kind": "new", "support": 137, "valid": true}], "passed": true}
+PASS control: a valid support-137 scheme is a hit (exit 4)
+{"qdir": "E16_PC_L034", "clean": true, "header_ok": true, "rows_with_cores_without_xcheck_unsat": 0, "clean_but_hit_files": false, "rows": [{"freed": [0, 1, 2, 3, 4, 5], "status": "SOLVED", "kinds": ["R"], "ok": true}], "contradictions": [], "new_pattern_hits": [], "hits": [], "passed": true}
+PASS control on a PC folder (scheme L034) passes
+{"qdir": "E16_TC", "clean": true, "header_ok": true, "rows_with_cores_without_xcheck_unsat": 0, "clean_but_hit_files": false, "rows": [{"freed": [0, 1, 2, 3, 4, 5], "status": "SOLVED", "kinds": ["R"], "ok": true}], "contradictions": [], "new_pattern_hits": [], "hits": [], "passed": true}
+PASS control: HIT files at budget 138 do not make the folder unclean
+{"T_complete": true, "complete_strata": [27, 28], "solved_rows": 0, "hit_files": 0, "conflicts": 0, "folders": {"E16_T": true, "E16_S28": true}}
+PASS strata exit 0
+PASS stratum 28 complete (Q3 plus E16_S28, the NOT_EXHAUSTED Q3 row replaced)
+PASS stratum 29 not complete
+PASS statement says 'exactly', names the stratum and the Q3 count
+PASS T complete from its Q3-credited representative
+{"T_complete": true, "complete_strata": [27], "solved_rows": 0, "hit_files": 0, "conflicts": 0, "folders": {"E16_T": true, "E16_S28": true}}
+PASS Q3 NOT_EXHAUSTED is not credited: stratum 28 incomplete without its new row
+{"T_complete": true, "complete_strata": [27], "solved_rows": 0, "hit_files": 0, "conflicts": 0, "folders": {"E16_T": true, "E16_S28": true}}
+PASS a new row with a cap_reason is not credited
+{"T_complete": true, "complete_strata": [27], "solved_rows": 0, "hit_files": 0, "conflicts": 0, "folders": {"E16_T": true, "E16_S28": true}}
+PASS strata counts undecided sets by reason
+{"T_complete": true, "complete_strata": [27, 28], "solved_rows": 0, "hit_files": 0, "conflicts": 0, "folders": {"E16_T": true, "E16_XT": true, "E16_S28": true}}
+PASS XT closes the capped row (closure folder: set digest not checked)
+{"T_complete": true, "complete_strata": [27, 28], "solved_rows": 0, "hit_files": 0, "conflicts": 0, "folders": {"E16_T": true, "E16_S28": true, "E16_X": true}}
+PASS X, read after the strata, replaces the capped stratum row
+{"T_complete": true, "complete_strata": [27, 28], "solved_rows": 0, "hit_files": 0, "conflicts": 0, "folders": {"E16_T": true, "E16_S28": true, "E16_X": true}}
+PASS a stratum folder with a missing set stays usable; X closes the set
+{"T_complete": true, "complete_strata": [27], "solved_rows": 0, "hit_files": 0, "conflicts": 0, "folders": {"E16_T": true, "E16_S28": false}}
+PASS unclean folder: stratum incomplete
+{"T_complete": true, "complete_strata": [27], "solved_rows": 1, "hit_files": 0, "conflicts": 0, "folders": {"E16_T": true, "E16_S28": true}}
+PASS strata exit 2 on a SOLVED row
+{"T_complete": true, "complete_strata": [27], "solved_rows": 0, "hit_files": 1, "conflicts": 0, "folders": {"E16_T": true, "E16_S28": false}}
+PASS strata exit 2 on a HIT file
+{"T_complete": true, "complete_strata": [27], "solved_rows": 1, "hit_files": 0, "conflicts": 1, "folders": {"E16_T": true, "E16_S28": true, "E16_X": true}}
+PASS conflicting rows across folders: exit 2 and stratum incomplete
+{"T_complete": true, "complete_strata": [27, 28], "solved_rows": 0, "hit_files": 0, "conflicts": 0, "folders": {"E16_T": true, "E16_S28": true}}
+PASS field class follows the refuted rows
+PASS strata refuses a non-representative
+PASS strata refuses a snapshot whose digest differs from the manifest
+{"question": "E16_S29", "sets": 98, "used_h": 5.0, "group": "O", "ratio": 0.5, "ratio_reference_h": {"T": 0.0, "O": 0.02}, "projection_h": 0.4, "cap_h": 1000.0, "question_cap_h": null, "fits": true}
+PASS project: fits with a large cap
+{"question": "E16_S29", "sets": 98, "used_h": 5.0, "group": "O", "ratio": 0.5, "ratio_reference_h": {"T": 0.0, "O": 0.02}, "projection_h": 0.4, "cap_h": 4.0, "question_cap_h": null, "fits": false}
+PASS project: does not fit with a small cap
+{"question": "E16_T", "sets": 1, "used_h": 5.0, "group": "T", "ratio": 0.5, "ratio_reference_h": {"T": 2.0, "O": 0.02}, "projection_h": 1.0, "cap_h": 1000.0, "question_cap_h": 1.3, "fits": true}
+PASS project T: only the undecided set counts, at T-type means, T's own ratio (1.2 h <= 1.3 h)
+{"question": "E16_T", "sets": 1, "used_h": 5.0, "group": "T", "ratio": 0.5, "ratio_reference_h": {"T": 2.0, "O": 0.02}, "projection_h": 1.0, "cap_h": 1000.0, "question_cap_h": 1.3, "fits": true}
+PASS project T: the strata's rows do not enter T's ratio
+{"question": "E16_S29", "sets": 98, "used_h": 5.0, "group": "O", "ratio": 0.5, "ratio_reference_h": {"T": 2.0, "O": 0.02}, "projection_h": 0.4, "cap_h": 1000.0, "question_cap_h": 0.98, "fits": true}
+PASS project S29: G0's costliest set is not in the ratio (fits)
+{"question": "E16_S29", "sets": 98, "used_h": 5.0, "group": "O", "ratio": 10.4, "ratio_reference_h": {"T": 2.0, "O": 0.03}, "projection_h": 8.5, "cap_h": 1000.0, "question_cap_h": 0.98, "fits": false}
+PASS project S29: with G0's costliest set in the ratio it does not fit
+{"question": "E16_T", "sets": 2, "used_h": 5.0, "group": "T", "ratio": 0.5, "ratio_reference_h": {"T": 0.0, "O": 0.02}, "projection_h": 2.0, "cap_h": 1000.0, "question_cap_h": 1.3, "fits": false}
+PASS project T: no T data, pooled ratio; two undecided sets do not fit (2.4 h > 1.3 h)
+{"folders": ["E16_T:unrun"], "sets": 1, "sha256": "60c397b66d6848bb9e9d66913285ac5c165a603e537179f0defbed23264aade0"}
+PASS leftover NAME:unrun skips the NOT_EXHAUSTED row and keeps the set with no row
+{"folders": ["E16_T:unrun"], "sets": 2, "sha256": "fc85da11b4a63074c43c16a5c2d8c69393fc7f31bba0d8f3f5c997f3c09bf41d"}
+PASS leftover NAME:unrun keeps an ERROR row
+{"folders": ["E16_T"], "sets": 2, "sha256": "fc85da11b4a63074c43c16a5c2d8c69393fc7f31bba0d8f3f5c997f3c09bf41d"}
+PASS leftover lists the NOT_EXHAUSTED set and the set with no row
+{"folders": ["E16_T"], "sets": 1, "sha256": "acd55771e5fa57573c51339ad688ecb7be4746c5b8d3384fa3221df4c36b7014"}
+PASS leftover lists a UNDECIDED row
+{"folders": ["E16_T"], "sets": 1, "sha256": "acd55771e5fa57573c51339ad688ecb7be4746c5b8d3384fa3221df4c36b7014"}
+PASS leftover lists a ERROR row
+{"folders": ["E16_T"], "sets": 1, "sha256": "acd55771e5fa57573c51339ad688ecb7be4746c5b8d3384fa3221df4c36b7014"}
+PASS leftover lists a INTERRUPTED row
+{"folders": ["E16_T"], "sets": 1, "sha256": "acd55771e5fa57573c51339ad688ecb7be4746c5b8d3384fa3221df4c36b7014"}
+PASS leftover lists a capped UNSAT row
+{"qdir": "E16_T", "clean": true, "header_ok": true, "rows_with_cores_without_xcheck_unsat": 0, "clean_but_hit_files": false, "missing": 0, "status": {}}
+PASS cleanq: clean folder exits 0
+{"qdir": "E16_T", "clean": true, "header_ok": true, "rows_with_cores_without_xcheck_unsat": 0, "clean_but_hit_files": false, "missing": 1, "status": {}}
+PASS cleanq: missing sets exit 3
+{"qdir": "E16_T", "clean": false, "header_ok": true, "rows_with_cores_without_xcheck_unsat": 0, "clean_but_hit_files": false, "missing": 1, "status": {}}
+PASS cleanq: inconsistent headers win over missing sets (exit 2)
+{"qdir": "E16_T", "clean": false, "header_ok": false, "rows_with_cores_without_xcheck_unsat": 0, "clean_but_hit_files": false, "missing": 0, "status": {}}
+PASS cleanq: a header that does not match exits 4
+{"qdir": "E16_T", "clean": false, "header_ok": true, "rows_with_cores_without_xcheck_unsat": 0, "clean_but_hit_files": false, "missing": 0, "status": {}}
+PASS cleanq: inconsistent headers exit 2
+{"qdir": "E16_T", "clean": false, "header_ok": true, "rows_with_cores_without_xcheck_unsat": 0, "clean_but_hit_files": true, "missing": 0, "status": {}}
+PASS cleanq: clean except for a HIT file at budget 137 exits 6
+{"qdir": "E16_T", "clean": false, "header_ok": true, "rows_with_cores_without_xcheck_unsat": 0, "clean_but_hit_files": false, "missing": 0, "status": {}}
+PASS cleanq: a HIT file and inconsistent headers exit 2
+{"qdir": "E16_T", "clean": false, "header_ok": true, "rows_with_cores_without_xcheck_unsat": 1, "clean_but_hit_files": false, "missing": 0, "status": {}}
+PASS cleanq: a row with cores without the second solver's UNSAT exits 2
+SYNTH16_OK

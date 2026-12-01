@@ -1,0 +1,97 @@
+{
+ "qdir": "E17_V2",
+ "params": {
+  "K": 6,
+  "budget": 137,
+  "cap": 5000,
+  "code_sha256": "d173a4bfecc0c979b0daa14d4ba88688a29287302f386388e70fc6c1c9106ea6",
+  "nshards": 10,
+  "order_seed": 172,
+  "order_sha256": "95ea43bca539489a705d117a0ad5bce11603941c246734add8c180ebe321b49c",
+  "reps": 10,
+  "scheme": "R",
+  "sets_file": "E17_V2.json",
+  "sets_sha256": "dea20c0c700283bf0cc7c4ed539198886d595f9c58e9bd9b671bdec7a526056c"
+ },
+ "headers_consistent": true,
+ "statement": {
+  "field_class": "every field",
+  "covers_char": {
+   "3": true,
+   "5": true,
+   "7": true
+  }
+ },
+ "shards_with_header": [
+  0,
+  1,
+  2,
+  3,
+  4,
+  5,
+  6,
+  7,
+  8,
+  9
+ ],
+ "skipped_lines": 0,
+ "all": {
+  "processed": 10,
+  "decided": 10,
+  "status": {
+   "ALL_REFUTED": 10
+  },
+  "pattern_verdicts": {
+   "infeasible_all_fields": 40
+  },
+  "field_class_of_refuted_sets": "every field",
+  "covers_char_of_refuted_sets": {
+   "3": true,
+   "5": true,
+   "7": true
+  },
+  "open": []
+ },
+ "prefix_is_seeded_sample": true,
+ "prefix": {
+  "processed": 10,
+  "decided": 10,
+  "status": {
+   "ALL_REFUTED": 10
+  },
+  "pattern_verdicts": {
+   "infeasible_all_fields": 40
+  },
+  "field_class_of_refuted_sets": "every field",
+  "covers_char_of_refuted_sets": {
+   "3": true,
+   "5": true,
+   "7": true
+  },
+  "open": []
+ },
+ "beyond_prefix": {
+  "processed": 0,
+  "decided": 0,
+  "status": {},
+  "pattern_verdicts": {},
+  "field_class_of_refuted_sets": "every field",
+  "covers_char_of_refuted_sets": {
+   "3": true,
+   "5": true,
+   "7": true
+  },
+  "open": []
+ },
+ "sample_prefix_m": 10,
+ "complete": true,
+ "missing_count": 0,
+ "missing_rep_index": [],
+ "conflicting_duplicates": [],
+ "hits": [],
+ "hit_files": [],
+ "cpu_h_rows": 9.316,
+ "cpu_h_shards": 9.316,
+ "wall_h_summed": 9.33,
+ "xchecks": {}
+}

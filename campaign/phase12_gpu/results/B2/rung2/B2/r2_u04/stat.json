@@ -1,0 +1,42 @@
+{
+ "config": {
+  "pplus": 0.002,
+  "cap": 150,
+  "cap_plus": 155,
+  "seed": 5204,
+  "max_steps": 30000000,
+  "starts": "starts_strict_v2.npz"
+ },
+ "ranked": true,
+ "summary_present": true,
+ "steps_per_walk": 30000000,
+ "busy_s": 3167.6,
+ "levels": {
+  "cand": 0,
+  "N138": 0,
+  "N139": 0,
+  "D139": 1287,
+  "N140": 1
+ },
+ "events": {
+  "walks_le138": 0,
+  "walks_le137": 0,
+  "low_rank": 0,
+  "N139_all": 0
+ },
+ "descriptive": {
+  "N141": 3,
+  "mobile_walks": 216516,
+  "mobile_walks_reaching_23": 215277,
+  "final_rank23_fraction": 0.0383,
+  "final_rank23_fraction_mobile": 0.0464,
+  "raw_patterns_le141": 434,
+  "counters": {
+   "flip_try": 7863622052381,
+   "accepted": 318767827870,
+   "no_partner": 5559562372794,
+   "plus": 9440519
+  }
+ },
+ "source": "/ephemeral/sarang/scratch/mm3x3_w3/B2/1f84a537-0ca7-45d6-9488-a46517d0ce1d/r2_u04_ckpt.npz"
+}

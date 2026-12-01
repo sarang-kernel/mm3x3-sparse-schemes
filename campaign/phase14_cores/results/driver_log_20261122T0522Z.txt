@@ -1,0 +1,1454 @@
+2026-11-21T15:22:22Z driver start pid=381188 python=/ephemeral/sarang/envs/qc/bin/python P14W=64
+{"question": "Q1", "scheme": "R", "K": 5, "reps": 16897, "final_decided_or_solved": 16893, "c_sets": 4, "open_rows": 4, "without_row": 0, "open_rows_only": false, "solved": 0}
+2026-11-21T15:22:24Z C1: 4 open freed sets of Phase 13 Q1
+2026-11-21T15:22:24Z start C1: R 5 137 4 1000 - none 50 C1_sets.json
+2026-11-21T15:26:55Z C1 pass 1 rc=0
+2026-11-21T15:26:56Z C1: nothing left for a resume pass
+{"processed": 4, "decided": 4, "status": {"ALL_REFUTED": 4}, "complete": true, "m": 4, "hits": [], "hit_files": [], "cpu_h": 0.203, "statement": {"field_class": "every field", "covers_char": {"3": true, "5": true, "7": true}}, "path": "C1/summary_20261121T152656Z.json"}
+2026-11-21T15:26:56Z C1 summary written
+{"p13": "Q1", "c": "C1", "reps": 16897, "decided_in_p13": 16893, "decided_in_c": 4, "undecided_count": 0, "complete": true, "field_class": "every field"}
+{"question": "Q2k3", "scheme": "S139", "K": 3, "reps": 901, "final_decided_or_solved": 901, "c_sets": 0, "open_rows": 0, "without_row": 0, "open_rows_only": false, "solved": 0}
+2026-11-21T15:27:01Z C2_Q2k3: 0 open freed sets of Phase 13 Q2k3
+{"p13": "Q2k3", "c": "C2_Q2k3", "reps": 901, "decided_in_p13": 901, "decided_in_c": 0, "undecided_count": 0, "complete": true, "field_class": "every field"}
+{"question": "Q2k4", "scheme": "S139", "K": 4, "reps": 4465, "final_decided_or_solved": 4465, "c_sets": 0, "open_rows": 0, "without_row": 0, "open_rows_only": false, "solved": 0}
+2026-11-21T15:27:06Z C2_Q2k4: 0 open freed sets of Phase 13 Q2k4
+{"p13": "Q2k4", "c": "C2_Q2k4", "reps": 4465, "decided_in_p13": 4465, "decided_in_c": 0, "undecided_count": 0, "complete": true, "field_class": "every field"}
+{"question": "Q2k5", "scheme": "S139", "K": 5, "reps": 16897, "final_decided_or_solved": 16895, "c_sets": 2, "open_rows": 2, "without_row": 0, "open_rows_only": false, "solved": 0}
+2026-11-21T15:27:11Z C2_Q2k5: 2 open freed sets of Phase 13 Q2k5
+2026-11-21T15:27:11Z start C2_Q2k5: S139 5 137 2 1000 - none 50 C2_Q2k5_sets.json
+2026-11-21T15:28:22Z C2_Q2k5 pass 1 rc=0
+2026-11-21T15:28:22Z C2_Q2k5: nothing left for a resume pass
+{"processed": 2, "decided": 2, "status": {"ALL_REFUTED": 2}, "complete": true, "m": 2, "hits": [], "hit_files": [], "cpu_h": 0.027, "statement": {"field_class": "every field", "covers_char": {"3": true, "5": true, "7": true}}, "path": "C2_Q2k5/summary_20261121T152823Z.json"}
+2026-11-21T15:28:23Z C2_Q2k5 summary written
+{"p13": "Q2k5", "c": "C2_Q2k5", "reps": 16897, "decided_in_p13": 16895, "decided_in_c": 2, "undecided_count": 0, "complete": true, "field_class": "every field"}
+{"question": "Q3a", "scheme": "R", "K": 6, "reps": 5, "final_decided_or_solved": 5, "c_sets": 0, "open_rows": 0, "without_row": 0, "open_rows_only": false, "solved": 0}
+2026-11-21T15:28:26Z C2_Q3a: 0 open freed sets of Phase 13 Q3a
+{"p13": "Q3a", "c": "C2_Q3a", "reps": 5, "decided_in_p13": 5, "decided_in_c": 0, "undecided_count": 0, "complete": true, "field_class": "every field"}
+2026-11-21T15:28:27Z start L3_L000: L000 3 137 64 1000 - 71 20
+2026-11-21T15:29:08Z L3_L000 pass 1 rc=0
+2026-11-21T15:29:08Z L3_L000: nothing left for a resume pass
+{"processed": 1771, "decided": 1771, "status": {"UNSAT": 1771}, "complete": true, "m": 1771, "hits": [], "hit_files": [], "cpu_h": 0.525, "statement": {"field_class": "every field", "covers_char": {"3": true, "5": true, "7": true}}, "path": "L3_L000/summary_20261121T152908Z.json"}
+2026-11-21T15:29:08Z L3_L000 summary written
+2026-11-21T15:29:08Z start L3_L001: L001 3 137 64 1000 - 71 20
+2026-11-21T15:29:49Z L3_L001 pass 1 rc=0
+2026-11-21T15:29:50Z L3_L001: nothing left for a resume pass
+{"processed": 1771, "decided": 1771, "status": {"UNSAT": 1771}, "complete": true, "m": 1771, "hits": [], "hit_files": [], "cpu_h": 0.52, "statement": {"field_class": "every field", "covers_char": {"3": true, "5": true, "7": true}}, "path": "L3_L001/summary_20261121T152950Z.json"}
+2026-11-21T15:29:50Z L3_L001 summary written
+2026-11-21T15:29:50Z start L3_L002: L002 3 137 64 1000 - 71 20
+2026-11-21T15:30:31Z L3_L002 pass 1 rc=0
+2026-11-21T15:30:31Z L3_L002: nothing left for a resume pass
+{"processed": 1771, "decided": 1771, "status": {"UNSAT": 1771}, "complete": true, "m": 1771, "hits": [], "hit_files": [], "cpu_h": 0.518, "statement": {"field_class": "every field", "covers_char": {"3": true, "5": true, "7": true}}, "path": "L3_L002/summary_20261121T153031Z.json"}
+2026-11-21T15:30:31Z L3_L002 summary written
+2026-11-21T15:30:31Z start L3_L003: L003 3 137 64 1000 - 71 20
+2026-11-21T15:31:12Z L3_L003 pass 1 rc=0
+2026-11-21T15:31:12Z L3_L003: nothing left for a resume pass
+{"processed": 1771, "decided": 1771, "status": {"UNSAT": 1771}, "complete": true, "m": 1771, "hits": [], "hit_files": [], "cpu_h": 0.524, "statement": {"field_class": "every field", "covers_char": {"3": true, "5": true, "7": true}}, "path": "L3_L003/summary_20261121T153112Z.json"}
+2026-11-21T15:31:12Z L3_L003 summary written
+2026-11-21T15:31:12Z start L3_L004: L004 3 137 64 1000 - 71 20
+2026-11-21T15:31:54Z L3_L004 pass 1 rc=0
+2026-11-21T15:31:54Z L3_L004: nothing left for a resume pass
+{"processed": 1771, "decided": 1771, "status": {"UNSAT": 1771}, "complete": true, "m": 1771, "hits": [], "hit_files": [], "cpu_h": 0.517, "statement": {"field_class": "every field", "covers_char": {"3": true, "5": true, "7": true}}, "path": "L3_L004/summary_20261121T153154Z.json"}
+2026-11-21T15:31:54Z L3_L004 summary written
+2026-11-21T15:31:54Z start L3_L005: L005 3 137 64 1000 - 71 20
+2026-11-21T15:32:35Z L3_L005 pass 1 rc=0
+2026-11-21T15:32:35Z L3_L005: nothing left for a resume pass
+{"processed": 1771, "decided": 1771, "status": {"UNSAT": 1771}, "complete": true, "m": 1771, "hits": [], "hit_files": [], "cpu_h": 0.521, "statement": {"field_class": "every field", "covers_char": {"3": true, "5": true, "7": true}}, "path": "L3_L005/summary_20261121T153235Z.json"}
+2026-11-21T15:32:35Z L3_L005 summary written
+2026-11-21T15:32:35Z start L3_L006: L006 3 137 64 1000 - 71 20
+2026-11-21T15:33:16Z L3_L006 pass 1 rc=0
+2026-11-21T15:33:17Z L3_L006: nothing left for a resume pass
+{"processed": 1771, "decided": 1771, "status": {"UNSAT": 1771}, "complete": true, "m": 1771, "hits": [], "hit_files": [], "cpu_h": 0.516, "statement": {"field_class": "every field", "covers_char": {"3": true, "5": true, "7": true}}, "path": "L3_L006/summary_20261121T153317Z.json"}
+2026-11-21T15:33:17Z L3_L006 summary written
+2026-11-21T15:33:17Z start L3_L007: L007 3 137 64 1000 - 71 20
+2026-11-21T15:33:58Z L3_L007 pass 1 rc=0
+2026-11-21T15:33:58Z L3_L007: nothing left for a resume pass
+{"processed": 1771, "decided": 1771, "status": {"UNSAT": 1771}, "complete": true, "m": 1771, "hits": [], "hit_files": [], "cpu_h": 0.517, "statement": {"field_class": "every field", "covers_char": {"3": true, "5": true, "7": true}}, "path": "L3_L007/summary_20261121T153358Z.json"}
+2026-11-21T15:33:58Z L3_L007 summary written
+2026-11-21T15:33:58Z start L3_L008: L008 3 137 64 1000 - 71 20
+2026-11-21T15:34:39Z L3_L008 pass 1 rc=0
+2026-11-21T15:34:39Z L3_L008: nothing left for a resume pass
+{"processed": 1771, "decided": 1771, "status": {"UNSAT": 1771}, "complete": true, "m": 1771, "hits": [], "hit_files": [], "cpu_h": 0.521, "statement": {"field_class": "every field", "covers_char": {"3": true, "5": true, "7": true}}, "path": "L3_L008/summary_20261121T153439Z.json"}
+2026-11-21T15:34:39Z L3_L008 summary written
+2026-11-21T15:34:39Z start L3_L009: L009 3 137 64 1000 - 71 20
+2026-11-21T15:35:21Z L3_L009 pass 1 rc=0
+2026-11-21T15:35:21Z L3_L009: nothing left for a resume pass
+{"processed": 1771, "decided": 1771, "status": {"UNSAT": 1771}, "complete": true, "m": 1771, "hits": [], "hit_files": [], "cpu_h": 0.516, "statement": {"field_class": "every field", "covers_char": {"3": true, "5": true, "7": true}}, "path": "L3_L009/summary_20261121T153521Z.json"}
+2026-11-21T15:35:21Z L3_L009 summary written
+2026-11-21T15:35:21Z start L3_L010: L010 3 137 64 1000 - 71 20
+2026-11-21T15:36:02Z L3_L010 pass 1 rc=0
+2026-11-21T15:36:02Z L3_L010: nothing left for a resume pass
+{"processed": 1771, "decided": 1771, "status": {"UNSAT": 1771}, "complete": true, "m": 1771, "hits": [], "hit_files": [], "cpu_h": 0.512, "statement": {"field_class": "every field", "covers_char": {"3": true, "5": true, "7": true}}, "path": "L3_L010/summary_20261121T153602Z.json"}
+2026-11-21T15:36:02Z L3_L010 summary written
+2026-11-21T15:36:02Z start L3_L011: L011 3 137 64 1000 - 71 20
+2026-11-21T15:36:43Z L3_L011 pass 1 rc=0
+2026-11-21T15:36:43Z L3_L011: nothing left for a resume pass
+{"processed": 1771, "decided": 1771, "status": {"UNSAT": 1771}, "complete": true, "m": 1771, "hits": [], "hit_files": [], "cpu_h": 0.527, "statement": {"field_class": "every field", "covers_char": {"3": true, "5": true, "7": true}}, "path": "L3_L011/summary_20261121T153643Z.json"}
+2026-11-21T15:36:43Z L3_L011 summary written
+2026-11-21T15:36:43Z start L3_L012: L012 3 137 64 1000 - 71 20
+2026-11-21T15:37:25Z L3_L012 pass 1 rc=0
+2026-11-21T15:37:25Z L3_L012: nothing left for a resume pass
+{"processed": 1771, "decided": 1771, "status": {"UNSAT": 1771}, "complete": true, "m": 1771, "hits": [], "hit_files": [], "cpu_h": 0.53, "statement": {"field_class": "every field", "covers_char": {"3": true, "5": true, "7": true}}, "path": "L3_L012/summary_20261121T153725Z.json"}
+2026-11-21T15:37:25Z L3_L012 summary written
+2026-11-21T15:37:25Z start L3_L013: L013 3 137 64 1000 - 71 20
+2026-11-21T15:38:06Z L3_L013 pass 1 rc=0
+2026-11-21T15:38:06Z L3_L013: nothing left for a resume pass
+{"processed": 1771, "decided": 1771, "status": {"UNSAT": 1771}, "complete": true, "m": 1771, "hits": [], "hit_files": [], "cpu_h": 0.517, "statement": {"field_class": "every field", "covers_char": {"3": true, "5": true, "7": true}}, "path": "L3_L013/summary_20261121T153806Z.json"}
+2026-11-21T15:38:06Z L3_L013 summary written
+2026-11-21T15:38:06Z start L3_L014: L014 3 137 64 1000 - 71 20
+2026-11-21T15:38:27Z L3_L014 pass 1 rc=0
+2026-11-21T15:38:27Z L3_L014: nothing left for a resume pass
+{"processed": 901, "decided": 901, "status": {"UNSAT": 901}, "complete": true, "m": 901, "hits": [], "hit_files": [], "cpu_h": 0.258, "statement": {"field_class": "every field", "covers_char": {"3": true, "5": true, "7": true}}, "path": "L3_L014/summary_20261121T153827Z.json"}
+2026-11-21T15:38:27Z L3_L014 summary written
+2026-11-21T15:38:27Z start L3_L015: L015 3 137 64 1000 - 71 20
+2026-11-21T15:39:09Z L3_L015 pass 1 rc=0
+2026-11-21T15:39:09Z L3_L015: nothing left for a resume pass
+{"processed": 1771, "decided": 1771, "status": {"UNSAT": 1771}, "complete": true, "m": 1771, "hits": [], "hit_files": [], "cpu_h": 0.507, "statement": {"field_class": "every field", "covers_char": {"3": true, "5": true, "7": true}}, "path": "L3_L015/summary_20261121T153909Z.json"}
+2026-11-21T15:39:09Z L3_L015 summary written
+2026-11-21T15:39:09Z start L3_L016: L016 3 137 64 1000 - 71 20
+2026-11-21T15:39:50Z L3_L016 pass 1 rc=0
+2026-11-21T15:39:50Z L3_L016: nothing left for a resume pass
+{"processed": 1771, "decided": 1771, "status": {"UNSAT": 1771}, "complete": true, "m": 1771, "hits": [], "hit_files": [], "cpu_h": 0.509, "statement": {"field_class": "every field", "covers_char": {"3": true, "5": true, "7": true}}, "path": "L3_L016/summary_20261121T153950Z.json"}
+2026-11-21T15:39:50Z L3_L016 summary written
+2026-11-21T15:39:50Z start L3_L017: L017 3 137 64 1000 - 71 20
+2026-11-21T15:40:31Z L3_L017 pass 1 rc=0
+2026-11-21T15:40:31Z L3_L017: nothing left for a resume pass
+{"processed": 1771, "decided": 1771, "status": {"UNSAT": 1771}, "complete": true, "m": 1771, "hits": [], "hit_files": [], "cpu_h": 0.511, "statement": {"field_class": "every field", "covers_char": {"3": true, "5": true, "7": true}}, "path": "L3_L017/summary_20261121T154031Z.json"}
+2026-11-21T15:40:31Z L3_L017 summary written
+2026-11-21T15:40:31Z start L3_L018: L018 3 137 64 1000 - 71 20
+2026-11-21T15:41:13Z L3_L018 pass 1 rc=0
+2026-11-21T15:41:13Z L3_L018: nothing left for a resume pass
+{"processed": 1771, "decided": 1771, "status": {"UNSAT": 1771}, "complete": true, "m": 1771, "hits": [], "hit_files": [], "cpu_h": 0.514, "statement": {"field_class": "every field", "covers_char": {"3": true, "5": true, "7": true}}, "path": "L3_L018/summary_20261121T154113Z.json"}
+2026-11-21T15:41:13Z L3_L018 summary written
+2026-11-21T15:41:13Z start L3_L019: L019 3 137 64 1000 - 71 20
+2026-11-21T15:41:54Z L3_L019 pass 1 rc=0
+2026-11-21T15:41:54Z L3_L019: nothing left for a resume pass
+{"processed": 1771, "decided": 1771, "status": {"UNSAT": 1771}, "complete": true, "m": 1771, "hits": [], "hit_files": [], "cpu_h": 0.506, "statement": {"field_class": "every field", "covers_char": {"3": true, "5": true, "7": true}}, "path": "L3_L019/summary_20261121T154154Z.json"}
+2026-11-21T15:41:54Z L3_L019 summary written
+2026-11-21T15:41:54Z start L3_L020: L020 3 137 64 1000 - 71 20
+2026-11-21T15:42:35Z L3_L020 pass 1 rc=0
+2026-11-21T15:42:35Z L3_L020: nothing left for a resume pass
+{"processed": 1771, "decided": 1771, "status": {"UNSAT": 1771}, "complete": true, "m": 1771, "hits": [], "hit_files": [], "cpu_h": 0.495, "statement": {"field_class": "every field", "covers_char": {"3": true, "5": true, "7": true}}, "path": "L3_L020/summary_20261121T154235Z.json"}
+2026-11-21T15:42:35Z L3_L020 summary written
+2026-11-21T15:42:35Z start L3_L021: L021 3 137 64 1000 - 71 20
+2026-11-21T15:43:16Z L3_L021 pass 1 rc=0
+2026-11-21T15:43:17Z L3_L021: nothing left for a resume pass
+{"processed": 1771, "decided": 1771, "status": {"UNSAT": 1771}, "complete": true, "m": 1771, "hits": [], "hit_files": [], "cpu_h": 0.507, "statement": {"field_class": "every field", "covers_char": {"3": true, "5": true, "7": true}}, "path": "L3_L021/summary_20261121T154317Z.json"}
+2026-11-21T15:43:17Z L3_L021 summary written
+2026-11-21T15:43:17Z start L3_L022: L022 3 137 64 1000 - 71 20
+2026-11-21T15:43:58Z L3_L022 pass 1 rc=0
+2026-11-21T15:43:58Z L3_L022: nothing left for a resume pass
+{"processed": 1771, "decided": 1771, "status": {"UNSAT": 1771}, "complete": true, "m": 1771, "hits": [], "hit_files": [], "cpu_h": 0.504, "statement": {"field_class": "every field", "covers_char": {"3": true, "5": true, "7": true}}, "path": "L3_L022/summary_20261121T154358Z.json"}
+2026-11-21T15:43:58Z L3_L022 summary written
+2026-11-21T15:43:58Z start L3_L023: L023 3 137 64 1000 - 71 20
+2026-11-21T15:44:39Z L3_L023 pass 1 rc=0
+2026-11-21T15:44:39Z L3_L023: nothing left for a resume pass
+{"processed": 1771, "decided": 1771, "status": {"UNSAT": 1771}, "complete": true, "m": 1771, "hits": [], "hit_files": [], "cpu_h": 0.496, "statement": {"field_class": "every field", "covers_char": {"3": true, "5": true, "7": true}}, "path": "L3_L023/summary_20261121T154439Z.json"}
+2026-11-21T15:44:39Z L3_L023 summary written
+2026-11-21T15:44:39Z start L3_L024: L024 3 137 64 1000 - 71 20
+2026-11-21T15:45:20Z L3_L024 pass 1 rc=0
+2026-11-21T15:45:21Z L3_L024: nothing left for a resume pass
+{"processed": 1771, "decided": 1771, "status": {"UNSAT": 1771}, "complete": true, "m": 1771, "hits": [], "hit_files": [], "cpu_h": 0.497, "statement": {"field_class": "every field", "covers_char": {"3": true, "5": true, "7": true}}, "path": "L3_L024/summary_20261121T154521Z.json"}
+2026-11-21T15:45:21Z L3_L024 summary written
+2026-11-21T15:45:21Z start L3_L025: L025 3 137 64 1000 - 71 20
+2026-11-21T15:46:02Z L3_L025 pass 1 rc=0
+2026-11-21T15:46:02Z L3_L025: nothing left for a resume pass
+{"processed": 1771, "decided": 1771, "status": {"UNSAT": 1771}, "complete": true, "m": 1771, "hits": [], "hit_files": [], "cpu_h": 0.496, "statement": {"field_class": "every field", "covers_char": {"3": true, "5": true, "7": true}}, "path": "L3_L025/summary_20261121T154602Z.json"}
+2026-11-21T15:46:02Z L3_L025 summary written
+2026-11-21T15:46:02Z start L3_L026: L026 3 137 64 1000 - 71 20
+2026-11-21T15:46:43Z L3_L026 pass 1 rc=0
+2026-11-21T15:46:43Z L3_L026: nothing left for a resume pass
+{"processed": 1771, "decided": 1771, "status": {"UNSAT": 1771}, "complete": true, "m": 1771, "hits": [], "hit_files": [], "cpu_h": 0.499, "statement": {"field_class": "every field", "covers_char": {"3": true, "5": true, "7": true}}, "path": "L3_L026/summary_20261121T154643Z.json"}
+2026-11-21T15:46:43Z L3_L026 summary written
+2026-11-21T15:46:43Z start L3_L027: L027 3 137 64 1000 - 71 20
+2026-11-21T15:47:24Z L3_L027 pass 1 rc=0
+2026-11-21T15:47:25Z L3_L027: nothing left for a resume pass
+{"processed": 1771, "decided": 1771, "status": {"UNSAT": 1771}, "complete": true, "m": 1771, "hits": [], "hit_files": [], "cpu_h": 0.501, "statement": {"field_class": "every field", "covers_char": {"3": true, "5": true, "7": true}}, "path": "L3_L027/summary_20261121T154725Z.json"}
+2026-11-21T15:47:25Z L3_L027 summary written
+2026-11-21T15:47:25Z start L3_L028: L028 3 137 64 1000 - 71 20
+2026-11-21T15:48:06Z L3_L028 pass 1 rc=0
+2026-11-21T15:48:06Z L3_L028: nothing left for a resume pass
+{"processed": 1771, "decided": 1771, "status": {"UNSAT": 1771}, "complete": true, "m": 1771, "hits": [], "hit_files": [], "cpu_h": 0.498, "statement": {"field_class": "every field", "covers_char": {"3": true, "5": true, "7": true}}, "path": "L3_L028/summary_20261121T154806Z.json"}
+2026-11-21T15:48:06Z L3_L028 summary written
+2026-11-21T15:48:06Z start L3_L029: L029 3 137 64 1000 - 71 20
+2026-11-21T15:48:47Z L3_L029 pass 1 rc=0
+2026-11-21T15:48:47Z L3_L029: nothing left for a resume pass
+{"processed": 1771, "decided": 1771, "status": {"UNSAT": 1771}, "complete": true, "m": 1771, "hits": [], "hit_files": [], "cpu_h": 0.495, "statement": {"field_class": "every field", "covers_char": {"3": true, "5": true, "7": true}}, "path": "L3_L029/summary_20261121T154847Z.json"}
+2026-11-21T15:48:47Z L3_L029 summary written
+2026-11-21T15:48:47Z start L3_L030: L030 3 137 64 1000 - 71 20
+2026-11-21T15:49:28Z L3_L030 pass 1 rc=0
+2026-11-21T15:49:28Z L3_L030: nothing left for a resume pass
+{"processed": 1771, "decided": 1771, "status": {"UNSAT": 1771}, "complete": true, "m": 1771, "hits": [], "hit_files": [], "cpu_h": 0.502, "statement": {"field_class": "every field", "covers_char": {"3": true, "5": true, "7": true}}, "path": "L3_L030/summary_20261121T154929Z.json"}
+2026-11-21T15:49:29Z L3_L030 summary written
+2026-11-21T15:49:29Z start L3_L031: L031 3 137 64 1000 - 71 20
+2026-11-21T15:50:10Z L3_L031 pass 1 rc=0
+2026-11-21T15:50:10Z L3_L031: nothing left for a resume pass
+{"processed": 1771, "decided": 1771, "status": {"UNSAT": 1771}, "complete": true, "m": 1771, "hits": [], "hit_files": [], "cpu_h": 0.508, "statement": {"field_class": "every field", "covers_char": {"3": true, "5": true, "7": true}}, "path": "L3_L031/summary_20261121T155010Z.json"}
+2026-11-21T15:50:10Z L3_L031 summary written
+2026-11-21T15:50:10Z start L3_L032: L032 3 137 64 1000 - 71 20
+2026-11-21T15:50:51Z L3_L032 pass 1 rc=0
+2026-11-21T15:50:51Z L3_L032: nothing left for a resume pass
+{"processed": 1771, "decided": 1771, "status": {"UNSAT": 1771}, "complete": true, "m": 1771, "hits": [], "hit_files": [], "cpu_h": 0.51, "statement": {"field_class": "every field", "covers_char": {"3": true, "5": true, "7": true}}, "path": "L3_L032/summary_20261121T155051Z.json"}
+2026-11-21T15:50:51Z L3_L032 summary written
+2026-11-21T15:50:51Z start L3_L033: L033 3 137 64 1000 - 71 20
+2026-11-21T15:51:32Z L3_L033 pass 1 rc=0
+2026-11-21T15:51:32Z L3_L033: nothing left for a resume pass
+{"processed": 1771, "decided": 1771, "status": {"UNSAT": 1771}, "complete": true, "m": 1771, "hits": [], "hit_files": [], "cpu_h": 0.498, "statement": {"field_class": "every field", "covers_char": {"3": true, "5": true, "7": true}}, "path": "L3_L033/summary_20261121T155133Z.json"}
+2026-11-21T15:51:33Z L3_L033 summary written
+2026-11-21T15:51:33Z start L3_L034: L034 3 137 64 1000 - 71 20
+2026-11-21T15:52:14Z L3_L034 pass 1 rc=0
+2026-11-21T15:52:14Z L3_L034: nothing left for a resume pass
+{"processed": 1771, "decided": 1771, "status": {"UNSAT": 1771}, "complete": true, "m": 1771, "hits": [], "hit_files": [], "cpu_h": 0.504, "statement": {"field_class": "every field", "covers_char": {"3": true, "5": true, "7": true}}, "path": "L3_L034/summary_20261121T155214Z.json"}
+2026-11-21T15:52:14Z L3_L034 summary written
+2026-11-21T15:52:14Z start L3_L035: L035 3 137 64 1000 - 71 20
+2026-11-21T15:52:55Z L3_L035 pass 1 rc=0
+2026-11-21T15:52:55Z L3_L035: nothing left for a resume pass
+{"processed": 1771, "decided": 1771, "status": {"UNSAT": 1771}, "complete": true, "m": 1771, "hits": [], "hit_files": [], "cpu_h": 0.506, "statement": {"field_class": "every field", "covers_char": {"3": true, "5": true, "7": true}}, "path": "L3_L035/summary_20261121T155255Z.json"}
+2026-11-21T15:52:55Z L3_L035 summary written
+2026-11-21T15:52:55Z start L3_L036: L036 3 137 64 1000 - 71 20
+2026-11-21T15:53:36Z L3_L036 pass 1 rc=0
+2026-11-21T15:53:37Z L3_L036: nothing left for a resume pass
+{"processed": 1771, "decided": 1771, "status": {"UNSAT": 1771}, "complete": true, "m": 1771, "hits": [], "hit_files": [], "cpu_h": 0.499, "statement": {"field_class": "every field", "covers_char": {"3": true, "5": true, "7": true}}, "path": "L3_L036/summary_20261121T155337Z.json"}
+2026-11-21T15:53:37Z L3_L036 summary written
+2026-11-21T15:53:37Z start L3_L037: L037 3 137 64 1000 - 71 20
+2026-11-21T15:53:58Z L3_L037 pass 1 rc=0
+2026-11-21T15:53:58Z L3_L037: nothing left for a resume pass
+{"processed": 901, "decided": 901, "status": {"UNSAT": 901}, "complete": true, "m": 901, "hits": [], "hit_files": [], "cpu_h": 0.256, "statement": {"field_class": "every field", "covers_char": {"3": true, "5": true, "7": true}}, "path": "L3_L037/summary_20261121T155358Z.json"}
+2026-11-21T15:53:58Z L3_L037 summary written
+2026-11-21T15:53:58Z start L3_L038: L038 3 137 64 1000 - 71 20
+2026-11-21T15:54:39Z L3_L038 pass 1 rc=0
+2026-11-21T15:54:39Z L3_L038: nothing left for a resume pass
+{"processed": 1771, "decided": 1771, "status": {"UNSAT": 1771}, "complete": true, "m": 1771, "hits": [], "hit_files": [], "cpu_h": 0.504, "statement": {"field_class": "every field", "covers_char": {"3": true, "5": true, "7": true}}, "path": "L3_L038/summary_20261121T155439Z.json"}
+2026-11-21T15:54:39Z L3_L038 summary written
+2026-11-21T15:54:39Z start L3_L039: L039 3 137 64 1000 - 71 20
+2026-11-21T15:55:20Z L3_L039 pass 1 rc=0
+2026-11-21T15:55:20Z L3_L039: nothing left for a resume pass
+{"processed": 1771, "decided": 1771, "status": {"UNSAT": 1771}, "complete": true, "m": 1771, "hits": [], "hit_files": [], "cpu_h": 0.498, "statement": {"field_class": "every field", "covers_char": {"3": true, "5": true, "7": true}}, "path": "L3_L039/summary_20261121T155520Z.json"}
+2026-11-21T15:55:20Z L3_L039 summary written
+2026-11-21T15:55:21Z start L3_L040: L040 3 137 64 1000 - 71 20
+2026-11-21T15:56:02Z L3_L040 pass 1 rc=0
+2026-11-21T15:56:02Z L3_L040: nothing left for a resume pass
+{"processed": 1771, "decided": 1771, "status": {"UNSAT": 1771}, "complete": true, "m": 1771, "hits": [], "hit_files": [], "cpu_h": 0.493, "statement": {"field_class": "every field", "covers_char": {"3": true, "5": true, "7": true}}, "path": "L3_L040/summary_20261121T155602Z.json"}
+2026-11-21T15:56:02Z L3_L040 summary written
+2026-11-21T15:56:02Z start L3_L041: L041 3 137 64 1000 - 71 20
+2026-11-21T15:56:43Z L3_L041 pass 1 rc=0
+2026-11-21T15:56:43Z L3_L041: nothing left for a resume pass
+{"processed": 1771, "decided": 1771, "status": {"UNSAT": 1771}, "complete": true, "m": 1771, "hits": [], "hit_files": [], "cpu_h": 0.5, "statement": {"field_class": "every field", "covers_char": {"3": true, "5": true, "7": true}}, "path": "L3_L041/summary_20261121T155643Z.json"}
+2026-11-21T15:56:43Z L3_L041 summary written
+2026-11-21T15:56:43Z start L3_L042: L042 3 137 64 1000 - 71 20
+2026-11-21T15:57:24Z L3_L042 pass 1 rc=0
+2026-11-21T15:57:24Z L3_L042: nothing left for a resume pass
+{"processed": 1771, "decided": 1771, "status": {"UNSAT": 1771}, "complete": true, "m": 1771, "hits": [], "hit_files": [], "cpu_h": 0.503, "statement": {"field_class": "every field", "covers_char": {"3": true, "5": true, "7": true}}, "path": "L3_L042/summary_20261121T155725Z.json"}
+2026-11-21T15:57:25Z L3_L042 summary written
+2026-11-21T15:57:25Z start L3_L043: L043 3 137 64 1000 - 71 20
+2026-11-21T15:58:06Z L3_L043 pass 1 rc=0
+2026-11-21T15:58:06Z L3_L043: nothing left for a resume pass
+{"processed": 1771, "decided": 1771, "status": {"UNSAT": 1771}, "complete": true, "m": 1771, "hits": [], "hit_files": [], "cpu_h": 0.501, "statement": {"field_class": "every field", "covers_char": {"3": true, "5": true, "7": true}}, "path": "L3_L043/summary_20261121T155806Z.json"}
+2026-11-21T15:58:06Z L3_L043 summary written
+2026-11-21T15:58:06Z start L3_L044: L044 3 137 64 1000 - 71 20
+2026-11-21T15:58:47Z L3_L044 pass 1 rc=0
+2026-11-21T15:58:47Z L3_L044: nothing left for a resume pass
+{"processed": 1771, "decided": 1771, "status": {"UNSAT": 1771}, "complete": true, "m": 1771, "hits": [], "hit_files": [], "cpu_h": 0.502, "statement": {"field_class": "every field", "covers_char": {"3": true, "5": true, "7": true}}, "path": "L3_L044/summary_20261121T155847Z.json"}
+2026-11-21T15:58:47Z L3_L044 summary written
+2026-11-21T15:58:47Z start L3_L045: L045 3 137 64 1000 - 71 20
+2026-11-21T15:59:28Z L3_L045 pass 1 rc=0
+2026-11-21T15:59:28Z L3_L045: nothing left for a resume pass
+{"processed": 1771, "decided": 1771, "status": {"UNSAT": 1771}, "complete": true, "m": 1771, "hits": [], "hit_files": [], "cpu_h": 0.506, "statement": {"field_class": "every field", "covers_char": {"3": true, "5": true, "7": true}}, "path": "L3_L045/summary_20261121T155928Z.json"}
+2026-11-21T15:59:28Z L3_L045 summary written
+2026-11-21T15:59:28Z start L3_L046: L046 3 137 64 1000 - 71 20
+2026-11-21T16:00:10Z L3_L046 pass 1 rc=0
+2026-11-21T16:00:10Z L3_L046: nothing left for a resume pass
+{"processed": 1771, "decided": 1771, "status": {"UNSAT": 1771}, "complete": true, "m": 1771, "hits": [], "hit_files": [], "cpu_h": 0.504, "statement": {"field_class": "every field", "covers_char": {"3": true, "5": true, "7": true}}, "path": "L3_L046/summary_20261121T160010Z.json"}
+2026-11-21T16:00:10Z L3_L046 summary written
+2026-11-21T16:00:10Z start L3_L047: L047 3 137 64 1000 - 71 20
+2026-11-21T16:00:51Z L3_L047 pass 1 rc=0
+2026-11-21T16:00:51Z L3_L047: nothing left for a resume pass
+{"processed": 1771, "decided": 1771, "status": {"UNSAT": 1771}, "complete": true, "m": 1771, "hits": [], "hit_files": [], "cpu_h": 0.506, "statement": {"field_class": "every field", "covers_char": {"3": true, "5": true, "7": true}}, "path": "L3_L047/summary_20261121T160051Z.json"}
+2026-11-21T16:00:51Z L3_L047 summary written
+2026-11-21T16:00:51Z start L3_L048: L048 3 137 64 1000 - 71 20
+2026-11-21T16:01:12Z L3_L048 pass 1 rc=0
+2026-11-21T16:01:12Z L3_L048: nothing left for a resume pass
+{"processed": 901, "decided": 901, "status": {"UNSAT": 901}, "complete": true, "m": 901, "hits": [], "hit_files": [], "cpu_h": 0.255, "statement": {"field_class": "every field", "covers_char": {"3": true, "5": true, "7": true}}, "path": "L3_L048/summary_20261121T160112Z.json"}
+2026-11-21T16:01:12Z L3_L048 summary written
+2026-11-21T16:01:12Z start L3_L049: L049 3 137 64 1000 - 71 20
+2026-11-21T16:01:34Z L3_L049 pass 1 rc=0
+2026-11-21T16:01:34Z L3_L049: nothing left for a resume pass
+{"processed": 901, "decided": 901, "status": {"UNSAT": 901}, "complete": true, "m": 901, "hits": [], "hit_files": [], "cpu_h": 0.258, "statement": {"field_class": "every field", "covers_char": {"3": true, "5": true, "7": true}}, "path": "L3_L049/summary_20261121T160134Z.json"}
+2026-11-21T16:01:34Z L3_L049 summary written
+2026-11-21T16:01:34Z start L3_L050: L050 3 137 64 1000 - 71 20
+2026-11-21T16:02:15Z L3_L050 pass 1 rc=0
+2026-11-21T16:02:15Z L3_L050: nothing left for a resume pass
+{"processed": 1771, "decided": 1771, "status": {"UNSAT": 1771}, "complete": true, "m": 1771, "hits": [], "hit_files": [], "cpu_h": 0.51, "statement": {"field_class": "every field", "covers_char": {"3": true, "5": true, "7": true}}, "path": "L3_L050/summary_20261121T160215Z.json"}
+2026-11-21T16:02:15Z L3_L050 summary written
+2026-11-21T16:02:15Z start L3_L051: L051 3 137 64 1000 - 71 20
+2026-11-21T16:02:56Z L3_L051 pass 1 rc=0
+2026-11-21T16:02:56Z L3_L051: nothing left for a resume pass
+{"processed": 1771, "decided": 1771, "status": {"UNSAT": 1771}, "complete": true, "m": 1771, "hits": [], "hit_files": [], "cpu_h": 0.506, "statement": {"field_class": "every field", "covers_char": {"3": true, "5": true, "7": true}}, "path": "L3_L051/summary_20261121T160256Z.json"}
+2026-11-21T16:02:56Z L3_L051 summary written
+2026-11-21T16:02:56Z start L3_L052: L052 3 137 64 1000 - 71 20
+2026-11-21T16:03:38Z L3_L052 pass 1 rc=0
+2026-11-21T16:03:38Z L3_L052: nothing left for a resume pass
+{"processed": 1771, "decided": 1771, "status": {"UNSAT": 1771}, "complete": true, "m": 1771, "hits": [], "hit_files": [], "cpu_h": 0.509, "statement": {"field_class": "every field", "covers_char": {"3": true, "5": true, "7": true}}, "path": "L3_L052/summary_20261121T160338Z.json"}
+2026-11-21T16:03:38Z L3_L052 summary written
+2026-11-21T16:03:38Z start L3_L053: L053 3 137 64 1000 - 71 20
+2026-11-21T16:04:19Z L3_L053 pass 1 rc=0
+2026-11-21T16:04:19Z L3_L053: nothing left for a resume pass
+{"processed": 1771, "decided": 1771, "status": {"UNSAT": 1771}, "complete": true, "m": 1771, "hits": [], "hit_files": [], "cpu_h": 0.512, "statement": {"field_class": "every field", "covers_char": {"3": true, "5": true, "7": true}}, "path": "L3_L053/summary_20261121T160419Z.json"}
+2026-11-21T16:04:19Z L3_L053 summary written
+2026-11-21T16:04:19Z start L3_L054: L054 3 137 64 1000 - 71 20
+2026-11-21T16:05:00Z L3_L054 pass 1 rc=0
+2026-11-21T16:05:00Z L3_L054: nothing left for a resume pass
+{"processed": 1771, "decided": 1771, "status": {"UNSAT": 1771}, "complete": true, "m": 1771, "hits": [], "hit_files": [], "cpu_h": 0.507, "statement": {"field_class": "every field", "covers_char": {"3": true, "5": true, "7": true}}, "path": "L3_L054/summary_20261121T160500Z.json"}
+2026-11-21T16:05:00Z L3_L054 summary written
+2026-11-21T16:05:00Z start L3_L055: L055 3 137 64 1000 - 71 20
+2026-11-21T16:05:42Z L3_L055 pass 1 rc=0
+2026-11-21T16:05:42Z L3_L055: nothing left for a resume pass
+{"processed": 1771, "decided": 1771, "status": {"UNSAT": 1771}, "complete": true, "m": 1771, "hits": [], "hit_files": [], "cpu_h": 0.51, "statement": {"field_class": "every field", "covers_char": {"3": true, "5": true, "7": true}}, "path": "L3_L055/summary_20261121T160542Z.json"}
+2026-11-21T16:05:42Z L3_L055 summary written
+2026-11-21T16:05:42Z start L3_L056: L056 3 137 64 1000 - 71 20
+2026-11-21T16:06:23Z L3_L056 pass 1 rc=0
+2026-11-21T16:06:23Z L3_L056: nothing left for a resume pass
+{"processed": 1771, "decided": 1771, "status": {"UNSAT": 1771}, "complete": true, "m": 1771, "hits": [], "hit_files": [], "cpu_h": 0.519, "statement": {"field_class": "every field", "covers_char": {"3": true, "5": true, "7": true}}, "path": "L3_L056/summary_20261121T160623Z.json"}
+2026-11-21T16:06:23Z L3_L056 summary written
+2026-11-21T16:06:23Z start L3_L057: L057 3 137 64 1000 - 71 20
+2026-11-21T16:07:04Z L3_L057 pass 1 rc=0
+2026-11-21T16:07:05Z L3_L057: nothing left for a resume pass
+{"processed": 1771, "decided": 1771, "status": {"UNSAT": 1771}, "complete": true, "m": 1771, "hits": [], "hit_files": [], "cpu_h": 0.514, "statement": {"field_class": "every field", "covers_char": {"3": true, "5": true, "7": true}}, "path": "L3_L057/summary_20261121T160705Z.json"}
+2026-11-21T16:07:05Z L3_L057 summary written
+2026-11-21T16:07:05Z start L3_L058: L058 3 137 64 1000 - 71 20
+2026-11-21T16:07:46Z L3_L058 pass 1 rc=0
+2026-11-21T16:07:46Z L3_L058: nothing left for a resume pass
+{"processed": 1771, "decided": 1771, "status": {"UNSAT": 1771}, "complete": true, "m": 1771, "hits": [], "hit_files": [], "cpu_h": 0.51, "statement": {"field_class": "every field", "covers_char": {"3": true, "5": true, "7": true}}, "path": "L3_L058/summary_20261121T160746Z.json"}
+2026-11-21T16:07:46Z L3_L058 summary written
+2026-11-21T16:07:46Z start L3_L059: L059 3 137 64 1000 - 71 20
+2026-11-21T16:08:27Z L3_L059 pass 1 rc=0
+2026-11-21T16:08:27Z L3_L059: nothing left for a resume pass
+{"processed": 1771, "decided": 1771, "status": {"UNSAT": 1771}, "complete": true, "m": 1771, "hits": [], "hit_files": [], "cpu_h": 0.518, "statement": {"field_class": "every field", "covers_char": {"3": true, "5": true, "7": true}}, "path": "L3_L059/summary_20261121T160827Z.json"}
+2026-11-21T16:08:27Z L3_L059 summary written
+2026-11-21T16:08:27Z start L3_L060: L060 3 137 64 1000 - 71 20
+2026-11-21T16:09:08Z L3_L060 pass 1 rc=0
+2026-11-21T16:09:09Z L3_L060: nothing left for a resume pass
+{"processed": 1771, "decided": 1771, "status": {"UNSAT": 1771}, "complete": true, "m": 1771, "hits": [], "hit_files": [], "cpu_h": 0.51, "statement": {"field_class": "every field", "covers_char": {"3": true, "5": true, "7": true}}, "path": "L3_L060/summary_20261121T160909Z.json"}
+2026-11-21T16:09:09Z L3_L060 summary written
+2026-11-21T16:09:09Z start L3_L061: L061 3 137 64 1000 - 71 20
+2026-11-21T16:09:50Z L3_L061 pass 1 rc=0
+2026-11-21T16:09:50Z L3_L061: nothing left for a resume pass
+{"processed": 1771, "decided": 1771, "status": {"UNSAT": 1771}, "complete": true, "m": 1771, "hits": [], "hit_files": [], "cpu_h": 0.511, "statement": {"field_class": "every field", "covers_char": {"3": true, "5": true, "7": true}}, "path": "L3_L061/summary_20261121T160950Z.json"}
+2026-11-21T16:09:50Z L3_L061 summary written
+2026-11-21T16:09:50Z start L3_L062: L062 3 137 64 1000 - 71 20
+2026-11-21T16:10:31Z L3_L062 pass 1 rc=0
+2026-11-21T16:10:31Z L3_L062: nothing left for a resume pass
+{"processed": 1771, "decided": 1771, "status": {"UNSAT": 1771}, "complete": true, "m": 1771, "hits": [], "hit_files": [], "cpu_h": 0.509, "statement": {"field_class": "every field", "covers_char": {"3": true, "5": true, "7": true}}, "path": "L3_L062/summary_20261121T161031Z.json"}
+2026-11-21T16:10:31Z L3_L062 summary written
+2026-11-21T16:10:31Z start L3_L063: L063 3 137 64 1000 - 71 20
+2026-11-21T16:11:13Z L3_L063 pass 1 rc=0
+2026-11-21T16:11:13Z L3_L063: nothing left for a resume pass
+{"processed": 1771, "decided": 1771, "status": {"UNSAT": 1771}, "complete": true, "m": 1771, "hits": [], "hit_files": [], "cpu_h": 0.507, "statement": {"field_class": "every field", "covers_char": {"3": true, "5": true, "7": true}}, "path": "L3_L063/summary_20261121T161113Z.json"}
+2026-11-21T16:11:13Z L3_L063 summary written
+2026-11-21T16:11:13Z start L3_L064: L064 3 137 64 1000 - 71 20
+2026-11-21T16:11:54Z L3_L064 pass 1 rc=0
+2026-11-21T16:11:54Z L3_L064: nothing left for a resume pass
+{"processed": 1771, "decided": 1771, "status": {"UNSAT": 1771}, "complete": true, "m": 1771, "hits": [], "hit_files": [], "cpu_h": 0.512, "statement": {"field_class": "every field", "covers_char": {"3": true, "5": true, "7": true}}, "path": "L3_L064/summary_20261121T161154Z.json"}
+2026-11-21T16:11:54Z L3_L064 summary written
+2026-11-21T16:11:54Z start L3_L065: L065 3 137 64 1000 - 71 20
+2026-11-21T16:12:35Z L3_L065 pass 1 rc=0
+2026-11-21T16:12:35Z L3_L065: nothing left for a resume pass
+{"processed": 1771, "decided": 1771, "status": {"UNSAT": 1771}, "complete": true, "m": 1771, "hits": [], "hit_files": [], "cpu_h": 0.507, "statement": {"field_class": "every field", "covers_char": {"3": true, "5": true, "7": true}}, "path": "L3_L065/summary_20261121T161235Z.json"}
+2026-11-21T16:12:35Z L3_L065 summary written
+2026-11-21T16:12:35Z start L3_L066: L066 3 137 64 1000 - 71 20
+2026-11-21T16:13:17Z L3_L066 pass 1 rc=0
+2026-11-21T16:13:17Z L3_L066: nothing left for a resume pass
+{"processed": 1771, "decided": 1771, "status": {"UNSAT": 1771}, "complete": true, "m": 1771, "hits": [], "hit_files": [], "cpu_h": 0.506, "statement": {"field_class": "every field", "covers_char": {"3": true, "5": true, "7": true}}, "path": "L3_L066/summary_20261121T161317Z.json"}
+2026-11-21T16:13:17Z L3_L066 summary written
+2026-11-21T16:13:17Z start L3_L067: L067 3 137 64 1000 - 71 20
+2026-11-21T16:13:58Z L3_L067 pass 1 rc=0
+2026-11-21T16:13:58Z L3_L067: nothing left for a resume pass
+{"processed": 1771, "decided": 1771, "status": {"UNSAT": 1771}, "complete": true, "m": 1771, "hits": [], "hit_files": [], "cpu_h": 0.51, "statement": {"field_class": "every field", "covers_char": {"3": true, "5": true, "7": true}}, "path": "L3_L067/summary_20261121T161358Z.json"}
+2026-11-21T16:13:58Z L3_L067 summary written
+2026-11-21T16:13:58Z start L3_L068: L068 3 137 64 1000 - 71 20
+2026-11-21T16:14:39Z L3_L068 pass 1 rc=0
+2026-11-21T16:14:39Z L3_L068: nothing left for a resume pass
+{"processed": 1771, "decided": 1771, "status": {"UNSAT": 1771}, "complete": true, "m": 1771, "hits": [], "hit_files": [], "cpu_h": 0.509, "statement": {"field_class": "every field", "covers_char": {"3": true, "5": true, "7": true}}, "path": "L3_L068/summary_20261121T161439Z.json"}
+2026-11-21T16:14:39Z L3_L068 summary written
+2026-11-21T16:14:39Z start L3_L069: L069 3 137 64 1000 - 71 20
+2026-11-21T16:15:21Z L3_L069 pass 1 rc=0
+2026-11-21T16:15:21Z L3_L069: nothing left for a resume pass
+{"processed": 1771, "decided": 1771, "status": {"UNSAT": 1771}, "complete": true, "m": 1771, "hits": [], "hit_files": [], "cpu_h": 0.508, "statement": {"field_class": "every field", "covers_char": {"3": true, "5": true, "7": true}}, "path": "L3_L069/summary_20261121T161521Z.json"}
+2026-11-21T16:15:21Z L3_L069 summary written
+2026-11-21T16:15:21Z start L3_L070: L070 3 137 64 1000 - 71 20
+2026-11-21T16:16:02Z L3_L070 pass 1 rc=0
+2026-11-21T16:16:02Z L3_L070: nothing left for a resume pass
+{"processed": 1771, "decided": 1771, "status": {"UNSAT": 1771}, "complete": true, "m": 1771, "hits": [], "hit_files": [], "cpu_h": 0.514, "statement": {"field_class": "every field", "covers_char": {"3": true, "5": true, "7": true}}, "path": "L3_L070/summary_20261121T161602Z.json"}
+2026-11-21T16:16:02Z L3_L070 summary written
+2026-11-21T16:16:02Z start L3_L071: L071 3 137 64 1000 - 71 20
+2026-11-21T16:16:43Z L3_L071 pass 1 rc=0
+2026-11-21T16:16:43Z L3_L071: nothing left for a resume pass
+{"processed": 1771, "decided": 1771, "status": {"UNSAT": 1771}, "complete": true, "m": 1771, "hits": [], "hit_files": [], "cpu_h": 0.505, "statement": {"field_class": "every field", "covers_char": {"3": true, "5": true, "7": true}}, "path": "L3_L071/summary_20261121T161644Z.json"}
+2026-11-21T16:16:44Z L3_L071 summary written
+2026-11-21T16:16:44Z start L3_L072: L072 3 137 64 1000 - 71 20
+2026-11-21T16:17:25Z L3_L072 pass 1 rc=0
+2026-11-21T16:17:25Z L3_L072: nothing left for a resume pass
+{"processed": 1771, "decided": 1771, "status": {"UNSAT": 1771}, "complete": true, "m": 1771, "hits": [], "hit_files": [], "cpu_h": 0.509, "statement": {"field_class": "every field", "covers_char": {"3": true, "5": true, "7": true}}, "path": "L3_L072/summary_20261121T161725Z.json"}
+2026-11-21T16:17:25Z L3_L072 summary written
+2026-11-21T16:17:25Z start L3_L073: L073 3 137 64 1000 - 71 20
+2026-11-21T16:18:06Z L3_L073 pass 1 rc=0
+2026-11-21T16:18:06Z L3_L073: nothing left for a resume pass
+{"processed": 1771, "decided": 1771, "status": {"UNSAT": 1771}, "complete": true, "m": 1771, "hits": [], "hit_files": [], "cpu_h": 0.505, "statement": {"field_class": "every field", "covers_char": {"3": true, "5": true, "7": true}}, "path": "L3_L073/summary_20261121T161806Z.json"}
+2026-11-21T16:18:06Z L3_L073 summary written
+2026-11-21T16:18:06Z start L3_L074: L074 3 137 64 1000 - 71 20
+2026-11-21T16:18:47Z L3_L074 pass 1 rc=0
+2026-11-21T16:18:48Z L3_L074: nothing left for a resume pass
+{"processed": 1771, "decided": 1771, "status": {"UNSAT": 1771}, "complete": true, "m": 1771, "hits": [], "hit_files": [], "cpu_h": 0.507, "statement": {"field_class": "every field", "covers_char": {"3": true, "5": true, "7": true}}, "path": "L3_L074/summary_20261121T161848Z.json"}
+2026-11-21T16:18:48Z L3_L074 summary written
+2026-11-21T16:18:48Z start L3_L075: L075 3 137 64 1000 - 71 20
+2026-11-21T16:19:29Z L3_L075 pass 1 rc=0
+2026-11-21T16:19:29Z L3_L075: nothing left for a resume pass
+{"processed": 1771, "decided": 1771, "status": {"UNSAT": 1771}, "complete": true, "m": 1771, "hits": [], "hit_files": [], "cpu_h": 0.515, "statement": {"field_class": "every field", "covers_char": {"3": true, "5": true, "7": true}}, "path": "L3_L075/summary_20261121T161929Z.json"}
+2026-11-21T16:19:29Z L3_L075 summary written
+2026-11-21T16:19:29Z start L3_L076: L076 3 137 64 1000 - 71 20
+2026-11-21T16:20:10Z L3_L076 pass 1 rc=0
+2026-11-21T16:20:10Z L3_L076: nothing left for a resume pass
+{"processed": 1771, "decided": 1771, "status": {"UNSAT": 1771}, "complete": true, "m": 1771, "hits": [], "hit_files": [], "cpu_h": 0.508, "statement": {"field_class": "every field", "covers_char": {"3": true, "5": true, "7": true}}, "path": "L3_L076/summary_20261121T162010Z.json"}
+2026-11-21T16:20:10Z L3_L076 summary written
+2026-11-21T16:20:10Z start L3_L077: L077 3 137 64 1000 - 71 20
+2026-11-21T16:20:52Z L3_L077 pass 1 rc=0
+2026-11-21T16:20:52Z L3_L077: nothing left for a resume pass
+{"processed": 1771, "decided": 1771, "status": {"UNSAT": 1771}, "complete": true, "m": 1771, "hits": [], "hit_files": [], "cpu_h": 0.53, "statement": {"field_class": "every field", "covers_char": {"3": true, "5": true, "7": true}}, "path": "L3_L077/summary_20261121T162052Z.json"}
+2026-11-21T16:20:52Z L3_L077 summary written
+2026-11-21T16:20:52Z start L3_L078: L078 3 137 64 1000 - 71 20
+2026-11-21T16:21:33Z L3_L078 pass 1 rc=0
+2026-11-21T16:21:33Z L3_L078: nothing left for a resume pass
+{"processed": 1771, "decided": 1771, "status": {"UNSAT": 1771}, "complete": true, "m": 1771, "hits": [], "hit_files": [], "cpu_h": 0.514, "statement": {"field_class": "every field", "covers_char": {"3": true, "5": true, "7": true}}, "path": "L3_L078/summary_20261121T162133Z.json"}
+2026-11-21T16:21:33Z L3_L078 summary written
+2026-11-21T16:21:33Z start L3_L079: L079 3 137 64 1000 - 71 20
+2026-11-21T16:22:14Z L3_L079 pass 1 rc=0
+2026-11-21T16:22:14Z L3_L079: nothing left for a resume pass
+{"processed": 1771, "decided": 1771, "status": {"UNSAT": 1771}, "complete": true, "m": 1771, "hits": [], "hit_files": [], "cpu_h": 0.514, "statement": {"field_class": "every field", "covers_char": {"3": true, "5": true, "7": true}}, "path": "L3_L079/summary_20261121T162214Z.json"}
+2026-11-21T16:22:14Z L3_L079 summary written
+2026-11-21T16:22:14Z start L3_L080: L080 3 137 64 1000 - 71 20
+2026-11-21T16:22:56Z L3_L080 pass 1 rc=0
+2026-11-21T16:22:56Z L3_L080: nothing left for a resume pass
+{"processed": 1771, "decided": 1771, "status": {"UNSAT": 1771}, "complete": true, "m": 1771, "hits": [], "hit_files": [], "cpu_h": 0.514, "statement": {"field_class": "every field", "covers_char": {"3": true, "5": true, "7": true}}, "path": "L3_L080/summary_20261121T162256Z.json"}
+2026-11-21T16:22:56Z L3_L080 summary written
+2026-11-21T16:22:56Z start L3_L081: L081 3 137 64 1000 - 71 20
+2026-11-21T16:23:37Z L3_L081 pass 1 rc=0
+2026-11-21T16:23:37Z L3_L081: nothing left for a resume pass
+{"processed": 1771, "decided": 1771, "status": {"UNSAT": 1771}, "complete": true, "m": 1771, "hits": [], "hit_files": [], "cpu_h": 0.514, "statement": {"field_class": "every field", "covers_char": {"3": true, "5": true, "7": true}}, "path": "L3_L081/summary_20261121T162337Z.json"}
+2026-11-21T16:23:37Z L3_L081 summary written
+2026-11-21T16:23:37Z start L3_L082: L082 3 137 64 1000 - 71 20
+2026-11-21T16:24:18Z L3_L082 pass 1 rc=0
+2026-11-21T16:24:18Z L3_L082: nothing left for a resume pass
+{"processed": 1771, "decided": 1771, "status": {"UNSAT": 1771}, "complete": true, "m": 1771, "hits": [], "hit_files": [], "cpu_h": 0.523, "statement": {"field_class": "every field", "covers_char": {"3": true, "5": true, "7": true}}, "path": "L3_L082/summary_20261121T162418Z.json"}
+2026-11-21T16:24:18Z L3_L082 summary written
+2026-11-21T16:24:19Z start L3_L083: L083 3 137 64 1000 - 71 20
+2026-11-21T16:25:00Z L3_L083 pass 1 rc=0
+2026-11-21T16:25:00Z L3_L083: nothing left for a resume pass
+{"processed": 1771, "decided": 1771, "status": {"UNSAT": 1771}, "complete": true, "m": 1771, "hits": [], "hit_files": [], "cpu_h": 0.512, "statement": {"field_class": "every field", "covers_char": {"3": true, "5": true, "7": true}}, "path": "L3_L083/summary_20261121T162500Z.json"}
+2026-11-21T16:25:00Z L3_L083 summary written
+2026-11-21T16:25:00Z start L3_L084: L084 3 137 64 1000 - 71 20
+2026-11-21T16:25:41Z L3_L084 pass 1 rc=0
+2026-11-21T16:25:41Z L3_L084: nothing left for a resume pass
+{"processed": 1771, "decided": 1771, "status": {"UNSAT": 1771}, "complete": true, "m": 1771, "hits": [], "hit_files": [], "cpu_h": 0.52, "statement": {"field_class": "every field", "covers_char": {"3": true, "5": true, "7": true}}, "path": "L3_L084/summary_20261121T162541Z.json"}
+2026-11-21T16:25:41Z L3_L084 summary written
+2026-11-21T16:25:41Z start L3_L085: L085 3 137 64 1000 - 71 20
+2026-11-21T16:26:22Z L3_L085 pass 1 rc=0
+2026-11-21T16:26:23Z L3_L085: nothing left for a resume pass
+{"processed": 1771, "decided": 1771, "status": {"UNSAT": 1771}, "complete": true, "m": 1771, "hits": [], "hit_files": [], "cpu_h": 0.513, "statement": {"field_class": "every field", "covers_char": {"3": true, "5": true, "7": true}}, "path": "L3_L085/summary_20261121T162623Z.json"}
+2026-11-21T16:26:23Z L3_L085 summary written
+2026-11-21T16:26:23Z start L3_L086: L086 3 137 64 1000 - 71 20
+2026-11-21T16:27:04Z L3_L086 pass 1 rc=0
+2026-11-21T16:27:04Z L3_L086: nothing left for a resume pass
+{"processed": 1771, "decided": 1771, "status": {"UNSAT": 1771}, "complete": true, "m": 1771, "hits": [], "hit_files": [], "cpu_h": 0.534, "statement": {"field_class": "every field", "covers_char": {"3": true, "5": true, "7": true}}, "path": "L3_L086/summary_20261121T162704Z.json"}
+2026-11-21T16:27:04Z L3_L086 summary written
+2026-11-21T16:27:04Z start L3_L087: L087 3 137 64 1000 - 71 20
+2026-11-21T16:27:45Z L3_L087 pass 1 rc=0
+2026-11-21T16:27:45Z L3_L087: nothing left for a resume pass
+{"processed": 1771, "decided": 1771, "status": {"UNSAT": 1771}, "complete": true, "m": 1771, "hits": [], "hit_files": [], "cpu_h": 0.516, "statement": {"field_class": "every field", "covers_char": {"3": true, "5": true, "7": true}}, "path": "L3_L087/summary_20261121T162745Z.json"}
+2026-11-21T16:27:45Z L3_L087 summary written
+2026-11-21T16:27:45Z start L3_L088: L088 3 137 64 1000 - 71 20
+2026-11-21T16:28:27Z L3_L088 pass 1 rc=0
+2026-11-21T16:28:27Z L3_L088: nothing left for a resume pass
+{"processed": 1771, "decided": 1771, "status": {"UNSAT": 1771}, "complete": true, "m": 1771, "hits": [], "hit_files": [], "cpu_h": 0.511, "statement": {"field_class": "every field", "covers_char": {"3": true, "5": true, "7": true}}, "path": "L3_L088/summary_20261121T162827Z.json"}
+2026-11-21T16:28:27Z L3_L088 summary written
+2026-11-21T16:28:27Z start L3_L089: L089 3 137 64 1000 - 71 20
+2026-11-21T16:29:08Z L3_L089 pass 1 rc=0
+2026-11-21T16:29:08Z L3_L089: nothing left for a resume pass
+{"processed": 1771, "decided": 1771, "status": {"UNSAT": 1771}, "complete": true, "m": 1771, "hits": [], "hit_files": [], "cpu_h": 0.514, "statement": {"field_class": "every field", "covers_char": {"3": true, "5": true, "7": true}}, "path": "L3_L089/summary_20261121T162908Z.json"}
+2026-11-21T16:29:08Z L3_L089 summary written
+2026-11-21T16:29:08Z start L3_L090: L090 3 137 64 1000 - 71 20
+2026-11-21T16:29:49Z L3_L090 pass 1 rc=0
+2026-11-21T16:29:49Z L3_L090: nothing left for a resume pass
+{"processed": 1771, "decided": 1771, "status": {"UNSAT": 1771}, "complete": true, "m": 1771, "hits": [], "hit_files": [], "cpu_h": 0.517, "statement": {"field_class": "every field", "covers_char": {"3": true, "5": true, "7": true}}, "path": "L3_L090/summary_20261121T162950Z.json"}
+2026-11-21T16:29:50Z L3_L090 summary written
+2026-11-21T16:29:50Z start L3_L091: L091 3 137 64 1000 - 71 20
+2026-11-21T16:30:31Z L3_L091 pass 1 rc=0
+2026-11-21T16:30:31Z L3_L091: nothing left for a resume pass
+{"processed": 1771, "decided": 1771, "status": {"UNSAT": 1771}, "complete": true, "m": 1771, "hits": [], "hit_files": [], "cpu_h": 0.513, "statement": {"field_class": "every field", "covers_char": {"3": true, "5": true, "7": true}}, "path": "L3_L091/summary_20261121T163031Z.json"}
+2026-11-21T16:30:31Z L3_L091 summary written
+2026-11-21T16:30:31Z start L3_L092: L092 3 137 64 1000 - 71 20
+2026-11-21T16:31:12Z L3_L092 pass 1 rc=0
+2026-11-21T16:31:12Z L3_L092: nothing left for a resume pass
+{"processed": 1771, "decided": 1771, "status": {"UNSAT": 1771}, "complete": true, "m": 1771, "hits": [], "hit_files": [], "cpu_h": 0.534, "statement": {"field_class": "every field", "covers_char": {"3": true, "5": true, "7": true}}, "path": "L3_L092/summary_20261121T163112Z.json"}
+2026-11-21T16:31:12Z L3_L092 summary written
+2026-11-21T16:31:12Z start L3_L093: L093 3 137 64 1000 - 71 20
+2026-11-21T16:31:53Z L3_L093 pass 1 rc=0
+2026-11-21T16:31:54Z L3_L093: nothing left for a resume pass
+{"processed": 1771, "decided": 1771, "status": {"UNSAT": 1771}, "complete": true, "m": 1771, "hits": [], "hit_files": [], "cpu_h": 0.513, "statement": {"field_class": "every field", "covers_char": {"3": true, "5": true, "7": true}}, "path": "L3_L093/summary_20261121T163154Z.json"}
+2026-11-21T16:31:54Z L3_L093 summary written
+2026-11-21T16:31:54Z start L3_L094: L094 3 137 64 1000 - 71 20
+2026-11-21T16:32:35Z L3_L094 pass 1 rc=0
+2026-11-21T16:32:35Z L3_L094: nothing left for a resume pass
+{"processed": 1771, "decided": 1771, "status": {"UNSAT": 1771}, "complete": true, "m": 1771, "hits": [], "hit_files": [], "cpu_h": 0.521, "statement": {"field_class": "every field", "covers_char": {"3": true, "5": true, "7": true}}, "path": "L3_L094/summary_20261121T163235Z.json"}
+2026-11-21T16:32:35Z L3_L094 summary written
+2026-11-21T16:32:35Z start L3_L095: L095 3 137 64 1000 - 71 20
+2026-11-21T16:33:16Z L3_L095 pass 1 rc=0
+2026-11-21T16:33:16Z L3_L095: nothing left for a resume pass
+{"processed": 1771, "decided": 1771, "status": {"UNSAT": 1771}, "complete": true, "m": 1771, "hits": [], "hit_files": [], "cpu_h": 0.514, "statement": {"field_class": "every field", "covers_char": {"3": true, "5": true, "7": true}}, "path": "L3_L095/summary_20261121T163316Z.json"}
+2026-11-21T16:33:16Z L3_L095 summary written
+2026-11-21T16:33:16Z start L3_L096: L096 3 137 64 1000 - 71 20
+2026-11-21T16:33:58Z L3_L096 pass 1 rc=0
+2026-11-21T16:33:58Z L3_L096: nothing left for a resume pass
+{"processed": 1771, "decided": 1771, "status": {"UNSAT": 1771}, "complete": true, "m": 1771, "hits": [], "hit_files": [], "cpu_h": 0.512, "statement": {"field_class": "every field", "covers_char": {"3": true, "5": true, "7": true}}, "path": "L3_L096/summary_20261121T163358Z.json"}
+2026-11-21T16:33:58Z L3_L096 summary written
+2026-11-21T16:33:58Z start L3_L097: L097 3 137 64 1000 - 71 20
+2026-11-21T16:34:39Z L3_L097 pass 1 rc=0
+2026-11-21T16:34:39Z L3_L097: nothing left for a resume pass
+{"processed": 1771, "decided": 1771, "status": {"UNSAT": 1771}, "complete": true, "m": 1771, "hits": [], "hit_files": [], "cpu_h": 0.523, "statement": {"field_class": "every field", "covers_char": {"3": true, "5": true, "7": true}}, "path": "L3_L097/summary_20261121T163439Z.json"}
+2026-11-21T16:34:39Z L3_L097 summary written
+2026-11-21T16:34:39Z start L3_L098: L098 3 137 64 1000 - 71 20
+2026-11-21T16:35:20Z L3_L098 pass 1 rc=0
+2026-11-21T16:35:20Z L3_L098: nothing left for a resume pass
+{"processed": 1771, "decided": 1771, "status": {"UNSAT": 1771}, "complete": true, "m": 1771, "hits": [], "hit_files": [], "cpu_h": 0.508, "statement": {"field_class": "every field", "covers_char": {"3": true, "5": true, "7": true}}, "path": "L3_L098/summary_20261121T163521Z.json"}
+2026-11-21T16:35:21Z L3_L098 summary written
+2026-11-21T16:35:21Z start L3_L099: L099 3 137 64 1000 - 71 20
+2026-11-21T16:36:02Z L3_L099 pass 1 rc=0
+2026-11-21T16:36:02Z L3_L099: nothing left for a resume pass
+{"processed": 1771, "decided": 1771, "status": {"UNSAT": 1771}, "complete": true, "m": 1771, "hits": [], "hit_files": [], "cpu_h": 0.51, "statement": {"field_class": "every field", "covers_char": {"3": true, "5": true, "7": true}}, "path": "L3_L099/summary_20261121T163602Z.json"}
+2026-11-21T16:36:02Z L3_L099 summary written
+2026-11-21T16:36:02Z start L3_L100: L100 3 137 64 1000 - 71 20
+2026-11-21T16:36:43Z L3_L100 pass 1 rc=0
+2026-11-21T16:36:43Z L3_L100: nothing left for a resume pass
+{"processed": 1771, "decided": 1771, "status": {"UNSAT": 1771}, "complete": true, "m": 1771, "hits": [], "hit_files": [], "cpu_h": 0.509, "statement": {"field_class": "every field", "covers_char": {"3": true, "5": true, "7": true}}, "path": "L3_L100/summary_20261121T163643Z.json"}
+2026-11-21T16:36:43Z L3_L100 summary written
+2026-11-21T16:36:43Z start L3_L101: L101 3 137 64 1000 - 71 20
+2026-11-21T16:37:24Z L3_L101 pass 1 rc=0
+2026-11-21T16:37:25Z L3_L101: nothing left for a resume pass
+{"processed": 1771, "decided": 1771, "status": {"UNSAT": 1771}, "complete": true, "m": 1771, "hits": [], "hit_files": [], "cpu_h": 0.501, "statement": {"field_class": "every field", "covers_char": {"3": true, "5": true, "7": true}}, "path": "L3_L101/summary_20261121T163725Z.json"}
+2026-11-21T16:37:25Z L3_L101 summary written
+2026-11-21T16:37:25Z start L3_L102: L102 3 137 64 1000 - 71 20
+2026-11-21T16:38:06Z L3_L102 pass 1 rc=0
+2026-11-21T16:38:06Z L3_L102: nothing left for a resume pass
+{"processed": 1771, "decided": 1771, "status": {"UNSAT": 1771}, "complete": true, "m": 1771, "hits": [], "hit_files": [], "cpu_h": 0.506, "statement": {"field_class": "every field", "covers_char": {"3": true, "5": true, "7": true}}, "path": "L3_L102/summary_20261121T163806Z.json"}
+2026-11-21T16:38:06Z L3_L102 summary written
+2026-11-21T16:38:06Z start L3_L103: L103 3 137 64 1000 - 71 20
+2026-11-21T16:38:47Z L3_L103 pass 1 rc=0
+2026-11-21T16:38:47Z L3_L103: nothing left for a resume pass
+{"processed": 1771, "decided": 1771, "status": {"UNSAT": 1771}, "complete": true, "m": 1771, "hits": [], "hit_files": [], "cpu_h": 0.507, "statement": {"field_class": "every field", "covers_char": {"3": true, "5": true, "7": true}}, "path": "L3_L103/summary_20261121T163847Z.json"}
+2026-11-21T16:38:47Z L3_L103 summary written
+2026-11-21T16:38:47Z start L3_L104: L104 3 137 64 1000 - 71 20
+2026-11-21T16:39:28Z L3_L104 pass 1 rc=0
+2026-11-21T16:39:29Z L3_L104: nothing left for a resume pass
+{"processed": 1771, "decided": 1771, "status": {"UNSAT": 1771}, "complete": true, "m": 1771, "hits": [], "hit_files": [], "cpu_h": 0.508, "statement": {"field_class": "every field", "covers_char": {"3": true, "5": true, "7": true}}, "path": "L3_L104/summary_20261121T163929Z.json"}
+2026-11-21T16:39:29Z L3_L104 summary written
+2026-11-21T16:39:29Z start L3_L105: L105 3 137 64 1000 - 71 20
+2026-11-21T16:40:10Z L3_L105 pass 1 rc=0
+2026-11-21T16:40:10Z L3_L105: nothing left for a resume pass
+{"processed": 1771, "decided": 1771, "status": {"UNSAT": 1771}, "complete": true, "m": 1771, "hits": [], "hit_files": [], "cpu_h": 0.496, "statement": {"field_class": "every field", "covers_char": {"3": true, "5": true, "7": true}}, "path": "L3_L105/summary_20261121T164010Z.json"}
+2026-11-21T16:40:10Z L3_L105 summary written
+2026-11-21T16:40:10Z start L3_L106: L106 3 137 64 1000 - 71 20
+2026-11-21T16:40:51Z L3_L106 pass 1 rc=0
+2026-11-21T16:40:51Z L3_L106: nothing left for a resume pass
+{"processed": 1771, "decided": 1771, "status": {"UNSAT": 1771}, "complete": true, "m": 1771, "hits": [], "hit_files": [], "cpu_h": 0.51, "statement": {"field_class": "every field", "covers_char": {"3": true, "5": true, "7": true}}, "path": "L3_L106/summary_20261121T164051Z.json"}
+2026-11-21T16:40:51Z L3_L106 summary written
+2026-11-21T16:40:51Z start L3_L107: L107 3 137 64 1000 - 71 20
+2026-11-21T16:41:32Z L3_L107 pass 1 rc=0
+2026-11-21T16:41:33Z L3_L107: nothing left for a resume pass
+{"processed": 1771, "decided": 1771, "status": {"UNSAT": 1771}, "complete": true, "m": 1771, "hits": [], "hit_files": [], "cpu_h": 0.498, "statement": {"field_class": "every field", "covers_char": {"3": true, "5": true, "7": true}}, "path": "L3_L107/summary_20261121T164133Z.json"}
+2026-11-21T16:41:33Z L3_L107 summary written
+2026-11-21T16:41:33Z start L3_L108: L108 3 137 64 1000 - 71 20
+2026-11-21T16:42:14Z L3_L108 pass 1 rc=0
+2026-11-21T16:42:14Z L3_L108: nothing left for a resume pass
+{"processed": 1771, "decided": 1771, "status": {"UNSAT": 1771}, "complete": true, "m": 1771, "hits": [], "hit_files": [], "cpu_h": 0.503, "statement": {"field_class": "every field", "covers_char": {"3": true, "5": true, "7": true}}, "path": "L3_L108/summary_20261121T164214Z.json"}
+2026-11-21T16:42:14Z L3_L108 summary written
+2026-11-21T16:42:14Z start L3_L109: L109 3 137 64 1000 - 71 20
+2026-11-21T16:42:55Z L3_L109 pass 1 rc=0
+2026-11-21T16:42:55Z L3_L109: nothing left for a resume pass
+{"processed": 1771, "decided": 1771, "status": {"UNSAT": 1771}, "complete": true, "m": 1771, "hits": [], "hit_files": [], "cpu_h": 0.504, "statement": {"field_class": "every field", "covers_char": {"3": true, "5": true, "7": true}}, "path": "L3_L109/summary_20261121T164255Z.json"}
+2026-11-21T16:42:55Z L3_L109 summary written
+2026-11-21T16:42:55Z start L3_L110: L110 3 137 64 1000 - 71 20
+2026-11-21T16:43:36Z L3_L110 pass 1 rc=0
+2026-11-21T16:43:36Z L3_L110: nothing left for a resume pass
+{"processed": 1771, "decided": 1771, "status": {"UNSAT": 1771}, "complete": true, "m": 1771, "hits": [], "hit_files": [], "cpu_h": 0.503, "statement": {"field_class": "every field", "covers_char": {"3": true, "5": true, "7": true}}, "path": "L3_L110/summary_20261121T164337Z.json"}
+2026-11-21T16:43:37Z L3_L110 summary written
+2026-11-21T16:43:37Z start L3_L111: L111 3 137 64 1000 - 71 20
+2026-11-21T16:44:18Z L3_L111 pass 1 rc=0
+2026-11-21T16:44:18Z L3_L111: nothing left for a resume pass
+{"processed": 1771, "decided": 1771, "status": {"UNSAT": 1771}, "complete": true, "m": 1771, "hits": [], "hit_files": [], "cpu_h": 0.503, "statement": {"field_class": "every field", "covers_char": {"3": true, "5": true, "7": true}}, "path": "L3_L111/summary_20261121T164418Z.json"}
+2026-11-21T16:44:18Z L3_L111 summary written
+2026-11-21T16:44:18Z start L3_L112: L112 3 137 64 1000 - 71 20
+2026-11-21T16:44:59Z L3_L112 pass 1 rc=0
+2026-11-21T16:44:59Z L3_L112: nothing left for a resume pass
+{"processed": 1771, "decided": 1771, "status": {"UNSAT": 1771}, "complete": true, "m": 1771, "hits": [], "hit_files": [], "cpu_h": 0.491, "statement": {"field_class": "every field", "covers_char": {"3": true, "5": true, "7": true}}, "path": "L3_L112/summary_20261121T164459Z.json"}
+2026-11-21T16:44:59Z L3_L112 summary written
+2026-11-21T16:44:59Z start L3_L113: L113 3 137 64 1000 - 71 20
+2026-11-21T16:45:40Z L3_L113 pass 1 rc=0
+2026-11-21T16:45:40Z L3_L113: nothing left for a resume pass
+{"processed": 1771, "decided": 1771, "status": {"UNSAT": 1771}, "complete": true, "m": 1771, "hits": [], "hit_files": [], "cpu_h": 0.498, "statement": {"field_class": "every field", "covers_char": {"3": true, "5": true, "7": true}}, "path": "L3_L113/summary_20261121T164541Z.json"}
+2026-11-21T16:45:41Z L3_L113 summary written
+2026-11-21T16:45:41Z start L3_L114: L114 3 137 64 1000 - 71 20
+2026-11-21T16:46:22Z L3_L114 pass 1 rc=0
+2026-11-21T16:46:22Z L3_L114: nothing left for a resume pass
+{"processed": 1771, "decided": 1771, "status": {"UNSAT": 1771}, "complete": true, "m": 1771, "hits": [], "hit_files": [], "cpu_h": 0.495, "statement": {"field_class": "every field", "covers_char": {"3": true, "5": true, "7": true}}, "path": "L3_L114/summary_20261121T164622Z.json"}
+2026-11-21T16:46:22Z L3_L114 summary written
+2026-11-21T16:46:22Z start L3_L115: L115 3 137 64 1000 - 71 20
+2026-11-21T16:47:03Z L3_L115 pass 1 rc=0
+2026-11-21T16:47:03Z L3_L115: nothing left for a resume pass
+{"processed": 1771, "decided": 1771, "status": {"UNSAT": 1771}, "complete": true, "m": 1771, "hits": [], "hit_files": [], "cpu_h": 0.501, "statement": {"field_class": "every field", "covers_char": {"3": true, "5": true, "7": true}}, "path": "L3_L115/summary_20261121T164703Z.json"}
+2026-11-21T16:47:03Z L3_L115 summary written
+2026-11-21T16:47:03Z start L3_L116: L116 3 137 64 1000 - 71 20
+2026-11-21T16:47:44Z L3_L116 pass 1 rc=0
+2026-11-21T16:47:44Z L3_L116: nothing left for a resume pass
+{"processed": 1771, "decided": 1771, "status": {"UNSAT": 1771}, "complete": true, "m": 1771, "hits": [], "hit_files": [], "cpu_h": 0.498, "statement": {"field_class": "every field", "covers_char": {"3": true, "5": true, "7": true}}, "path": "L3_L116/summary_20261121T164744Z.json"}
+2026-11-21T16:47:44Z L3_L116 summary written
+2026-11-21T16:47:44Z start L3_L117: L117 3 137 64 1000 - 71 20
+2026-11-21T16:48:26Z L3_L117 pass 1 rc=0
+2026-11-21T16:48:26Z L3_L117: nothing left for a resume pass
+{"processed": 1771, "decided": 1771, "status": {"UNSAT": 1771}, "complete": true, "m": 1771, "hits": [], "hit_files": [], "cpu_h": 0.513, "statement": {"field_class": "every field", "covers_char": {"3": true, "5": true, "7": true}}, "path": "L3_L117/summary_20261121T164826Z.json"}
+2026-11-21T16:48:26Z L3_L117 summary written
+2026-11-21T16:48:26Z start L3_L118: L118 3 137 64 1000 - 71 20
+2026-11-21T16:49:07Z L3_L118 pass 1 rc=0
+2026-11-21T16:49:07Z L3_L118: nothing left for a resume pass
+{"processed": 1771, "decided": 1771, "status": {"UNSAT": 1771}, "complete": true, "m": 1771, "hits": [], "hit_files": [], "cpu_h": 0.504, "statement": {"field_class": "every field", "covers_char": {"3": true, "5": true, "7": true}}, "path": "L3_L118/summary_20261121T164907Z.json"}
+2026-11-21T16:49:07Z L3_L118 summary written
+2026-11-21T16:49:07Z start L3_L119: L119 3 137 64 1000 - 71 20
+2026-11-21T16:49:48Z L3_L119 pass 1 rc=0
+2026-11-21T16:49:48Z L3_L119: nothing left for a resume pass
+{"processed": 1771, "decided": 1771, "status": {"UNSAT": 1771}, "complete": true, "m": 1771, "hits": [], "hit_files": [], "cpu_h": 0.497, "statement": {"field_class": "every field", "covers_char": {"3": true, "5": true, "7": true}}, "path": "L3_L119/summary_20261121T164948Z.json"}
+2026-11-21T16:49:48Z L3_L119 summary written
+2026-11-21T16:49:48Z start L3_L120: L120 3 137 64 1000 - 71 20
+2026-11-21T16:50:30Z L3_L120 pass 1 rc=0
+2026-11-21T16:50:30Z L3_L120: nothing left for a resume pass
+{"processed": 1771, "decided": 1771, "status": {"UNSAT": 1771}, "complete": true, "m": 1771, "hits": [], "hit_files": [], "cpu_h": 0.501, "statement": {"field_class": "every field", "covers_char": {"3": true, "5": true, "7": true}}, "path": "L3_L120/summary_20261121T165030Z.json"}
+2026-11-21T16:50:30Z L3_L120 summary written
+2026-11-21T16:50:30Z start L3_L121: L121 3 137 64 1000 - 71 20
+2026-11-21T16:51:11Z L3_L121 pass 1 rc=0
+2026-11-21T16:51:11Z L3_L121: nothing left for a resume pass
+{"processed": 1771, "decided": 1771, "status": {"UNSAT": 1771}, "complete": true, "m": 1771, "hits": [], "hit_files": [], "cpu_h": 0.507, "statement": {"field_class": "every field", "covers_char": {"3": true, "5": true, "7": true}}, "path": "L3_L121/summary_20261121T165111Z.json"}
+2026-11-21T16:51:11Z L3_L121 summary written
+2026-11-21T16:51:11Z start L3_L122: L122 3 137 64 1000 - 71 20
+2026-11-21T16:51:52Z L3_L122 pass 1 rc=0
+2026-11-21T16:51:52Z L3_L122: nothing left for a resume pass
+{"processed": 1771, "decided": 1771, "status": {"UNSAT": 1771}, "complete": true, "m": 1771, "hits": [], "hit_files": [], "cpu_h": 0.5, "statement": {"field_class": "every field", "covers_char": {"3": true, "5": true, "7": true}}, "path": "L3_L122/summary_20261121T165152Z.json"}
+2026-11-21T16:51:52Z L3_L122 summary written
+2026-11-21T16:51:52Z start L3_L123: L123 3 137 64 1000 - 71 20
+2026-11-21T16:52:33Z L3_L123 pass 1 rc=0
+2026-11-21T16:52:34Z L3_L123: nothing left for a resume pass
+{"processed": 1771, "decided": 1771, "status": {"UNSAT": 1771}, "complete": true, "m": 1771, "hits": [], "hit_files": [], "cpu_h": 0.499, "statement": {"field_class": "every field", "covers_char": {"3": true, "5": true, "7": true}}, "path": "L3_L123/summary_20261121T165234Z.json"}
+2026-11-21T16:52:34Z L3_L123 summary written
+2026-11-21T16:52:34Z start L3_L124: L124 3 137 64 1000 - 71 20
+2026-11-21T16:53:15Z L3_L124 pass 1 rc=0
+2026-11-21T16:53:15Z L3_L124: nothing left for a resume pass
+{"processed": 1771, "decided": 1771, "status": {"UNSAT": 1771}, "complete": true, "m": 1771, "hits": [], "hit_files": [], "cpu_h": 0.502, "statement": {"field_class": "every field", "covers_char": {"3": true, "5": true, "7": true}}, "path": "L3_L124/summary_20261121T165315Z.json"}
+2026-11-21T16:53:15Z L3_L124 summary written
+2026-11-21T16:53:15Z start L3_L125: L125 3 137 64 1000 - 71 20
+2026-11-21T16:53:56Z L3_L125 pass 1 rc=0
+2026-11-21T16:53:56Z L3_L125: nothing left for a resume pass
+{"processed": 1771, "decided": 1771, "status": {"UNSAT": 1771}, "complete": true, "m": 1771, "hits": [], "hit_files": [], "cpu_h": 0.502, "statement": {"field_class": "every field", "covers_char": {"3": true, "5": true, "7": true}}, "path": "L3_L125/summary_20261121T165356Z.json"}
+2026-11-21T16:53:56Z L3_L125 summary written
+2026-11-21T16:53:56Z start L3_L126: L126 3 137 64 1000 - 71 20
+2026-11-21T16:54:38Z L3_L126 pass 1 rc=0
+2026-11-21T16:54:38Z L3_L126: nothing left for a resume pass
+{"processed": 1771, "decided": 1771, "status": {"UNSAT": 1771}, "complete": true, "m": 1771, "hits": [], "hit_files": [], "cpu_h": 0.497, "statement": {"field_class": "every field", "covers_char": {"3": true, "5": true, "7": true}}, "path": "L3_L126/summary_20261121T165438Z.json"}
+2026-11-21T16:54:38Z L3_L126 summary written
+2026-11-21T16:54:38Z start L3_L127: L127 3 137 64 1000 - 71 20
+2026-11-21T16:55:19Z L3_L127 pass 1 rc=0
+2026-11-21T16:55:19Z L3_L127: nothing left for a resume pass
+{"processed": 1771, "decided": 1771, "status": {"UNSAT": 1771}, "complete": true, "m": 1771, "hits": [], "hit_files": [], "cpu_h": 0.506, "statement": {"field_class": "every field", "covers_char": {"3": true, "5": true, "7": true}}, "path": "L3_L127/summary_20261121T165519Z.json"}
+2026-11-21T16:55:19Z L3_L127 summary written
+2026-11-21T16:55:19Z start L3_L128: L128 3 137 64 1000 - 71 20
+2026-11-21T16:56:00Z L3_L128 pass 1 rc=0
+2026-11-21T16:56:00Z L3_L128: nothing left for a resume pass
+{"processed": 1771, "decided": 1771, "status": {"UNSAT": 1771}, "complete": true, "m": 1771, "hits": [], "hit_files": [], "cpu_h": 0.521, "statement": {"field_class": "every field", "covers_char": {"3": true, "5": true, "7": true}}, "path": "L3_L128/summary_20261121T165600Z.json"}
+2026-11-21T16:56:00Z L3_L128 summary written
+2026-11-21T16:56:00Z start L3_L129: L129 3 137 64 1000 - 71 20
+2026-11-21T16:56:42Z L3_L129 pass 1 rc=0
+2026-11-21T16:56:42Z L3_L129: nothing left for a resume pass
+{"processed": 1771, "decided": 1771, "status": {"UNSAT": 1771}, "complete": true, "m": 1771, "hits": [], "hit_files": [], "cpu_h": 0.501, "statement": {"field_class": "every field", "covers_char": {"3": true, "5": true, "7": true}}, "path": "L3_L129/summary_20261121T165642Z.json"}
+2026-11-21T16:56:42Z L3_L129 summary written
+2026-11-21T16:56:42Z start L3_L130: L130 3 137 64 1000 - 71 20
+2026-11-21T16:57:23Z L3_L130 pass 1 rc=0
+2026-11-21T16:57:23Z L3_L130: nothing left for a resume pass
+{"processed": 1771, "decided": 1771, "status": {"UNSAT": 1771}, "complete": true, "m": 1771, "hits": [], "hit_files": [], "cpu_h": 0.5, "statement": {"field_class": "every field", "covers_char": {"3": true, "5": true, "7": true}}, "path": "L3_L130/summary_20261121T165723Z.json"}
+2026-11-21T16:57:23Z L3_L130 summary written
+2026-11-21T16:57:23Z start L3_L131: L131 3 137 64 1000 - 71 20
+2026-11-21T16:58:04Z L3_L131 pass 1 rc=0
+2026-11-21T16:58:04Z L3_L131: nothing left for a resume pass
+{"processed": 1771, "decided": 1771, "status": {"UNSAT": 1771}, "complete": true, "m": 1771, "hits": [], "hit_files": [], "cpu_h": 0.502, "statement": {"field_class": "every field", "covers_char": {"3": true, "5": true, "7": true}}, "path": "L3_L131/summary_20261121T165804Z.json"}
+2026-11-21T16:58:04Z L3_L131 summary written
+2026-11-21T16:58:04Z start L3_L132: L132 3 137 64 1000 - 71 20
+2026-11-21T16:58:46Z L3_L132 pass 1 rc=0
+2026-11-21T16:58:46Z L3_L132: nothing left for a resume pass
+{"processed": 1771, "decided": 1771, "status": {"UNSAT": 1771}, "complete": true, "m": 1771, "hits": [], "hit_files": [], "cpu_h": 0.501, "statement": {"field_class": "every field", "covers_char": {"3": true, "5": true, "7": true}}, "path": "L3_L132/summary_20261121T165846Z.json"}
+2026-11-21T16:58:46Z L3_L132 summary written
+2026-11-21T16:58:46Z start L3_L133: L133 3 137 64 1000 - 71 20
+2026-11-21T16:59:27Z L3_L133 pass 1 rc=0
+2026-11-21T16:59:27Z L3_L133: nothing left for a resume pass
+{"processed": 1771, "decided": 1771, "status": {"UNSAT": 1771}, "complete": true, "m": 1771, "hits": [], "hit_files": [], "cpu_h": 0.502, "statement": {"field_class": "every field", "covers_char": {"3": true, "5": true, "7": true}}, "path": "L3_L133/summary_20261121T165927Z.json"}
+2026-11-21T16:59:27Z L3_L133 summary written
+2026-11-21T16:59:27Z start L3_L134: L134 3 137 64 1000 - 71 20
+2026-11-21T17:00:08Z L3_L134 pass 1 rc=0
+2026-11-21T17:00:08Z L3_L134: nothing left for a resume pass
+{"processed": 1771, "decided": 1771, "status": {"UNSAT": 1771}, "complete": true, "m": 1771, "hits": [], "hit_files": [], "cpu_h": 0.506, "statement": {"field_class": "every field", "covers_char": {"3": true, "5": true, "7": true}}, "path": "L3_L134/summary_20261121T170008Z.json"}
+2026-11-21T17:00:08Z L3_L134 summary written
+2026-11-21T17:00:08Z start L3_L135: L135 3 137 64 1000 - 71 20
+2026-11-21T17:00:49Z L3_L135 pass 1 rc=0
+2026-11-21T17:00:50Z L3_L135: nothing left for a resume pass
+{"processed": 1771, "decided": 1771, "status": {"UNSAT": 1771}, "complete": true, "m": 1771, "hits": [], "hit_files": [], "cpu_h": 0.501, "statement": {"field_class": "every field", "covers_char": {"3": true, "5": true, "7": true}}, "path": "L3_L135/summary_20261121T170050Z.json"}
+2026-11-21T17:00:50Z L3_L135 summary written
+2026-11-21T17:00:50Z start L3_L136: L136 3 137 64 1000 - 71 20
+2026-11-21T17:01:31Z L3_L136 pass 1 rc=0
+2026-11-21T17:01:31Z L3_L136: nothing left for a resume pass
+{"processed": 1771, "decided": 1771, "status": {"UNSAT": 1771}, "complete": true, "m": 1771, "hits": [], "hit_files": [], "cpu_h": 0.505, "statement": {"field_class": "every field", "covers_char": {"3": true, "5": true, "7": true}}, "path": "L3_L136/summary_20261121T170131Z.json"}
+2026-11-21T17:01:31Z L3_L136 summary written
+2026-11-21T17:01:31Z start L3_L137: L137 3 137 64 1000 - 71 20
+2026-11-21T17:02:12Z L3_L137 pass 1 rc=0
+2026-11-21T17:02:12Z L3_L137: nothing left for a resume pass
+{"processed": 1771, "decided": 1771, "status": {"UNSAT": 1771}, "complete": true, "m": 1771, "hits": [], "hit_files": [], "cpu_h": 0.5, "statement": {"field_class": "every field", "covers_char": {"3": true, "5": true, "7": true}}, "path": "L3_L137/summary_20261121T170212Z.json"}
+2026-11-21T17:02:12Z L3_L137 summary written
+2026-11-21T17:02:12Z start L3_L138: L138 3 137 64 1000 - 71 20
+2026-11-21T17:02:54Z L3_L138 pass 1 rc=0
+2026-11-21T17:02:54Z L3_L138: nothing left for a resume pass
+{"processed": 1771, "decided": 1771, "status": {"UNSAT": 1771}, "complete": true, "m": 1771, "hits": [], "hit_files": [], "cpu_h": 0.503, "statement": {"field_class": "every field", "covers_char": {"3": true, "5": true, "7": true}}, "path": "L3_L138/summary_20261121T170254Z.json"}
+2026-11-21T17:02:54Z L3_L138 summary written
+2026-11-21T17:02:54Z start L3_L139: L139 3 137 64 1000 - 71 20
+2026-11-21T17:03:35Z L3_L139 pass 1 rc=0
+2026-11-21T17:03:35Z L3_L139: nothing left for a resume pass
+{"processed": 1771, "decided": 1771, "status": {"UNSAT": 1771}, "complete": true, "m": 1771, "hits": [], "hit_files": [], "cpu_h": 0.51, "statement": {"field_class": "every field", "covers_char": {"3": true, "5": true, "7": true}}, "path": "L3_L139/summary_20261121T170335Z.json"}
+2026-11-21T17:03:35Z L3_L139 summary written
+2026-11-21T17:03:35Z start L3_L140: L140 3 137 64 1000 - 71 20
+2026-11-21T17:04:16Z L3_L140 pass 1 rc=0
+2026-11-21T17:04:16Z L3_L140: nothing left for a resume pass
+{"processed": 1771, "decided": 1771, "status": {"UNSAT": 1771}, "complete": true, "m": 1771, "hits": [], "hit_files": [], "cpu_h": 0.496, "statement": {"field_class": "every field", "covers_char": {"3": true, "5": true, "7": true}}, "path": "L3_L140/summary_20261121T170416Z.json"}
+2026-11-21T17:04:16Z L3_L140 summary written
+2026-11-21T17:04:16Z start L3_L141: L141 3 137 64 1000 - 71 20
+2026-11-21T17:04:57Z L3_L141 pass 1 rc=0
+2026-11-21T17:04:58Z L3_L141: nothing left for a resume pass
+{"processed": 1771, "decided": 1771, "status": {"UNSAT": 1771}, "complete": true, "m": 1771, "hits": [], "hit_files": [], "cpu_h": 0.506, "statement": {"field_class": "every field", "covers_char": {"3": true, "5": true, "7": true}}, "path": "L3_L141/summary_20261121T170458Z.json"}
+2026-11-21T17:04:58Z L3_L141 summary written
+{"prefix": "L3_", "library_patterns": 142, "started": 142, "complete": 142, "field_classes_of_complete": ["every field"], "freed_sets": 248002, "cores": 0, "residual": 0, "cert_errors": 0, "cert_timeouts": 0, "cpu_h": 71.161} hits 0 open 0
+2026-11-21T17:05:03Z start L4_L000: L000 4 137 64 1000 - 73 40
+2026-11-21T17:08:25Z L4_L000 pass 1 rc=0
+2026-11-21T17:08:25Z L4_L000: nothing left for a resume pass
+{"processed": 8855, "decided": 8855, "status": {"UNSAT": 8853, "ALL_REFUTED": 2}, "complete": true, "m": 8855, "hits": [], "hit_files": [], "cpu_h": 3.4, "statement": {"field_class": "every field", "covers_char": {"3": true, "5": true, "7": true}}, "path": "L4_L000/summary_20261121T170825Z.json"}
+2026-11-21T17:08:25Z L4_L000 summary written
+2026-11-21T17:08:25Z start L4_L001: L001 4 137 64 1000 - 73 40
+2026-11-21T17:11:36Z L4_L001 pass 1 rc=0
+2026-11-21T17:11:36Z L4_L001: nothing left for a resume pass
+{"processed": 8855, "decided": 8855, "status": {"UNSAT": 8851, "ALL_REFUTED": 4}, "complete": true, "m": 8855, "hits": [], "hit_files": [], "cpu_h": 3.187, "statement": {"field_class": "every field", "covers_char": {"3": true, "5": true, "7": true}}, "path": "L4_L001/summary_20261121T171136Z.json"}
+2026-11-21T17:11:37Z L4_L001 summary written
+2026-11-21T17:11:37Z start L4_L002: L002 4 137 64 1000 - 73 40
+2026-11-21T17:14:58Z L4_L002 pass 1 rc=0
+2026-11-21T17:14:58Z L4_L002: nothing left for a resume pass
+{"processed": 8855, "decided": 8855, "status": {"UNSAT": 8851, "ALL_REFUTED": 4}, "complete": true, "m": 8855, "hits": [], "hit_files": [], "cpu_h": 3.204, "statement": {"field_class": "every field", "covers_char": {"3": true, "5": true, "7": true}}, "path": "L4_L002/summary_20261121T171458Z.json"}
+2026-11-21T17:14:58Z L4_L002 summary written
+2026-11-21T17:14:58Z start L4_L003: L003 4 137 64 1000 - 73 40
+2026-11-21T17:18:19Z L4_L003 pass 1 rc=0
+2026-11-21T17:18:19Z L4_L003: nothing left for a resume pass
+{"processed": 8855, "decided": 8855, "status": {"UNSAT": 8853, "ALL_REFUTED": 2}, "complete": true, "m": 8855, "hits": [], "hit_files": [], "cpu_h": 3.375, "statement": {"field_class": "every field", "covers_char": {"3": true, "5": true, "7": true}}, "path": "L4_L003/summary_20261121T171820Z.json"}
+2026-11-21T17:18:20Z L4_L003 summary written
+2026-11-21T17:18:20Z start L4_L004: L004 4 137 64 1000 - 73 40
+2026-11-21T17:21:41Z L4_L004 pass 1 rc=0
+2026-11-21T17:21:41Z L4_L004: nothing left for a resume pass
+{"processed": 8855, "decided": 8855, "status": {"UNSAT": 8853, "ALL_REFUTED": 2}, "complete": true, "m": 8855, "hits": [], "hit_files": [], "cpu_h": 3.322, "statement": {"field_class": "every field", "covers_char": {"3": true, "5": true, "7": true}}, "path": "L4_L004/summary_20261121T172141Z.json"}
+2026-11-21T17:21:41Z L4_L004 summary written
+2026-11-21T17:21:41Z start L4_L005: L005 4 137 64 1000 - 73 40
+2026-11-21T17:25:03Z L4_L005 pass 1 rc=0
+2026-11-21T17:25:03Z L4_L005: nothing left for a resume pass
+{"processed": 8855, "decided": 8855, "status": {"UNSAT": 8853, "ALL_REFUTED": 2}, "complete": true, "m": 8855, "hits": [], "hit_files": [], "cpu_h": 3.329, "statement": {"field_class": "every field", "covers_char": {"3": true, "5": true, "7": true}}, "path": "L4_L005/summary_20261121T172503Z.json"}
+2026-11-21T17:25:03Z L4_L005 summary written
+2026-11-21T17:25:03Z start L4_L006: L006 4 137 64 1000 - 73 40
+2026-11-21T17:28:24Z L4_L006 pass 1 rc=0
+2026-11-21T17:28:24Z L4_L006: nothing left for a resume pass
+{"processed": 8855, "decided": 8855, "status": {"UNSAT": 8854, "ALL_REFUTED": 1}, "complete": true, "m": 8855, "hits": [], "hit_files": [], "cpu_h": 3.381, "statement": {"field_class": "every field", "covers_char": {"3": true, "5": true, "7": true}}, "path": "L4_L006/summary_20261121T172824Z.json"}
+2026-11-21T17:28:24Z L4_L006 summary written
+2026-11-21T17:28:24Z start L4_L007: L007 4 137 64 1000 - 73 40
+2026-11-21T17:31:46Z L4_L007 pass 1 rc=0
+2026-11-21T17:31:46Z L4_L007: nothing left for a resume pass
+{"processed": 8855, "decided": 8855, "status": {"UNSAT": 8854, "ALL_REFUTED": 1}, "complete": true, "m": 8855, "hits": [], "hit_files": [], "cpu_h": 3.32, "statement": {"field_class": "every field", "covers_char": {"3": true, "5": true, "7": true}}, "path": "L4_L007/summary_20261121T173146Z.json"}
+2026-11-21T17:31:46Z L4_L007 summary written
+2026-11-21T17:31:46Z start L4_L008: L008 4 137 64 1000 - 73 40
+2026-11-21T17:35:07Z L4_L008 pass 1 rc=0
+2026-11-21T17:35:07Z L4_L008: nothing left for a resume pass
+{"processed": 8855, "decided": 8855, "status": {"UNSAT": 8853, "ALL_REFUTED": 2}, "complete": true, "m": 8855, "hits": [], "hit_files": [], "cpu_h": 3.309, "statement": {"field_class": "every field", "covers_char": {"3": true, "5": true, "7": true}}, "path": "L4_L008/summary_20261121T173508Z.json"}
+2026-11-21T17:35:08Z L4_L008 summary written
+2026-11-21T17:35:08Z start L4_L009: L009 4 137 64 1000 - 73 40
+2026-11-21T17:38:19Z L4_L009 pass 1 rc=0
+2026-11-21T17:38:19Z L4_L009: nothing left for a resume pass
+{"processed": 8855, "decided": 8855, "status": {"UNSAT": 8850, "ALL_REFUTED": 5}, "complete": true, "m": 8855, "hits": [], "hit_files": [], "cpu_h": 3.209, "statement": {"field_class": "every field", "covers_char": {"3": true, "5": true, "7": true}}, "path": "L4_L009/summary_20261121T173819Z.json"}
+2026-11-21T17:38:19Z L4_L009 summary written
+2026-11-21T17:38:19Z start L4_L010: L010 4 137 64 1000 - 73 40
+2026-11-21T17:41:40Z L4_L010 pass 1 rc=0
+2026-11-21T17:41:41Z L4_L010: nothing left for a resume pass
+{"processed": 8855, "decided": 8855, "status": {"UNSAT": 8850, "ALL_REFUTED": 5}, "complete": true, "m": 8855, "hits": [], "hit_files": [], "cpu_h": 3.204, "statement": {"field_class": "every field", "covers_char": {"3": true, "5": true, "7": true}}, "path": "L4_L010/summary_20261121T174141Z.json"}
+2026-11-21T17:41:41Z L4_L010 summary written
+2026-11-21T17:41:41Z start L4_L011: L011 4 137 64 1000 - 73 40
+2026-11-21T17:44:42Z L4_L011 pass 1 rc=0
+2026-11-21T17:44:42Z L4_L011: nothing left for a resume pass
+{"processed": 8855, "decided": 8855, "status": {"UNSAT": 8853, "ALL_REFUTED": 2}, "complete": true, "m": 8855, "hits": [], "hit_files": [], "cpu_h": 3.045, "statement": {"field_class": "every field", "covers_char": {"3": true, "5": true, "7": true}}, "path": "L4_L011/summary_20261121T174442Z.json"}
+2026-11-21T17:44:42Z L4_L011 summary written
+2026-11-21T17:44:42Z start L4_L012: L012 4 137 64 1000 - 73 40
+2026-11-21T17:48:03Z L4_L012 pass 1 rc=0
+2026-11-21T17:48:04Z L4_L012: nothing left for a resume pass
+{"processed": 8855, "decided": 8855, "status": {"UNSAT": 8855}, "complete": true, "m": 8855, "hits": [], "hit_files": [], "cpu_h": 3.23, "statement": {"field_class": "every field", "covers_char": {"3": true, "5": true, "7": true}}, "path": "L4_L012/summary_20261121T174804Z.json"}
+2026-11-21T17:48:04Z L4_L012 summary written
+2026-11-21T17:48:04Z start L4_L013: L013 4 137 64 1000 - 73 40
+2026-11-21T17:51:05Z L4_L013 pass 1 rc=0
+2026-11-21T17:51:05Z L4_L013: nothing left for a resume pass
+{"processed": 8855, "decided": 8855, "status": {"UNSAT": 8853, "ALL_REFUTED": 2}, "complete": true, "m": 8855, "hits": [], "hit_files": [], "cpu_h": 3.036, "statement": {"field_class": "every field", "covers_char": {"3": true, "5": true, "7": true}}, "path": "L4_L013/summary_20261121T175105Z.json"}
+2026-11-21T17:51:05Z L4_L013 summary written
+2026-11-21T17:51:05Z start L4_L014: L014 4 137 64 1000 - 73 40
+2026-11-21T17:52:46Z L4_L014 pass 1 rc=0
+2026-11-21T17:52:47Z L4_L014: nothing left for a resume pass
+{"processed": 4465, "decided": 4465, "status": {"UNSAT": 4465}, "complete": true, "m": 4465, "hits": [], "hit_files": [], "cpu_h": 1.568, "statement": {"field_class": "every field", "covers_char": {"3": true, "5": true, "7": true}}, "path": "L4_L014/summary_20261121T175247Z.json"}
+2026-11-21T17:52:47Z L4_L014 summary written
+2026-11-21T17:52:47Z start L4_L015: L015 4 137 64 1000 - 73 40
+2026-11-21T17:55:48Z L4_L015 pass 1 rc=0
+2026-11-21T17:55:48Z L4_L015: nothing left for a resume pass
+{"processed": 8855, "decided": 8855, "status": {"UNSAT": 8855}, "complete": true, "m": 8855, "hits": [], "hit_files": [], "cpu_h": 3.035, "statement": {"field_class": "every field", "covers_char": {"3": true, "5": true, "7": true}}, "path": "L4_L015/summary_20261121T175548Z.json"}
+2026-11-21T17:55:48Z L4_L015 summary written
+2026-11-21T17:55:48Z start L4_L016: L016 4 137 64 1000 - 73 40
+2026-11-21T17:59:00Z L4_L016 pass 1 rc=0
+2026-11-21T17:59:00Z L4_L016: nothing left for a resume pass
+{"processed": 8855, "decided": 8855, "status": {"UNSAT": 8855}, "complete": true, "m": 8855, "hits": [], "hit_files": [], "cpu_h": 3.205, "statement": {"field_class": "every field", "covers_char": {"3": true, "5": true, "7": true}}, "path": "L4_L016/summary_20261121T175900Z.json"}
+2026-11-21T17:59:00Z L4_L016 summary written
+2026-11-21T17:59:00Z start L4_L017: L017 4 137 64 1000 - 73 40
+2026-11-21T18:02:21Z L4_L017 pass 1 rc=0
+2026-11-21T18:02:21Z L4_L017: nothing left for a resume pass
+{"processed": 8855, "decided": 8855, "status": {"UNSAT": 8855}, "complete": true, "m": 8855, "hits": [], "hit_files": [], "cpu_h": 3.236, "statement": {"field_class": "every field", "covers_char": {"3": true, "5": true, "7": true}}, "path": "L4_L017/summary_20261121T180221Z.json"}
+2026-11-21T18:02:21Z L4_L017 summary written
+2026-11-21T18:02:22Z start L4_L018: L018 4 137 64 1000 - 73 40
+2026-11-21T18:05:33Z L4_L018 pass 1 rc=0
+2026-11-21T18:05:33Z L4_L018: nothing left for a resume pass
+{"processed": 8855, "decided": 8855, "status": {"UNSAT": 8855}, "complete": true, "m": 8855, "hits": [], "hit_files": [], "cpu_h": 3.164, "statement": {"field_class": "every field", "covers_char": {"3": true, "5": true, "7": true}}, "path": "L4_L018/summary_20261121T180533Z.json"}
+2026-11-21T18:05:33Z L4_L018 summary written
+2026-11-21T18:05:33Z start L4_L019: L019 4 137 64 1000 - 73 40
+2026-11-21T18:08:44Z L4_L019 pass 1 rc=0
+2026-11-21T18:08:45Z L4_L019: nothing left for a resume pass
+{"processed": 8855, "decided": 8855, "status": {"UNSAT": 8853, "ALL_REFUTED": 2}, "complete": true, "m": 8855, "hits": [], "hit_files": [], "cpu_h": 3.078, "statement": {"field_class": "every field", "covers_char": {"3": true, "5": true, "7": true}}, "path": "L4_L019/summary_20261121T180845Z.json"}
+2026-11-21T18:08:45Z L4_L019 summary written
+2026-11-21T18:08:45Z start L4_L020: L020 4 137 64 1000 - 73 40
+2026-11-21T18:11:56Z L4_L020 pass 1 rc=0
+2026-11-21T18:11:56Z L4_L020: nothing left for a resume pass
+{"processed": 8855, "decided": 8855, "status": {"UNSAT": 8853, "ALL_REFUTED": 2}, "complete": true, "m": 8855, "hits": [], "hit_files": [], "cpu_h": 3.086, "statement": {"field_class": "every field", "covers_char": {"3": true, "5": true, "7": true}}, "path": "L4_L020/summary_20261121T181156Z.json"}
+2026-11-21T18:11:56Z L4_L020 summary written
+2026-11-21T18:11:56Z start L4_L021: L021 4 137 64 1000 - 73 40
+2026-11-21T18:15:08Z L4_L021 pass 1 rc=0
+2026-11-21T18:15:08Z L4_L021: nothing left for a resume pass
+{"processed": 8855, "decided": 8855, "status": {"UNSAT": 8853, "ALL_REFUTED": 2}, "complete": true, "m": 8855, "hits": [], "hit_files": [], "cpu_h": 3.08, "statement": {"field_class": "every field", "covers_char": {"3": true, "5": true, "7": true}}, "path": "L4_L021/summary_20261121T181508Z.json"}
+2026-11-21T18:15:08Z L4_L021 summary written
+2026-11-21T18:15:08Z start L4_L022: L022 4 137 64 1000 - 73 40
+2026-11-21T18:18:09Z L4_L022 pass 1 rc=0
+2026-11-21T18:18:09Z L4_L022: nothing left for a resume pass
+{"processed": 8855, "decided": 8855, "status": {"UNSAT": 8853, "ALL_REFUTED": 2}, "complete": true, "m": 8855, "hits": [], "hit_files": [], "cpu_h": 3.027, "statement": {"field_class": "every field", "covers_char": {"3": true, "5": true, "7": true}}, "path": "L4_L022/summary_20261121T181810Z.json"}
+2026-11-21T18:18:10Z L4_L022 summary written
+2026-11-21T18:18:10Z start L4_L023: L023 4 137 64 1000 - 73 40
+2026-11-21T18:21:21Z L4_L023 pass 1 rc=0
+2026-11-21T18:21:21Z L4_L023: nothing left for a resume pass
+{"processed": 8855, "decided": 8855, "status": {"UNSAT": 8855}, "complete": true, "m": 8855, "hits": [], "hit_files": [], "cpu_h": 3.164, "statement": {"field_class": "every field", "covers_char": {"3": true, "5": true, "7": true}}, "path": "L4_L023/summary_20261121T182121Z.json"}
+2026-11-21T18:21:21Z L4_L023 summary written
+2026-11-21T18:21:21Z start L4_L024: L024 4 137 64 1000 - 73 40
+2026-11-21T18:24:32Z L4_L024 pass 1 rc=0
+2026-11-21T18:24:33Z L4_L024: nothing left for a resume pass
+{"processed": 8855, "decided": 8855, "status": {"UNSAT": 8855}, "complete": true, "m": 8855, "hits": [], "hit_files": [], "cpu_h": 3.169, "statement": {"field_class": "every field", "covers_char": {"3": true, "5": true, "7": true}}, "path": "L4_L024/summary_20261121T182433Z.json"}
+2026-11-21T18:24:33Z L4_L024 summary written
+2026-11-21T18:24:33Z start L4_L025: L025 4 137 64 1000 - 73 40
+2026-11-21T18:27:44Z L4_L025 pass 1 rc=0
+2026-11-21T18:27:44Z L4_L025: nothing left for a resume pass
+{"processed": 8855, "decided": 8855, "status": {"UNSAT": 8855}, "complete": true, "m": 8855, "hits": [], "hit_files": [], "cpu_h": 3.096, "statement": {"field_class": "every field", "covers_char": {"3": true, "5": true, "7": true}}, "path": "L4_L025/summary_20261121T182744Z.json"}
+2026-11-21T18:27:44Z L4_L025 summary written
+2026-11-21T18:27:44Z start L4_L026: L026 4 137 64 1000 - 73 40
+2026-11-21T18:30:56Z L4_L026 pass 1 rc=0
+2026-11-21T18:30:56Z L4_L026: nothing left for a resume pass
+{"processed": 8855, "decided": 8855, "status": {"UNSAT": 8855}, "complete": true, "m": 8855, "hits": [], "hit_files": [], "cpu_h": 3.182, "statement": {"field_class": "every field", "covers_char": {"3": true, "5": true, "7": true}}, "path": "L4_L026/summary_20261121T183056Z.json"}
+2026-11-21T18:30:56Z L4_L026 summary written
+2026-11-21T18:30:56Z start L4_L027: L027 4 137 64 1000 - 73 40
+2026-11-21T18:33:57Z L4_L027 pass 1 rc=0
+2026-11-21T18:33:57Z L4_L027: nothing left for a resume pass
+{"processed": 8855, "decided": 8855, "status": {"UNSAT": 8852, "ALL_REFUTED": 3}, "complete": true, "m": 8855, "hits": [], "hit_files": [], "cpu_h": 3.043, "statement": {"field_class": "every field", "covers_char": {"3": true, "5": true, "7": true}}, "path": "L4_L027/summary_20261121T183358Z.json"}
+2026-11-21T18:33:58Z L4_L027 summary written
+2026-11-21T18:33:58Z start L4_L028: L028 4 137 64 1000 - 73 40
+2026-11-21T18:37:09Z L4_L028 pass 1 rc=0
+2026-11-21T18:37:09Z L4_L028: nothing left for a resume pass
+{"processed": 8855, "decided": 8855, "status": {"UNSAT": 8849, "ALL_REFUTED": 6}, "complete": true, "m": 8855, "hits": [], "hit_files": [], "cpu_h": 3.104, "statement": {"field_class": "every field", "covers_char": {"3": true, "5": true, "7": true}}, "path": "L4_L028/summary_20261121T183709Z.json"}
+2026-11-21T18:37:09Z L4_L028 summary written
+2026-11-21T18:37:09Z start L4_L029: L029 4 137 64 1000 - 73 40
+2026-11-21T18:40:10Z L4_L029 pass 1 rc=0
+2026-11-21T18:40:11Z L4_L029: nothing left for a resume pass
+{"processed": 8855, "decided": 8855, "status": {"UNSAT": 8849, "ALL_REFUTED": 6}, "complete": true, "m": 8855, "hits": [], "hit_files": [], "cpu_h": 3.041, "statement": {"field_class": "every field", "covers_char": {"3": true, "5": true, "7": true}}, "path": "L4_L029/summary_20261121T184011Z.json"}
+2026-11-21T18:40:11Z L4_L029 summary written
+2026-11-21T18:40:11Z start L4_L030: L030 4 137 64 1000 - 73 40
+2026-11-21T18:43:12Z L4_L030 pass 1 rc=0
+2026-11-21T18:43:12Z L4_L030: nothing left for a resume pass
+{"processed": 8855, "decided": 8855, "status": {"UNSAT": 8855}, "complete": true, "m": 8855, "hits": [], "hit_files": [], "cpu_h": 2.92, "statement": {"field_class": "every field", "covers_char": {"3": true, "5": true, "7": true}}, "path": "L4_L030/summary_20261121T184312Z.json"}
+2026-11-21T18:43:12Z L4_L030 summary written
+2026-11-21T18:43:12Z start L4_L031: L031 4 137 64 1000 - 73 40
+2026-11-21T18:46:14Z L4_L031 pass 1 rc=0
+2026-11-21T18:46:14Z L4_L031: nothing left for a resume pass
+{"processed": 8855, "decided": 8855, "status": {"UNSAT": 8855}, "complete": true, "m": 8855, "hits": [], "hit_files": [], "cpu_h": 2.973, "statement": {"field_class": "every field", "covers_char": {"3": true, "5": true, "7": true}}, "path": "L4_L031/summary_20261121T184614Z.json"}
+2026-11-21T18:46:14Z L4_L031 summary written
+2026-11-21T18:46:14Z start L4_L032: L032 4 137 64 1000 - 73 40
+2026-11-21T18:49:15Z L4_L032 pass 1 rc=0
+2026-11-21T18:49:15Z L4_L032: nothing left for a resume pass
+{"processed": 8855, "decided": 8855, "status": {"UNSAT": 8855}, "complete": true, "m": 8855, "hits": [], "hit_files": [], "cpu_h": 2.929, "statement": {"field_class": "every field", "covers_char": {"3": true, "5": true, "7": true}}, "path": "L4_L032/summary_20261121T184915Z.json"}
+2026-11-21T18:49:15Z L4_L032 summary written
+2026-11-21T18:49:15Z start L4_L033: L033 4 137 64 1000 - 73 40
+2026-11-21T18:52:17Z L4_L033 pass 1 rc=0
+2026-11-21T18:52:17Z L4_L033: nothing left for a resume pass
+{"processed": 8855, "decided": 8855, "status": {"UNSAT": 8855}, "complete": true, "m": 8855, "hits": [], "hit_files": [], "cpu_h": 3.015, "statement": {"field_class": "every field", "covers_char": {"3": true, "5": true, "7": true}}, "path": "L4_L033/summary_20261121T185217Z.json"}
+2026-11-21T18:52:17Z L4_L033 summary written
+2026-11-21T18:52:17Z start L4_L034: L034 4 137 64 1000 - 73 40
+2026-11-21T18:55:18Z L4_L034 pass 1 rc=0
+2026-11-21T18:55:18Z L4_L034: nothing left for a resume pass
+{"processed": 8855, "decided": 8855, "status": {"UNSAT": 8855}, "complete": true, "m": 8855, "hits": [], "hit_files": [], "cpu_h": 3.016, "statement": {"field_class": "every field", "covers_char": {"3": true, "5": true, "7": true}}, "path": "L4_L034/summary_20261121T185519Z.json"}
+2026-11-21T18:55:19Z L4_L034 summary written
+2026-11-21T18:55:19Z start L4_L035: L035 4 137 64 1000 - 73 40
+2026-11-21T18:58:20Z L4_L035 pass 1 rc=0
+2026-11-21T18:58:20Z L4_L035: nothing left for a resume pass
+{"processed": 8855, "decided": 8855, "status": {"UNSAT": 8855}, "complete": true, "m": 8855, "hits": [], "hit_files": [], "cpu_h": 2.979, "statement": {"field_class": "every field", "covers_char": {"3": true, "5": true, "7": true}}, "path": "L4_L035/summary_20261121T185820Z.json"}
+2026-11-21T18:58:20Z L4_L035 summary written
+2026-11-21T18:58:20Z start L4_L036: L036 4 137 64 1000 - 73 40
+2026-11-21T19:01:21Z L4_L036 pass 1 rc=0
+2026-11-21T19:01:22Z L4_L036: nothing left for a resume pass
+{"processed": 8855, "decided": 8855, "status": {"UNSAT": 8855}, "complete": true, "m": 8855, "hits": [], "hit_files": [], "cpu_h": 3.031, "statement": {"field_class": "every field", "covers_char": {"3": true, "5": true, "7": true}}, "path": "L4_L036/summary_20261121T190122Z.json"}
+2026-11-21T19:01:22Z L4_L036 summary written
+2026-11-21T19:01:22Z start L4_L037: L037 4 137 64 1000 - 73 40
+2026-11-21T19:03:03Z L4_L037 pass 1 rc=0
+2026-11-21T19:03:03Z L4_L037: nothing left for a resume pass
+{"processed": 4465, "decided": 4465, "status": {"UNSAT": 4465}, "complete": true, "m": 4465, "hits": [], "hit_files": [], "cpu_h": 1.519, "statement": {"field_class": "every field", "covers_char": {"3": true, "5": true, "7": true}}, "path": "L4_L037/summary_20261121T190303Z.json"}
+2026-11-21T19:03:03Z L4_L037 summary written
+2026-11-21T19:03:03Z start L4_L038: L038 4 137 64 1000 - 73 40
+2026-11-21T19:06:15Z L4_L038 pass 1 rc=0
+2026-11-21T19:06:15Z L4_L038: nothing left for a resume pass
+{"processed": 8855, "decided": 8855, "status": {"UNSAT": 8855}, "complete": true, "m": 8855, "hits": [], "hit_files": [], "cpu_h": 3.081, "statement": {"field_class": "every field", "covers_char": {"3": true, "5": true, "7": true}}, "path": "L4_L038/summary_20261121T190615Z.json"}
+2026-11-21T19:06:15Z L4_L038 summary written
+2026-11-21T19:06:15Z start L4_L039: L039 4 137 64 1000 - 73 40
+2026-11-21T19:09:16Z L4_L039 pass 1 rc=0
+2026-11-21T19:09:16Z L4_L039: nothing left for a resume pass
+{"processed": 8855, "decided": 8855, "status": {"UNSAT": 8855}, "complete": true, "m": 8855, "hits": [], "hit_files": [], "cpu_h": 2.966, "statement": {"field_class": "every field", "covers_char": {"3": true, "5": true, "7": true}}, "path": "L4_L039/summary_20261121T190917Z.json"}
+2026-11-21T19:09:17Z L4_L039 summary written
+2026-11-21T19:09:17Z start L4_L040: L040 4 137 64 1000 - 73 40
+2026-11-21T19:12:18Z L4_L040 pass 1 rc=0
+2026-11-21T19:12:18Z L4_L040: nothing left for a resume pass
+{"processed": 8855, "decided": 8855, "status": {"UNSAT": 8855}, "complete": true, "m": 8855, "hits": [], "hit_files": [], "cpu_h": 2.911, "statement": {"field_class": "every field", "covers_char": {"3": true, "5": true, "7": true}}, "path": "L4_L040/summary_20261121T191218Z.json"}
+2026-11-21T19:12:18Z L4_L040 summary written
+2026-11-21T19:12:18Z start L4_L041: L041 4 137 64 1000 - 73 40
+2026-11-21T19:15:29Z L4_L041 pass 1 rc=0
+2026-11-21T19:15:30Z L4_L041: nothing left for a resume pass
+{"processed": 8855, "decided": 8855, "status": {"UNSAT": 8855}, "complete": true, "m": 8855, "hits": [], "hit_files": [], "cpu_h": 3.038, "statement": {"field_class": "every field", "covers_char": {"3": true, "5": true, "7": true}}, "path": "L4_L041/summary_20261121T191530Z.json"}
+2026-11-21T19:15:30Z L4_L041 summary written
+2026-11-21T19:15:30Z start L4_L042: L042 4 137 64 1000 - 73 40
+2026-11-21T19:18:41Z L4_L042 pass 1 rc=0
+2026-11-21T19:18:41Z L4_L042: nothing left for a resume pass
+{"processed": 8855, "decided": 8855, "status": {"UNSAT": 8854, "ALL_REFUTED": 1}, "complete": true, "m": 8855, "hits": [], "hit_files": [], "cpu_h": 3.059, "statement": {"field_class": "every field", "covers_char": {"3": true, "5": true, "7": true}}, "path": "L4_L042/summary_20261121T191841Z.json"}
+2026-11-21T19:18:41Z L4_L042 summary written
+2026-11-21T19:18:41Z start L4_L043: L043 4 137 64 1000 - 73 40
+2026-11-21T19:21:53Z L4_L043 pass 1 rc=0
+2026-11-21T19:21:53Z L4_L043: nothing left for a resume pass
+{"processed": 8855, "decided": 8855, "status": {"UNSAT": 8854, "ALL_REFUTED": 1}, "complete": true, "m": 8855, "hits": [], "hit_files": [], "cpu_h": 3.088, "statement": {"field_class": "every field", "covers_char": {"3": true, "5": true, "7": true}}, "path": "L4_L043/summary_20261121T192153Z.json"}
+2026-11-21T19:21:53Z L4_L043 summary written
+2026-11-21T19:21:53Z start L4_L044: L044 4 137 64 1000 - 73 40
+2026-11-21T19:24:54Z L4_L044 pass 1 rc=0
+2026-11-21T19:24:54Z L4_L044: nothing left for a resume pass
+{"processed": 8855, "decided": 8855, "status": {"UNSAT": 8854, "ALL_REFUTED": 1}, "complete": true, "m": 8855, "hits": [], "hit_files": [], "cpu_h": 2.969, "statement": {"field_class": "every field", "covers_char": {"3": true, "5": true, "7": true}}, "path": "L4_L044/summary_20261121T192455Z.json"}
+2026-11-21T19:24:55Z L4_L044 summary written
+2026-11-21T19:24:55Z start L4_L045: L045 4 137 64 1000 - 73 40
+2026-11-21T19:27:56Z L4_L045 pass 1 rc=0
+2026-11-21T19:27:56Z L4_L045: nothing left for a resume pass
+{"processed": 8855, "decided": 8855, "status": {"UNSAT": 8852, "ALL_REFUTED": 3}, "complete": true, "m": 8855, "hits": [], "hit_files": [], "cpu_h": 2.94, "statement": {"field_class": "every field", "covers_char": {"3": true, "5": true, "7": true}}, "path": "L4_L045/summary_20261121T192756Z.json"}
+2026-11-21T19:27:56Z L4_L045 summary written
+2026-11-21T19:27:56Z start L4_L046: L046 4 137 64 1000 - 73 40
+2026-11-21T19:30:58Z L4_L046 pass 1 rc=0
+2026-11-21T19:30:58Z L4_L046: nothing left for a resume pass
+{"processed": 8855, "decided": 8855, "status": {"UNSAT": 8855}, "complete": true, "m": 8855, "hits": [], "hit_files": [], "cpu_h": 2.955, "statement": {"field_class": "every field", "covers_char": {"3": true, "5": true, "7": true}}, "path": "L4_L046/summary_20261121T193058Z.json"}
+2026-11-21T19:30:58Z L4_L046 summary written
+2026-11-21T19:30:58Z start L4_L047: L047 4 137 64 1000 - 73 40
+2026-11-21T19:33:59Z L4_L047 pass 1 rc=0
+2026-11-21T19:33:59Z L4_L047: nothing left for a resume pass
+{"processed": 8855, "decided": 8855, "status": {"UNSAT": 8854, "ALL_REFUTED": 1}, "complete": true, "m": 8855, "hits": [], "hit_files": [], "cpu_h": 2.912, "statement": {"field_class": "every field", "covers_char": {"3": true, "5": true, "7": true}}, "path": "L4_L047/summary_20261121T193400Z.json"}
+2026-11-21T19:34:00Z L4_L047 summary written
+2026-11-21T19:34:00Z start L4_L048: L048 4 137 64 1000 - 73 40
+2026-11-21T19:35:31Z L4_L048 pass 1 rc=0
+2026-11-21T19:35:31Z L4_L048: nothing left for a resume pass
+{"processed": 4465, "decided": 4465, "status": {"UNSAT": 4465}, "complete": true, "m": 4465, "hits": [], "hit_files": [], "cpu_h": 1.393, "statement": {"field_class": "every field", "covers_char": {"3": true, "5": true, "7": true}}, "path": "L4_L048/summary_20261121T193531Z.json"}
+2026-11-21T19:35:31Z L4_L048 summary written
+2026-11-21T19:35:31Z start L4_L049: L049 4 137 64 1000 - 73 40
+2026-11-21T19:37:02Z L4_L049 pass 1 rc=0
+2026-11-21T19:37:02Z L4_L049: nothing left for a resume pass
+{"processed": 4465, "decided": 4465, "status": {"UNSAT": 4465}, "complete": true, "m": 4465, "hits": [], "hit_files": [], "cpu_h": 1.443, "statement": {"field_class": "every field", "covers_char": {"3": true, "5": true, "7": true}}, "path": "L4_L049/summary_20261121T193703Z.json"}
+2026-11-21T19:37:03Z L4_L049 summary written
+2026-11-21T19:37:03Z start L4_L050: L050 4 137 64 1000 - 73 40
+2026-11-21T19:39:54Z L4_L050 pass 1 rc=0
+2026-11-21T19:39:54Z L4_L050: nothing left for a resume pass
+{"processed": 8855, "decided": 8855, "status": {"UNSAT": 8855}, "complete": true, "m": 8855, "hits": [], "hit_files": [], "cpu_h": 2.822, "statement": {"field_class": "every field", "covers_char": {"3": true, "5": true, "7": true}}, "path": "L4_L050/summary_20261121T193954Z.json"}
+2026-11-21T19:39:54Z L4_L050 summary written
+2026-11-21T19:39:54Z start L4_L051: L051 4 137 64 1000 - 73 40
+2026-11-21T19:42:45Z L4_L051 pass 1 rc=0
+2026-11-21T19:42:46Z L4_L051: nothing left for a resume pass
+{"processed": 8855, "decided": 8855, "status": {"UNSAT": 8855}, "complete": true, "m": 8855, "hits": [], "hit_files": [], "cpu_h": 2.826, "statement": {"field_class": "every field", "covers_char": {"3": true, "5": true, "7": true}}, "path": "L4_L051/summary_20261121T194246Z.json"}
+2026-11-21T19:42:46Z L4_L051 summary written
+2026-11-21T19:42:46Z start L4_L052: L052 4 137 64 1000 - 73 40
+2026-11-21T19:45:47Z L4_L052 pass 1 rc=0
+2026-11-21T19:45:47Z L4_L052: nothing left for a resume pass
+{"processed": 8855, "decided": 8855, "status": {"UNSAT": 8855}, "complete": true, "m": 8855, "hits": [], "hit_files": [], "cpu_h": 2.95, "statement": {"field_class": "every field", "covers_char": {"3": true, "5": true, "7": true}}, "path": "L4_L052/summary_20261121T194547Z.json"}
+2026-11-21T19:45:47Z L4_L052 summary written
+2026-11-21T19:45:47Z start L4_L053: L053 4 137 64 1000 - 73 40
+2026-11-21T19:48:49Z L4_L053 pass 1 rc=0
+2026-11-21T19:48:49Z L4_L053: nothing left for a resume pass
+{"processed": 8855, "decided": 8855, "status": {"UNSAT": 8855}, "complete": true, "m": 8855, "hits": [], "hit_files": [], "cpu_h": 2.884, "statement": {"field_class": "every field", "covers_char": {"3": true, "5": true, "7": true}}, "path": "L4_L053/summary_20261121T194849Z.json"}
+2026-11-21T19:48:49Z L4_L053 summary written
+2026-11-21T19:48:49Z start L4_L054: L054 4 137 64 1000 - 73 40
+2026-11-21T19:51:40Z L4_L054 pass 1 rc=0
+2026-11-21T19:51:40Z L4_L054: nothing left for a resume pass
+{"processed": 8855, "decided": 8855, "status": {"UNSAT": 8855}, "complete": true, "m": 8855, "hits": [], "hit_files": [], "cpu_h": 2.878, "statement": {"field_class": "every field", "covers_char": {"3": true, "5": true, "7": true}}, "path": "L4_L054/summary_20261121T195140Z.json"}
+2026-11-21T19:51:40Z L4_L054 summary written
+2026-11-21T19:51:41Z start L4_L055: L055 4 137 64 1000 - 73 40
+2026-11-21T19:54:32Z L4_L055 pass 1 rc=0
+2026-11-21T19:54:32Z L4_L055: nothing left for a resume pass
+{"processed": 8855, "decided": 8855, "status": {"UNSAT": 8855}, "complete": true, "m": 8855, "hits": [], "hit_files": [], "cpu_h": 2.826, "statement": {"field_class": "every field", "covers_char": {"3": true, "5": true, "7": true}}, "path": "L4_L055/summary_20261121T195432Z.json"}
+2026-11-21T19:54:32Z L4_L055 summary written
+2026-11-21T19:54:32Z start L4_L056: L056 4 137 64 1000 - 73 40
+2026-11-21T19:57:33Z L4_L056 pass 1 rc=0
+2026-11-21T19:57:33Z L4_L056: nothing left for a resume pass
+{"processed": 8855, "decided": 8855, "status": {"UNSAT": 8855}, "complete": true, "m": 8855, "hits": [], "hit_files": [], "cpu_h": 2.857, "statement": {"field_class": "every field", "covers_char": {"3": true, "5": true, "7": true}}, "path": "L4_L056/summary_20261121T195733Z.json"}
+2026-11-21T19:57:33Z L4_L056 summary written
+2026-11-21T19:57:34Z start L4_L057: L057 4 137 64 1000 - 73 40
+2026-11-21T20:00:35Z L4_L057 pass 1 rc=0
+2026-11-21T20:00:35Z L4_L057: nothing left for a resume pass
+{"processed": 8855, "decided": 8855, "status": {"UNSAT": 8855}, "complete": true, "m": 8855, "hits": [], "hit_files": [], "cpu_h": 2.921, "statement": {"field_class": "every field", "covers_char": {"3": true, "5": true, "7": true}}, "path": "L4_L057/summary_20261121T200035Z.json"}
+2026-11-21T20:00:35Z L4_L057 summary written
+2026-11-21T20:00:35Z start L4_L058: L058 4 137 64 1000 - 73 40
+2026-11-21T20:03:57Z L4_L058 pass 1 rc=0
+2026-11-21T20:03:58Z L4_L058: nothing left for a resume pass
+{"processed": 8855, "decided": 8855, "status": {"UNSAT": 8855}, "complete": true, "m": 8855, "hits": [], "hit_files": [], "cpu_h": 3.201, "statement": {"field_class": "every field", "covers_char": {"3": true, "5": true, "7": true}}, "path": "L4_L058/summary_20261121T200358Z.json"}
+2026-11-21T20:03:58Z L4_L058 summary written
+2026-11-21T20:03:58Z start L4_L059: L059 4 137 64 1000 - 73 40
+2026-11-21T20:07:09Z L4_L059 pass 1 rc=0
+2026-11-21T20:07:09Z L4_L059: nothing left for a resume pass
+{"processed": 8855, "decided": 8855, "status": {"UNSAT": 8855}, "complete": true, "m": 8855, "hits": [], "hit_files": [], "cpu_h": 3.063, "statement": {"field_class": "every field", "covers_char": {"3": true, "5": true, "7": true}}, "path": "L4_L059/summary_20261121T200709Z.json"}
+2026-11-21T20:07:09Z L4_L059 summary written
+2026-11-21T20:07:10Z start L4_L060: L060 4 137 64 1000 - 73 40
+2026-11-21T20:10:21Z L4_L060 pass 1 rc=0
+2026-11-21T20:10:21Z L4_L060: nothing left for a resume pass
+{"processed": 8855, "decided": 8855, "status": {"UNSAT": 8855}, "complete": true, "m": 8855, "hits": [], "hit_files": [], "cpu_h": 3.127, "statement": {"field_class": "every field", "covers_char": {"3": true, "5": true, "7": true}}, "path": "L4_L060/summary_20261121T201021Z.json"}
+2026-11-21T20:10:21Z L4_L060 summary written
+2026-11-21T20:10:21Z start L4_L061: L061 4 137 64 1000 - 73 40
+2026-11-21T20:13:33Z L4_L061 pass 1 rc=0
+2026-11-21T20:13:33Z L4_L061: nothing left for a resume pass
+{"processed": 8855, "decided": 8855, "status": {"UNSAT": 8855}, "complete": true, "m": 8855, "hits": [], "hit_files": [], "cpu_h": 2.946, "statement": {"field_class": "every field", "covers_char": {"3": true, "5": true, "7": true}}, "path": "L4_L061/summary_20261121T201333Z.json"}
+2026-11-21T20:13:33Z L4_L061 summary written
+2026-11-21T20:13:33Z start L4_L062: L062 4 137 64 1000 - 73 40
+2026-11-21T20:16:34Z L4_L062 pass 1 rc=0
+2026-11-21T20:16:34Z L4_L062: nothing left for a resume pass
+{"processed": 8855, "decided": 8855, "status": {"UNSAT": 8855}, "complete": true, "m": 8855, "hits": [], "hit_files": [], "cpu_h": 2.972, "statement": {"field_class": "every field", "covers_char": {"3": true, "5": true, "7": true}}, "path": "L4_L062/summary_20261121T201634Z.json"}
+2026-11-21T20:16:34Z L4_L062 summary written
+2026-11-21T20:16:35Z start L4_L063: L063 4 137 64 1000 - 73 40
+2026-11-21T20:19:36Z L4_L063 pass 1 rc=0
+2026-11-21T20:19:36Z L4_L063: nothing left for a resume pass
+{"processed": 8855, "decided": 8855, "status": {"UNSAT": 8855}, "complete": true, "m": 8855, "hits": [], "hit_files": [], "cpu_h": 2.925, "statement": {"field_class": "every field", "covers_char": {"3": true, "5": true, "7": true}}, "path": "L4_L063/summary_20261121T201936Z.json"}
+2026-11-21T20:19:36Z L4_L063 summary written
+2026-11-21T20:19:36Z start L4_L064: L064 4 137 64 1000 - 73 40
+2026-11-21T20:22:37Z L4_L064 pass 1 rc=0
+2026-11-21T20:22:38Z L4_L064: nothing left for a resume pass
+{"processed": 8855, "decided": 8855, "status": {"UNSAT": 8855}, "complete": true, "m": 8855, "hits": [], "hit_files": [], "cpu_h": 3.0, "statement": {"field_class": "every field", "covers_char": {"3": true, "5": true, "7": true}}, "path": "L4_L064/summary_20261121T202238Z.json"}
+2026-11-21T20:22:38Z L4_L064 summary written
+2026-11-21T20:22:38Z start L4_L065: L065 4 137 64 1000 - 73 40
+2026-11-21T20:25:39Z L4_L065 pass 1 rc=0
+2026-11-21T20:25:39Z L4_L065: nothing left for a resume pass
+{"processed": 8855, "decided": 8855, "status": {"UNSAT": 8855}, "complete": true, "m": 8855, "hits": [], "hit_files": [], "cpu_h": 2.989, "statement": {"field_class": "every field", "covers_char": {"3": true, "5": true, "7": true}}, "path": "L4_L065/summary_20261121T202539Z.json"}
+2026-11-21T20:25:40Z L4_L065 summary written
+2026-11-21T20:25:40Z start L4_L066: L066 4 137 64 1000 - 73 40
+2026-11-21T20:28:41Z L4_L066 pass 1 rc=0
+2026-11-21T20:28:41Z L4_L066: nothing left for a resume pass
+{"processed": 8855, "decided": 8855, "status": {"UNSAT": 8855}, "complete": true, "m": 8855, "hits": [], "hit_files": [], "cpu_h": 2.986, "statement": {"field_class": "every field", "covers_char": {"3": true, "5": true, "7": true}}, "path": "L4_L066/summary_20261121T202841Z.json"}
+2026-11-21T20:28:41Z L4_L066 summary written
+2026-11-21T20:28:41Z start L4_L067: L067 4 137 64 1000 - 73 40
+2026-11-21T20:31:43Z L4_L067 pass 1 rc=0
+2026-11-21T20:31:43Z L4_L067: nothing left for a resume pass
+{"processed": 8855, "decided": 8855, "status": {"UNSAT": 8855}, "complete": true, "m": 8855, "hits": [], "hit_files": [], "cpu_h": 3.016, "statement": {"field_class": "every field", "covers_char": {"3": true, "5": true, "7": true}}, "path": "L4_L067/summary_20261121T203143Z.json"}
+2026-11-21T20:31:43Z L4_L067 summary written
+2026-11-21T20:31:44Z start L4_L068: L068 4 137 64 1000 - 73 40
+2026-11-21T20:34:55Z L4_L068 pass 1 rc=0
+2026-11-21T20:34:55Z L4_L068: nothing left for a resume pass
+{"processed": 8855, "decided": 8855, "status": {"UNSAT": 8855}, "complete": true, "m": 8855, "hits": [], "hit_files": [], "cpu_h": 3.095, "statement": {"field_class": "every field", "covers_char": {"3": true, "5": true, "7": true}}, "path": "L4_L068/summary_20261121T203455Z.json"}
+2026-11-21T20:34:55Z L4_L068 summary written
+2026-11-21T20:34:55Z start L4_L069: L069 4 137 64 1000 - 73 40
+2026-11-21T20:38:07Z L4_L069 pass 1 rc=0
+2026-11-21T20:38:07Z L4_L069: nothing left for a resume pass
+{"processed": 8855, "decided": 8855, "status": {"UNSAT": 8855}, "complete": true, "m": 8855, "hits": [], "hit_files": [], "cpu_h": 3.118, "statement": {"field_class": "every field", "covers_char": {"3": true, "5": true, "7": true}}, "path": "L4_L069/summary_20261121T203807Z.json"}
+2026-11-21T20:38:07Z L4_L069 summary written
+2026-11-21T20:38:08Z start L4_L070: L070 4 137 64 1000 - 73 40
+2026-11-21T20:41:09Z L4_L070 pass 1 rc=0
+2026-11-21T20:41:09Z L4_L070: nothing left for a resume pass
+{"processed": 8855, "decided": 8855, "status": {"UNSAT": 8855}, "complete": true, "m": 8855, "hits": [], "hit_files": [], "cpu_h": 2.972, "statement": {"field_class": "every field", "covers_char": {"3": true, "5": true, "7": true}}, "path": "L4_L070/summary_20261121T204109Z.json"}
+2026-11-21T20:41:09Z L4_L070 summary written
+2026-11-21T20:41:09Z start L4_L071: L071 4 137 64 1000 - 73 40
+2026-11-21T20:44:11Z L4_L071 pass 1 rc=0
+2026-11-21T20:44:11Z L4_L071: nothing left for a resume pass
+{"processed": 8855, "decided": 8855, "status": {"UNSAT": 8855}, "complete": true, "m": 8855, "hits": [], "hit_files": [], "cpu_h": 2.938, "statement": {"field_class": "every field", "covers_char": {"3": true, "5": true, "7": true}}, "path": "L4_L071/summary_20261121T204411Z.json"}
+2026-11-21T20:44:11Z L4_L071 summary written
+2026-11-21T20:44:11Z start L4_L072: L072 4 137 64 1000 - 73 40
+2026-11-21T20:47:12Z L4_L072 pass 1 rc=0
+2026-11-21T20:47:12Z L4_L072: nothing left for a resume pass
+{"processed": 8855, "decided": 8855, "status": {"UNSAT": 8855}, "complete": true, "m": 8855, "hits": [], "hit_files": [], "cpu_h": 2.937, "statement": {"field_class": "every field", "covers_char": {"3": true, "5": true, "7": true}}, "path": "L4_L072/summary_20261121T204713Z.json"}
+2026-11-21T20:47:13Z L4_L072 summary written
+2026-11-21T20:47:13Z start L4_L073: L073 4 137 64 1000 - 73 40
+2026-11-21T20:50:14Z L4_L073 pass 1 rc=0
+2026-11-21T20:50:14Z L4_L073: nothing left for a resume pass
+{"processed": 8855, "decided": 8855, "status": {"UNSAT": 8855}, "complete": true, "m": 8855, "hits": [], "hit_files": [], "cpu_h": 2.934, "statement": {"field_class": "every field", "covers_char": {"3": true, "5": true, "7": true}}, "path": "L4_L073/summary_20261121T205014Z.json"}
+2026-11-21T20:50:14Z L4_L073 summary written
+2026-11-21T20:50:14Z start L4_L074: L074 4 137 64 1000 - 73 40
+2026-11-21T20:53:15Z L4_L074 pass 1 rc=0
+2026-11-21T20:53:16Z L4_L074: nothing left for a resume pass
+{"processed": 8855, "decided": 8855, "status": {"UNSAT": 8855}, "complete": true, "m": 8855, "hits": [], "hit_files": [], "cpu_h": 2.943, "statement": {"field_class": "every field", "covers_char": {"3": true, "5": true, "7": true}}, "path": "L4_L074/summary_20261121T205316Z.json"}
+2026-11-21T20:53:16Z L4_L074 summary written
+2026-11-21T20:53:16Z start L4_L075: L075 4 137 64 1000 - 73 40
+2026-11-21T20:56:17Z L4_L075 pass 1 rc=0
+2026-11-21T20:56:17Z L4_L075: nothing left for a resume pass
+{"processed": 8855, "decided": 8855, "status": {"UNSAT": 8855}, "complete": true, "m": 8855, "hits": [], "hit_files": [], "cpu_h": 2.93, "statement": {"field_class": "every field", "covers_char": {"3": true, "5": true, "7": true}}, "path": "L4_L075/summary_20261121T205617Z.json"}
+2026-11-21T20:56:17Z L4_L075 summary written
+2026-11-21T20:56:17Z start L4_L076: L076 4 137 64 1000 - 73 40
+2026-11-21T20:59:19Z L4_L076 pass 1 rc=0
+2026-11-21T20:59:19Z L4_L076: nothing left for a resume pass
+{"processed": 8855, "decided": 8855, "status": {"UNSAT": 8855}, "complete": true, "m": 8855, "hits": [], "hit_files": [], "cpu_h": 2.909, "statement": {"field_class": "every field", "covers_char": {"3": true, "5": true, "7": true}}, "path": "L4_L076/summary_20261121T205919Z.json"}
+2026-11-21T20:59:19Z L4_L076 summary written
+2026-11-21T20:59:19Z start L4_L077: L077 4 137 64 1000 - 73 40
+2026-11-21T21:02:20Z L4_L077 pass 1 rc=0
+2026-11-21T21:02:20Z L4_L077: nothing left for a resume pass
+{"processed": 8855, "decided": 8855, "status": {"UNSAT": 8855}, "complete": true, "m": 8855, "hits": [], "hit_files": [], "cpu_h": 2.937, "statement": {"field_class": "every field", "covers_char": {"3": true, "5": true, "7": true}}, "path": "L4_L077/summary_20261121T210221Z.json"}
+2026-11-21T21:02:21Z L4_L077 summary written
+2026-11-21T21:02:21Z start L4_L078: L078 4 137 64 1000 - 73 40
+2026-11-21T21:05:12Z L4_L078 pass 1 rc=0
+2026-11-21T21:05:12Z L4_L078: nothing left for a resume pass
+{"processed": 8855, "decided": 8855, "status": {"UNSAT": 8855}, "complete": true, "m": 8855, "hits": [], "hit_files": [], "cpu_h": 2.897, "statement": {"field_class": "every field", "covers_char": {"3": true, "5": true, "7": true}}, "path": "L4_L078/summary_20261121T210512Z.json"}
+2026-11-21T21:05:12Z L4_L078 summary written
+2026-11-21T21:05:12Z start L4_L079: L079 4 137 64 1000 - 73 40
+2026-11-21T21:08:13Z L4_L079 pass 1 rc=0
+2026-11-21T21:08:14Z L4_L079: nothing left for a resume pass
+{"processed": 8855, "decided": 8855, "status": {"UNSAT": 8855}, "complete": true, "m": 8855, "hits": [], "hit_files": [], "cpu_h": 2.899, "statement": {"field_class": "every field", "covers_char": {"3": true, "5": true, "7": true}}, "path": "L4_L079/summary_20261121T210814Z.json"}
+2026-11-21T21:08:14Z L4_L079 summary written
+2026-11-21T21:08:14Z start L4_L080: L080 4 137 64 1000 - 73 40
+2026-11-21T21:11:05Z L4_L080 pass 1 rc=0
+2026-11-21T21:11:05Z L4_L080: nothing left for a resume pass
+{"processed": 8855, "decided": 8855, "status": {"UNSAT": 8855}, "complete": true, "m": 8855, "hits": [], "hit_files": [], "cpu_h": 2.886, "statement": {"field_class": "every field", "covers_char": {"3": true, "5": true, "7": true}}, "path": "L4_L080/summary_20261121T211105Z.json"}
+2026-11-21T21:11:05Z L4_L080 summary written
+2026-11-21T21:11:06Z start L4_L081: L081 4 137 64 1000 - 73 40
+2026-11-21T21:14:07Z L4_L081 pass 1 rc=0
+2026-11-21T21:14:07Z L4_L081: nothing left for a resume pass
+{"processed": 8855, "decided": 8855, "status": {"UNSAT": 8855}, "complete": true, "m": 8855, "hits": [], "hit_files": [], "cpu_h": 2.945, "statement": {"field_class": "every field", "covers_char": {"3": true, "5": true, "7": true}}, "path": "L4_L081/summary_20261121T211407Z.json"}
+2026-11-21T21:14:07Z L4_L081 summary written
+2026-11-21T21:14:07Z start L4_L082: L082 4 137 64 1000 - 73 40
+2026-11-21T21:17:08Z L4_L082 pass 1 rc=0
+2026-11-21T21:17:09Z L4_L082: nothing left for a resume pass
+{"processed": 8855, "decided": 8855, "status": {"UNSAT": 8855}, "complete": true, "m": 8855, "hits": [], "hit_files": [], "cpu_h": 2.871, "statement": {"field_class": "every field", "covers_char": {"3": true, "5": true, "7": true}}, "path": "L4_L082/summary_20261121T211709Z.json"}
+2026-11-21T21:17:09Z L4_L082 summary written
+2026-11-21T21:17:09Z start L4_L083: L083 4 137 64 1000 - 73 40
+2026-11-21T21:20:10Z L4_L083 pass 1 rc=0
+2026-11-21T21:20:10Z L4_L083: nothing left for a resume pass
+{"processed": 8855, "decided": 8855, "status": {"UNSAT": 8855}, "complete": true, "m": 8855, "hits": [], "hit_files": [], "cpu_h": 2.929, "statement": {"field_class": "every field", "covers_char": {"3": true, "5": true, "7": true}}, "path": "L4_L083/summary_20261121T212010Z.json"}
+2026-11-21T21:20:10Z L4_L083 summary written
+2026-11-21T21:20:11Z start L4_L084: L084 4 137 64 1000 - 73 40
+2026-11-21T21:23:12Z L4_L084 pass 1 rc=0
+2026-11-21T21:23:13Z L4_L084: nothing left for a resume pass
+{"processed": 8855, "decided": 8855, "status": {"UNSAT": 8855}, "complete": true, "m": 8855, "hits": [], "hit_files": [], "cpu_h": 2.937, "statement": {"field_class": "every field", "covers_char": {"3": true, "5": true, "7": true}}, "path": "L4_L084/summary_20261121T212313Z.json"}
+2026-11-21T21:23:13Z L4_L084 summary written
+2026-11-21T21:23:13Z start L4_L085: L085 4 137 64 1000 - 73 40
+2026-11-21T21:26:04Z L4_L085 pass 1 rc=0
+2026-11-21T21:26:04Z L4_L085: nothing left for a resume pass
+{"processed": 8855, "decided": 8855, "status": {"UNSAT": 8855}, "complete": true, "m": 8855, "hits": [], "hit_files": [], "cpu_h": 2.862, "statement": {"field_class": "every field", "covers_char": {"3": true, "5": true, "7": true}}, "path": "L4_L085/summary_20261121T212605Z.json"}
+2026-11-21T21:26:05Z L4_L085 summary written
+2026-11-21T21:26:05Z start L4_L086: L086 4 137 64 1000 - 73 40
+2026-11-21T21:28:56Z L4_L086 pass 1 rc=0
+2026-11-21T21:28:56Z L4_L086: nothing left for a resume pass
+{"processed": 8855, "decided": 8855, "status": {"UNSAT": 8855}, "complete": true, "m": 8855, "hits": [], "hit_files": [], "cpu_h": 2.829, "statement": {"field_class": "every field", "covers_char": {"3": true, "5": true, "7": true}}, "path": "L4_L086/summary_20261121T212856Z.json"}
+2026-11-21T21:28:56Z L4_L086 summary written
+2026-11-21T21:28:56Z start L4_L087: L087 4 137 64 1000 - 73 40
+2026-11-21T21:31:48Z L4_L087 pass 1 rc=0
+2026-11-21T21:31:48Z L4_L087: nothing left for a resume pass
+{"processed": 8855, "decided": 8855, "status": {"UNSAT": 8855}, "complete": true, "m": 8855, "hits": [], "hit_files": [], "cpu_h": 2.839, "statement": {"field_class": "every field", "covers_char": {"3": true, "5": true, "7": true}}, "path": "L4_L087/summary_20261121T213148Z.json"}
+2026-11-21T21:31:48Z L4_L087 summary written
+2026-11-21T21:31:48Z start L4_L088: L088 4 137 64 1000 - 73 40
+2026-11-21T21:34:39Z L4_L088 pass 1 rc=0
+2026-11-21T21:34:39Z L4_L088: nothing left for a resume pass
+{"processed": 8855, "decided": 8855, "status": {"UNSAT": 8855}, "complete": true, "m": 8855, "hits": [], "hit_files": [], "cpu_h": 2.842, "statement": {"field_class": "every field", "covers_char": {"3": true, "5": true, "7": true}}, "path": "L4_L088/summary_20261121T213439Z.json"}
+2026-11-21T21:34:39Z L4_L088 summary written
+2026-11-21T21:34:40Z start L4_L089: L089 4 137 64 1000 - 73 40
+2026-11-21T21:37:31Z L4_L089 pass 1 rc=0
+2026-11-21T21:37:31Z L4_L089: nothing left for a resume pass
+{"processed": 8855, "decided": 8855, "status": {"UNSAT": 8855}, "complete": true, "m": 8855, "hits": [], "hit_files": [], "cpu_h": 2.827, "statement": {"field_class": "every field", "covers_char": {"3": true, "5": true, "7": true}}, "path": "L4_L089/summary_20261121T213731Z.json"}
+2026-11-21T21:37:31Z L4_L089 summary written
+2026-11-21T21:37:31Z start L4_L090: L090 4 137 64 1000 - 73 40
+2026-11-21T21:40:22Z L4_L090 pass 1 rc=0
+2026-11-21T21:40:23Z L4_L090: nothing left for a resume pass
+{"processed": 8855, "decided": 8855, "status": {"UNSAT": 8855}, "complete": true, "m": 8855, "hits": [], "hit_files": [], "cpu_h": 2.876, "statement": {"field_class": "every field", "covers_char": {"3": true, "5": true, "7": true}}, "path": "L4_L090/summary_20261121T214023Z.json"}
+2026-11-21T21:40:23Z L4_L090 summary written
+2026-11-21T21:40:23Z start L4_L091: L091 4 137 64 1000 - 73 40
+2026-11-21T21:43:14Z L4_L091 pass 1 rc=0
+2026-11-21T21:43:14Z L4_L091: nothing left for a resume pass
+{"processed": 8855, "decided": 8855, "status": {"UNSAT": 8855}, "complete": true, "m": 8855, "hits": [], "hit_files": [], "cpu_h": 2.871, "statement": {"field_class": "every field", "covers_char": {"3": true, "5": true, "7": true}}, "path": "L4_L091/summary_20261121T214314Z.json"}
+2026-11-21T21:43:14Z L4_L091 summary written
+2026-11-21T21:43:15Z start L4_L092: L092 4 137 64 1000 - 73 40
+2026-11-21T21:46:06Z L4_L092 pass 1 rc=0
+2026-11-21T21:46:06Z L4_L092: nothing left for a resume pass
+{"processed": 8855, "decided": 8855, "status": {"UNSAT": 8855}, "complete": true, "m": 8855, "hits": [], "hit_files": [], "cpu_h": 2.836, "statement": {"field_class": "every field", "covers_char": {"3": true, "5": true, "7": true}}, "path": "L4_L092/summary_20261121T214606Z.json"}
+2026-11-21T21:46:06Z L4_L092 summary written
+2026-11-21T21:46:06Z start L4_L093: L093 4 137 64 1000 - 73 40
+2026-11-21T21:48:58Z L4_L093 pass 1 rc=0
+2026-11-21T21:48:58Z L4_L093: nothing left for a resume pass
+{"processed": 8855, "decided": 8855, "status": {"UNSAT": 8855}, "complete": true, "m": 8855, "hits": [], "hit_files": [], "cpu_h": 2.823, "statement": {"field_class": "every field", "covers_char": {"3": true, "5": true, "7": true}}, "path": "L4_L093/summary_20261121T214858Z.json"}
+2026-11-21T21:48:58Z L4_L093 summary written
+2026-11-21T21:48:58Z start L4_L094: L094 4 137 64 1000 - 73 40
+2026-11-21T21:51:59Z L4_L094 pass 1 rc=0
+2026-11-21T21:51:59Z L4_L094: nothing left for a resume pass
+{"processed": 8855, "decided": 8855, "status": {"UNSAT": 8855}, "complete": true, "m": 8855, "hits": [], "hit_files": [], "cpu_h": 2.877, "statement": {"field_class": "every field", "covers_char": {"3": true, "5": true, "7": true}}, "path": "L4_L094/summary_20261121T215200Z.json"}
+2026-11-21T21:52:00Z L4_L094 summary written
+2026-11-21T21:52:00Z start L4_L095: L095 4 137 64 1000 - 73 40
+2026-11-21T21:54:51Z L4_L095 pass 1 rc=0
+2026-11-21T21:54:51Z L4_L095: nothing left for a resume pass
+{"processed": 8855, "decided": 8855, "status": {"UNSAT": 8855}, "complete": true, "m": 8855, "hits": [], "hit_files": [], "cpu_h": 2.841, "statement": {"field_class": "every field", "covers_char": {"3": true, "5": true, "7": true}}, "path": "L4_L095/summary_20261121T215451Z.json"}
+2026-11-21T21:54:51Z L4_L095 summary written
+2026-11-21T21:54:51Z start L4_L096: L096 4 137 64 1000 - 73 40
+2026-11-21T21:57:53Z L4_L096 pass 1 rc=0
+2026-11-21T21:57:53Z L4_L096: nothing left for a resume pass
+{"processed": 8855, "decided": 8855, "status": {"UNSAT": 8855}, "complete": true, "m": 8855, "hits": [], "hit_files": [], "cpu_h": 2.931, "statement": {"field_class": "every field", "covers_char": {"3": true, "5": true, "7": true}}, "path": "L4_L096/summary_20261121T215753Z.json"}
+2026-11-21T21:57:53Z L4_L096 summary written
+2026-11-21T21:57:53Z start L4_L097: L097 4 137 64 1000 - 73 40
+2026-11-21T22:00:54Z L4_L097 pass 1 rc=0
+2026-11-21T22:00:55Z L4_L097: nothing left for a resume pass
+{"processed": 8855, "decided": 8855, "status": {"UNSAT": 8855}, "complete": true, "m": 8855, "hits": [], "hit_files": [], "cpu_h": 2.915, "statement": {"field_class": "every field", "covers_char": {"3": true, "5": true, "7": true}}, "path": "L4_L097/summary_20261121T220055Z.json"}
+2026-11-21T22:00:55Z L4_L097 summary written
+2026-11-21T22:00:55Z start L4_L098: L098 4 137 64 1000 - 73 40
+2026-11-21T22:03:56Z L4_L098 pass 1 rc=0
+2026-11-21T22:03:56Z L4_L098: nothing left for a resume pass
+{"processed": 8855, "decided": 8855, "status": {"UNSAT": 8855}, "complete": true, "m": 8855, "hits": [], "hit_files": [], "cpu_h": 2.897, "statement": {"field_class": "every field", "covers_char": {"3": true, "5": true, "7": true}}, "path": "L4_L098/summary_20261121T220356Z.json"}
+2026-11-21T22:03:56Z L4_L098 summary written
+2026-11-21T22:03:56Z start L4_L099: L099 4 137 64 1000 - 73 40
+2026-11-21T22:06:58Z L4_L099 pass 1 rc=0
+2026-11-21T22:06:58Z L4_L099: nothing left for a resume pass
+{"processed": 8855, "decided": 8855, "status": {"UNSAT": 8855}, "complete": true, "m": 8855, "hits": [], "hit_files": [], "cpu_h": 2.932, "statement": {"field_class": "every field", "covers_char": {"3": true, "5": true, "7": true}}, "path": "L4_L099/summary_20261121T220658Z.json"}
+2026-11-21T22:06:58Z L4_L099 summary written
+2026-11-21T22:06:58Z start L4_L100: L100 4 137 64 1000 - 73 40
+2026-11-21T22:09:49Z L4_L100 pass 1 rc=0
+2026-11-21T22:09:50Z L4_L100: nothing left for a resume pass
+{"processed": 8855, "decided": 8855, "status": {"UNSAT": 8855}, "complete": true, "m": 8855, "hits": [], "hit_files": [], "cpu_h": 2.811, "statement": {"field_class": "every field", "covers_char": {"3": true, "5": true, "7": true}}, "path": "L4_L100/summary_20261121T220950Z.json"}
+2026-11-21T22:09:50Z L4_L100 summary written
+2026-11-21T22:09:50Z start L4_L101: L101 4 137 64 1000 - 73 40
+2026-11-21T22:12:41Z L4_L101 pass 1 rc=0
+2026-11-21T22:12:41Z L4_L101: nothing left for a resume pass
+{"processed": 8855, "decided": 8855, "status": {"UNSAT": 8855}, "complete": true, "m": 8855, "hits": [], "hit_files": [], "cpu_h": 2.805, "statement": {"field_class": "every field", "covers_char": {"3": true, "5": true, "7": true}}, "path": "L4_L101/summary_20261121T221241Z.json"}
+2026-11-21T22:12:41Z L4_L101 summary written
+2026-11-21T22:12:42Z start L4_L102: L102 4 137 64 1000 - 73 40
+2026-11-21T22:15:33Z L4_L102 pass 1 rc=0
+2026-11-21T22:15:33Z L4_L102: nothing left for a resume pass
+{"processed": 8855, "decided": 8855, "status": {"UNSAT": 8855}, "complete": true, "m": 8855, "hits": [], "hit_files": [], "cpu_h": 2.84, "statement": {"field_class": "every field", "covers_char": {"3": true, "5": true, "7": true}}, "path": "L4_L102/summary_20261121T221533Z.json"}
+2026-11-21T22:15:33Z L4_L102 summary written
+2026-11-21T22:15:33Z start L4_L103: L103 4 137 64 1000 - 73 40
+2026-11-21T22:18:24Z L4_L103 pass 1 rc=0
+2026-11-21T22:18:25Z L4_L103: nothing left for a resume pass
+{"processed": 8855, "decided": 8855, "status": {"UNSAT": 8855}, "complete": true, "m": 8855, "hits": [], "hit_files": [], "cpu_h": 2.797, "statement": {"field_class": "every field", "covers_char": {"3": true, "5": true, "7": true}}, "path": "L4_L103/summary_20261121T221825Z.json"}
+2026-11-21T22:18:25Z L4_L103 summary written
+2026-11-21T22:18:25Z start L4_L104: L104 4 137 64 1000 - 73 40
+2026-11-21T22:21:16Z L4_L104 pass 1 rc=0
+2026-11-21T22:21:16Z L4_L104: nothing left for a resume pass
+{"processed": 8855, "decided": 8855, "status": {"UNSAT": 8855}, "complete": true, "m": 8855, "hits": [], "hit_files": [], "cpu_h": 2.773, "statement": {"field_class": "every field", "covers_char": {"3": true, "5": true, "7": true}}, "path": "L4_L104/summary_20261121T222116Z.json"}
+2026-11-21T22:21:16Z L4_L104 summary written
+2026-11-21T22:21:16Z start L4_L105: L105 4 137 64 1000 - 73 40
+2026-11-21T22:24:08Z L4_L105 pass 1 rc=0
+2026-11-21T22:24:08Z L4_L105: nothing left for a resume pass
+{"processed": 8855, "decided": 8855, "status": {"UNSAT": 8855}, "complete": true, "m": 8855, "hits": [], "hit_files": [], "cpu_h": 2.779, "statement": {"field_class": "every field", "covers_char": {"3": true, "5": true, "7": true}}, "path": "L4_L105/summary_20261121T222408Z.json"}
+2026-11-21T22:24:08Z L4_L105 summary written
+2026-11-21T22:24:08Z start L4_L106: L106 4 137 64 1000 - 73 40
+2026-11-21T22:26:59Z L4_L106 pass 1 rc=0
+2026-11-21T22:26:59Z L4_L106: nothing left for a resume pass
+{"processed": 8855, "decided": 8855, "status": {"UNSAT": 8855}, "complete": true, "m": 8855, "hits": [], "hit_files": [], "cpu_h": 2.879, "statement": {"field_class": "every field", "covers_char": {"3": true, "5": true, "7": true}}, "path": "L4_L106/summary_20261121T222700Z.json"}
+2026-11-21T22:27:00Z L4_L106 summary written
+2026-11-21T22:27:00Z start L4_L107: L107 4 137 64 1000 - 73 40
+2026-11-21T22:29:51Z L4_L107 pass 1 rc=0
+2026-11-21T22:29:51Z L4_L107: nothing left for a resume pass
+{"processed": 8855, "decided": 8855, "status": {"UNSAT": 8855}, "complete": true, "m": 8855, "hits": [], "hit_files": [], "cpu_h": 2.814, "statement": {"field_class": "every field", "covers_char": {"3": true, "5": true, "7": true}}, "path": "L4_L107/summary_20261121T222951Z.json"}
+2026-11-21T22:29:51Z L4_L107 summary written
+2026-11-21T22:29:51Z start L4_L108: L108 4 137 64 1000 - 73 40
+2026-11-21T22:32:43Z L4_L108 pass 1 rc=0
+2026-11-21T22:32:43Z L4_L108: nothing left for a resume pass
+{"processed": 8855, "decided": 8855, "status": {"UNSAT": 8855}, "complete": true, "m": 8855, "hits": [], "hit_files": [], "cpu_h": 2.822, "statement": {"field_class": "every field", "covers_char": {"3": true, "5": true, "7": true}}, "path": "L4_L108/summary_20261121T223243Z.json"}
+2026-11-21T22:32:43Z L4_L108 summary written
+2026-11-21T22:32:43Z start L4_L109: L109 4 137 64 1000 - 73 40
+2026-11-21T22:35:34Z L4_L109 pass 1 rc=0
+2026-11-21T22:35:34Z L4_L109: nothing left for a resume pass
+{"processed": 8855, "decided": 8855, "status": {"UNSAT": 8855}, "complete": true, "m": 8855, "hits": [], "hit_files": [], "cpu_h": 2.804, "statement": {"field_class": "every field", "covers_char": {"3": true, "5": true, "7": true}}, "path": "L4_L109/summary_20261121T223535Z.json"}
+2026-11-21T22:35:35Z L4_L109 summary written
+2026-11-21T22:35:35Z start L4_L110: L110 4 137 64 1000 - 73 40
+2026-11-21T22:38:26Z L4_L110 pass 1 rc=0
+2026-11-21T22:38:26Z L4_L110: nothing left for a resume pass
+{"processed": 8855, "decided": 8855, "status": {"UNSAT": 8855}, "complete": true, "m": 8855, "hits": [], "hit_files": [], "cpu_h": 2.766, "statement": {"field_class": "every field", "covers_char": {"3": true, "5": true, "7": true}}, "path": "L4_L110/summary_20261121T223826Z.json"}
+2026-11-21T22:38:26Z L4_L110 summary written
+2026-11-21T22:38:26Z start L4_L111: L111 4 137 64 1000 - 73 40
+2026-11-21T22:41:18Z L4_L111 pass 1 rc=0
+2026-11-21T22:41:18Z L4_L111: nothing left for a resume pass
+{"processed": 8855, "decided": 8855, "status": {"UNSAT": 8855}, "complete": true, "m": 8855, "hits": [], "hit_files": [], "cpu_h": 2.833, "statement": {"field_class": "every field", "covers_char": {"3": true, "5": true, "7": true}}, "path": "L4_L111/summary_20261121T224118Z.json"}
+2026-11-21T22:41:18Z L4_L111 summary written
+2026-11-21T22:41:18Z start L4_L112: L112 4 137 64 1000 - 73 40
+2026-11-21T22:44:19Z L4_L112 pass 1 rc=0
+2026-11-21T22:44:19Z L4_L112: nothing left for a resume pass
+{"processed": 8855, "decided": 8855, "status": {"UNSAT": 8855}, "complete": true, "m": 8855, "hits": [], "hit_files": [], "cpu_h": 2.848, "statement": {"field_class": "every field", "covers_char": {"3": true, "5": true, "7": true}}, "path": "L4_L112/summary_20261121T224419Z.json"}
+2026-11-21T22:44:19Z L4_L112 summary written
+2026-11-21T22:44:20Z start L4_L113: L113 4 137 64 1000 - 73 40
+2026-11-21T22:47:11Z L4_L113 pass 1 rc=0
+2026-11-21T22:47:11Z L4_L113: nothing left for a resume pass
+{"processed": 8855, "decided": 8855, "status": {"UNSAT": 8855}, "complete": true, "m": 8855, "hits": [], "hit_files": [], "cpu_h": 2.871, "statement": {"field_class": "every field", "covers_char": {"3": true, "5": true, "7": true}}, "path": "L4_L113/summary_20261121T224711Z.json"}
+2026-11-21T22:47:11Z L4_L113 summary written
+2026-11-21T22:47:11Z start L4_L114: L114 4 137 64 1000 - 73 40
+2026-11-21T22:50:03Z L4_L114 pass 1 rc=0
+2026-11-21T22:50:03Z L4_L114: nothing left for a resume pass
+{"processed": 8855, "decided": 8855, "status": {"UNSAT": 8855}, "complete": true, "m": 8855, "hits": [], "hit_files": [], "cpu_h": 2.847, "statement": {"field_class": "every field", "covers_char": {"3": true, "5": true, "7": true}}, "path": "L4_L114/summary_20261121T225003Z.json"}
+2026-11-21T22:50:03Z L4_L114 summary written
+2026-11-21T22:50:03Z start L4_L115: L115 4 137 64 1000 - 73 40
+2026-11-21T22:52:54Z L4_L115 pass 1 rc=0
+2026-11-21T22:52:54Z L4_L115: nothing left for a resume pass
+{"processed": 8855, "decided": 8855, "status": {"UNSAT": 8855}, "complete": true, "m": 8855, "hits": [], "hit_files": [], "cpu_h": 2.788, "statement": {"field_class": "every field", "covers_char": {"3": true, "5": true, "7": true}}, "path": "L4_L115/summary_20261121T225255Z.json"}
+2026-11-21T22:52:55Z L4_L115 summary written
+2026-11-21T22:52:55Z start L4_L116: L116 4 137 64 1000 - 73 40
+2026-11-21T22:55:46Z L4_L116 pass 1 rc=0
+2026-11-21T22:55:46Z L4_L116: nothing left for a resume pass
+{"processed": 8855, "decided": 8855, "status": {"UNSAT": 8855}, "complete": true, "m": 8855, "hits": [], "hit_files": [], "cpu_h": 2.84, "statement": {"field_class": "every field", "covers_char": {"3": true, "5": true, "7": true}}, "path": "L4_L116/summary_20261121T225546Z.json"}
+2026-11-21T22:55:46Z L4_L116 summary written
+2026-11-21T22:55:46Z start L4_L117: L117 4 137 64 1000 - 73 40
+2026-11-21T22:58:38Z L4_L117 pass 1 rc=0
+2026-11-21T22:58:38Z L4_L117: nothing left for a resume pass
+{"processed": 8855, "decided": 8855, "status": {"UNSAT": 8855}, "complete": true, "m": 8855, "hits": [], "hit_files": [], "cpu_h": 2.865, "statement": {"field_class": "every field", "covers_char": {"3": true, "5": true, "7": true}}, "path": "L4_L117/summary_20261121T225838Z.json"}
+2026-11-21T22:58:38Z L4_L117 summary written
+2026-11-21T22:58:38Z start L4_L118: L118 4 137 64 1000 - 73 40
+2026-11-21T23:01:29Z L4_L118 pass 1 rc=0
+2026-11-21T23:01:29Z L4_L118: nothing left for a resume pass
+{"processed": 8855, "decided": 8855, "status": {"UNSAT": 8855}, "complete": true, "m": 8855, "hits": [], "hit_files": [], "cpu_h": 2.859, "statement": {"field_class": "every field", "covers_char": {"3": true, "5": true, "7": true}}, "path": "L4_L118/summary_20261121T230130Z.json"}
+2026-11-21T23:01:30Z L4_L118 summary written
+2026-11-21T23:01:30Z start L4_L119: L119 4 137 64 1000 - 73 40
+2026-11-21T23:04:21Z L4_L119 pass 1 rc=0
+2026-11-21T23:04:21Z L4_L119: nothing left for a resume pass
+{"processed": 8855, "decided": 8855, "status": {"UNSAT": 8855}, "complete": true, "m": 8855, "hits": [], "hit_files": [], "cpu_h": 2.89, "statement": {"field_class": "every field", "covers_char": {"3": true, "5": true, "7": true}}, "path": "L4_L119/summary_20261121T230421Z.json"}
+2026-11-21T23:04:21Z L4_L119 summary written
+2026-11-21T23:04:22Z start L4_L120: L120 4 137 64 1000 - 73 40
+2026-11-21T23:07:13Z L4_L120 pass 1 rc=0
+2026-11-21T23:07:13Z L4_L120: nothing left for a resume pass
+{"processed": 8855, "decided": 8855, "status": {"UNSAT": 8855}, "complete": true, "m": 8855, "hits": [], "hit_files": [], "cpu_h": 2.841, "statement": {"field_class": "every field", "covers_char": {"3": true, "5": true, "7": true}}, "path": "L4_L120/summary_20261121T230713Z.json"}
+2026-11-21T23:07:13Z L4_L120 summary written
+2026-11-21T23:07:13Z start L4_L121: L121 4 137 64 1000 - 73 40
+2026-11-21T23:10:05Z L4_L121 pass 1 rc=0
+2026-11-21T23:10:05Z L4_L121: nothing left for a resume pass
+{"processed": 8855, "decided": 8855, "status": {"UNSAT": 8855}, "complete": true, "m": 8855, "hits": [], "hit_files": [], "cpu_h": 2.839, "statement": {"field_class": "every field", "covers_char": {"3": true, "5": true, "7": true}}, "path": "L4_L121/summary_20261121T231005Z.json"}
+2026-11-21T23:10:05Z L4_L121 summary written
+2026-11-21T23:10:05Z start L4_L122: L122 4 137 64 1000 - 73 40
+2026-11-21T23:12:56Z L4_L122 pass 1 rc=0
+2026-11-21T23:12:56Z L4_L122: nothing left for a resume pass
+{"processed": 8855, "decided": 8855, "status": {"UNSAT": 8855}, "complete": true, "m": 8855, "hits": [], "hit_files": [], "cpu_h": 2.787, "statement": {"field_class": "every field", "covers_char": {"3": true, "5": true, "7": true}}, "path": "L4_L122/summary_20261121T231257Z.json"}
+2026-11-21T23:12:57Z L4_L122 summary written
+2026-11-21T23:12:57Z start L4_L123: L123 4 137 64 1000 - 73 40
+2026-11-21T23:15:48Z L4_L123 pass 1 rc=0
+2026-11-21T23:15:48Z L4_L123: nothing left for a resume pass
+{"processed": 8855, "decided": 8855, "status": {"UNSAT": 8855}, "complete": true, "m": 8855, "hits": [], "hit_files": [], "cpu_h": 2.78, "statement": {"field_class": "every field", "covers_char": {"3": true, "5": true, "7": true}}, "path": "L4_L123/summary_20261121T231548Z.json"}
+2026-11-21T23:15:48Z L4_L123 summary written
+2026-11-21T23:15:48Z start L4_L124: L124 4 137 64 1000 - 73 40
+2026-11-21T23:18:40Z L4_L124 pass 1 rc=0
+2026-11-21T23:18:40Z L4_L124: nothing left for a resume pass
+{"processed": 8855, "decided": 8855, "status": {"UNSAT": 8855}, "complete": true, "m": 8855, "hits": [], "hit_files": [], "cpu_h": 2.768, "statement": {"field_class": "every field", "covers_char": {"3": true, "5": true, "7": true}}, "path": "L4_L124/summary_20261121T231840Z.json"}
+2026-11-21T23:18:40Z L4_L124 summary written
+2026-11-21T23:18:40Z start L4_L125: L125 4 137 64 1000 - 73 40
+2026-11-21T23:21:31Z L4_L125 pass 1 rc=0
+2026-11-21T23:21:31Z L4_L125: nothing left for a resume pass
+{"processed": 8855, "decided": 8855, "status": {"UNSAT": 8855}, "complete": true, "m": 8855, "hits": [], "hit_files": [], "cpu_h": 2.781, "statement": {"field_class": "every field", "covers_char": {"3": true, "5": true, "7": true}}, "path": "L4_L125/summary_20261121T232131Z.json"}
+2026-11-21T23:21:31Z L4_L125 summary written
+2026-11-21T23:21:32Z start L4_L126: L126 4 137 64 1000 - 73 40
+2026-11-21T23:24:23Z L4_L126 pass 1 rc=0
+2026-11-21T23:24:23Z L4_L126: nothing left for a resume pass
+{"processed": 8855, "decided": 8855, "status": {"UNSAT": 8855}, "complete": true, "m": 8855, "hits": [], "hit_files": [], "cpu_h": 2.739, "statement": {"field_class": "every field", "covers_char": {"3": true, "5": true, "7": true}}, "path": "L4_L126/summary_20261121T232423Z.json"}
+2026-11-21T23:24:23Z L4_L126 summary written
+2026-11-21T23:24:23Z start L4_L127: L127 4 137 64 1000 - 73 40
+2026-11-21T23:27:14Z L4_L127 pass 1 rc=0
+2026-11-21T23:27:15Z L4_L127: nothing left for a resume pass
+{"processed": 8855, "decided": 8855, "status": {"UNSAT": 8855}, "complete": true, "m": 8855, "hits": [], "hit_files": [], "cpu_h": 2.776, "statement": {"field_class": "every field", "covers_char": {"3": true, "5": true, "7": true}}, "path": "L4_L127/summary_20261121T232715Z.json"}
+2026-11-21T23:27:15Z L4_L127 summary written
+2026-11-21T23:27:15Z start L4_L128: L128 4 137 64 1000 - 73 40
+2026-11-21T23:30:06Z L4_L128 pass 1 rc=0
+2026-11-21T23:30:06Z L4_L128: nothing left for a resume pass
+{"processed": 8855, "decided": 8855, "status": {"UNSAT": 8855}, "complete": true, "m": 8855, "hits": [], "hit_files": [], "cpu_h": 2.862, "statement": {"field_class": "every field", "covers_char": {"3": true, "5": true, "7": true}}, "path": "L4_L128/summary_20261121T233006Z.json"}
+2026-11-21T23:30:06Z L4_L128 summary written
+2026-11-21T23:30:07Z start L4_L129: L129 4 137 64 1000 - 73 40
+2026-11-21T23:32:58Z L4_L129 pass 1 rc=0
+2026-11-21T23:32:58Z L4_L129: nothing left for a resume pass
+{"processed": 8855, "decided": 8855, "status": {"UNSAT": 8855}, "complete": true, "m": 8855, "hits": [], "hit_files": [], "cpu_h": 2.8, "statement": {"field_class": "every field", "covers_char": {"3": true, "5": true, "7": true}}, "path": "L4_L129/summary_20261121T233258Z.json"}
+2026-11-21T23:32:58Z L4_L129 summary written
+2026-11-21T23:32:58Z start L4_L130: L130 4 137 64 1000 - 73 40
+2026-11-21T23:35:50Z L4_L130 pass 1 rc=0
+2026-11-21T23:35:50Z L4_L130: nothing left for a resume pass
+{"processed": 8855, "decided": 8855, "status": {"UNSAT": 8855}, "complete": true, "m": 8855, "hits": [], "hit_files": [], "cpu_h": 2.769, "statement": {"field_class": "every field", "covers_char": {"3": true, "5": true, "7": true}}, "path": "L4_L130/summary_20261121T233550Z.json"}
+2026-11-21T23:35:50Z L4_L130 summary written
+2026-11-21T23:35:50Z start L4_L131: L131 4 137 64 1000 - 73 40
+2026-11-21T23:38:41Z L4_L131 pass 1 rc=0
+2026-11-21T23:38:42Z L4_L131: nothing left for a resume pass
+{"processed": 8855, "decided": 8855, "status": {"UNSAT": 8855}, "complete": true, "m": 8855, "hits": [], "hit_files": [], "cpu_h": 2.778, "statement": {"field_class": "every field", "covers_char": {"3": true, "5": true, "7": true}}, "path": "L4_L131/summary_20261121T233842Z.json"}
+2026-11-21T23:38:42Z L4_L131 summary written
+2026-11-21T23:38:42Z start L4_L132: L132 4 137 64 1000 - 73 40
+2026-11-21T23:41:33Z L4_L132 pass 1 rc=0
+2026-11-21T23:41:33Z L4_L132: nothing left for a resume pass
+{"processed": 8855, "decided": 8855, "status": {"UNSAT": 8855}, "complete": true, "m": 8855, "hits": [], "hit_files": [], "cpu_h": 2.8, "statement": {"field_class": "every field", "covers_char": {"3": true, "5": true, "7": true}}, "path": "L4_L132/summary_20261121T234133Z.json"}
+2026-11-21T23:41:33Z L4_L132 summary written
+2026-11-21T23:41:34Z start L4_L133: L133 4 137 64 1000 - 73 40
+2026-11-21T23:44:25Z L4_L133 pass 1 rc=0
+2026-11-21T23:44:25Z L4_L133: nothing left for a resume pass
+{"processed": 8855, "decided": 8855, "status": {"UNSAT": 8855}, "complete": true, "m": 8855, "hits": [], "hit_files": [], "cpu_h": 2.835, "statement": {"field_class": "every field", "covers_char": {"3": true, "5": true, "7": true}}, "path": "L4_L133/summary_20261121T234425Z.json"}
+2026-11-21T23:44:25Z L4_L133 summary written
+2026-11-21T23:44:25Z start L4_L134: L134 4 137 64 1000 - 73 40
+2026-11-21T23:47:17Z L4_L134 pass 1 rc=0
+2026-11-21T23:47:17Z L4_L134: nothing left for a resume pass
+{"processed": 8855, "decided": 8855, "status": {"UNSAT": 8854, "ALL_REFUTED": 1}, "complete": true, "m": 8855, "hits": [], "hit_files": [], "cpu_h": 2.803, "statement": {"field_class": "every field", "covers_char": {"3": true, "5": true, "7": true}}, "path": "L4_L134/summary_20261121T234717Z.json"}
+2026-11-21T23:47:17Z L4_L134 summary written
+2026-11-21T23:47:17Z start L4_L135: L135 4 137 64 1000 - 73 40
+2026-11-21T23:50:08Z L4_L135 pass 1 rc=0
+2026-11-21T23:50:08Z L4_L135: nothing left for a resume pass
+{"processed": 8855, "decided": 8855, "status": {"UNSAT": 8855}, "complete": true, "m": 8855, "hits": [], "hit_files": [], "cpu_h": 2.855, "statement": {"field_class": "every field", "covers_char": {"3": true, "5": true, "7": true}}, "path": "L4_L135/summary_20261121T235009Z.json"}
+2026-11-21T23:50:09Z L4_L135 summary written
+2026-11-21T23:50:09Z start L4_L136: L136 4 137 64 1000 - 73 40
+2026-11-21T23:53:00Z L4_L136 pass 1 rc=0
+2026-11-21T23:53:00Z L4_L136: nothing left for a resume pass
+{"processed": 8855, "decided": 8855, "status": {"UNSAT": 8855}, "complete": true, "m": 8855, "hits": [], "hit_files": [], "cpu_h": 2.8, "statement": {"field_class": "every field", "covers_char": {"3": true, "5": true, "7": true}}, "path": "L4_L136/summary_20261121T235300Z.json"}
+2026-11-21T23:53:00Z L4_L136 summary written
+2026-11-21T23:53:00Z start L4_L137: L137 4 137 64 1000 - 73 40
+2026-11-21T23:55:52Z L4_L137 pass 1 rc=0
+2026-11-21T23:55:52Z L4_L137: nothing left for a resume pass
+{"processed": 8855, "decided": 8855, "status": {"UNSAT": 8855}, "complete": true, "m": 8855, "hits": [], "hit_files": [], "cpu_h": 2.795, "statement": {"field_class": "every field", "covers_char": {"3": true, "5": true, "7": true}}, "path": "L4_L137/summary_20261121T235552Z.json"}
+2026-11-21T23:55:52Z L4_L137 summary written
+2026-11-21T23:55:52Z start L4_L138: L138 4 137 64 1000 - 73 40
+2026-11-21T23:58:43Z L4_L138 pass 1 rc=0
+2026-11-21T23:58:44Z L4_L138: nothing left for a resume pass
+{"processed": 8855, "decided": 8855, "status": {"UNSAT": 8855}, "complete": true, "m": 8855, "hits": [], "hit_files": [], "cpu_h": 2.81, "statement": {"field_class": "every field", "covers_char": {"3": true, "5": true, "7": true}}, "path": "L4_L138/summary_20261121T235844Z.json"}
+2026-11-21T23:58:44Z L4_L138 summary written
+2026-11-21T23:58:44Z start L4_L139: L139 4 137 64 1000 - 73 40
+2026-11-22T00:01:35Z L4_L139 pass 1 rc=0
+2026-11-22T00:01:35Z L4_L139: nothing left for a resume pass
+{"processed": 8855, "decided": 8855, "status": {"UNSAT": 8855}, "complete": true, "m": 8855, "hits": [], "hit_files": [], "cpu_h": 2.86, "statement": {"field_class": "every field", "covers_char": {"3": true, "5": true, "7": true}}, "path": "L4_L139/summary_20261122T000135Z.json"}
+2026-11-22T00:01:35Z L4_L139 summary written
+2026-11-22T00:01:36Z start L4_L140: L140 4 137 64 1000 - 73 40
+2026-11-22T00:04:27Z L4_L140 pass 1 rc=0
+2026-11-22T00:04:27Z L4_L140: nothing left for a resume pass
+{"processed": 8855, "decided": 8855, "status": {"UNSAT": 8855}, "complete": true, "m": 8855, "hits": [], "hit_files": [], "cpu_h": 2.836, "statement": {"field_class": "every field", "covers_char": {"3": true, "5": true, "7": true}}, "path": "L4_L140/summary_20261122T000427Z.json"}
+2026-11-22T00:04:27Z L4_L140 summary written
+2026-11-22T00:04:27Z start L4_L141: L141 4 137 64 1000 - 73 40
+2026-11-22T00:07:19Z L4_L141 pass 1 rc=0
+2026-11-22T00:07:19Z L4_L141: nothing left for a resume pass
+{"processed": 8855, "decided": 8855, "status": {"UNSAT": 8855}, "complete": true, "m": 8855, "hits": [], "hit_files": [], "cpu_h": 2.837, "statement": {"field_class": "every field", "covers_char": {"3": true, "5": true, "7": true}}, "path": "L4_L141/summary_20261122T000719Z.json"}
+2026-11-22T00:07:19Z L4_L141 summary written
+{"prefix": "L4_", "library_patterns": 142, "started": 142, "complete": 142, "field_classes_of_complete": ["every field"], "freed_sets": 1239850, "cores": 71, "residual": 0, "cert_errors": 0, "cert_timeouts": 0, "cpu_h": 413.512} hits 0 open 0
+2026-11-22T00:07:47Z waiting until Phase 13 Q3 and Q4 are DONE and no Phase 13 process runs
+2026-11-22T01:07:49Z still waiting for Phase 13 Q3 and Q4 (1 h)
+2026-11-22T02:07:51Z still waiting for Phase 13 Q3 and Q4 (2 h)
+2026-11-22T03:07:53Z still waiting for Phase 13 Q3 and Q4 (3 h)
+2026-11-22T04:07:54Z still waiting for Phase 13 Q3 and Q4 (4 h)
+2026-11-22T05:07:56Z still waiting for Phase 13 Q3 and Q4 (5 h)

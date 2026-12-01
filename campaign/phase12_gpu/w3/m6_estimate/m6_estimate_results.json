@@ -1,0 +1,761 @@
+{
+ "n_subsets": 100947,
+ "n_orbit_reps": 16359,
+ "n_kruskal_settled": 68285,
+ "n_uncertified_subsets": 32662,
+ "n_orbit_reps_all_subsets": 50601,
+ "restricted_slot_counts_over_reps": {
+  "0": 1308,
+  "1": 7832,
+  "2": 7219
+ },
+ "validation_k4_k5": {
+  "k5_certified_27538": true,
+  "k5_uncertified_6111": true,
+  "k5_reps_3066": true,
+  "k4_certified_7974": true,
+  "k4_all_reps_4465": true
+ },
+ "seed": 20261114,
+ "sample_size": 24,
+ "n_ran": 10,
+ "n_not_started": 14,
+ "timeouts": 5,
+ "any_sat": false,
+ "control": {
+  "phase": "control",
+  "order": 0,
+  "freed": [
+   0,
+   1,
+   2,
+   18,
+   19,
+   20
+  ],
+  "budget": 138,
+  "wall_s": 1802.0,
+  "rc": 1,
+  "status": "TIMEOUT"
+ },
+ "control_ok": false,
+ "control_solver_status": "TIMEOUT",
+ "control_assignment": {
+  "control": "assignment",
+  "freed": [
+   0,
+   1,
+   2,
+   18,
+   19,
+   20
+  ],
+  "budget": 138,
+  "restricted_slots": [
+   1
+  ],
+  "clauses": 161880,
+  "status": "SAT",
+  "valid": true,
+  "support": 138,
+  "model_equals_R_normal_form": true,
+  "solve_s": 0.024,
+  "total_s": 1.35,
+  "ok": true
+ },
+ "control_assignment_ok": true,
+ "median_s": 1140.0,
+ "p90_s": 1800.0,
+ "max_s": 1800.0,
+ "mean_s": 1044.0,
+ "min_s": 105.4,
+ "total_sample_cpu_s": 10439.8,
+ "projection_cpu_h": {
+  "median": 5180.1,
+  "mean": 4744.0,
+  "m5shape": 12541.7,
+  "lognorm": 38150.8,
+  "strat": 4485.7,
+  "strat2_mean": 4503.1,
+  "strat2_lognorm": 1455920.9
+ },
+ "lognorm_fit": {
+  "mu": 7.226,
+  "sigma": 1.902,
+  "mean_s": 8395.6,
+  "p99_s": 114794.1,
+  "median_s": 1374.5
+ },
+ "bootstrap_mean_cpu_h_5_95": [
+  2924.5,
+  6705.5
+ ],
+ "strata2_fit": {
+  "2_slots": {
+   "n": 4,
+   "timeouts": 0,
+   "N": 7219,
+   "mean_s": 273.6,
+   "lognorm_mean_s": 276.5,
+   "lognorm_median_s": 233.7,
+   "lognorm_sigma": 0.58
+  },
+  "0_or_1_slots": {
+   "n": 6,
+   "timeouts": 5,
+   "N": 9140,
+   "mean_s": 1557.6,
+   "lognorm_mean_s": 573229.7,
+   "lognorm_median_s": 20067.8,
+   "lognorm_sigma": 2.589
+  }
+ },
+ "by_slots": {
+  "0": {
+   "n": 1,
+   "median_s": 1800.0,
+   "mean_s": 1800.0
+  },
+  "1": {
+   "n": 5,
+   "median_s": 1800.0,
+   "mean_s": 1509.1
+  },
+  "2": {
+   "n": 4,
+   "median_s": 254.5,
+   "mean_s": 273.6
+  }
+ },
+ "m5_estimator_check": {
+  "n": 10,
+  "true_cpu_h": 33.4,
+  "ratio_5_50_95": {
+   "median": [
+    0.28,
+    0.42,
+    0.83
+   ],
+   "mean": [
+    0.39,
+    0.86,
+    2.04
+   ],
+   "lognorm": [
+    0.39,
+    0.8,
+    1.85
+   ],
+   "m5shape": [
+    0.67,
+    1.02,
+    2.02
+   ]
+  }
+ },
+ "m5_sweep_stats_s": {
+  "median": 16.2,
+  "mean": 39.2,
+  "p90": 97.2,
+  "max": 790.6
+ },
+ "calib_m5": [
+  {
+   "freed": [
+    1,
+    11,
+    13,
+    18,
+    22
+   ],
+   "status": "UNSAT",
+   "wall_s": 21.8,
+   "sec": 15.52,
+   "m5_sweep_sec": 10.4
+  },
+  {
+   "freed": [
+    6,
+    11,
+    12,
+    15,
+    16
+   ],
+   "status": "UNSAT",
+   "wall_s": 24.1,
+   "sec": 17.93,
+   "m5_sweep_sec": 12.2
+  },
+  {
+   "freed": [
+    6,
+    12,
+    15,
+    16,
+    21
+   ],
+   "status": "UNSAT",
+   "wall_s": 34.1,
+   "sec": 21.54,
+   "m5_sweep_sec": 16.2
+  },
+  {
+   "freed": [
+    2,
+    6,
+    14,
+    15,
+    21
+   ],
+   "status": "UNSAT",
+   "wall_s": 46.0,
+   "sec": 37.0,
+   "m5_sweep_sec": 26.5
+  }
+ ],
+ "calib_ratio_this_run_over_m5_sweep": 1.41,
+ "sample": [
+  {
+   "order": 1,
+   "rep_index": 3947,
+   "freed": [
+    1,
+    2,
+    3,
+    12,
+    14,
+    20
+   ],
+   "status": "UNSAT",
+   "wall_s": 330.9,
+   "sec": 328.05,
+   "encode_s": 0.76,
+   "solve_s": 326.46,
+   "cpu_s": 208.69,
+   "restricted_slots": [
+    1,
+    2
+   ],
+   "clauses": 162570,
+   "conflicts": 227858
+  },
+  {
+   "order": 2,
+   "rep_index": 9069,
+   "freed": [
+    1,
+    5,
+    11,
+    13,
+    15,
+    22
+   ],
+   "status": "UNSAT",
+   "wall_s": 345.5,
+   "sec": 336.12,
+   "encode_s": 0.93,
+   "solve_s": 334.37,
+   "cpu_s": 186.36,
+   "restricted_slots": [
+    2
+   ],
+   "clauses": 159242,
+   "conflicts": 198685
+  },
+  {
+   "order": 3,
+   "rep_index": 9616,
+   "freed": [
+    1,
+    6,
+    11,
+    14,
+    15,
+    16
+   ],
+   "status": "UNSAT",
+   "wall_s": 105.4,
+   "sec": 99.46,
+   "encode_s": 0.9,
+   "solve_s": 97.77,
+   "cpu_s": 56.05,
+   "restricted_slots": [
+    0,
+    2
+   ],
+   "clauses": 159756,
+   "conflicts": 57912
+  },
+  {
+   "order": 4,
+   "rep_index": 15229,
+   "freed": [
+    6,
+    8,
+    10,
+    15,
+    20,
+    21
+   ],
+   "status": "UNSAT",
+   "wall_s": 178.1,
+   "sec": 172.58,
+   "encode_s": 0.83,
+   "solve_s": 170.9,
+   "cpu_s": 117.3,
+   "restricted_slots": [
+    0,
+    2
+   ],
+   "clauses": 162918,
+   "conflicts": 180336
+  },
+  {
+   "order": 0,
+   "rep_index": 1049,
+   "freed": [
+    0,
+    1,
+    2,
+    18,
+    19,
+    20
+   ],
+   "status": "TIMEOUT",
+   "wall_s": 1806.0,
+   "sec": null,
+   "encode_s": null,
+   "solve_s": null,
+   "cpu_s": null,
+   "restricted_slots": null,
+   "clauses": null,
+   "conflicts": null
+  },
+  {
+   "order": 6,
+   "rep_index": 8280,
+   "freed": [
+    1,
+    3,
+    11,
+    12,
+    13,
+    18
+   ],
+   "status": "UNSAT",
+   "wall_s": 479.9,
+   "sec": 445.1,
+   "encode_s": 3.31,
+   "solve_s": 439.94,
+   "cpu_s": 260.14,
+   "restricted_slots": [
+    1,
+    2
+   ],
+   "clauses": 161750,
+   "conflicts": 322228
+  },
+  {
+   "order": 5,
+   "rep_index": 7935,
+   "freed": [
+    1,
+    3,
+    7,
+    9,
+    17,
+    21
+   ],
+   "status": "TIMEOUT",
+   "wall_s": 1800.1,
+   "sec": null,
+   "encode_s": null,
+   "solve_s": null,
+   "cpu_s": null,
+   "restricted_slots": null,
+   "clauses": null,
+   "conflicts": null
+  },
+  {
+   "order": 7,
+   "rep_index": 12525,
+   "freed": [
+    3,
+    6,
+    7,
+    13,
+    16,
+    22
+   ],
+   "status": "TIMEOUT",
+   "wall_s": 1800.9,
+   "sec": null,
+   "encode_s": null,
+   "solve_s": null,
+   "cpu_s": null,
+   "restricted_slots": null,
+   "clauses": null,
+   "conflicts": null
+  },
+  {
+   "order": 8,
+   "rep_index": 2112,
+   "freed": [
+    0,
+    3,
+    7,
+    8,
+    9,
+    16
+   ],
+   "status": "TIMEOUT",
+   "wall_s": 1801.2,
+   "sec": null,
+   "encode_s": null,
+   "solve_s": null,
+   "cpu_s": null,
+   "restricted_slots": null,
+   "clauses": null,
+   "conflicts": null
+  },
+  {
+   "order": 9,
+   "rep_index": 8145,
+   "freed": [
+    1,
+    3,
+    8,
+    16,
+    17,
+    22
+   ],
+   "status": "TIMEOUT",
+   "wall_s": 1800.4,
+   "sec": null,
+   "encode_s": null,
+   "solve_s": null,
+   "cpu_s": null,
+   "restricted_slots": null,
+   "clauses": null,
+   "conflicts": null
+  },
+  {
+   "order": 10,
+   "rep_index": 402,
+   "freed": [
+    0,
+    1,
+    2,
+    6,
+    8,
+    17
+   ],
+   "status": "NOT_STARTED",
+   "wall_s": null,
+   "sec": null,
+   "encode_s": null,
+   "solve_s": null,
+   "cpu_s": null,
+   "restricted_slots": null,
+   "clauses": null,
+   "conflicts": null
+  },
+  {
+   "order": 11,
+   "rep_index": 7169,
+   "freed": [
+    1,
+    2,
+    11,
+    19,
+    20,
+    22
+   ],
+   "status": "NOT_STARTED",
+   "wall_s": null,
+   "sec": null,
+   "encode_s": null,
+   "solve_s": null,
+   "cpu_s": null,
+   "restricted_slots": null,
+   "clauses": null,
+   "conflicts": null
+  },
+  {
+   "order": 12,
+   "rep_index": 12832,
+   "freed": [
+    3,
+    6,
+    10,
+    12,
+    15,
+    18
+   ],
+   "status": "NOT_STARTED",
+   "wall_s": null,
+   "sec": null,
+   "encode_s": null,
+   "solve_s": null,
+   "cpu_s": null,
+   "restricted_slots": null,
+   "clauses": null,
+   "conflicts": null
+  },
+  {
+   "order": 13,
+   "rep_index": 13838,
+   "freed": [
+    3,
+    8,
+    11,
+    12,
+    15,
+    22
+   ],
+   "status": "NOT_STARTED",
+   "wall_s": null,
+   "sec": null,
+   "encode_s": null,
+   "solve_s": null,
+   "cpu_s": null,
+   "restricted_slots": null,
+   "clauses": null,
+   "conflicts": null
+  },
+  {
+   "order": 14,
+   "rep_index": 3872,
+   "freed": [
+    1,
+    2,
+    3,
+    10,
+    19,
+    20
+   ],
+   "status": "NOT_STARTED",
+   "wall_s": null,
+   "sec": null,
+   "encode_s": null,
+   "solve_s": null,
+   "cpu_s": null,
+   "restricted_slots": null,
+   "clauses": null,
+   "conflicts": null
+  },
+  {
+   "order": 15,
+   "rep_index": 7043,
+   "freed": [
+    1,
+    2,
+    11,
+    12,
+    18,
+    20
+   ],
+   "status": "NOT_STARTED",
+   "wall_s": null,
+   "sec": null,
+   "encode_s": null,
+   "solve_s": null,
+   "cpu_s": null,
+   "restricted_slots": null,
+   "clauses": null,
+   "conflicts": null
+  },
+  {
+   "order": 16,
+   "rep_index": 15913,
+   "freed": [
+    6,
+    12,
+    14,
+    15,
+    16,
+    20
+   ],
+   "status": "NOT_STARTED",
+   "wall_s": null,
+   "sec": null,
+   "encode_s": null,
+   "solve_s": null,
+   "cpu_s": null,
+   "restricted_slots": null,
+   "clauses": null,
+   "conflicts": null
+  },
+  {
+   "order": 17,
+   "rep_index": 12125,
+   "freed": [
+    3,
+    5,
+    6,
+    11,
+    13,
+    22
+   ],
+   "status": "NOT_STARTED",
+   "wall_s": null,
+   "sec": null,
+   "encode_s": null,
+   "solve_s": null,
+   "cpu_s": null,
+   "restricted_slots": null,
+   "clauses": null,
+   "conflicts": null
+  },
+  {
+   "order": 18,
+   "rep_index": 2519,
+   "freed": [
+    0,
+    6,
+    7,
+    11,
+    13,
+    15
+   ],
+   "status": "NOT_STARTED",
+   "wall_s": null,
+   "sec": null,
+   "encode_s": null,
+   "solve_s": null,
+   "cpu_s": null,
+   "restricted_slots": null,
+   "clauses": null,
+   "conflicts": null
+  },
+  {
+   "order": 19,
+   "rep_index": 434,
+   "freed": [
+    0,
+    1,
+    2,
+    6,
+    11,
+    13
+   ],
+   "status": "NOT_STARTED",
+   "wall_s": null,
+   "sec": null,
+   "encode_s": null,
+   "solve_s": null,
+   "cpu_s": null,
+   "restricted_slots": null,
+   "clauses": null,
+   "conflicts": null
+  },
+  {
+   "order": 20,
+   "rep_index": 13906,
+   "freed": [
+    3,
+    8,
+    11,
+    14,
+    20,
+    22
+   ],
+   "status": "NOT_STARTED",
+   "wall_s": null,
+   "sec": null,
+   "encode_s": null,
+   "solve_s": null,
+   "cpu_s": null,
+   "restricted_slots": null,
+   "clauses": null,
+   "conflicts": null
+  },
+  {
+   "order": 21,
+   "rep_index": 6892,
+   "freed": [
+    1,
+    2,
+    10,
+    13,
+    14,
+    20
+   ],
+   "status": "NOT_STARTED",
+   "wall_s": null,
+   "sec": null,
+   "encode_s": null,
+   "solve_s": null,
+   "cpu_s": null,
+   "restricted_slots": null,
+   "clauses": null,
+   "conflicts": null
+  },
+  {
+   "order": 22,
+   "rep_index": 13639,
+   "freed": [
+    3,
+    8,
+    9,
+    11,
+    13,
+    18
+   ],
+   "status": "NOT_STARTED",
+   "wall_s": null,
+   "sec": null,
+   "encode_s": null,
+   "solve_s": null,
+   "cpu_s": null,
+   "restricted_slots": null,
+   "clauses": null,
+   "conflicts": null
+  },
+  {
+   "order": 23,
+   "rep_index": 10055,
+   "freed": [
+    1,
+    7,
+    13,
+    17,
+    18,
+    21
+   ],
+   "status": "NOT_STARTED",
+   "wall_s": null,
+   "sec": null,
+   "encode_s": null,
+   "solve_s": null,
+   "cpu_s": null,
+   "restricted_slots": null,
+   "clauses": null,
+   "conflicts": null
+  }
+ ],
+ "summary": {
+  "lower_bound_cpu_h": 4744.0,
+  "lower_bound_note": "N x sample mean with the 5 timeouts counted at 1800 s",
+  "median_based_cpu_h": 5180.1,
+  "median_based_note": "N x sample median; the median is itself a lower bound (6th order statistic censored)",
+  "heavy_tail_cpu_h": 38150.8,
+  "heavy_tail_note": "N x mean of a censored log-normal fitted to all 10 times (mu=7.226, sigma=1.902)",
+  "stratum_2slots_cpu_h": 548.6,
+  "stratum_2slots_cpu_h_boot_5_95": [
+   320.7,
+   811.0
+  ],
+  "stratum_01slots_lower_bound_cpu_h": 3954.6,
+  "wall_days_at_6_workers": {
+   "lower_bound": 32.9,
+   "heavy_tail": 264.9
+  },
+  "wall_days_at_2_workers": {
+   "lower_bound": 98.8,
+   "heavy_tail": 794.8
+  },
+  "m5_sweep_cpu_h": 33.4,
+  "ratio_lower_bound_to_m5": 142
+ }
+}

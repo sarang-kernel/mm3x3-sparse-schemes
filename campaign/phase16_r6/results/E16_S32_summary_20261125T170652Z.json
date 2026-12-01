@@ -1,0 +1,149 @@
+{
+ "qdir": "E16_S32",
+ "params": {
+  "K": 6,
+  "budget": 137,
+  "cap": 1000,
+  "code_sha256": "697c779073dba902c435bca10ff75469b3ab261e7ebed32fe313da8a1434ad68",
+  "nshards": 64,
+  "order_seed": 202,
+  "order_sha256": "79419d7850d8753239e19687f3d9c4fc658b2949ae417c1273acfc5fc4e74500",
+  "reps": 421,
+  "scheme": "R",
+  "sets_file": "E16_S32.json",
+  "sets_sha256": "d8ce572509d2e6fcb69d5e7b9bf68899992abb916f66ed9589fa59e55288ed0d"
+ },
+ "headers_consistent": true,
+ "statement": {
+  "field_class": "every field",
+  "covers_char": {
+   "3": true,
+   "5": true,
+   "7": true
+  }
+ },
+ "shards_with_header": [
+  0,
+  1,
+  2,
+  3,
+  4,
+  5,
+  6,
+  7,
+  8,
+  9,
+  10,
+  11,
+  12,
+  13,
+  14,
+  15,
+  16,
+  17,
+  18,
+  19,
+  20,
+  21,
+  22,
+  23,
+  24,
+  25,
+  26,
+  27,
+  28,
+  29,
+  30,
+  31,
+  32,
+  33,
+  34,
+  35,
+  36,
+  37,
+  38,
+  39,
+  40,
+  41,
+  42,
+  43,
+  44,
+  45,
+  46,
+  47,
+  48,
+  49,
+  50,
+  51,
+  52,
+  53,
+  54,
+  55,
+  56,
+  57,
+  58,
+  59,
+  60,
+  61,
+  62,
+  63
+ ],
+ "skipped_lines": 0,
+ "all": {
+  "processed": 421,
+  "decided": 421,
+  "status": {
+   "UNSAT": 421
+  },
+  "pattern_verdicts": {},
+  "field_class_of_refuted_sets": "every field",
+  "covers_char_of_refuted_sets": {
+   "3": true,
+   "5": true,
+   "7": true
+  },
+  "open": []
+ },
+ "prefix_is_seeded_sample": true,
+ "prefix": {
+  "processed": 421,
+  "decided": 421,
+  "status": {
+   "UNSAT": 421
+  },
+  "pattern_verdicts": {},
+  "field_class_of_refuted_sets": "every field",
+  "covers_char_of_refuted_sets": {
+   "3": true,
+   "5": true,
+   "7": true
+  },
+  "open": []
+ },
+ "beyond_prefix": {
+  "processed": 0,
+  "decided": 0,
+  "status": {},
+  "pattern_verdicts": {},
+  "field_class_of_refuted_sets": "every field",
+  "covers_char_of_refuted_sets": {
+   "3": true,
+   "5": true,
+   "7": true
+  },
+  "open": []
+ },
+ "sample_prefix_m": 421,
+ "complete": true,
+ "missing_count": 0,
+ "missing_rep_index": [],
+ "conflicting_duplicates": [],
+ "hits": [],
+ "hit_files": [],
+ "cpu_h_rows": 14.141,
+ "cpu_h_shards": 14.142,
+ "wall_h_summed": 15.019,
+ "xchecks": {
+  "UNSAT": 5
+ }
+}

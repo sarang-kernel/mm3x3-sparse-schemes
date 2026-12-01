@@ -1,0 +1,120 @@
+{
+ "qdir": "E17_S36",
+ "params": {
+  "K": 6,
+  "budget": 137,
+  "cap": 5000,
+  "code_sha256": "d173a4bfecc0c979b0daa14d4ba88688a29287302f386388e70fc6c1c9106ea6",
+  "nshards": 33,
+  "order_seed": 184,
+  "order_sha256": "728c0af0cca13b53dcba7f1c545700a65cdcd19d75c4235fb3e8adcda3871dfe",
+  "reps": 33,
+  "scheme": "R",
+  "sets_file": "E17_S36.json",
+  "sets_sha256": "543d7025a4246ab0da3dc2ab46861766afd3b89bb19cf2449cd7533b702fa55d"
+ },
+ "headers_consistent": true,
+ "statement": {
+  "field_class": "every field",
+  "covers_char": {
+   "3": true,
+   "5": true,
+   "7": true
+  }
+ },
+ "shards_with_header": [
+  0,
+  1,
+  2,
+  3,
+  4,
+  5,
+  6,
+  7,
+  8,
+  9,
+  10,
+  11,
+  12,
+  13,
+  14,
+  15,
+  16,
+  17,
+  18,
+  19,
+  20,
+  21,
+  22,
+  23,
+  24,
+  25,
+  26,
+  27,
+  28,
+  29,
+  30,
+  31,
+  32
+ ],
+ "skipped_lines": 0,
+ "all": {
+  "processed": 33,
+  "decided": 33,
+  "status": {
+   "ALL_REFUTED": 33
+  },
+  "pattern_verdicts": {
+   "infeasible_all_fields": 65
+  },
+  "field_class_of_refuted_sets": "every field",
+  "covers_char_of_refuted_sets": {
+   "3": true,
+   "5": true,
+   "7": true
+  },
+  "open": []
+ },
+ "prefix_is_seeded_sample": true,
+ "prefix": {
+  "processed": 33,
+  "decided": 33,
+  "status": {
+   "ALL_REFUTED": 33
+  },
+  "pattern_verdicts": {
+   "infeasible_all_fields": 65
+  },
+  "field_class_of_refuted_sets": "every field",
+  "covers_char_of_refuted_sets": {
+   "3": true,
+   "5": true,
+   "7": true
+  },
+  "open": []
+ },
+ "beyond_prefix": {
+  "processed": 0,
+  "decided": 0,
+  "status": {},
+  "pattern_verdicts": {},
+  "field_class_of_refuted_sets": "every field",
+  "covers_char_of_refuted_sets": {
+   "3": true,
+   "5": true,
+   "7": true
+  },
+  "open": []
+ },
+ "sample_prefix_m": 33,
+ "complete": true,
+ "missing_count": 0,
+ "missing_rep_index": [],
+ "conflicting_duplicates": [],
+ "hits": [],
+ "hit_files": [],
+ "cpu_h_rows": 65.12,
+ "cpu_h_shards": 65.12,
+ "wall_h_summed": 65.275,
+ "xchecks": {}
+}

@@ -1,0 +1,106 @@
+{
+ "source": "/ephemeral/sarang/scratch/mm3x3_w3/B2/b286e9a6-ff07-45a9-a39b-a9fbff5fbaf7/r1_u08_ckpt.npz",
+ "tgt": 23,
+ "max_support": 141,
+ "walks": 262144,
+ "P": 3,
+ "current": {
+  "states": 17,
+  "support_mismatch": 0,
+  "distinct_raw": 14,
+  "by_support": {
+   "139": {
+    "K139": 5
+   },
+   "140": {
+    "other": 5
+   },
+   "141": {
+    "other": 7
+   }
+  }
+ },
+ "best": {
+  "states": 53491,
+  "support_mismatch": 0,
+  "distinct_raw": 569,
+  "by_support": {
+   "139": {
+    "K139": 49913
+   },
+   "140": {
+    "other": 34
+   },
+   "141": {
+    "other": 3544
+   }
+  }
+ },
+ "best_by_category": {
+  "seed139": {
+   "walks": 45585,
+   "hist": {
+    "139": 45531,
+    "140": 26,
+    "141": 7
+   },
+   "distinct_starts_reaching_139": 4,
+   "rank_hist": {
+    "23": 41,
+    "24": 45544
+   }
+  },
+  "named": {
+   "walks": 68298,
+   "hist": {
+    "139": 50,
+    "140": 1,
+    "141": 6,
+    "142": 22561,
+    "143": 6,
+    "144": 5,
+    "145": 5,
+    "147": 11239,
+    "148": 5,
+    "149": 16,
+    "150": 11574,
+    "152": 3
+   },
+   "distinct_starts_reaching_139": 1,
+   "rank_hist": {
+    "23": 34,
+    "24": 68264
+   }
+  },
+  "immobile": {
+   "walks": 0,
+   "hist": {},
+   "distinct_starts_reaching_139": 0,
+   "rank_hist": {}
+  },
+  "hks": {
+   "walks": 148261,
+   "hist": {
+    "139": 4332,
+    "140": 7,
+    "141": 3531,
+    "142": 8647,
+    "143": 4554,
+    "144": 24341,
+    "145": 7488,
+    "146": 10754,
+    "147": 11079,
+    "148": 16622,
+    "149": 31384,
+    "150": 8287
+   },
+   "distinct_starts_reaching_139": 1721,
+   "rank_hist": {
+    "23": 1024,
+    "24": 147237
+   }
+  }
+ },
+ "off_known_states_written": 0,
+ "off_known_states_dropped_cap": 0
+}

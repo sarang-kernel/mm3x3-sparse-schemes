@@ -1,0 +1,34 @@
+DIGEST fbp.c e0d69f2a68fd409a79cac17ef0f40767206ac62a05e0deb693d054589a38aa16
+DIGEST lib18.py 5f3104a859efc5f5f70c9c04734c9baa88fdac5ef703cf346a9543340f6cd044
+DIGEST q18.py 0ec20b21a740a887aff016a8ef0c4152bab6cfd80755714c52d1ee23ee3c9cff
+DIGEST t18_synth.py 95aa94712cd172fa40176b3e1c64f673dd4aefe971f7e8aa887044a7105ae82e
+DIGEST t18_dry.sh 2c34757a139956458fe337a5c3760d86b4ef335ef7d8d55240b27e33a3e1fe46
+DIGEST bfsdy12.c 4e6cf98b5b1020dd2d984583f2d76168387c61daa01accb0c54231fff046a31a
+DIGEST bin/fbp3 20f22820b4251fbf44b41d555e1aa6e29d90c1812c827d8287accb350b1ea8aa
+DIGEST bin/fbp5 9efc4422df981b7fc8239571948f26f96c73a593a8fb1475589935703f520b4c
+DIGEST bin/fbp7 17e1a8fcec87575eef26d3ad191ca19a525ee2fa89f7844374eb46bb57a40e75
+DIGEST bin/bfsdy12 120622e782ee03b63626da8194e7c4324ddd2a20cdfc45bdf0cc6e4921b718a8
+ok   q1: 3 starts closed, agree, closure check ok
+ok   q1: sizes 972, 26,244, 972
+ok   q1: resume adds no row
+ok   q1: a task beyond the reserve waits and runs (3 rows, no cap stop)
+ok   dumps: R den 8 cap 144 = 25,411, all images in the component
+ok   dumps: dump file removed after a passing check
+ok   q2: 41 starts prepared (40 and a flip neighbour of R)
+ok   q2: 41 starts with a row, statuses valid
+ok   q2: closed rows carry minimum supports
+ok   cpu accounted
+ok   q2: the flip neighbour of R is a MEMBER of a Q1 component equal to R's
+ok   q2: stage 2 ran capped rows
+ok   q2: stage 2 projection logged
+ok   q2check: 2 sampled components re-run and checked
+ok   cpu accounted per question
+ok   q2: resume adds no row
+ok   q2: lead file written
+ok   q2: lead on the flip neighbour, census stopped
+ok   q2: cap gate (nothing in flight: stop)
+ok   q2: STOP file honoured
+ok   q1: failed regression -> HALT, no further task
+ok   lock: a concurrent command exits 3
+ok   q1: HALT file stops submissions
+DRY18_OK

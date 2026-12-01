@@ -1,0 +1,394 @@
+{
+ "A": {
+  "verdict": "CHANGES",
+  "score": 8,
+  "round3": [
+   {
+    "id": "Y1",
+    "state": "resolved",
+    "note": "close_set, xcheck and c14 now send masks(s). run_child serialises the payload before Popen, and the try/finally kills the process group on any failure. c1, c7, c8, c9, c15 and c16 pass on the node."
+   },
+   {
+    "id": "Y2",
+    "state": "resolved",
+    "note": "write_cpu is called from run_child's poll loop with the child's /proc CPU, throttled to 30 s. The /proc field indices (utime, stime) are correct, and there is no double count after reaping. Section 4 states the lag bound. c16_stop shows 18.24 s for a 20 s enumeration. Residual nit: the row's cpu_s still excludes the xcheck child (see Y3)."
+   },
+   {
+    "id": "Y3",
+    "state": "resolved",
+    "note": "The verdict is split into infeasible_R (no_real_signs) and infeasible_Q (pattern_solver infeasible). field_class orders Q > R > char0 > char0_except > every field, and each mixture gives the correct intersection. c11 covers both."
+   },
+   {
+    "id": "Y4",
+    "state": "resolved",
+    "note": "decided now counts UNSAT, ALL_REFUTED and SOLVED only, and the prefix uses processed(). A residual inconsistency in block()['processed'] is listed as new Y2."
+   },
+   {
+    "id": "Y5",
+    "state": "resolved",
+    "note": "stderr goes to a temporary file, and communicate is retried with short time-outs; this retry keeps the saved input. preexec_fn is kept, which is acceptable for a single-threaded parent."
+   },
+   {
+    "id": "Y6",
+    "state": "resolved",
+    "note": "g == 0 gives no verdict. A zero D cannot change the gcd, so {0, 2} correctly gives char0_except [2]. c11 includes {0}, {0, 2} and the empty set."
+   },
+   {
+    "id": "Y7",
+    "state": "open",
+    "note": "The Phase 11 encoder is used and STOPPED gives INTERRUPTED. However, summarize13 counts only UNSAT, SAT, TIMEOUT and STOPPED, not NO_OUTPUT. Trivial UNSAT sets are still in the 1% sample, and the non-trivial count is not reported (new Y3)."
+   },
+   {
+    "id": "Y8",
+    "state": "resolved",
+    "note": "c13 checks the child's own process group with killpg(pg, 0). PHASE11_SETS are excluded from the c16 pool. Remaining c17 hygiene is listed as new Y4."
+   },
+   {
+    "id": "Y9",
+    "state": "resolved",
+    "note": "Section 3 says the limits are wall-clock. child_wall_s and child_cpu_s are stored with every timed-out child."
+   },
+   {
+    "id": "Y10",
+    "state": "resolved",
+    "note": "Checked independently from R's involution (3 fixed points, 10 transpositions). The fixed k-sets are 31, 75, 145 and 255, which give 901, 4,465, 16,897 and 50,601. This matches the table, given the same cycle type for Smirnov's map."
+   },
+   {
+    "id": "Y11",
+    "state": "open",
+    "note": "Only partly addressed, as the disposition says. The list is longer and the versions and interpreter are gated. Coverage is still a hand-kept list, and the shard header records python and pysat but not sympy. Nit only (new Y6)."
+   },
+   {
+    "id": "Y12",
+    "state": "open",
+    "note": "Separate 900 s children were added. However, an R17 child time-out ends the pattern with 'break' before the pattern solver runs, so the hit-loss path remains (new Y1). The c1 and c9 margins (cert_s, qbar_s) are not reported in controls.json."
+   }
+  ],
+  "findings": [
+   {
+    "id": "Y1",
+    "severity": "should",
+    "location": "r14x.py close_set, decision loop (why == 'timeout' branch); PREREG Section 3 step 2",
+    "claim": "If the R17 child times out, the pattern becomes undecided and the pattern solver never runs. Section 3 says the pattern solver runs whenever R17 does not decide. A feasible pattern, which is the case that would be a hit, is the one most exposed to this.",
+    "evidence": "On a timeout the code does d.update(verdict='undecided', reason='r17_timeout_...') and then 'break' for both steps. The no_output branch for r17 explicitly continues to ps, but the timeout branch does not. On a feasible pattern the certificate gives nothing and qbar(grow, 600) keeps trying seeds until tl = 600 s. It checks the time only between Groebner calls, so one slow call can overrun the remaining 900 - 600 - cert_s seconds. The child is then killed and the pattern solver, which takes 0.09 s on R's pattern (c3), is never tried. The disposition of A Y12 ('R17 and the pattern solver run in separate children, 900 s each') is defeated on exactly this path.",
+    "fix": "On an r17 time-out, store r17_child and reason r17_timeout, then continue to the ps step, as the no_output branch already does. Make the pattern undecided only if ps also fails to decide. Optionally run ps first, or lower qbar's tl so that the 900 s child keeps a margin. Report cert_s and qbar_s for c1 and c9 in controls.json, and add a control in which an r17 child stub times out and the pattern solver still gives SOLVED."
+   },
+   {
+    "id": "Y2",
+    "severity": "nit",
+    "location": "summarize13.block ('processed'); summarize (by.setdefault for ERROR and INTERRUPTED)",
+    "claim": "block() counts a set that failed once as processed. Section 5 and processed() count a set only after two failures, so the processed count can disagree with the prefix m. This happens when no resume pass is made, for example when Q3 or Q4 stops at its cap.",
+    "evidence": "block: processed = sum over all statuses except INTERRUPTED, which includes ERROR rows with errs == 1. A second issue arises when an INTERRUPTED row precedes two ERROR rows of the same set. setdefault keeps the INTERRUPTED row, so processed() returns False, while run() treats the set as done (errors >= 2). The set is then never retried, m stalls at it, and it is listed as INTERRUPTED.",
+    "fix": "Pass the error counts to block and count ERROR only when errs >= 2. In summarize, let an ERROR row replace an INTERRUPTED row (keep the latest open row). Add a single-ERROR row and an INTERRUPTED-then-ERROR-twice sequence to c16_error."
+   },
+   {
+    "id": "Y3",
+    "severity": "nit",
+    "location": "summarize13 'xchecks'; r14x.py run() xcheck block",
+    "claim": "The second-solver tally still has small gaps.",
+    "evidence": "xcheck can return NO_OUTPUT (why.upper()), which the tally does not count. The hash sample includes trivial UNSAT sets, where SR.cnf_for returns None and the answer is UNSAT without a solve. The non-trivial count is not reported. The row's cpu_s is taken before the xcheck child runs.",
+    "fix": "Count every distinct xcheck value, including NO_OUTPUT. Report how many sampled sets were non-trivial, or sample only from non-trivial sets. Set r['cpu_s'] after the xcheck."
+   },
+   {
+    "id": "Y4",
+    "severity": "nit",
+    "location": "r14x.py control c17 (and c13 comment in child_main)",
+    "claim": "c17 can pass without testing anything, and its process match is machine-wide.",
+    "evidence": "c17 kills the shard after 15 s without checking that an enumeration child was alive at that moment. pgrep -f 'r14x.py enum' matches any shard on the shared node, so a running question would make c17 fail. The sleeper comment says 'busy grandchild', but the grandchild only sleeps; PREREG correctly says sleeping.",
+    "fix": "Before the kill, read the child pid from the shard's cpu file or from /proc children, and assert that it is alive. After the kill, check only that pid and its session. Fix the comment."
+   },
+   {
+    "id": "Y5",
+    "severity": "nit",
+    "location": "controls.json (attached); PREREG Section 3 'expected wall time about 40 minutes'",
+    "claim": "The attached controls do not match the current files, and the registered control duration does not match the run.",
+    "evidence": "run_q.sh is in INSTRUMENT and was changed after this control run, so code_sha256 d637d869... will not pass the gate. The run went from control_dir 20261120T213644Z to 'at' 21:40:07Z, about 3.5 minutes, not about 40.",
+    "fix": "Append the SHA-256 of the rerun controls.json to the ledger, not this one. Change the stated wall time to the measured value."
+   },
+   {
+    "id": "Y6",
+    "severity": "nit",
+    "location": "r14x.py INSTRUMENT / code_sha; shard header",
+    "claim": "Code-hash coverage still depends on a hand-kept list (residual of round-3 Y11).",
+    "evidence": "Modules imported indirectly by pattern_solver, r17_decide or verify.py are hashed only if they are listed. The shard header records python and pysat but not sympy.",
+    "fix": "After the imports, hash every module in sys.modules whose file lies under the campaign tree. Add sympy.__version__ to the header."
+   },
+   {
+    "id": "Y7",
+    "severity": "nit",
+    "location": "r14x.py run_child meta child_cpu_s",
+    "claim": "The recorded child CPU is the last 2 s /proc sample, not the final usage.",
+    "evidence": "A child that ends within the first communicate window records 0.0. A timed-out child's value can be up to 2 s stale. The shard's cumulative CPU is unaffected, because cpu_now() includes reaped children.",
+    "fix": "Take the difference of os.times() children fields around p.wait(), or use os.wait4, and record that value."
+   }
+  ],
+  "summary": "Round-3 status: Y1 to Y6 and Y8 to Y10 are resolved. Y7 and Y11 remain open as nits, and Y12 stays open because of the new should-level finding. The serialisation crash is fixed, CPU accounting now includes running children, the R/Q field classes are split and ordered correctly, decided excludes ERROR and INTERRUPTED rows, and the certificate gcd rule is correct and covered by c11. The control set c1 to c17 passed on the node, including the HIT/verify path, the grandchild kill, the STOP during a child, the failure injection and the monitor. The Smirnov orbit counts check out by Burnside's count. One should-level problem remains: an R17 child time-out ends the pattern before the pattern solver runs, contrary to Section 3, and on a feasible pattern (a potential hit) qbar's grow loop makes such a time-out plausible. The remaining items are nits: the processed count for once-failed sets, gaps in the xcheck tally, c17 hygiene, controls.json being stale against the changed run_q.sh with a misstated control duration, hash coverage by list, and the child CPU sample. Fix Y1, rerun the controls on the final files and record their SHA-256; with that done, this would be approvable."
+ },
+ "B": {
+  "verdict": "CHANGES",
+  "score": 7,
+  "round3": [
+   {
+    "id": "Y1",
+    "state": "resolved",
+    "note": "close_set, xcheck and c14 send masks(s) (0/1 integers). run_child serialises the payload before Popen and kills and reaps the process group in a finally block. controls.json shows c7, c8, c14, c15 and c16 passing through the child path."
+   },
+   {
+    "id": "Y2",
+    "state": "resolved",
+    "note": "c16 reads s1['all']['decided'] and s1['all']['status']. The attached controls.json has c16_run true (41 decided, m 41, resume adds 0, mismatch refused)."
+   },
+   {
+    "id": "Y3",
+    "state": "resolved",
+    "note": "The verdict is split into infeasible_R (qbar no_real_signs) and infeasible_Q (pattern solver), with separate texts in field_class and Section 5. The precedence in field_class gives the intersection of the classes."
+   },
+   {
+    "id": "Y4",
+    "state": "resolved",
+    "note": "The should-level parts are covered and passed on the node: monitor writes STOP and a run then does nothing; STOP during a child gives an INTERRUPTED row with cpu_s; injected failure gives two ERROR rows and an open set; c1 and c9 write HIT files. Not covered (new nit Y5): resume after an INTERRUPTED row, a retry that succeeds, a hit shown in a summary made through run(), and any execution of run_q.sh."
+   },
+   {
+    "id": "Y5",
+    "state": "resolved",
+    "note": "A set that failed twice is processed and open in summarize13 and done in run(); Section 5 registers it. The key is still 'sample_prefix_m', but 'prefix_is_seeded_sample' tells the two cases apart. One ordering of rows is still handled wrongly (new nit Y3)."
+   },
+   {
+    "id": "Y6",
+    "state": "resolved",
+    "note": "processed and decided are separate counts, and decided is UNSAT, ALL_REFUTED or SOLVED. block() still counts a set that failed once as processed, unlike the prefix rule (new nit Y3)."
+   },
+   {
+    "id": "Y7",
+    "state": "resolved",
+    "note": "g == 0 returns no verdict, and c11 covers {0}, {0, 2} and the empty set. Section 3 states the assumed property of certificate(), but without file and line, and the context excerpt contains only qbar(), so I could not check it against the code (new nit Y6)."
+   },
+   {
+    "id": "Y8",
+    "state": "resolved",
+    "note": "summarize13.py, run_q.sh and verify.py are hashed, and the resolved interpreter path and the three versions are gated. run() does not check controls.json itself; I accept this because the header carries code_sha256 and the ledger gets the hash of controls.json. The hand-kept list stays, as stated in the dispositions."
+   },
+   {
+    "id": "Y9",
+    "state": "resolved",
+    "note": "The CPU file is updated from the 2 s poll, throttled to 30 s, with the live child's CPU from /proc (fields 14 and 15 are read correctly). There is no double count after the child is reaped. The monitor loops on the shard PIDs, and the lag bound is stated in Section 4."
+   },
+   {
+    "id": "Y10",
+    "state": "resolved",
+    "note": "stderr goes to a temporary file; c13 tests the process group with killpg(pg, 0); c2 requires state CAP at cap 0; the pattern solver has its own child; a second-solver disagreement becomes ERROR and leaves the statement open; c9 checks the automorphism count. Remaining text points are in new nit Y9."
+   }
+  ],
+  "findings": [
+   {
+    "id": "Y1",
+    "severity": "should",
+    "location": "r14x.py close_set, decision loop (branch 'if why == \"timeout\"'); PREREG Section 3 step 2",
+    "claim": "Section 3: 'If neither decides, the second child runs the exact pattern solver'. The two children were separated so that a slow R17 step does not take the pattern solver's time.",
+    "evidence": "On a time-out of the r17 child the loop sets verdict undecided and breaks, so the ps child is never started for that pattern. For the other R17 failures (no output, exception, infeasible_on_this_torus) the pattern solver does run, and the code comment says 'R17 failed: the pattern solver still decides'. qbar checks its 600 s limit only between Groebner calls, so one long call takes the child to 900 s. This is most likely on patterns that have no early contradiction, including feasible ones. The pattern solver is the only step that can return SOLVED, so a hit can be missed and recorded as r17_timeout. No control runs this path.",
+    "fix": "On an r17 time-out store r17_child and the reason, then continue to the ps child within the set budget. Add a control: R's pattern (or the c1 set) with an R17 limit of about 0.5 s, passed as a parameter, must still end SOLVED. Otherwise register in Section 3 that an R17 time-out ends the pattern without the pattern solver, and say in Section 5 that such patterns were not given to the pattern solver."
+   },
+   {
+    "id": "Y2",
+    "severity": "nit",
+    "location": "PREREG Section 5 (statement template); Section 2 rows Q0 and Q3a; summarize13 'complete'",
+    "claim": "A complete question gives the statement 'keeps the supports of any 23 - k products of the pattern'.",
+    "evidence": "Q3a is complete when its 5 listed sets are closed, but the template speaks of all six-product sets. Q0 is handled explicitly through entry 449; Q3a has no such text. Applied mechanically, the template overclaims for Q3a.",
+    "fix": "Add: for a question run from a sets file the statement is limited to the listed freed sets. For Q3a say that it closes the five TIMEOUT instances of entry 559 if the verdicts cover characteristic 3, and nothing more."
+   },
+   {
+    "id": "Y3",
+    "severity": "nit",
+    "location": "summarize13.py summarize (by.setdefault for ERROR and INTERRUPTED rows; processed) and block ('processed', OPEN)",
+    "claim": "The summary treats a set that failed twice as processed and open, and counts processed sets as registered.",
+    "evidence": "(a) setdefault keeps the first non-final row. For rows INTERRUPTED, ERROR, ERROR, run() treats the set as done, but the summary keeps the INTERRUPTED row, so the set is not processed, m stops there for good, and it is listed as INTERRUPTED. (b) block() counts every ERROR row as processed, including a set that failed once, which contradicts Section 5 and the prefix rule. (c) SOLVED sets appear in 'open' and in 'decided' at the same time.",
+    "fix": "(a) Let the last non-final row replace an earlier one. (b) Compute 'processed' in block() with the same predicate as the prefix. (c) Report SOLVED sets under hits only, or say in Section 5 that SOLVED sets are listed with the open sets."
+   },
+   {
+    "id": "Y4",
+    "severity": "nit",
+    "location": "r14x.py run (ERROR rows; retry only on a later pass); PREREG Section 4 (no resume pass after a cap)",
+    "claim": "ERROR: 'retried once, then counted as open'.",
+    "evidence": "The retry happens only in the resume pass. Q3 and Q4 are expected to end at their caps, where no resume pass is made. A single ERROR there (a child without output, an OSError from Popen under load) is neither retried nor processed, so the prefix m ends at that position and the rest of the work is reported as 'beyond m'. No registered step can repair this.",
+    "fix": "Retry an ERROR once in the same pass (write the first ERROR row, run the set again, write the second row if it fails again). c16_error then needs one run instead of three. Recommended together with Y1, since both change the same loop."
+   },
+   {
+    "id": "Y5",
+    "severity": "nit",
+    "location": "r14x.py control (c16, c17); run_q.sh",
+    "claim": "Every instrument has a positive control.",
+    "evidence": "(a) run_q.sh is hashed as an instrument but no control runs it: the gate (refusal and pass), the lock, the monitor loop and the shard start are first used in scored Q0. The rerun after the run_q.sh change only renews the hash. (b) c16 does not resume after the INTERRUPTED row, does not test a retry that succeeds, and does not show a SOLVED set in a summary made through run(). (c) c17 does not check that an enum child existed before the kill, so it can pass with nothing to kill. (d) The 1-in-100 xcheck branch inside run() is exercised only if one of the 41 sets happens to be selected.",
+    "fix": "(a) Record once: run_q.sh on a scratch question with the present stale controls.json must exit 3; after the rerun, run the c16 set list with W = 2 and a small CPU cap and require the end line and a STOP file. (b) After c16_stop remove STOP, run again with a short deadline or a faster set, and require a final row; run c1's set through run() and require the hit in the summary with complete false. (c) Require pgrep to show a child before the kill. (d) Add a test hook or pick a set whose hash selects it."
+   },
+   {
+    "id": "Y6",
+    "severity": "nit",
+    "location": "r14x.py control (c11), verdict_from_cert, step_r17; PREREG Section 3 (controls, certificate text)",
+    "claim": "The verdicts infeasible_Q, infeasible_R and infeasible_char0_except are covered by controls; c11 tests 'every qbar and pattern_solver status'.",
+    "evidence": "These three verdicts are tested only as string mappings on fixed inputs. No real pattern makes pattern_solver return 'infeasible' or qbar return 'no_real_signs'. qbar status 'not_one' is not in c11. int(x) truncates a non-integer D without complaint. The property of certificate() is stated without file and line, and certificate() is not in the context excerpt.",
+    "fix": "Run the ps child on the c6 pattern and on one c7 pattern, require that it is never SOLVED, and record its status. Word c11 as 'the statuses listed'. Require int(x) == x for every D. Give file and line of certificate() in Section 3."
+   },
+   {
+    "id": "Y7",
+    "severity": "nit",
+    "location": "summarize13.py 'xchecks'; r14x.py xcheck and control c10; PREREG Sections 4 and 5",
+    "claim": "All outcomes of the second-solver check are counted and reported; c10 checks cnf_x against the Phase 11 encoder.",
+    "evidence": "NO_OUTPUT is recorded in the row but is not among the four counted keys. The xcheck counts are not in the Section 5 report list. The estimates leave out the check, which can cost up to 3,600 s per selected set; at k = 6 glucose4 without the redundant clauses may often time out. c10 compares cnf_x with cnf_for(redundant=True), so both sides share the redundant clauses; the encoder without them is tested only on the two sets of c15.",
+    "fix": "Count NO_OUTPUT. Say in Section 5 that the statement quotes the numbers of UNSAT confirmations, time-outs and failures. Add the bound for the check to Section 4. Word c10 as 'with the redundant clauses on both sides'."
+   },
+   {
+    "id": "Y8",
+    "severity": "nit",
+    "location": "run_q.sh monitor loop; r14x.py _child_setup, run (R14X_FAIL_SET); summarize13.py (datetime.utcnow)",
+    "claim": "Operational details work as described.",
+    "evidence": "(a) The monitor sleeps 600 s before each test and the final wait waits for it, so every run_q.sh call returns up to 10 minutes after its shards. This is paid on each short question and each resume pass. (b) The parent-death signal is cleared on fork, so it does not reach grandchildren of a killed shard; the text says every child dies with its shard. (c) The failure hook R14X_FAIL_SET is read from the environment in scored runs. (d) utcnow is deprecated in Python 3.12 and writes warnings to monitor.log.",
+    "fix": "(a) Sleep in 10 s steps and test the cap every 600 s. (b) Say 'direct children', or kill the process group from a SIGTERM handler. (c) Refuse the hook unless a control flag is set, or write its value to the header. (d) Use datetime.now(datetime.timezone.utc)."
+   },
+   {
+    "id": "Y9",
+    "severity": "nit",
+    "location": "r14x.py docstring; PREREG Sections 3, 4 and 5",
+    "claim": "Text matches code.",
+    "evidence": "(a) The docstring still says STOP is checked 'between SAT calls and between patterns'; it is now polled every 2 s while a child runs. (b) There is no control c4. (c) Section 5 gives the prefix report 'for Q3 and Q4', but Q1 and Q2 also have caps and seeds. (d) 50,601 x 198 s is 2,783 CPU-h, not 2,784. (e) The sleeper comment says 'busy grandchild'. (f) Patterns found before an enumeration time-out are discarded and not decided; this follows the registration but is not said.",
+    "fix": "Correct the texts. For (c) write 'for every question with a seeded order'. For (f) add one sentence to Section 3 step 1."
+   }
+  ],
+  "summary": "One should-level problem remains, so the verdict is CHANGES: a time-out of the R17 child ends the pattern without running the pattern solver (Y1). Section 3 says the pattern solver runs when R17 does not decide, and it is the only step that can report a hit.\n\nAll ten of my round-3 findings are resolved in substance. No blocker was found: the normal UNSAT and ALL_REFUTED paths, the 0/1 payloads, the gcd rule, the header check, the prefix and the CPU file are correct by inspection, and the attached control run passed all twenty checks.\n\nThe attached controls.json predates the last change to run_q.sh, so its code hash is stale and the gate will refuse until the rerun finishes. That is expected. The rerun does not test the change, because no control executes run_q.sh (Y5).\n\nThe remaining findings are nits. The two I would fix together with Y1 are the same-pass retry of ERROR sets (Y4), which otherwise can cut the Q3 and Q4 prefix short at a cap, and the scope of the statement for Q3a (Y2). The verdict would be APPROVE once Y1 is fixed or registered and the controls pass on the final files."
+ },
+ "C": {
+  "verdict": "CHANGES",
+  "score": 7,
+  "round3": [
+   {
+    "id": "Z1",
+    "state": "resolved",
+    "note": "run_child payloads in close_set, xcheck and c14 now send masks(s) (0/1). cnf_x and SR.cnf_for use only truthiness. controls.json shows c1, c7, c8 and c15 running through the children."
+   },
+   {
+    "id": "Z2",
+    "state": "resolved",
+    "note": "c16 reads s1['all']['decided'] and ['status']. The pool excludes PHASE11_SETS and adds [3,8,11,16] once, so ALL_REFUTED == 1 is deterministic."
+   },
+   {
+    "id": "Z3",
+    "state": "resolved",
+    "note": "'processed' and 'decided' are reported separately and the prefix m is defined over processed sets. One small inconsistency remains (Y4)."
+   },
+   {
+    "id": "Z4",
+    "state": "resolved",
+    "note": "PR_SET_PDEATHSIG is set in _child_setup and c17 exists (0 children left). c17 can pass vacuously (Y3)."
+   },
+   {
+    "id": "Z5",
+    "state": "open",
+    "note": "The cpu file is now updated every 30 s from /proc inside the polling loop, which fixes the main claim. Still open: --monitor calls the full summarize() and a monitor failure is only logged to run.log, so no STOP is written and nobody is alerted (Y2). ERROR rows still have no cpu_s or wall_s."
+   },
+   {
+    "id": "Z6",
+    "state": "open",
+    "note": "c1 and c9 now write HIT files, c1's passes verify.py, and verify.py is hashed. Not done: classify_hits.py is not run in a control and not hashed. The step from HIT file to verify.py input is done by hand inside the control, not by a tested procedure (Y5)."
+   },
+   {
+    "id": "Z7",
+    "state": "resolved",
+    "note": "The top-level 'statement' is n/a unless complete. The per-block field_class strings are still printed but are labelled 'of_refuted_sets'."
+   },
+   {
+    "id": "Z8",
+    "state": "resolved",
+    "note": "The poll uses min(2, remaining) and stderr goes to a temporary file. c13 is checked by PID, but it can pass vacuously (Y3)."
+   },
+   {
+    "id": "Z9",
+    "state": "open",
+    "note": "g == 0 now gives no verdict and c11 covers it. Still no control with a real certificate of |D| > 1, and the registration does not say that none is known. The certificate() source is not in the files, so the paraphrase of its semantics cannot be checked (Y8)."
+   },
+   {
+    "id": "Z10",
+    "state": "open",
+    "note": "The check now uses SR.cnf_for(redundant=False) with glucose4 in a child. A TIMEOUT or NO_OUTPUT outcome is not rechecked, and NO_OUTPUT is not counted in 'xchecks' (Y6)."
+   },
+   {
+    "id": "Z11",
+    "state": "open",
+    "note": "The sets-file assertion, the gate hash of summarize13.py and run_q.sh, and the versions in controls.json are done. The commands for Q2k4 and Q2k5 are still written with '...', and their seeds and the Q5 command are not given (Y7)."
+   }
+  ],
+  "findings": [
+   {
+    "id": "Y1",
+    "severity": "should",
+    "location": "r14x.close_set, loop over (r17, ps); PREREG \u00a73 item 2",
+    "claim": "If the R17 child times out, the pattern solver child is never run, but the registration says the second child runs whenever the first does not decide.",
+    "evidence": "On why == 'timeout' the code does d.update(verdict='undecided', ...) and break, skipping the 'ps' step. qbar's 600 s limit is checked only between groebner_is_one calls, so a single Groebner call can run past the 900 s child limit. The six-product questions (Q3, Q4) are the most likely to hit this.",
+    "fix": "After an R17 timeout, still run the pattern-solver child, charged against the set budget, and record the R17 timeout as a note. Alternatively change the PREREG text to say that an R17 timeout makes the pattern undecided, and add a control for it."
+   },
+   {
+    "id": "Y2",
+    "severity": "should",
+    "location": "run_q.sh monitor subshell; summarize13 --monitor; PREREG \u00a74",
+    "claim": "The CPU cap is not fail-safe. The monitor can fail silently, and a failure leaves the cap unenforced.",
+    "evidence": "--monitor first runs the full summarize() (parsing every shard row and building the statement blocks), then reads cpu_h_shards. Any exception in summarize, for example from a malformed row, stops the monitor. run_q.sh then only appends 'monitor failed' to run.log and keeps looping. No STOP is written and no alert is raised. c16 tests only the success path. ERROR rows still carry no cpu_s or wall_s.",
+    "fix": "Make --monitor read only cpu_*.json, with no summarize call. On any exception or an unreadable cpu file, write STOP and say so in run.log. Add a control that injects a corrupt cpu file and expects STOP. Add cpu_s and wall_s to the ERROR rows."
+   },
+   {
+    "id": "Y3",
+    "severity": "should",
+    "location": "r14x.control c13 and c17",
+    "claim": "The two process-lifetime controls can pass without the thing they test ever existing.",
+    "evidence": "c13: the sleeper must import r14x and fork within a 1 s wall limit. If the child is killed before os.fork(), the group is also gone and c13 passes. The grandchild's existence is never checked. c17: the shard is killed after a fixed 15 s with no check that an 'enum' child was running. If the child had finished or was in an r17 or ps step, 'pgrep -f \"r14x.py enum\"' finds nothing and c17 passes. The pgrep pattern is also node-wide, so it can see enum children of other jobs.",
+    "fix": "c13: let the sleeper write the grandchild's PID to a file, wait for the file, give the child a limit of at least 5 s, and check that the PID existed before the kill and is gone after. c17: before the kill, assert that a child with ppid equal to the shard's PID exists (pgrep -P). After the kill, check that exact PID, not a global pattern."
+   },
+   {
+    "id": "Y4",
+    "severity": "nit",
+    "location": "summarize13.block, 'processed'",
+    "claim": "'processed' counts a once-failed ERROR row, but the registration and summarize()'s own processed() count a set as processed only after two failures.",
+    "evidence": "block() sums every status except INTERRUPTED, so ERROR counts. summarize() uses ERROR >= 2 for the prefix m and for 'missing'.",
+    "fix": "Compute block['processed'] with the same rule as processed(), or count ERROR separately."
+   },
+   {
+    "id": "Y5",
+    "severity": "nit",
+    "location": "PREREG 'What counts'; r14x.control c1",
+    "claim": "The HIT-to-classification path is only partly controlled.",
+    "evidence": "classify_hits.py is not in INSTRUMENT and no control runs it. In c1 the scheme is extracted by hand from the HIT file and written to hit_scheme.json before verify.check, so the real procedure from HIT file to verify.py is untested.",
+    "fix": "Add classify_hits.py to INSTRUMENT. In c1, run the real documented command on the HIT file and require the known class (R's) as the result."
+   },
+   {
+    "id": "Y6",
+    "severity": "nit",
+    "location": "r14x.run (xcheck); summarize13 'xchecks'",
+    "claim": "The second-solver check does not retry or count every outcome.",
+    "evidence": "NO_OUTPUT and TIMEOUT leave the set UNSAT with no recheck. 'xchecks' omits NO_OUTPUT. Trivial UNSAT sets (kept supports above the budget) are also checked, but both encoders share that early exit, so the check is empty for them.",
+    "fix": "Count every outcome. Retry the sets whose check did not complete in the resume pass. Skip trivial sets when choosing the 1%, or report them separately."
+   },
+   {
+    "id": "Y7",
+    "severity": "nit",
+    "location": "PREREG \u00a74 table",
+    "claim": "The commands are not fully mechanical.",
+    "evidence": "'Q2k4 ... 4 ... 50' and 'Q2k5 ... 5 ... 450' are elided, and the order seeds for k = 4 and 5 are not stated. Q5 has no command.",
+    "fix": "Write every command in full with its seed, for example run_q.sh Q2k4 S139 4 137 32 1000 - 12 50."
+   },
+   {
+    "id": "Y8",
+    "severity": "nit",
+    "location": "PREREG \u00a73 certificate verdicts; c11",
+    "claim": "The gcd rule rests on certificate() semantics that the files do not show, and no control uses a real certificate with a D other than \u00b11.",
+    "evidence": "The r17_decide excerpt contains qbar only. c11 tests verdict_from_cert on hand-made lists. All known certificates have D = \u00b11 (entries 448 and 450). Casting D with int() would silently truncate a non-integer value.",
+    "fix": "Quote the relevant part of certificate() in the PREREG or a file that is hashed. Assert in step_r17 that each D value is an exact nonzero integer, and otherwise give no verdict. State that no |D| > 1 certificate is known, or add one."
+   },
+   {
+    "id": "Y9",
+    "severity": "nit",
+    "location": "controls.json; run_q.sh",
+    "claim": "The attached controls.json does not belong to the final files, and the monitor delays the end of a run.",
+    "evidence": "run_q.sh is in INSTRUMENT and was edited after the controls ran, so code_sha256 is stale and the gate will refuse to start. I cannot confirm c1 to c17 on the final code. The monitor subshell ends with sleep 600, so the final 'wait' can add up to 10 minutes.",
+    "fix": "Rerun the controls on the frozen files and append that controls.json to the ledger. Poll the monitor sleep in 5 s steps while checking whether the shards are still alive."
+   }
+  ],
+  "summary": "Round 3 is mostly fixed. Z1, Z2, Z3, Z4, Z7 and Z8 are resolved: the children get masks, c16 reads the right keys, processed and decided are split, children die with the shard, and the CPU file is updated from /proc. Z5, Z6, Z9, Z10 and Z11 are open, mostly as nits. Three should-level problems remain. The first is that an R17 timeout skips the pattern solver, which contradicts \u00a73. The second is that the CPU monitor depends on the full summary and does not stop the run when it fails. The third is that controls c13 and c17 can pass vacuously. The remaining items are nits, including a stale controls.json that the gate will refuse until the controls are rerun on the final files. The enumeration code (incremental no-goods, cap semantics), the gcd rule as quoted, the header checks, the prefix m and the field-class intersection look correct on reading."
+ }
+}

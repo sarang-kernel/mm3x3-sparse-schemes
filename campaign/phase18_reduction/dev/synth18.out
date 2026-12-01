@@ -1,0 +1,63 @@
+DIGEST fbp.c e0d69f2a68fd409a79cac17ef0f40767206ac62a05e0deb693d054589a38aa16
+DIGEST lib18.py 5f3104a859efc5f5f70c9c04734c9baa88fdac5ef703cf346a9543340f6cd044
+DIGEST q18.py 0ec20b21a740a887aff016a8ef0c4152bab6cfd80755714c52d1ee23ee3c9cff
+DIGEST t18_synth.py 95aa94712cd172fa40176b3e1c64f673dd4aefe971f7e8aa887044a7105ae82e
+DIGEST t18_dry.sh 2c34757a139956458fe337a5c3760d86b4ef335ef7d8d55240b27e33a3e1fe46
+DIGEST bfsdy12.c 4e6cf98b5b1020dd2d984583f2d76168387c61daa01accb0c54231fff046a31a
+DIGEST bin/fbp3 20f22820b4251fbf44b41d555e1aa6e29d90c1812c827d8287accb350b1ea8aa
+DIGEST bin/fbp5 9efc4422df981b7fc8239571948f26f96c73a593a8fb1475589935703f520b4c
+DIGEST bin/fbp7 17e1a8fcec87575eef26d3ad191ca19a525ee2fa89f7844374eb46bb57a40e75
+DIGEST bin/bfsdy12 120622e782ee03b63626da8194e7c4324ddd2a20cdfc45bdf0cc6e4921b718a8
+ok   premise R p=3
+ok   premise Smirnov p=3
+ok   fbp3 R uncapped: 972 states, 12,960 edges, 0 rank drops, new-state minimum 139  [(972, 12960)]
+ok   fbp3 Smirnov uncapped: 26,244 states, 489,888 edges, 0 rank drops  [(26244, 489888)]
+ok   python BFS R p=3 equals fbp3 list
+ok   R p=3 cap 141: fbp3 and python agree  [(14, 14)]
+ok   R p=5 cap 141: fbp5 and python agree  [(28, 28)]
+ok   R p=7 cap 140: fbp7 and python agree  [(15, 15)]
+ok   R p=5 cap 142: fbp5 and python agree  [(71, 71)]
+ok   Smirnov p=5 cap 141: fbp5 and python agree  [(25, 25)]
+ok   Smirnov p=7 cap 141: fbp7 and python agree  [(33, 33)]
+ok   closure check passes on R list  [{'states': 972, 'duplicates': 0, 'not_canonical': 0, 'invalid': 0, 'checked': 972, 'rank_drops': 0, 'missing': 0, 'overcap': 0, 'start_in_list': None, 'min_support': 138, 'ok': True}]
+ok   closure check fails with a state removed
+ok   closure check fails with a duplicate
+ok   closure check fails with a mutated state
+ok   sampled file closure check passes on R  [{'states': 972, 'duplicates': 0, 'not_canonical': 0, 'invalid': 0, 'checked': 200, 'rank_drops': 0, 'missing': 0, 'overcap': 0, 'membership': 'blake2b-64', 'min_support': 138, 'start_in_list': None, 'ok': True}]
+ok   planted split is a scheme mod 3
+ok   closure check flags the planted reducible pair (rank drops)  [48]
+ok   fbp rejects a start that is not rank 23
+ok   R has a support-140 flip neighbour
+ok   positive control: component of the 140 neighbour equals R component
+ok   lead rule: start 140, LEAD 139 -> status LEAD with a state of support <= 139
+ok   the start is never a lead: R with LEAD 138 closes
+ok   state limit: TRUNCATED at 100
+ok   build fbp3_r24
+ok   build fbp3_r24s
+ok   fbp3 (R23=24, start not reduced): RANKDROP at the first expansion  [RANKDROP]
+ok   fbp3 (R23=24): a reducible start is a RANKDROP before any expansion  [RANKDROP]
+ok   python BFS on the split reports rank drops
+ok   reducible(): split yes, R no
+ok   closure check fails when the start is not in the list (full R list, Smirnov start key)
+ok   closure check passes with the start in the list and recomputes the minimum 138
+ok   run_fbp: a CPU limit of 1 s on R at p = 5 (uncapped, 10^6 states needed) gives TIMEOUT  [('TIMEOUT', -24)]
+ok   run_fbp: a state limit beyond the memory limit gives ERROR (alloc), never CLOSED or TRUNCATED  [('ERROR', 'alloc\n')]
+ok   premise: a product rescaled by 3 and 1/3 is rejected at p=3 (p in a denominator)  [p_in_denominator]
+ok   premise: a non-scheme is rejected  [not_an_exact_rank23_scheme]
+ok   premise: the same scheme is accepted at p=5  [ok]
+ok   image_mod_p flags a product divisible by 3  [product_divisible_by_p]
+ok   Phase 10 dump R den 8 cap 142 maps into the component  [(2546, 0)]
+ok   mutated dump state fails the dump check  [(1, 0)]
+ok   planted factor divisible by 3 fails the dump check  [1]
+ok   a change by 3 x den (same image) fails the exactness check  [(1, 0)]
+ok   the passing dump has no inexact state
+ok   fbp hashes.bin equals lib18.hbytes of states.bin
+ok   collection parser: first scheme exact rank 23  [classic/courtois-bard-hulme]
+ok   hill parser: first of the 62 classes exact, support 138  [A_variantA]
+ok   txt parser: R_m5 exact rank 23  [138]
+ok   txt parser: varA exact rank 23  [138]
+ok   txt parser: varB exact rank 23  [138]
+ok   txt parser: LaneA exact rank 23  [139]
+ok   txt parser: C235e exact rank 23  [139]
+ok   txt parser: ClassD exact rank 23  [139]
+SYNTH18_OK

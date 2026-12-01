@@ -1,0 +1,16 @@
+{"stratum": 2, "size": 7219, "done": 0, "queue": 7219}
+Traceback (most recent call last):
+  File "C:\Users\saran\Documents\Development\mm3x3-sparse-schemes\campaign\phase12_gpu\w3\m6_estimate\sweep_m6.py", line 95, in <module>
+    main()
+  File "C:\Users\saran\Documents\Development\mm3x3-sparse-schemes\campaign\phase12_gpu\w3\m6_estimate\sweep_m6.py", line 83, in main
+    lf.close(); os.remove(lf.name); del run[p]
+                ^^^^^^^^^^^^^^^^^^
+PermissionError: [WinError 32] The process cannot access the file because it is being used by another process: 'C:\\Users\\saran\\Documents\\Development\\mm3x3-sparse-schemes\\campaign\\phase12_gpu\\w3\\m6_estimate\\_w_0-1-2-3-6-7.out'
+
+# restart after the os.remove crash, 2026-11-14 15:28:32Z
+{"stratum": 2, "size": 7219, "done": 49, "queue": 7170}
+
+# restart after the process ended silently (last result 03:54Z), 2026-11-15 09:13:48Z
+{"stratum": 2, "size": 7219, "done": 686, "queue": 6533}
+{"finished": "queue/stop", "remaining": 5891}
+plete on k999

@@ -1,0 +1,14 @@
+driver sha256 41a717db3659c52e3a8e650830f26e4128c82eb8ff1a85b4af6df12b9ec5a154; function lines 98
+PASS s1 question DONE
+PASS s1 two passes
+PASS s1 yield text seen by pass 1
+PASS s1 STOP renamed
+PASS s1 log: yielded, pass 2, summary
+PASS s2 question DONE
+PASS s2 STOP from the bound
+PASS s2 no STOP from the short excess
+PASS s3 cap ends the question
+PASS s4 exit 5 and HALT
+PASS s5 resume pass then DONE
+PASS s6 alerts 0, 1, 2
+YIELD_OK

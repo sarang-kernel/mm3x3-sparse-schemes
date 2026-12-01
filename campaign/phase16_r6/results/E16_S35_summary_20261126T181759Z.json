@@ -1,0 +1,215 @@
+{
+ "qdir": "E16_S35",
+ "params": {
+  "K": 6,
+  "budget": 137,
+  "cap": 1000,
+  "code_sha256": "697c779073dba902c435bca10ff75469b3ab261e7ebed32fe313da8a1434ad68",
+  "nshards": 64,
+  "order_seed": 205,
+  "order_sha256": "41597b336c72413a4e657eb7a888208ad3989483f2e5fe4768f7b19f0adebcd3",
+  "reps": 3811,
+  "scheme": "R",
+  "sets_file": "E16_S35.json",
+  "sets_sha256": "7f296cf4549d57811fc97216aeb17736b89888ed663f9fa7b6b8c22dd40c5c70"
+ },
+ "headers_consistent": true,
+ "statement": {
+  "field_class": "n/a (question not complete)",
+  "covers_char": null
+ },
+ "shards_with_header": [
+  0,
+  1,
+  2,
+  3,
+  4,
+  5,
+  6,
+  7,
+  8,
+  9,
+  10,
+  11,
+  12,
+  13,
+  14,
+  15,
+  16,
+  17,
+  18,
+  19,
+  20,
+  21,
+  22,
+  23,
+  24,
+  25,
+  26,
+  27,
+  28,
+  29,
+  30,
+  31,
+  32,
+  33,
+  34,
+  35,
+  36,
+  37,
+  38,
+  39,
+  40,
+  41,
+  42,
+  43,
+  44,
+  45,
+  46,
+  47,
+  48,
+  49,
+  50,
+  51,
+  52,
+  53,
+  54,
+  55,
+  56,
+  57,
+  58,
+  59,
+  60,
+  61,
+  62,
+  63
+ ],
+ "skipped_lines": 0,
+ "all": {
+  "processed": 3811,
+  "decided": 3809,
+  "status": {
+   "UNSAT": 3738,
+   "ALL_REFUTED": 71,
+   "UNDECIDED": 2
+  },
+  "pattern_verdicts": {
+   "infeasible_all_fields": 118
+  },
+  "field_class_of_refuted_sets": "every field",
+  "covers_char_of_refuted_sets": {
+   "3": true,
+   "5": true,
+   "7": true
+  },
+  "open": [
+   {
+    "freed": [
+     2,
+     8,
+     9,
+     13,
+     18,
+     20
+    ],
+    "status": "UNDECIDED",
+    "patterns": null,
+    "verdicts": [],
+    "reason": "second_solver_timeout",
+    "error": null
+   },
+   {
+    "freed": [
+     6,
+     10,
+     13,
+     14,
+     17,
+     22
+    ],
+    "status": "UNDECIDED",
+    "patterns": null,
+    "verdicts": [],
+    "reason": "second_solver_timeout",
+    "error": null
+   }
+  ]
+ },
+ "prefix_is_seeded_sample": true,
+ "prefix": {
+  "processed": 3811,
+  "decided": 3809,
+  "status": {
+   "UNSAT": 3738,
+   "ALL_REFUTED": 71,
+   "UNDECIDED": 2
+  },
+  "pattern_verdicts": {
+   "infeasible_all_fields": 118
+  },
+  "field_class_of_refuted_sets": "every field",
+  "covers_char_of_refuted_sets": {
+   "3": true,
+   "5": true,
+   "7": true
+  },
+  "open": [
+   {
+    "freed": [
+     2,
+     8,
+     9,
+     13,
+     18,
+     20
+    ],
+    "status": "UNDECIDED",
+    "patterns": null,
+    "verdicts": [],
+    "reason": "second_solver_timeout",
+    "error": null
+   },
+   {
+    "freed": [
+     6,
+     10,
+     13,
+     14,
+     17,
+     22
+    ],
+    "status": "UNDECIDED",
+    "patterns": null,
+    "verdicts": [],
+    "reason": "second_solver_timeout",
+    "error": null
+   }
+  ]
+ },
+ "beyond_prefix": {
+  "processed": 0,
+  "decided": 0,
+  "status": {},
+  "pattern_verdicts": {},
+  "field_class_of_refuted_sets": "every field",
+  "covers_char_of_refuted_sets": {
+   "3": true,
+   "5": true,
+   "7": true
+  },
+  "open": []
+ },
+ "sample_prefix_m": 3811,
+ "complete": false,
+ "missing_count": 0,
+ "missing_rep_index": [],
+ "conflicting_duplicates": [],
+ "hits": [],
+ "hit_files": [],
+ "cpu_h_rows": 475.962,
+ "cpu_h_shards": 475.971,
+ "wall_h_summed": 476.028,
+ "xchecks": {
+  "UNSAT": 38
+ }
+}

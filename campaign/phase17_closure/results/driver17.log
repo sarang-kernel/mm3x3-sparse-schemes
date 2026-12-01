@@ -1,0 +1,62 @@
+2026-11-27T07:04:48Z driver start pid=2197671 python=/ephemeral/sarang/envs/qc/bin/python P17W=64 MAXW=96 CAP_H=2500 CAP_MAX=4000 V1_CAP=400
+2026-11-27T07:04:49Z waiting for Phase 16's and Phase 14's drivers to end (0 h; p16: runs, p14: ended)
+2026-11-27T08:04:52Z waiting for Phase 16's and Phase 14's drivers to end (1 h; p16: runs, p14: ended)
+2026-11-27T09:04:54Z waiting for Phase 16's and Phase 14's drivers to end (2 h; p16: runs, p14: ended)
+2026-11-27T10:04:57Z waiting for Phase 16's and Phase 14's drivers to end (3 h; p16: runs, p14: ended)
+2026-11-27T11:04:59Z waiting for Phase 16's and Phase 14's drivers to end (4 h; p16: runs, p14: ended)
+2026-11-27T12:05:01Z waiting for Phase 16's and Phase 14's drivers to end (5 h; p16: runs, p14: ended)
+2026-11-27T13:05:04Z waiting for Phase 16's and Phase 14's drivers to end (6 h; p16: runs, p14: ended)
+2026-11-27T14:05:07Z waiting for Phase 16's and Phase 14's drivers to end (7 h; p16: runs, p14: ended)
+2026-11-27T14:30:08Z Phase 16's and Phase 14's drivers have ended; shard processes: 0
+check_cores17: OK
+2026-11-27T14:30:09Z phase cap in force: 2500 CPU-h
+{"E17_T": 86, "E17_S27": 0, "E17_S28": 0, "E17_S29": 0, "E17_S30": 0, "E17_S31": 0, "E17_S32": 0, "E17_S33": 0, "E17_S34": 0, "E17_S35": 1, "E17_S36": 33, "E17_S37": 0, "E17_V1": 11, "E17_V2": 10, "not_run_undecided": {"no row": 5265}, "unclean_folders": []}
+{"equal": true, "differences": [], "strata": 16}
+2026-11-27T14:30:14Z first start: set files written, regression check equal (started17)
+2026-11-27T14:30:14Z code d173a4bfecc0c979b0daa14d4ba88688a29287302f386388e70fc6c1c9106ea6; set files match the manifest; Phase 16's shard files match
+2026-11-27T14:30:14Z start E17_V2 pass 1: R 6 137 10 5000 - 172 2100.0 /data/ruchita-v2/runs/P15_lib_20261122/campaign/phase17_closure/sets17/E17_V2.json
+2026-11-27T15:38:17Z E17_V2 pass 1 rc=0; INTERRUPTED and ERROR rows so far: {"qdir": "E17_V2", "rows": 0, "cpu_h": 0.0}
+{"processed": 10, "decided": 10, "status": {"ALL_REFUTED": 10}, "complete": true, "m": 10, "hits": [], "hit_files": [], "cpu_h": 9.316, "statement": {"field_class": "every field", "covers_char": {"3": true, "5": true, "7": true}}, "path": "E17_V2/summary_20261127T153817Z.json"}
+2026-11-27T15:38:17Z E17_V2 summary written
+2026-11-27T15:38:17Z V2 passed (/data/ruchita-v2/runs/P15_lib_20261122/campaign/phase17_closure/results/v2_17_20261127T153817Z.json)
+2026-11-27T15:38:17Z E17_V1 started in the background (11 sets, cap 400 CPU-h, pid 3623109)
+2026-11-27T15:38:17Z start E17_V1 pass 1: R 6 137 11 5000 - 173 400 /data/ruchita-v2/runs/P15_lib_20261122/campaign/phase17_closure/sets17/E17_V1.json
+{"question": "E17_T", "sets": 86, "sets_by_class": {"second_solver": 86, "cegar": 0}, "mean_cpu_h": {"second_solver": 3.36, "cegar": 28.0}, "reference_rows": {"second_solver": 3, "cegar": 0}, "reference_rows_c17": {"second_solver": 0, "cegar": 0}, "projection_h": 289.0, "wave_h": 178.1, "used_h_without_V1": 9.3, "cap_h": 2100.0, "fits": true}
+2026-11-27T15:38:18Z start E17_T pass 1: R 6 137 53 5000 - 174 2090.684 /data/ruchita-v2/runs/P15_lib_20261122/campaign/phase17_closure/sets17/E17_T.json
+2026-11-28T00:14:04Z E17_T pass 1 rc=0; INTERRUPTED and ERROR rows so far: {"qdir": "E17_T", "rows": 0, "cpu_h": 0.0}
+{"processed": 86, "decided": 86, "status": {"ALL_REFUTED": 86}, "complete": true, "m": 86, "hits": [], "hit_files": [], "cpu_h": 214.262, "statement": {"field_class": "every field", "covers_char": {"3": true, "5": true, "7": true}}, "path": "E17_T/summary_20261128T001404Z.json"}
+2026-11-28T00:14:04Z E17_T summary written
+{"qdir": "E17_T", "clean": true, "header_ok": true, "code_sha256": "d173a4bfecc0c979b0daa14d4ba88688a29287302f386388e70fc6c1c9106ea6", "rows_with_cores_without_xcheck_unsat": 0, "clean_but_hit_files": false, "missing": 0, "status": {"ALL_REFUTED": 86}}
+2026-11-28T00:14:04Z pilot comparison written (/data/ruchita-v2/runs/P15_lib_20261122/campaign/phase17_closure/results/pilot17_20261128T001404Z.json; exit 0)
+{"T_complete": true, "complete_strata": [27, 28, 29, 30, 31, 32, 33, 34], "solved_rows": 0, "hit_files": 0, "conflicts": 0, "folders": {"E16_T": true, "E16_XT": true, "E16_S30": true, "E16_S31": true, "E16_S32": true, "E16_S33": true, "E16_S34": true, "E16_S35": true, "E16_S36": true, "E16_X": true, "E17_T": true}, "replaced": 86, "v1": "pending", "v2": "passed", "errors": []}
+2026-11-28T00:14:09Z E17_S27: no set
+2026-11-28T00:14:09Z E17_S28: no set
+2026-11-28T00:14:10Z E17_S29: no set
+2026-11-28T00:14:10Z E17_S30: no set
+2026-11-28T00:14:10Z E17_S31: no set
+2026-11-28T00:14:11Z E17_S32: no set
+2026-11-28T00:14:11Z E17_S33: no set
+2026-11-28T00:14:11Z E17_S34: no set
+{"question": "E17_S35", "sets": 1, "sets_by_class": {"second_solver": 1, "cegar": 0}, "mean_cpu_h": {"second_solver": 2.66, "cegar": 28.0}, "reference_rows": {"second_solver": 92, "cegar": 0}, "reference_rows_c17": {"second_solver": 86, "cegar": 0}, "projection_h": 2.7, "wave_h": 2.7, "used_h_without_V1": 223.6, "cap_h": 2100.0, "fits": true}
+2026-11-28T00:14:12Z start E17_S35 pass 1: R 6 137 1 5000 - 183 1876.423 /data/ruchita-v2/runs/P15_lib_20261122/campaign/phase17_closure/sets17/E17_S35.json
+2026-11-28T01:24:45Z E17_S35 pass 1 rc=0; INTERRUPTED and ERROR rows so far: {"qdir": "E17_S35", "rows": 0, "cpu_h": 0.0}
+{"processed": 1, "decided": 1, "status": {"ALL_REFUTED": 1}, "complete": true, "m": 1, "hits": [], "hit_files": [], "cpu_h": 1.17, "statement": {"field_class": "every field", "covers_char": {"3": true, "5": true, "7": true}}, "path": "E17_S35/summary_20261128T012445Z.json"}
+2026-11-28T01:24:45Z E17_S35 summary written
+{"qdir": "E17_S35", "clean": true, "header_ok": true, "code_sha256": "d173a4bfecc0c979b0daa14d4ba88688a29287302f386388e70fc6c1c9106ea6", "rows_with_cores_without_xcheck_unsat": 0, "clean_but_hit_files": false, "missing": 0, "status": {"ALL_REFUTED": 1}}
+{"T_complete": true, "complete_strata": [27, 28, 29, 30, 31, 32, 33, 34, 35], "solved_rows": 0, "hit_files": 0, "conflicts": 0, "folders": {"E16_T": true, "E16_XT": true, "E16_S30": true, "E16_S31": true, "E16_S32": true, "E16_S33": true, "E16_S34": true, "E16_S35": true, "E16_S36": true, "E16_X": true, "E17_T": true, "E17_S35": true}, "replaced": 87, "v1": "pending", "v2": "passed", "errors": []}
+{"question": "E17_S36", "sets": 33, "sets_by_class": {"second_solver": 33, "cegar": 0}, "mean_cpu_h": {"second_solver": 2.65, "cegar": 28.0}, "reference_rows": {"second_solver": 93, "cegar": 0}, "reference_rows_c17": {"second_solver": 87, "cegar": 0}, "projection_h": 87.3, "wave_h": 87.3, "used_h_without_V1": 224.7, "cap_h": 2100.0, "fits": true}
+2026-11-28T01:24:48Z start E17_S36 pass 1: R 6 137 33 5000 - 184 1875.253 /data/ruchita-v2/runs/P15_lib_20261122/campaign/phase17_closure/sets17/E17_S36.json
+2026-11-28T04:49:35Z E17_S36 pass 1 rc=0; INTERRUPTED and ERROR rows so far: {"qdir": "E17_S36", "rows": 0, "cpu_h": 0.0}
+{"processed": 33, "decided": 33, "status": {"ALL_REFUTED": 33}, "complete": true, "m": 33, "hits": [], "hit_files": [], "cpu_h": 65.12, "statement": {"field_class": "every field", "covers_char": {"3": true, "5": true, "7": true}}, "path": "E17_S36/summary_20261128T044935Z.json"}
+2026-11-28T04:49:35Z E17_S36 summary written
+{"qdir": "E17_S36", "clean": true, "header_ok": true, "code_sha256": "d173a4bfecc0c979b0daa14d4ba88688a29287302f386388e70fc6c1c9106ea6", "rows_with_cores_without_xcheck_unsat": 0, "clean_but_hit_files": false, "missing": 0, "status": {"ALL_REFUTED": 33}}
+{"T_complete": true, "complete_strata": [27, 28, 29, 30, 31, 32, 33, 34, 35, 36], "solved_rows": 0, "hit_files": 0, "conflicts": 0, "folders": {"E16_T": true, "E16_XT": true, "E16_S30": true, "E16_S31": true, "E16_S32": true, "E16_S33": true, "E16_S34": true, "E16_S35": true, "E16_S36": true, "E16_X": true, "E17_T": true, "E17_S35": true, "E17_S36": true}, "replaced": 120, "v1": "pending", "v2": "passed", "errors": []}
+2026-11-28T04:49:40Z E17_S37: no set
+2026-11-28T06:56:53Z E17_V1 pass 1 rc=0; INTERRUPTED and ERROR rows so far: {"qdir": "E17_V1", "rows": 0, "cpu_h": 0.0}
+{"processed": 11, "decided": 4, "status": {"ALL_REFUTED": 4, "UNDECIDED": 7}, "complete": false, "m": 11, "hits": [], "hit_files": [], "cpu_h": 137.724, "statement": {"field_class": "n/a (question not complete)", "covers_char": null}, "path": "E17_V1/summary_20261128T065653Z.json"}
+2026-11-28T06:56:53Z E17_V1 summary written
+2026-11-28T06:56:54Z E17_V1 evaluated in the background: exit 0 (/data/ruchita-v2/runs/P15_lib_20261122/campaign/phase17_closure/results/v1_17_20261128T065653Z.json)
+2026-11-28T06:56:54Z E17_V1's background run ended (exit 0)
+2026-11-28T06:56:54Z V1 passed (/data/ruchita-v2/runs/P15_lib_20261122/campaign/phase17_closure/results/v1_17_20261128T065653Z.json; class checks in the file)
+{"T_complete": true, "complete_strata": [27, 28, 29, 30, 31, 32, 33, 34, 35, 36], "solved_rows": 0, "hit_files": 0, "conflicts": 0, "folders": {"E16_T": true, "E16_XT": true, "E16_S30": true, "E16_S31": true, "E16_S32": true, "E16_S33": true, "E16_S34": true, "E16_S35": true, "E16_S36": true, "E16_X": true, "E17_T": true, "E17_S35": true, "E17_S36": true}, "replaced": 120, "v1": "passed", "v2": "passed", "errors": []}
+2026-11-28T06:56:56Z driver end

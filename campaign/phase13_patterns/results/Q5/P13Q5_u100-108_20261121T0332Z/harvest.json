@@ -1,0 +1,266 @@
+{
+ "run_id": "P13Q5_u100-108_20261121T0332Z",
+ "job_id": "ef18da00-a852-4adf-94a9-6a1a5e9c50e8",
+ "archive": "q5_archive.tgz",
+ "archive_sha256": "6067e7d9b585e78cdf04801f9bcd2352d35ea11fc412d98a9633defa8147082a",
+ "ladder_exit": 7,
+ "end_utc": "2026-11-21T07:42:58Z",
+ "control": "CONTROL_OK 139 {\"sample\": 4096, \"current_valid\": 4096, \"current_support_consistent\": 4096, \"best_written\": 200, \"best_valid\": 200, \"records\": 27429, \"records_valid\": 27429}",
+ "units": {
+  "100": {
+   "status": "ranked",
+   "tries": 1,
+   "rc": "0",
+   "events": {
+    "walks_le138": 0,
+    "walks_le137": 0,
+    "low_rank": 0,
+    "N139_all": 0
+   },
+   "D139": 3695,
+   "hit": false,
+   "alarms": [],
+   "three_tries_no_checkpoint": false,
+   "walk_steps": 7864320000000,
+   "full_length": true,
+   "try_config": [
+    {
+     "tr": 1,
+     "pplus": 0.0005,
+     "cap": 165,
+     "tmin": 0.5,
+     "tmax": 3.0,
+     "seed": 5400
+    }
+   ],
+   "summary": true,
+   "notes": []
+  },
+  "101": {
+   "status": "ranked",
+   "tries": 1,
+   "rc": "0",
+   "events": {
+    "walks_le138": 0,
+    "walks_le137": 0,
+    "low_rank": 0,
+    "N139_all": 0
+   },
+   "D139": 3648,
+   "hit": false,
+   "alarms": [],
+   "three_tries_no_checkpoint": false,
+   "walk_steps": 7864320000000,
+   "full_length": true,
+   "try_config": [
+    {
+     "tr": 1,
+     "pplus": 0.0005,
+     "cap": 165,
+     "tmin": 0.5,
+     "tmax": 3.0,
+     "seed": 5401
+    }
+   ],
+   "summary": true,
+   "notes": []
+  },
+  "102": {
+   "status": "ranked",
+   "tries": 1,
+   "rc": "0",
+   "events": {
+    "walks_le138": 0,
+    "walks_le137": 0,
+    "low_rank": 0,
+    "N139_all": 0
+   },
+   "D139": 3677,
+   "hit": false,
+   "alarms": [],
+   "three_tries_no_checkpoint": false,
+   "walk_steps": 7864320000000,
+   "full_length": true,
+   "try_config": [
+    {
+     "tr": 1,
+     "pplus": 0.0005,
+     "cap": 165,
+     "tmin": 0.5,
+     "tmax": 3.0,
+     "seed": 5402
+    }
+   ],
+   "summary": true,
+   "notes": []
+  },
+  "103": {
+   "status": "ranked",
+   "tries": 1,
+   "rc": "0",
+   "events": {
+    "walks_le138": 0,
+    "walks_le137": 0,
+    "low_rank": 0,
+    "N139_all": 0
+   },
+   "D139": 3670,
+   "hit": false,
+   "alarms": [],
+   "three_tries_no_checkpoint": false,
+   "walk_steps": 7864320000000,
+   "full_length": true,
+   "try_config": [
+    {
+     "tr": 1,
+     "pplus": 0.0005,
+     "cap": 165,
+     "tmin": 0.5,
+     "tmax": 3.0,
+     "seed": 5403
+    }
+   ],
+   "summary": true,
+   "notes": []
+  },
+  "104": {
+   "status": "ranked",
+   "tries": 1,
+   "rc": "0",
+   "events": {
+    "walks_le138": 0,
+    "walks_le137": 0,
+    "low_rank": 0,
+    "N139_all": 0
+   },
+   "D139": 3696,
+   "hit": false,
+   "alarms": [],
+   "three_tries_no_checkpoint": false,
+   "walk_steps": 7864320000000,
+   "full_length": true,
+   "try_config": [
+    {
+     "tr": 1,
+     "pplus": 0.0005,
+     "cap": 165,
+     "tmin": 0.5,
+     "tmax": 3.0,
+     "seed": 5404
+    }
+   ],
+   "summary": true,
+   "notes": []
+  },
+  "105": {
+   "status": "ranked",
+   "tries": 1,
+   "rc": "0",
+   "events": {
+    "walks_le138": 1,
+    "walks_le137": 0,
+    "low_rank": 0,
+    "N139_all": 0
+   },
+   "D139": 3655,
+   "hit": true,
+   "alarms": [],
+   "three_tries_no_checkpoint": false,
+   "walk_steps": 7864320000000,
+   "full_length": true,
+   "try_config": [
+    {
+     "tr": 1,
+     "pplus": 0.0005,
+     "cap": 165,
+     "tmin": 0.5,
+     "tmax": 3.0,
+     "seed": 5405
+    }
+   ],
+   "summary": true,
+   "notes": [
+    "hitcheck: HIT summary min_best_support 138",
+    "!!! B2/r3_u105: HIT summary min_best_support 138",
+    "HIT summary records_by_rank_support [[23, 138]]",
+    "HIT records.jsonl rows 1"
+   ]
+  },
+  "106": {
+   "status": "not started",
+   "tries": 0,
+   "rc": null,
+   "events": null,
+   "D139": null,
+   "hit": false,
+   "alarms": [],
+   "three_tries_no_checkpoint": false,
+   "walk_steps": null,
+   "full_length": null,
+   "try_config": [],
+   "summary": false,
+   "notes": []
+  },
+  "107": {
+   "status": "not started",
+   "tries": 0,
+   "rc": null,
+   "events": null,
+   "D139": null,
+   "hit": false,
+   "alarms": [],
+   "three_tries_no_checkpoint": false,
+   "walk_steps": null,
+   "full_length": null,
+   "try_config": [],
+   "summary": false,
+   "notes": []
+  },
+  "108": {
+   "status": "not started",
+   "tries": 0,
+   "rc": null,
+   "events": null,
+   "D139": null,
+   "hit": false,
+   "alarms": [],
+   "three_tries_no_checkpoint": false,
+   "walk_steps": null,
+   "full_length": null,
+   "try_config": [],
+   "summary": false,
+   "notes": []
+  }
+ },
+ "events_total": {
+  "walks_le138": 1,
+  "low_rank": 0,
+  "N139_all": 0
+ },
+ "hit_units": [
+  105
+ ],
+ "alarm_units": [],
+ "events_total_full_length": {
+  "walks_le138": 1,
+  "low_rank": 0,
+  "N139_all": 0
+ },
+ "short_units": [],
+ "busy_gpu_h": 3.588,
+ "walk_steps": 47185920000000,
+ "units_with_summary": 6,
+ "started": [
+  100,
+  101,
+  102,
+  103,
+  104,
+  105
+ ],
+ "not_started": [
+  106,
+  107,
+  108
+ ]
+}

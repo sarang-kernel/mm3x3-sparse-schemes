@@ -1,0 +1,1266 @@
+{
+ "qdir": "E16_S36",
+ "params": {
+  "K": 6,
+  "budget": 137,
+  "cap": 1000,
+  "code_sha256": "697c779073dba902c435bca10ff75469b3ab261e7ebed32fe313da8a1434ad68",
+  "nshards": 64,
+  "order_seed": 206,
+  "order_sha256": "738ae5770654500eeecb6abdf85e1dac5fdd64c174619927865fdba1dd7eaebd",
+  "reps": 4927,
+  "scheme": "R",
+  "sets_file": "E16_S36.json",
+  "sets_sha256": "53910db3f3c1fc0da9d36cfe31d47a1e4de152a9d003d21a6e82d1a245e29573"
+ },
+ "headers_consistent": true,
+ "statement": {
+  "field_class": "n/a (question not complete)",
+  "covers_char": null
+ },
+ "shards_with_header": [
+  0,
+  1,
+  2,
+  3,
+  4,
+  5,
+  6,
+  7,
+  8,
+  9,
+  10,
+  11,
+  12,
+  13,
+  14,
+  15,
+  16,
+  17,
+  18,
+  19,
+  20,
+  21,
+  22,
+  23,
+  24,
+  25,
+  26,
+  27,
+  28,
+  29,
+  30,
+  31,
+  32,
+  33,
+  34,
+  35,
+  36,
+  37,
+  38,
+  39,
+  40,
+  41,
+  42,
+  43,
+  44,
+  45,
+  46,
+  47,
+  48,
+  49,
+  50,
+  51,
+  52,
+  53,
+  54,
+  55,
+  56,
+  57,
+  58,
+  59,
+  60,
+  61,
+  62,
+  63
+ ],
+ "skipped_lines": 0,
+ "all": {
+  "processed": 4927,
+  "decided": 4890,
+  "status": {
+   "UNSAT": 4817,
+   "ALL_REFUTED": 73,
+   "UNDECIDED": 37
+  },
+  "pattern_verdicts": {
+   "infeasible_all_fields": 151
+  },
+  "field_class_of_refuted_sets": "every field",
+  "covers_char_of_refuted_sets": {
+   "3": true,
+   "5": true,
+   "7": true
+  },
+  "open": [
+   {
+    "freed": [
+     1,
+     6,
+     10,
+     14,
+     16,
+     22
+    ],
+    "status": "UNDECIDED",
+    "patterns": null,
+    "verdicts": [],
+    "reason": "second_solver_timeout",
+    "error": null
+   },
+   {
+    "freed": [
+     1,
+     5,
+     6,
+     14,
+     17,
+     22
+    ],
+    "status": "UNDECIDED",
+    "patterns": null,
+    "verdicts": [],
+    "reason": "second_solver_timeout",
+    "error": null
+   },
+   {
+    "freed": [
+     2,
+     3,
+     8,
+     13,
+     20,
+     22
+    ],
+    "status": "UNDECIDED",
+    "patterns": null,
+    "verdicts": [],
+    "reason": "second_solver_timeout",
+    "error": null
+   },
+   {
+    "freed": [
+     0,
+     1,
+     6,
+     9,
+     17,
+     21
+    ],
+    "status": "UNDECIDED",
+    "patterns": null,
+    "verdicts": [],
+    "reason": "second_solver_timeout",
+    "error": null
+   },
+   {
+    "freed": [
+     1,
+     5,
+     6,
+     17,
+     18,
+     19
+    ],
+    "status": "UNDECIDED",
+    "patterns": null,
+    "verdicts": [],
+    "reason": "second_solver_timeout",
+    "error": null
+   },
+   {
+    "freed": [
+     3,
+     6,
+     8,
+     11,
+     16,
+     17
+    ],
+    "status": "UNDECIDED",
+    "patterns": null,
+    "verdicts": [],
+    "reason": "second_solver_timeout",
+    "error": null
+   },
+   {
+    "freed": [
+     6,
+     8,
+     13,
+     18,
+     19,
+     20
+    ],
+    "status": "UNDECIDED",
+    "patterns": null,
+    "verdicts": [],
+    "reason": "second_solver_timeout",
+    "error": null
+   },
+   {
+    "freed": [
+     0,
+     2,
+     6,
+     10,
+     17,
+     21
+    ],
+    "status": "UNDECIDED",
+    "patterns": null,
+    "verdicts": [],
+    "reason": "second_solver_timeout",
+    "error": null
+   },
+   {
+    "freed": [
+     2,
+     8,
+     13,
+     18,
+     20,
+     22
+    ],
+    "status": "UNDECIDED",
+    "patterns": null,
+    "verdicts": [],
+    "reason": "second_solver_timeout",
+    "error": null
+   },
+   {
+    "freed": [
+     1,
+     8,
+     11,
+     14,
+     16,
+     22
+    ],
+    "status": "UNDECIDED",
+    "patterns": null,
+    "verdicts": [],
+    "reason": "second_solver_timeout",
+    "error": null
+   },
+   {
+    "freed": [
+     6,
+     8,
+     9,
+     11,
+     16,
+     22
+    ],
+    "status": "UNDECIDED",
+    "patterns": null,
+    "verdicts": [],
+    "reason": "second_solver_timeout",
+    "error": null
+   },
+   {
+    "freed": [
+     0,
+     1,
+     4,
+     6,
+     10,
+     21
+    ],
+    "status": "UNDECIDED",
+    "patterns": null,
+    "verdicts": [],
+    "reason": "second_solver_timeout",
+    "error": null
+   },
+   {
+    "freed": [
+     0,
+     1,
+     6,
+     9,
+     17,
+     18
+    ],
+    "status": "UNDECIDED",
+    "patterns": null,
+    "verdicts": [],
+    "reason": "second_solver_timeout",
+    "error": null
+   },
+   {
+    "freed": [
+     0,
+     2,
+     3,
+     8,
+     11,
+     16
+    ],
+    "status": "UNDECIDED",
+    "patterns": null,
+    "verdicts": [],
+    "reason": "second_solver_timeout",
+    "error": null
+   },
+   {
+    "freed": [
+     2,
+     8,
+     13,
+     18,
+     20,
+     21
+    ],
+    "status": "UNDECIDED",
+    "patterns": null,
+    "verdicts": [],
+    "reason": "second_solver_timeout",
+    "error": null
+   },
+   {
+    "freed": [
+     2,
+     3,
+     8,
+     11,
+     16,
+     20
+    ],
+    "status": "UNDECIDED",
+    "patterns": null,
+    "verdicts": [],
+    "reason": "second_solver_timeout",
+    "error": null
+   },
+   {
+    "freed": [
+     6,
+     8,
+     13,
+     16,
+     20,
+     22
+    ],
+    "status": "UNDECIDED",
+    "patterns": null,
+    "verdicts": [],
+    "reason": "second_solver_timeout",
+    "error": null
+   },
+   {
+    "freed": [
+     3,
+     6,
+     9,
+     11,
+     16,
+     22
+    ],
+    "status": "UNDECIDED",
+    "patterns": null,
+    "verdicts": [],
+    "reason": "second_solver_timeout",
+    "error": null
+   },
+   {
+    "freed": [
+     1,
+     8,
+     13,
+     16,
+     18,
+     20
+    ],
+    "status": "UNDECIDED",
+    "patterns": null,
+    "verdicts": [],
+    "reason": "second_solver_timeout",
+    "error": null
+   },
+   {
+    "freed": [
+     1,
+     6,
+     10,
+     14,
+     17,
+     22
+    ],
+    "status": "UNDECIDED",
+    "patterns": null,
+    "verdicts": [],
+    "reason": "second_solver_timeout",
+    "error": null
+   },
+   {
+    "freed": [
+     3,
+     6,
+     11,
+     14,
+     16,
+     22
+    ],
+    "status": "UNDECIDED",
+    "patterns": null,
+    "verdicts": [],
+    "reason": "second_solver_timeout",
+    "error": null
+   },
+   {
+    "freed": [
+     3,
+     8,
+     11,
+     15,
+     16,
+     18
+    ],
+    "status": "UNDECIDED",
+    "patterns": null,
+    "verdicts": [],
+    "reason": "second_solver_timeout",
+    "error": null
+   },
+   {
+    "freed": [
+     0,
+     1,
+     4,
+     9,
+     17,
+     18
+    ],
+    "status": "UNDECIDED",
+    "patterns": null,
+    "verdicts": [],
+    "reason": "second_solver_timeout",
+    "error": null
+   },
+   {
+    "freed": [
+     0,
+     1,
+     4,
+     9,
+     16,
+     18
+    ],
+    "status": "UNDECIDED",
+    "patterns": null,
+    "verdicts": [],
+    "reason": "second_solver_timeout",
+    "error": null
+   },
+   {
+    "freed": [
+     3,
+     6,
+     8,
+     11,
+     14,
+     16
+    ],
+    "status": "UNDECIDED",
+    "patterns": null,
+    "verdicts": [],
+    "reason": "second_solver_timeout",
+    "error": null
+   },
+   {
+    "freed": [
+     3,
+     6,
+     8,
+     9,
+     13,
+     20
+    ],
+    "status": "UNDECIDED",
+    "patterns": null,
+    "verdicts": [],
+    "reason": "second_solver_timeout",
+    "error": null
+   },
+   {
+    "freed": [
+     1,
+     5,
+     6,
+     14,
+     19,
+     22
+    ],
+    "status": "UNDECIDED",
+    "patterns": null,
+    "verdicts": [],
+    "reason": "second_solver_timeout",
+    "error": null
+   },
+   {
+    "freed": [
+     1,
+     5,
+     6,
+     9,
+     10,
+     14
+    ],
+    "status": "UNDECIDED",
+    "patterns": null,
+    "verdicts": [],
+    "reason": "second_solver_timeout",
+    "error": null
+   },
+   {
+    "freed": [
+     1,
+     5,
+     6,
+     14,
+     16,
+     22
+    ],
+    "status": "UNDECIDED",
+    "patterns": null,
+    "verdicts": [],
+    "reason": "second_solver_timeout",
+    "error": null
+   },
+   {
+    "freed": [
+     3,
+     6,
+     13,
+     16,
+     20,
+     22
+    ],
+    "status": "UNDECIDED",
+    "patterns": null,
+    "verdicts": [],
+    "reason": "second_solver_timeout",
+    "error": null
+   },
+   {
+    "freed": [
+     1,
+     5,
+     6,
+     10,
+     17,
+     19
+    ],
+    "status": "UNDECIDED",
+    "patterns": null,
+    "verdicts": [],
+    "reason": "second_solver_timeout",
+    "error": null
+   },
+   {
+    "freed": [
+     2,
+     6,
+     8,
+     16,
+     20,
+     22
+    ],
+    "status": "UNDECIDED",
+    "patterns": null,
+    "verdicts": [],
+    "reason": "second_solver_timeout",
+    "error": null
+   },
+   {
+    "freed": [
+     3,
+     5,
+     6,
+     10,
+     13,
+     14
+    ],
+    "status": "UNDECIDED",
+    "patterns": null,
+    "verdicts": [],
+    "reason": "second_solver_timeout",
+    "error": null
+   },
+   {
+    "freed": [
+     1,
+     6,
+     10,
+     14,
+     19,
+     22
+    ],
+    "status": "UNDECIDED",
+    "patterns": null,
+    "verdicts": [],
+    "reason": "second_solver_timeout",
+    "error": null
+   },
+   {
+    "freed": [
+     2,
+     3,
+     8,
+     11,
+     16,
+     22
+    ],
+    "status": "UNDECIDED",
+    "patterns": null,
+    "verdicts": [],
+    "reason": "second_solver_timeout",
+    "error": null
+   },
+   {
+    "freed": [
+     3,
+     6,
+     8,
+     9,
+     11,
+     16
+    ],
+    "status": "UNDECIDED",
+    "patterns": null,
+    "verdicts": [],
+    "reason": "second_solver_timeout",
+    "error": null
+   },
+   {
+    "freed": [
+     3,
+     8,
+     9,
+     11,
+     15,
+     20
+    ],
+    "status": "UNDECIDED",
+    "patterns": null,
+    "verdicts": [],
+    "reason": "second_solver_timeout",
+    "error": null
+   }
+  ]
+ },
+ "prefix_is_seeded_sample": true,
+ "prefix": {
+  "processed": 4927,
+  "decided": 4890,
+  "status": {
+   "UNSAT": 4817,
+   "ALL_REFUTED": 73,
+   "UNDECIDED": 37
+  },
+  "pattern_verdicts": {
+   "infeasible_all_fields": 151
+  },
+  "field_class_of_refuted_sets": "every field",
+  "covers_char_of_refuted_sets": {
+   "3": true,
+   "5": true,
+   "7": true
+  },
+  "open": [
+   {
+    "freed": [
+     1,
+     6,
+     10,
+     14,
+     16,
+     22
+    ],
+    "status": "UNDECIDED",
+    "patterns": null,
+    "verdicts": [],
+    "reason": "second_solver_timeout",
+    "error": null
+   },
+   {
+    "freed": [
+     1,
+     5,
+     6,
+     14,
+     17,
+     22
+    ],
+    "status": "UNDECIDED",
+    "patterns": null,
+    "verdicts": [],
+    "reason": "second_solver_timeout",
+    "error": null
+   },
+   {
+    "freed": [
+     2,
+     3,
+     8,
+     13,
+     20,
+     22
+    ],
+    "status": "UNDECIDED",
+    "patterns": null,
+    "verdicts": [],
+    "reason": "second_solver_timeout",
+    "error": null
+   },
+   {
+    "freed": [
+     0,
+     1,
+     6,
+     9,
+     17,
+     21
+    ],
+    "status": "UNDECIDED",
+    "patterns": null,
+    "verdicts": [],
+    "reason": "second_solver_timeout",
+    "error": null
+   },
+   {
+    "freed": [
+     1,
+     5,
+     6,
+     17,
+     18,
+     19
+    ],
+    "status": "UNDECIDED",
+    "patterns": null,
+    "verdicts": [],
+    "reason": "second_solver_timeout",
+    "error": null
+   },
+   {
+    "freed": [
+     3,
+     6,
+     8,
+     11,
+     16,
+     17
+    ],
+    "status": "UNDECIDED",
+    "patterns": null,
+    "verdicts": [],
+    "reason": "second_solver_timeout",
+    "error": null
+   },
+   {
+    "freed": [
+     6,
+     8,
+     13,
+     18,
+     19,
+     20
+    ],
+    "status": "UNDECIDED",
+    "patterns": null,
+    "verdicts": [],
+    "reason": "second_solver_timeout",
+    "error": null
+   },
+   {
+    "freed": [
+     0,
+     2,
+     6,
+     10,
+     17,
+     21
+    ],
+    "status": "UNDECIDED",
+    "patterns": null,
+    "verdicts": [],
+    "reason": "second_solver_timeout",
+    "error": null
+   },
+   {
+    "freed": [
+     2,
+     8,
+     13,
+     18,
+     20,
+     22
+    ],
+    "status": "UNDECIDED",
+    "patterns": null,
+    "verdicts": [],
+    "reason": "second_solver_timeout",
+    "error": null
+   },
+   {
+    "freed": [
+     1,
+     8,
+     11,
+     14,
+     16,
+     22
+    ],
+    "status": "UNDECIDED",
+    "patterns": null,
+    "verdicts": [],
+    "reason": "second_solver_timeout",
+    "error": null
+   },
+   {
+    "freed": [
+     6,
+     8,
+     9,
+     11,
+     16,
+     22
+    ],
+    "status": "UNDECIDED",
+    "patterns": null,
+    "verdicts": [],
+    "reason": "second_solver_timeout",
+    "error": null
+   },
+   {
+    "freed": [
+     0,
+     1,
+     4,
+     6,
+     10,
+     21
+    ],
+    "status": "UNDECIDED",
+    "patterns": null,
+    "verdicts": [],
+    "reason": "second_solver_timeout",
+    "error": null
+   },
+   {
+    "freed": [
+     0,
+     1,
+     6,
+     9,
+     17,
+     18
+    ],
+    "status": "UNDECIDED",
+    "patterns": null,
+    "verdicts": [],
+    "reason": "second_solver_timeout",
+    "error": null
+   },
+   {
+    "freed": [
+     0,
+     2,
+     3,
+     8,
+     11,
+     16
+    ],
+    "status": "UNDECIDED",
+    "patterns": null,
+    "verdicts": [],
+    "reason": "second_solver_timeout",
+    "error": null
+   },
+   {
+    "freed": [
+     2,
+     8,
+     13,
+     18,
+     20,
+     21
+    ],
+    "status": "UNDECIDED",
+    "patterns": null,
+    "verdicts": [],
+    "reason": "second_solver_timeout",
+    "error": null
+   },
+   {
+    "freed": [
+     2,
+     3,
+     8,
+     11,
+     16,
+     20
+    ],
+    "status": "UNDECIDED",
+    "patterns": null,
+    "verdicts": [],
+    "reason": "second_solver_timeout",
+    "error": null
+   },
+   {
+    "freed": [
+     6,
+     8,
+     13,
+     16,
+     20,
+     22
+    ],
+    "status": "UNDECIDED",
+    "patterns": null,
+    "verdicts": [],
+    "reason": "second_solver_timeout",
+    "error": null
+   },
+   {
+    "freed": [
+     3,
+     6,
+     9,
+     11,
+     16,
+     22
+    ],
+    "status": "UNDECIDED",
+    "patterns": null,
+    "verdicts": [],
+    "reason": "second_solver_timeout",
+    "error": null
+   },
+   {
+    "freed": [
+     1,
+     8,
+     13,
+     16,
+     18,
+     20
+    ],
+    "status": "UNDECIDED",
+    "patterns": null,
+    "verdicts": [],
+    "reason": "second_solver_timeout",
+    "error": null
+   },
+   {
+    "freed": [
+     1,
+     6,
+     10,
+     14,
+     17,
+     22
+    ],
+    "status": "UNDECIDED",
+    "patterns": null,
+    "verdicts": [],
+    "reason": "second_solver_timeout",
+    "error": null
+   },
+   {
+    "freed": [
+     3,
+     6,
+     11,
+     14,
+     16,
+     22
+    ],
+    "status": "UNDECIDED",
+    "patterns": null,
+    "verdicts": [],
+    "reason": "second_solver_timeout",
+    "error": null
+   },
+   {
+    "freed": [
+     3,
+     8,
+     11,
+     15,
+     16,
+     18
+    ],
+    "status": "UNDECIDED",
+    "patterns": null,
+    "verdicts": [],
+    "reason": "second_solver_timeout",
+    "error": null
+   },
+   {
+    "freed": [
+     0,
+     1,
+     4,
+     9,
+     17,
+     18
+    ],
+    "status": "UNDECIDED",
+    "patterns": null,
+    "verdicts": [],
+    "reason": "second_solver_timeout",
+    "error": null
+   },
+   {
+    "freed": [
+     0,
+     1,
+     4,
+     9,
+     16,
+     18
+    ],
+    "status": "UNDECIDED",
+    "patterns": null,
+    "verdicts": [],
+    "reason": "second_solver_timeout",
+    "error": null
+   },
+   {
+    "freed": [
+     3,
+     6,
+     8,
+     11,
+     14,
+     16
+    ],
+    "status": "UNDECIDED",
+    "patterns": null,
+    "verdicts": [],
+    "reason": "second_solver_timeout",
+    "error": null
+   },
+   {
+    "freed": [
+     3,
+     6,
+     8,
+     9,
+     13,
+     20
+    ],
+    "status": "UNDECIDED",
+    "patterns": null,
+    "verdicts": [],
+    "reason": "second_solver_timeout",
+    "error": null
+   },
+   {
+    "freed": [
+     1,
+     5,
+     6,
+     14,
+     19,
+     22
+    ],
+    "status": "UNDECIDED",
+    "patterns": null,
+    "verdicts": [],
+    "reason": "second_solver_timeout",
+    "error": null
+   },
+   {
+    "freed": [
+     1,
+     5,
+     6,
+     9,
+     10,
+     14
+    ],
+    "status": "UNDECIDED",
+    "patterns": null,
+    "verdicts": [],
+    "reason": "second_solver_timeout",
+    "error": null
+   },
+   {
+    "freed": [
+     1,
+     5,
+     6,
+     14,
+     16,
+     22
+    ],
+    "status": "UNDECIDED",
+    "patterns": null,
+    "verdicts": [],
+    "reason": "second_solver_timeout",
+    "error": null
+   },
+   {
+    "freed": [
+     3,
+     6,
+     13,
+     16,
+     20,
+     22
+    ],
+    "status": "UNDECIDED",
+    "patterns": null,
+    "verdicts": [],
+    "reason": "second_solver_timeout",
+    "error": null
+   },
+   {
+    "freed": [
+     1,
+     5,
+     6,
+     10,
+     17,
+     19
+    ],
+    "status": "UNDECIDED",
+    "patterns": null,
+    "verdicts": [],
+    "reason": "second_solver_timeout",
+    "error": null
+   },
+   {
+    "freed": [
+     2,
+     6,
+     8,
+     16,
+     20,
+     22
+    ],
+    "status": "UNDECIDED",
+    "patterns": null,
+    "verdicts": [],
+    "reason": "second_solver_timeout",
+    "error": null
+   },
+   {
+    "freed": [
+     3,
+     5,
+     6,
+     10,
+     13,
+     14
+    ],
+    "status": "UNDECIDED",
+    "patterns": null,
+    "verdicts": [],
+    "reason": "second_solver_timeout",
+    "error": null
+   },
+   {
+    "freed": [
+     1,
+     6,
+     10,
+     14,
+     19,
+     22
+    ],
+    "status": "UNDECIDED",
+    "patterns": null,
+    "verdicts": [],
+    "reason": "second_solver_timeout",
+    "error": null
+   },
+   {
+    "freed": [
+     2,
+     3,
+     8,
+     11,
+     16,
+     22
+    ],
+    "status": "UNDECIDED",
+    "patterns": null,
+    "verdicts": [],
+    "reason": "second_solver_timeout",
+    "error": null
+   },
+   {
+    "freed": [
+     3,
+     6,
+     8,
+     9,
+     11,
+     16
+    ],
+    "status": "UNDECIDED",
+    "patterns": null,
+    "verdicts": [],
+    "reason": "second_solver_timeout",
+    "error": null
+   },
+   {
+    "freed": [
+     3,
+     8,
+     9,
+     11,
+     15,
+     20
+    ],
+    "status": "UNDECIDED",
+    "patterns": null,
+    "verdicts": [],
+    "reason": "second_solver_timeout",
+    "error": null
+   }
+  ]
+ },
+ "beyond_prefix": {
+  "processed": 0,
+  "decided": 0,
+  "status": {},
+  "pattern_verdicts": {},
+  "field_class_of_refuted_sets": "every field",
+  "covers_char_of_refuted_sets": {
+   "3": true,
+   "5": true,
+   "7": true
+  },
+  "open": []
+ },
+ "sample_prefix_m": 4927,
+ "complete": false,
+ "missing_count": 0,
+ "missing_rep_index": [],
+ "conflicting_duplicates": [],
+ "hits": [],
+ "hit_files": [],
+ "cpu_h_rows": 931.022,
+ "cpu_h_shards": 931.033,
+ "wall_h_summed": 931.951,
+ "xchecks": {
+  "TIMEOUT": 3,
+  "UNSAT": 41
+ }
+}

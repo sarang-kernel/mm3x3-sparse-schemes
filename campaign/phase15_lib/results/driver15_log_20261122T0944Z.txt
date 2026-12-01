@@ -1,0 +1,573 @@
+2026-11-22T08:14:23Z driver start pid=697667 python=/ephemeral/sarang/envs/qc/bin/python P15W=64 MAXW=96; Phase 14 driver seen: yes; shard processes: 32
+2026-11-22T08:14:24Z library: 142 patterns; support 139 to 141: 27; code 697c779073dba902c435bca10ff75469b3ab261e7ebed32fe313da8a1434ad68
+2026-11-22T08:14:24Z start B3_L000 pass 1: L000 3 138 64 1000 - 81 20
+2026-11-22T08:15:05Z B3_L000 pass 1 rc=0
+{"processed": 1771, "decided": 1771, "status": {"UNSAT": 1750, "SOLVED": 21}, "complete": false, "m": 1771, "hits": [{"freed": [1, 2, 12], "support": 138, "valid": true, "products_nonzero": 23}, {"freed": [1, 2, 13], "support": 138, "valid": true, "products_nonzero": 23}, {"freed": [1, 2, 15], "support": 138, "valid": true, "products_nonzero": 23}, {"freed": [1, 2, 11], "support": 138, "valid": true, "products_nonzero": 23}, {"freed": [1, 2, 5], "support": 138, "valid": true, "products_nonzero": 23}, {"freed": [1, 2, 21], "support": 138, "valid": true, "products_nonzero": 23}, {"freed": [1, 2, 16], "support": 138, "valid": true, "products_nonzero": 23}, {"freed": [1, 2, 9], "support": 138, "valid": true, "products_nonzero": 23}, {"freed": [1, 2, 22], "support": 138, "valid": true, "products_nonzero": 23}, {"freed": [1, 2, 6], "support": 138, "valid": true, "products_nonzero": 23}, {"freed": [1, 2, 3], "support": 138, "valid": true, "products_nonzero": 23}, {"freed": [1, 2, 14], "support": 138, "valid": true, "products_nonzero": 23}, {"freed": [1, 2, 19], "support": 138, "valid": true, "products_nonzero": 23}, {"freed": [1, 2, 18], "support": 138, "valid": true, "products_nonzero": 23}, {"freed": [1, 2, 7], "support": 138, "valid": true, "products_nonzero": 23}, {"freed": [1, 2, 20], "support": 138, "valid": true, "products_nonzero": 23}, {"freed": [1, 2, 10], "support": 138, "valid": true, "products_nonzero": 23}, {"freed": [1, 2, 17], "support": 138, "valid": true, "products_nonzero": 23}, {"freed": [0, 1, 2], "support": 138, "valid": true, "products_nonzero": 23}, {"freed": [1, 2, 8], "support": 138, "valid": true, "products_nonzero": 23}, {"freed": [1, 2, 4], "support": 138, "valid": true, "products_nonzero": 23}], "hit_files": ["HIT_0_1_2.json", "HIT_1_2_10.json", "HIT_1_2_11.json", "HIT_1_2_12.json", "HIT_1_2_13.json", "HIT_1_2_14.json", "HIT_1_2_15.json", "HIT_1_2_16.json", "HIT_1_2_17.json", "HIT_1_2_18.json", "HIT_1_2_19.json", "HIT_1_2_20.json", "HIT_1_2_21.json", "HIT_1_2_22.json", "HIT_1_2_3.json", "HIT_1_2_4.json", "HIT_1_2_5.json", "HIT_1_2_6.json", "HIT_1_2_7.json", "HIT_1_2_8.json", "HIT_1_2_9.json"], "cpu_h": 0.482, "statement": {"field_class": "n/a (question not complete)", "covers_char": null}, "path": "B3_L000/summary_20261122T081505Z.json"}
+2026-11-22T08:15:05Z B3_L000 summary written
+2026-11-22T08:15:08Z start B3_L001 pass 1: L001 3 138 64 1000 - 81 20
+2026-11-22T08:15:49Z B3_L001 pass 1 rc=0
+{"processed": 1771, "decided": 1771, "status": {"UNSAT": 1769, "ALL_REFUTED": 2}, "complete": true, "m": 1771, "hits": [], "hit_files": [], "cpu_h": 0.47, "statement": {"field_class": "every field", "covers_char": {"3": true, "5": true, "7": true}}, "path": "B3_L001/summary_20261122T081549Z.json"}
+2026-11-22T08:15:49Z B3_L001 summary written
+2026-11-22T08:15:51Z start B3_L002 pass 1: L002 3 138 64 1000 - 81 20
+2026-11-22T08:16:32Z B3_L002 pass 1 rc=0
+{"processed": 1771, "decided": 1771, "status": {"UNSAT": 1769, "ALL_REFUTED": 2}, "complete": true, "m": 1771, "hits": [], "hit_files": [], "cpu_h": 0.467, "statement": {"field_class": "every field", "covers_char": {"3": true, "5": true, "7": true}}, "path": "B3_L002/summary_20261122T081632Z.json"}
+2026-11-22T08:16:32Z B3_L002 summary written
+2026-11-22T08:16:35Z start B3_L003 pass 1: L003 3 138 64 1000 - 81 20
+2026-11-22T08:17:16Z B3_L003 pass 1 rc=0
+{"processed": 1771, "decided": 1771, "status": {"UNSAT": 1770, "SOLVED": 1}, "complete": false, "m": 1771, "hits": [{"freed": [9, 19, 21], "support": 138, "valid": true, "products_nonzero": 23}], "hit_files": ["HIT_9_19_21.json"], "cpu_h": 0.469, "statement": {"field_class": "n/a (question not complete)", "covers_char": null}, "path": "B3_L003/summary_20261122T081716Z.json"}
+2026-11-22T08:17:16Z B3_L003 summary written
+2026-11-22T08:17:18Z start B3_L004 pass 1: L004 3 138 64 1000 - 81 20
+2026-11-22T08:17:59Z B3_L004 pass 1 rc=0
+{"processed": 1771, "decided": 1771, "status": {"UNSAT": 1750, "SOLVED": 21}, "complete": false, "m": 1771, "hits": [{"freed": [1, 2, 12], "support": 138, "valid": true, "products_nonzero": 23}, {"freed": [1, 2, 13], "support": 138, "valid": true, "products_nonzero": 23}, {"freed": [1, 2, 15], "support": 138, "valid": true, "products_nonzero": 23}, {"freed": [1, 2, 11], "support": 138, "valid": true, "products_nonzero": 23}, {"freed": [1, 2, 5], "support": 138, "valid": true, "products_nonzero": 23}, {"freed": [1, 2, 21], "support": 138, "valid": true, "products_nonzero": 23}, {"freed": [1, 2, 16], "support": 138, "valid": true, "products_nonzero": 23}, {"freed": [1, 2, 9], "support": 138, "valid": true, "products_nonzero": 23}, {"freed": [1, 2, 22], "support": 138, "valid": true, "products_nonzero": 23}, {"freed": [1, 2, 6], "support": 138, "valid": true, "products_nonzero": 23}, {"freed": [1, 2, 3], "support": 138, "valid": true, "products_nonzero": 23}, {"freed": [1, 2, 14], "support": 138, "valid": true, "products_nonzero": 23}, {"freed": [1, 2, 19], "support": 138, "valid": true, "products_nonzero": 23}, {"freed": [1, 2, 18], "support": 138, "valid": true, "products_nonzero": 23}, {"freed": [1, 2, 7], "support": 138, "valid": true, "products_nonzero": 23}, {"freed": [1, 2, 20], "support": 138, "valid": true, "products_nonzero": 23}, {"freed": [1, 2, 10], "support": 138, "valid": true, "products_nonzero": 23}, {"freed": [1, 2, 17], "support": 138, "valid": true, "products_nonzero": 23}, {"freed": [0, 1, 2], "support": 138, "valid": true, "products_nonzero": 23}, {"freed": [1, 2, 8], "support": 138, "valid": true, "products_nonzero": 23}, {"freed": [1, 2, 4], "support": 138, "valid": true, "products_nonzero": 23}], "hit_files": ["HIT_0_1_2.json", "HIT_1_2_10.json", "HIT_1_2_11.json", "HIT_1_2_12.json", "HIT_1_2_13.json", "HIT_1_2_14.json", "HIT_1_2_15.json", "HIT_1_2_16.json", "HIT_1_2_17.json", "HIT_1_2_18.json", "HIT_1_2_19.json", "HIT_1_2_20.json", "HIT_1_2_21.json", "HIT_1_2_22.json", "HIT_1_2_3.json", "HIT_1_2_4.json", "HIT_1_2_5.json", "HIT_1_2_6.json", "HIT_1_2_7.json", "HIT_1_2_8.json", "HIT_1_2_9.json"], "cpu_h": 0.48, "statement": {"field_class": "n/a (question not complete)", "covers_char": null}, "path": "B3_L004/summary_20261122T081759Z.json"}
+2026-11-22T08:17:59Z B3_L004 summary written
+2026-11-22T08:18:02Z start B3_L005 pass 1: L005 3 138 64 1000 - 81 20
+2026-11-22T08:18:43Z B3_L005 pass 1 rc=0
+{"processed": 1771, "decided": 1771, "status": {"UNSAT": 1750, "SOLVED": 21}, "complete": false, "m": 1771, "hits": [{"freed": [1, 2, 12], "support": 138, "valid": true, "products_nonzero": 23}, {"freed": [1, 2, 13], "support": 138, "valid": true, "products_nonzero": 23}, {"freed": [1, 2, 15], "support": 138, "valid": true, "products_nonzero": 23}, {"freed": [1, 2, 11], "support": 138, "valid": true, "products_nonzero": 23}, {"freed": [1, 2, 5], "support": 138, "valid": true, "products_nonzero": 23}, {"freed": [1, 2, 21], "support": 138, "valid": true, "products_nonzero": 23}, {"freed": [1, 2, 16], "support": 138, "valid": true, "products_nonzero": 23}, {"freed": [1, 2, 9], "support": 138, "valid": true, "products_nonzero": 23}, {"freed": [1, 2, 22], "support": 138, "valid": true, "products_nonzero": 23}, {"freed": [1, 2, 6], "support": 138, "valid": true, "products_nonzero": 23}, {"freed": [1, 2, 3], "support": 138, "valid": true, "products_nonzero": 23}, {"freed": [1, 2, 14], "support": 138, "valid": true, "products_nonzero": 23}, {"freed": [1, 2, 19], "support": 138, "valid": true, "products_nonzero": 23}, {"freed": [1, 2, 18], "support": 138, "valid": true, "products_nonzero": 23}, {"freed": [1, 2, 7], "support": 138, "valid": true, "products_nonzero": 23}, {"freed": [1, 2, 20], "support": 138, "valid": true, "products_nonzero": 23}, {"freed": [1, 2, 10], "support": 138, "valid": true, "products_nonzero": 23}, {"freed": [1, 2, 17], "support": 138, "valid": true, "products_nonzero": 23}, {"freed": [0, 1, 2], "support": 138, "valid": true, "products_nonzero": 23}, {"freed": [1, 2, 8], "support": 138, "valid": true, "products_nonzero": 23}, {"freed": [1, 2, 4], "support": 138, "valid": true, "products_nonzero": 23}], "hit_files": ["HIT_0_1_2.json", "HIT_1_2_10.json", "HIT_1_2_11.json", "HIT_1_2_12.json", "HIT_1_2_13.json", "HIT_1_2_14.json", "HIT_1_2_15.json", "HIT_1_2_16.json", "HIT_1_2_17.json", "HIT_1_2_18.json", "HIT_1_2_19.json", "HIT_1_2_20.json", "HIT_1_2_21.json", "HIT_1_2_22.json", "HIT_1_2_3.json", "HIT_1_2_4.json", "HIT_1_2_5.json", "HIT_1_2_6.json", "HIT_1_2_7.json", "HIT_1_2_8.json", "HIT_1_2_9.json"], "cpu_h": 0.483, "statement": {"field_class": "n/a (question not complete)", "covers_char": null}, "path": "B3_L005/summary_20261122T081843Z.json"}
+2026-11-22T08:18:43Z B3_L005 summary written
+2026-11-22T08:18:46Z start B3_L006 pass 1: L006 3 138 64 1000 - 81 20
+2026-11-22T08:19:17Z B3_L006 pass 1 rc=0
+{"processed": 1771, "decided": 1771, "status": {"UNSAT": 1771}, "complete": true, "m": 1771, "hits": [], "hit_files": [], "cpu_h": 0.466, "statement": {"field_class": "every field", "covers_char": {"3": true, "5": true, "7": true}}, "path": "B3_L006/summary_20261122T081917Z.json"}
+2026-11-22T08:19:17Z B3_L006 summary written
+2026-11-22T08:19:19Z start B3_L007 pass 1: L007 3 138 64 1000 - 81 20
+2026-11-22T08:19:51Z B3_L007 pass 1 rc=0
+{"processed": 1771, "decided": 1771, "status": {"UNSAT": 1771}, "complete": true, "m": 1771, "hits": [], "hit_files": [], "cpu_h": 0.467, "statement": {"field_class": "every field", "covers_char": {"3": true, "5": true, "7": true}}, "path": "B3_L007/summary_20261122T081951Z.json"}
+2026-11-22T08:19:51Z B3_L007 summary written
+2026-11-22T08:19:53Z start B3_L008 pass 1: L008 3 138 64 1000 - 81 20
+2026-11-22T08:20:24Z B3_L008 pass 1 rc=0
+{"processed": 1771, "decided": 1771, "status": {"UNSAT": 1771}, "complete": true, "m": 1771, "hits": [], "hit_files": [], "cpu_h": 0.468, "statement": {"field_class": "every field", "covers_char": {"3": true, "5": true, "7": true}}, "path": "B3_L008/summary_20261122T082024Z.json"}
+2026-11-22T08:20:24Z B3_L008 summary written
+2026-11-22T08:20:27Z start B3_L009 pass 1: L009 3 138 64 1000 - 81 20
+2026-11-22T08:20:58Z B3_L009 pass 1 rc=0
+{"processed": 1771, "decided": 1771, "status": {"UNSAT": 1771}, "complete": true, "m": 1771, "hits": [], "hit_files": [], "cpu_h": 0.465, "statement": {"field_class": "every field", "covers_char": {"3": true, "5": true, "7": true}}, "path": "B3_L009/summary_20261122T082058Z.json"}
+2026-11-22T08:20:58Z B3_L009 summary written
+2026-11-22T08:21:00Z start B3_L010 pass 1: L010 3 138 64 1000 - 81 20
+2026-11-22T08:21:31Z B3_L010 pass 1 rc=0
+{"processed": 1771, "decided": 1771, "status": {"UNSAT": 1771}, "complete": true, "m": 1771, "hits": [], "hit_files": [], "cpu_h": 0.467, "statement": {"field_class": "every field", "covers_char": {"3": true, "5": true, "7": true}}, "path": "B3_L010/summary_20261122T082131Z.json"}
+2026-11-22T08:21:31Z B3_L010 summary written
+2026-11-22T08:21:34Z start B3_L011 pass 1: L011 3 138 64 1000 - 81 20
+2026-11-22T08:22:15Z B3_L011 pass 1 rc=0
+{"processed": 1771, "decided": 1771, "status": {"UNSAT": 1771}, "complete": true, "m": 1771, "hits": [], "hit_files": [], "cpu_h": 0.464, "statement": {"field_class": "every field", "covers_char": {"3": true, "5": true, "7": true}}, "path": "B3_L011/summary_20261122T082215Z.json"}
+2026-11-22T08:22:15Z B3_L011 summary written
+2026-11-22T08:22:17Z start B3_L012 pass 1: L012 3 138 64 1000 - 81 20
+2026-11-22T08:22:48Z B3_L012 pass 1 rc=0
+{"processed": 1771, "decided": 1771, "status": {"UNSAT": 1771}, "complete": true, "m": 1771, "hits": [], "hit_files": [], "cpu_h": 0.464, "statement": {"field_class": "every field", "covers_char": {"3": true, "5": true, "7": true}}, "path": "B3_L012/summary_20261122T082248Z.json"}
+2026-11-22T08:22:48Z B3_L012 summary written
+2026-11-22T08:22:51Z start B3_L013 pass 1: L013 3 138 64 1000 - 81 20
+2026-11-22T08:23:22Z B3_L013 pass 1 rc=0
+{"processed": 1771, "decided": 1771, "status": {"UNSAT": 1771}, "complete": true, "m": 1771, "hits": [], "hit_files": [], "cpu_h": 0.463, "statement": {"field_class": "every field", "covers_char": {"3": true, "5": true, "7": true}}, "path": "B3_L013/summary_20261122T082322Z.json"}
+2026-11-22T08:23:22Z B3_L013 summary written
+2026-11-22T08:23:24Z start B3_L014 pass 1: L014 3 138 64 1000 - 81 20
+2026-11-22T08:23:45Z B3_L014 pass 1 rc=0
+{"processed": 901, "decided": 901, "status": {"UNSAT": 900, "SOLVED": 1}, "complete": false, "m": 901, "hits": [{"freed": [1, 2, 4], "support": 138, "valid": true, "products_nonzero": 23}], "hit_files": ["HIT_1_2_4.json"], "cpu_h": 0.239, "statement": {"field_class": "n/a (question not complete)", "covers_char": null}, "path": "B3_L014/summary_20261122T082345Z.json"}
+2026-11-22T08:23:45Z B3_L014 summary written
+2026-11-22T08:23:47Z start B3_L015 pass 1: L015 3 138 64 1000 - 81 20
+2026-11-22T08:24:28Z B3_L015 pass 1 rc=0
+{"processed": 1771, "decided": 1771, "status": {"UNSAT": 1750, "SOLVED": 21}, "complete": false, "m": 1771, "hits": [{"freed": [1, 6, 15], "support": 138, "valid": true, "products_nonzero": 23}, {"freed": [6, 14, 15], "support": 138, "valid": true, "products_nonzero": 23}, {"freed": [6, 10, 15], "support": 138, "valid": true, "products_nonzero": 23}, {"freed": [6, 15, 20], "support": 138, "valid": true, "products_nonzero": 23}, {"freed": [2, 6, 15], "support": 138, "valid": true, "products_nonzero": 23}, {"freed": [6, 7, 15], "support": 138, "valid": true, "products_nonzero": 23}, {"freed": [6, 15, 18], "support": 138, "valid": true, "products_nonzero": 23}, {"freed": [3, 6, 15], "support": 138, "valid": true, "products_nonzero": 23}, {"freed": [6, 8, 15], "support": 138, "valid": true, "products_nonzero": 23}, {"freed": [6, 12, 15], "support": 138, "valid": true, "products_nonzero": 23}, {"freed": [6, 15, 19], "support": 138, "valid": true, "products_nonzero": 23}, {"freed": [4, 6, 15], "support": 138, "valid": true, "products_nonzero": 23}, {"freed": [6, 15, 22], "support": 138, "valid": true, "products_nonzero": 23}, {"freed": [6, 13, 15], "support": 138, "valid": true, "products_nonzero": 23}, {"freed": [6, 15, 17], "support": 138, "valid": true, "products_nonzero": 23}, {"freed": [5, 6, 15], "support": 138, "valid": true, "products_nonzero": 23}, {"freed": [6, 15, 16], "support": 138, "valid": true, "products_nonzero": 23}, {"freed": [6, 9, 15], "support": 138, "valid": true, "products_nonzero": 23}, {"freed": [6, 15, 21], "support": 138, "valid": true, "products_nonzero": 23}, {"freed": [6, 11, 15], "support": 138, "valid": true, "products_nonzero": 23}, {"freed": [0, 6, 15], "support": 138, "valid": true, "products_nonzero": 23}], "hit_files": ["HIT_0_6_15.json", "HIT_1_6_15.json", "HIT_2_6_15.json", "HIT_3_6_15.json", "HIT_4_6_15.json", "HIT_5_6_15.json", "HIT_6_10_15.json", "HIT_6_11_15.json", "HIT_6_12_15.json", "HIT_6_13_15.json", "HIT_6_14_15.json", "HIT_6_15_16.json", "HIT_6_15_17.json", "HIT_6_15_18.json", "HIT_6_15_19.json", "HIT_6_15_20.json", "HIT_6_15_21.json", "HIT_6_15_22.json", "HIT_6_7_15.json", "HIT_6_8_15.json", "HIT_6_9_15.json"], "cpu_h": 0.477, "statement": {"field_class": "n/a (question not complete)", "covers_char": null}, "path": "B3_L015/summary_20261122T082429Z.json"}
+2026-11-22T08:24:29Z B3_L015 summary written
+2026-11-22T08:24:31Z start B3_L016 pass 1: L016 3 138 64 1000 - 81 20
+2026-11-22T08:25:12Z B3_L016 pass 1 rc=0
+{"processed": 1771, "decided": 1771, "status": {"UNSAT": 1770, "SOLVED": 1}, "complete": false, "m": 1771, "hits": [{"freed": [9, 20, 21], "support": 138, "valid": true, "products_nonzero": 23}], "hit_files": ["HIT_9_20_21.json"], "cpu_h": 0.465, "statement": {"field_class": "n/a (question not complete)", "covers_char": null}, "path": "B3_L016/summary_20261122T082512Z.json"}
+2026-11-22T08:25:12Z B3_L016 summary written
+2026-11-22T08:25:15Z start B3_L017 pass 1: L017 3 138 64 1000 - 81 20
+2026-11-22T08:25:56Z B3_L017 pass 1 rc=0
+{"processed": 1771, "decided": 1771, "status": {"UNSAT": 1770, "SOLVED": 1}, "complete": false, "m": 1771, "hits": [{"freed": [9, 19, 21], "support": 138, "valid": true, "products_nonzero": 23}], "hit_files": ["HIT_9_19_21.json"], "cpu_h": 0.468, "statement": {"field_class": "n/a (question not complete)", "covers_char": null}, "path": "B3_L017/summary_20261122T082556Z.json"}
+2026-11-22T08:25:56Z B3_L017 summary written
+2026-11-22T08:25:58Z start B3_L018 pass 1: L018 3 138 64 1000 - 81 20
+2026-11-22T08:26:39Z B3_L018 pass 1 rc=0
+{"processed": 1771, "decided": 1771, "status": {"UNSAT": 1750, "SOLVED": 21}, "complete": false, "m": 1771, "hits": [{"freed": [1, 2, 12], "support": 138, "valid": true, "products_nonzero": 23}, {"freed": [1, 2, 13], "support": 138, "valid": true, "products_nonzero": 23}, {"freed": [1, 2, 15], "support": 138, "valid": true, "products_nonzero": 23}, {"freed": [1, 2, 11], "support": 138, "valid": true, "products_nonzero": 23}, {"freed": [1, 2, 5], "support": 138, "valid": true, "products_nonzero": 23}, {"freed": [1, 2, 21], "support": 138, "valid": true, "products_nonzero": 23}, {"freed": [1, 2, 16], "support": 138, "valid": true, "products_nonzero": 23}, {"freed": [1, 2, 9], "support": 138, "valid": true, "products_nonzero": 23}, {"freed": [1, 2, 22], "support": 138, "valid": true, "products_nonzero": 23}, {"freed": [1, 2, 6], "support": 138, "valid": true, "products_nonzero": 23}, {"freed": [1, 2, 3], "support": 138, "valid": true, "products_nonzero": 23}, {"freed": [1, 2, 14], "support": 138, "valid": true, "products_nonzero": 23}, {"freed": [1, 2, 19], "support": 138, "valid": true, "products_nonzero": 23}, {"freed": [1, 2, 18], "support": 138, "valid": true, "products_nonzero": 23}, {"freed": [1, 2, 7], "support": 138, "valid": true, "products_nonzero": 23}, {"freed": [1, 2, 20], "support": 138, "valid": true, "products_nonzero": 23}, {"freed": [1, 2, 10], "support": 138, "valid": true, "products_nonzero": 23}, {"freed": [1, 2, 17], "support": 138, "valid": true, "products_nonzero": 23}, {"freed": [0, 1, 2], "support": 138, "valid": true, "products_nonzero": 23}, {"freed": [1, 2, 8], "support": 138, "valid": true, "products_nonzero": 23}, {"freed": [1, 2, 4], "support": 138, "valid": true, "products_nonzero": 23}], "hit_files": ["HIT_0_1_2.json", "HIT_1_2_10.json", "HIT_1_2_11.json", "HIT_1_2_12.json", "HIT_1_2_13.json", "HIT_1_2_14.json", "HIT_1_2_15.json", "HIT_1_2_16.json", "HIT_1_2_17.json", "HIT_1_2_18.json", "HIT_1_2_19.json", "HIT_1_2_20.json", "HIT_1_2_21.json", "HIT_1_2_22.json", "HIT_1_2_3.json", "HIT_1_2_4.json", "HIT_1_2_5.json", "HIT_1_2_6.json", "HIT_1_2_7.json", "HIT_1_2_8.json", "HIT_1_2_9.json"], "cpu_h": 0.479, "statement": {"field_class": "n/a (question not complete)", "covers_char": null}, "path": "B3_L018/summary_20261122T082640Z.json"}
+2026-11-22T08:26:40Z B3_L018 summary written
+2026-11-22T08:26:42Z start B3_L019 pass 1: L019 3 138 64 1000 - 81 20
+2026-11-22T08:27:13Z B3_L019 pass 1 rc=0
+{"processed": 1771, "decided": 1771, "status": {"UNSAT": 1771}, "complete": true, "m": 1771, "hits": [], "hit_files": [], "cpu_h": 0.466, "statement": {"field_class": "every field", "covers_char": {"3": true, "5": true, "7": true}}, "path": "B3_L019/summary_20261122T082713Z.json"}
+2026-11-22T08:27:13Z B3_L019 summary written
+2026-11-22T08:27:16Z start B3_L020 pass 1: L020 3 138 64 1000 - 81 20
+2026-11-22T08:27:47Z B3_L020 pass 1 rc=0
+{"processed": 1771, "decided": 1771, "status": {"UNSAT": 1771}, "complete": true, "m": 1771, "hits": [], "hit_files": [], "cpu_h": 0.465, "statement": {"field_class": "every field", "covers_char": {"3": true, "5": true, "7": true}}, "path": "B3_L020/summary_20261122T082747Z.json"}
+2026-11-22T08:27:47Z B3_L020 summary written
+2026-11-22T08:27:49Z start B3_L021 pass 1: L021 3 138 64 1000 - 81 20
+2026-11-22T08:28:20Z B3_L021 pass 1 rc=0
+{"processed": 1771, "decided": 1771, "status": {"UNSAT": 1771}, "complete": true, "m": 1771, "hits": [], "hit_files": [], "cpu_h": 0.464, "statement": {"field_class": "every field", "covers_char": {"3": true, "5": true, "7": true}}, "path": "B3_L021/summary_20261122T082820Z.json"}
+2026-11-22T08:28:20Z B3_L021 summary written
+2026-11-22T08:28:23Z start B3_L022 pass 1: L022 3 138 64 1000 - 81 20
+2026-11-22T08:28:54Z B3_L022 pass 1 rc=0
+{"processed": 1771, "decided": 1771, "status": {"UNSAT": 1771}, "complete": true, "m": 1771, "hits": [], "hit_files": [], "cpu_h": 0.467, "statement": {"field_class": "every field", "covers_char": {"3": true, "5": true, "7": true}}, "path": "B3_L022/summary_20261122T082854Z.json"}
+2026-11-22T08:28:54Z B3_L022 summary written
+2026-11-22T08:28:56Z start B3_L023 pass 1: L023 3 138 64 1000 - 81 20
+2026-11-22T08:29:27Z B3_L023 pass 1 rc=0
+{"processed": 1771, "decided": 1771, "status": {"UNSAT": 1771}, "complete": true, "m": 1771, "hits": [], "hit_files": [], "cpu_h": 0.465, "statement": {"field_class": "every field", "covers_char": {"3": true, "5": true, "7": true}}, "path": "B3_L023/summary_20261122T082927Z.json"}
+2026-11-22T08:29:27Z B3_L023 summary written
+2026-11-22T08:29:30Z start B3_L024 pass 1: L024 3 138 64 1000 - 81 20
+2026-11-22T08:30:01Z B3_L024 pass 1 rc=0
+{"processed": 1771, "decided": 1771, "status": {"UNSAT": 1771}, "complete": true, "m": 1771, "hits": [], "hit_files": [], "cpu_h": 0.469, "statement": {"field_class": "every field", "covers_char": {"3": true, "5": true, "7": true}}, "path": "B3_L024/summary_20261122T083001Z.json"}
+2026-11-22T08:30:01Z B3_L024 summary written
+2026-11-22T08:30:03Z start B3_L025 pass 1: L025 3 138 64 1000 - 81 20
+2026-11-22T08:30:34Z B3_L025 pass 1 rc=0
+{"processed": 1771, "decided": 1771, "status": {"UNSAT": 1771}, "complete": true, "m": 1771, "hits": [], "hit_files": [], "cpu_h": 0.466, "statement": {"field_class": "every field", "covers_char": {"3": true, "5": true, "7": true}}, "path": "B3_L025/summary_20261122T083034Z.json"}
+2026-11-22T08:30:34Z B3_L025 summary written
+2026-11-22T08:30:37Z start B3_L026 pass 1: L026 3 138 64 1000 - 81 20
+2026-11-22T08:31:08Z B3_L026 pass 1 rc=0
+{"processed": 1771, "decided": 1771, "status": {"UNSAT": 1771}, "complete": true, "m": 1771, "hits": [], "hit_files": [], "cpu_h": 0.468, "statement": {"field_class": "every field", "covers_char": {"3": true, "5": true, "7": true}}, "path": "B3_L026/summary_20261122T083108Z.json"}
+2026-11-22T08:31:08Z B3_L026 summary written
+2026-11-22T08:31:10Z start B3_L027 pass 1: L027 3 138 64 1000 - 81 20
+2026-11-22T08:31:41Z B3_L027 pass 1 rc=0
+{"processed": 1771, "decided": 1771, "status": {"UNSAT": 1771}, "complete": true, "m": 1771, "hits": [], "hit_files": [], "cpu_h": 0.467, "statement": {"field_class": "every field", "covers_char": {"3": true, "5": true, "7": true}}, "path": "B3_L027/summary_20261122T083141Z.json"}
+2026-11-22T08:31:41Z B3_L027 summary written
+2026-11-22T08:31:44Z start B3_L028 pass 1: L028 3 138 64 1000 - 81 20
+2026-11-22T08:32:15Z B3_L028 pass 1 rc=0
+{"processed": 1771, "decided": 1771, "status": {"UNSAT": 1771}, "complete": true, "m": 1771, "hits": [], "hit_files": [], "cpu_h": 0.465, "statement": {"field_class": "every field", "covers_char": {"3": true, "5": true, "7": true}}, "path": "B3_L028/summary_20261122T083215Z.json"}
+2026-11-22T08:32:15Z B3_L028 summary written
+2026-11-22T08:32:17Z start B3_L029 pass 1: L029 3 138 64 1000 - 81 20
+2026-11-22T08:32:48Z B3_L029 pass 1 rc=0
+{"processed": 1771, "decided": 1771, "status": {"UNSAT": 1771}, "complete": true, "m": 1771, "hits": [], "hit_files": [], "cpu_h": 0.466, "statement": {"field_class": "every field", "covers_char": {"3": true, "5": true, "7": true}}, "path": "B3_L029/summary_20261122T083248Z.json"}
+2026-11-22T08:32:48Z B3_L029 summary written
+2026-11-22T08:32:51Z start B3_L030 pass 1: L030 3 138 64 1000 - 81 20
+2026-11-22T08:33:22Z B3_L030 pass 1 rc=0
+{"processed": 1771, "decided": 1771, "status": {"UNSAT": 1771}, "complete": true, "m": 1771, "hits": [], "hit_files": [], "cpu_h": 0.467, "statement": {"field_class": "every field", "covers_char": {"3": true, "5": true, "7": true}}, "path": "B3_L030/summary_20261122T083322Z.json"}
+2026-11-22T08:33:22Z B3_L030 summary written
+2026-11-22T08:33:24Z start B3_L031 pass 1: L031 3 138 64 1000 - 81 20
+2026-11-22T08:33:55Z B3_L031 pass 1 rc=0
+{"processed": 1771, "decided": 1771, "status": {"UNSAT": 1771}, "complete": true, "m": 1771, "hits": [], "hit_files": [], "cpu_h": 0.465, "statement": {"field_class": "every field", "covers_char": {"3": true, "5": true, "7": true}}, "path": "B3_L031/summary_20261122T083355Z.json"}
+2026-11-22T08:33:55Z B3_L031 summary written
+2026-11-22T08:33:58Z start B3_L032 pass 1: L032 3 138 64 1000 - 81 20
+2026-11-22T08:34:29Z B3_L032 pass 1 rc=0
+{"processed": 1771, "decided": 1771, "status": {"UNSAT": 1771}, "complete": true, "m": 1771, "hits": [], "hit_files": [], "cpu_h": 0.462, "statement": {"field_class": "every field", "covers_char": {"3": true, "5": true, "7": true}}, "path": "B3_L032/summary_20261122T083429Z.json"}
+2026-11-22T08:34:29Z B3_L032 summary written
+2026-11-22T08:34:31Z start B3_L033 pass 1: L033 3 138 64 1000 - 81 20
+2026-11-22T08:35:12Z B3_L033 pass 1 rc=0
+{"processed": 1771, "decided": 1771, "status": {"UNSAT": 1771}, "complete": true, "m": 1771, "hits": [], "hit_files": [], "cpu_h": 0.465, "statement": {"field_class": "every field", "covers_char": {"3": true, "5": true, "7": true}}, "path": "B3_L033/summary_20261122T083513Z.json"}
+2026-11-22T08:35:13Z B3_L033 summary written
+2026-11-22T08:35:15Z start B3_L034 pass 1: L034 3 138 64 1000 - 81 20
+2026-11-22T08:35:46Z B3_L034 pass 1 rc=0
+{"processed": 1771, "decided": 1771, "status": {"UNSAT": 1771}, "complete": true, "m": 1771, "hits": [], "hit_files": [], "cpu_h": 0.464, "statement": {"field_class": "every field", "covers_char": {"3": true, "5": true, "7": true}}, "path": "B3_L034/summary_20261122T083546Z.json"}
+2026-11-22T08:35:46Z B3_L034 summary written
+2026-11-22T08:35:48Z start B3_L035 pass 1: L035 3 138 64 1000 - 81 20
+2026-11-22T08:36:19Z B3_L035 pass 1 rc=0
+{"processed": 1771, "decided": 1771, "status": {"UNSAT": 1771}, "complete": true, "m": 1771, "hits": [], "hit_files": [], "cpu_h": 0.466, "statement": {"field_class": "every field", "covers_char": {"3": true, "5": true, "7": true}}, "path": "B3_L035/summary_20261122T083620Z.json"}
+2026-11-22T08:36:20Z B3_L035 summary written
+2026-11-22T08:36:22Z start B3_L036 pass 1: L036 3 138 64 1000 - 81 20
+2026-11-22T08:37:03Z B3_L036 pass 1 rc=0
+{"processed": 1771, "decided": 1771, "status": {"UNSAT": 1750, "SOLVED": 21}, "complete": false, "m": 1771, "hits": [{"freed": [1, 6, 15], "support": 138, "valid": true, "products_nonzero": 23}, {"freed": [6, 14, 15], "support": 138, "valid": true, "products_nonzero": 23}, {"freed": [6, 10, 15], "support": 138, "valid": true, "products_nonzero": 23}, {"freed": [6, 15, 20], "support": 138, "valid": true, "products_nonzero": 23}, {"freed": [2, 6, 15], "support": 138, "valid": true, "products_nonzero": 23}, {"freed": [6, 7, 15], "support": 138, "valid": true, "products_nonzero": 23}, {"freed": [6, 15, 18], "support": 138, "valid": true, "products_nonzero": 23}, {"freed": [3, 6, 15], "support": 138, "valid": true, "products_nonzero": 23}, {"freed": [6, 8, 15], "support": 138, "valid": true, "products_nonzero": 23}, {"freed": [6, 12, 15], "support": 138, "valid": true, "products_nonzero": 23}, {"freed": [6, 15, 19], "support": 138, "valid": true, "products_nonzero": 23}, {"freed": [4, 6, 15], "support": 138, "valid": true, "products_nonzero": 23}, {"freed": [6, 15, 22], "support": 138, "valid": true, "products_nonzero": 23}, {"freed": [6, 13, 15], "support": 138, "valid": true, "products_nonzero": 23}, {"freed": [6, 15, 17], "support": 138, "valid": true, "products_nonzero": 23}, {"freed": [5, 6, 15], "support": 138, "valid": true, "products_nonzero": 23}, {"freed": [6, 15, 16], "support": 138, "valid": true, "products_nonzero": 23}, {"freed": [6, 9, 15], "support": 138, "valid": true, "products_nonzero": 23}, {"freed": [6, 15, 21], "support": 138, "valid": true, "products_nonzero": 23}, {"freed": [6, 11, 15], "support": 138, "valid": true, "products_nonzero": 23}, {"freed": [0, 6, 15], "support": 138, "valid": true, "products_nonzero": 23}], "hit_files": ["HIT_0_6_15.json", "HIT_1_6_15.json", "HIT_2_6_15.json", "HIT_3_6_15.json", "HIT_4_6_15.json", "HIT_5_6_15.json", "HIT_6_10_15.json", "HIT_6_11_15.json", "HIT_6_12_15.json", "HIT_6_13_15.json", "HIT_6_14_15.json", "HIT_6_15_16.json", "HIT_6_15_17.json", "HIT_6_15_18.json", "HIT_6_15_19.json", "HIT_6_15_20.json", "HIT_6_15_21.json", "HIT_6_15_22.json", "HIT_6_7_15.json", "HIT_6_8_15.json", "HIT_6_9_15.json"], "cpu_h": 0.477, "statement": {"field_class": "n/a (question not complete)", "covers_char": null}, "path": "B3_L036/summary_20261122T083703Z.json"}
+2026-11-22T08:37:03Z B3_L036 summary written
+2026-11-22T08:37:06Z start B3_L037 pass 1: L037 3 138 64 1000 - 81 20
+2026-11-22T08:37:27Z B3_L037 pass 1 rc=0
+{"processed": 901, "decided": 901, "status": {"UNSAT": 900, "SOLVED": 1}, "complete": false, "m": 901, "hits": [{"freed": [1, 2, 4], "support": 138, "valid": true, "products_nonzero": 23}], "hit_files": ["HIT_1_2_4.json"], "cpu_h": 0.239, "statement": {"field_class": "n/a (question not complete)", "covers_char": null}, "path": "B3_L037/summary_20261122T083727Z.json"}
+2026-11-22T08:37:27Z B3_L037 summary written
+2026-11-22T08:37:29Z start B3_L038 pass 1: L038 3 138 64 1000 - 81 20
+2026-11-22T08:38:10Z B3_L038 pass 1 rc=0
+{"processed": 1771, "decided": 1771, "status": {"UNSAT": 1750, "SOLVED": 21}, "complete": false, "m": 1771, "hits": [{"freed": [1, 2, 12], "support": 138, "valid": true, "products_nonzero": 23}, {"freed": [1, 2, 13], "support": 138, "valid": true, "products_nonzero": 23}, {"freed": [1, 2, 15], "support": 138, "valid": true, "products_nonzero": 23}, {"freed": [1, 2, 11], "support": 138, "valid": true, "products_nonzero": 23}, {"freed": [1, 2, 5], "support": 138, "valid": true, "products_nonzero": 23}, {"freed": [1, 2, 21], "support": 138, "valid": true, "products_nonzero": 23}, {"freed": [1, 2, 16], "support": 138, "valid": true, "products_nonzero": 23}, {"freed": [1, 2, 9], "support": 138, "valid": true, "products_nonzero": 23}, {"freed": [1, 2, 22], "support": 138, "valid": true, "products_nonzero": 23}, {"freed": [1, 2, 6], "support": 138, "valid": true, "products_nonzero": 23}, {"freed": [1, 2, 3], "support": 138, "valid": true, "products_nonzero": 23}, {"freed": [1, 2, 14], "support": 138, "valid": true, "products_nonzero": 23}, {"freed": [1, 2, 19], "support": 138, "valid": true, "products_nonzero": 23}, {"freed": [1, 2, 18], "support": 138, "valid": true, "products_nonzero": 23}, {"freed": [1, 2, 7], "support": 138, "valid": true, "products_nonzero": 23}, {"freed": [1, 2, 20], "support": 138, "valid": true, "products_nonzero": 23}, {"freed": [1, 2, 10], "support": 138, "valid": true, "products_nonzero": 23}, {"freed": [1, 2, 17], "support": 138, "valid": true, "products_nonzero": 23}, {"freed": [0, 1, 2], "support": 138, "valid": true, "products_nonzero": 23}, {"freed": [1, 2, 8], "support": 138, "valid": true, "products_nonzero": 23}, {"freed": [1, 2, 4], "support": 138, "valid": true, "products_nonzero": 23}], "hit_files": ["HIT_0_1_2.json", "HIT_1_2_10.json", "HIT_1_2_11.json", "HIT_1_2_12.json", "HIT_1_2_13.json", "HIT_1_2_14.json", "HIT_1_2_15.json", "HIT_1_2_16.json", "HIT_1_2_17.json", "HIT_1_2_18.json", "HIT_1_2_19.json", "HIT_1_2_20.json", "HIT_1_2_21.json", "HIT_1_2_22.json", "HIT_1_2_3.json", "HIT_1_2_4.json", "HIT_1_2_5.json", "HIT_1_2_6.json", "HIT_1_2_7.json", "HIT_1_2_8.json", "HIT_1_2_9.json"], "cpu_h": 0.479, "statement": {"field_class": "n/a (question not complete)", "covers_char": null}, "path": "B3_L038/summary_20261122T083810Z.json"}
+2026-11-22T08:38:10Z B3_L038 summary written
+2026-11-22T08:38:13Z start B3_L039 pass 1: L039 3 138 64 1000 - 81 20
+2026-11-22T08:38:44Z B3_L039 pass 1 rc=0
+{"processed": 1771, "decided": 1771, "status": {"UNSAT": 1771}, "complete": true, "m": 1771, "hits": [], "hit_files": [], "cpu_h": 0.465, "statement": {"field_class": "every field", "covers_char": {"3": true, "5": true, "7": true}}, "path": "B3_L039/summary_20261122T083844Z.json"}
+2026-11-22T08:38:44Z B3_L039 summary written
+2026-11-22T08:38:46Z start B3_L040 pass 1: L040 3 138 64 1000 - 81 20
+2026-11-22T08:39:17Z B3_L040 pass 1 rc=0
+{"processed": 1771, "decided": 1771, "status": {"UNSAT": 1771}, "complete": true, "m": 1771, "hits": [], "hit_files": [], "cpu_h": 0.464, "statement": {"field_class": "every field", "covers_char": {"3": true, "5": true, "7": true}}, "path": "B3_L040/summary_20261122T083918Z.json"}
+2026-11-22T08:39:18Z B3_L040 summary written
+2026-11-22T08:39:20Z start B3_L041 pass 1: L041 3 138 64 1000 - 81 20
+2026-11-22T08:39:51Z B3_L041 pass 1 rc=0
+{"processed": 1771, "decided": 1771, "status": {"UNSAT": 1771}, "complete": true, "m": 1771, "hits": [], "hit_files": [], "cpu_h": 0.463, "statement": {"field_class": "every field", "covers_char": {"3": true, "5": true, "7": true}}, "path": "B3_L041/summary_20261122T083951Z.json"}
+2026-11-22T08:39:51Z B3_L041 summary written
+2026-11-22T08:39:53Z start B3_L042 pass 1: L042 3 138 64 1000 - 81 20
+2026-11-22T08:40:24Z B3_L042 pass 1 rc=0
+{"processed": 1771, "decided": 1771, "status": {"UNSAT": 1771}, "complete": true, "m": 1771, "hits": [], "hit_files": [], "cpu_h": 0.464, "statement": {"field_class": "every field", "covers_char": {"3": true, "5": true, "7": true}}, "path": "B3_L042/summary_20261122T084024Z.json"}
+2026-11-22T08:40:24Z B3_L042 summary written
+2026-11-22T08:40:27Z start B3_L043 pass 1: L043 3 138 64 1000 - 81 20
+2026-11-22T08:40:58Z B3_L043 pass 1 rc=0
+{"processed": 1771, "decided": 1771, "status": {"UNSAT": 1771}, "complete": true, "m": 1771, "hits": [], "hit_files": [], "cpu_h": 0.463, "statement": {"field_class": "every field", "covers_char": {"3": true, "5": true, "7": true}}, "path": "B3_L043/summary_20261122T084058Z.json"}
+2026-11-22T08:40:58Z B3_L043 summary written
+2026-11-22T08:41:00Z start B3_L044 pass 1: L044 3 138 64 1000 - 81 20
+2026-11-22T08:41:31Z B3_L044 pass 1 rc=0
+{"processed": 1771, "decided": 1771, "status": {"UNSAT": 1771}, "complete": true, "m": 1771, "hits": [], "hit_files": [], "cpu_h": 0.464, "statement": {"field_class": "every field", "covers_char": {"3": true, "5": true, "7": true}}, "path": "B3_L044/summary_20261122T084131Z.json"}
+2026-11-22T08:41:31Z B3_L044 summary written
+2026-11-22T08:41:34Z start B3_L045 pass 1: L045 3 138 64 1000 - 81 20
+2026-11-22T08:42:05Z B3_L045 pass 1 rc=0
+{"processed": 1771, "decided": 1771, "status": {"UNSAT": 1771}, "complete": true, "m": 1771, "hits": [], "hit_files": [], "cpu_h": 0.461, "statement": {"field_class": "every field", "covers_char": {"3": true, "5": true, "7": true}}, "path": "B3_L045/summary_20261122T084205Z.json"}
+2026-11-22T08:42:05Z B3_L045 summary written
+2026-11-22T08:42:07Z start B3_L046 pass 1: L046 3 138 64 1000 - 81 20
+2026-11-22T08:42:38Z B3_L046 pass 1 rc=0
+{"processed": 1771, "decided": 1771, "status": {"UNSAT": 1771}, "complete": true, "m": 1771, "hits": [], "hit_files": [], "cpu_h": 0.464, "statement": {"field_class": "every field", "covers_char": {"3": true, "5": true, "7": true}}, "path": "B3_L046/summary_20261122T084238Z.json"}
+2026-11-22T08:42:38Z B3_L046 summary written
+2026-11-22T08:42:40Z start B3_L047 pass 1: L047 3 138 64 1000 - 81 20
+2026-11-22T08:43:11Z B3_L047 pass 1 rc=0
+{"processed": 1771, "decided": 1771, "status": {"UNSAT": 1771}, "complete": true, "m": 1771, "hits": [], "hit_files": [], "cpu_h": 0.463, "statement": {"field_class": "every field", "covers_char": {"3": true, "5": true, "7": true}}, "path": "B3_L047/summary_20261122T084311Z.json"}
+2026-11-22T08:43:11Z B3_L047 summary written
+2026-11-22T08:43:14Z start B3_L048 pass 1: L048 3 138 64 1000 - 81 20
+2026-11-22T08:43:35Z B3_L048 pass 1 rc=0
+{"processed": 901, "decided": 901, "status": {"UNSAT": 901}, "complete": true, "m": 901, "hits": [], "hit_files": [], "cpu_h": 0.236, "statement": {"field_class": "every field", "covers_char": {"3": true, "5": true, "7": true}}, "path": "B3_L048/summary_20261122T084335Z.json"}
+2026-11-22T08:43:35Z B3_L048 summary written
+2026-11-22T08:43:37Z start B3_L049 pass 1: L049 3 138 64 1000 - 81 20
+2026-11-22T08:43:58Z B3_L049 pass 1 rc=0
+{"processed": 901, "decided": 901, "status": {"UNSAT": 901}, "complete": true, "m": 901, "hits": [], "hit_files": [], "cpu_h": 0.237, "statement": {"field_class": "every field", "covers_char": {"3": true, "5": true, "7": true}}, "path": "B3_L049/summary_20261122T084358Z.json"}
+2026-11-22T08:43:58Z B3_L049 summary written
+2026-11-22T08:44:01Z start B3_L050 pass 1: L050 3 138 64 1000 - 81 20
+2026-11-22T08:44:42Z B3_L050 pass 1 rc=0
+{"processed": 1771, "decided": 1771, "status": {"UNSAT": 1771}, "complete": true, "m": 1771, "hits": [], "hit_files": [], "cpu_h": 0.462, "statement": {"field_class": "every field", "covers_char": {"3": true, "5": true, "7": true}}, "path": "B3_L050/summary_20261122T084442Z.json"}
+2026-11-22T08:44:42Z B3_L050 summary written
+2026-11-22T08:44:44Z start B3_L051 pass 1: L051 3 138 64 1000 - 81 20
+2026-11-22T08:45:25Z B3_L051 pass 1 rc=0
+{"processed": 1771, "decided": 1771, "status": {"UNSAT": 1771}, "complete": true, "m": 1771, "hits": [], "hit_files": [], "cpu_h": 0.467, "statement": {"field_class": "every field", "covers_char": {"3": true, "5": true, "7": true}}, "path": "B3_L051/summary_20261122T084526Z.json"}
+2026-11-22T08:45:26Z B3_L051 summary written
+2026-11-22T08:45:28Z start B3_L052 pass 1: L052 3 138 64 1000 - 81 20
+2026-11-22T08:45:59Z B3_L052 pass 1 rc=0
+{"processed": 1771, "decided": 1771, "status": {"UNSAT": 1771}, "complete": true, "m": 1771, "hits": [], "hit_files": [], "cpu_h": 0.463, "statement": {"field_class": "every field", "covers_char": {"3": true, "5": true, "7": true}}, "path": "B3_L052/summary_20261122T084559Z.json"}
+2026-11-22T08:45:59Z B3_L052 summary written
+2026-11-22T08:46:01Z start B3_L053 pass 1: L053 3 138 64 1000 - 81 20
+2026-11-22T08:46:33Z B3_L053 pass 1 rc=0
+{"processed": 1771, "decided": 1771, "status": {"UNSAT": 1771}, "complete": true, "m": 1771, "hits": [], "hit_files": [], "cpu_h": 0.464, "statement": {"field_class": "every field", "covers_char": {"3": true, "5": true, "7": true}}, "path": "B3_L053/summary_20261122T084633Z.json"}
+2026-11-22T08:46:33Z B3_L053 summary written
+2026-11-22T08:46:35Z start B3_L054 pass 1: L054 3 138 64 1000 - 81 20
+2026-11-22T08:47:16Z B3_L054 pass 1 rc=0
+{"processed": 1771, "decided": 1771, "status": {"UNSAT": 1771}, "complete": true, "m": 1771, "hits": [], "hit_files": [], "cpu_h": 0.462, "statement": {"field_class": "every field", "covers_char": {"3": true, "5": true, "7": true}}, "path": "B3_L054/summary_20261122T084716Z.json"}
+2026-11-22T08:47:16Z B3_L054 summary written
+2026-11-22T08:47:18Z start B3_L055 pass 1: L055 3 138 64 1000 - 81 20
+2026-11-22T08:47:59Z B3_L055 pass 1 rc=0
+{"processed": 1771, "decided": 1771, "status": {"UNSAT": 1771}, "complete": true, "m": 1771, "hits": [], "hit_files": [], "cpu_h": 0.468, "statement": {"field_class": "every field", "covers_char": {"3": true, "5": true, "7": true}}, "path": "B3_L055/summary_20261122T084800Z.json"}
+2026-11-22T08:48:00Z B3_L055 summary written
+2026-11-22T08:48:02Z start B3_L056 pass 1: L056 3 138 64 1000 - 81 20
+2026-11-22T08:48:33Z B3_L056 pass 1 rc=0
+{"processed": 1771, "decided": 1771, "status": {"UNSAT": 1771}, "complete": true, "m": 1771, "hits": [], "hit_files": [], "cpu_h": 0.461, "statement": {"field_class": "every field", "covers_char": {"3": true, "5": true, "7": true}}, "path": "B3_L056/summary_20261122T084833Z.json"}
+2026-11-22T08:48:33Z B3_L056 summary written
+2026-11-22T08:48:35Z start B3_L057 pass 1: L057 3 138 64 1000 - 81 20
+2026-11-22T08:49:06Z B3_L057 pass 1 rc=0
+{"processed": 1771, "decided": 1771, "status": {"UNSAT": 1771}, "complete": true, "m": 1771, "hits": [], "hit_files": [], "cpu_h": 0.463, "statement": {"field_class": "every field", "covers_char": {"3": true, "5": true, "7": true}}, "path": "B3_L057/summary_20261122T084906Z.json"}
+2026-11-22T08:49:06Z B3_L057 summary written
+2026-11-22T08:49:09Z start B3_L058 pass 1: L058 3 138 64 1000 - 81 20
+2026-11-22T08:49:40Z B3_L058 pass 1 rc=0
+{"processed": 1771, "decided": 1771, "status": {"UNSAT": 1771}, "complete": true, "m": 1771, "hits": [], "hit_files": [], "cpu_h": 0.462, "statement": {"field_class": "every field", "covers_char": {"3": true, "5": true, "7": true}}, "path": "B3_L058/summary_20261122T084940Z.json"}
+2026-11-22T08:49:40Z B3_L058 summary written
+2026-11-22T08:49:42Z start B3_L059 pass 1: L059 3 138 64 1000 - 81 20
+2026-11-22T08:50:13Z B3_L059 pass 1 rc=0
+{"processed": 1771, "decided": 1771, "status": {"UNSAT": 1771}, "complete": true, "m": 1771, "hits": [], "hit_files": [], "cpu_h": 0.463, "statement": {"field_class": "every field", "covers_char": {"3": true, "5": true, "7": true}}, "path": "B3_L059/summary_20261122T085013Z.json"}
+2026-11-22T08:50:13Z B3_L059 summary written
+2026-11-22T08:50:16Z start B3_L060 pass 1: L060 3 138 64 1000 - 81 20
+2026-11-22T08:50:47Z B3_L060 pass 1 rc=0
+{"processed": 1771, "decided": 1771, "status": {"UNSAT": 1771}, "complete": true, "m": 1771, "hits": [], "hit_files": [], "cpu_h": 0.464, "statement": {"field_class": "every field", "covers_char": {"3": true, "5": true, "7": true}}, "path": "B3_L060/summary_20261122T085047Z.json"}
+2026-11-22T08:50:47Z B3_L060 summary written
+2026-11-22T08:50:49Z start B3_L061 pass 1: L061 3 138 64 1000 - 81 20
+2026-11-22T08:51:20Z B3_L061 pass 1 rc=0
+{"processed": 1771, "decided": 1771, "status": {"UNSAT": 1771}, "complete": true, "m": 1771, "hits": [], "hit_files": [], "cpu_h": 0.466, "statement": {"field_class": "every field", "covers_char": {"3": true, "5": true, "7": true}}, "path": "B3_L061/summary_20261122T085120Z.json"}
+2026-11-22T08:51:20Z B3_L061 summary written
+2026-11-22T08:51:23Z start B3_L062 pass 1: L062 3 138 64 1000 - 81 20
+2026-11-22T08:51:54Z B3_L062 pass 1 rc=0
+{"processed": 1771, "decided": 1771, "status": {"UNSAT": 1771}, "complete": true, "m": 1771, "hits": [], "hit_files": [], "cpu_h": 0.463, "statement": {"field_class": "every field", "covers_char": {"3": true, "5": true, "7": true}}, "path": "B3_L062/summary_20261122T085154Z.json"}
+2026-11-22T08:51:54Z B3_L062 summary written
+2026-11-22T08:51:56Z start B3_L063 pass 1: L063 3 138 64 1000 - 81 20
+2026-11-22T08:52:27Z B3_L063 pass 1 rc=0
+{"processed": 1771, "decided": 1771, "status": {"UNSAT": 1771}, "complete": true, "m": 1771, "hits": [], "hit_files": [], "cpu_h": 0.464, "statement": {"field_class": "every field", "covers_char": {"3": true, "5": true, "7": true}}, "path": "B3_L063/summary_20261122T085227Z.json"}
+2026-11-22T08:52:27Z B3_L063 summary written
+2026-11-22T08:52:30Z start B3_L064 pass 1: L064 3 138 64 1000 - 81 20
+2026-11-22T08:53:01Z B3_L064 pass 1 rc=0
+{"processed": 1771, "decided": 1771, "status": {"UNSAT": 1771}, "complete": true, "m": 1771, "hits": [], "hit_files": [], "cpu_h": 0.463, "statement": {"field_class": "every field", "covers_char": {"3": true, "5": true, "7": true}}, "path": "B3_L064/summary_20261122T085301Z.json"}
+2026-11-22T08:53:01Z B3_L064 summary written
+2026-11-22T08:53:03Z start B3_L065 pass 1: L065 3 138 64 1000 - 81 20
+2026-11-22T08:53:34Z B3_L065 pass 1 rc=0
+{"processed": 1771, "decided": 1771, "status": {"UNSAT": 1771}, "complete": true, "m": 1771, "hits": [], "hit_files": [], "cpu_h": 0.463, "statement": {"field_class": "every field", "covers_char": {"3": true, "5": true, "7": true}}, "path": "B3_L065/summary_20261122T085334Z.json"}
+2026-11-22T08:53:34Z B3_L065 summary written
+2026-11-22T08:53:37Z start B3_L066 pass 1: L066 3 138 64 1000 - 81 20
+2026-11-22T08:54:08Z B3_L066 pass 1 rc=0
+{"processed": 1771, "decided": 1771, "status": {"UNSAT": 1771}, "complete": true, "m": 1771, "hits": [], "hit_files": [], "cpu_h": 0.462, "statement": {"field_class": "every field", "covers_char": {"3": true, "5": true, "7": true}}, "path": "B3_L066/summary_20261122T085408Z.json"}
+2026-11-22T08:54:08Z B3_L066 summary written
+2026-11-22T08:54:10Z start B3_L067 pass 1: L067 3 138 64 1000 - 81 20
+2026-11-22T08:54:41Z B3_L067 pass 1 rc=0
+{"processed": 1771, "decided": 1771, "status": {"UNSAT": 1771}, "complete": true, "m": 1771, "hits": [], "hit_files": [], "cpu_h": 0.462, "statement": {"field_class": "every field", "covers_char": {"3": true, "5": true, "7": true}}, "path": "B3_L067/summary_20261122T085441Z.json"}
+2026-11-22T08:54:41Z B3_L067 summary written
+2026-11-22T08:54:43Z start B3_L068 pass 1: L068 3 138 64 1000 - 81 20
+2026-11-22T08:55:14Z B3_L068 pass 1 rc=0
+{"processed": 1771, "decided": 1771, "status": {"UNSAT": 1771}, "complete": true, "m": 1771, "hits": [], "hit_files": [], "cpu_h": 0.462, "statement": {"field_class": "every field", "covers_char": {"3": true, "5": true, "7": true}}, "path": "B3_L068/summary_20261122T085514Z.json"}
+2026-11-22T08:55:14Z B3_L068 summary written
+2026-11-22T08:55:17Z start B3_L069 pass 1: L069 3 138 64 1000 - 81 20
+2026-11-22T08:55:48Z B3_L069 pass 1 rc=0
+{"processed": 1771, "decided": 1771, "status": {"UNSAT": 1771}, "complete": true, "m": 1771, "hits": [], "hit_files": [], "cpu_h": 0.466, "statement": {"field_class": "every field", "covers_char": {"3": true, "5": true, "7": true}}, "path": "B3_L069/summary_20261122T085548Z.json"}
+2026-11-22T08:55:48Z B3_L069 summary written
+2026-11-22T08:55:50Z start B3_L070 pass 1: L070 3 138 64 1000 - 81 20
+2026-11-22T08:56:21Z B3_L070 pass 1 rc=0
+{"processed": 1771, "decided": 1771, "status": {"UNSAT": 1771}, "complete": true, "m": 1771, "hits": [], "hit_files": [], "cpu_h": 0.463, "statement": {"field_class": "every field", "covers_char": {"3": true, "5": true, "7": true}}, "path": "B3_L070/summary_20261122T085621Z.json"}
+2026-11-22T08:56:21Z B3_L070 summary written
+2026-11-22T08:56:24Z start B3_L071 pass 1: L071 3 138 64 1000 - 81 20
+2026-11-22T08:56:55Z B3_L071 pass 1 rc=0
+{"processed": 1771, "decided": 1771, "status": {"UNSAT": 1771}, "complete": true, "m": 1771, "hits": [], "hit_files": [], "cpu_h": 0.467, "statement": {"field_class": "every field", "covers_char": {"3": true, "5": true, "7": true}}, "path": "B3_L071/summary_20261122T085655Z.json"}
+2026-11-22T08:56:55Z B3_L071 summary written
+2026-11-22T08:56:57Z start B3_L072 pass 1: L072 3 138 64 1000 - 81 20
+2026-11-22T08:57:28Z B3_L072 pass 1 rc=0
+{"processed": 1771, "decided": 1771, "status": {"UNSAT": 1771}, "complete": true, "m": 1771, "hits": [], "hit_files": [], "cpu_h": 0.464, "statement": {"field_class": "every field", "covers_char": {"3": true, "5": true, "7": true}}, "path": "B3_L072/summary_20261122T085728Z.json"}
+2026-11-22T08:57:28Z B3_L072 summary written
+2026-11-22T08:57:31Z start B3_L073 pass 1: L073 3 138 64 1000 - 81 20
+2026-11-22T08:58:02Z B3_L073 pass 1 rc=0
+{"processed": 1771, "decided": 1771, "status": {"UNSAT": 1771}, "complete": true, "m": 1771, "hits": [], "hit_files": [], "cpu_h": 0.464, "statement": {"field_class": "every field", "covers_char": {"3": true, "5": true, "7": true}}, "path": "B3_L073/summary_20261122T085802Z.json"}
+2026-11-22T08:58:02Z B3_L073 summary written
+2026-11-22T08:58:04Z start B3_L074 pass 1: L074 3 138 64 1000 - 81 20
+2026-11-22T08:58:35Z B3_L074 pass 1 rc=0
+{"processed": 1771, "decided": 1771, "status": {"UNSAT": 1771}, "complete": true, "m": 1771, "hits": [], "hit_files": [], "cpu_h": 0.462, "statement": {"field_class": "every field", "covers_char": {"3": true, "5": true, "7": true}}, "path": "B3_L074/summary_20261122T085835Z.json"}
+2026-11-22T08:58:35Z B3_L074 summary written
+2026-11-22T08:58:38Z start B3_L075 pass 1: L075 3 138 64 1000 - 81 20
+2026-11-22T08:59:09Z B3_L075 pass 1 rc=0
+{"processed": 1771, "decided": 1771, "status": {"UNSAT": 1771}, "complete": true, "m": 1771, "hits": [], "hit_files": [], "cpu_h": 0.463, "statement": {"field_class": "every field", "covers_char": {"3": true, "5": true, "7": true}}, "path": "B3_L075/summary_20261122T085909Z.json"}
+2026-11-22T08:59:09Z B3_L075 summary written
+2026-11-22T08:59:11Z start B3_L076 pass 1: L076 3 138 64 1000 - 81 20
+2026-11-22T08:59:42Z B3_L076 pass 1 rc=0
+{"processed": 1771, "decided": 1771, "status": {"UNSAT": 1771}, "complete": true, "m": 1771, "hits": [], "hit_files": [], "cpu_h": 0.459, "statement": {"field_class": "every field", "covers_char": {"3": true, "5": true, "7": true}}, "path": "B3_L076/summary_20261122T085942Z.json"}
+2026-11-22T08:59:42Z B3_L076 summary written
+2026-11-22T08:59:45Z start B3_L077 pass 1: L077 3 138 64 1000 - 81 20
+2026-11-22T09:00:16Z B3_L077 pass 1 rc=0
+{"processed": 1771, "decided": 1771, "status": {"UNSAT": 1771}, "complete": true, "m": 1771, "hits": [], "hit_files": [], "cpu_h": 0.463, "statement": {"field_class": "every field", "covers_char": {"3": true, "5": true, "7": true}}, "path": "B3_L077/summary_20261122T090016Z.json"}
+2026-11-22T09:00:16Z B3_L077 summary written
+2026-11-22T09:00:18Z start B3_L078 pass 1: L078 3 138 64 1000 - 81 20
+2026-11-22T09:00:49Z B3_L078 pass 1 rc=0
+{"processed": 1771, "decided": 1771, "status": {"UNSAT": 1771}, "complete": true, "m": 1771, "hits": [], "hit_files": [], "cpu_h": 0.462, "statement": {"field_class": "every field", "covers_char": {"3": true, "5": true, "7": true}}, "path": "B3_L078/summary_20261122T090049Z.json"}
+2026-11-22T09:00:49Z B3_L078 summary written
+2026-11-22T09:00:51Z start B3_L079 pass 1: L079 3 138 64 1000 - 81 20
+2026-11-22T09:01:23Z B3_L079 pass 1 rc=0
+{"processed": 1771, "decided": 1771, "status": {"UNSAT": 1771}, "complete": true, "m": 1771, "hits": [], "hit_files": [], "cpu_h": 0.461, "statement": {"field_class": "every field", "covers_char": {"3": true, "5": true, "7": true}}, "path": "B3_L079/summary_20261122T090123Z.json"}
+2026-11-22T09:01:23Z B3_L079 summary written
+2026-11-22T09:01:25Z start B3_L080 pass 1: L080 3 138 64 1000 - 81 20
+2026-11-22T09:01:56Z B3_L080 pass 1 rc=0
+{"processed": 1771, "decided": 1771, "status": {"UNSAT": 1771}, "complete": true, "m": 1771, "hits": [], "hit_files": [], "cpu_h": 0.461, "statement": {"field_class": "every field", "covers_char": {"3": true, "5": true, "7": true}}, "path": "B3_L080/summary_20261122T090156Z.json"}
+2026-11-22T09:01:56Z B3_L080 summary written
+2026-11-22T09:01:58Z start B3_L081 pass 1: L081 3 138 64 1000 - 81 20
+2026-11-22T09:02:29Z B3_L081 pass 1 rc=0
+{"processed": 1771, "decided": 1771, "status": {"UNSAT": 1771}, "complete": true, "m": 1771, "hits": [], "hit_files": [], "cpu_h": 0.464, "statement": {"field_class": "every field", "covers_char": {"3": true, "5": true, "7": true}}, "path": "B3_L081/summary_20261122T090230Z.json"}
+2026-11-22T09:02:30Z B3_L081 summary written
+2026-11-22T09:02:32Z start B3_L082 pass 1: L082 3 138 64 1000 - 81 20
+2026-11-22T09:03:03Z B3_L082 pass 1 rc=0
+{"processed": 1771, "decided": 1771, "status": {"UNSAT": 1771}, "complete": true, "m": 1771, "hits": [], "hit_files": [], "cpu_h": 0.463, "statement": {"field_class": "every field", "covers_char": {"3": true, "5": true, "7": true}}, "path": "B3_L082/summary_20261122T090303Z.json"}
+2026-11-22T09:03:03Z B3_L082 summary written
+2026-11-22T09:03:05Z start B3_L083 pass 1: L083 3 138 64 1000 - 81 20
+2026-11-22T09:03:36Z B3_L083 pass 1 rc=0
+{"processed": 1771, "decided": 1771, "status": {"UNSAT": 1771}, "complete": true, "m": 1771, "hits": [], "hit_files": [], "cpu_h": 0.462, "statement": {"field_class": "every field", "covers_char": {"3": true, "5": true, "7": true}}, "path": "B3_L083/summary_20261122T090336Z.json"}
+2026-11-22T09:03:36Z B3_L083 summary written
+2026-11-22T09:03:39Z start B3_L084 pass 1: L084 3 138 64 1000 - 81 20
+2026-11-22T09:04:10Z B3_L084 pass 1 rc=0
+{"processed": 1771, "decided": 1771, "status": {"UNSAT": 1771}, "complete": true, "m": 1771, "hits": [], "hit_files": [], "cpu_h": 0.463, "statement": {"field_class": "every field", "covers_char": {"3": true, "5": true, "7": true}}, "path": "B3_L084/summary_20261122T090410Z.json"}
+2026-11-22T09:04:10Z B3_L084 summary written
+2026-11-22T09:04:12Z start B3_L085 pass 1: L085 3 138 64 1000 - 81 20
+2026-11-22T09:04:43Z B3_L085 pass 1 rc=0
+{"processed": 1771, "decided": 1771, "status": {"UNSAT": 1771}, "complete": true, "m": 1771, "hits": [], "hit_files": [], "cpu_h": 0.462, "statement": {"field_class": "every field", "covers_char": {"3": true, "5": true, "7": true}}, "path": "B3_L085/summary_20261122T090443Z.json"}
+2026-11-22T09:04:43Z B3_L085 summary written
+2026-11-22T09:04:46Z start B3_L086 pass 1: L086 3 138 64 1000 - 81 20
+2026-11-22T09:05:27Z B3_L086 pass 1 rc=0
+{"processed": 1771, "decided": 1771, "status": {"UNSAT": 1771}, "complete": true, "m": 1771, "hits": [], "hit_files": [], "cpu_h": 0.476, "statement": {"field_class": "every field", "covers_char": {"3": true, "5": true, "7": true}}, "path": "B3_L086/summary_20261122T090527Z.json"}
+2026-11-22T09:05:27Z B3_L086 summary written
+2026-11-22T09:05:30Z start B3_L087 pass 1: L087 3 138 64 1000 - 81 20
+2026-11-22T09:06:11Z B3_L087 pass 1 rc=0
+{"processed": 1771, "decided": 1771, "status": {"UNSAT": 1771}, "complete": true, "m": 1771, "hits": [], "hit_files": [], "cpu_h": 0.492, "statement": {"field_class": "every field", "covers_char": {"3": true, "5": true, "7": true}}, "path": "B3_L087/summary_20261122T090611Z.json"}
+2026-11-22T09:06:11Z B3_L087 summary written
+2026-11-22T09:06:13Z start B3_L088 pass 1: L088 3 138 64 1000 - 81 20
+2026-11-22T09:06:54Z B3_L088 pass 1 rc=0
+{"processed": 1771, "decided": 1771, "status": {"UNSAT": 1771}, "complete": true, "m": 1771, "hits": [], "hit_files": [], "cpu_h": 0.473, "statement": {"field_class": "every field", "covers_char": {"3": true, "5": true, "7": true}}, "path": "B3_L088/summary_20261122T090654Z.json"}
+2026-11-22T09:06:54Z B3_L088 summary written
+2026-11-22T09:06:57Z start B3_L089 pass 1: L089 3 138 64 1000 - 81 20
+2026-11-22T09:07:28Z B3_L089 pass 1 rc=0
+{"processed": 1771, "decided": 1771, "status": {"UNSAT": 1771}, "complete": true, "m": 1771, "hits": [], "hit_files": [], "cpu_h": 0.468, "statement": {"field_class": "every field", "covers_char": {"3": true, "5": true, "7": true}}, "path": "B3_L089/summary_20261122T090728Z.json"}
+2026-11-22T09:07:28Z B3_L089 summary written
+2026-11-22T09:07:30Z start B3_L090 pass 1: L090 3 138 64 1000 - 81 20
+2026-11-22T09:08:11Z B3_L090 pass 1 rc=0
+{"processed": 1771, "decided": 1771, "status": {"UNSAT": 1771}, "complete": true, "m": 1771, "hits": [], "hit_files": [], "cpu_h": 0.469, "statement": {"field_class": "every field", "covers_char": {"3": true, "5": true, "7": true}}, "path": "B3_L090/summary_20261122T090811Z.json"}
+2026-11-22T09:08:11Z B3_L090 summary written
+2026-11-22T09:08:14Z start B3_L091 pass 1: L091 3 138 64 1000 - 81 20
+2026-11-22T09:08:55Z B3_L091 pass 1 rc=0
+{"processed": 1771, "decided": 1771, "status": {"UNSAT": 1771}, "complete": true, "m": 1771, "hits": [], "hit_files": [], "cpu_h": 0.467, "statement": {"field_class": "every field", "covers_char": {"3": true, "5": true, "7": true}}, "path": "B3_L091/summary_20261122T090855Z.json"}
+2026-11-22T09:08:55Z B3_L091 summary written
+2026-11-22T09:08:57Z start B3_L092 pass 1: L092 3 138 64 1000 - 81 20
+2026-11-22T09:09:38Z B3_L092 pass 1 rc=0
+{"processed": 1771, "decided": 1771, "status": {"UNSAT": 1771}, "complete": true, "m": 1771, "hits": [], "hit_files": [], "cpu_h": 0.469, "statement": {"field_class": "every field", "covers_char": {"3": true, "5": true, "7": true}}, "path": "B3_L092/summary_20261122T090938Z.json"}
+2026-11-22T09:09:38Z B3_L092 summary written
+2026-11-22T09:09:41Z start B3_L093 pass 1: L093 3 138 64 1000 - 81 20
+2026-11-22T09:10:22Z B3_L093 pass 1 rc=0
+{"processed": 1771, "decided": 1771, "status": {"UNSAT": 1771}, "complete": true, "m": 1771, "hits": [], "hit_files": [], "cpu_h": 0.473, "statement": {"field_class": "every field", "covers_char": {"3": true, "5": true, "7": true}}, "path": "B3_L093/summary_20261122T091022Z.json"}
+2026-11-22T09:10:22Z B3_L093 summary written
+2026-11-22T09:10:24Z start B3_L094 pass 1: L094 3 138 64 1000 - 81 20
+2026-11-22T09:11:06Z B3_L094 pass 1 rc=0
+{"processed": 1771, "decided": 1771, "status": {"UNSAT": 1771}, "complete": true, "m": 1771, "hits": [], "hit_files": [], "cpu_h": 0.472, "statement": {"field_class": "every field", "covers_char": {"3": true, "5": true, "7": true}}, "path": "B3_L094/summary_20261122T091106Z.json"}
+2026-11-22T09:11:06Z B3_L094 summary written
+2026-11-22T09:11:08Z start B3_L095 pass 1: L095 3 138 64 1000 - 81 20
+2026-11-22T09:11:49Z B3_L095 pass 1 rc=0
+{"processed": 1771, "decided": 1771, "status": {"UNSAT": 1771}, "complete": true, "m": 1771, "hits": [], "hit_files": [], "cpu_h": 0.47, "statement": {"field_class": "every field", "covers_char": {"3": true, "5": true, "7": true}}, "path": "B3_L095/summary_20261122T091149Z.json"}
+2026-11-22T09:11:49Z B3_L095 summary written
+2026-11-22T09:11:52Z start B3_L096 pass 1: L096 3 138 64 1000 - 81 20
+2026-11-22T09:12:33Z B3_L096 pass 1 rc=0
+{"processed": 1771, "decided": 1771, "status": {"UNSAT": 1771}, "complete": true, "m": 1771, "hits": [], "hit_files": [], "cpu_h": 0.469, "statement": {"field_class": "every field", "covers_char": {"3": true, "5": true, "7": true}}, "path": "B3_L096/summary_20261122T091233Z.json"}
+2026-11-22T09:12:33Z B3_L096 summary written
+2026-11-22T09:12:35Z start B3_L097 pass 1: L097 3 138 64 1000 - 81 20
+2026-11-22T09:13:16Z B3_L097 pass 1 rc=0
+{"processed": 1771, "decided": 1771, "status": {"UNSAT": 1771}, "complete": true, "m": 1771, "hits": [], "hit_files": [], "cpu_h": 0.46, "statement": {"field_class": "every field", "covers_char": {"3": true, "5": true, "7": true}}, "path": "B3_L097/summary_20261122T091316Z.json"}
+2026-11-22T09:13:16Z B3_L097 summary written
+2026-11-22T09:13:19Z start B3_L098 pass 1: L098 3 138 64 1000 - 81 20
+2026-11-22T09:13:50Z B3_L098 pass 1 rc=0
+{"processed": 1771, "decided": 1771, "status": {"UNSAT": 1771}, "complete": true, "m": 1771, "hits": [], "hit_files": [], "cpu_h": 0.461, "statement": {"field_class": "every field", "covers_char": {"3": true, "5": true, "7": true}}, "path": "B3_L098/summary_20261122T091350Z.json"}
+2026-11-22T09:13:50Z B3_L098 summary written
+2026-11-22T09:13:52Z start B3_L099 pass 1: L099 3 138 64 1000 - 81 20
+2026-11-22T09:14:23Z B3_L099 pass 1 rc=0
+{"processed": 1771, "decided": 1771, "status": {"UNSAT": 1771}, "complete": true, "m": 1771, "hits": [], "hit_files": [], "cpu_h": 0.461, "statement": {"field_class": "every field", "covers_char": {"3": true, "5": true, "7": true}}, "path": "B3_L099/summary_20261122T091423Z.json"}
+2026-11-22T09:14:23Z B3_L099 summary written
+2026-11-22T09:14:26Z start B3_L100 pass 1: L100 3 138 64 1000 - 81 20
+2026-11-22T09:14:57Z B3_L100 pass 1 rc=0
+{"processed": 1771, "decided": 1771, "status": {"UNSAT": 1771}, "complete": true, "m": 1771, "hits": [], "hit_files": [], "cpu_h": 0.462, "statement": {"field_class": "every field", "covers_char": {"3": true, "5": true, "7": true}}, "path": "B3_L100/summary_20261122T091457Z.json"}
+2026-11-22T09:14:57Z B3_L100 summary written
+2026-11-22T09:14:59Z start B3_L101 pass 1: L101 3 138 64 1000 - 81 20
+2026-11-22T09:15:30Z B3_L101 pass 1 rc=0
+{"processed": 1771, "decided": 1771, "status": {"UNSAT": 1771}, "complete": true, "m": 1771, "hits": [], "hit_files": [], "cpu_h": 0.46, "statement": {"field_class": "every field", "covers_char": {"3": true, "5": true, "7": true}}, "path": "B3_L101/summary_20261122T091530Z.json"}
+2026-11-22T09:15:30Z B3_L101 summary written
+2026-11-22T09:15:33Z start B3_L102 pass 1: L102 3 138 64 1000 - 81 20
+2026-11-22T09:16:04Z B3_L102 pass 1 rc=0
+{"processed": 1771, "decided": 1771, "status": {"UNSAT": 1771}, "complete": true, "m": 1771, "hits": [], "hit_files": [], "cpu_h": 0.462, "statement": {"field_class": "every field", "covers_char": {"3": true, "5": true, "7": true}}, "path": "B3_L102/summary_20261122T091604Z.json"}
+2026-11-22T09:16:04Z B3_L102 summary written
+2026-11-22T09:16:06Z start B3_L103 pass 1: L103 3 138 64 1000 - 81 20
+2026-11-22T09:16:47Z B3_L103 pass 1 rc=0
+{"processed": 1771, "decided": 1771, "status": {"UNSAT": 1771}, "complete": true, "m": 1771, "hits": [], "hit_files": [], "cpu_h": 0.462, "statement": {"field_class": "every field", "covers_char": {"3": true, "5": true, "7": true}}, "path": "B3_L103/summary_20261122T091647Z.json"}
+2026-11-22T09:16:47Z B3_L103 summary written
+2026-11-22T09:16:49Z start B3_L104 pass 1: L104 3 138 64 1000 - 81 20
+2026-11-22T09:17:20Z B3_L104 pass 1 rc=0
+{"processed": 1771, "decided": 1771, "status": {"UNSAT": 1771}, "complete": true, "m": 1771, "hits": [], "hit_files": [], "cpu_h": 0.465, "statement": {"field_class": "every field", "covers_char": {"3": true, "5": true, "7": true}}, "path": "B3_L104/summary_20261122T091721Z.json"}
+2026-11-22T09:17:21Z B3_L104 summary written
+2026-11-22T09:17:23Z start B3_L105 pass 1: L105 3 138 64 1000 - 81 20
+2026-11-22T09:17:54Z B3_L105 pass 1 rc=0
+{"processed": 1771, "decided": 1771, "status": {"UNSAT": 1771}, "complete": true, "m": 1771, "hits": [], "hit_files": [], "cpu_h": 0.464, "statement": {"field_class": "every field", "covers_char": {"3": true, "5": true, "7": true}}, "path": "B3_L105/summary_20261122T091754Z.json"}
+2026-11-22T09:17:54Z B3_L105 summary written
+2026-11-22T09:17:56Z start B3_L106 pass 1: L106 3 138 64 1000 - 81 20
+2026-11-22T09:18:27Z B3_L106 pass 1 rc=0
+{"processed": 1771, "decided": 1771, "status": {"UNSAT": 1771}, "complete": true, "m": 1771, "hits": [], "hit_files": [], "cpu_h": 0.463, "statement": {"field_class": "every field", "covers_char": {"3": true, "5": true, "7": true}}, "path": "B3_L106/summary_20261122T091827Z.json"}
+2026-11-22T09:18:28Z B3_L106 summary written
+2026-11-22T09:18:30Z start B3_L107 pass 1: L107 3 138 64 1000 - 81 20
+2026-11-22T09:19:01Z B3_L107 pass 1 rc=0
+{"processed": 1771, "decided": 1771, "status": {"UNSAT": 1771}, "complete": true, "m": 1771, "hits": [], "hit_files": [], "cpu_h": 0.464, "statement": {"field_class": "every field", "covers_char": {"3": true, "5": true, "7": true}}, "path": "B3_L107/summary_20261122T091901Z.json"}
+2026-11-22T09:19:01Z B3_L107 summary written
+2026-11-22T09:19:03Z start B3_L108 pass 1: L108 3 138 64 1000 - 81 20
+2026-11-22T09:19:34Z B3_L108 pass 1 rc=0
+{"processed": 1771, "decided": 1771, "status": {"UNSAT": 1771}, "complete": true, "m": 1771, "hits": [], "hit_files": [], "cpu_h": 0.463, "statement": {"field_class": "every field", "covers_char": {"3": true, "5": true, "7": true}}, "path": "B3_L108/summary_20261122T091934Z.json"}
+2026-11-22T09:19:34Z B3_L108 summary written
+2026-11-22T09:19:37Z start B3_L109 pass 1: L109 3 138 64 1000 - 81 20
+2026-11-22T09:20:08Z B3_L109 pass 1 rc=0
+{"processed": 1771, "decided": 1771, "status": {"UNSAT": 1771}, "complete": true, "m": 1771, "hits": [], "hit_files": [], "cpu_h": 0.466, "statement": {"field_class": "every field", "covers_char": {"3": true, "5": true, "7": true}}, "path": "B3_L109/summary_20261122T092008Z.json"}
+2026-11-22T09:20:08Z B3_L109 summary written
+2026-11-22T09:20:10Z start B3_L110 pass 1: L110 3 138 64 1000 - 81 20
+2026-11-22T09:20:41Z B3_L110 pass 1 rc=0
+{"processed": 1771, "decided": 1771, "status": {"UNSAT": 1771}, "complete": true, "m": 1771, "hits": [], "hit_files": [], "cpu_h": 0.463, "statement": {"field_class": "every field", "covers_char": {"3": true, "5": true, "7": true}}, "path": "B3_L110/summary_20261122T092041Z.json"}
+2026-11-22T09:20:41Z B3_L110 summary written
+2026-11-22T09:20:44Z start B3_L111 pass 1: L111 3 138 64 1000 - 81 20
+2026-11-22T09:21:25Z B3_L111 pass 1 rc=0
+{"processed": 1771, "decided": 1771, "status": {"UNSAT": 1771}, "complete": true, "m": 1771, "hits": [], "hit_files": [], "cpu_h": 0.471, "statement": {"field_class": "every field", "covers_char": {"3": true, "5": true, "7": true}}, "path": "B3_L111/summary_20261122T092125Z.json"}
+2026-11-22T09:21:25Z B3_L111 summary written
+2026-11-22T09:21:27Z start B3_L112 pass 1: L112 3 138 64 1000 - 81 20
+2026-11-22T09:21:58Z B3_L112 pass 1 rc=0
+{"processed": 1771, "decided": 1771, "status": {"UNSAT": 1771}, "complete": true, "m": 1771, "hits": [], "hit_files": [], "cpu_h": 0.464, "statement": {"field_class": "every field", "covers_char": {"3": true, "5": true, "7": true}}, "path": "B3_L112/summary_20261122T092158Z.json"}
+2026-11-22T09:21:58Z B3_L112 summary written
+2026-11-22T09:22:01Z start B3_L113 pass 1: L113 3 138 64 1000 - 81 20
+2026-11-22T09:22:32Z B3_L113 pass 1 rc=0
+{"processed": 1771, "decided": 1771, "status": {"UNSAT": 1771}, "complete": true, "m": 1771, "hits": [], "hit_files": [], "cpu_h": 0.466, "statement": {"field_class": "every field", "covers_char": {"3": true, "5": true, "7": true}}, "path": "B3_L113/summary_20261122T092232Z.json"}
+2026-11-22T09:22:32Z B3_L113 summary written
+2026-11-22T09:22:34Z start B3_L114 pass 1: L114 3 138 64 1000 - 81 20
+2026-11-22T09:23:05Z B3_L114 pass 1 rc=0
+{"processed": 1771, "decided": 1771, "status": {"UNSAT": 1771}, "complete": true, "m": 1771, "hits": [], "hit_files": [], "cpu_h": 0.465, "statement": {"field_class": "every field", "covers_char": {"3": true, "5": true, "7": true}}, "path": "B3_L114/summary_20261122T092306Z.json"}
+2026-11-22T09:23:06Z B3_L114 summary written
+2026-11-22T09:23:08Z start B3_L115 pass 1: L115 3 138 64 1000 - 81 20
+2026-11-22T09:23:39Z B3_L115 pass 1 rc=0
+{"processed": 1771, "decided": 1771, "status": {"UNSAT": 1771}, "complete": true, "m": 1771, "hits": [], "hit_files": [], "cpu_h": 0.463, "statement": {"field_class": "every field", "covers_char": {"3": true, "5": true, "7": true}}, "path": "B3_L115/summary_20261122T092339Z.json"}
+2026-11-22T09:23:39Z B3_L115 summary written
+2026-11-22T09:23:41Z start B3_L116 pass 1: L116 3 138 64 1000 - 81 20
+2026-11-22T09:24:12Z B3_L116 pass 1 rc=0
+{"processed": 1771, "decided": 1771, "status": {"UNSAT": 1771}, "complete": true, "m": 1771, "hits": [], "hit_files": [], "cpu_h": 0.462, "statement": {"field_class": "every field", "covers_char": {"3": true, "5": true, "7": true}}, "path": "B3_L116/summary_20261122T092412Z.json"}
+2026-11-22T09:24:12Z B3_L116 summary written
+2026-11-22T09:24:15Z start B3_L117 pass 1: L117 3 138 64 1000 - 81 20
+2026-11-22T09:24:46Z B3_L117 pass 1 rc=0
+{"processed": 1771, "decided": 1771, "status": {"UNSAT": 1771}, "complete": true, "m": 1771, "hits": [], "hit_files": [], "cpu_h": 0.464, "statement": {"field_class": "every field", "covers_char": {"3": true, "5": true, "7": true}}, "path": "B3_L117/summary_20261122T092446Z.json"}
+2026-11-22T09:24:46Z B3_L117 summary written
+2026-11-22T09:24:48Z start B3_L118 pass 1: L118 3 138 64 1000 - 81 20
+2026-11-22T09:25:19Z B3_L118 pass 1 rc=0
+{"processed": 1771, "decided": 1771, "status": {"UNSAT": 1771}, "complete": true, "m": 1771, "hits": [], "hit_files": [], "cpu_h": 0.463, "statement": {"field_class": "every field", "covers_char": {"3": true, "5": true, "7": true}}, "path": "B3_L118/summary_20261122T092520Z.json"}
+2026-11-22T09:25:20Z B3_L118 summary written
+2026-11-22T09:25:22Z start B3_L119 pass 1: L119 3 138 64 1000 - 81 20
+2026-11-22T09:25:53Z B3_L119 pass 1 rc=0
+{"processed": 1771, "decided": 1771, "status": {"UNSAT": 1771}, "complete": true, "m": 1771, "hits": [], "hit_files": [], "cpu_h": 0.467, "statement": {"field_class": "every field", "covers_char": {"3": true, "5": true, "7": true}}, "path": "B3_L119/summary_20261122T092553Z.json"}
+2026-11-22T09:25:53Z B3_L119 summary written
+2026-11-22T09:25:55Z start B3_L120 pass 1: L120 3 138 64 1000 - 81 20
+2026-11-22T09:26:27Z B3_L120 pass 1 rc=0
+{"processed": 1771, "decided": 1771, "status": {"UNSAT": 1771}, "complete": true, "m": 1771, "hits": [], "hit_files": [], "cpu_h": 0.464, "statement": {"field_class": "every field", "covers_char": {"3": true, "5": true, "7": true}}, "path": "B3_L120/summary_20261122T092627Z.json"}
+2026-11-22T09:26:27Z B3_L120 summary written
+2026-11-22T09:26:29Z start B3_L121 pass 1: L121 3 138 64 1000 - 81 20
+2026-11-22T09:27:00Z B3_L121 pass 1 rc=0
+{"processed": 1771, "decided": 1771, "status": {"UNSAT": 1771}, "complete": true, "m": 1771, "hits": [], "hit_files": [], "cpu_h": 0.465, "statement": {"field_class": "every field", "covers_char": {"3": true, "5": true, "7": true}}, "path": "B3_L121/summary_20261122T092700Z.json"}
+2026-11-22T09:27:00Z B3_L121 summary written
+2026-11-22T09:27:03Z start B3_L122 pass 1: L122 3 138 64 1000 - 81 20
+2026-11-22T09:27:34Z B3_L122 pass 1 rc=0
+{"processed": 1771, "decided": 1771, "status": {"UNSAT": 1771}, "complete": true, "m": 1771, "hits": [], "hit_files": [], "cpu_h": 0.462, "statement": {"field_class": "every field", "covers_char": {"3": true, "5": true, "7": true}}, "path": "B3_L122/summary_20261122T092734Z.json"}
+2026-11-22T09:27:34Z B3_L122 summary written
+2026-11-22T09:27:36Z start B3_L123 pass 1: L123 3 138 64 1000 - 81 20
+2026-11-22T09:28:07Z B3_L123 pass 1 rc=0
+{"processed": 1771, "decided": 1771, "status": {"UNSAT": 1771}, "complete": true, "m": 1771, "hits": [], "hit_files": [], "cpu_h": 0.466, "statement": {"field_class": "every field", "covers_char": {"3": true, "5": true, "7": true}}, "path": "B3_L123/summary_20261122T092807Z.json"}
+2026-11-22T09:28:07Z B3_L123 summary written
+2026-11-22T09:28:09Z start B3_L124 pass 1: L124 3 138 64 1000 - 81 20
+2026-11-22T09:28:41Z B3_L124 pass 1 rc=0
+{"processed": 1771, "decided": 1771, "status": {"UNSAT": 1771}, "complete": true, "m": 1771, "hits": [], "hit_files": [], "cpu_h": 0.463, "statement": {"field_class": "every field", "covers_char": {"3": true, "5": true, "7": true}}, "path": "B3_L124/summary_20261122T092841Z.json"}
+2026-11-22T09:28:41Z B3_L124 summary written
+2026-11-22T09:28:43Z start B3_L125 pass 1: L125 3 138 64 1000 - 81 20
+2026-11-22T09:29:14Z B3_L125 pass 1 rc=0
+{"processed": 1771, "decided": 1771, "status": {"UNSAT": 1771}, "complete": true, "m": 1771, "hits": [], "hit_files": [], "cpu_h": 0.466, "statement": {"field_class": "every field", "covers_char": {"3": true, "5": true, "7": true}}, "path": "B3_L125/summary_20261122T092914Z.json"}
+2026-11-22T09:29:14Z B3_L125 summary written
+2026-11-22T09:29:17Z start B3_L126 pass 1: L126 3 138 64 1000 - 81 20
+2026-11-22T09:29:48Z B3_L126 pass 1 rc=0
+{"processed": 1771, "decided": 1771, "status": {"UNSAT": 1771}, "complete": true, "m": 1771, "hits": [], "hit_files": [], "cpu_h": 0.462, "statement": {"field_class": "every field", "covers_char": {"3": true, "5": true, "7": true}}, "path": "B3_L126/summary_20261122T092948Z.json"}
+2026-11-22T09:29:48Z B3_L126 summary written
+2026-11-22T09:29:50Z start B3_L127 pass 1: L127 3 138 64 1000 - 81 20
+2026-11-22T09:30:21Z B3_L127 pass 1 rc=0
+{"processed": 1771, "decided": 1771, "status": {"UNSAT": 1771}, "complete": true, "m": 1771, "hits": [], "hit_files": [], "cpu_h": 0.461, "statement": {"field_class": "every field", "covers_char": {"3": true, "5": true, "7": true}}, "path": "B3_L127/summary_20261122T093021Z.json"}
+2026-11-22T09:30:21Z B3_L127 summary written
+2026-11-22T09:30:23Z start B3_L128 pass 1: L128 3 138 64 1000 - 81 20
+2026-11-22T09:30:54Z B3_L128 pass 1 rc=0
+{"processed": 1771, "decided": 1771, "status": {"UNSAT": 1771}, "complete": true, "m": 1771, "hits": [], "hit_files": [], "cpu_h": 0.462, "statement": {"field_class": "every field", "covers_char": {"3": true, "5": true, "7": true}}, "path": "B3_L128/summary_20261122T093055Z.json"}
+2026-11-22T09:30:55Z B3_L128 summary written
+2026-11-22T09:30:57Z start B3_L129 pass 1: L129 3 138 64 1000 - 81 20
+2026-11-22T09:31:28Z B3_L129 pass 1 rc=0
+{"processed": 1771, "decided": 1771, "status": {"UNSAT": 1771}, "complete": true, "m": 1771, "hits": [], "hit_files": [], "cpu_h": 0.465, "statement": {"field_class": "every field", "covers_char": {"3": true, "5": true, "7": true}}, "path": "B3_L129/summary_20261122T093128Z.json"}
+2026-11-22T09:31:28Z B3_L129 summary written
+2026-11-22T09:31:30Z start B3_L130 pass 1: L130 3 138 64 1000 - 81 20
+2026-11-22T09:32:01Z B3_L130 pass 1 rc=0
+{"processed": 1771, "decided": 1771, "status": {"UNSAT": 1771}, "complete": true, "m": 1771, "hits": [], "hit_files": [], "cpu_h": 0.462, "statement": {"field_class": "every field", "covers_char": {"3": true, "5": true, "7": true}}, "path": "B3_L130/summary_20261122T093201Z.json"}
+2026-11-22T09:32:02Z B3_L130 summary written
+2026-11-22T09:32:04Z start B3_L131 pass 1: L131 3 138 64 1000 - 81 20
+2026-11-22T09:32:35Z B3_L131 pass 1 rc=0
+{"processed": 1771, "decided": 1771, "status": {"UNSAT": 1771}, "complete": true, "m": 1771, "hits": [], "hit_files": [], "cpu_h": 0.462, "statement": {"field_class": "every field", "covers_char": {"3": true, "5": true, "7": true}}, "path": "B3_L131/summary_20261122T093235Z.json"}
+2026-11-22T09:32:35Z B3_L131 summary written
+2026-11-22T09:32:37Z start B3_L132 pass 1: L132 3 138 64 1000 - 81 20
+2026-11-22T09:33:08Z B3_L132 pass 1 rc=0
+{"processed": 1771, "decided": 1771, "status": {"UNSAT": 1771}, "complete": true, "m": 1771, "hits": [], "hit_files": [], "cpu_h": 0.462, "statement": {"field_class": "every field", "covers_char": {"3": true, "5": true, "7": true}}, "path": "B3_L132/summary_20261122T093308Z.json"}
+2026-11-22T09:33:08Z B3_L132 summary written
+2026-11-22T09:33:11Z start B3_L133 pass 1: L133 3 138 64 1000 - 81 20
+2026-11-22T09:33:52Z B3_L133 pass 1 rc=0
+{"processed": 1771, "decided": 1771, "status": {"UNSAT": 1771}, "complete": true, "m": 1771, "hits": [], "hit_files": [], "cpu_h": 0.462, "statement": {"field_class": "every field", "covers_char": {"3": true, "5": true, "7": true}}, "path": "B3_L133/summary_20261122T093352Z.json"}
+2026-11-22T09:33:52Z B3_L133 summary written
+2026-11-22T09:33:54Z start B3_L134 pass 1: L134 3 138 64 1000 - 81 20
+2026-11-22T09:34:35Z B3_L134 pass 1 rc=0
+{"processed": 1771, "decided": 1771, "status": {"UNSAT": 1771}, "complete": true, "m": 1771, "hits": [], "hit_files": [], "cpu_h": 0.474, "statement": {"field_class": "every field", "covers_char": {"3": true, "5": true, "7": true}}, "path": "B3_L134/summary_20261122T093435Z.json"}
+2026-11-22T09:34:36Z B3_L134 summary written
+2026-11-22T09:34:38Z start B3_L135 pass 1: L135 3 138 64 1000 - 81 20
+2026-11-22T09:35:19Z B3_L135 pass 1 rc=0
+{"processed": 1771, "decided": 1771, "status": {"UNSAT": 1771}, "complete": true, "m": 1771, "hits": [], "hit_files": [], "cpu_h": 0.472, "statement": {"field_class": "every field", "covers_char": {"3": true, "5": true, "7": true}}, "path": "B3_L135/summary_20261122T093519Z.json"}
+2026-11-22T09:35:19Z B3_L135 summary written
+2026-11-22T09:35:21Z start B3_L136 pass 1: L136 3 138 64 1000 - 81 20
+2026-11-22T09:36:02Z B3_L136 pass 1 rc=0
+{"processed": 1771, "decided": 1771, "status": {"UNSAT": 1771}, "complete": true, "m": 1771, "hits": [], "hit_files": [], "cpu_h": 0.467, "statement": {"field_class": "every field", "covers_char": {"3": true, "5": true, "7": true}}, "path": "B3_L136/summary_20261122T093603Z.json"}
+2026-11-22T09:36:03Z B3_L136 summary written
+2026-11-22T09:36:05Z start B3_L137 pass 1: L137 3 138 64 1000 - 81 20
+2026-11-22T09:36:36Z B3_L137 pass 1 rc=0
+{"processed": 1771, "decided": 1771, "status": {"UNSAT": 1771}, "complete": true, "m": 1771, "hits": [], "hit_files": [], "cpu_h": 0.465, "statement": {"field_class": "every field", "covers_char": {"3": true, "5": true, "7": true}}, "path": "B3_L137/summary_20261122T093636Z.json"}
+2026-11-22T09:36:36Z B3_L137 summary written
+2026-11-22T09:36:39Z start B3_L138 pass 1: L138 3 138 64 1000 - 81 20
+2026-11-22T09:37:10Z B3_L138 pass 1 rc=0
+{"processed": 1771, "decided": 1771, "status": {"UNSAT": 1771}, "complete": true, "m": 1771, "hits": [], "hit_files": [], "cpu_h": 0.466, "statement": {"field_class": "every field", "covers_char": {"3": true, "5": true, "7": true}}, "path": "B3_L138/summary_20261122T093710Z.json"}
+2026-11-22T09:37:10Z B3_L138 summary written
+2026-11-22T09:37:12Z start B3_L139 pass 1: L139 3 138 64 1000 - 81 20
+2026-11-22T09:37:43Z B3_L139 pass 1 rc=0
+{"processed": 1771, "decided": 1771, "status": {"UNSAT": 1771}, "complete": true, "m": 1771, "hits": [], "hit_files": [], "cpu_h": 0.464, "statement": {"field_class": "every field", "covers_char": {"3": true, "5": true, "7": true}}, "path": "B3_L139/summary_20261122T093743Z.json"}
+2026-11-22T09:37:43Z B3_L139 summary written
+2026-11-22T09:37:46Z start B3_L140 pass 1: L140 3 138 64 1000 - 81 20
+2026-11-22T09:38:17Z B3_L140 pass 1 rc=0
+{"processed": 1771, "decided": 1771, "status": {"UNSAT": 1771}, "complete": true, "m": 1771, "hits": [], "hit_files": [], "cpu_h": 0.465, "statement": {"field_class": "every field", "covers_char": {"3": true, "5": true, "7": true}}, "path": "B3_L140/summary_20261122T093817Z.json"}
+2026-11-22T09:38:17Z B3_L140 summary written
+2026-11-22T09:38:19Z start B3_L141 pass 1: L141 3 138 64 1000 - 81 20
+2026-11-22T09:38:50Z B3_L141 pass 1 rc=0
+{"processed": 1771, "decided": 1771, "status": {"UNSAT": 1771}, "complete": true, "m": 1771, "hits": [], "hit_files": [], "cpu_h": 0.462, "statement": {"field_class": "every field", "covers_char": {"3": true, "5": true, "7": true}}, "path": "B3_L141/summary_20261122T093850Z.json"}
+2026-11-22T09:38:50Z B3_L141 summary written
+{"prefix": "B3_", "library_patterns": 142, "started": 142, "b_complete": 142, "field_classes": ["every field"], "patterns_with_R_hits": ["L000", "L003", "L004", "L005", "L014", "L015", "L016", "L017", "L018", "L036", "L037", "L038"], "new_hits": [], "contradictions": [], "freed_sets": 248002, "cpu_h": 65.21}
+{"prefix": "B3_", "library_patterns": 142, "started": 142, "complete": 130, "field_classes_of_complete": ["every field"], "freed_sets": 248002, "cores": 4, "residual": 152, "cert_errors": 0, "cert_timeouts": 0, "cpu_h": 65.21} hits 152 open 152
+2026-11-22T09:39:08Z start L5_L000 pass 1: L000 5 137 64 1000 - 85 150

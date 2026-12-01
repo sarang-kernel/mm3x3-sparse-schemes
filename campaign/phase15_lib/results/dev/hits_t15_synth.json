@@ -1,0 +1,621 @@
+{
+ "prefix": "t15_",
+ "library_patterns": 142,
+ "started": 1,
+ "not_started": [
+  "L001",
+  "L002",
+  "L003",
+  "L004",
+  "L005",
+  "L006",
+  "L007",
+  "L008",
+  "L009",
+  "L010",
+  "L011",
+  "L012",
+  "L013",
+  "L014",
+  "L015",
+  "L016",
+  "L017",
+  "L018",
+  "L019",
+  "L020",
+  "L021",
+  "L022",
+  "L023",
+  "L024",
+  "L025",
+  "L026",
+  "L027",
+  "L028",
+  "L029",
+  "L030",
+  "L031",
+  "L032",
+  "L033",
+  "L034",
+  "L035",
+  "L036",
+  "L037",
+  "L038",
+  "L039",
+  "L040",
+  "L041",
+  "L042",
+  "L043",
+  "L044",
+  "L045",
+  "L046",
+  "L047",
+  "L048",
+  "L049",
+  "L050",
+  "L051",
+  "L052",
+  "L053",
+  "L054",
+  "L055",
+  "L056",
+  "L057",
+  "L058",
+  "L059",
+  "L060",
+  "L061",
+  "L062",
+  "L063",
+  "L064",
+  "L065",
+  "L066",
+  "L067",
+  "L068",
+  "L069",
+  "L070",
+  "L071",
+  "L072",
+  "L073",
+  "L074",
+  "L075",
+  "L076",
+  "L077",
+  "L078",
+  "L079",
+  "L080",
+  "L081",
+  "L082",
+  "L083",
+  "L084",
+  "L085",
+  "L086",
+  "L087",
+  "L088",
+  "L089",
+  "L090",
+  "L091",
+  "L092",
+  "L093",
+  "L094",
+  "L095",
+  "L096",
+  "L097",
+  "L098",
+  "L099",
+  "L100",
+  "L101",
+  "L102",
+  "L103",
+  "L104",
+  "L105",
+  "L106",
+  "L107",
+  "L108",
+  "L109",
+  "L110",
+  "L111",
+  "L112",
+  "L113",
+  "L114",
+  "L115",
+  "L116",
+  "L117",
+  "L118",
+  "L119",
+  "L120",
+  "L121",
+  "L122",
+  "L123",
+  "L124",
+  "L125",
+  "L126",
+  "L127",
+  "L128",
+  "L129",
+  "L130",
+  "L131",
+  "L132",
+  "L133",
+  "L134",
+  "L135",
+  "L136",
+  "L137",
+  "L138",
+  "L139",
+  "L140",
+  "L141"
+ ],
+ "b_complete": 0,
+ "not_b_complete": [
+  "L000"
+ ],
+ "field_classes": [],
+ "patterns_with_R_hits": [
+  "L000"
+ ],
+ "new_hits": [
+  {
+   "name": "L000",
+   "freed": [
+    1,
+    2,
+    12
+   ],
+   "kind": "new",
+   "support": 142,
+   "valid": false,
+   "products_nonzero": 23,
+   "key": "(262659, 274962, 1069200, 1872400, 4293668, 4497428, 4751648, 5800208, 8416386, 8585476, 10756102, 14884868, 16780483, 18875437, 23200812, 25185474, 33688136, 34079256, 34619984, 56754216, 75628864, 84951232, 109201472)"
+  }
+ ],
+ "contradictions": [
+  {
+   "name": "L000",
+   "freed": [
+    0,
+    1,
+    2
+   ],
+   "kind": "S139",
+   "support": 139,
+   "valid": true,
+   "products_nonzero": 23,
+   "key": null
+  },
+  {
+   "name": "L000",
+   "freed": [
+    1,
+    2,
+    12
+   ],
+   "kind": "new",
+   "support": 142,
+   "valid": false,
+   "products_nonzero": 23,
+   "key": "(262659, 274962, 1069200, 1872400, 4293668, 4497428, 4751648, 5800208, 8416386, 8585476, 10756102, 14884868, 16780483, 18875437, 23200812, 25185474, 33688136, 34079256, 34619984, 56754216, 75628864, 84951232, 109201472)"
+  },
+  {
+   "name": "L000",
+   "freed": [
+    1,
+    2,
+    20
+   ],
+   "kind": "R",
+   "support": 138,
+   "valid": false,
+   "products_nonzero": 23,
+   "key": null
+  }
+ ],
+ "freed_sets": 1771,
+ "cpu_h": 0.468,
+ "patterns": [
+  {
+   "name": "L000",
+   "qdir": "t15_L000",
+   "b_complete": false,
+   "statement": null,
+   "params": {
+    "K": 3,
+    "budget": 138,
+    "nshards": 8,
+    "code_sha256": "697c779073dba902c435bca10ff75469b3ab261e7ebed32fe313da8a1434ad68"
+   },
+   "field_class": "n/a (not B-complete)",
+   "covers_char": null,
+   "reps": 1771,
+   "status": {
+    "SOLVED": 21,
+    "UNSAT": 1750
+   },
+   "solved_sets": {
+    "R_only": 16,
+    "new": 1,
+    "open": 4,
+    "capped": 1
+   },
+   "hits_by_kind": {
+    "R": 19,
+    "S139": 1,
+    "new": 1
+   },
+   "new_hits": [
+    {
+     "freed": [
+      1,
+      2,
+      12
+     ],
+     "kind": "new",
+     "support": 142,
+     "valid": false,
+     "products_nonzero": 23,
+     "key": "(262659, 274962, 1069200, 1872400, 4293668, 4497428, 4751648, 5800208, 8416386, 8585476, 10756102, 14884868, 16780483, 18875437, 23200812, 25185474, 33688136, 34079256, 34619984, 56754216, 75628864, 84951232, 109201472)"
+    }
+   ],
+   "contradictions": [
+    {
+     "freed": [
+      0,
+      1,
+      2
+     ],
+     "kind": "S139",
+     "support": 139,
+     "valid": true,
+     "products_nonzero": 23,
+     "key": null
+    },
+    {
+     "freed": [
+      1,
+      2,
+      12
+     ],
+     "kind": "new",
+     "support": 142,
+     "valid": false,
+     "products_nonzero": 23,
+     "key": "(262659, 274962, 1069200, 1872400, 4293668, 4497428, 4751648, 5800208, 8416386, 8585476, 10756102, 14884868, 16780483, 18875437, 23200812, 25185474, 33688136, 34079256, 34619984, 56754216, 75628864, 84951232, 109201472)"
+    },
+    {
+     "freed": [
+      1,
+      2,
+      20
+     ],
+     "kind": "R",
+     "support": 138,
+     "valid": false,
+     "products_nonzero": 23,
+     "key": null
+    }
+   ],
+   "rows_with_cores_without_xcheck_unsat": 0,
+   "cores": 0,
+   "open": [
+    {
+     "freed": [
+      0,
+      1,
+      2
+     ],
+     "status": "SOLVED",
+     "patterns": 1,
+     "verdicts": [
+      "SOLVED"
+     ],
+     "reason": null,
+     "error": null
+    },
+    {
+     "freed": [
+      1,
+      2,
+      4
+     ],
+     "status": "SOLVED",
+     "patterns": 1,
+     "verdicts": [
+      "SOLVED"
+     ],
+     "reason": null,
+     "error": null
+    },
+    {
+     "freed": [
+      1,
+      2,
+      12
+     ],
+     "status": "SOLVED",
+     "patterns": 1,
+     "verdicts": [
+      "SOLVED"
+     ],
+     "reason": null,
+     "error": null
+    },
+    {
+     "freed": [
+      1,
+      2,
+      20
+     ],
+     "status": "SOLVED",
+     "patterns": 1,
+     "verdicts": [
+      "SOLVED"
+     ],
+     "reason": null,
+     "error": null
+    },
+    {
+     "freed": [
+      1,
+      2,
+      5
+     ],
+     "status": "SOLVED",
+     "patterns": 1,
+     "verdicts": [
+      "SOLVED"
+     ],
+     "reason": null,
+     "error": null
+    },
+    {
+     "freed": [
+      1,
+      2,
+      13
+     ],
+     "status": "SOLVED",
+     "patterns": 1,
+     "verdicts": [
+      "SOLVED"
+     ],
+     "reason": null,
+     "error": null
+    },
+    {
+     "freed": [
+      1,
+      2,
+      21
+     ],
+     "status": "SOLVED",
+     "patterns": 1,
+     "verdicts": [
+      "SOLVED"
+     ],
+     "reason": null,
+     "error": null
+    },
+    {
+     "freed": [
+      1,
+      2,
+      6
+     ],
+     "status": "SOLVED",
+     "patterns": 1,
+     "verdicts": [
+      "SOLVED"
+     ],
+     "reason": null,
+     "error": null
+    },
+    {
+     "freed": [
+      1,
+      2,
+      14
+     ],
+     "status": "SOLVED",
+     "patterns": 1,
+     "verdicts": [
+      "SOLVED"
+     ],
+     "reason": null,
+     "error": null
+    },
+    {
+     "freed": [
+      1,
+      2,
+      22
+     ],
+     "status": "SOLVED",
+     "patterns": 1,
+     "verdicts": [
+      "SOLVED"
+     ],
+     "reason": null,
+     "error": null
+    },
+    {
+     "freed": [
+      1,
+      2,
+      7
+     ],
+     "status": "SOLVED",
+     "patterns": 1,
+     "verdicts": [
+      "SOLVED"
+     ],
+     "reason": null,
+     "error": null
+    },
+    {
+     "freed": [
+      1,
+      2,
+      15
+     ],
+     "status": "SOLVED",
+     "patterns": 1,
+     "verdicts": [
+      "SOLVED"
+     ],
+     "reason": null,
+     "error": null
+    },
+    {
+     "freed": [
+      1,
+      2,
+      8
+     ],
+     "status": "SOLVED",
+     "patterns": 1,
+     "verdicts": [
+      "SOLVED"
+     ],
+     "reason": null,
+     "error": null
+    },
+    {
+     "freed": [
+      1,
+      2,
+      16
+     ],
+     "status": "SOLVED",
+     "patterns": 1,
+     "verdicts": [
+      "SOLVED"
+     ],
+     "reason": null,
+     "error": null
+    },
+    {
+     "freed": [
+      1,
+      2,
+      9
+     ],
+     "status": "SOLVED",
+     "patterns": 1,
+     "verdicts": [
+      "SOLVED"
+     ],
+     "reason": null,
+     "error": null
+    },
+    {
+     "freed": [
+      1,
+      2,
+      17
+     ],
+     "status": "SOLVED",
+     "patterns": 1,
+     "verdicts": [
+      "SOLVED"
+     ],
+     "reason": null,
+     "error": null
+    },
+    {
+     "freed": [
+      1,
+      2,
+      10
+     ],
+     "status": "SOLVED",
+     "patterns": 1,
+     "verdicts": [
+      "SOLVED"
+     ],
+     "reason": null,
+     "error": null
+    },
+    {
+     "freed": [
+      1,
+      2,
+      18
+     ],
+     "status": "SOLVED",
+     "patterns": 1,
+     "verdicts": [
+      "SOLVED"
+     ],
+     "reason": null,
+     "error": null
+    },
+    {
+     "freed": [
+      1,
+      2,
+      3
+     ],
+     "status": "SOLVED",
+     "patterns": 1,
+     "verdicts": [
+      "SOLVED"
+     ],
+     "reason": null,
+     "error": null
+    },
+    {
+     "freed": [
+      1,
+      2,
+      11
+     ],
+     "status": "SOLVED",
+     "patterns": 1,
+     "verdicts": [
+      "SOLVED"
+     ],
+     "reason": null,
+     "error": null
+    },
+    {
+     "freed": [
+      1,
+      2,
+      19
+     ],
+     "status": "SOLVED",
+     "patterns": 1,
+     "verdicts": [
+      "SOLVED"
+     ],
+     "reason": null,
+     "error": null
+    }
+   ],
+   "cpu_h": 0.468,
+   "hit_files": [
+    "HIT_0_1_2.json",
+    "HIT_1_2_10.json",
+    "HIT_1_2_11.json",
+    "HIT_1_2_12.json",
+    "HIT_1_2_13.json",
+    "HIT_1_2_14.json",
+    "HIT_1_2_15.json",
+    "HIT_1_2_16.json",
+    "HIT_1_2_17.json",
+    "HIT_1_2_18.json",
+    "HIT_1_2_19.json",
+    "HIT_1_2_20.json",
+    "HIT_1_2_21.json",
+    "HIT_1_2_22.json",
+    "HIT_1_2_3.json",
+    "HIT_1_2_4.json",
+    "HIT_1_2_5.json",
+    "HIT_1_2_6.json",
+    "HIT_1_2_7.json",
+    "HIT_1_2_8.json",
+    "HIT_1_2_9.json",
+    "HIT_synthetic_invalid.json"
+   ]
+  }
+ ]
+}

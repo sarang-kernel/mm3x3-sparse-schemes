@@ -1,0 +1,169 @@
+{
+ "id": "G01",
+ "job": "16b8d958-fefc-4615-9a7b-a37d7415c922",
+ "metrics": {
+  "walk_steps": 55739678720000,
+  "busy_s": 20654.4,
+  "wall_s": 42619.8,
+  "scramble_busy_s": 0.0,
+  "walk_steps_per_busy_s": 2698686246,
+  "steps_per_walk": 212630000,
+  "acceptance": 0.0419,
+  "no_partner": 0.724,
+  "rejected": 0.2341,
+  "plus_per_flip_try": 1.862142272290353e-07,
+  "vanish": 6257189,
+  "merge": 3888591,
+  "rank_share": {
+   "23": 0.1177,
+   "24": 0.8823
+  },
+  "best_support_hist": {
+   "139": 46084,
+   "140": 466,
+   "141": 4202,
+   "142": 27172,
+   "143": 4200,
+   "144": 20449,
+   "145": 7394,
+   "146": 9389,
+   "147": 18811,
+   "148": 14004,
+   "149": 25704,
+   "150": 17566,
+   "151": 1601,
+   "152": 6509,
+   "153": 21189,
+   "154": 2159,
+   "155": 2040,
+   "156": 375,
+   "157": 320,
+   "158": 437,
+   "159": 333,
+   "160": 136,
+   "161": 20,
+   "162": 34,
+   "163": 17,
+   "164": 6,
+   "165": 8,
+   "183": 10153,
+   "186": 10070
+  },
+  "min_best_support": 139,
+  "min_rank_now": 23,
+  "min_recorded_rank": null,
+  "records_total": 0,
+  "records_distinct": 0,
+  "records_by_rank_support": [],
+  "records_dropped_buffer": 0,
+  "scramble_min_best_support": null,
+  "verify": {
+   "sample": 4096,
+   "current_valid": 4096,
+   "current_support_consistent": 4096,
+   "best_written": 200,
+   "best_valid": 200,
+   "records": 0,
+   "records_valid": 0
+  },
+  "exact_checks_passed": true,
+  "args": {
+   "starts": "starts_strict.npz",
+   "p": 3,
+   "nwalk": 262144,
+   "steps": 2000,
+   "minutes": 710.0,
+   "tgt": 23,
+   "rank_cap": 24,
+   "cap": 155,
+   "cap_plus": 160,
+   "pplus": 0.002,
+   "tmin": 0.3,
+   "tmax": 2.0,
+   "rec_thr": 138,
+   "rec_gap": 500,
+   "rec_cap": 200000,
+   "seed": 101,
+   "scramble": 0,
+   "scramble_t": 50.0,
+   "scramble_cap": 160,
+   "out": "G01",
+   "nbest": 200,
+   "nverify": 4096
+  }
+ },
+ "census": {
+  "max_support": 139,
+  "current": {
+   "states": 0,
+   "support_mismatch": 0,
+   "distinct_raw": 0,
+   "by_support": {}
+  },
+  "best": {
+   "states": 46084,
+   "support_mismatch": 0,
+   "distinct_raw": 599,
+   "by_support": {
+    "139": {
+     "K139": 46084
+    }
+   }
+  },
+  "off_known_raw": {},
+  "off_known_canonical": {},
+  "best_by_category": {
+   "seed139": {
+    "walks": 40209,
+    "hist": {
+     "139": 39525,
+     "140": 361,
+     "141": 68,
+     "142": 9,
+     "143": 6,
+     "144": 1
+    },
+    "distinct_starts_reaching_139": 4
+   },
+   "named": {
+    "walks": 90288,
+    "hist": {
+     "139": 363,
+     "140": 8,
+     "141": 113,
+     "142": 19371,
+     "143": 43,
+     "144": 50,
+     "145": 78,
+     "146": 1,
+     "147": 9520,
+     "148": 87,
+     "149": 202,
+     "150": 9675
+    },
+    "distinct_starts_reaching_139": 2
+   },
+   "hks": {
+    "walks": 131647,
+    "hist": {
+     "139": 6196,
+     "140": 97,
+     "141": 4021,
+     "142": 7792,
+     "143": 4151,
+     "144": 20398,
+     "145": 7316,
+     "146": 9388,
+     "147": 9291,
+     "148": 13917,
+     "149": 25502,
+     "150": 7891
+    },
+    "distinct_starts_reaching_139": 3402
+   }
+  },
+  "off_known_states_written": null,
+  "off_known_states_dropped_cap": null
+ },
+ "outcome_draft": "best_support_139"
+}

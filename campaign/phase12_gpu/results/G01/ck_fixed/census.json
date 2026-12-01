@@ -1,0 +1,72 @@
+{
+ "source": "/ephemeral/sarang/scratch/<toolhome>/jobs/16b8d958-fefc-4615-9a7b-a37d7415c922/G01/ckpt.npz",
+ "tgt": 23,
+ "max_support": 139,
+ "walks": 262144,
+ "current": {
+  "states": 0,
+  "support_mismatch": 0,
+  "distinct_raw": 0,
+  "by_support": {}
+ },
+ "best": {
+  "states": 46084,
+  "support_mismatch": 0,
+  "distinct_raw": 599,
+  "by_support": {
+   "139": {
+    "K139": 46084
+   }
+  }
+ },
+ "best_by_category": {
+  "seed139": {
+   "walks": 40209,
+   "hist": {
+    "139": 39525,
+    "140": 361,
+    "141": 68,
+    "142": 9,
+    "143": 6,
+    "144": 1
+   },
+   "distinct_starts_reaching_139": 4
+  },
+  "named": {
+   "walks": 90288,
+   "hist": {
+    "139": 363,
+    "140": 8,
+    "141": 113,
+    "142": 19371,
+    "143": 43,
+    "144": 50,
+    "145": 78,
+    "146": 1,
+    "147": 9520,
+    "148": 87,
+    "149": 202,
+    "150": 9675
+   },
+   "distinct_starts_reaching_139": 2
+  },
+  "hks": {
+   "walks": 131647,
+   "hist": {
+    "139": 6196,
+    "140": 97,
+    "141": 4021,
+    "142": 7792,
+    "143": 4151,
+    "144": 20398,
+    "145": 7316,
+    "146": 9388,
+    "147": 9291,
+    "148": 13917,
+    "149": 25502,
+    "150": 7891
+   },
+   "distinct_starts_reaching_139": 3402
+  }
+ }
+}

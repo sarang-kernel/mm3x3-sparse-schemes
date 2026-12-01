@@ -1,0 +1,308 @@
+{
+ "qdir": "E17_V1",
+ "params": {
+  "K": 6,
+  "budget": 137,
+  "cap": 5000,
+  "code_sha256": "d173a4bfecc0c979b0daa14d4ba88688a29287302f386388e70fc6c1c9106ea6",
+  "nshards": 11,
+  "order_seed": 173,
+  "order_sha256": "3396844b8354c072cecf0ce0e257cbea123eea574d472b6dce3e7adaf2735d4c",
+  "reps": 11,
+  "scheme": "R",
+  "sets_file": "E17_V1.json",
+  "sets_sha256": "cca21f5d0d1293d81b5e4dbe35bc4bb06edd42849e918e25beece0c236cdb9ce"
+ },
+ "headers_consistent": true,
+ "statement": {
+  "field_class": "n/a (question not complete)",
+  "covers_char": null
+ },
+ "shards_with_header": [
+  0,
+  1,
+  2,
+  3,
+  4,
+  5,
+  6,
+  7,
+  8,
+  9,
+  10
+ ],
+ "skipped_lines": 0,
+ "all": {
+  "processed": 11,
+  "decided": 4,
+  "status": {
+   "ALL_REFUTED": 4,
+   "UNDECIDED": 7
+  },
+  "pattern_verdicts": {
+   "infeasible_all_fields": 11
+  },
+  "field_class_of_refuted_sets": "every field",
+  "covers_char_of_refuted_sets": {
+   "3": true,
+   "5": true,
+   "7": true
+  },
+  "open": [
+   {
+    "freed": [
+     6,
+     8,
+     16,
+     18,
+     20,
+     22
+    ],
+    "status": "UNDECIDED",
+    "patterns": null,
+    "verdicts": [],
+    "reason": "second_solver_timeout",
+    "error": null
+   },
+   {
+    "freed": [
+     3,
+     8,
+     9,
+     18,
+     19,
+     20
+    ],
+    "status": "UNDECIDED",
+    "patterns": null,
+    "verdicts": [],
+    "reason": "second_solver_timeout",
+    "error": null
+   },
+   {
+    "freed": [
+     3,
+     5,
+     8,
+     9,
+     14,
+     16
+    ],
+    "status": "UNDECIDED",
+    "patterns": null,
+    "verdicts": [],
+    "reason": "second_solver_timeout",
+    "error": null
+   },
+   {
+    "freed": [
+     3,
+     8,
+     16,
+     17,
+     18,
+     22
+    ],
+    "status": "UNDECIDED",
+    "patterns": null,
+    "verdicts": [],
+    "reason": "second_solver_timeout",
+    "error": null
+   },
+   {
+    "freed": [
+     8,
+     9,
+     14,
+     16,
+     20,
+     22
+    ],
+    "status": "UNDECIDED",
+    "patterns": null,
+    "verdicts": [],
+    "reason": "second_solver_timeout",
+    "error": null
+   },
+   {
+    "freed": [
+     3,
+     9,
+     14,
+     16,
+     18,
+     20
+    ],
+    "status": "UNDECIDED",
+    "patterns": null,
+    "verdicts": [],
+    "reason": "second_solver_timeout",
+    "error": null
+   },
+   {
+    "freed": [
+     3,
+     8,
+     16,
+     18,
+     19,
+     22
+    ],
+    "status": "UNDECIDED",
+    "patterns": null,
+    "verdicts": [],
+    "reason": "second_solver_timeout",
+    "error": null
+   }
+  ]
+ },
+ "prefix_is_seeded_sample": true,
+ "prefix": {
+  "processed": 11,
+  "decided": 4,
+  "status": {
+   "ALL_REFUTED": 4,
+   "UNDECIDED": 7
+  },
+  "pattern_verdicts": {
+   "infeasible_all_fields": 11
+  },
+  "field_class_of_refuted_sets": "every field",
+  "covers_char_of_refuted_sets": {
+   "3": true,
+   "5": true,
+   "7": true
+  },
+  "open": [
+   {
+    "freed": [
+     6,
+     8,
+     16,
+     18,
+     20,
+     22
+    ],
+    "status": "UNDECIDED",
+    "patterns": null,
+    "verdicts": [],
+    "reason": "second_solver_timeout",
+    "error": null
+   },
+   {
+    "freed": [
+     3,
+     8,
+     9,
+     18,
+     19,
+     20
+    ],
+    "status": "UNDECIDED",
+    "patterns": null,
+    "verdicts": [],
+    "reason": "second_solver_timeout",
+    "error": null
+   },
+   {
+    "freed": [
+     3,
+     5,
+     8,
+     9,
+     14,
+     16
+    ],
+    "status": "UNDECIDED",
+    "patterns": null,
+    "verdicts": [],
+    "reason": "second_solver_timeout",
+    "error": null
+   },
+   {
+    "freed": [
+     3,
+     8,
+     16,
+     17,
+     18,
+     22
+    ],
+    "status": "UNDECIDED",
+    "patterns": null,
+    "verdicts": [],
+    "reason": "second_solver_timeout",
+    "error": null
+   },
+   {
+    "freed": [
+     8,
+     9,
+     14,
+     16,
+     20,
+     22
+    ],
+    "status": "UNDECIDED",
+    "patterns": null,
+    "verdicts": [],
+    "reason": "second_solver_timeout",
+    "error": null
+   },
+   {
+    "freed": [
+     3,
+     9,
+     14,
+     16,
+     18,
+     20
+    ],
+    "status": "UNDECIDED",
+    "patterns": null,
+    "verdicts": [],
+    "reason": "second_solver_timeout",
+    "error": null
+   },
+   {
+    "freed": [
+     3,
+     8,
+     16,
+     18,
+     19,
+     22
+    ],
+    "status": "UNDECIDED",
+    "patterns": null,
+    "verdicts": [],
+    "reason": "second_solver_timeout",
+    "error": null
+   }
+  ]
+ },
+ "beyond_prefix": {
+  "processed": 0,
+  "decided": 0,
+  "status": {},
+  "pattern_verdicts": {},
+  "field_class_of_refuted_sets": "every field",
+  "covers_char_of_refuted_sets": {
+   "3": true,
+   "5": true,
+   "7": true
+  },
+  "open": []
+ },
+ "sample_prefix_m": 11,
+ "complete": false,
+ "missing_count": 0,
+ "missing_rep_index": [],
+ "conflicting_duplicates": [],
+ "hits": [],
+ "hit_files": [],
+ "cpu_h_rows": 137.724,
+ "cpu_h_shards": 137.724,
+ "wall_h_summed": 138.119,
+ "xchecks": {}
+}

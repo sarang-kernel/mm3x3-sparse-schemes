@@ -1,0 +1,64 @@
+driver sha256 ba5c7b15a3e910ff080adcaa080388aaeed3843c4d525413e568f0406b481c61
+PASS D1 driver end, exit 0
+PASS D1 questions: V2 first, then V1 and the blocks
+PASS D1 W, pattern cap, seeds and caps: V2 10/172/2100, V1 11/173/400, T 53/174/2099, S35 5/183/2098
+PASS D1 regression check at the first start, before E17_V2
+PASS D1 gates: v2 before the blocks; one V1 evaluation (in the background) and a V1 check of the rows so far before each run block
+PASS D1 pilot comparison after E17_T's cleanq and before its report
+PASS D1 projection with the cap less V1's and the block's W
+PASS D1 started17 written, DONE files
+PASS D1 INTERRUPTED CPU logged after each pass
+PASS D19 restart after the end runs nothing again
+PASS D2 V2 disagreement halts before V1 and C17
+PASS D3 V2 with too few decided sets halts
+PASS D4 a hit in V2 alerts and halts
+PASS D5 S37 (not committed) that does not fit is skipped
+PASS D5b a committed block that does not fit halts with exit 6 and an alert
+PASS D5c a registered cap amendment sets the gate's cap; its content and digest are logged
+PASS D5d a malformed, lowered or too high amendment ('3000') halts at the start
+PASS D5d a malformed, lowered or too high amendment ('2000 ledger=P17.cap1') halts at the start
+PASS D5d a malformed, lowered or too high amendment ('5000 ledger=P17.cap1') halts at the start
+PASS D5d a malformed, lowered or too high amendment ('3000 ledger=P17 cap1') halts at the start
+PASS D24 a block whose stratum cannot complete: committed (S36) runs, not committed (S37) is skipped
+PASS D6 E17_ folders before the first start halt
+PASS D7 a copy differing from the pinned instrument halts
+PASS D8 Phase 16 not ended with driver end halts
+PASS D11 a file differing from pinned17.sha256 halts
+PASS D25 Phase 16's started16 not verifying halts
+PASS D15 a failed set build halts
+PASS D20 a regression check that is not equal halts before any question
+PASS D16 waits while Phase 14's driver runs, then runs
+PASS D17 stale controls halt
+PASS D10 restart with a changed set file halts
+PASS D21 a Phase 16 shard file changed since the first start halts
+PASS D9 SOLVED rows or HIT files alert and the driver goes on
+PASS D12 a pilot disagreement halts after E17_T, before its report
+PASS D13 a header mismatch halts
+PASS D14 E17_T at the CPU cap with unrun sets goes on
+PASS D14b missing sets without the cap halt
+PASS D18 an error of the report halts
+PASS D18b a report finding changed Phase 16 shards or limits halts
+PASS D22 a failed V1 evaluation in the background stops the running block, reports and halts
+PASS D22b a hit in V1 alerts, stops the running block and halts
+PASS D23 an operational error of the background V1 run: RUN_ERROR only, the blocks go on, V1 resumed in the foreground (an ordinary halt there)
+PASS D23b after an operational V1 error the restart keeps RUN_ERROR as a record and resumes V1 in the background
+PASS D23c after an operational V1 error the foreground resume after the blocks succeeds and the driver ends
+PASS D35 a second-solver disagreement in V1 is a validation failure: FAILED, the running block stopped, a report, a halt
+PASS D36 a second-solver disagreement in a C17 block halts after a report, also at a restart
+PASS D34 an evaluation error of V1 (exit 9) is operational: no FAILED, the blocks go on, an ordinary halt at the end
+PASS D33 a block restarted after V1 ended keeps the W of its shard headers (53)
+PASS D26 a disagreement among V1's rows so far halts before the next block, stops V1, reports
+PASS D26b a hit among V1's rows so far alerts and halts
+PASS D26c the watcher's V1 check during a pass stops the running block
+PASS D27 exit 6 while V1 runs; the restart with an amendment adopts V1 (one V1 run) and ends
+PASS D28 a halt leaves V1 running; the restart adopts it and ends
+PASS D31 no V1 set: no V1 run, T with W 64, driver end
+PASS D32 W is 53 while V1 runs and 64 after it
+PASS D29 a V1 run that died without DONE is started again at the restart
+the four sed edits:
+> P13RUN=/tmp/t17_dry.pnmv6D/d1/p13run
+> POLL=1
+> runs() { [ -f "$HERE/stub_running_$1" ]; }
+> workers() { echo 0; }
+> workers_orig() {  # shard processes of this user: command line with 'r14x.py run ' or 'r14c.py run ', parent not itself such a process
+DRY17_OK

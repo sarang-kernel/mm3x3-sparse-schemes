@@ -1,0 +1,124 @@
+0047d94198a567ea54cb79d3459f7367cf260d8dba050448ce86c8a0d8cedc9b  PREREG_phase12.md
+db4b1cf13a56e771aff3059217d3f2d8a2350854ea91f16d773a5ad6544efa43  g03_cmd.sh
+a4371a0cd0975d2afff5b7415b235daac3a60359db9337d5edcf84f08229f3f3  flipgpu.py
+ffeed43393a34efc25ad8a48eefbfc10fdfd8f8d9eff01c3cb1eecffa16646b1  flipgpu_kernel.cu
+45158c1f46f9333d21d6603d11bead53bdf74c7c2d3b1cbddf6258c56edfb0ec  starts_R.npz
+cb13dcecf0acf6162887979e9155b83fb74e508ff4ec3db4e3098aaa46256451  starts_school.npz
+9218e3d7402e6fe7af0adaafe8a4c6df3d214adb0e2ad3304707b6b85a4efc9d  sweep_m6.py
+ca1596f2e5b3a8b6fc939c8035ae2bf766f1931864a0c7b9adaba2457d3fd0e6  m6worker.py
+94245d332a72ce1702b32be9b6e44f10fcc4c306da5bffb6c84a318838fa90ac  m6common.py
+08f9c635dc39f6f6cfa1ac5eff440f02030f16f7009f7cc6fce576b087fe04ab  gf3lns_span.py
+d62fee20581e17a524821923444969c915c167a674447651ce0b47fbf110d556  lns.py
+52bc90fe6e4ed151f8ad8de5106b886f0fb329e715f2537489745610b87b5f7e  ours138_mod3.txt
+11f754a05ee71345c2b35c4e0146bb196f291bc7594bba40658261706aa91d0f  pi.txt
+c086af305abfe48fd9446a6d014f25b69ee18ffdda7d03801fa2cb51eb95b916  m6_reps_unsettled.json
+5595741962d24589cfcfcd6e177a694a7eb080ae33b5916f1f1e3bad611a6b3d  m6_stratum2_order.json
+e10ee05dc524500eea49705442b1005e2b07c73153a3b07bb5044eed9b53c7f8  ckpt_census.py
+52b46d1bb1b6eb339317d667da1eaea11fa8fb7c086bda918816ee3a2eacd5f2  rec_census.py
+22cfb77f6cd8d4528c82a04fdf74467c037a59a22b4ab0d43c95e04ebc52444c  hitcheck.py
+b7b9bbd62061530def843d17785658cabf441a1a0a143ae8dc708c2bd3565623  canon_maps.npy
+fc844694c99629a7f5057ac822741f13c8df983c64b5657178262ae4039b029b  R_key.json
+b43097dcadc2f63ff4e8e1b5beaead1a43a6067c9be89f59092e3a34571b4a1d  known_keys.json
+07fefa3c62b19d0ca2ce73b7670157bb0c17365d852b2a42730c62a02db28bcb  starts_strict.npz
+542e28ba70971e272c9b8f6c1dc30f2cbb41b64fbf6f527af84d1274e19162a8  G01_ckpt.npz
+8a55307b06d2464e5eacdda0c69cf11dc124baf97003d84407ecc5b30f8ffd93  G02_ckpt.npz
+542e28ba70971e272c9b8f6c1dc30f2cbb41b64fbf6f527af84d1274e19162a8  /ephemeral/sarang/scratch/mm3x3_w3/G01_ckpt.npz
+8a55307b06d2464e5eacdda0c69cf11dc124baf97003d84407ecc5b30f8ffd93  /ephemeral/sarang/scratch/mm3x3_w3/G02_ckpt.npz
+GPU 7 GPU_DUTY 0.9
+0, 75363 MiB, 5719 MiB, 100 %
+1, 75363 MiB, 5719 MiB, 100 %
+2, 75363 MiB, 5719 MiB, 100 %
+3, 75363 MiB, 5719 MiB, 100 %
+4, 19265 MiB, 61817 MiB, 70 %
+5, 19303 MiB, 61779 MiB, 71 %
+6, 19405 MiB, 61677 MiB, 68 %
+7, 0 MiB, 81081 MiB, 0 %
+{"walk_steps": 480509952000, "busy_s": 158.1, "walk_steps_per_busy_s": 3038324659, "min_best_support": 139, "min_rank_now": 23, "min_recorded_rank": 23, "records_dropped_buffer": 0, "records_dropped_low_rank": 0, "scramble_min_best_support": null, "verify": {"sample": 4096, "current_valid": 4096, "current_support_consistent": 4096, "best_written": 200, "best_valid": 200, "records": 22240, "records_valid": 22240}}
+CONTROL_OK 139 {"sample": 4096, "current_valid": 4096, "current_support_consistent": 4096, "best_written": 200, "best_valid": 200, "records": 22240, "records_valid": 22240}
+{"walk_steps": 36864000, "busy_s": 0.1, "walk_steps_per_busy_s": 419467950, "min_best_support": null, "min_rank_now": 26, "min_recorded_rank": null, "records_dropped_buffer": 0, "records_dropped_low_rank": 0, "scramble_min_best_support": null, "verify": {"sample": 4096, "current_valid": 4096, "current_support_consistent": 4096, "best_written": 0, "best_valid": 0, "records": 0, "records_valid": 0}}
+MAXSTEPS_OK 9000 True 0.6 {"sample": 4096, "current_valid": 4096, "current_support_consistent": 4096, "best_written": 0, "best_valid": 0, "records": 0, "records_valid": 0}
+G03 attempts: 34; with summary.json: 34
+== units
+u0 cap 150 pplus 0.002 rec 138 gpu 7 rc=0
+u1 cap 160 pplus 0.002 rec 137 gpu 7 rc=0
+u2 cap 170 pplus 0.002 rec 137 gpu 7 rc=0
+u3 cap 150 pplus 0.0005 rec 137 gpu 7 rc=0
+u4 cap 160 pplus 0.0005 rec 138 gpu 7 rc=0
+u5 cap 170 pplus 0.0005 rec 137 gpu 7 rc=0
+u6 cap 150 pplus 0.0001 rec 137 gpu 7 rc=0
+u7 cap 160 pplus 0.0001 rec 137 gpu 7 rc=0
+u8 cap 170 pplus 0.0001 rec 138 gpu 7 rc=0
+u9 cap 150 pplus 0.002 rec 137 gpu 7 rc=0
+u10 cap 160 pplus 0.002 rec 137 gpu 7 rc=0
+u11 cap 170 pplus 0.002 rec 137 gpu 7 rc=0
+u12 cap 150 pplus 0.0005 rec 137 gpu 6 rc=0
+u13 cap 160 pplus 0.0005 rec 137 gpu 6 rc=0
+u14 cap 170 pplus 0.0005 rec 137 gpu 6 rc=0
+u15 cap 150 pplus 0.0001 rec 137 gpu 7 rc=0
+u16 cap 160 pplus 0.0001 rec 137 gpu 7 rc=0
+u17 cap 170 pplus 0.0001 rec 137 gpu 7 rc=0
+u18 cap 150 pplus 0.002 rec 137 gpu 7 rc=0
+u19 cap 160 pplus 0.002 rec 137 gpu 7 rc=0
+u20 cap 170 pplus 0.002 rec 137 gpu 7 rc=0
+u21 cap 150 pplus 0.0005 rec 137 gpu 7 rc=0
+u22 cap 160 pplus 0.0005 rec 137 gpu 7 rc=0
+u23 cap 170 pplus 0.0005 rec 137 gpu 7 rc=0
+u24 cap 150 pplus 0.0001 rec 137 gpu 7 rc=0
+u25 cap 160 pplus 0.0001 rec 137 gpu 7 rc=0
+u26 cap 170 pplus 0.0001 rec 137 gpu 7 rc=0
+u27 cap 150 pplus 0.002 rec 137 gpu 7 rc=0
+u28 cap 160 pplus 0.002 rec 137 gpu 7 rc=0
+u29 cap 170 pplus 0.002 rec 137 gpu 7 rc=0
+u30 cap 150 pplus 0.0005 rec 137 gpu 7 rc=0
+u31 cap 160 pplus 0.0005 rec 137 gpu 7 rc=0
+u32 cap 170 pplus 0.0005 rec 137 gpu 7 rc=0
+u33 cap 150 pplus 0.0001 rec 137 gpu 7 rc=0
+G03 attempts: 34; with summary.json: 34
+== census per unit (mismatch current, best; off-known patterns; V rows written, 139 rows dropped; best by support)
+G03/u00/ck 0 0 36 4 0 {"138": {"R138": 260637}, "139": {"other": 370}, "140": {"other": 169}, "141": {"other": 314}}
+G03/u01/ck 0 0 36 4 0 {"138": {"R138": 260494}, "139": {"other": 388}, "140": {"other": 144}, "141": {"other": 331}}
+G03/u02/ck 0 0 35 4 0 {"138": {"R138": 260517}, "139": {"other": 377}, "140": {"other": 182}, "141": {"other": 322}}
+G03/u03/ck 0 0 33 4 0 {"138": {"R138": 261762}, "139": {"other": 104}, "140": {"other": 37}, "141": {"other": 82}}
+G03/u04/ck 0 0 37 4 0 {"138": {"R138": 261698}, "139": {"other": 90}, "140": {"other": 52}, "141": {"other": 98}}
+G03/u05/ck 0 0 34 4 0 {"138": {"R138": 261714}, "139": {"other": 105}, "140": {"other": 33}, "141": {"other": 93}}
+G03/u06/ck 0 0 30 4 0 {"138": {"R138": 262070}, "139": {"other": 15}, "140": {"other": 10}, "141": {"other": 12}}
+G03/u07/ck 0 0 30 4 0 {"138": {"R138": 262052}, "139": {"other": 22}, "140": {"other": 13}, "141": {"other": 16}}
+G03/u08/ck 0 0 34 4 0 {"138": {"R138": 262052}, "139": {"other": 15}, "140": {"other": 7}, "141": {"other": 20}}
+G03/u09/ck 0 0 35 4 0 {"138": {"R138": 260649}, "139": {"other": 384}, "140": {"other": 160}, "141": {"other": 335}}
+G03/u10/ck 0 0 36 4 0 {"138": {"R138": 260509}, "139": {"other": 381}, "140": {"other": 175}, "141": {"other": 314}}
+G03/u11/ck 0 0 35 4 0 {"138": {"R138": 260438}, "139": {"other": 401}, "140": {"other": 165}, "141": {"other": 334}}
+G03/u12/ck 0 0 32 4 0 {"138": {"R138": 261787}, "139": {"other": 92}, "140": {"other": 41}, "141": {"other": 76}}
+G03/u13/ck 0 0 34 4 0 {"138": {"R138": 261751}, "139": {"other": 105}, "140": {"other": 47}, "141": {"other": 82}}
+G03/u14/ck 0 0 36 4 0 {"138": {"R138": 261726}, "139": {"other": 93}, "140": {"other": 46}, "141": {"other": 91}}
+G03/u15/ck 0 0 29 4 0 {"138": {"R138": 262062}, "139": {"other": 16}, "140": {"other": 7}, "141": {"other": 25}}
+G03/u16/ck 0 0 31 4 0 {"138": {"R138": 262063}, "139": {"other": 18}, "140": {"other": 12}, "141": {"other": 17}}
+G03/u17/ck 0 0 31 4 0 {"138": {"R138": 262055}, "139": {"other": 18}, "140": {"other": 7}, "141": {"other": 13}}
+G03/u18/ck 0 0 34 4 0 {"138": {"R138": 260732}, "139": {"other": 355}, "140": {"other": 144}, "141": {"other": 332}}
+G03/u19/ck 0 0 36 4 0 {"138": {"R138": 260604}, "139": {"other": 365}, "140": {"other": 146}, "141": {"other": 314}}
+G03/u20/ck 0 0 35 4 0 {"138": {"R138": 260580}, "139": {"other": 375}, "140": {"other": 138}, "141": {"other": 347}}
+G03/u21/ck 0 0 30 4 0 {"138": {"R138": 261781}, "139": {"other": 85}, "140": {"other": 36}, "141": {"other": 91}}
+G03/u22/ck 0 0 35 4 0 {"138": {"R138": 261677}, "139": {"other": 137}, "140": {"other": 47}, "141": {"other": 79}}
+G03/u23/ck 0 0 32 4 0 {"138": {"R138": 261731}, "139": {"other": 81}, "140": {"other": 45}, "141": {"other": 83}}
+G03/u24/ck 0 0 29 5 0 {"138": {"R138": 262070}, "139": {"other": 11}, "140": {"other": 10}, "141": {"other": 17}}
+G03/u25/ck 0 0 31 4 0 {"138": {"R138": 262055}, "139": {"other": 22}, "140": {"other": 11}, "141": {"other": 14}}
+G03/u26/ck 0 0 32 6 0 {"138": {"R138": 262070}, "139": {"other": 18}, "140": {"other": 8}, "141": {"other": 18}}
+G03/u27/ck 0 0 33 4 0 {"138": {"R138": 260738}, "139": {"other": 363}, "140": {"other": 120}, "141": {"other": 309}}
+G03/u28/ck 0 0 35 4 0 {"138": {"R138": 260594}, "139": {"other": 368}, "140": {"other": 166}, "141": {"other": 306}}
+G03/u29/ck 0 0 35 4 0 {"138": {"R138": 260605}, "139": {"other": 360}, "140": {"other": 138}, "141": {"other": 338}}
+G03/u30/ck 0 0 32 4 0 {"138": {"R138": 261765}, "139": {"other": 88}, "140": {"other": 48}, "141": {"other": 79}}
+G03/u31/ck 0 0 32 4 0 {"138": {"R138": 261751}, "139": {"other": 93}, "140": {"other": 38}, "141": {"other": 80}}
+G03/u32/ck 0 0 32 4 0 {"138": {"R138": 261739}, "139": {"other": 98}, "140": {"other": 42}, "141": {"other": 81}}
+G03/u33/ck 0 0 30 4 0 {"138": {"R138": 262061}, "139": {"other": 17}, "140": {"other": 11}, "141": {"other": 23}}
+== 138 records census (u00, u04, u08)
+G03/u00/rc {'records': 70999, 'distinct_raw_patterns': 3, 'records_on_R_pattern': 70999, 'raw_patterns_off_R': 0, 'canonical_off_R': 0}
+G03/u04/rc {'records': 57039, 'distinct_raw_patterns': 3, 'records_on_R_pattern': 57039, 'raw_patterns_off_R': 0, 'canonical_off_R': 0}
+G03/u08/rc {'records': 76524, 'distinct_raw_patterns': 3, 'records_on_R_pattern': 76524, 'raw_patterns_off_R': 0, 'canonical_off_R': 0}
+== G01 and G02 recensus (<= 141): mismatch, off-known patterns, best_by_category hist
+G01_ck141 0 0 624 0 {"seed139": {"139": 39525, "140": 361, "141": 68, "142": 9, "143": 6, "144": 1}, "named": {"139": 363, "140": 8, "141": 113, "142": 19371, "143": 43, "144": 50, "145": 78, "146": 1, "147": 9520, "148": 87, "149": 202, "150": 9675}, "immobile": {"183": 10153, "186": 10070}, "hks": {"139": 6196, "140": 97, "141": 4021, "142": 7792, "143": 4151, "144": 20398, "145": 7316, "146": 9388, "147": 9291, "148": 13917, "149": 25502, "150": 7891}}
+G02_ck141 0 0 1678 0 {"seed139": {"139": 40232, "140": 158, "141": 32, "142": 4, "143": 2, "144": 1}, "named": {"138": 1, "139": 2298, "140": 32, "141": 1110, "142": 18320, "143": 352, "144": 542, "145": 1059, "146": 63, "147": 7818, "148": 104, "149": 1624}, "immobile": {"183": 10058, "186": 10073}, "hks": {"139": 16555, "140": 236, "141": 8063, "142": 9738, "143": 5568, "144": 19823, "145": 8955, "146": 7912, "147": 7538, "148": 10437, "149": 22196, "150": 4890}}
+== m6
+{"stratum": 2, "size": 7219, "done": 4990, "queue": 2229}
+{"finished": "queue/stop", "remaining": 0}
+7219 m6_results_stratum2.jsonl
+-rw-rw-r-- 1 nvidia nvidia 51402704 Nov 15 17:22 G01_ckpt.npz
+-rw-rw-r-- 1 nvidia nvidia 54094333 Nov 15 17:22 G02_ckpt.npz

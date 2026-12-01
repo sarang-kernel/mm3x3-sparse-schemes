@@ -1,0 +1,17 @@
+3f20372fb4e8a6f91648210d6ba30bef6c639405e605691ca3271428a94fa190 test_harvest_q5.py
+7892e70ff524d9732d3626d7bb228be2a98e23b3fdf06d335f23127916b0fb7d harvest_long.py
+CASE job 4 harvest exit: PASS 0
+CASE job 4 harvest.json differs only by new keys: PASS top ['events_total_full_length', 'short_units', 'units'] unit keys ['full_length', 'try_config', 'walk_steps']
+CASE job 4 no alarm, all full length: PASS 
+CASE job 4 fragment equal except files and the note added by hand: PASS ['files', 'notes']
+CASE Q5 synthetic, mutation None: PASS exit 0 alarms/short/hits ([], [], [])
+CASE Q5 synthetic, mutation T: PASS exit 0 alarms/short/hits ([101], [], [])
+CASE Q5 synthetic, mutation noT: PASS exit 0 alarms/short/hits ([102], [], [])
+CASE Q5 synthetic, mutation pplus: PASS exit 0 alarms/short/hits ([103], [], [])
+CASE Q5 synthetic, mutation seed: PASS exit 0 alarms/short/hits ([105], [], [])
+CASE Q5 synthetic, mutation short: PASS exit 0 alarms/short/hits ([], [107], [])
+CASE Q5 synthetic, mutation hit: PASS exit 0 alarms/short/hits ([], [], [104])
+CASE refused run id P13Q5_u10-18_20261121T0300Z: PASS 
+CASE refused run id B2L_u100-108_20261121T0300Z: PASS 
+CASE refused run id P13Q5_u100-108_20261121T03Z: PASS 
+ALL PASS

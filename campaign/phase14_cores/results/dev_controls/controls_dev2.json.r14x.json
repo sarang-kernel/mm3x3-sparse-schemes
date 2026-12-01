@@ -1,0 +1,185 @@
+{
+ "c1_verify": {
+  "rank": 23,
+  "support": 138,
+  "identities": true,
+  "products": true
+ },
+ "c1_classify": {
+  "file": "hit_scheme.json",
+  "valid": true,
+  "rank": 23,
+  "support": 138,
+  "pattern_key": "2f823aae6febce4f",
+  "on_R_pattern": true,
+  "j": null,
+  "fingerprint": "2bf0fe167a1374c9"
+ },
+ "c1": {
+  "status": "SOLVED",
+  "patterns": 1,
+  "hit_files": 1
+ },
+ "c1_unsorted_count": 6,
+ "c3": {
+  "verdict": "SOLVED",
+  "why": null,
+  "ps_s": 0.1
+ },
+ "c6_R_minus_first": "infeasible_all_fields",
+ "c6_ps": "infeasible_Q",
+ "c7": {
+  "[3, 8, 11, 16]": [
+   "ALL_REFUTED",
+   1,
+   [
+    "infeasible_all_fields"
+   ]
+  ],
+  "[3, 8, 16, 20]": [
+   "ALL_REFUTED",
+   1,
+   [
+    "infeasible_all_fields"
+   ]
+  ],
+  "[8, 16, 20, 22]": [
+   "ALL_REFUTED",
+   1,
+   [
+    "infeasible_all_fields"
+   ]
+  ]
+ },
+ "c8": {
+  "cap1_status": "NOT_EXHAUSTED",
+  "sorted": 16,
+  "unsorted": 96,
+  "sum_orderings": 96
+ },
+ "c9_class_check": true,
+ "c9": {
+  "automorphisms": 2,
+  "status": "SOLVED",
+  "patterns": 1,
+  "hit_files": 1
+ },
+ "c10": {
+  "tested": 214,
+  "agree": 214,
+  "sat": 14
+ },
+ "c11_mapping": [
+  true,
+  true,
+  true,
+  true,
+  true,
+  true,
+  true,
+  true,
+  true,
+  true,
+  true,
+  true,
+  true,
+  true,
+  true,
+  true,
+  true
+ ],
+ "c12_qbar": {
+  "status": "infeasible_over_C",
+  "saturated": true
+ },
+ "c13": {
+  "why": "timeout",
+  "grandchild_pid": 3107948,
+  "grandchild_gone": true
+ },
+ "c14": "timeout",
+ "c15": [
+  "SAT",
+  "UNSAT"
+ ],
+ "c16_run": {
+  "complete": true,
+  "decided": 41,
+  "status": {
+   "UNSAT": 40,
+   "ALL_REFUTED": 1
+  },
+  "m": 41,
+  "resume_added": 0,
+  "header_mismatch_refused": true
+ },
+ "c16_error": {
+  "error_rows": 2,
+  "status": {
+   "ERROR": 1,
+   "ALL_REFUTED": 1
+  },
+  "complete": false,
+  "open": [
+   {
+    "freed": [
+     0,
+     1,
+     2,
+     3
+    ],
+    "status": "ERROR",
+    "patterns": null,
+    "verdicts": null,
+    "reason": null,
+    "error": "RuntimeError('injected failure for control c16')"
+   }
+  ]
+ },
+ "c16_monitor_failsafe": true,
+ "c16_stop": {
+  "interrupted_row": true,
+  "cpu_file": 18.18,
+  "monitor_wrote_stop": true,
+  "rows_after_stopped_run": 1
+ },
+ "c17": {
+  "children_before_kill": 1,
+  "children_left": 0
+ },
+ "ok": {
+  "c1": true,
+  "c1_unsorted": true,
+  "c2_k5": true,
+  "c2_k6": true,
+  "c3": true,
+  "c5": true,
+  "c6": true,
+  "c6_ps": true,
+  "c7": true,
+  "c8": true,
+  "c9": true,
+  "c10": true,
+  "c11": true,
+  "c12": true,
+  "c13": true,
+  "c14": true,
+  "c15": true,
+  "c16_run": true,
+  "c16_error": true,
+  "c16_monitor_failsafe": true,
+  "c16_stop": true,
+  "c17": true
+ },
+ "all_ok": true,
+ "r14x_sha256": "0439f9ec61f09122d912463f83cacdf02d779842644a8d51c1baa4de92cc3411",
+ "code_sha256": "feadfa5163876b9c82aa2347f2c55b7635d6052c5ffaa4014e39108f3526c680",
+ "python": "/usr/bin/python3.12",
+ "versions": {
+  "python": "3.12.3",
+  "sympy": "1.14.0",
+  "pysat": "1.9.dev22"
+ },
+ "at": "2026-11-21T04:03:58Z",
+ "control_dir": "results/ctl_20261121T040045Z"
+}

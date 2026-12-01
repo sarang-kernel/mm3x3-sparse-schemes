@@ -1,0 +1,29 @@
+driver sha256 4b0237db30af70a97e977ed39267ed35bab174f6755ac561f65d6a0bc757191c
+PASS D1 driver end, exit 0
+PASS D1 question order
+PASS D1 caps: G0 200, TC 50, T 1500, XT 150, S30 3600 minus 11 h
+PASS D1 X's leftover covers XT and the strata run
+PASS D1 X with pattern cap 5000
+PASS D1 started16 written
+PASS D2 G0 disagreement halts
+PASS D3 hit in a control: alert file and halt
+PASS D4 T at the CPU cap halts
+PASS D5 stratum 33 does not fit: no S33 to S37, X still runs, driver end
+PASS D6 E16_ folder before the first start halts
+PASS D7 changed pinned file halts
+PASS D8 Phase 15 not ended halts
+PASS D9 SOLVED rows alerted, driver goes on to the end
+PASS D10 restart with a changed set file halts
+PASS D11 waits for Q3's DONE before the snapshot
+PASS D12 T with missing sets halts
+PASS D13 a non-numeric CPU sum halts
+PASS D14 a summarize16 error halts
+PASS D15 T's projection above its cap halts before T
+PASS D16 r14x.py differing between trees halts
+PASS D17 T unclean (not through HIT files) halts before XT
+PASS D18 T clean except for HIT files goes on to the end
+PASS D19 control error halts without a new-pattern alert
+PASS D20 Q3's header code SHA-256 differing from the Phase 13 tree halts
+PASS D21 XT at its cap goes on; its sets go to X
+PASS D22 XT unclean halts
+DRY16_OK

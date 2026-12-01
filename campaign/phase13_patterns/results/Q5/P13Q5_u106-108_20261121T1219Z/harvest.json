@@ -1,0 +1,120 @@
+{
+ "run_id": "P13Q5_u106-108_20261121T1219Z",
+ "job_id": "467285c1-902d-4012-a64a-6ceb76f3babb",
+ "archive": "P13Q5_u106-108_20261121T1219Z.tgz",
+ "archive_sha256": "870161de42fe08ed37f557831db1614281511673df7433381621113d03f49776",
+ "ladder_exit": 0,
+ "end_utc": "2026-11-21T15:22:17Z",
+ "control": "CONTROL_OK 139 {\"sample\": 4096, \"current_valid\": 4096, \"current_support_consistent\": 4096, \"best_written\": 77, \"best_valid\": 77, \"records\": 2597, \"records_valid\": 2597}",
+ "units": {
+  "106": {
+   "status": "ranked",
+   "tries": 1,
+   "rc": "0",
+   "events": {
+    "walks_le138": 0,
+    "walks_le137": 0,
+    "low_rank": 0,
+    "N139_all": 0
+   },
+   "D139": 3711,
+   "hit": false,
+   "alarms": [],
+   "three_tries_no_checkpoint": false,
+   "walk_steps": 7864320000000,
+   "full_length": true,
+   "try_config": [
+    {
+     "tr": 1,
+     "pplus": 0.0005,
+     "cap": 165,
+     "tmin": 0.5,
+     "tmax": 3.0,
+     "seed": 5406
+    }
+   ],
+   "summary": true,
+   "notes": []
+  },
+  "107": {
+   "status": "ranked",
+   "tries": 1,
+   "rc": "0",
+   "events": {
+    "walks_le138": 0,
+    "walks_le137": 0,
+    "low_rank": 0,
+    "N139_all": 0
+   },
+   "D139": 3693,
+   "hit": false,
+   "alarms": [],
+   "three_tries_no_checkpoint": false,
+   "walk_steps": 7864320000000,
+   "full_length": true,
+   "try_config": [
+    {
+     "tr": 1,
+     "pplus": 0.0005,
+     "cap": 165,
+     "tmin": 0.5,
+     "tmax": 3.0,
+     "seed": 5407
+    }
+   ],
+   "summary": true,
+   "notes": []
+  },
+  "108": {
+   "status": "ranked",
+   "tries": 1,
+   "rc": "0",
+   "events": {
+    "walks_le138": 0,
+    "walks_le137": 0,
+    "low_rank": 0,
+    "N139_all": 0
+   },
+   "D139": 3667,
+   "hit": false,
+   "alarms": [],
+   "three_tries_no_checkpoint": false,
+   "walk_steps": 7864320000000,
+   "full_length": true,
+   "try_config": [
+    {
+     "tr": 1,
+     "pplus": 0.0005,
+     "cap": 165,
+     "tmin": 0.5,
+     "tmax": 3.0,
+     "seed": 5408
+    }
+   ],
+   "summary": true,
+   "notes": []
+  }
+ },
+ "events_total": {
+  "walks_le138": 0,
+  "low_rank": 0,
+  "N139_all": 0
+ },
+ "hit_units": [],
+ "alarm_units": [],
+ "events_total_full_length": {
+  "walks_le138": 0,
+  "low_rank": 0,
+  "N139_all": 0
+ },
+ "short_units": [],
+ "busy_gpu_h": 2.595,
+ "walk_steps": 23592960000000,
+ "units_with_summary": 3,
+ "started": [
+  106,
+  107,
+  108
+ ],
+ "not_started": []
+}

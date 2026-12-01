@@ -1,0 +1,54 @@
+DIGEST exc19.c 747a7571e6af04abb810840c96ab7267e3341166c414b1b0a0904c46b8af0a0d
+DIGEST lib19.py 8838133fcdc3af9ef10fae99a92b0f59c9f01231cd71b010c91118b2bc9f1e48
+DIGEST lib18.py 5f3104a859efc5f5f70c9c04734c9baa88fdac5ef703cf346a9543340f6cd044
+DIGEST q19.py 2324b81f52683da4585c16041073fe2fe20062c5f44c28bd1e374065d608b991
+DIGEST t19.py b8bb072a2bd1559c907d708f8d3df3bc2aedc35073c28a9f0f5b0e3b817e179b
+DIGEST z19.py 3c38faf8804ea21ecc884e610830bf9febd38d8bf99c469456dc4d1409636fbe
+DIGEST bin/exc19_3 3aca8f5cc8ab1fb60ce9ac3c01ddfe8c06e2241616768a858486cc26c9a010d8
+DIGEST bin/exc19_3t b7a70a75f80f2b3d8fc6b7158dbdb3c0f2d935010bd8b41c75533491ad84d97f
+DIGEST bin/exc19_5 5994025c2b5dac630eea636cb924047b09b7ffa3b6312ff3970a41beb7cfdbb9
+DIGEST inputs/R_p3.txt 052e7212fbbbf208053b9e76522dac9ae790c28be71a5e54b595d9d1eb377dd0
+DIGEST inputs/R_p5.txt b74d33be4f321d666c11bbce1143d18a07e3f63f4609c3b44a0ab29763e2bbdb
+DIGEST inputs/Smirnov_p3.txt a7ccf7c300c73bbd15fb3ebd5bce9f39826be4a98c918186e10aca46706158fb
+DIGEST inputs/LaneA_p3.txt 60778f1c6d445682e97bb099166799b6a7cd1196eb78a513f755b3811aeb04d8
+DIGEST inputs/C235e_p3.txt a251ebf10f383f22aa0a9cea244ec2ccf1541bd33876d03f136a12ac7a5ae251
+DIGEST inputs/ClassD_p3.txt c55860b3d962300ee610e0feaf33a24da075dce51cf65267774865d4115e373b
+PASS T1 regression R 972 vs 972
+PASS T1 regression Smirnov 26244 vs 26244
+PASS T1 regression R_p5 28125 vs 28125
+PASS T1b pinned images
+PASS T2 python agreement p=3 f=0 c24=150 roots 9 returns 54 rank-24 states 7140 distinct 7140 unsaturated 4
+PASS T2 python agreement p=3 f=1 c24=146 roots 9 returns 65 rank-24 states 11504 distinct 11283 unsaturated 3
+PASS T2 python agreement p=3 f=2 c24=146 roots 9 returns 151 rank-24 states 39504 distinct 35350 unsaturated 3
+PASS T2 python agreement p=5 f=1 c24=146 roots 4
+PASS T3 plus identity 60312 moves
+PASS T12 roots return to themselves
+PASS T4 shard invariance 1801 1801
+PASS T4 saturated flags True False
+PASS T13 Python closure of R at L1 1801 states
+PASS T11 re-expansion {"roots": 1801, "new": 0, "status": ["CLOSED"], "close_added": 0, "close_status": "CLOSED", "h": 1801}
+PASS T5 planted lead (close, 139)
+PASS T5 planted lead (expand, 140)
+PASS T6 planted rank drop, close, split RANKDROP added 0 edges 0 min_support_added -1
+PASS T6 planted rank drop, expand, split RANKDROP roots 1 returns 0 new 0 min_support_new -1
+PASS T6 planted rank drop, close, zero RANKDROP added 0 edges 0 min_support_added -1
+PASS T6 planted rank drop, expand, zero RANKDROP roots 1 returns 0 new 0 min_support_new -1
+PASS T6 production build refuses the planted state
+PASS T7 truncation
+PASS T8 budget BUDGET
+PASS T9 refuses mutated H H state 0 invalid
+PASS T9 refuses non-canonical SRC state 0 invalid
+PASS T9 refuses root outside H root 0 not in H
+PASS T10 inheritance [('probe_h', 1, 'INHERITED', 'home set'), ('probe_c', 1, 'INHERITED', 'flip component'), ('probe_c', 2, 'SAME_AS_PARENT', None), ('probe_c', 3, 'SKIPPED_DOMINATED', None)]
+PASS T10 flag reaches inheriting rows
+PASS T10 resume keeps final rows
+PASS T18 interrupted instance rerun
+PASS T19 input mismatch halts
+PASS T20 failed control
+PASS T21 process count {"python r14c.py": 18, "python t19.py": 1, "fbp3": 16}
+PASS T14 driver lead path {'out': 'LEAD', 'blocked': 'LEAD_FILE'}
+PASS T17 saturation flag unsaturated at 140: 1
+PASS T16 integer excursions (unit scalars) {"trials": 361, "checked_trials": 234, "checked_steps": 699, "returned_by_reduction": 24, "returned_by_flip": 20, "excluded_trials": 11, "overcap_trials": 116, "plus_pm1": [12072, 24], "plus_units6": [109080, 648]}
+PASS T16 non-unit probe: every checked trial is a split outside the enumerated moves {"trials": 40, "checked_trials": 20, "split_steps": 20, "excluded_trials": 6, "overcap_trials": 14}
+elapsed 1848 s
+T19_OK checks 37

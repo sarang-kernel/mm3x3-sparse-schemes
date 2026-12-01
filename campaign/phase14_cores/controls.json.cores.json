@@ -1,0 +1,2844 @@
+{
+ "all_ok": true,
+ "ok": {
+  "k1": true,
+  "k2": true,
+  "k3": true,
+  "k4": true,
+  "k5": true,
+  "k5b": true,
+  "k7": true,
+  "k8": true,
+  "k9": true,
+  "k10": true,
+  "k11": true,
+  "k12": true,
+  "k13": true,
+  "k14": true,
+  "k15": true,
+  "k16": true
+ },
+ "out": {
+  "k1": [
+   {
+    "freed": [
+     3,
+     8,
+     11,
+     16
+    ],
+    "status": "ALL_REFUTED",
+    "patterns": 1,
+    "cores": 1,
+    "residual": 0,
+    "verdicts": [
+     "infeasible_all_fields"
+    ],
+    "cert_errors": 0,
+    "xcheck_cores": "UNSAT"
+   },
+   {
+    "freed": [
+     3,
+     8,
+     16,
+     20
+    ],
+    "status": "ALL_REFUTED",
+    "patterns": 1,
+    "cores": 1,
+    "residual": 0,
+    "verdicts": [
+     "infeasible_all_fields"
+    ],
+    "cert_errors": 0,
+    "xcheck_cores": "UNSAT"
+   },
+   {
+    "freed": [
+     3,
+     8,
+     16,
+     22
+    ],
+    "status": "ALL_REFUTED",
+    "patterns": 1,
+    "cores": 1,
+    "residual": 0,
+    "verdicts": [
+     "infeasible_all_fields"
+    ],
+    "cert_errors": 0,
+    "xcheck_cores": "UNSAT"
+   },
+   {
+    "freed": [
+     8,
+     16,
+     20,
+     22
+    ],
+    "status": "ALL_REFUTED",
+    "patterns": 1,
+    "cores": 1,
+    "residual": 0,
+    "verdicts": [
+     "infeasible_all_fields"
+    ],
+    "cert_errors": 0,
+    "xcheck_cores": "UNSAT"
+   }
+  ],
+  "k2": {
+   "status": "ALL_REFUTED",
+   "patterns": 7,
+   "cores": 7,
+   "residual": 0,
+   "verdicts": [
+    "infeasible_all_fields"
+   ],
+   "wall_s": 162.63,
+   "cert_errors": 0,
+   "xcheck_cores": "UNSAT"
+  },
+  "k3": {
+   "cores": 11,
+   "checked": 155,
+   "failures": 0
+  },
+  "k4": {
+   "status": "SOLVED",
+   "patterns": 1,
+   "cores": 0,
+   "residual": 1
+  },
+  "k5": [
+   {
+    "scheme": "R",
+    "freed": [
+     1,
+     3,
+     7,
+     9,
+     11
+    ],
+    "plain": 16,
+    "plain_state": "EXHAUSTED",
+    "want": 16,
+    "cegar_state": "EXHAUSTED",
+    "cores": 2,
+    "residual": 0,
+    "excluded": 16,
+    "unaccounted": 0,
+    "clause_mismatch": 0,
+    "certificate_missing": 0,
+    "cert_errors": 0,
+    "xcheck": "UNSAT"
+   },
+   {
+    "scheme": "S139",
+    "freed": [
+     2,
+     4,
+     13,
+     18
+    ],
+    "plain": 27,
+    "plain_state": "EXHAUSTED",
+    "want": 27,
+    "cegar_state": "EXHAUSTED",
+    "cores": 4,
+    "residual": 0,
+    "excluded": 27,
+    "unaccounted": 0,
+    "clause_mismatch": 0,
+    "certificate_missing": 0,
+    "cert_errors": 0,
+    "xcheck": "UNSAT"
+   },
+   {
+    "scheme": "R",
+    "freed": [
+     3,
+     10,
+     12,
+     14,
+     22
+    ],
+    "plain": 197,
+    "plain_state": "EXHAUSTED",
+    "want": 197,
+    "cegar_state": "EXHAUSTED",
+    "cores": 4,
+    "residual": 0,
+    "excluded": 197,
+    "unaccounted": 0,
+    "clause_mismatch": 0,
+    "certificate_missing": 0,
+    "cert_errors": 0,
+    "xcheck": "UNSAT"
+   },
+   {
+    "scheme": "R",
+    "freed": [
+     3,
+     8,
+     11,
+     20,
+     22
+    ],
+    "plain": 14,
+    "plain_state": "EXHAUSTED",
+    "want": 14,
+    "cegar_state": "EXHAUSTED",
+    "cores": 1,
+    "residual": 0,
+    "excluded": 14,
+    "unaccounted": 0,
+    "clause_mismatch": 0,
+    "certificate_missing": 0,
+    "cert_errors": 0,
+    "xcheck": "UNSAT"
+   },
+   {
+    "scheme": "R",
+    "freed": [
+     3,
+     8,
+     12,
+     16,
+     22
+    ],
+    "plain": 17,
+    "plain_state": "EXHAUSTED",
+    "want": 17,
+    "cegar_state": "EXHAUSTED",
+    "cores": 3,
+    "residual": 0,
+    "excluded": 17,
+    "unaccounted": 0,
+    "clause_mismatch": 0,
+    "certificate_missing": 0,
+    "cert_errors": 0,
+    "xcheck": "UNSAT"
+   },
+   {
+    "scheme": "R",
+    "freed": [
+     3,
+     8,
+     13,
+     16,
+     20
+    ],
+    "plain": 20,
+    "plain_state": "EXHAUSTED",
+    "want": 20,
+    "cegar_state": "EXHAUSTED",
+    "cores": 2,
+    "residual": 0,
+    "excluded": 20,
+    "unaccounted": 0,
+    "clause_mismatch": 0,
+    "certificate_missing": 0,
+    "cert_errors": 0,
+    "xcheck": "UNSAT"
+   },
+   {
+    "scheme": "R",
+    "freed": [
+     3,
+     8,
+     16,
+     22
+    ],
+    "plain": 16,
+    "plain_state": "EXHAUSTED",
+    "want": 16,
+    "cegar_state": "EXHAUSTED",
+    "cores": 1,
+    "residual": 0,
+    "excluded": 16,
+    "unaccounted": 0,
+    "clause_mismatch": 0,
+    "certificate_missing": 0,
+    "cert_errors": 0,
+    "xcheck": "UNSAT"
+   }
+  ],
+  "k5b": {
+   "cores": 17,
+   "non_agreeing_tested": 5297,
+   "mismatches": 0
+  },
+  "k6_recorded": {
+   "binomial": {
+    "checked": 483,
+    "failures": 0
+   },
+   "certificate_cell": {
+    "checked": 162,
+    "failures": 1
+   }
+  },
+  "k7": [
+   {
+    "scheme": "R",
+    "budget": 138,
+    "freed": [
+     0,
+     3,
+     9,
+     13
+    ],
+    "gated": true,
+    "state": "EXHAUSTED",
+    "cores": 0,
+    "residual": 1,
+    "own_residual": true,
+    "own_excluded": false,
+    "drops": {
+     "binomial": {
+      "drops": 0,
+      "own_would_agree": 0
+     },
+     "certificate_cell": {
+      "drops": 0,
+      "own_would_agree": 0
+     }
+    }
+   },
+   {
+    "scheme": "R",
+    "budget": 138,
+    "freed": [
+     3,
+     10,
+     14,
+     22
+    ],
+    "gated": true,
+    "state": "EXHAUSTED",
+    "cores": 0,
+    "residual": 1,
+    "own_residual": true,
+    "own_excluded": false,
+    "drops": {
+     "binomial": {
+      "drops": 0,
+      "own_would_agree": 0
+     },
+     "certificate_cell": {
+      "drops": 0,
+      "own_would_agree": 0
+     }
+    }
+   },
+   {
+    "scheme": "R",
+    "budget": 138,
+    "freed": [
+     0,
+     1,
+     13,
+     16
+    ],
+    "gated": true,
+    "state": "EXHAUSTED",
+    "cores": 0,
+    "residual": 1,
+    "own_residual": true,
+    "own_excluded": false,
+    "drops": {
+     "binomial": {
+      "drops": 0,
+      "own_would_agree": 0
+     },
+     "certificate_cell": {
+      "drops": 0,
+      "own_would_agree": 0
+     }
+    }
+   },
+   {
+    "scheme": "R",
+    "budget": 138,
+    "freed": [
+     1,
+     11,
+     17,
+     20
+    ],
+    "gated": true,
+    "state": "EXHAUSTED",
+    "cores": 0,
+    "residual": 1,
+    "own_residual": true,
+    "own_excluded": false,
+    "drops": {
+     "binomial": {
+      "drops": 0,
+      "own_would_agree": 0
+     },
+     "certificate_cell": {
+      "drops": 0,
+      "own_would_agree": 0
+     }
+    }
+   },
+   {
+    "scheme": "R",
+    "budget": 138,
+    "freed": [
+     8,
+     13,
+     14,
+     15
+    ],
+    "gated": true,
+    "state": "EXHAUSTED",
+    "cores": 0,
+    "residual": 1,
+    "own_residual": true,
+    "own_excluded": false,
+    "drops": {
+     "binomial": {
+      "drops": 0,
+      "own_would_agree": 0
+     },
+     "certificate_cell": {
+      "drops": 0,
+      "own_would_agree": 0
+     }
+    }
+   },
+   {
+    "scheme": "R",
+    "budget": 138,
+    "freed": [
+     3,
+     6,
+     10,
+     19
+    ],
+    "gated": true,
+    "state": "EXHAUSTED",
+    "cores": 0,
+    "residual": 1,
+    "own_residual": true,
+    "own_excluded": false,
+    "drops": {
+     "binomial": {
+      "drops": 0,
+      "own_would_agree": 0
+     },
+     "certificate_cell": {
+      "drops": 0,
+      "own_would_agree": 0
+     }
+    }
+   },
+   {
+    "scheme": "R",
+    "budget": 138,
+    "freed": [
+     7,
+     9,
+     19,
+     21
+    ],
+    "gated": true,
+    "state": "EXHAUSTED",
+    "cores": 0,
+    "residual": 1,
+    "own_residual": true,
+    "own_excluded": false,
+    "drops": {
+     "binomial": {
+      "drops": 0,
+      "own_would_agree": 0
+     },
+     "certificate_cell": {
+      "drops": 0,
+      "own_would_agree": 0
+     }
+    }
+   },
+   {
+    "scheme": "R",
+    "budget": 138,
+    "freed": [
+     2,
+     8,
+     10,
+     18
+    ],
+    "gated": true,
+    "state": "EXHAUSTED",
+    "cores": 0,
+    "residual": 1,
+    "own_residual": true,
+    "own_excluded": false,
+    "drops": {
+     "binomial": {
+      "drops": 0,
+      "own_would_agree": 0
+     },
+     "certificate_cell": {
+      "drops": 0,
+      "own_would_agree": 0
+     }
+    }
+   },
+   {
+    "scheme": "R",
+    "budget": 138,
+    "freed": [
+     6,
+     10,
+     18,
+     22
+    ],
+    "gated": true,
+    "state": "EXHAUSTED",
+    "cores": 0,
+    "residual": 1,
+    "own_residual": true,
+    "own_excluded": false,
+    "drops": {
+     "binomial": {
+      "drops": 0,
+      "own_would_agree": 0
+     },
+     "certificate_cell": {
+      "drops": 0,
+      "own_would_agree": 0
+     }
+    }
+   },
+   {
+    "scheme": "R",
+    "budget": 138,
+    "freed": [
+     3,
+     12,
+     13,
+     14
+    ],
+    "gated": true,
+    "state": "EXHAUSTED",
+    "cores": 0,
+    "residual": 1,
+    "own_residual": true,
+    "own_excluded": false,
+    "drops": {
+     "binomial": {
+      "drops": 0,
+      "own_would_agree": 0
+     },
+     "certificate_cell": {
+      "drops": 0,
+      "own_would_agree": 0
+     }
+    }
+   },
+   {
+    "scheme": "R",
+    "budget": 138,
+    "freed": [
+     0,
+     1,
+     13,
+     19
+    ],
+    "gated": true,
+    "state": "EXHAUSTED",
+    "cores": 0,
+    "residual": 1,
+    "own_residual": true,
+    "own_excluded": false,
+    "drops": {
+     "binomial": {
+      "drops": 0,
+      "own_would_agree": 0
+     },
+     "certificate_cell": {
+      "drops": 0,
+      "own_would_agree": 0
+     }
+    }
+   },
+   {
+    "scheme": "R",
+    "budget": 138,
+    "freed": [
+     1,
+     6,
+     7,
+     22
+    ],
+    "gated": true,
+    "state": "EXHAUSTED",
+    "cores": 0,
+    "residual": 1,
+    "own_residual": true,
+    "own_excluded": false,
+    "drops": {
+     "binomial": {
+      "drops": 0,
+      "own_would_agree": 0
+     },
+     "certificate_cell": {
+      "drops": 0,
+      "own_would_agree": 0
+     }
+    }
+   },
+   {
+    "scheme": "R",
+    "budget": 138,
+    "freed": [
+     8,
+     13,
+     17,
+     22
+    ],
+    "gated": true,
+    "state": "EXHAUSTED",
+    "cores": 0,
+    "residual": 1,
+    "own_residual": true,
+    "own_excluded": false,
+    "drops": {
+     "binomial": {
+      "drops": 0,
+      "own_would_agree": 0
+     },
+     "certificate_cell": {
+      "drops": 0,
+      "own_would_agree": 0
+     }
+    }
+   },
+   {
+    "scheme": "R",
+    "budget": 138,
+    "freed": [
+     3,
+     11,
+     13,
+     17
+    ],
+    "gated": true,
+    "state": "EXHAUSTED",
+    "cores": 0,
+    "residual": 1,
+    "own_residual": true,
+    "own_excluded": false,
+    "drops": {
+     "binomial": {
+      "drops": 0,
+      "own_would_agree": 0
+     },
+     "certificate_cell": {
+      "drops": 0,
+      "own_would_agree": 0
+     }
+    }
+   },
+   {
+    "scheme": "R",
+    "budget": 138,
+    "freed": [
+     6,
+     7,
+     8,
+     9
+    ],
+    "gated": true,
+    "state": "EXHAUSTED",
+    "cores": 0,
+    "residual": 1,
+    "own_residual": true,
+    "own_excluded": false,
+    "drops": {
+     "binomial": {
+      "drops": 0,
+      "own_would_agree": 0
+     },
+     "certificate_cell": {
+      "drops": 0,
+      "own_would_agree": 0
+     }
+    }
+   },
+   {
+    "scheme": "R",
+    "budget": 138,
+    "freed": [
+     1,
+     2,
+     10,
+     19
+    ],
+    "gated": true,
+    "state": "EXHAUSTED",
+    "cores": 0,
+    "residual": 1,
+    "own_residual": true,
+    "own_excluded": false,
+    "drops": {
+     "binomial": {
+      "drops": 0,
+      "own_would_agree": 0
+     },
+     "certificate_cell": {
+      "drops": 0,
+      "own_would_agree": 0
+     }
+    }
+   },
+   {
+    "scheme": "R",
+    "budget": 138,
+    "freed": [
+     7,
+     12,
+     15,
+     18
+    ],
+    "gated": true,
+    "state": "EXHAUSTED",
+    "cores": 0,
+    "residual": 1,
+    "own_residual": true,
+    "own_excluded": false,
+    "drops": {
+     "binomial": {
+      "drops": 0,
+      "own_would_agree": 0
+     },
+     "certificate_cell": {
+      "drops": 0,
+      "own_would_agree": 0
+     }
+    }
+   },
+   {
+    "scheme": "R",
+    "budget": 138,
+    "freed": [
+     2,
+     3,
+     9,
+     18
+    ],
+    "gated": true,
+    "state": "EXHAUSTED",
+    "cores": 0,
+    "residual": 1,
+    "own_residual": true,
+    "own_excluded": false,
+    "drops": {
+     "binomial": {
+      "drops": 0,
+      "own_would_agree": 0
+     },
+     "certificate_cell": {
+      "drops": 0,
+      "own_would_agree": 0
+     }
+    }
+   },
+   {
+    "scheme": "R",
+    "budget": 138,
+    "freed": [
+     1,
+     4,
+     6,
+     16
+    ],
+    "gated": true,
+    "state": "EXHAUSTED",
+    "cores": 0,
+    "residual": 1,
+    "own_residual": true,
+    "own_excluded": false,
+    "drops": {
+     "binomial": {
+      "drops": 0,
+      "own_would_agree": 0
+     },
+     "certificate_cell": {
+      "drops": 0,
+      "own_would_agree": 0
+     }
+    }
+   },
+   {
+    "scheme": "R",
+    "budget": 138,
+    "freed": [
+     1,
+     4,
+     8,
+     15
+    ],
+    "gated": true,
+    "state": "EXHAUSTED",
+    "cores": 0,
+    "residual": 1,
+    "own_residual": true,
+    "own_excluded": false,
+    "drops": {
+     "binomial": {
+      "drops": 0,
+      "own_would_agree": 0
+     },
+     "certificate_cell": {
+      "drops": 0,
+      "own_would_agree": 0
+     }
+    }
+   },
+   {
+    "scheme": "S139",
+    "budget": 139,
+    "freed": [
+     1,
+     3,
+     5
+    ],
+    "gated": true,
+    "state": "EXHAUSTED",
+    "cores": 0,
+    "residual": 1,
+    "own_residual": true,
+    "own_excluded": false,
+    "drops": {
+     "binomial": {
+      "drops": 0,
+      "own_would_agree": 0
+     },
+     "certificate_cell": {
+      "drops": 0,
+      "own_would_agree": 0
+     }
+    }
+   },
+   {
+    "scheme": "S139",
+    "budget": 139,
+    "freed": [
+     2,
+     7,
+     9
+    ],
+    "gated": true,
+    "state": "EXHAUSTED",
+    "cores": 0,
+    "residual": 1,
+    "own_residual": true,
+    "own_excluded": false,
+    "drops": {
+     "binomial": {
+      "drops": 0,
+      "own_would_agree": 0
+     },
+     "certificate_cell": {
+      "drops": 0,
+      "own_would_agree": 0
+     }
+    }
+   },
+   {
+    "scheme": "S139",
+    "budget": 139,
+    "freed": [
+     3,
+     10,
+     15
+    ],
+    "gated": true,
+    "state": "EXHAUSTED",
+    "cores": 0,
+    "residual": 1,
+    "own_residual": true,
+    "own_excluded": false,
+    "drops": {
+     "binomial": {
+      "drops": 0,
+      "own_would_agree": 0
+     },
+     "certificate_cell": {
+      "drops": 0,
+      "own_would_agree": 0
+     }
+    }
+   },
+   {
+    "scheme": "S139",
+    "budget": 139,
+    "freed": [
+     1,
+     3,
+     21
+    ],
+    "gated": true,
+    "state": "EXHAUSTED",
+    "cores": 0,
+    "residual": 1,
+    "own_residual": true,
+    "own_excluded": false,
+    "drops": {
+     "binomial": {
+      "drops": 0,
+      "own_would_agree": 0
+     },
+     "certificate_cell": {
+      "drops": 0,
+      "own_would_agree": 0
+     }
+    }
+   },
+   {
+    "scheme": "S139",
+    "budget": 139,
+    "freed": [
+     7,
+     9,
+     22
+    ],
+    "gated": true,
+    "state": "EXHAUSTED",
+    "cores": 0,
+    "residual": 1,
+    "own_residual": true,
+    "own_excluded": false,
+    "drops": {
+     "binomial": {
+      "drops": 0,
+      "own_would_agree": 0
+     },
+     "certificate_cell": {
+      "drops": 0,
+      "own_would_agree": 0
+     }
+    }
+   },
+   {
+    "scheme": "S139",
+    "budget": 139,
+    "freed": [
+     3,
+     15,
+     19
+    ],
+    "gated": true,
+    "state": "EXHAUSTED",
+    "cores": 0,
+    "residual": 1,
+    "own_residual": true,
+    "own_excluded": false,
+    "drops": {
+     "binomial": {
+      "drops": 0,
+      "own_would_agree": 0
+     },
+     "certificate_cell": {
+      "drops": 0,
+      "own_would_agree": 0
+     }
+    }
+   },
+   {
+    "scheme": "S139",
+    "budget": 139,
+    "freed": [
+     2,
+     10,
+     21
+    ],
+    "gated": true,
+    "state": "EXHAUSTED",
+    "cores": 0,
+    "residual": 1,
+    "own_residual": true,
+    "own_excluded": false,
+    "drops": {
+     "binomial": {
+      "drops": 0,
+      "own_would_agree": 0
+     },
+     "certificate_cell": {
+      "drops": 0,
+      "own_would_agree": 0
+     }
+    }
+   },
+   {
+    "scheme": "S139",
+    "budget": 139,
+    "freed": [
+     3,
+     6,
+     15
+    ],
+    "gated": true,
+    "state": "EXHAUSTED",
+    "cores": 0,
+    "residual": 1,
+    "own_residual": true,
+    "own_excluded": false,
+    "drops": {
+     "binomial": {
+      "drops": 0,
+      "own_would_agree": 0
+     },
+     "certificate_cell": {
+      "drops": 0,
+      "own_would_agree": 0
+     }
+    }
+   },
+   {
+    "scheme": "S139",
+    "budget": 139,
+    "freed": [
+     5,
+     18,
+     19
+    ],
+    "gated": true,
+    "state": "EXHAUSTED",
+    "cores": 0,
+    "residual": 1,
+    "own_residual": true,
+    "own_excluded": false,
+    "drops": {
+     "binomial": {
+      "drops": 0,
+      "own_would_agree": 0
+     },
+     "certificate_cell": {
+      "drops": 0,
+      "own_would_agree": 0
+     }
+    }
+   },
+   {
+    "scheme": "S139",
+    "budget": 139,
+    "freed": [
+     1,
+     5,
+     9
+    ],
+    "gated": true,
+    "state": "EXHAUSTED",
+    "cores": 0,
+    "residual": 1,
+    "own_residual": true,
+    "own_excluded": false,
+    "drops": {
+     "binomial": {
+      "drops": 0,
+      "own_would_agree": 0
+     },
+     "certificate_cell": {
+      "drops": 0,
+      "own_would_agree": 0
+     }
+    }
+   },
+   {
+    "scheme": "S139",
+    "budget": 139,
+    "freed": [
+     3,
+     17,
+     18
+    ],
+    "gated": true,
+    "state": "EXHAUSTED",
+    "cores": 0,
+    "residual": 1,
+    "own_residual": true,
+    "own_excluded": false,
+    "drops": {
+     "binomial": {
+      "drops": 0,
+      "own_would_agree": 0
+     },
+     "certificate_cell": {
+      "drops": 0,
+      "own_would_agree": 0
+     }
+    }
+   },
+   {
+    "scheme": "S139",
+    "budget": 139,
+    "freed": [
+     2,
+     11,
+     15
+    ],
+    "gated": true,
+    "state": "EXHAUSTED",
+    "cores": 0,
+    "residual": 1,
+    "own_residual": true,
+    "own_excluded": false,
+    "drops": {
+     "binomial": {
+      "drops": 0,
+      "own_would_agree": 0
+     },
+     "certificate_cell": {
+      "drops": 0,
+      "own_would_agree": 0
+     }
+    }
+   },
+   {
+    "scheme": "S139",
+    "budget": 139,
+    "freed": [
+     2,
+     6,
+     7
+    ],
+    "gated": true,
+    "state": "EXHAUSTED",
+    "cores": 0,
+    "residual": 1,
+    "own_residual": true,
+    "own_excluded": false,
+    "drops": {
+     "binomial": {
+      "drops": 0,
+      "own_would_agree": 0
+     },
+     "certificate_cell": {
+      "drops": 0,
+      "own_would_agree": 0
+     }
+    }
+   },
+   {
+    "scheme": "S139",
+    "budget": 139,
+    "freed": [
+     3,
+     12,
+     19
+    ],
+    "gated": true,
+    "state": "EXHAUSTED",
+    "cores": 0,
+    "residual": 1,
+    "own_residual": true,
+    "own_excluded": false,
+    "drops": {
+     "binomial": {
+      "drops": 0,
+      "own_would_agree": 0
+     },
+     "certificate_cell": {
+      "drops": 0,
+      "own_would_agree": 0
+     }
+    }
+   },
+   {
+    "scheme": "S139",
+    "budget": 139,
+    "freed": [
+     3,
+     7,
+     8
+    ],
+    "gated": true,
+    "state": "EXHAUSTED",
+    "cores": 0,
+    "residual": 1,
+    "own_residual": true,
+    "own_excluded": false,
+    "drops": {
+     "binomial": {
+      "drops": 0,
+      "own_would_agree": 0
+     },
+     "certificate_cell": {
+      "drops": 0,
+      "own_would_agree": 0
+     }
+    }
+   },
+   {
+    "scheme": "L000",
+    "budget": 139,
+    "freed": [
+     7,
+     8,
+     16
+    ],
+    "gated": true,
+    "state": "EXHAUSTED",
+    "cores": 0,
+    "residual": 1,
+    "own_residual": true,
+    "own_excluded": false,
+    "drops": {
+     "binomial": {
+      "drops": 0,
+      "own_would_agree": 0
+     },
+     "certificate_cell": {
+      "drops": 0,
+      "own_would_agree": 0
+     }
+    }
+   },
+   {
+    "scheme": "L001",
+    "budget": 140,
+    "freed": [
+     6,
+     12,
+     21
+    ],
+    "gated": true,
+    "state": "EXHAUSTED",
+    "cores": 0,
+    "residual": 1,
+    "own_residual": true,
+    "own_excluded": false,
+    "drops": {
+     "binomial": {
+      "drops": 0,
+      "own_would_agree": 0
+     },
+     "certificate_cell": {
+      "drops": 0,
+      "own_would_agree": 0
+     }
+    }
+   },
+   {
+    "scheme": "L002",
+    "budget": 140,
+    "freed": [
+     0,
+     13,
+     14
+    ],
+    "gated": true,
+    "state": "EXHAUSTED",
+    "cores": 0,
+    "residual": 1,
+    "own_residual": true,
+    "own_excluded": false,
+    "drops": {
+     "binomial": {
+      "drops": 0,
+      "own_would_agree": 0
+     },
+     "certificate_cell": {
+      "drops": 0,
+      "own_would_agree": 0
+     }
+    }
+   },
+   {
+    "scheme": "L003",
+    "budget": 140,
+    "freed": [
+     0,
+     14,
+     20
+    ],
+    "gated": false,
+    "state": "EXHAUSTED",
+    "cores": 0,
+    "residual": 1,
+    "own_residual": true,
+    "own_excluded": false,
+    "drops": {
+     "binomial": {
+      "drops": 0,
+      "own_would_agree": 0
+     },
+     "certificate_cell": {
+      "drops": 0,
+      "own_would_agree": 0
+     }
+    }
+   },
+   {
+    "scheme": "L004",
+    "budget": 140,
+    "freed": [
+     1,
+     12,
+     19
+    ],
+    "gated": true,
+    "state": "EXHAUSTED",
+    "cores": 0,
+    "residual": 1,
+    "own_residual": true,
+    "own_excluded": false,
+    "drops": {
+     "binomial": {
+      "drops": 0,
+      "own_would_agree": 0
+     },
+     "certificate_cell": {
+      "drops": 0,
+      "own_would_agree": 0
+     }
+    }
+   },
+   {
+    "scheme": "L005",
+    "budget": 140,
+    "freed": [
+     10,
+     14,
+     16
+    ],
+    "gated": true,
+    "state": "EXHAUSTED",
+    "cores": 0,
+    "residual": 1,
+    "own_residual": true,
+    "own_excluded": false,
+    "drops": {
+     "binomial": {
+      "drops": 0,
+      "own_would_agree": 0
+     },
+     "certificate_cell": {
+      "drops": 0,
+      "own_would_agree": 0
+     }
+    }
+   },
+   {
+    "scheme": "L006",
+    "budget": 140,
+    "freed": [
+     1,
+     14,
+     22
+    ],
+    "gated": false,
+    "state": "EXHAUSTED",
+    "cores": 0,
+    "residual": 1,
+    "own_residual": true,
+    "own_excluded": false,
+    "drops": {
+     "binomial": {
+      "drops": 0,
+      "own_would_agree": 0
+     },
+     "certificate_cell": {
+      "drops": 0,
+      "own_would_agree": 0
+     }
+    }
+   },
+   {
+    "scheme": "L007",
+    "budget": 140,
+    "freed": [
+     0,
+     17,
+     18
+    ],
+    "gated": false,
+    "state": "EXHAUSTED",
+    "cores": 0,
+    "residual": 1,
+    "own_residual": true,
+    "own_excluded": false,
+    "drops": {
+     "binomial": {
+      "drops": 0,
+      "own_would_agree": 0
+     },
+     "certificate_cell": {
+      "drops": 0,
+      "own_would_agree": 0
+     }
+    }
+   },
+   {
+    "scheme": "L008",
+    "budget": 140,
+    "freed": [
+     0,
+     9,
+     11
+    ],
+    "gated": false,
+    "state": "EXHAUSTED",
+    "cores": 0,
+    "residual": 1,
+    "own_residual": true,
+    "own_excluded": false,
+    "drops": {
+     "binomial": {
+      "drops": 0,
+      "own_would_agree": 0
+     },
+     "certificate_cell": {
+      "drops": 0,
+      "own_would_agree": 0
+     }
+    }
+   },
+   {
+    "scheme": "L009",
+    "budget": 141,
+    "freed": [
+     11,
+     19,
+     20
+    ],
+    "gated": true,
+    "state": "EXHAUSTED",
+    "cores": 0,
+    "residual": 1,
+    "own_residual": true,
+    "own_excluded": false,
+    "drops": {
+     "binomial": {
+      "drops": 0,
+      "own_would_agree": 0
+     },
+     "certificate_cell": {
+      "drops": 0,
+      "own_would_agree": 0
+     }
+    }
+   },
+   {
+    "scheme": "L010",
+    "budget": 141,
+    "freed": [
+     0,
+     8,
+     22
+    ],
+    "gated": false,
+    "state": "EXHAUSTED",
+    "cores": 0,
+    "residual": 1,
+    "own_residual": true,
+    "own_excluded": false,
+    "drops": {
+     "binomial": {
+      "drops": 0,
+      "own_would_agree": 0
+     },
+     "certificate_cell": {
+      "drops": 0,
+      "own_would_agree": 0
+     }
+    }
+   },
+   {
+    "scheme": "L011",
+    "budget": 141,
+    "freed": [
+     5,
+     15,
+     21
+    ],
+    "gated": true,
+    "state": "EXHAUSTED",
+    "cores": 0,
+    "residual": 1,
+    "own_residual": true,
+    "own_excluded": false,
+    "drops": {
+     "binomial": {
+      "drops": 0,
+      "own_would_agree": 0
+     },
+     "certificate_cell": {
+      "drops": 0,
+      "own_would_agree": 0
+     }
+    }
+   },
+   {
+    "scheme": "L012",
+    "budget": 141,
+    "freed": [
+     1,
+     4,
+     21
+    ],
+    "gated": false,
+    "state": "EXHAUSTED",
+    "cores": 0,
+    "residual": 1,
+    "own_residual": true,
+    "own_excluded": false,
+    "drops": {
+     "binomial": {
+      "drops": 0,
+      "own_would_agree": 0
+     },
+     "certificate_cell": {
+      "drops": 0,
+      "own_would_agree": 0
+     }
+    }
+   },
+   {
+    "scheme": "L013",
+    "budget": 141,
+    "freed": [
+     8,
+     13,
+     21
+    ],
+    "gated": true,
+    "state": "EXHAUSTED",
+    "cores": 0,
+    "residual": 1,
+    "own_residual": true,
+    "own_excluded": false,
+    "drops": {
+     "binomial": {
+      "drops": 0,
+      "own_would_agree": 0
+     },
+     "certificate_cell": {
+      "drops": 0,
+      "own_would_agree": 0
+     }
+    }
+   },
+   {
+    "scheme": "L014",
+    "budget": 141,
+    "freed": [
+     0,
+     5,
+     22
+    ],
+    "gated": true,
+    "state": "EXHAUSTED",
+    "cores": 0,
+    "residual": 1,
+    "own_residual": true,
+    "own_excluded": false,
+    "drops": {
+     "binomial": {
+      "drops": 0,
+      "own_would_agree": 0
+     },
+     "certificate_cell": {
+      "drops": 0,
+      "own_would_agree": 0
+     }
+    }
+   },
+   {
+    "scheme": "L015",
+    "budget": 141,
+    "freed": [
+     8,
+     13,
+     22
+    ],
+    "gated": true,
+    "state": "EXHAUSTED",
+    "cores": 0,
+    "residual": 1,
+    "own_residual": true,
+    "own_excluded": false,
+    "drops": {
+     "binomial": {
+      "drops": 0,
+      "own_would_agree": 0
+     },
+     "certificate_cell": {
+      "drops": 0,
+      "own_would_agree": 0
+     }
+    }
+   },
+   {
+    "scheme": "L016",
+    "budget": 141,
+    "freed": [
+     4,
+     7,
+     18
+    ],
+    "gated": false,
+    "state": "EXHAUSTED",
+    "cores": 0,
+    "residual": 1,
+    "own_residual": true,
+    "own_excluded": false,
+    "drops": {
+     "binomial": {
+      "drops": 0,
+      "own_would_agree": 0
+     },
+     "certificate_cell": {
+      "drops": 0,
+      "own_would_agree": 0
+     }
+    }
+   },
+   {
+    "scheme": "L017",
+    "budget": 141,
+    "freed": [
+     1,
+     3,
+     22
+    ],
+    "gated": false,
+    "state": "EXHAUSTED",
+    "cores": 0,
+    "residual": 1,
+    "own_residual": true,
+    "own_excluded": false,
+    "drops": {
+     "binomial": {
+      "drops": 0,
+      "own_would_agree": 0
+     },
+     "certificate_cell": {
+      "drops": 0,
+      "own_would_agree": 0
+     }
+    }
+   },
+   {
+    "scheme": "L018",
+    "budget": 141,
+    "freed": [
+     1,
+     8,
+     10
+    ],
+    "gated": true,
+    "state": "EXHAUSTED",
+    "cores": 0,
+    "residual": 2,
+    "own_residual": true,
+    "own_excluded": false,
+    "drops": {
+     "binomial": {
+      "drops": 0,
+      "own_would_agree": 0
+     },
+     "certificate_cell": {
+      "drops": 0,
+      "own_would_agree": 0
+     }
+    }
+   },
+   {
+    "scheme": "L019",
+    "budget": 141,
+    "freed": [
+     4,
+     6,
+     21
+    ],
+    "gated": true,
+    "state": "EXHAUSTED",
+    "cores": 0,
+    "residual": 1,
+    "own_residual": true,
+    "own_excluded": false,
+    "drops": {
+     "binomial": {
+      "drops": 0,
+      "own_would_agree": 0
+     },
+     "certificate_cell": {
+      "drops": 0,
+      "own_would_agree": 0
+     }
+    }
+   },
+   {
+    "scheme": "L020",
+    "budget": 141,
+    "freed": [
+     7,
+     18,
+     21
+    ],
+    "gated": true,
+    "state": "EXHAUSTED",
+    "cores": 0,
+    "residual": 1,
+    "own_residual": true,
+    "own_excluded": false,
+    "drops": {
+     "binomial": {
+      "drops": 0,
+      "own_would_agree": 0
+     },
+     "certificate_cell": {
+      "drops": 0,
+      "own_would_agree": 0
+     }
+    }
+   },
+   {
+    "scheme": "L021",
+    "budget": 141,
+    "freed": [
+     1,
+     17,
+     18
+    ],
+    "gated": true,
+    "state": "EXHAUSTED",
+    "cores": 0,
+    "residual": 1,
+    "own_residual": true,
+    "own_excluded": false,
+    "drops": {
+     "binomial": {
+      "drops": 0,
+      "own_would_agree": 0
+     },
+     "certificate_cell": {
+      "drops": 0,
+      "own_would_agree": 0
+     }
+    }
+   },
+   {
+    "scheme": "L022",
+    "budget": 141,
+    "freed": [
+     0,
+     3,
+     5
+    ],
+    "gated": true,
+    "state": "EXHAUSTED",
+    "cores": 0,
+    "residual": 1,
+    "own_residual": true,
+    "own_excluded": false,
+    "drops": {
+     "binomial": {
+      "drops": 0,
+      "own_would_agree": 0
+     },
+     "certificate_cell": {
+      "drops": 0,
+      "own_would_agree": 0
+     }
+    }
+   },
+   {
+    "scheme": "L023",
+    "budget": 141,
+    "freed": [
+     5,
+     14,
+     22
+    ],
+    "gated": false,
+    "state": "EXHAUSTED",
+    "cores": 0,
+    "residual": 1,
+    "own_residual": true,
+    "own_excluded": false,
+    "drops": {
+     "binomial": {
+      "drops": 0,
+      "own_would_agree": 0
+     },
+     "certificate_cell": {
+      "drops": 0,
+      "own_would_agree": 0
+     }
+    }
+   },
+   {
+    "scheme": "L024",
+    "budget": 141,
+    "freed": [
+     2,
+     5,
+     17
+    ],
+    "gated": false,
+    "state": "EXHAUSTED",
+    "cores": 0,
+    "residual": 1,
+    "own_residual": true,
+    "own_excluded": false,
+    "drops": {
+     "binomial": {
+      "drops": 0,
+      "own_would_agree": 0
+     },
+     "certificate_cell": {
+      "drops": 0,
+      "own_would_agree": 0
+     }
+    }
+   },
+   {
+    "scheme": "L025",
+    "budget": 141,
+    "freed": [
+     5,
+     14,
+     17
+    ],
+    "gated": false,
+    "state": "EXHAUSTED",
+    "cores": 0,
+    "residual": 1,
+    "own_residual": true,
+    "own_excluded": false,
+    "drops": {
+     "binomial": {
+      "drops": 0,
+      "own_would_agree": 0
+     },
+     "certificate_cell": {
+      "drops": 0,
+      "own_would_agree": 0
+     }
+    }
+   },
+   {
+    "scheme": "L026",
+    "budget": 141,
+    "freed": [
+     5,
+     12,
+     17
+    ],
+    "gated": false,
+    "state": "EXHAUSTED",
+    "cores": 0,
+    "residual": 1,
+    "own_residual": true,
+    "own_excluded": false,
+    "drops": {
+     "binomial": {
+      "drops": 0,
+      "own_would_agree": 0
+     },
+     "certificate_cell": {
+      "drops": 0,
+      "own_would_agree": 0
+     }
+    }
+   },
+   {
+    "scheme": "L027",
+    "budget": 142,
+    "freed": [
+     13,
+     16,
+     19
+    ],
+    "gated": true,
+    "state": "EXHAUSTED",
+    "cores": 0,
+    "residual": 1,
+    "own_residual": true,
+    "own_excluded": false,
+    "drops": {
+     "binomial": {
+      "drops": 0,
+      "own_would_agree": 0
+     },
+     "certificate_cell": {
+      "drops": 0,
+      "own_would_agree": 0
+     }
+    }
+   },
+   {
+    "scheme": "L032",
+    "budget": 142,
+    "freed": [
+     7,
+     12,
+     13
+    ],
+    "gated": true,
+    "state": "EXHAUSTED",
+    "cores": 0,
+    "residual": 1,
+    "own_residual": true,
+    "own_excluded": false,
+    "drops": {
+     "binomial": {
+      "drops": 0,
+      "own_would_agree": 0
+     },
+     "certificate_cell": {
+      "drops": 0,
+      "own_would_agree": 0
+     }
+    }
+   },
+   {
+    "scheme": "L037",
+    "budget": 142,
+    "freed": [
+     3,
+     4,
+     22
+    ],
+    "gated": true,
+    "state": "EXHAUSTED",
+    "cores": 0,
+    "residual": 1,
+    "own_residual": true,
+    "own_excluded": false,
+    "drops": {
+     "binomial": {
+      "drops": 0,
+      "own_would_agree": 0
+     },
+     "certificate_cell": {
+      "drops": 0,
+      "own_would_agree": 0
+     }
+    }
+   },
+   {
+    "scheme": "L042",
+    "budget": 143,
+    "freed": [
+     1,
+     4,
+     7
+    ],
+    "gated": true,
+    "state": "EXHAUSTED",
+    "cores": 0,
+    "residual": 1,
+    "own_residual": true,
+    "own_excluded": false,
+    "drops": {
+     "binomial": {
+      "drops": 0,
+      "own_would_agree": 0
+     },
+     "certificate_cell": {
+      "drops": 0,
+      "own_would_agree": 0
+     }
+    }
+   },
+   {
+    "scheme": "L047",
+    "budget": 143,
+    "freed": [
+     0,
+     3,
+     14
+    ],
+    "gated": true,
+    "state": "EXHAUSTED",
+    "cores": 0,
+    "residual": 1,
+    "own_residual": true,
+    "own_excluded": false,
+    "drops": {
+     "binomial": {
+      "drops": 0,
+      "own_would_agree": 0
+     },
+     "certificate_cell": {
+      "drops": 0,
+      "own_would_agree": 0
+     }
+    }
+   },
+   {
+    "scheme": "L052",
+    "budget": 144,
+    "freed": [
+     0,
+     18,
+     20
+    ],
+    "gated": true,
+    "state": "EXHAUSTED",
+    "cores": 0,
+    "residual": 1,
+    "own_residual": true,
+    "own_excluded": false,
+    "drops": {
+     "binomial": {
+      "drops": 0,
+      "own_would_agree": 0
+     },
+     "certificate_cell": {
+      "drops": 0,
+      "own_would_agree": 0
+     }
+    }
+   },
+   {
+    "scheme": "L057",
+    "budget": 144,
+    "freed": [
+     8,
+     19,
+     20
+    ],
+    "gated": true,
+    "state": "EXHAUSTED",
+    "cores": 0,
+    "residual": 1,
+    "own_residual": true,
+    "own_excluded": false,
+    "drops": {
+     "binomial": {
+      "drops": 0,
+      "own_would_agree": 0
+     },
+     "certificate_cell": {
+      "drops": 0,
+      "own_would_agree": 0
+     }
+    }
+   },
+   {
+    "scheme": "L062",
+    "budget": 144,
+    "freed": [
+     6,
+     11,
+     22
+    ],
+    "gated": true,
+    "state": "EXHAUSTED",
+    "cores": 0,
+    "residual": 1,
+    "own_residual": true,
+    "own_excluded": false,
+    "drops": {
+     "binomial": {
+      "drops": 0,
+      "own_would_agree": 0
+     },
+     "certificate_cell": {
+      "drops": 0,
+      "own_would_agree": 0
+     }
+    }
+   },
+   {
+    "scheme": "L067",
+    "budget": 144,
+    "freed": [
+     10,
+     12,
+     15
+    ],
+    "gated": true,
+    "state": "EXHAUSTED",
+    "cores": 0,
+    "residual": 1,
+    "own_residual": true,
+    "own_excluded": false,
+    "drops": {
+     "binomial": {
+      "drops": 0,
+      "own_would_agree": 0
+     },
+     "certificate_cell": {
+      "drops": 0,
+      "own_would_agree": 0
+     }
+    }
+   },
+   {
+    "scheme": "L072",
+    "budget": 144,
+    "freed": [
+     5,
+     12,
+     17
+    ],
+    "gated": true,
+    "state": "EXHAUSTED",
+    "cores": 0,
+    "residual": 1,
+    "own_residual": true,
+    "own_excluded": false,
+    "drops": {
+     "binomial": {
+      "drops": 0,
+      "own_would_agree": 0
+     },
+     "certificate_cell": {
+      "drops": 0,
+      "own_would_agree": 0
+     }
+    }
+   },
+   {
+    "scheme": "L077",
+    "budget": 144,
+    "freed": [
+     10,
+     11,
+     12
+    ],
+    "gated": true,
+    "state": "EXHAUSTED",
+    "cores": 0,
+    "residual": 1,
+    "own_residual": true,
+    "own_excluded": false,
+    "drops": {
+     "binomial": {
+      "drops": 0,
+      "own_would_agree": 0
+     },
+     "certificate_cell": {
+      "drops": 0,
+      "own_would_agree": 0
+     }
+    }
+   },
+   {
+    "scheme": "L082",
+    "budget": 144,
+    "freed": [
+     6,
+     12,
+     13
+    ],
+    "gated": true,
+    "state": "EXHAUSTED",
+    "cores": 0,
+    "residual": 1,
+    "own_residual": true,
+    "own_excluded": false,
+    "drops": {
+     "binomial": {
+      "drops": 0,
+      "own_would_agree": 0
+     },
+     "certificate_cell": {
+      "drops": 0,
+      "own_would_agree": 0
+     }
+    }
+   },
+   {
+    "scheme": "L087",
+    "budget": 145,
+    "freed": [
+     0,
+     18,
+     21
+    ],
+    "gated": true,
+    "state": "EXHAUSTED",
+    "cores": 0,
+    "residual": 1,
+    "own_residual": true,
+    "own_excluded": false,
+    "drops": {
+     "binomial": {
+      "drops": 0,
+      "own_would_agree": 0
+     },
+     "certificate_cell": {
+      "drops": 0,
+      "own_would_agree": 0
+     }
+    }
+   },
+   {
+    "scheme": "L092",
+    "budget": 145,
+    "freed": [
+     15,
+     16,
+     22
+    ],
+    "gated": true,
+    "state": "EXHAUSTED",
+    "cores": 0,
+    "residual": 1,
+    "own_residual": true,
+    "own_excluded": false,
+    "drops": {
+     "binomial": {
+      "drops": 0,
+      "own_would_agree": 0
+     },
+     "certificate_cell": {
+      "drops": 0,
+      "own_would_agree": 0
+     }
+    }
+   },
+   {
+    "scheme": "L097",
+    "budget": 145,
+    "freed": [
+     2,
+     3,
+     13
+    ],
+    "gated": true,
+    "state": "EXHAUSTED",
+    "cores": 0,
+    "residual": 1,
+    "own_residual": true,
+    "own_excluded": false,
+    "drops": {
+     "binomial": {
+      "drops": 0,
+      "own_would_agree": 0
+     },
+     "certificate_cell": {
+      "drops": 0,
+      "own_would_agree": 0
+     }
+    }
+   },
+   {
+    "scheme": "L102",
+    "budget": 145,
+    "freed": [
+     0,
+     12,
+     21
+    ],
+    "gated": true,
+    "state": "EXHAUSTED",
+    "cores": 0,
+    "residual": 1,
+    "own_residual": true,
+    "own_excluded": false,
+    "drops": {
+     "binomial": {
+      "drops": 0,
+      "own_would_agree": 0
+     },
+     "certificate_cell": {
+      "drops": 0,
+      "own_would_agree": 0
+     }
+    }
+   },
+   {
+    "scheme": "L107",
+    "budget": 145,
+    "freed": [
+     2,
+     8,
+     22
+    ],
+    "gated": true,
+    "state": "EXHAUSTED",
+    "cores": 0,
+    "residual": 1,
+    "own_residual": true,
+    "own_excluded": false,
+    "drops": {
+     "binomial": {
+      "drops": 0,
+      "own_would_agree": 0
+     },
+     "certificate_cell": {
+      "drops": 0,
+      "own_would_agree": 0
+     }
+    }
+   },
+   {
+    "scheme": "L112",
+    "budget": 145,
+    "freed": [
+     0,
+     1,
+     16
+    ],
+    "gated": true,
+    "state": "EXHAUSTED",
+    "cores": 0,
+    "residual": 1,
+    "own_residual": true,
+    "own_excluded": false,
+    "drops": {
+     "binomial": {
+      "drops": 0,
+      "own_would_agree": 0
+     },
+     "certificate_cell": {
+      "drops": 0,
+      "own_would_agree": 0
+     }
+    }
+   },
+   {
+    "scheme": "L117",
+    "budget": 145,
+    "freed": [
+     2,
+     20,
+     21
+    ],
+    "gated": true,
+    "state": "EXHAUSTED",
+    "cores": 0,
+    "residual": 1,
+    "own_residual": true,
+    "own_excluded": false,
+    "drops": {
+     "binomial": {
+      "drops": 0,
+      "own_would_agree": 0
+     },
+     "certificate_cell": {
+      "drops": 0,
+      "own_would_agree": 0
+     }
+    }
+   },
+   {
+    "scheme": "L122",
+    "budget": 145,
+    "freed": [
+     1,
+     5,
+     22
+    ],
+    "gated": true,
+    "state": "EXHAUSTED",
+    "cores": 0,
+    "residual": 1,
+    "own_residual": true,
+    "own_excluded": false,
+    "drops": {
+     "binomial": {
+      "drops": 0,
+      "own_would_agree": 0
+     },
+     "certificate_cell": {
+      "drops": 0,
+      "own_would_agree": 0
+     }
+    }
+   },
+   {
+    "scheme": "L127",
+    "budget": 145,
+    "freed": [
+     6,
+     14,
+     20
+    ],
+    "gated": true,
+    "state": "EXHAUSTED",
+    "cores": 0,
+    "residual": 1,
+    "own_residual": true,
+    "own_excluded": false,
+    "drops": {
+     "binomial": {
+      "drops": 0,
+      "own_would_agree": 0
+     },
+     "certificate_cell": {
+      "drops": 0,
+      "own_would_agree": 0
+     }
+    }
+   },
+   {
+    "scheme": "L132",
+    "budget": 145,
+    "freed": [
+     0,
+     1,
+     5
+    ],
+    "gated": true,
+    "state": "EXHAUSTED",
+    "cores": 0,
+    "residual": 1,
+    "own_residual": true,
+    "own_excluded": false,
+    "drops": {
+     "binomial": {
+      "drops": 0,
+      "own_would_agree": 0
+     },
+     "certificate_cell": {
+      "drops": 0,
+      "own_would_agree": 0
+     }
+    }
+   },
+   {
+    "scheme": "L137",
+    "budget": 145,
+    "freed": [
+     5,
+     7,
+     11
+    ],
+    "gated": true,
+    "state": "EXHAUSTED",
+    "cores": 0,
+    "residual": 1,
+    "own_residual": true,
+    "own_excluded": false,
+    "drops": {
+     "binomial": {
+      "drops": 0,
+      "own_would_agree": 0
+     },
+     "certificate_cell": {
+      "drops": 0,
+      "own_would_agree": 0
+     }
+    }
+   }
+  ],
+  "k7b": [
+   {
+    "scheme": "R",
+    "budget": 138,
+    "freed": [
+     1,
+     3,
+     7,
+     9,
+     11
+    ],
+    "gated": true,
+    "state": "EXHAUSTED",
+    "cores": 7,
+    "residual": 1,
+    "own_residual": true,
+    "own_excluded": false,
+    "drops": {
+     "binomial": {
+      "drops": 21,
+      "own_would_agree": 0
+     },
+     "certificate_cell": {
+      "drops": 7,
+      "own_would_agree": 0
+     }
+    }
+   },
+   {
+    "scheme": "R",
+    "budget": 138,
+    "freed": [
+     3,
+     10,
+     12,
+     14,
+     22
+    ],
+    "gated": true,
+    "state": "EXHAUSTED",
+    "cores": 7,
+    "residual": 1,
+    "own_residual": true,
+    "own_excluded": false,
+    "drops": {
+     "binomial": {
+      "drops": 21,
+      "own_would_agree": 0
+     },
+     "certificate_cell": {
+      "drops": 7,
+      "own_would_agree": 0
+     }
+    }
+   },
+   {
+    "scheme": "R",
+    "budget": 138,
+    "freed": [
+     3,
+     8,
+     11,
+     20,
+     22
+    ],
+    "gated": true,
+    "state": "EXHAUSTED",
+    "cores": 5,
+    "residual": 1,
+    "own_residual": true,
+    "own_excluded": false,
+    "drops": {
+     "binomial": {
+      "drops": 15,
+      "own_would_agree": 0
+     },
+     "certificate_cell": {
+      "drops": 5,
+      "own_would_agree": 0
+     }
+    }
+   },
+   {
+    "scheme": "R",
+    "budget": 138,
+    "freed": [
+     3,
+     8,
+     12,
+     16,
+     22
+    ],
+    "gated": true,
+    "state": "EXHAUSTED",
+    "cores": 8,
+    "residual": 1,
+    "own_residual": true,
+    "own_excluded": false,
+    "drops": {
+     "binomial": {
+      "drops": 24,
+      "own_would_agree": 0
+     },
+     "certificate_cell": {
+      "drops": 8,
+      "own_would_agree": 0
+     }
+    }
+   },
+   {
+    "scheme": "R",
+    "budget": 138,
+    "freed": [
+     3,
+     8,
+     13,
+     16,
+     20
+    ],
+    "gated": true,
+    "state": "EXHAUSTED",
+    "cores": 6,
+    "residual": 1,
+    "own_residual": true,
+    "own_excluded": false,
+    "drops": {
+     "binomial": {
+      "drops": 18,
+      "own_would_agree": 0
+     },
+     "certificate_cell": {
+      "drops": 6,
+      "own_would_agree": 0
+     }
+    }
+   },
+   {
+    "scheme": "R",
+    "budget": 138,
+    "freed": [
+     3,
+     8,
+     16,
+     22
+    ],
+    "gated": true,
+    "state": "EXHAUSTED",
+    "cores": 4,
+    "residual": 1,
+    "own_residual": true,
+    "own_excluded": false,
+    "drops": {
+     "binomial": {
+      "drops": 12,
+      "own_would_agree": 0
+     },
+     "certificate_cell": {
+      "drops": 4,
+      "own_would_agree": 0
+     }
+    }
+   },
+   {
+    "scheme": "R",
+    "budget": 138,
+    "freed": [
+     3,
+     8,
+     9,
+     16,
+     22
+    ],
+    "gated": true,
+    "state": "EXHAUSTED",
+    "cores": 11,
+    "residual": 1,
+    "own_residual": true,
+    "own_excluded": false,
+    "drops": {
+     "binomial": {
+      "drops": 33,
+      "own_would_agree": 0
+     },
+     "certificate_cell": {
+      "drops": 11,
+      "own_would_agree": 0
+     }
+    }
+   },
+   {
+    "scheme": "R",
+    "budget": 138,
+    "freed": [
+     3,
+     8,
+     14,
+     16,
+     22
+    ],
+    "gated": true,
+    "state": "EXHAUSTED",
+    "cores": 15,
+    "residual": 1,
+    "own_residual": true,
+    "own_excluded": false,
+    "drops": {
+     "binomial": {
+      "drops": 45,
+      "own_would_agree": 0
+     },
+     "certificate_cell": {
+      "drops": 15,
+      "own_would_agree": 0
+     }
+    }
+   },
+   {
+    "scheme": "R",
+    "budget": 138,
+    "freed": [
+     3,
+     8,
+     11,
+     16,
+     22
+    ],
+    "gated": true,
+    "state": "EXHAUSTED",
+    "cores": 16,
+    "residual": 1,
+    "own_residual": true,
+    "own_excluded": false,
+    "drops": {
+     "binomial": {
+      "drops": 48,
+      "own_would_agree": 0
+     },
+     "certificate_cell": {
+      "drops": 16,
+      "own_would_agree": 0
+     }
+    }
+   },
+   {
+    "scheme": "R",
+    "budget": 138,
+    "freed": [
+     3,
+     8,
+     16,
+     20,
+     22
+    ],
+    "gated": true,
+    "state": "EXHAUSTED",
+    "cores": 15,
+    "residual": 1,
+    "own_residual": true,
+    "own_excluded": false,
+    "drops": {
+     "binomial": {
+      "drops": 45,
+      "own_would_agree": 0
+     },
+     "certificate_cell": {
+      "drops": 15,
+      "own_would_agree": 0
+     }
+    }
+   }
+  ],
+  "k7_drops_recorded": {
+   "binomial": {
+    "drops": 282,
+    "own_would_agree": 0
+   },
+   "certificate_cell": {
+    "drops": 94,
+    "own_would_agree": 0
+   }
+  },
+  "k7_ungated_own_excluded": [],
+  "k8": {
+   "a": {
+    "headers": 1,
+    "sha_ok": true,
+    "rows": [
+     [
+      "ALL_REFUTED",
+      1
+     ],
+     [
+      "ALL_REFUTED",
+      1
+     ],
+     [
+      "ALL_REFUTED",
+      1
+     ],
+     [
+      "ALL_REFUTED",
+      1
+     ]
+    ]
+   },
+   "b": {
+    "headers": 1,
+    "scheme": "L000",
+    "sha_ok": true,
+    "rows": [
+     "UNSAT",
+     "UNSAT",
+     "UNSAT"
+    ]
+   }
+  },
+  "k9_k10": {
+   "kill": {
+    "children": 1,
+    "child_is_cegar": true,
+    "left": 0,
+    "rows": []
+   },
+   "stop": {
+    "children": 1,
+    "child_is_cegar": true,
+    "left": 0,
+    "rows": [
+     [
+      "INTERRUPTED",
+      8.16
+     ]
+    ]
+   }
+  },
+  "k11": {
+   "why": "timeout",
+   "child_gone": true
+  },
+  "k12": {
+   "unsat_side": [
+    "UNSAT",
+    "UNSAT",
+    "UNSAT",
+    "UNSAT",
+    "UNSAT",
+    "UNSAT",
+    "UNSAT",
+    "UNSAT",
+    "UNSAT",
+    "UNSAT",
+    "UNSAT",
+    "UNSAT"
+   ],
+   "without_core": "SAT",
+   "k2_one_withheld": [
+    "UNSAT",
+    "SAT",
+    "SAT",
+    "UNSAT",
+    "UNSAT",
+    "SAT",
+    "SAT"
+   ]
+  },
+  "k13_k16": {
+   "k13": {
+    "status": "NOT_EXHAUSTED",
+    "reason": null,
+    "patterns": 0,
+    "cores": 0,
+    "residual": 0,
+    "cert_timeouts": 0,
+    "verdicts": [],
+    "cap_reason": "residual"
+   },
+   "k14": {
+    "status": "NOT_EXHAUSTED",
+    "reason": null,
+    "patterns": 3,
+    "cores": 3,
+    "residual": 0,
+    "cert_timeouts": 0,
+    "verdicts": [
+     "infeasible_all_fields"
+    ],
+    "cap_reason": "patterns"
+   },
+   "k15": {
+    "status": "UNDECIDED",
+    "reason": "cegar_time_limit_0_s",
+    "patterns": null,
+    "cores": 0,
+    "residual": null,
+    "cert_timeouts": null,
+    "verdicts": [],
+    "cap_reason": null
+   },
+   "k16": {
+    "status": "ALL_REFUTED",
+    "reason": null,
+    "patterns": 1,
+    "cores": 0,
+    "residual": 1,
+    "cert_timeouts": 1,
+    "verdicts": [
+     "infeasible_all_fields"
+    ],
+    "cap_reason": null
+   }
+  }
+ },
+ "control_dir": "results/ctl14_20261121T140223Z"
+}

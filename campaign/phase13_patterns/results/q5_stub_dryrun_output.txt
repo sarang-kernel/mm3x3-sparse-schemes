@@ -1,0 +1,45 @@
+source files (unmodified):
+9f083e897b2538e36b27408fd1733d256b5e25d7480399bc7d973b3f231d4127  /ephemeral/sarang/scratch/q5test_src/b2_ladder_cmd.sh
+7b7750b398f547f3983994ce7946312e60f5a2e65293e69a0259e2580b5ff99f  /ephemeral/sarang/scratch/q5test_src/q5_job.sh
+1d2e5aabad532a038d87dce54351010f7b82c603180ed646703ad0e4f9839ef4  test_q5_stub.sh
+CASE q5 99 1: exit 4 (want 4) PASS
+CASE q5 100 10: exit 4 (want 4) PASS
+CASE q5 100 0: exit 4 (want 4) PASS
+CASE q5 100 9: exit 0 (want 0) PASS
+calls:
+call out=B2/r3_u100 seed=5400 cap=165/170 pplus=0.0005 T=0.5-3.0
+call out=B2/r3_u101 seed=5401 cap=165/170 pplus=0.0005 T=0.5-3.0
+call out=B2/r3_u102 seed=5402 cap=165/170 pplus=0.0005 T=0.5-3.0
+call out=B2/r3_u103 seed=5403 cap=165/170 pplus=0.0005 T=0.5-3.0
+call out=B2/r3_u104 seed=5404 cap=165/170 pplus=0.0005 T=0.5-3.0
+call out=B2/r3_u105 seed=5405 cap=165/170 pplus=0.0005 T=0.5-3.0
+call out=B2/r3_u106 seed=5406 cap=165/170 pplus=0.0005 T=0.5-3.0
+call out=B2/r3_u107 seed=5407 cap=165/170 pplus=0.0005 T=0.5-3.0
+call out=B2/r3_u108 seed=5408 cap=165/170 pplus=0.0005 T=0.5-3.0
+matching unit calls: 9
+control called
+P13Q5_u100-108_20261120T2338Z
+P13Q5_u100-108_20261120T2338Z.tgz
+CASE q5 104 1 again: exit 5 (want 5) PASS
+CASE ladder 3 default T: exit 0 (want 0) PASS
+default-T unit calls: 1
+CASE ladder 3 T reversed: exit 4 (want 4) PASS
+CASE ladder 3 TMIN 0: exit 4 (want 4) PASS
+CASE ladder 3 TMAX x: exit 4 (want 4) PASS
+CASE ladder 3 TMIN -1: exit 4 (want 4) PASS
+CASE ladder 2 with T args: exit 4 (want 4) PASS
+CASE ladder 3 TMIN only: exit 4 (want 4) PASS
+CASE ladder 3 eight args: exit 4 (want 4) PASS
+CASE ladder 3 empty T: exit 4 (want 4) PASS
+CASE ladder 1: exit 0 (want 0) PASS
+rung-1 unit calls at T 0.3-2.0: 9
+CASE ladder 2: exit 0 (want 0) PASS
+rung-2 unit calls at T 0.3-2.0: 6
+run_info.txt of the Q5 dry run:
+run P13Q5_u100-108_20261120T2338Z (units 100 to 108) in /ephemeral/sarang/scratch/mm3x3_test_q5/keep/runs/P13Q5_u100-108_20261120T2338Z from job folder /ephemeral/sarang/scratch/mm3x3_test_q5/job, 2026-11-20T23:38:14Z
+2e6944924ab1dc59f47541d0dbe8594fa370bff0e3c4d183577bfddf3a19bf6c  /ephemeral/sarang/scratch/mm3x3_test_q5/job/q5_job.sh
+73cb3858a687a8494ca3323053016282f3dad39d42cf62ca4e79dda2aac7d9ac  PREREG_phase13.md
+0742d7b7a49ba44d9c1ab2e1e3ef1272d091a295f16c68ed756a05c8c3254434  b2_ladder_cmd.sh
+0 %, 100 MiB, 80000 MiB
+ladder exit 0, 2026-11-20T23:38:14Z
+CASE run_info hash lines: 3 (want 3) PASS

@@ -1,0 +1,5889 @@
+{
+ "prefix": "B3_",
+ "library_patterns": 142,
+ "started": 142,
+ "not_started": [],
+ "b_complete": 142,
+ "not_b_complete": [],
+ "field_classes": [
+  "every field"
+ ],
+ "patterns_with_R_hits": [
+  "L000",
+  "L003",
+  "L004",
+  "L005",
+  "L014",
+  "L015",
+  "L016",
+  "L017",
+  "L018",
+  "L036",
+  "L037",
+  "L038"
+ ],
+ "new_hits": [],
+ "contradictions": [],
+ "freed_sets": 248002,
+ "cpu_h": 65.21,
+ "patterns": [
+  {
+   "name": "L000",
+   "qdir": "B3_L000",
+   "b_complete": true,
+   "statement": "every scheme of rank at most 23 (freed products may vanish) and support at most 138 over every field that keeps the supports of any 20 products of this pattern has R's support pattern (up to the pattern maps)",
+   "params": {
+    "K": 3,
+    "budget": 138,
+    "nshards": 64,
+    "code_sha256": "697c779073dba902c435bca10ff75469b3ab261e7ebed32fe313da8a1434ad68"
+   },
+   "field_class": "every field",
+   "covers_char": {
+    "3": true,
+    "5": true,
+    "7": true
+   },
+   "reps": 1771,
+   "status": {
+    "UNSAT": 1750,
+    "SOLVED": 21
+   },
+   "solved_sets": {
+    "R_only": 21,
+    "new": 0,
+    "open": 0,
+    "capped": 0
+   },
+   "hits_by_kind": {
+    "R": 21,
+    "S139": 0,
+    "new": 0
+   },
+   "new_hits": [],
+   "contradictions": [],
+   "rows_with_cores_without_xcheck_unsat": 0,
+   "cores": 0,
+   "open": [],
+   "cpu_h": 0.482,
+   "hit_files": [
+    "HIT_0_1_2.json",
+    "HIT_1_2_10.json",
+    "HIT_1_2_11.json",
+    "HIT_1_2_12.json",
+    "HIT_1_2_13.json",
+    "HIT_1_2_14.json",
+    "HIT_1_2_15.json",
+    "HIT_1_2_16.json",
+    "HIT_1_2_17.json",
+    "HIT_1_2_18.json",
+    "HIT_1_2_19.json",
+    "HIT_1_2_20.json",
+    "HIT_1_2_21.json",
+    "HIT_1_2_22.json",
+    "HIT_1_2_3.json",
+    "HIT_1_2_4.json",
+    "HIT_1_2_5.json",
+    "HIT_1_2_6.json",
+    "HIT_1_2_7.json",
+    "HIT_1_2_8.json",
+    "HIT_1_2_9.json"
+   ]
+  },
+  {
+   "name": "L001",
+   "qdir": "B3_L001",
+   "b_complete": true,
+   "statement": "no scheme of rank at most 23 (freed products may vanish) and support at most 138 over every field keeps the supports of any 20 products of this pattern",
+   "params": {
+    "K": 3,
+    "budget": 138,
+    "nshards": 64,
+    "code_sha256": "697c779073dba902c435bca10ff75469b3ab261e7ebed32fe313da8a1434ad68"
+   },
+   "field_class": "every field",
+   "covers_char": {
+    "3": true,
+    "5": true,
+    "7": true
+   },
+   "reps": 1771,
+   "status": {
+    "UNSAT": 1769,
+    "ALL_REFUTED": 2
+   },
+   "solved_sets": {
+    "R_only": 0,
+    "new": 0,
+    "open": 0,
+    "capped": 0
+   },
+   "hits_by_kind": {
+    "R": 0,
+    "S139": 0,
+    "new": 0
+   },
+   "new_hits": [],
+   "contradictions": [],
+   "rows_with_cores_without_xcheck_unsat": 0,
+   "cores": 2,
+   "open": [],
+   "cpu_h": 0.47,
+   "hit_files": []
+  },
+  {
+   "name": "L002",
+   "qdir": "B3_L002",
+   "b_complete": true,
+   "statement": "no scheme of rank at most 23 (freed products may vanish) and support at most 138 over every field keeps the supports of any 20 products of this pattern",
+   "params": {
+    "K": 3,
+    "budget": 138,
+    "nshards": 64,
+    "code_sha256": "697c779073dba902c435bca10ff75469b3ab261e7ebed32fe313da8a1434ad68"
+   },
+   "field_class": "every field",
+   "covers_char": {
+    "3": true,
+    "5": true,
+    "7": true
+   },
+   "reps": 1771,
+   "status": {
+    "UNSAT": 1769,
+    "ALL_REFUTED": 2
+   },
+   "solved_sets": {
+    "R_only": 0,
+    "new": 0,
+    "open": 0,
+    "capped": 0
+   },
+   "hits_by_kind": {
+    "R": 0,
+    "S139": 0,
+    "new": 0
+   },
+   "new_hits": [],
+   "contradictions": [],
+   "rows_with_cores_without_xcheck_unsat": 0,
+   "cores": 2,
+   "open": [],
+   "cpu_h": 0.467,
+   "hit_files": []
+  },
+  {
+   "name": "L003",
+   "qdir": "B3_L003",
+   "b_complete": true,
+   "statement": "every scheme of rank at most 23 (freed products may vanish) and support at most 138 over every field that keeps the supports of any 20 products of this pattern has R's support pattern (up to the pattern maps)",
+   "params": {
+    "K": 3,
+    "budget": 138,
+    "nshards": 64,
+    "code_sha256": "697c779073dba902c435bca10ff75469b3ab261e7ebed32fe313da8a1434ad68"
+   },
+   "field_class": "every field",
+   "covers_char": {
+    "3": true,
+    "5": true,
+    "7": true
+   },
+   "reps": 1771,
+   "status": {
+    "UNSAT": 1770,
+    "SOLVED": 1
+   },
+   "solved_sets": {
+    "R_only": 1,
+    "new": 0,
+    "open": 0,
+    "capped": 0
+   },
+   "hits_by_kind": {
+    "R": 1,
+    "S139": 0,
+    "new": 0
+   },
+   "new_hits": [],
+   "contradictions": [],
+   "rows_with_cores_without_xcheck_unsat": 0,
+   "cores": 0,
+   "open": [],
+   "cpu_h": 0.469,
+   "hit_files": [
+    "HIT_9_19_21.json"
+   ]
+  },
+  {
+   "name": "L004",
+   "qdir": "B3_L004",
+   "b_complete": true,
+   "statement": "every scheme of rank at most 23 (freed products may vanish) and support at most 138 over every field that keeps the supports of any 20 products of this pattern has R's support pattern (up to the pattern maps)",
+   "params": {
+    "K": 3,
+    "budget": 138,
+    "nshards": 64,
+    "code_sha256": "697c779073dba902c435bca10ff75469b3ab261e7ebed32fe313da8a1434ad68"
+   },
+   "field_class": "every field",
+   "covers_char": {
+    "3": true,
+    "5": true,
+    "7": true
+   },
+   "reps": 1771,
+   "status": {
+    "UNSAT": 1750,
+    "SOLVED": 21
+   },
+   "solved_sets": {
+    "R_only": 21,
+    "new": 0,
+    "open": 0,
+    "capped": 0
+   },
+   "hits_by_kind": {
+    "R": 21,
+    "S139": 0,
+    "new": 0
+   },
+   "new_hits": [],
+   "contradictions": [],
+   "rows_with_cores_without_xcheck_unsat": 0,
+   "cores": 0,
+   "open": [],
+   "cpu_h": 0.48,
+   "hit_files": [
+    "HIT_0_1_2.json",
+    "HIT_1_2_10.json",
+    "HIT_1_2_11.json",
+    "HIT_1_2_12.json",
+    "HIT_1_2_13.json",
+    "HIT_1_2_14.json",
+    "HIT_1_2_15.json",
+    "HIT_1_2_16.json",
+    "HIT_1_2_17.json",
+    "HIT_1_2_18.json",
+    "HIT_1_2_19.json",
+    "HIT_1_2_20.json",
+    "HIT_1_2_21.json",
+    "HIT_1_2_22.json",
+    "HIT_1_2_3.json",
+    "HIT_1_2_4.json",
+    "HIT_1_2_5.json",
+    "HIT_1_2_6.json",
+    "HIT_1_2_7.json",
+    "HIT_1_2_8.json",
+    "HIT_1_2_9.json"
+   ]
+  },
+  {
+   "name": "L005",
+   "qdir": "B3_L005",
+   "b_complete": true,
+   "statement": "every scheme of rank at most 23 (freed products may vanish) and support at most 138 over every field that keeps the supports of any 20 products of this pattern has R's support pattern (up to the pattern maps)",
+   "params": {
+    "K": 3,
+    "budget": 138,
+    "nshards": 64,
+    "code_sha256": "697c779073dba902c435bca10ff75469b3ab261e7ebed32fe313da8a1434ad68"
+   },
+   "field_class": "every field",
+   "covers_char": {
+    "3": true,
+    "5": true,
+    "7": true
+   },
+   "reps": 1771,
+   "status": {
+    "UNSAT": 1750,
+    "SOLVED": 21
+   },
+   "solved_sets": {
+    "R_only": 21,
+    "new": 0,
+    "open": 0,
+    "capped": 0
+   },
+   "hits_by_kind": {
+    "R": 21,
+    "S139": 0,
+    "new": 0
+   },
+   "new_hits": [],
+   "contradictions": [],
+   "rows_with_cores_without_xcheck_unsat": 0,
+   "cores": 0,
+   "open": [],
+   "cpu_h": 0.483,
+   "hit_files": [
+    "HIT_0_1_2.json",
+    "HIT_1_2_10.json",
+    "HIT_1_2_11.json",
+    "HIT_1_2_12.json",
+    "HIT_1_2_13.json",
+    "HIT_1_2_14.json",
+    "HIT_1_2_15.json",
+    "HIT_1_2_16.json",
+    "HIT_1_2_17.json",
+    "HIT_1_2_18.json",
+    "HIT_1_2_19.json",
+    "HIT_1_2_20.json",
+    "HIT_1_2_21.json",
+    "HIT_1_2_22.json",
+    "HIT_1_2_3.json",
+    "HIT_1_2_4.json",
+    "HIT_1_2_5.json",
+    "HIT_1_2_6.json",
+    "HIT_1_2_7.json",
+    "HIT_1_2_8.json",
+    "HIT_1_2_9.json"
+   ]
+  },
+  {
+   "name": "L006",
+   "qdir": "B3_L006",
+   "b_complete": true,
+   "statement": "no scheme of rank at most 23 (freed products may vanish) and support at most 138 over every field keeps the supports of any 20 products of this pattern",
+   "params": {
+    "K": 3,
+    "budget": 138,
+    "nshards": 64,
+    "code_sha256": "697c779073dba902c435bca10ff75469b3ab261e7ebed32fe313da8a1434ad68"
+   },
+   "field_class": "every field",
+   "covers_char": {
+    "3": true,
+    "5": true,
+    "7": true
+   },
+   "reps": 1771,
+   "status": {
+    "UNSAT": 1771
+   },
+   "solved_sets": {
+    "R_only": 0,
+    "new": 0,
+    "open": 0,
+    "capped": 0
+   },
+   "hits_by_kind": {
+    "R": 0,
+    "S139": 0,
+    "new": 0
+   },
+   "new_hits": [],
+   "contradictions": [],
+   "rows_with_cores_without_xcheck_unsat": 0,
+   "cores": 0,
+   "open": [],
+   "cpu_h": 0.466,
+   "hit_files": []
+  },
+  {
+   "name": "L007",
+   "qdir": "B3_L007",
+   "b_complete": true,
+   "statement": "no scheme of rank at most 23 (freed products may vanish) and support at most 138 over every field keeps the supports of any 20 products of this pattern",
+   "params": {
+    "K": 3,
+    "budget": 138,
+    "nshards": 64,
+    "code_sha256": "697c779073dba902c435bca10ff75469b3ab261e7ebed32fe313da8a1434ad68"
+   },
+   "field_class": "every field",
+   "covers_char": {
+    "3": true,
+    "5": true,
+    "7": true
+   },
+   "reps": 1771,
+   "status": {
+    "UNSAT": 1771
+   },
+   "solved_sets": {
+    "R_only": 0,
+    "new": 0,
+    "open": 0,
+    "capped": 0
+   },
+   "hits_by_kind": {
+    "R": 0,
+    "S139": 0,
+    "new": 0
+   },
+   "new_hits": [],
+   "contradictions": [],
+   "rows_with_cores_without_xcheck_unsat": 0,
+   "cores": 0,
+   "open": [],
+   "cpu_h": 0.467,
+   "hit_files": []
+  },
+  {
+   "name": "L008",
+   "qdir": "B3_L008",
+   "b_complete": true,
+   "statement": "no scheme of rank at most 23 (freed products may vanish) and support at most 138 over every field keeps the supports of any 20 products of this pattern",
+   "params": {
+    "K": 3,
+    "budget": 138,
+    "nshards": 64,
+    "code_sha256": "697c779073dba902c435bca10ff75469b3ab261e7ebed32fe313da8a1434ad68"
+   },
+   "field_class": "every field",
+   "covers_char": {
+    "3": true,
+    "5": true,
+    "7": true
+   },
+   "reps": 1771,
+   "status": {
+    "UNSAT": 1771
+   },
+   "solved_sets": {
+    "R_only": 0,
+    "new": 0,
+    "open": 0,
+    "capped": 0
+   },
+   "hits_by_kind": {
+    "R": 0,
+    "S139": 0,
+    "new": 0
+   },
+   "new_hits": [],
+   "contradictions": [],
+   "rows_with_cores_without_xcheck_unsat": 0,
+   "cores": 0,
+   "open": [],
+   "cpu_h": 0.468,
+   "hit_files": []
+  },
+  {
+   "name": "L009",
+   "qdir": "B3_L009",
+   "b_complete": true,
+   "statement": "no scheme of rank at most 23 (freed products may vanish) and support at most 138 over every field keeps the supports of any 20 products of this pattern",
+   "params": {
+    "K": 3,
+    "budget": 138,
+    "nshards": 64,
+    "code_sha256": "697c779073dba902c435bca10ff75469b3ab261e7ebed32fe313da8a1434ad68"
+   },
+   "field_class": "every field",
+   "covers_char": {
+    "3": true,
+    "5": true,
+    "7": true
+   },
+   "reps": 1771,
+   "status": {
+    "UNSAT": 1771
+   },
+   "solved_sets": {
+    "R_only": 0,
+    "new": 0,
+    "open": 0,
+    "capped": 0
+   },
+   "hits_by_kind": {
+    "R": 0,
+    "S139": 0,
+    "new": 0
+   },
+   "new_hits": [],
+   "contradictions": [],
+   "rows_with_cores_without_xcheck_unsat": 0,
+   "cores": 0,
+   "open": [],
+   "cpu_h": 0.465,
+   "hit_files": []
+  },
+  {
+   "name": "L010",
+   "qdir": "B3_L010",
+   "b_complete": true,
+   "statement": "no scheme of rank at most 23 (freed products may vanish) and support at most 138 over every field keeps the supports of any 20 products of this pattern",
+   "params": {
+    "K": 3,
+    "budget": 138,
+    "nshards": 64,
+    "code_sha256": "697c779073dba902c435bca10ff75469b3ab261e7ebed32fe313da8a1434ad68"
+   },
+   "field_class": "every field",
+   "covers_char": {
+    "3": true,
+    "5": true,
+    "7": true
+   },
+   "reps": 1771,
+   "status": {
+    "UNSAT": 1771
+   },
+   "solved_sets": {
+    "R_only": 0,
+    "new": 0,
+    "open": 0,
+    "capped": 0
+   },
+   "hits_by_kind": {
+    "R": 0,
+    "S139": 0,
+    "new": 0
+   },
+   "new_hits": [],
+   "contradictions": [],
+   "rows_with_cores_without_xcheck_unsat": 0,
+   "cores": 0,
+   "open": [],
+   "cpu_h": 0.467,
+   "hit_files": []
+  },
+  {
+   "name": "L011",
+   "qdir": "B3_L011",
+   "b_complete": true,
+   "statement": "no scheme of rank at most 23 (freed products may vanish) and support at most 138 over every field keeps the supports of any 20 products of this pattern",
+   "params": {
+    "K": 3,
+    "budget": 138,
+    "nshards": 64,
+    "code_sha256": "697c779073dba902c435bca10ff75469b3ab261e7ebed32fe313da8a1434ad68"
+   },
+   "field_class": "every field",
+   "covers_char": {
+    "3": true,
+    "5": true,
+    "7": true
+   },
+   "reps": 1771,
+   "status": {
+    "UNSAT": 1771
+   },
+   "solved_sets": {
+    "R_only": 0,
+    "new": 0,
+    "open": 0,
+    "capped": 0
+   },
+   "hits_by_kind": {
+    "R": 0,
+    "S139": 0,
+    "new": 0
+   },
+   "new_hits": [],
+   "contradictions": [],
+   "rows_with_cores_without_xcheck_unsat": 0,
+   "cores": 0,
+   "open": [],
+   "cpu_h": 0.464,
+   "hit_files": []
+  },
+  {
+   "name": "L012",
+   "qdir": "B3_L012",
+   "b_complete": true,
+   "statement": "no scheme of rank at most 23 (freed products may vanish) and support at most 138 over every field keeps the supports of any 20 products of this pattern",
+   "params": {
+    "K": 3,
+    "budget": 138,
+    "nshards": 64,
+    "code_sha256": "697c779073dba902c435bca10ff75469b3ab261e7ebed32fe313da8a1434ad68"
+   },
+   "field_class": "every field",
+   "covers_char": {
+    "3": true,
+    "5": true,
+    "7": true
+   },
+   "reps": 1771,
+   "status": {
+    "UNSAT": 1771
+   },
+   "solved_sets": {
+    "R_only": 0,
+    "new": 0,
+    "open": 0,
+    "capped": 0
+   },
+   "hits_by_kind": {
+    "R": 0,
+    "S139": 0,
+    "new": 0
+   },
+   "new_hits": [],
+   "contradictions": [],
+   "rows_with_cores_without_xcheck_unsat": 0,
+   "cores": 0,
+   "open": [],
+   "cpu_h": 0.464,
+   "hit_files": []
+  },
+  {
+   "name": "L013",
+   "qdir": "B3_L013",
+   "b_complete": true,
+   "statement": "no scheme of rank at most 23 (freed products may vanish) and support at most 138 over every field keeps the supports of any 20 products of this pattern",
+   "params": {
+    "K": 3,
+    "budget": 138,
+    "nshards": 64,
+    "code_sha256": "697c779073dba902c435bca10ff75469b3ab261e7ebed32fe313da8a1434ad68"
+   },
+   "field_class": "every field",
+   "covers_char": {
+    "3": true,
+    "5": true,
+    "7": true
+   },
+   "reps": 1771,
+   "status": {
+    "UNSAT": 1771
+   },
+   "solved_sets": {
+    "R_only": 0,
+    "new": 0,
+    "open": 0,
+    "capped": 0
+   },
+   "hits_by_kind": {
+    "R": 0,
+    "S139": 0,
+    "new": 0
+   },
+   "new_hits": [],
+   "contradictions": [],
+   "rows_with_cores_without_xcheck_unsat": 0,
+   "cores": 0,
+   "open": [],
+   "cpu_h": 0.463,
+   "hit_files": []
+  },
+  {
+   "name": "L014",
+   "qdir": "B3_L014",
+   "b_complete": true,
+   "statement": "every scheme of rank at most 23 (freed products may vanish) and support at most 138 over every field that keeps the supports of any 20 products of this pattern has R's support pattern (up to the pattern maps)",
+   "params": {
+    "K": 3,
+    "budget": 138,
+    "nshards": 64,
+    "code_sha256": "697c779073dba902c435bca10ff75469b3ab261e7ebed32fe313da8a1434ad68"
+   },
+   "field_class": "every field",
+   "covers_char": {
+    "3": true,
+    "5": true,
+    "7": true
+   },
+   "reps": 901,
+   "status": {
+    "UNSAT": 900,
+    "SOLVED": 1
+   },
+   "solved_sets": {
+    "R_only": 1,
+    "new": 0,
+    "open": 0,
+    "capped": 0
+   },
+   "hits_by_kind": {
+    "R": 1,
+    "S139": 0,
+    "new": 0
+   },
+   "new_hits": [],
+   "contradictions": [],
+   "rows_with_cores_without_xcheck_unsat": 0,
+   "cores": 0,
+   "open": [],
+   "cpu_h": 0.239,
+   "hit_files": [
+    "HIT_1_2_4.json"
+   ]
+  },
+  {
+   "name": "L015",
+   "qdir": "B3_L015",
+   "b_complete": true,
+   "statement": "every scheme of rank at most 23 (freed products may vanish) and support at most 138 over every field that keeps the supports of any 20 products of this pattern has R's support pattern (up to the pattern maps)",
+   "params": {
+    "K": 3,
+    "budget": 138,
+    "nshards": 64,
+    "code_sha256": "697c779073dba902c435bca10ff75469b3ab261e7ebed32fe313da8a1434ad68"
+   },
+   "field_class": "every field",
+   "covers_char": {
+    "3": true,
+    "5": true,
+    "7": true
+   },
+   "reps": 1771,
+   "status": {
+    "UNSAT": 1750,
+    "SOLVED": 21
+   },
+   "solved_sets": {
+    "R_only": 21,
+    "new": 0,
+    "open": 0,
+    "capped": 0
+   },
+   "hits_by_kind": {
+    "R": 21,
+    "S139": 0,
+    "new": 0
+   },
+   "new_hits": [],
+   "contradictions": [],
+   "rows_with_cores_without_xcheck_unsat": 0,
+   "cores": 0,
+   "open": [],
+   "cpu_h": 0.477,
+   "hit_files": [
+    "HIT_0_6_15.json",
+    "HIT_1_6_15.json",
+    "HIT_2_6_15.json",
+    "HIT_3_6_15.json",
+    "HIT_4_6_15.json",
+    "HIT_5_6_15.json",
+    "HIT_6_10_15.json",
+    "HIT_6_11_15.json",
+    "HIT_6_12_15.json",
+    "HIT_6_13_15.json",
+    "HIT_6_14_15.json",
+    "HIT_6_15_16.json",
+    "HIT_6_15_17.json",
+    "HIT_6_15_18.json",
+    "HIT_6_15_19.json",
+    "HIT_6_15_20.json",
+    "HIT_6_15_21.json",
+    "HIT_6_15_22.json",
+    "HIT_6_7_15.json",
+    "HIT_6_8_15.json",
+    "HIT_6_9_15.json"
+   ]
+  },
+  {
+   "name": "L016",
+   "qdir": "B3_L016",
+   "b_complete": true,
+   "statement": "every scheme of rank at most 23 (freed products may vanish) and support at most 138 over every field that keeps the supports of any 20 products of this pattern has R's support pattern (up to the pattern maps)",
+   "params": {
+    "K": 3,
+    "budget": 138,
+    "nshards": 64,
+    "code_sha256": "697c779073dba902c435bca10ff75469b3ab261e7ebed32fe313da8a1434ad68"
+   },
+   "field_class": "every field",
+   "covers_char": {
+    "3": true,
+    "5": true,
+    "7": true
+   },
+   "reps": 1771,
+   "status": {
+    "UNSAT": 1770,
+    "SOLVED": 1
+   },
+   "solved_sets": {
+    "R_only": 1,
+    "new": 0,
+    "open": 0,
+    "capped": 0
+   },
+   "hits_by_kind": {
+    "R": 1,
+    "S139": 0,
+    "new": 0
+   },
+   "new_hits": [],
+   "contradictions": [],
+   "rows_with_cores_without_xcheck_unsat": 0,
+   "cores": 0,
+   "open": [],
+   "cpu_h": 0.465,
+   "hit_files": [
+    "HIT_9_20_21.json"
+   ]
+  },
+  {
+   "name": "L017",
+   "qdir": "B3_L017",
+   "b_complete": true,
+   "statement": "every scheme of rank at most 23 (freed products may vanish) and support at most 138 over every field that keeps the supports of any 20 products of this pattern has R's support pattern (up to the pattern maps)",
+   "params": {
+    "K": 3,
+    "budget": 138,
+    "nshards": 64,
+    "code_sha256": "697c779073dba902c435bca10ff75469b3ab261e7ebed32fe313da8a1434ad68"
+   },
+   "field_class": "every field",
+   "covers_char": {
+    "3": true,
+    "5": true,
+    "7": true
+   },
+   "reps": 1771,
+   "status": {
+    "UNSAT": 1770,
+    "SOLVED": 1
+   },
+   "solved_sets": {
+    "R_only": 1,
+    "new": 0,
+    "open": 0,
+    "capped": 0
+   },
+   "hits_by_kind": {
+    "R": 1,
+    "S139": 0,
+    "new": 0
+   },
+   "new_hits": [],
+   "contradictions": [],
+   "rows_with_cores_without_xcheck_unsat": 0,
+   "cores": 0,
+   "open": [],
+   "cpu_h": 0.468,
+   "hit_files": [
+    "HIT_9_19_21.json"
+   ]
+  },
+  {
+   "name": "L018",
+   "qdir": "B3_L018",
+   "b_complete": true,
+   "statement": "every scheme of rank at most 23 (freed products may vanish) and support at most 138 over every field that keeps the supports of any 20 products of this pattern has R's support pattern (up to the pattern maps)",
+   "params": {
+    "K": 3,
+    "budget": 138,
+    "nshards": 64,
+    "code_sha256": "697c779073dba902c435bca10ff75469b3ab261e7ebed32fe313da8a1434ad68"
+   },
+   "field_class": "every field",
+   "covers_char": {
+    "3": true,
+    "5": true,
+    "7": true
+   },
+   "reps": 1771,
+   "status": {
+    "UNSAT": 1750,
+    "SOLVED": 21
+   },
+   "solved_sets": {
+    "R_only": 21,
+    "new": 0,
+    "open": 0,
+    "capped": 0
+   },
+   "hits_by_kind": {
+    "R": 21,
+    "S139": 0,
+    "new": 0
+   },
+   "new_hits": [],
+   "contradictions": [],
+   "rows_with_cores_without_xcheck_unsat": 0,
+   "cores": 0,
+   "open": [],
+   "cpu_h": 0.479,
+   "hit_files": [
+    "HIT_0_1_2.json",
+    "HIT_1_2_10.json",
+    "HIT_1_2_11.json",
+    "HIT_1_2_12.json",
+    "HIT_1_2_13.json",
+    "HIT_1_2_14.json",
+    "HIT_1_2_15.json",
+    "HIT_1_2_16.json",
+    "HIT_1_2_17.json",
+    "HIT_1_2_18.json",
+    "HIT_1_2_19.json",
+    "HIT_1_2_20.json",
+    "HIT_1_2_21.json",
+    "HIT_1_2_22.json",
+    "HIT_1_2_3.json",
+    "HIT_1_2_4.json",
+    "HIT_1_2_5.json",
+    "HIT_1_2_6.json",
+    "HIT_1_2_7.json",
+    "HIT_1_2_8.json",
+    "HIT_1_2_9.json"
+   ]
+  },
+  {
+   "name": "L019",
+   "qdir": "B3_L019",
+   "b_complete": true,
+   "statement": "no scheme of rank at most 23 (freed products may vanish) and support at most 138 over every field keeps the supports of any 20 products of this pattern",
+   "params": {
+    "K": 3,
+    "budget": 138,
+    "nshards": 64,
+    "code_sha256": "697c779073dba902c435bca10ff75469b3ab261e7ebed32fe313da8a1434ad68"
+   },
+   "field_class": "every field",
+   "covers_char": {
+    "3": true,
+    "5": true,
+    "7": true
+   },
+   "reps": 1771,
+   "status": {
+    "UNSAT": 1771
+   },
+   "solved_sets": {
+    "R_only": 0,
+    "new": 0,
+    "open": 0,
+    "capped": 0
+   },
+   "hits_by_kind": {
+    "R": 0,
+    "S139": 0,
+    "new": 0
+   },
+   "new_hits": [],
+   "contradictions": [],
+   "rows_with_cores_without_xcheck_unsat": 0,
+   "cores": 0,
+   "open": [],
+   "cpu_h": 0.466,
+   "hit_files": []
+  },
+  {
+   "name": "L020",
+   "qdir": "B3_L020",
+   "b_complete": true,
+   "statement": "no scheme of rank at most 23 (freed products may vanish) and support at most 138 over every field keeps the supports of any 20 products of this pattern",
+   "params": {
+    "K": 3,
+    "budget": 138,
+    "nshards": 64,
+    "code_sha256": "697c779073dba902c435bca10ff75469b3ab261e7ebed32fe313da8a1434ad68"
+   },
+   "field_class": "every field",
+   "covers_char": {
+    "3": true,
+    "5": true,
+    "7": true
+   },
+   "reps": 1771,
+   "status": {
+    "UNSAT": 1771
+   },
+   "solved_sets": {
+    "R_only": 0,
+    "new": 0,
+    "open": 0,
+    "capped": 0
+   },
+   "hits_by_kind": {
+    "R": 0,
+    "S139": 0,
+    "new": 0
+   },
+   "new_hits": [],
+   "contradictions": [],
+   "rows_with_cores_without_xcheck_unsat": 0,
+   "cores": 0,
+   "open": [],
+   "cpu_h": 0.465,
+   "hit_files": []
+  },
+  {
+   "name": "L021",
+   "qdir": "B3_L021",
+   "b_complete": true,
+   "statement": "no scheme of rank at most 23 (freed products may vanish) and support at most 138 over every field keeps the supports of any 20 products of this pattern",
+   "params": {
+    "K": 3,
+    "budget": 138,
+    "nshards": 64,
+    "code_sha256": "697c779073dba902c435bca10ff75469b3ab261e7ebed32fe313da8a1434ad68"
+   },
+   "field_class": "every field",
+   "covers_char": {
+    "3": true,
+    "5": true,
+    "7": true
+   },
+   "reps": 1771,
+   "status": {
+    "UNSAT": 1771
+   },
+   "solved_sets": {
+    "R_only": 0,
+    "new": 0,
+    "open": 0,
+    "capped": 0
+   },
+   "hits_by_kind": {
+    "R": 0,
+    "S139": 0,
+    "new": 0
+   },
+   "new_hits": [],
+   "contradictions": [],
+   "rows_with_cores_without_xcheck_unsat": 0,
+   "cores": 0,
+   "open": [],
+   "cpu_h": 0.464,
+   "hit_files": []
+  },
+  {
+   "name": "L022",
+   "qdir": "B3_L022",
+   "b_complete": true,
+   "statement": "no scheme of rank at most 23 (freed products may vanish) and support at most 138 over every field keeps the supports of any 20 products of this pattern",
+   "params": {
+    "K": 3,
+    "budget": 138,
+    "nshards": 64,
+    "code_sha256": "697c779073dba902c435bca10ff75469b3ab261e7ebed32fe313da8a1434ad68"
+   },
+   "field_class": "every field",
+   "covers_char": {
+    "3": true,
+    "5": true,
+    "7": true
+   },
+   "reps": 1771,
+   "status": {
+    "UNSAT": 1771
+   },
+   "solved_sets": {
+    "R_only": 0,
+    "new": 0,
+    "open": 0,
+    "capped": 0
+   },
+   "hits_by_kind": {
+    "R": 0,
+    "S139": 0,
+    "new": 0
+   },
+   "new_hits": [],
+   "contradictions": [],
+   "rows_with_cores_without_xcheck_unsat": 0,
+   "cores": 0,
+   "open": [],
+   "cpu_h": 0.467,
+   "hit_files": []
+  },
+  {
+   "name": "L023",
+   "qdir": "B3_L023",
+   "b_complete": true,
+   "statement": "no scheme of rank at most 23 (freed products may vanish) and support at most 138 over every field keeps the supports of any 20 products of this pattern",
+   "params": {
+    "K": 3,
+    "budget": 138,
+    "nshards": 64,
+    "code_sha256": "697c779073dba902c435bca10ff75469b3ab261e7ebed32fe313da8a1434ad68"
+   },
+   "field_class": "every field",
+   "covers_char": {
+    "3": true,
+    "5": true,
+    "7": true
+   },
+   "reps": 1771,
+   "status": {
+    "UNSAT": 1771
+   },
+   "solved_sets": {
+    "R_only": 0,
+    "new": 0,
+    "open": 0,
+    "capped": 0
+   },
+   "hits_by_kind": {
+    "R": 0,
+    "S139": 0,
+    "new": 0
+   },
+   "new_hits": [],
+   "contradictions": [],
+   "rows_with_cores_without_xcheck_unsat": 0,
+   "cores": 0,
+   "open": [],
+   "cpu_h": 0.465,
+   "hit_files": []
+  },
+  {
+   "name": "L024",
+   "qdir": "B3_L024",
+   "b_complete": true,
+   "statement": "no scheme of rank at most 23 (freed products may vanish) and support at most 138 over every field keeps the supports of any 20 products of this pattern",
+   "params": {
+    "K": 3,
+    "budget": 138,
+    "nshards": 64,
+    "code_sha256": "697c779073dba902c435bca10ff75469b3ab261e7ebed32fe313da8a1434ad68"
+   },
+   "field_class": "every field",
+   "covers_char": {
+    "3": true,
+    "5": true,
+    "7": true
+   },
+   "reps": 1771,
+   "status": {
+    "UNSAT": 1771
+   },
+   "solved_sets": {
+    "R_only": 0,
+    "new": 0,
+    "open": 0,
+    "capped": 0
+   },
+   "hits_by_kind": {
+    "R": 0,
+    "S139": 0,
+    "new": 0
+   },
+   "new_hits": [],
+   "contradictions": [],
+   "rows_with_cores_without_xcheck_unsat": 0,
+   "cores": 0,
+   "open": [],
+   "cpu_h": 0.469,
+   "hit_files": []
+  },
+  {
+   "name": "L025",
+   "qdir": "B3_L025",
+   "b_complete": true,
+   "statement": "no scheme of rank at most 23 (freed products may vanish) and support at most 138 over every field keeps the supports of any 20 products of this pattern",
+   "params": {
+    "K": 3,
+    "budget": 138,
+    "nshards": 64,
+    "code_sha256": "697c779073dba902c435bca10ff75469b3ab261e7ebed32fe313da8a1434ad68"
+   },
+   "field_class": "every field",
+   "covers_char": {
+    "3": true,
+    "5": true,
+    "7": true
+   },
+   "reps": 1771,
+   "status": {
+    "UNSAT": 1771
+   },
+   "solved_sets": {
+    "R_only": 0,
+    "new": 0,
+    "open": 0,
+    "capped": 0
+   },
+   "hits_by_kind": {
+    "R": 0,
+    "S139": 0,
+    "new": 0
+   },
+   "new_hits": [],
+   "contradictions": [],
+   "rows_with_cores_without_xcheck_unsat": 0,
+   "cores": 0,
+   "open": [],
+   "cpu_h": 0.466,
+   "hit_files": []
+  },
+  {
+   "name": "L026",
+   "qdir": "B3_L026",
+   "b_complete": true,
+   "statement": "no scheme of rank at most 23 (freed products may vanish) and support at most 138 over every field keeps the supports of any 20 products of this pattern",
+   "params": {
+    "K": 3,
+    "budget": 138,
+    "nshards": 64,
+    "code_sha256": "697c779073dba902c435bca10ff75469b3ab261e7ebed32fe313da8a1434ad68"
+   },
+   "field_class": "every field",
+   "covers_char": {
+    "3": true,
+    "5": true,
+    "7": true
+   },
+   "reps": 1771,
+   "status": {
+    "UNSAT": 1771
+   },
+   "solved_sets": {
+    "R_only": 0,
+    "new": 0,
+    "open": 0,
+    "capped": 0
+   },
+   "hits_by_kind": {
+    "R": 0,
+    "S139": 0,
+    "new": 0
+   },
+   "new_hits": [],
+   "contradictions": [],
+   "rows_with_cores_without_xcheck_unsat": 0,
+   "cores": 0,
+   "open": [],
+   "cpu_h": 0.468,
+   "hit_files": []
+  },
+  {
+   "name": "L027",
+   "qdir": "B3_L027",
+   "b_complete": true,
+   "statement": "no scheme of rank at most 23 (freed products may vanish) and support at most 138 over every field keeps the supports of any 20 products of this pattern",
+   "params": {
+    "K": 3,
+    "budget": 138,
+    "nshards": 64,
+    "code_sha256": "697c779073dba902c435bca10ff75469b3ab261e7ebed32fe313da8a1434ad68"
+   },
+   "field_class": "every field",
+   "covers_char": {
+    "3": true,
+    "5": true,
+    "7": true
+   },
+   "reps": 1771,
+   "status": {
+    "UNSAT": 1771
+   },
+   "solved_sets": {
+    "R_only": 0,
+    "new": 0,
+    "open": 0,
+    "capped": 0
+   },
+   "hits_by_kind": {
+    "R": 0,
+    "S139": 0,
+    "new": 0
+   },
+   "new_hits": [],
+   "contradictions": [],
+   "rows_with_cores_without_xcheck_unsat": 0,
+   "cores": 0,
+   "open": [],
+   "cpu_h": 0.467,
+   "hit_files": []
+  },
+  {
+   "name": "L028",
+   "qdir": "B3_L028",
+   "b_complete": true,
+   "statement": "no scheme of rank at most 23 (freed products may vanish) and support at most 138 over every field keeps the supports of any 20 products of this pattern",
+   "params": {
+    "K": 3,
+    "budget": 138,
+    "nshards": 64,
+    "code_sha256": "697c779073dba902c435bca10ff75469b3ab261e7ebed32fe313da8a1434ad68"
+   },
+   "field_class": "every field",
+   "covers_char": {
+    "3": true,
+    "5": true,
+    "7": true
+   },
+   "reps": 1771,
+   "status": {
+    "UNSAT": 1771
+   },
+   "solved_sets": {
+    "R_only": 0,
+    "new": 0,
+    "open": 0,
+    "capped": 0
+   },
+   "hits_by_kind": {
+    "R": 0,
+    "S139": 0,
+    "new": 0
+   },
+   "new_hits": [],
+   "contradictions": [],
+   "rows_with_cores_without_xcheck_unsat": 0,
+   "cores": 0,
+   "open": [],
+   "cpu_h": 0.465,
+   "hit_files": []
+  },
+  {
+   "name": "L029",
+   "qdir": "B3_L029",
+   "b_complete": true,
+   "statement": "no scheme of rank at most 23 (freed products may vanish) and support at most 138 over every field keeps the supports of any 20 products of this pattern",
+   "params": {
+    "K": 3,
+    "budget": 138,
+    "nshards": 64,
+    "code_sha256": "697c779073dba902c435bca10ff75469b3ab261e7ebed32fe313da8a1434ad68"
+   },
+   "field_class": "every field",
+   "covers_char": {
+    "3": true,
+    "5": true,
+    "7": true
+   },
+   "reps": 1771,
+   "status": {
+    "UNSAT": 1771
+   },
+   "solved_sets": {
+    "R_only": 0,
+    "new": 0,
+    "open": 0,
+    "capped": 0
+   },
+   "hits_by_kind": {
+    "R": 0,
+    "S139": 0,
+    "new": 0
+   },
+   "new_hits": [],
+   "contradictions": [],
+   "rows_with_cores_without_xcheck_unsat": 0,
+   "cores": 0,
+   "open": [],
+   "cpu_h": 0.466,
+   "hit_files": []
+  },
+  {
+   "name": "L030",
+   "qdir": "B3_L030",
+   "b_complete": true,
+   "statement": "no scheme of rank at most 23 (freed products may vanish) and support at most 138 over every field keeps the supports of any 20 products of this pattern",
+   "params": {
+    "K": 3,
+    "budget": 138,
+    "nshards": 64,
+    "code_sha256": "697c779073dba902c435bca10ff75469b3ab261e7ebed32fe313da8a1434ad68"
+   },
+   "field_class": "every field",
+   "covers_char": {
+    "3": true,
+    "5": true,
+    "7": true
+   },
+   "reps": 1771,
+   "status": {
+    "UNSAT": 1771
+   },
+   "solved_sets": {
+    "R_only": 0,
+    "new": 0,
+    "open": 0,
+    "capped": 0
+   },
+   "hits_by_kind": {
+    "R": 0,
+    "S139": 0,
+    "new": 0
+   },
+   "new_hits": [],
+   "contradictions": [],
+   "rows_with_cores_without_xcheck_unsat": 0,
+   "cores": 0,
+   "open": [],
+   "cpu_h": 0.467,
+   "hit_files": []
+  },
+  {
+   "name": "L031",
+   "qdir": "B3_L031",
+   "b_complete": true,
+   "statement": "no scheme of rank at most 23 (freed products may vanish) and support at most 138 over every field keeps the supports of any 20 products of this pattern",
+   "params": {
+    "K": 3,
+    "budget": 138,
+    "nshards": 64,
+    "code_sha256": "697c779073dba902c435bca10ff75469b3ab261e7ebed32fe313da8a1434ad68"
+   },
+   "field_class": "every field",
+   "covers_char": {
+    "3": true,
+    "5": true,
+    "7": true
+   },
+   "reps": 1771,
+   "status": {
+    "UNSAT": 1771
+   },
+   "solved_sets": {
+    "R_only": 0,
+    "new": 0,
+    "open": 0,
+    "capped": 0
+   },
+   "hits_by_kind": {
+    "R": 0,
+    "S139": 0,
+    "new": 0
+   },
+   "new_hits": [],
+   "contradictions": [],
+   "rows_with_cores_without_xcheck_unsat": 0,
+   "cores": 0,
+   "open": [],
+   "cpu_h": 0.465,
+   "hit_files": []
+  },
+  {
+   "name": "L032",
+   "qdir": "B3_L032",
+   "b_complete": true,
+   "statement": "no scheme of rank at most 23 (freed products may vanish) and support at most 138 over every field keeps the supports of any 20 products of this pattern",
+   "params": {
+    "K": 3,
+    "budget": 138,
+    "nshards": 64,
+    "code_sha256": "697c779073dba902c435bca10ff75469b3ab261e7ebed32fe313da8a1434ad68"
+   },
+   "field_class": "every field",
+   "covers_char": {
+    "3": true,
+    "5": true,
+    "7": true
+   },
+   "reps": 1771,
+   "status": {
+    "UNSAT": 1771
+   },
+   "solved_sets": {
+    "R_only": 0,
+    "new": 0,
+    "open": 0,
+    "capped": 0
+   },
+   "hits_by_kind": {
+    "R": 0,
+    "S139": 0,
+    "new": 0
+   },
+   "new_hits": [],
+   "contradictions": [],
+   "rows_with_cores_without_xcheck_unsat": 0,
+   "cores": 0,
+   "open": [],
+   "cpu_h": 0.462,
+   "hit_files": []
+  },
+  {
+   "name": "L033",
+   "qdir": "B3_L033",
+   "b_complete": true,
+   "statement": "no scheme of rank at most 23 (freed products may vanish) and support at most 138 over every field keeps the supports of any 20 products of this pattern",
+   "params": {
+    "K": 3,
+    "budget": 138,
+    "nshards": 64,
+    "code_sha256": "697c779073dba902c435bca10ff75469b3ab261e7ebed32fe313da8a1434ad68"
+   },
+   "field_class": "every field",
+   "covers_char": {
+    "3": true,
+    "5": true,
+    "7": true
+   },
+   "reps": 1771,
+   "status": {
+    "UNSAT": 1771
+   },
+   "solved_sets": {
+    "R_only": 0,
+    "new": 0,
+    "open": 0,
+    "capped": 0
+   },
+   "hits_by_kind": {
+    "R": 0,
+    "S139": 0,
+    "new": 0
+   },
+   "new_hits": [],
+   "contradictions": [],
+   "rows_with_cores_without_xcheck_unsat": 0,
+   "cores": 0,
+   "open": [],
+   "cpu_h": 0.465,
+   "hit_files": []
+  },
+  {
+   "name": "L034",
+   "qdir": "B3_L034",
+   "b_complete": true,
+   "statement": "no scheme of rank at most 23 (freed products may vanish) and support at most 138 over every field keeps the supports of any 20 products of this pattern",
+   "params": {
+    "K": 3,
+    "budget": 138,
+    "nshards": 64,
+    "code_sha256": "697c779073dba902c435bca10ff75469b3ab261e7ebed32fe313da8a1434ad68"
+   },
+   "field_class": "every field",
+   "covers_char": {
+    "3": true,
+    "5": true,
+    "7": true
+   },
+   "reps": 1771,
+   "status": {
+    "UNSAT": 1771
+   },
+   "solved_sets": {
+    "R_only": 0,
+    "new": 0,
+    "open": 0,
+    "capped": 0
+   },
+   "hits_by_kind": {
+    "R": 0,
+    "S139": 0,
+    "new": 0
+   },
+   "new_hits": [],
+   "contradictions": [],
+   "rows_with_cores_without_xcheck_unsat": 0,
+   "cores": 0,
+   "open": [],
+   "cpu_h": 0.464,
+   "hit_files": []
+  },
+  {
+   "name": "L035",
+   "qdir": "B3_L035",
+   "b_complete": true,
+   "statement": "no scheme of rank at most 23 (freed products may vanish) and support at most 138 over every field keeps the supports of any 20 products of this pattern",
+   "params": {
+    "K": 3,
+    "budget": 138,
+    "nshards": 64,
+    "code_sha256": "697c779073dba902c435bca10ff75469b3ab261e7ebed32fe313da8a1434ad68"
+   },
+   "field_class": "every field",
+   "covers_char": {
+    "3": true,
+    "5": true,
+    "7": true
+   },
+   "reps": 1771,
+   "status": {
+    "UNSAT": 1771
+   },
+   "solved_sets": {
+    "R_only": 0,
+    "new": 0,
+    "open": 0,
+    "capped": 0
+   },
+   "hits_by_kind": {
+    "R": 0,
+    "S139": 0,
+    "new": 0
+   },
+   "new_hits": [],
+   "contradictions": [],
+   "rows_with_cores_without_xcheck_unsat": 0,
+   "cores": 0,
+   "open": [],
+   "cpu_h": 0.466,
+   "hit_files": []
+  },
+  {
+   "name": "L036",
+   "qdir": "B3_L036",
+   "b_complete": true,
+   "statement": "every scheme of rank at most 23 (freed products may vanish) and support at most 138 over every field that keeps the supports of any 20 products of this pattern has R's support pattern (up to the pattern maps)",
+   "params": {
+    "K": 3,
+    "budget": 138,
+    "nshards": 64,
+    "code_sha256": "697c779073dba902c435bca10ff75469b3ab261e7ebed32fe313da8a1434ad68"
+   },
+   "field_class": "every field",
+   "covers_char": {
+    "3": true,
+    "5": true,
+    "7": true
+   },
+   "reps": 1771,
+   "status": {
+    "UNSAT": 1750,
+    "SOLVED": 21
+   },
+   "solved_sets": {
+    "R_only": 21,
+    "new": 0,
+    "open": 0,
+    "capped": 0
+   },
+   "hits_by_kind": {
+    "R": 21,
+    "S139": 0,
+    "new": 0
+   },
+   "new_hits": [],
+   "contradictions": [],
+   "rows_with_cores_without_xcheck_unsat": 0,
+   "cores": 0,
+   "open": [],
+   "cpu_h": 0.477,
+   "hit_files": [
+    "HIT_0_6_15.json",
+    "HIT_1_6_15.json",
+    "HIT_2_6_15.json",
+    "HIT_3_6_15.json",
+    "HIT_4_6_15.json",
+    "HIT_5_6_15.json",
+    "HIT_6_10_15.json",
+    "HIT_6_11_15.json",
+    "HIT_6_12_15.json",
+    "HIT_6_13_15.json",
+    "HIT_6_14_15.json",
+    "HIT_6_15_16.json",
+    "HIT_6_15_17.json",
+    "HIT_6_15_18.json",
+    "HIT_6_15_19.json",
+    "HIT_6_15_20.json",
+    "HIT_6_15_21.json",
+    "HIT_6_15_22.json",
+    "HIT_6_7_15.json",
+    "HIT_6_8_15.json",
+    "HIT_6_9_15.json"
+   ]
+  },
+  {
+   "name": "L037",
+   "qdir": "B3_L037",
+   "b_complete": true,
+   "statement": "every scheme of rank at most 23 (freed products may vanish) and support at most 138 over every field that keeps the supports of any 20 products of this pattern has R's support pattern (up to the pattern maps)",
+   "params": {
+    "K": 3,
+    "budget": 138,
+    "nshards": 64,
+    "code_sha256": "697c779073dba902c435bca10ff75469b3ab261e7ebed32fe313da8a1434ad68"
+   },
+   "field_class": "every field",
+   "covers_char": {
+    "3": true,
+    "5": true,
+    "7": true
+   },
+   "reps": 901,
+   "status": {
+    "UNSAT": 900,
+    "SOLVED": 1
+   },
+   "solved_sets": {
+    "R_only": 1,
+    "new": 0,
+    "open": 0,
+    "capped": 0
+   },
+   "hits_by_kind": {
+    "R": 1,
+    "S139": 0,
+    "new": 0
+   },
+   "new_hits": [],
+   "contradictions": [],
+   "rows_with_cores_without_xcheck_unsat": 0,
+   "cores": 0,
+   "open": [],
+   "cpu_h": 0.239,
+   "hit_files": [
+    "HIT_1_2_4.json"
+   ]
+  },
+  {
+   "name": "L038",
+   "qdir": "B3_L038",
+   "b_complete": true,
+   "statement": "every scheme of rank at most 23 (freed products may vanish) and support at most 138 over every field that keeps the supports of any 20 products of this pattern has R's support pattern (up to the pattern maps)",
+   "params": {
+    "K": 3,
+    "budget": 138,
+    "nshards": 64,
+    "code_sha256": "697c779073dba902c435bca10ff75469b3ab261e7ebed32fe313da8a1434ad68"
+   },
+   "field_class": "every field",
+   "covers_char": {
+    "3": true,
+    "5": true,
+    "7": true
+   },
+   "reps": 1771,
+   "status": {
+    "UNSAT": 1750,
+    "SOLVED": 21
+   },
+   "solved_sets": {
+    "R_only": 21,
+    "new": 0,
+    "open": 0,
+    "capped": 0
+   },
+   "hits_by_kind": {
+    "R": 21,
+    "S139": 0,
+    "new": 0
+   },
+   "new_hits": [],
+   "contradictions": [],
+   "rows_with_cores_without_xcheck_unsat": 0,
+   "cores": 0,
+   "open": [],
+   "cpu_h": 0.479,
+   "hit_files": [
+    "HIT_0_1_2.json",
+    "HIT_1_2_10.json",
+    "HIT_1_2_11.json",
+    "HIT_1_2_12.json",
+    "HIT_1_2_13.json",
+    "HIT_1_2_14.json",
+    "HIT_1_2_15.json",
+    "HIT_1_2_16.json",
+    "HIT_1_2_17.json",
+    "HIT_1_2_18.json",
+    "HIT_1_2_19.json",
+    "HIT_1_2_20.json",
+    "HIT_1_2_21.json",
+    "HIT_1_2_22.json",
+    "HIT_1_2_3.json",
+    "HIT_1_2_4.json",
+    "HIT_1_2_5.json",
+    "HIT_1_2_6.json",
+    "HIT_1_2_7.json",
+    "HIT_1_2_8.json",
+    "HIT_1_2_9.json"
+   ]
+  },
+  {
+   "name": "L039",
+   "qdir": "B3_L039",
+   "b_complete": true,
+   "statement": "no scheme of rank at most 23 (freed products may vanish) and support at most 138 over every field keeps the supports of any 20 products of this pattern",
+   "params": {
+    "K": 3,
+    "budget": 138,
+    "nshards": 64,
+    "code_sha256": "697c779073dba902c435bca10ff75469b3ab261e7ebed32fe313da8a1434ad68"
+   },
+   "field_class": "every field",
+   "covers_char": {
+    "3": true,
+    "5": true,
+    "7": true
+   },
+   "reps": 1771,
+   "status": {
+    "UNSAT": 1771
+   },
+   "solved_sets": {
+    "R_only": 0,
+    "new": 0,
+    "open": 0,
+    "capped": 0
+   },
+   "hits_by_kind": {
+    "R": 0,
+    "S139": 0,
+    "new": 0
+   },
+   "new_hits": [],
+   "contradictions": [],
+   "rows_with_cores_without_xcheck_unsat": 0,
+   "cores": 0,
+   "open": [],
+   "cpu_h": 0.465,
+   "hit_files": []
+  },
+  {
+   "name": "L040",
+   "qdir": "B3_L040",
+   "b_complete": true,
+   "statement": "no scheme of rank at most 23 (freed products may vanish) and support at most 138 over every field keeps the supports of any 20 products of this pattern",
+   "params": {
+    "K": 3,
+    "budget": 138,
+    "nshards": 64,
+    "code_sha256": "697c779073dba902c435bca10ff75469b3ab261e7ebed32fe313da8a1434ad68"
+   },
+   "field_class": "every field",
+   "covers_char": {
+    "3": true,
+    "5": true,
+    "7": true
+   },
+   "reps": 1771,
+   "status": {
+    "UNSAT": 1771
+   },
+   "solved_sets": {
+    "R_only": 0,
+    "new": 0,
+    "open": 0,
+    "capped": 0
+   },
+   "hits_by_kind": {
+    "R": 0,
+    "S139": 0,
+    "new": 0
+   },
+   "new_hits": [],
+   "contradictions": [],
+   "rows_with_cores_without_xcheck_unsat": 0,
+   "cores": 0,
+   "open": [],
+   "cpu_h": 0.464,
+   "hit_files": []
+  },
+  {
+   "name": "L041",
+   "qdir": "B3_L041",
+   "b_complete": true,
+   "statement": "no scheme of rank at most 23 (freed products may vanish) and support at most 138 over every field keeps the supports of any 20 products of this pattern",
+   "params": {
+    "K": 3,
+    "budget": 138,
+    "nshards": 64,
+    "code_sha256": "697c779073dba902c435bca10ff75469b3ab261e7ebed32fe313da8a1434ad68"
+   },
+   "field_class": "every field",
+   "covers_char": {
+    "3": true,
+    "5": true,
+    "7": true
+   },
+   "reps": 1771,
+   "status": {
+    "UNSAT": 1771
+   },
+   "solved_sets": {
+    "R_only": 0,
+    "new": 0,
+    "open": 0,
+    "capped": 0
+   },
+   "hits_by_kind": {
+    "R": 0,
+    "S139": 0,
+    "new": 0
+   },
+   "new_hits": [],
+   "contradictions": [],
+   "rows_with_cores_without_xcheck_unsat": 0,
+   "cores": 0,
+   "open": [],
+   "cpu_h": 0.463,
+   "hit_files": []
+  },
+  {
+   "name": "L042",
+   "qdir": "B3_L042",
+   "b_complete": true,
+   "statement": "no scheme of rank at most 23 (freed products may vanish) and support at most 138 over every field keeps the supports of any 20 products of this pattern",
+   "params": {
+    "K": 3,
+    "budget": 138,
+    "nshards": 64,
+    "code_sha256": "697c779073dba902c435bca10ff75469b3ab261e7ebed32fe313da8a1434ad68"
+   },
+   "field_class": "every field",
+   "covers_char": {
+    "3": true,
+    "5": true,
+    "7": true
+   },
+   "reps": 1771,
+   "status": {
+    "UNSAT": 1771
+   },
+   "solved_sets": {
+    "R_only": 0,
+    "new": 0,
+    "open": 0,
+    "capped": 0
+   },
+   "hits_by_kind": {
+    "R": 0,
+    "S139": 0,
+    "new": 0
+   },
+   "new_hits": [],
+   "contradictions": [],
+   "rows_with_cores_without_xcheck_unsat": 0,
+   "cores": 0,
+   "open": [],
+   "cpu_h": 0.464,
+   "hit_files": []
+  },
+  {
+   "name": "L043",
+   "qdir": "B3_L043",
+   "b_complete": true,
+   "statement": "no scheme of rank at most 23 (freed products may vanish) and support at most 138 over every field keeps the supports of any 20 products of this pattern",
+   "params": {
+    "K": 3,
+    "budget": 138,
+    "nshards": 64,
+    "code_sha256": "697c779073dba902c435bca10ff75469b3ab261e7ebed32fe313da8a1434ad68"
+   },
+   "field_class": "every field",
+   "covers_char": {
+    "3": true,
+    "5": true,
+    "7": true
+   },
+   "reps": 1771,
+   "status": {
+    "UNSAT": 1771
+   },
+   "solved_sets": {
+    "R_only": 0,
+    "new": 0,
+    "open": 0,
+    "capped": 0
+   },
+   "hits_by_kind": {
+    "R": 0,
+    "S139": 0,
+    "new": 0
+   },
+   "new_hits": [],
+   "contradictions": [],
+   "rows_with_cores_without_xcheck_unsat": 0,
+   "cores": 0,
+   "open": [],
+   "cpu_h": 0.463,
+   "hit_files": []
+  },
+  {
+   "name": "L044",
+   "qdir": "B3_L044",
+   "b_complete": true,
+   "statement": "no scheme of rank at most 23 (freed products may vanish) and support at most 138 over every field keeps the supports of any 20 products of this pattern",
+   "params": {
+    "K": 3,
+    "budget": 138,
+    "nshards": 64,
+    "code_sha256": "697c779073dba902c435bca10ff75469b3ab261e7ebed32fe313da8a1434ad68"
+   },
+   "field_class": "every field",
+   "covers_char": {
+    "3": true,
+    "5": true,
+    "7": true
+   },
+   "reps": 1771,
+   "status": {
+    "UNSAT": 1771
+   },
+   "solved_sets": {
+    "R_only": 0,
+    "new": 0,
+    "open": 0,
+    "capped": 0
+   },
+   "hits_by_kind": {
+    "R": 0,
+    "S139": 0,
+    "new": 0
+   },
+   "new_hits": [],
+   "contradictions": [],
+   "rows_with_cores_without_xcheck_unsat": 0,
+   "cores": 0,
+   "open": [],
+   "cpu_h": 0.464,
+   "hit_files": []
+  },
+  {
+   "name": "L045",
+   "qdir": "B3_L045",
+   "b_complete": true,
+   "statement": "no scheme of rank at most 23 (freed products may vanish) and support at most 138 over every field keeps the supports of any 20 products of this pattern",
+   "params": {
+    "K": 3,
+    "budget": 138,
+    "nshards": 64,
+    "code_sha256": "697c779073dba902c435bca10ff75469b3ab261e7ebed32fe313da8a1434ad68"
+   },
+   "field_class": "every field",
+   "covers_char": {
+    "3": true,
+    "5": true,
+    "7": true
+   },
+   "reps": 1771,
+   "status": {
+    "UNSAT": 1771
+   },
+   "solved_sets": {
+    "R_only": 0,
+    "new": 0,
+    "open": 0,
+    "capped": 0
+   },
+   "hits_by_kind": {
+    "R": 0,
+    "S139": 0,
+    "new": 0
+   },
+   "new_hits": [],
+   "contradictions": [],
+   "rows_with_cores_without_xcheck_unsat": 0,
+   "cores": 0,
+   "open": [],
+   "cpu_h": 0.461,
+   "hit_files": []
+  },
+  {
+   "name": "L046",
+   "qdir": "B3_L046",
+   "b_complete": true,
+   "statement": "no scheme of rank at most 23 (freed products may vanish) and support at most 138 over every field keeps the supports of any 20 products of this pattern",
+   "params": {
+    "K": 3,
+    "budget": 138,
+    "nshards": 64,
+    "code_sha256": "697c779073dba902c435bca10ff75469b3ab261e7ebed32fe313da8a1434ad68"
+   },
+   "field_class": "every field",
+   "covers_char": {
+    "3": true,
+    "5": true,
+    "7": true
+   },
+   "reps": 1771,
+   "status": {
+    "UNSAT": 1771
+   },
+   "solved_sets": {
+    "R_only": 0,
+    "new": 0,
+    "open": 0,
+    "capped": 0
+   },
+   "hits_by_kind": {
+    "R": 0,
+    "S139": 0,
+    "new": 0
+   },
+   "new_hits": [],
+   "contradictions": [],
+   "rows_with_cores_without_xcheck_unsat": 0,
+   "cores": 0,
+   "open": [],
+   "cpu_h": 0.464,
+   "hit_files": []
+  },
+  {
+   "name": "L047",
+   "qdir": "B3_L047",
+   "b_complete": true,
+   "statement": "no scheme of rank at most 23 (freed products may vanish) and support at most 138 over every field keeps the supports of any 20 products of this pattern",
+   "params": {
+    "K": 3,
+    "budget": 138,
+    "nshards": 64,
+    "code_sha256": "697c779073dba902c435bca10ff75469b3ab261e7ebed32fe313da8a1434ad68"
+   },
+   "field_class": "every field",
+   "covers_char": {
+    "3": true,
+    "5": true,
+    "7": true
+   },
+   "reps": 1771,
+   "status": {
+    "UNSAT": 1771
+   },
+   "solved_sets": {
+    "R_only": 0,
+    "new": 0,
+    "open": 0,
+    "capped": 0
+   },
+   "hits_by_kind": {
+    "R": 0,
+    "S139": 0,
+    "new": 0
+   },
+   "new_hits": [],
+   "contradictions": [],
+   "rows_with_cores_without_xcheck_unsat": 0,
+   "cores": 0,
+   "open": [],
+   "cpu_h": 0.463,
+   "hit_files": []
+  },
+  {
+   "name": "L048",
+   "qdir": "B3_L048",
+   "b_complete": true,
+   "statement": "no scheme of rank at most 23 (freed products may vanish) and support at most 138 over every field keeps the supports of any 20 products of this pattern",
+   "params": {
+    "K": 3,
+    "budget": 138,
+    "nshards": 64,
+    "code_sha256": "697c779073dba902c435bca10ff75469b3ab261e7ebed32fe313da8a1434ad68"
+   },
+   "field_class": "every field",
+   "covers_char": {
+    "3": true,
+    "5": true,
+    "7": true
+   },
+   "reps": 901,
+   "status": {
+    "UNSAT": 901
+   },
+   "solved_sets": {
+    "R_only": 0,
+    "new": 0,
+    "open": 0,
+    "capped": 0
+   },
+   "hits_by_kind": {
+    "R": 0,
+    "S139": 0,
+    "new": 0
+   },
+   "new_hits": [],
+   "contradictions": [],
+   "rows_with_cores_without_xcheck_unsat": 0,
+   "cores": 0,
+   "open": [],
+   "cpu_h": 0.236,
+   "hit_files": []
+  },
+  {
+   "name": "L049",
+   "qdir": "B3_L049",
+   "b_complete": true,
+   "statement": "no scheme of rank at most 23 (freed products may vanish) and support at most 138 over every field keeps the supports of any 20 products of this pattern",
+   "params": {
+    "K": 3,
+    "budget": 138,
+    "nshards": 64,
+    "code_sha256": "697c779073dba902c435bca10ff75469b3ab261e7ebed32fe313da8a1434ad68"
+   },
+   "field_class": "every field",
+   "covers_char": {
+    "3": true,
+    "5": true,
+    "7": true
+   },
+   "reps": 901,
+   "status": {
+    "UNSAT": 901
+   },
+   "solved_sets": {
+    "R_only": 0,
+    "new": 0,
+    "open": 0,
+    "capped": 0
+   },
+   "hits_by_kind": {
+    "R": 0,
+    "S139": 0,
+    "new": 0
+   },
+   "new_hits": [],
+   "contradictions": [],
+   "rows_with_cores_without_xcheck_unsat": 0,
+   "cores": 0,
+   "open": [],
+   "cpu_h": 0.237,
+   "hit_files": []
+  },
+  {
+   "name": "L050",
+   "qdir": "B3_L050",
+   "b_complete": true,
+   "statement": "no scheme of rank at most 23 (freed products may vanish) and support at most 138 over every field keeps the supports of any 20 products of this pattern",
+   "params": {
+    "K": 3,
+    "budget": 138,
+    "nshards": 64,
+    "code_sha256": "697c779073dba902c435bca10ff75469b3ab261e7ebed32fe313da8a1434ad68"
+   },
+   "field_class": "every field",
+   "covers_char": {
+    "3": true,
+    "5": true,
+    "7": true
+   },
+   "reps": 1771,
+   "status": {
+    "UNSAT": 1771
+   },
+   "solved_sets": {
+    "R_only": 0,
+    "new": 0,
+    "open": 0,
+    "capped": 0
+   },
+   "hits_by_kind": {
+    "R": 0,
+    "S139": 0,
+    "new": 0
+   },
+   "new_hits": [],
+   "contradictions": [],
+   "rows_with_cores_without_xcheck_unsat": 0,
+   "cores": 0,
+   "open": [],
+   "cpu_h": 0.462,
+   "hit_files": []
+  },
+  {
+   "name": "L051",
+   "qdir": "B3_L051",
+   "b_complete": true,
+   "statement": "no scheme of rank at most 23 (freed products may vanish) and support at most 138 over every field keeps the supports of any 20 products of this pattern",
+   "params": {
+    "K": 3,
+    "budget": 138,
+    "nshards": 64,
+    "code_sha256": "697c779073dba902c435bca10ff75469b3ab261e7ebed32fe313da8a1434ad68"
+   },
+   "field_class": "every field",
+   "covers_char": {
+    "3": true,
+    "5": true,
+    "7": true
+   },
+   "reps": 1771,
+   "status": {
+    "UNSAT": 1771
+   },
+   "solved_sets": {
+    "R_only": 0,
+    "new": 0,
+    "open": 0,
+    "capped": 0
+   },
+   "hits_by_kind": {
+    "R": 0,
+    "S139": 0,
+    "new": 0
+   },
+   "new_hits": [],
+   "contradictions": [],
+   "rows_with_cores_without_xcheck_unsat": 0,
+   "cores": 0,
+   "open": [],
+   "cpu_h": 0.467,
+   "hit_files": []
+  },
+  {
+   "name": "L052",
+   "qdir": "B3_L052",
+   "b_complete": true,
+   "statement": "no scheme of rank at most 23 (freed products may vanish) and support at most 138 over every field keeps the supports of any 20 products of this pattern",
+   "params": {
+    "K": 3,
+    "budget": 138,
+    "nshards": 64,
+    "code_sha256": "697c779073dba902c435bca10ff75469b3ab261e7ebed32fe313da8a1434ad68"
+   },
+   "field_class": "every field",
+   "covers_char": {
+    "3": true,
+    "5": true,
+    "7": true
+   },
+   "reps": 1771,
+   "status": {
+    "UNSAT": 1771
+   },
+   "solved_sets": {
+    "R_only": 0,
+    "new": 0,
+    "open": 0,
+    "capped": 0
+   },
+   "hits_by_kind": {
+    "R": 0,
+    "S139": 0,
+    "new": 0
+   },
+   "new_hits": [],
+   "contradictions": [],
+   "rows_with_cores_without_xcheck_unsat": 0,
+   "cores": 0,
+   "open": [],
+   "cpu_h": 0.463,
+   "hit_files": []
+  },
+  {
+   "name": "L053",
+   "qdir": "B3_L053",
+   "b_complete": true,
+   "statement": "no scheme of rank at most 23 (freed products may vanish) and support at most 138 over every field keeps the supports of any 20 products of this pattern",
+   "params": {
+    "K": 3,
+    "budget": 138,
+    "nshards": 64,
+    "code_sha256": "697c779073dba902c435bca10ff75469b3ab261e7ebed32fe313da8a1434ad68"
+   },
+   "field_class": "every field",
+   "covers_char": {
+    "3": true,
+    "5": true,
+    "7": true
+   },
+   "reps": 1771,
+   "status": {
+    "UNSAT": 1771
+   },
+   "solved_sets": {
+    "R_only": 0,
+    "new": 0,
+    "open": 0,
+    "capped": 0
+   },
+   "hits_by_kind": {
+    "R": 0,
+    "S139": 0,
+    "new": 0
+   },
+   "new_hits": [],
+   "contradictions": [],
+   "rows_with_cores_without_xcheck_unsat": 0,
+   "cores": 0,
+   "open": [],
+   "cpu_h": 0.464,
+   "hit_files": []
+  },
+  {
+   "name": "L054",
+   "qdir": "B3_L054",
+   "b_complete": true,
+   "statement": "no scheme of rank at most 23 (freed products may vanish) and support at most 138 over every field keeps the supports of any 20 products of this pattern",
+   "params": {
+    "K": 3,
+    "budget": 138,
+    "nshards": 64,
+    "code_sha256": "697c779073dba902c435bca10ff75469b3ab261e7ebed32fe313da8a1434ad68"
+   },
+   "field_class": "every field",
+   "covers_char": {
+    "3": true,
+    "5": true,
+    "7": true
+   },
+   "reps": 1771,
+   "status": {
+    "UNSAT": 1771
+   },
+   "solved_sets": {
+    "R_only": 0,
+    "new": 0,
+    "open": 0,
+    "capped": 0
+   },
+   "hits_by_kind": {
+    "R": 0,
+    "S139": 0,
+    "new": 0
+   },
+   "new_hits": [],
+   "contradictions": [],
+   "rows_with_cores_without_xcheck_unsat": 0,
+   "cores": 0,
+   "open": [],
+   "cpu_h": 0.462,
+   "hit_files": []
+  },
+  {
+   "name": "L055",
+   "qdir": "B3_L055",
+   "b_complete": true,
+   "statement": "no scheme of rank at most 23 (freed products may vanish) and support at most 138 over every field keeps the supports of any 20 products of this pattern",
+   "params": {
+    "K": 3,
+    "budget": 138,
+    "nshards": 64,
+    "code_sha256": "697c779073dba902c435bca10ff75469b3ab261e7ebed32fe313da8a1434ad68"
+   },
+   "field_class": "every field",
+   "covers_char": {
+    "3": true,
+    "5": true,
+    "7": true
+   },
+   "reps": 1771,
+   "status": {
+    "UNSAT": 1771
+   },
+   "solved_sets": {
+    "R_only": 0,
+    "new": 0,
+    "open": 0,
+    "capped": 0
+   },
+   "hits_by_kind": {
+    "R": 0,
+    "S139": 0,
+    "new": 0
+   },
+   "new_hits": [],
+   "contradictions": [],
+   "rows_with_cores_without_xcheck_unsat": 0,
+   "cores": 0,
+   "open": [],
+   "cpu_h": 0.468,
+   "hit_files": []
+  },
+  {
+   "name": "L056",
+   "qdir": "B3_L056",
+   "b_complete": true,
+   "statement": "no scheme of rank at most 23 (freed products may vanish) and support at most 138 over every field keeps the supports of any 20 products of this pattern",
+   "params": {
+    "K": 3,
+    "budget": 138,
+    "nshards": 64,
+    "code_sha256": "697c779073dba902c435bca10ff75469b3ab261e7ebed32fe313da8a1434ad68"
+   },
+   "field_class": "every field",
+   "covers_char": {
+    "3": true,
+    "5": true,
+    "7": true
+   },
+   "reps": 1771,
+   "status": {
+    "UNSAT": 1771
+   },
+   "solved_sets": {
+    "R_only": 0,
+    "new": 0,
+    "open": 0,
+    "capped": 0
+   },
+   "hits_by_kind": {
+    "R": 0,
+    "S139": 0,
+    "new": 0
+   },
+   "new_hits": [],
+   "contradictions": [],
+   "rows_with_cores_without_xcheck_unsat": 0,
+   "cores": 0,
+   "open": [],
+   "cpu_h": 0.461,
+   "hit_files": []
+  },
+  {
+   "name": "L057",
+   "qdir": "B3_L057",
+   "b_complete": true,
+   "statement": "no scheme of rank at most 23 (freed products may vanish) and support at most 138 over every field keeps the supports of any 20 products of this pattern",
+   "params": {
+    "K": 3,
+    "budget": 138,
+    "nshards": 64,
+    "code_sha256": "697c779073dba902c435bca10ff75469b3ab261e7ebed32fe313da8a1434ad68"
+   },
+   "field_class": "every field",
+   "covers_char": {
+    "3": true,
+    "5": true,
+    "7": true
+   },
+   "reps": 1771,
+   "status": {
+    "UNSAT": 1771
+   },
+   "solved_sets": {
+    "R_only": 0,
+    "new": 0,
+    "open": 0,
+    "capped": 0
+   },
+   "hits_by_kind": {
+    "R": 0,
+    "S139": 0,
+    "new": 0
+   },
+   "new_hits": [],
+   "contradictions": [],
+   "rows_with_cores_without_xcheck_unsat": 0,
+   "cores": 0,
+   "open": [],
+   "cpu_h": 0.463,
+   "hit_files": []
+  },
+  {
+   "name": "L058",
+   "qdir": "B3_L058",
+   "b_complete": true,
+   "statement": "no scheme of rank at most 23 (freed products may vanish) and support at most 138 over every field keeps the supports of any 20 products of this pattern",
+   "params": {
+    "K": 3,
+    "budget": 138,
+    "nshards": 64,
+    "code_sha256": "697c779073dba902c435bca10ff75469b3ab261e7ebed32fe313da8a1434ad68"
+   },
+   "field_class": "every field",
+   "covers_char": {
+    "3": true,
+    "5": true,
+    "7": true
+   },
+   "reps": 1771,
+   "status": {
+    "UNSAT": 1771
+   },
+   "solved_sets": {
+    "R_only": 0,
+    "new": 0,
+    "open": 0,
+    "capped": 0
+   },
+   "hits_by_kind": {
+    "R": 0,
+    "S139": 0,
+    "new": 0
+   },
+   "new_hits": [],
+   "contradictions": [],
+   "rows_with_cores_without_xcheck_unsat": 0,
+   "cores": 0,
+   "open": [],
+   "cpu_h": 0.462,
+   "hit_files": []
+  },
+  {
+   "name": "L059",
+   "qdir": "B3_L059",
+   "b_complete": true,
+   "statement": "no scheme of rank at most 23 (freed products may vanish) and support at most 138 over every field keeps the supports of any 20 products of this pattern",
+   "params": {
+    "K": 3,
+    "budget": 138,
+    "nshards": 64,
+    "code_sha256": "697c779073dba902c435bca10ff75469b3ab261e7ebed32fe313da8a1434ad68"
+   },
+   "field_class": "every field",
+   "covers_char": {
+    "3": true,
+    "5": true,
+    "7": true
+   },
+   "reps": 1771,
+   "status": {
+    "UNSAT": 1771
+   },
+   "solved_sets": {
+    "R_only": 0,
+    "new": 0,
+    "open": 0,
+    "capped": 0
+   },
+   "hits_by_kind": {
+    "R": 0,
+    "S139": 0,
+    "new": 0
+   },
+   "new_hits": [],
+   "contradictions": [],
+   "rows_with_cores_without_xcheck_unsat": 0,
+   "cores": 0,
+   "open": [],
+   "cpu_h": 0.463,
+   "hit_files": []
+  },
+  {
+   "name": "L060",
+   "qdir": "B3_L060",
+   "b_complete": true,
+   "statement": "no scheme of rank at most 23 (freed products may vanish) and support at most 138 over every field keeps the supports of any 20 products of this pattern",
+   "params": {
+    "K": 3,
+    "budget": 138,
+    "nshards": 64,
+    "code_sha256": "697c779073dba902c435bca10ff75469b3ab261e7ebed32fe313da8a1434ad68"
+   },
+   "field_class": "every field",
+   "covers_char": {
+    "3": true,
+    "5": true,
+    "7": true
+   },
+   "reps": 1771,
+   "status": {
+    "UNSAT": 1771
+   },
+   "solved_sets": {
+    "R_only": 0,
+    "new": 0,
+    "open": 0,
+    "capped": 0
+   },
+   "hits_by_kind": {
+    "R": 0,
+    "S139": 0,
+    "new": 0
+   },
+   "new_hits": [],
+   "contradictions": [],
+   "rows_with_cores_without_xcheck_unsat": 0,
+   "cores": 0,
+   "open": [],
+   "cpu_h": 0.464,
+   "hit_files": []
+  },
+  {
+   "name": "L061",
+   "qdir": "B3_L061",
+   "b_complete": true,
+   "statement": "no scheme of rank at most 23 (freed products may vanish) and support at most 138 over every field keeps the supports of any 20 products of this pattern",
+   "params": {
+    "K": 3,
+    "budget": 138,
+    "nshards": 64,
+    "code_sha256": "697c779073dba902c435bca10ff75469b3ab261e7ebed32fe313da8a1434ad68"
+   },
+   "field_class": "every field",
+   "covers_char": {
+    "3": true,
+    "5": true,
+    "7": true
+   },
+   "reps": 1771,
+   "status": {
+    "UNSAT": 1771
+   },
+   "solved_sets": {
+    "R_only": 0,
+    "new": 0,
+    "open": 0,
+    "capped": 0
+   },
+   "hits_by_kind": {
+    "R": 0,
+    "S139": 0,
+    "new": 0
+   },
+   "new_hits": [],
+   "contradictions": [],
+   "rows_with_cores_without_xcheck_unsat": 0,
+   "cores": 0,
+   "open": [],
+   "cpu_h": 0.466,
+   "hit_files": []
+  },
+  {
+   "name": "L062",
+   "qdir": "B3_L062",
+   "b_complete": true,
+   "statement": "no scheme of rank at most 23 (freed products may vanish) and support at most 138 over every field keeps the supports of any 20 products of this pattern",
+   "params": {
+    "K": 3,
+    "budget": 138,
+    "nshards": 64,
+    "code_sha256": "697c779073dba902c435bca10ff75469b3ab261e7ebed32fe313da8a1434ad68"
+   },
+   "field_class": "every field",
+   "covers_char": {
+    "3": true,
+    "5": true,
+    "7": true
+   },
+   "reps": 1771,
+   "status": {
+    "UNSAT": 1771
+   },
+   "solved_sets": {
+    "R_only": 0,
+    "new": 0,
+    "open": 0,
+    "capped": 0
+   },
+   "hits_by_kind": {
+    "R": 0,
+    "S139": 0,
+    "new": 0
+   },
+   "new_hits": [],
+   "contradictions": [],
+   "rows_with_cores_without_xcheck_unsat": 0,
+   "cores": 0,
+   "open": [],
+   "cpu_h": 0.463,
+   "hit_files": []
+  },
+  {
+   "name": "L063",
+   "qdir": "B3_L063",
+   "b_complete": true,
+   "statement": "no scheme of rank at most 23 (freed products may vanish) and support at most 138 over every field keeps the supports of any 20 products of this pattern",
+   "params": {
+    "K": 3,
+    "budget": 138,
+    "nshards": 64,
+    "code_sha256": "697c779073dba902c435bca10ff75469b3ab261e7ebed32fe313da8a1434ad68"
+   },
+   "field_class": "every field",
+   "covers_char": {
+    "3": true,
+    "5": true,
+    "7": true
+   },
+   "reps": 1771,
+   "status": {
+    "UNSAT": 1771
+   },
+   "solved_sets": {
+    "R_only": 0,
+    "new": 0,
+    "open": 0,
+    "capped": 0
+   },
+   "hits_by_kind": {
+    "R": 0,
+    "S139": 0,
+    "new": 0
+   },
+   "new_hits": [],
+   "contradictions": [],
+   "rows_with_cores_without_xcheck_unsat": 0,
+   "cores": 0,
+   "open": [],
+   "cpu_h": 0.464,
+   "hit_files": []
+  },
+  {
+   "name": "L064",
+   "qdir": "B3_L064",
+   "b_complete": true,
+   "statement": "no scheme of rank at most 23 (freed products may vanish) and support at most 138 over every field keeps the supports of any 20 products of this pattern",
+   "params": {
+    "K": 3,
+    "budget": 138,
+    "nshards": 64,
+    "code_sha256": "697c779073dba902c435bca10ff75469b3ab261e7ebed32fe313da8a1434ad68"
+   },
+   "field_class": "every field",
+   "covers_char": {
+    "3": true,
+    "5": true,
+    "7": true
+   },
+   "reps": 1771,
+   "status": {
+    "UNSAT": 1771
+   },
+   "solved_sets": {
+    "R_only": 0,
+    "new": 0,
+    "open": 0,
+    "capped": 0
+   },
+   "hits_by_kind": {
+    "R": 0,
+    "S139": 0,
+    "new": 0
+   },
+   "new_hits": [],
+   "contradictions": [],
+   "rows_with_cores_without_xcheck_unsat": 0,
+   "cores": 0,
+   "open": [],
+   "cpu_h": 0.463,
+   "hit_files": []
+  },
+  {
+   "name": "L065",
+   "qdir": "B3_L065",
+   "b_complete": true,
+   "statement": "no scheme of rank at most 23 (freed products may vanish) and support at most 138 over every field keeps the supports of any 20 products of this pattern",
+   "params": {
+    "K": 3,
+    "budget": 138,
+    "nshards": 64,
+    "code_sha256": "697c779073dba902c435bca10ff75469b3ab261e7ebed32fe313da8a1434ad68"
+   },
+   "field_class": "every field",
+   "covers_char": {
+    "3": true,
+    "5": true,
+    "7": true
+   },
+   "reps": 1771,
+   "status": {
+    "UNSAT": 1771
+   },
+   "solved_sets": {
+    "R_only": 0,
+    "new": 0,
+    "open": 0,
+    "capped": 0
+   },
+   "hits_by_kind": {
+    "R": 0,
+    "S139": 0,
+    "new": 0
+   },
+   "new_hits": [],
+   "contradictions": [],
+   "rows_with_cores_without_xcheck_unsat": 0,
+   "cores": 0,
+   "open": [],
+   "cpu_h": 0.463,
+   "hit_files": []
+  },
+  {
+   "name": "L066",
+   "qdir": "B3_L066",
+   "b_complete": true,
+   "statement": "no scheme of rank at most 23 (freed products may vanish) and support at most 138 over every field keeps the supports of any 20 products of this pattern",
+   "params": {
+    "K": 3,
+    "budget": 138,
+    "nshards": 64,
+    "code_sha256": "697c779073dba902c435bca10ff75469b3ab261e7ebed32fe313da8a1434ad68"
+   },
+   "field_class": "every field",
+   "covers_char": {
+    "3": true,
+    "5": true,
+    "7": true
+   },
+   "reps": 1771,
+   "status": {
+    "UNSAT": 1771
+   },
+   "solved_sets": {
+    "R_only": 0,
+    "new": 0,
+    "open": 0,
+    "capped": 0
+   },
+   "hits_by_kind": {
+    "R": 0,
+    "S139": 0,
+    "new": 0
+   },
+   "new_hits": [],
+   "contradictions": [],
+   "rows_with_cores_without_xcheck_unsat": 0,
+   "cores": 0,
+   "open": [],
+   "cpu_h": 0.462,
+   "hit_files": []
+  },
+  {
+   "name": "L067",
+   "qdir": "B3_L067",
+   "b_complete": true,
+   "statement": "no scheme of rank at most 23 (freed products may vanish) and support at most 138 over every field keeps the supports of any 20 products of this pattern",
+   "params": {
+    "K": 3,
+    "budget": 138,
+    "nshards": 64,
+    "code_sha256": "697c779073dba902c435bca10ff75469b3ab261e7ebed32fe313da8a1434ad68"
+   },
+   "field_class": "every field",
+   "covers_char": {
+    "3": true,
+    "5": true,
+    "7": true
+   },
+   "reps": 1771,
+   "status": {
+    "UNSAT": 1771
+   },
+   "solved_sets": {
+    "R_only": 0,
+    "new": 0,
+    "open": 0,
+    "capped": 0
+   },
+   "hits_by_kind": {
+    "R": 0,
+    "S139": 0,
+    "new": 0
+   },
+   "new_hits": [],
+   "contradictions": [],
+   "rows_with_cores_without_xcheck_unsat": 0,
+   "cores": 0,
+   "open": [],
+   "cpu_h": 0.462,
+   "hit_files": []
+  },
+  {
+   "name": "L068",
+   "qdir": "B3_L068",
+   "b_complete": true,
+   "statement": "no scheme of rank at most 23 (freed products may vanish) and support at most 138 over every field keeps the supports of any 20 products of this pattern",
+   "params": {
+    "K": 3,
+    "budget": 138,
+    "nshards": 64,
+    "code_sha256": "697c779073dba902c435bca10ff75469b3ab261e7ebed32fe313da8a1434ad68"
+   },
+   "field_class": "every field",
+   "covers_char": {
+    "3": true,
+    "5": true,
+    "7": true
+   },
+   "reps": 1771,
+   "status": {
+    "UNSAT": 1771
+   },
+   "solved_sets": {
+    "R_only": 0,
+    "new": 0,
+    "open": 0,
+    "capped": 0
+   },
+   "hits_by_kind": {
+    "R": 0,
+    "S139": 0,
+    "new": 0
+   },
+   "new_hits": [],
+   "contradictions": [],
+   "rows_with_cores_without_xcheck_unsat": 0,
+   "cores": 0,
+   "open": [],
+   "cpu_h": 0.462,
+   "hit_files": []
+  },
+  {
+   "name": "L069",
+   "qdir": "B3_L069",
+   "b_complete": true,
+   "statement": "no scheme of rank at most 23 (freed products may vanish) and support at most 138 over every field keeps the supports of any 20 products of this pattern",
+   "params": {
+    "K": 3,
+    "budget": 138,
+    "nshards": 64,
+    "code_sha256": "697c779073dba902c435bca10ff75469b3ab261e7ebed32fe313da8a1434ad68"
+   },
+   "field_class": "every field",
+   "covers_char": {
+    "3": true,
+    "5": true,
+    "7": true
+   },
+   "reps": 1771,
+   "status": {
+    "UNSAT": 1771
+   },
+   "solved_sets": {
+    "R_only": 0,
+    "new": 0,
+    "open": 0,
+    "capped": 0
+   },
+   "hits_by_kind": {
+    "R": 0,
+    "S139": 0,
+    "new": 0
+   },
+   "new_hits": [],
+   "contradictions": [],
+   "rows_with_cores_without_xcheck_unsat": 0,
+   "cores": 0,
+   "open": [],
+   "cpu_h": 0.466,
+   "hit_files": []
+  },
+  {
+   "name": "L070",
+   "qdir": "B3_L070",
+   "b_complete": true,
+   "statement": "no scheme of rank at most 23 (freed products may vanish) and support at most 138 over every field keeps the supports of any 20 products of this pattern",
+   "params": {
+    "K": 3,
+    "budget": 138,
+    "nshards": 64,
+    "code_sha256": "697c779073dba902c435bca10ff75469b3ab261e7ebed32fe313da8a1434ad68"
+   },
+   "field_class": "every field",
+   "covers_char": {
+    "3": true,
+    "5": true,
+    "7": true
+   },
+   "reps": 1771,
+   "status": {
+    "UNSAT": 1771
+   },
+   "solved_sets": {
+    "R_only": 0,
+    "new": 0,
+    "open": 0,
+    "capped": 0
+   },
+   "hits_by_kind": {
+    "R": 0,
+    "S139": 0,
+    "new": 0
+   },
+   "new_hits": [],
+   "contradictions": [],
+   "rows_with_cores_without_xcheck_unsat": 0,
+   "cores": 0,
+   "open": [],
+   "cpu_h": 0.463,
+   "hit_files": []
+  },
+  {
+   "name": "L071",
+   "qdir": "B3_L071",
+   "b_complete": true,
+   "statement": "no scheme of rank at most 23 (freed products may vanish) and support at most 138 over every field keeps the supports of any 20 products of this pattern",
+   "params": {
+    "K": 3,
+    "budget": 138,
+    "nshards": 64,
+    "code_sha256": "697c779073dba902c435bca10ff75469b3ab261e7ebed32fe313da8a1434ad68"
+   },
+   "field_class": "every field",
+   "covers_char": {
+    "3": true,
+    "5": true,
+    "7": true
+   },
+   "reps": 1771,
+   "status": {
+    "UNSAT": 1771
+   },
+   "solved_sets": {
+    "R_only": 0,
+    "new": 0,
+    "open": 0,
+    "capped": 0
+   },
+   "hits_by_kind": {
+    "R": 0,
+    "S139": 0,
+    "new": 0
+   },
+   "new_hits": [],
+   "contradictions": [],
+   "rows_with_cores_without_xcheck_unsat": 0,
+   "cores": 0,
+   "open": [],
+   "cpu_h": 0.467,
+   "hit_files": []
+  },
+  {
+   "name": "L072",
+   "qdir": "B3_L072",
+   "b_complete": true,
+   "statement": "no scheme of rank at most 23 (freed products may vanish) and support at most 138 over every field keeps the supports of any 20 products of this pattern",
+   "params": {
+    "K": 3,
+    "budget": 138,
+    "nshards": 64,
+    "code_sha256": "697c779073dba902c435bca10ff75469b3ab261e7ebed32fe313da8a1434ad68"
+   },
+   "field_class": "every field",
+   "covers_char": {
+    "3": true,
+    "5": true,
+    "7": true
+   },
+   "reps": 1771,
+   "status": {
+    "UNSAT": 1771
+   },
+   "solved_sets": {
+    "R_only": 0,
+    "new": 0,
+    "open": 0,
+    "capped": 0
+   },
+   "hits_by_kind": {
+    "R": 0,
+    "S139": 0,
+    "new": 0
+   },
+   "new_hits": [],
+   "contradictions": [],
+   "rows_with_cores_without_xcheck_unsat": 0,
+   "cores": 0,
+   "open": [],
+   "cpu_h": 0.464,
+   "hit_files": []
+  },
+  {
+   "name": "L073",
+   "qdir": "B3_L073",
+   "b_complete": true,
+   "statement": "no scheme of rank at most 23 (freed products may vanish) and support at most 138 over every field keeps the supports of any 20 products of this pattern",
+   "params": {
+    "K": 3,
+    "budget": 138,
+    "nshards": 64,
+    "code_sha256": "697c779073dba902c435bca10ff75469b3ab261e7ebed32fe313da8a1434ad68"
+   },
+   "field_class": "every field",
+   "covers_char": {
+    "3": true,
+    "5": true,
+    "7": true
+   },
+   "reps": 1771,
+   "status": {
+    "UNSAT": 1771
+   },
+   "solved_sets": {
+    "R_only": 0,
+    "new": 0,
+    "open": 0,
+    "capped": 0
+   },
+   "hits_by_kind": {
+    "R": 0,
+    "S139": 0,
+    "new": 0
+   },
+   "new_hits": [],
+   "contradictions": [],
+   "rows_with_cores_without_xcheck_unsat": 0,
+   "cores": 0,
+   "open": [],
+   "cpu_h": 0.464,
+   "hit_files": []
+  },
+  {
+   "name": "L074",
+   "qdir": "B3_L074",
+   "b_complete": true,
+   "statement": "no scheme of rank at most 23 (freed products may vanish) and support at most 138 over every field keeps the supports of any 20 products of this pattern",
+   "params": {
+    "K": 3,
+    "budget": 138,
+    "nshards": 64,
+    "code_sha256": "697c779073dba902c435bca10ff75469b3ab261e7ebed32fe313da8a1434ad68"
+   },
+   "field_class": "every field",
+   "covers_char": {
+    "3": true,
+    "5": true,
+    "7": true
+   },
+   "reps": 1771,
+   "status": {
+    "UNSAT": 1771
+   },
+   "solved_sets": {
+    "R_only": 0,
+    "new": 0,
+    "open": 0,
+    "capped": 0
+   },
+   "hits_by_kind": {
+    "R": 0,
+    "S139": 0,
+    "new": 0
+   },
+   "new_hits": [],
+   "contradictions": [],
+   "rows_with_cores_without_xcheck_unsat": 0,
+   "cores": 0,
+   "open": [],
+   "cpu_h": 0.462,
+   "hit_files": []
+  },
+  {
+   "name": "L075",
+   "qdir": "B3_L075",
+   "b_complete": true,
+   "statement": "no scheme of rank at most 23 (freed products may vanish) and support at most 138 over every field keeps the supports of any 20 products of this pattern",
+   "params": {
+    "K": 3,
+    "budget": 138,
+    "nshards": 64,
+    "code_sha256": "697c779073dba902c435bca10ff75469b3ab261e7ebed32fe313da8a1434ad68"
+   },
+   "field_class": "every field",
+   "covers_char": {
+    "3": true,
+    "5": true,
+    "7": true
+   },
+   "reps": 1771,
+   "status": {
+    "UNSAT": 1771
+   },
+   "solved_sets": {
+    "R_only": 0,
+    "new": 0,
+    "open": 0,
+    "capped": 0
+   },
+   "hits_by_kind": {
+    "R": 0,
+    "S139": 0,
+    "new": 0
+   },
+   "new_hits": [],
+   "contradictions": [],
+   "rows_with_cores_without_xcheck_unsat": 0,
+   "cores": 0,
+   "open": [],
+   "cpu_h": 0.463,
+   "hit_files": []
+  },
+  {
+   "name": "L076",
+   "qdir": "B3_L076",
+   "b_complete": true,
+   "statement": "no scheme of rank at most 23 (freed products may vanish) and support at most 138 over every field keeps the supports of any 20 products of this pattern",
+   "params": {
+    "K": 3,
+    "budget": 138,
+    "nshards": 64,
+    "code_sha256": "697c779073dba902c435bca10ff75469b3ab261e7ebed32fe313da8a1434ad68"
+   },
+   "field_class": "every field",
+   "covers_char": {
+    "3": true,
+    "5": true,
+    "7": true
+   },
+   "reps": 1771,
+   "status": {
+    "UNSAT": 1771
+   },
+   "solved_sets": {
+    "R_only": 0,
+    "new": 0,
+    "open": 0,
+    "capped": 0
+   },
+   "hits_by_kind": {
+    "R": 0,
+    "S139": 0,
+    "new": 0
+   },
+   "new_hits": [],
+   "contradictions": [],
+   "rows_with_cores_without_xcheck_unsat": 0,
+   "cores": 0,
+   "open": [],
+   "cpu_h": 0.459,
+   "hit_files": []
+  },
+  {
+   "name": "L077",
+   "qdir": "B3_L077",
+   "b_complete": true,
+   "statement": "no scheme of rank at most 23 (freed products may vanish) and support at most 138 over every field keeps the supports of any 20 products of this pattern",
+   "params": {
+    "K": 3,
+    "budget": 138,
+    "nshards": 64,
+    "code_sha256": "697c779073dba902c435bca10ff75469b3ab261e7ebed32fe313da8a1434ad68"
+   },
+   "field_class": "every field",
+   "covers_char": {
+    "3": true,
+    "5": true,
+    "7": true
+   },
+   "reps": 1771,
+   "status": {
+    "UNSAT": 1771
+   },
+   "solved_sets": {
+    "R_only": 0,
+    "new": 0,
+    "open": 0,
+    "capped": 0
+   },
+   "hits_by_kind": {
+    "R": 0,
+    "S139": 0,
+    "new": 0
+   },
+   "new_hits": [],
+   "contradictions": [],
+   "rows_with_cores_without_xcheck_unsat": 0,
+   "cores": 0,
+   "open": [],
+   "cpu_h": 0.463,
+   "hit_files": []
+  },
+  {
+   "name": "L078",
+   "qdir": "B3_L078",
+   "b_complete": true,
+   "statement": "no scheme of rank at most 23 (freed products may vanish) and support at most 138 over every field keeps the supports of any 20 products of this pattern",
+   "params": {
+    "K": 3,
+    "budget": 138,
+    "nshards": 64,
+    "code_sha256": "697c779073dba902c435bca10ff75469b3ab261e7ebed32fe313da8a1434ad68"
+   },
+   "field_class": "every field",
+   "covers_char": {
+    "3": true,
+    "5": true,
+    "7": true
+   },
+   "reps": 1771,
+   "status": {
+    "UNSAT": 1771
+   },
+   "solved_sets": {
+    "R_only": 0,
+    "new": 0,
+    "open": 0,
+    "capped": 0
+   },
+   "hits_by_kind": {
+    "R": 0,
+    "S139": 0,
+    "new": 0
+   },
+   "new_hits": [],
+   "contradictions": [],
+   "rows_with_cores_without_xcheck_unsat": 0,
+   "cores": 0,
+   "open": [],
+   "cpu_h": 0.462,
+   "hit_files": []
+  },
+  {
+   "name": "L079",
+   "qdir": "B3_L079",
+   "b_complete": true,
+   "statement": "no scheme of rank at most 23 (freed products may vanish) and support at most 138 over every field keeps the supports of any 20 products of this pattern",
+   "params": {
+    "K": 3,
+    "budget": 138,
+    "nshards": 64,
+    "code_sha256": "697c779073dba902c435bca10ff75469b3ab261e7ebed32fe313da8a1434ad68"
+   },
+   "field_class": "every field",
+   "covers_char": {
+    "3": true,
+    "5": true,
+    "7": true
+   },
+   "reps": 1771,
+   "status": {
+    "UNSAT": 1771
+   },
+   "solved_sets": {
+    "R_only": 0,
+    "new": 0,
+    "open": 0,
+    "capped": 0
+   },
+   "hits_by_kind": {
+    "R": 0,
+    "S139": 0,
+    "new": 0
+   },
+   "new_hits": [],
+   "contradictions": [],
+   "rows_with_cores_without_xcheck_unsat": 0,
+   "cores": 0,
+   "open": [],
+   "cpu_h": 0.461,
+   "hit_files": []
+  },
+  {
+   "name": "L080",
+   "qdir": "B3_L080",
+   "b_complete": true,
+   "statement": "no scheme of rank at most 23 (freed products may vanish) and support at most 138 over every field keeps the supports of any 20 products of this pattern",
+   "params": {
+    "K": 3,
+    "budget": 138,
+    "nshards": 64,
+    "code_sha256": "697c779073dba902c435bca10ff75469b3ab261e7ebed32fe313da8a1434ad68"
+   },
+   "field_class": "every field",
+   "covers_char": {
+    "3": true,
+    "5": true,
+    "7": true
+   },
+   "reps": 1771,
+   "status": {
+    "UNSAT": 1771
+   },
+   "solved_sets": {
+    "R_only": 0,
+    "new": 0,
+    "open": 0,
+    "capped": 0
+   },
+   "hits_by_kind": {
+    "R": 0,
+    "S139": 0,
+    "new": 0
+   },
+   "new_hits": [],
+   "contradictions": [],
+   "rows_with_cores_without_xcheck_unsat": 0,
+   "cores": 0,
+   "open": [],
+   "cpu_h": 0.461,
+   "hit_files": []
+  },
+  {
+   "name": "L081",
+   "qdir": "B3_L081",
+   "b_complete": true,
+   "statement": "no scheme of rank at most 23 (freed products may vanish) and support at most 138 over every field keeps the supports of any 20 products of this pattern",
+   "params": {
+    "K": 3,
+    "budget": 138,
+    "nshards": 64,
+    "code_sha256": "697c779073dba902c435bca10ff75469b3ab261e7ebed32fe313da8a1434ad68"
+   },
+   "field_class": "every field",
+   "covers_char": {
+    "3": true,
+    "5": true,
+    "7": true
+   },
+   "reps": 1771,
+   "status": {
+    "UNSAT": 1771
+   },
+   "solved_sets": {
+    "R_only": 0,
+    "new": 0,
+    "open": 0,
+    "capped": 0
+   },
+   "hits_by_kind": {
+    "R": 0,
+    "S139": 0,
+    "new": 0
+   },
+   "new_hits": [],
+   "contradictions": [],
+   "rows_with_cores_without_xcheck_unsat": 0,
+   "cores": 0,
+   "open": [],
+   "cpu_h": 0.464,
+   "hit_files": []
+  },
+  {
+   "name": "L082",
+   "qdir": "B3_L082",
+   "b_complete": true,
+   "statement": "no scheme of rank at most 23 (freed products may vanish) and support at most 138 over every field keeps the supports of any 20 products of this pattern",
+   "params": {
+    "K": 3,
+    "budget": 138,
+    "nshards": 64,
+    "code_sha256": "697c779073dba902c435bca10ff75469b3ab261e7ebed32fe313da8a1434ad68"
+   },
+   "field_class": "every field",
+   "covers_char": {
+    "3": true,
+    "5": true,
+    "7": true
+   },
+   "reps": 1771,
+   "status": {
+    "UNSAT": 1771
+   },
+   "solved_sets": {
+    "R_only": 0,
+    "new": 0,
+    "open": 0,
+    "capped": 0
+   },
+   "hits_by_kind": {
+    "R": 0,
+    "S139": 0,
+    "new": 0
+   },
+   "new_hits": [],
+   "contradictions": [],
+   "rows_with_cores_without_xcheck_unsat": 0,
+   "cores": 0,
+   "open": [],
+   "cpu_h": 0.463,
+   "hit_files": []
+  },
+  {
+   "name": "L083",
+   "qdir": "B3_L083",
+   "b_complete": true,
+   "statement": "no scheme of rank at most 23 (freed products may vanish) and support at most 138 over every field keeps the supports of any 20 products of this pattern",
+   "params": {
+    "K": 3,
+    "budget": 138,
+    "nshards": 64,
+    "code_sha256": "697c779073dba902c435bca10ff75469b3ab261e7ebed32fe313da8a1434ad68"
+   },
+   "field_class": "every field",
+   "covers_char": {
+    "3": true,
+    "5": true,
+    "7": true
+   },
+   "reps": 1771,
+   "status": {
+    "UNSAT": 1771
+   },
+   "solved_sets": {
+    "R_only": 0,
+    "new": 0,
+    "open": 0,
+    "capped": 0
+   },
+   "hits_by_kind": {
+    "R": 0,
+    "S139": 0,
+    "new": 0
+   },
+   "new_hits": [],
+   "contradictions": [],
+   "rows_with_cores_without_xcheck_unsat": 0,
+   "cores": 0,
+   "open": [],
+   "cpu_h": 0.462,
+   "hit_files": []
+  },
+  {
+   "name": "L084",
+   "qdir": "B3_L084",
+   "b_complete": true,
+   "statement": "no scheme of rank at most 23 (freed products may vanish) and support at most 138 over every field keeps the supports of any 20 products of this pattern",
+   "params": {
+    "K": 3,
+    "budget": 138,
+    "nshards": 64,
+    "code_sha256": "697c779073dba902c435bca10ff75469b3ab261e7ebed32fe313da8a1434ad68"
+   },
+   "field_class": "every field",
+   "covers_char": {
+    "3": true,
+    "5": true,
+    "7": true
+   },
+   "reps": 1771,
+   "status": {
+    "UNSAT": 1771
+   },
+   "solved_sets": {
+    "R_only": 0,
+    "new": 0,
+    "open": 0,
+    "capped": 0
+   },
+   "hits_by_kind": {
+    "R": 0,
+    "S139": 0,
+    "new": 0
+   },
+   "new_hits": [],
+   "contradictions": [],
+   "rows_with_cores_without_xcheck_unsat": 0,
+   "cores": 0,
+   "open": [],
+   "cpu_h": 0.463,
+   "hit_files": []
+  },
+  {
+   "name": "L085",
+   "qdir": "B3_L085",
+   "b_complete": true,
+   "statement": "no scheme of rank at most 23 (freed products may vanish) and support at most 138 over every field keeps the supports of any 20 products of this pattern",
+   "params": {
+    "K": 3,
+    "budget": 138,
+    "nshards": 64,
+    "code_sha256": "697c779073dba902c435bca10ff75469b3ab261e7ebed32fe313da8a1434ad68"
+   },
+   "field_class": "every field",
+   "covers_char": {
+    "3": true,
+    "5": true,
+    "7": true
+   },
+   "reps": 1771,
+   "status": {
+    "UNSAT": 1771
+   },
+   "solved_sets": {
+    "R_only": 0,
+    "new": 0,
+    "open": 0,
+    "capped": 0
+   },
+   "hits_by_kind": {
+    "R": 0,
+    "S139": 0,
+    "new": 0
+   },
+   "new_hits": [],
+   "contradictions": [],
+   "rows_with_cores_without_xcheck_unsat": 0,
+   "cores": 0,
+   "open": [],
+   "cpu_h": 0.462,
+   "hit_files": []
+  },
+  {
+   "name": "L086",
+   "qdir": "B3_L086",
+   "b_complete": true,
+   "statement": "no scheme of rank at most 23 (freed products may vanish) and support at most 138 over every field keeps the supports of any 20 products of this pattern",
+   "params": {
+    "K": 3,
+    "budget": 138,
+    "nshards": 64,
+    "code_sha256": "697c779073dba902c435bca10ff75469b3ab261e7ebed32fe313da8a1434ad68"
+   },
+   "field_class": "every field",
+   "covers_char": {
+    "3": true,
+    "5": true,
+    "7": true
+   },
+   "reps": 1771,
+   "status": {
+    "UNSAT": 1771
+   },
+   "solved_sets": {
+    "R_only": 0,
+    "new": 0,
+    "open": 0,
+    "capped": 0
+   },
+   "hits_by_kind": {
+    "R": 0,
+    "S139": 0,
+    "new": 0
+   },
+   "new_hits": [],
+   "contradictions": [],
+   "rows_with_cores_without_xcheck_unsat": 0,
+   "cores": 0,
+   "open": [],
+   "cpu_h": 0.476,
+   "hit_files": []
+  },
+  {
+   "name": "L087",
+   "qdir": "B3_L087",
+   "b_complete": true,
+   "statement": "no scheme of rank at most 23 (freed products may vanish) and support at most 138 over every field keeps the supports of any 20 products of this pattern",
+   "params": {
+    "K": 3,
+    "budget": 138,
+    "nshards": 64,
+    "code_sha256": "697c779073dba902c435bca10ff75469b3ab261e7ebed32fe313da8a1434ad68"
+   },
+   "field_class": "every field",
+   "covers_char": {
+    "3": true,
+    "5": true,
+    "7": true
+   },
+   "reps": 1771,
+   "status": {
+    "UNSAT": 1771
+   },
+   "solved_sets": {
+    "R_only": 0,
+    "new": 0,
+    "open": 0,
+    "capped": 0
+   },
+   "hits_by_kind": {
+    "R": 0,
+    "S139": 0,
+    "new": 0
+   },
+   "new_hits": [],
+   "contradictions": [],
+   "rows_with_cores_without_xcheck_unsat": 0,
+   "cores": 0,
+   "open": [],
+   "cpu_h": 0.492,
+   "hit_files": []
+  },
+  {
+   "name": "L088",
+   "qdir": "B3_L088",
+   "b_complete": true,
+   "statement": "no scheme of rank at most 23 (freed products may vanish) and support at most 138 over every field keeps the supports of any 20 products of this pattern",
+   "params": {
+    "K": 3,
+    "budget": 138,
+    "nshards": 64,
+    "code_sha256": "697c779073dba902c435bca10ff75469b3ab261e7ebed32fe313da8a1434ad68"
+   },
+   "field_class": "every field",
+   "covers_char": {
+    "3": true,
+    "5": true,
+    "7": true
+   },
+   "reps": 1771,
+   "status": {
+    "UNSAT": 1771
+   },
+   "solved_sets": {
+    "R_only": 0,
+    "new": 0,
+    "open": 0,
+    "capped": 0
+   },
+   "hits_by_kind": {
+    "R": 0,
+    "S139": 0,
+    "new": 0
+   },
+   "new_hits": [],
+   "contradictions": [],
+   "rows_with_cores_without_xcheck_unsat": 0,
+   "cores": 0,
+   "open": [],
+   "cpu_h": 0.473,
+   "hit_files": []
+  },
+  {
+   "name": "L089",
+   "qdir": "B3_L089",
+   "b_complete": true,
+   "statement": "no scheme of rank at most 23 (freed products may vanish) and support at most 138 over every field keeps the supports of any 20 products of this pattern",
+   "params": {
+    "K": 3,
+    "budget": 138,
+    "nshards": 64,
+    "code_sha256": "697c779073dba902c435bca10ff75469b3ab261e7ebed32fe313da8a1434ad68"
+   },
+   "field_class": "every field",
+   "covers_char": {
+    "3": true,
+    "5": true,
+    "7": true
+   },
+   "reps": 1771,
+   "status": {
+    "UNSAT": 1771
+   },
+   "solved_sets": {
+    "R_only": 0,
+    "new": 0,
+    "open": 0,
+    "capped": 0
+   },
+   "hits_by_kind": {
+    "R": 0,
+    "S139": 0,
+    "new": 0
+   },
+   "new_hits": [],
+   "contradictions": [],
+   "rows_with_cores_without_xcheck_unsat": 0,
+   "cores": 0,
+   "open": [],
+   "cpu_h": 0.468,
+   "hit_files": []
+  },
+  {
+   "name": "L090",
+   "qdir": "B3_L090",
+   "b_complete": true,
+   "statement": "no scheme of rank at most 23 (freed products may vanish) and support at most 138 over every field keeps the supports of any 20 products of this pattern",
+   "params": {
+    "K": 3,
+    "budget": 138,
+    "nshards": 64,
+    "code_sha256": "697c779073dba902c435bca10ff75469b3ab261e7ebed32fe313da8a1434ad68"
+   },
+   "field_class": "every field",
+   "covers_char": {
+    "3": true,
+    "5": true,
+    "7": true
+   },
+   "reps": 1771,
+   "status": {
+    "UNSAT": 1771
+   },
+   "solved_sets": {
+    "R_only": 0,
+    "new": 0,
+    "open": 0,
+    "capped": 0
+   },
+   "hits_by_kind": {
+    "R": 0,
+    "S139": 0,
+    "new": 0
+   },
+   "new_hits": [],
+   "contradictions": [],
+   "rows_with_cores_without_xcheck_unsat": 0,
+   "cores": 0,
+   "open": [],
+   "cpu_h": 0.469,
+   "hit_files": []
+  },
+  {
+   "name": "L091",
+   "qdir": "B3_L091",
+   "b_complete": true,
+   "statement": "no scheme of rank at most 23 (freed products may vanish) and support at most 138 over every field keeps the supports of any 20 products of this pattern",
+   "params": {
+    "K": 3,
+    "budget": 138,
+    "nshards": 64,
+    "code_sha256": "697c779073dba902c435bca10ff75469b3ab261e7ebed32fe313da8a1434ad68"
+   },
+   "field_class": "every field",
+   "covers_char": {
+    "3": true,
+    "5": true,
+    "7": true
+   },
+   "reps": 1771,
+   "status": {
+    "UNSAT": 1771
+   },
+   "solved_sets": {
+    "R_only": 0,
+    "new": 0,
+    "open": 0,
+    "capped": 0
+   },
+   "hits_by_kind": {
+    "R": 0,
+    "S139": 0,
+    "new": 0
+   },
+   "new_hits": [],
+   "contradictions": [],
+   "rows_with_cores_without_xcheck_unsat": 0,
+   "cores": 0,
+   "open": [],
+   "cpu_h": 0.467,
+   "hit_files": []
+  },
+  {
+   "name": "L092",
+   "qdir": "B3_L092",
+   "b_complete": true,
+   "statement": "no scheme of rank at most 23 (freed products may vanish) and support at most 138 over every field keeps the supports of any 20 products of this pattern",
+   "params": {
+    "K": 3,
+    "budget": 138,
+    "nshards": 64,
+    "code_sha256": "697c779073dba902c435bca10ff75469b3ab261e7ebed32fe313da8a1434ad68"
+   },
+   "field_class": "every field",
+   "covers_char": {
+    "3": true,
+    "5": true,
+    "7": true
+   },
+   "reps": 1771,
+   "status": {
+    "UNSAT": 1771
+   },
+   "solved_sets": {
+    "R_only": 0,
+    "new": 0,
+    "open": 0,
+    "capped": 0
+   },
+   "hits_by_kind": {
+    "R": 0,
+    "S139": 0,
+    "new": 0
+   },
+   "new_hits": [],
+   "contradictions": [],
+   "rows_with_cores_without_xcheck_unsat": 0,
+   "cores": 0,
+   "open": [],
+   "cpu_h": 0.469,
+   "hit_files": []
+  },
+  {
+   "name": "L093",
+   "qdir": "B3_L093",
+   "b_complete": true,
+   "statement": "no scheme of rank at most 23 (freed products may vanish) and support at most 138 over every field keeps the supports of any 20 products of this pattern",
+   "params": {
+    "K": 3,
+    "budget": 138,
+    "nshards": 64,
+    "code_sha256": "697c779073dba902c435bca10ff75469b3ab261e7ebed32fe313da8a1434ad68"
+   },
+   "field_class": "every field",
+   "covers_char": {
+    "3": true,
+    "5": true,
+    "7": true
+   },
+   "reps": 1771,
+   "status": {
+    "UNSAT": 1771
+   },
+   "solved_sets": {
+    "R_only": 0,
+    "new": 0,
+    "open": 0,
+    "capped": 0
+   },
+   "hits_by_kind": {
+    "R": 0,
+    "S139": 0,
+    "new": 0
+   },
+   "new_hits": [],
+   "contradictions": [],
+   "rows_with_cores_without_xcheck_unsat": 0,
+   "cores": 0,
+   "open": [],
+   "cpu_h": 0.473,
+   "hit_files": []
+  },
+  {
+   "name": "L094",
+   "qdir": "B3_L094",
+   "b_complete": true,
+   "statement": "no scheme of rank at most 23 (freed products may vanish) and support at most 138 over every field keeps the supports of any 20 products of this pattern",
+   "params": {
+    "K": 3,
+    "budget": 138,
+    "nshards": 64,
+    "code_sha256": "697c779073dba902c435bca10ff75469b3ab261e7ebed32fe313da8a1434ad68"
+   },
+   "field_class": "every field",
+   "covers_char": {
+    "3": true,
+    "5": true,
+    "7": true
+   },
+   "reps": 1771,
+   "status": {
+    "UNSAT": 1771
+   },
+   "solved_sets": {
+    "R_only": 0,
+    "new": 0,
+    "open": 0,
+    "capped": 0
+   },
+   "hits_by_kind": {
+    "R": 0,
+    "S139": 0,
+    "new": 0
+   },
+   "new_hits": [],
+   "contradictions": [],
+   "rows_with_cores_without_xcheck_unsat": 0,
+   "cores": 0,
+   "open": [],
+   "cpu_h": 0.472,
+   "hit_files": []
+  },
+  {
+   "name": "L095",
+   "qdir": "B3_L095",
+   "b_complete": true,
+   "statement": "no scheme of rank at most 23 (freed products may vanish) and support at most 138 over every field keeps the supports of any 20 products of this pattern",
+   "params": {
+    "K": 3,
+    "budget": 138,
+    "nshards": 64,
+    "code_sha256": "697c779073dba902c435bca10ff75469b3ab261e7ebed32fe313da8a1434ad68"
+   },
+   "field_class": "every field",
+   "covers_char": {
+    "3": true,
+    "5": true,
+    "7": true
+   },
+   "reps": 1771,
+   "status": {
+    "UNSAT": 1771
+   },
+   "solved_sets": {
+    "R_only": 0,
+    "new": 0,
+    "open": 0,
+    "capped": 0
+   },
+   "hits_by_kind": {
+    "R": 0,
+    "S139": 0,
+    "new": 0
+   },
+   "new_hits": [],
+   "contradictions": [],
+   "rows_with_cores_without_xcheck_unsat": 0,
+   "cores": 0,
+   "open": [],
+   "cpu_h": 0.47,
+   "hit_files": []
+  },
+  {
+   "name": "L096",
+   "qdir": "B3_L096",
+   "b_complete": true,
+   "statement": "no scheme of rank at most 23 (freed products may vanish) and support at most 138 over every field keeps the supports of any 20 products of this pattern",
+   "params": {
+    "K": 3,
+    "budget": 138,
+    "nshards": 64,
+    "code_sha256": "697c779073dba902c435bca10ff75469b3ab261e7ebed32fe313da8a1434ad68"
+   },
+   "field_class": "every field",
+   "covers_char": {
+    "3": true,
+    "5": true,
+    "7": true
+   },
+   "reps": 1771,
+   "status": {
+    "UNSAT": 1771
+   },
+   "solved_sets": {
+    "R_only": 0,
+    "new": 0,
+    "open": 0,
+    "capped": 0
+   },
+   "hits_by_kind": {
+    "R": 0,
+    "S139": 0,
+    "new": 0
+   },
+   "new_hits": [],
+   "contradictions": [],
+   "rows_with_cores_without_xcheck_unsat": 0,
+   "cores": 0,
+   "open": [],
+   "cpu_h": 0.469,
+   "hit_files": []
+  },
+  {
+   "name": "L097",
+   "qdir": "B3_L097",
+   "b_complete": true,
+   "statement": "no scheme of rank at most 23 (freed products may vanish) and support at most 138 over every field keeps the supports of any 20 products of this pattern",
+   "params": {
+    "K": 3,
+    "budget": 138,
+    "nshards": 64,
+    "code_sha256": "697c779073dba902c435bca10ff75469b3ab261e7ebed32fe313da8a1434ad68"
+   },
+   "field_class": "every field",
+   "covers_char": {
+    "3": true,
+    "5": true,
+    "7": true
+   },
+   "reps": 1771,
+   "status": {
+    "UNSAT": 1771
+   },
+   "solved_sets": {
+    "R_only": 0,
+    "new": 0,
+    "open": 0,
+    "capped": 0
+   },
+   "hits_by_kind": {
+    "R": 0,
+    "S139": 0,
+    "new": 0
+   },
+   "new_hits": [],
+   "contradictions": [],
+   "rows_with_cores_without_xcheck_unsat": 0,
+   "cores": 0,
+   "open": [],
+   "cpu_h": 0.46,
+   "hit_files": []
+  },
+  {
+   "name": "L098",
+   "qdir": "B3_L098",
+   "b_complete": true,
+   "statement": "no scheme of rank at most 23 (freed products may vanish) and support at most 138 over every field keeps the supports of any 20 products of this pattern",
+   "params": {
+    "K": 3,
+    "budget": 138,
+    "nshards": 64,
+    "code_sha256": "697c779073dba902c435bca10ff75469b3ab261e7ebed32fe313da8a1434ad68"
+   },
+   "field_class": "every field",
+   "covers_char": {
+    "3": true,
+    "5": true,
+    "7": true
+   },
+   "reps": 1771,
+   "status": {
+    "UNSAT": 1771
+   },
+   "solved_sets": {
+    "R_only": 0,
+    "new": 0,
+    "open": 0,
+    "capped": 0
+   },
+   "hits_by_kind": {
+    "R": 0,
+    "S139": 0,
+    "new": 0
+   },
+   "new_hits": [],
+   "contradictions": [],
+   "rows_with_cores_without_xcheck_unsat": 0,
+   "cores": 0,
+   "open": [],
+   "cpu_h": 0.461,
+   "hit_files": []
+  },
+  {
+   "name": "L099",
+   "qdir": "B3_L099",
+   "b_complete": true,
+   "statement": "no scheme of rank at most 23 (freed products may vanish) and support at most 138 over every field keeps the supports of any 20 products of this pattern",
+   "params": {
+    "K": 3,
+    "budget": 138,
+    "nshards": 64,
+    "code_sha256": "697c779073dba902c435bca10ff75469b3ab261e7ebed32fe313da8a1434ad68"
+   },
+   "field_class": "every field",
+   "covers_char": {
+    "3": true,
+    "5": true,
+    "7": true
+   },
+   "reps": 1771,
+   "status": {
+    "UNSAT": 1771
+   },
+   "solved_sets": {
+    "R_only": 0,
+    "new": 0,
+    "open": 0,
+    "capped": 0
+   },
+   "hits_by_kind": {
+    "R": 0,
+    "S139": 0,
+    "new": 0
+   },
+   "new_hits": [],
+   "contradictions": [],
+   "rows_with_cores_without_xcheck_unsat": 0,
+   "cores": 0,
+   "open": [],
+   "cpu_h": 0.461,
+   "hit_files": []
+  },
+  {
+   "name": "L100",
+   "qdir": "B3_L100",
+   "b_complete": true,
+   "statement": "no scheme of rank at most 23 (freed products may vanish) and support at most 138 over every field keeps the supports of any 20 products of this pattern",
+   "params": {
+    "K": 3,
+    "budget": 138,
+    "nshards": 64,
+    "code_sha256": "697c779073dba902c435bca10ff75469b3ab261e7ebed32fe313da8a1434ad68"
+   },
+   "field_class": "every field",
+   "covers_char": {
+    "3": true,
+    "5": true,
+    "7": true
+   },
+   "reps": 1771,
+   "status": {
+    "UNSAT": 1771
+   },
+   "solved_sets": {
+    "R_only": 0,
+    "new": 0,
+    "open": 0,
+    "capped": 0
+   },
+   "hits_by_kind": {
+    "R": 0,
+    "S139": 0,
+    "new": 0
+   },
+   "new_hits": [],
+   "contradictions": [],
+   "rows_with_cores_without_xcheck_unsat": 0,
+   "cores": 0,
+   "open": [],
+   "cpu_h": 0.462,
+   "hit_files": []
+  },
+  {
+   "name": "L101",
+   "qdir": "B3_L101",
+   "b_complete": true,
+   "statement": "no scheme of rank at most 23 (freed products may vanish) and support at most 138 over every field keeps the supports of any 20 products of this pattern",
+   "params": {
+    "K": 3,
+    "budget": 138,
+    "nshards": 64,
+    "code_sha256": "697c779073dba902c435bca10ff75469b3ab261e7ebed32fe313da8a1434ad68"
+   },
+   "field_class": "every field",
+   "covers_char": {
+    "3": true,
+    "5": true,
+    "7": true
+   },
+   "reps": 1771,
+   "status": {
+    "UNSAT": 1771
+   },
+   "solved_sets": {
+    "R_only": 0,
+    "new": 0,
+    "open": 0,
+    "capped": 0
+   },
+   "hits_by_kind": {
+    "R": 0,
+    "S139": 0,
+    "new": 0
+   },
+   "new_hits": [],
+   "contradictions": [],
+   "rows_with_cores_without_xcheck_unsat": 0,
+   "cores": 0,
+   "open": [],
+   "cpu_h": 0.46,
+   "hit_files": []
+  },
+  {
+   "name": "L102",
+   "qdir": "B3_L102",
+   "b_complete": true,
+   "statement": "no scheme of rank at most 23 (freed products may vanish) and support at most 138 over every field keeps the supports of any 20 products of this pattern",
+   "params": {
+    "K": 3,
+    "budget": 138,
+    "nshards": 64,
+    "code_sha256": "697c779073dba902c435bca10ff75469b3ab261e7ebed32fe313da8a1434ad68"
+   },
+   "field_class": "every field",
+   "covers_char": {
+    "3": true,
+    "5": true,
+    "7": true
+   },
+   "reps": 1771,
+   "status": {
+    "UNSAT": 1771
+   },
+   "solved_sets": {
+    "R_only": 0,
+    "new": 0,
+    "open": 0,
+    "capped": 0
+   },
+   "hits_by_kind": {
+    "R": 0,
+    "S139": 0,
+    "new": 0
+   },
+   "new_hits": [],
+   "contradictions": [],
+   "rows_with_cores_without_xcheck_unsat": 0,
+   "cores": 0,
+   "open": [],
+   "cpu_h": 0.462,
+   "hit_files": []
+  },
+  {
+   "name": "L103",
+   "qdir": "B3_L103",
+   "b_complete": true,
+   "statement": "no scheme of rank at most 23 (freed products may vanish) and support at most 138 over every field keeps the supports of any 20 products of this pattern",
+   "params": {
+    "K": 3,
+    "budget": 138,
+    "nshards": 64,
+    "code_sha256": "697c779073dba902c435bca10ff75469b3ab261e7ebed32fe313da8a1434ad68"
+   },
+   "field_class": "every field",
+   "covers_char": {
+    "3": true,
+    "5": true,
+    "7": true
+   },
+   "reps": 1771,
+   "status": {
+    "UNSAT": 1771
+   },
+   "solved_sets": {
+    "R_only": 0,
+    "new": 0,
+    "open": 0,
+    "capped": 0
+   },
+   "hits_by_kind": {
+    "R": 0,
+    "S139": 0,
+    "new": 0
+   },
+   "new_hits": [],
+   "contradictions": [],
+   "rows_with_cores_without_xcheck_unsat": 0,
+   "cores": 0,
+   "open": [],
+   "cpu_h": 0.462,
+   "hit_files": []
+  },
+  {
+   "name": "L104",
+   "qdir": "B3_L104",
+   "b_complete": true,
+   "statement": "no scheme of rank at most 23 (freed products may vanish) and support at most 138 over every field keeps the supports of any 20 products of this pattern",
+   "params": {
+    "K": 3,
+    "budget": 138,
+    "nshards": 64,
+    "code_sha256": "697c779073dba902c435bca10ff75469b3ab261e7ebed32fe313da8a1434ad68"
+   },
+   "field_class": "every field",
+   "covers_char": {
+    "3": true,
+    "5": true,
+    "7": true
+   },
+   "reps": 1771,
+   "status": {
+    "UNSAT": 1771
+   },
+   "solved_sets": {
+    "R_only": 0,
+    "new": 0,
+    "open": 0,
+    "capped": 0
+   },
+   "hits_by_kind": {
+    "R": 0,
+    "S139": 0,
+    "new": 0
+   },
+   "new_hits": [],
+   "contradictions": [],
+   "rows_with_cores_without_xcheck_unsat": 0,
+   "cores": 0,
+   "open": [],
+   "cpu_h": 0.465,
+   "hit_files": []
+  },
+  {
+   "name": "L105",
+   "qdir": "B3_L105",
+   "b_complete": true,
+   "statement": "no scheme of rank at most 23 (freed products may vanish) and support at most 138 over every field keeps the supports of any 20 products of this pattern",
+   "params": {
+    "K": 3,
+    "budget": 138,
+    "nshards": 64,
+    "code_sha256": "697c779073dba902c435bca10ff75469b3ab261e7ebed32fe313da8a1434ad68"
+   },
+   "field_class": "every field",
+   "covers_char": {
+    "3": true,
+    "5": true,
+    "7": true
+   },
+   "reps": 1771,
+   "status": {
+    "UNSAT": 1771
+   },
+   "solved_sets": {
+    "R_only": 0,
+    "new": 0,
+    "open": 0,
+    "capped": 0
+   },
+   "hits_by_kind": {
+    "R": 0,
+    "S139": 0,
+    "new": 0
+   },
+   "new_hits": [],
+   "contradictions": [],
+   "rows_with_cores_without_xcheck_unsat": 0,
+   "cores": 0,
+   "open": [],
+   "cpu_h": 0.464,
+   "hit_files": []
+  },
+  {
+   "name": "L106",
+   "qdir": "B3_L106",
+   "b_complete": true,
+   "statement": "no scheme of rank at most 23 (freed products may vanish) and support at most 138 over every field keeps the supports of any 20 products of this pattern",
+   "params": {
+    "K": 3,
+    "budget": 138,
+    "nshards": 64,
+    "code_sha256": "697c779073dba902c435bca10ff75469b3ab261e7ebed32fe313da8a1434ad68"
+   },
+   "field_class": "every field",
+   "covers_char": {
+    "3": true,
+    "5": true,
+    "7": true
+   },
+   "reps": 1771,
+   "status": {
+    "UNSAT": 1771
+   },
+   "solved_sets": {
+    "R_only": 0,
+    "new": 0,
+    "open": 0,
+    "capped": 0
+   },
+   "hits_by_kind": {
+    "R": 0,
+    "S139": 0,
+    "new": 0
+   },
+   "new_hits": [],
+   "contradictions": [],
+   "rows_with_cores_without_xcheck_unsat": 0,
+   "cores": 0,
+   "open": [],
+   "cpu_h": 0.463,
+   "hit_files": []
+  },
+  {
+   "name": "L107",
+   "qdir": "B3_L107",
+   "b_complete": true,
+   "statement": "no scheme of rank at most 23 (freed products may vanish) and support at most 138 over every field keeps the supports of any 20 products of this pattern",
+   "params": {
+    "K": 3,
+    "budget": 138,
+    "nshards": 64,
+    "code_sha256": "697c779073dba902c435bca10ff75469b3ab261e7ebed32fe313da8a1434ad68"
+   },
+   "field_class": "every field",
+   "covers_char": {
+    "3": true,
+    "5": true,
+    "7": true
+   },
+   "reps": 1771,
+   "status": {
+    "UNSAT": 1771
+   },
+   "solved_sets": {
+    "R_only": 0,
+    "new": 0,
+    "open": 0,
+    "capped": 0
+   },
+   "hits_by_kind": {
+    "R": 0,
+    "S139": 0,
+    "new": 0
+   },
+   "new_hits": [],
+   "contradictions": [],
+   "rows_with_cores_without_xcheck_unsat": 0,
+   "cores": 0,
+   "open": [],
+   "cpu_h": 0.464,
+   "hit_files": []
+  },
+  {
+   "name": "L108",
+   "qdir": "B3_L108",
+   "b_complete": true,
+   "statement": "no scheme of rank at most 23 (freed products may vanish) and support at most 138 over every field keeps the supports of any 20 products of this pattern",
+   "params": {
+    "K": 3,
+    "budget": 138,
+    "nshards": 64,
+    "code_sha256": "697c779073dba902c435bca10ff75469b3ab261e7ebed32fe313da8a1434ad68"
+   },
+   "field_class": "every field",
+   "covers_char": {
+    "3": true,
+    "5": true,
+    "7": true
+   },
+   "reps": 1771,
+   "status": {
+    "UNSAT": 1771
+   },
+   "solved_sets": {
+    "R_only": 0,
+    "new": 0,
+    "open": 0,
+    "capped": 0
+   },
+   "hits_by_kind": {
+    "R": 0,
+    "S139": 0,
+    "new": 0
+   },
+   "new_hits": [],
+   "contradictions": [],
+   "rows_with_cores_without_xcheck_unsat": 0,
+   "cores": 0,
+   "open": [],
+   "cpu_h": 0.463,
+   "hit_files": []
+  },
+  {
+   "name": "L109",
+   "qdir": "B3_L109",
+   "b_complete": true,
+   "statement": "no scheme of rank at most 23 (freed products may vanish) and support at most 138 over every field keeps the supports of any 20 products of this pattern",
+   "params": {
+    "K": 3,
+    "budget": 138,
+    "nshards": 64,
+    "code_sha256": "697c779073dba902c435bca10ff75469b3ab261e7ebed32fe313da8a1434ad68"
+   },
+   "field_class": "every field",
+   "covers_char": {
+    "3": true,
+    "5": true,
+    "7": true
+   },
+   "reps": 1771,
+   "status": {
+    "UNSAT": 1771
+   },
+   "solved_sets": {
+    "R_only": 0,
+    "new": 0,
+    "open": 0,
+    "capped": 0
+   },
+   "hits_by_kind": {
+    "R": 0,
+    "S139": 0,
+    "new": 0
+   },
+   "new_hits": [],
+   "contradictions": [],
+   "rows_with_cores_without_xcheck_unsat": 0,
+   "cores": 0,
+   "open": [],
+   "cpu_h": 0.466,
+   "hit_files": []
+  },
+  {
+   "name": "L110",
+   "qdir": "B3_L110",
+   "b_complete": true,
+   "statement": "no scheme of rank at most 23 (freed products may vanish) and support at most 138 over every field keeps the supports of any 20 products of this pattern",
+   "params": {
+    "K": 3,
+    "budget": 138,
+    "nshards": 64,
+    "code_sha256": "697c779073dba902c435bca10ff75469b3ab261e7ebed32fe313da8a1434ad68"
+   },
+   "field_class": "every field",
+   "covers_char": {
+    "3": true,
+    "5": true,
+    "7": true
+   },
+   "reps": 1771,
+   "status": {
+    "UNSAT": 1771
+   },
+   "solved_sets": {
+    "R_only": 0,
+    "new": 0,
+    "open": 0,
+    "capped": 0
+   },
+   "hits_by_kind": {
+    "R": 0,
+    "S139": 0,
+    "new": 0
+   },
+   "new_hits": [],
+   "contradictions": [],
+   "rows_with_cores_without_xcheck_unsat": 0,
+   "cores": 0,
+   "open": [],
+   "cpu_h": 0.463,
+   "hit_files": []
+  },
+  {
+   "name": "L111",
+   "qdir": "B3_L111",
+   "b_complete": true,
+   "statement": "no scheme of rank at most 23 (freed products may vanish) and support at most 138 over every field keeps the supports of any 20 products of this pattern",
+   "params": {
+    "K": 3,
+    "budget": 138,
+    "nshards": 64,
+    "code_sha256": "697c779073dba902c435bca10ff75469b3ab261e7ebed32fe313da8a1434ad68"
+   },
+   "field_class": "every field",
+   "covers_char": {
+    "3": true,
+    "5": true,
+    "7": true
+   },
+   "reps": 1771,
+   "status": {
+    "UNSAT": 1771
+   },
+   "solved_sets": {
+    "R_only": 0,
+    "new": 0,
+    "open": 0,
+    "capped": 0
+   },
+   "hits_by_kind": {
+    "R": 0,
+    "S139": 0,
+    "new": 0
+   },
+   "new_hits": [],
+   "contradictions": [],
+   "rows_with_cores_without_xcheck_unsat": 0,
+   "cores": 0,
+   "open": [],
+   "cpu_h": 0.471,
+   "hit_files": []
+  },
+  {
+   "name": "L112",
+   "qdir": "B3_L112",
+   "b_complete": true,
+   "statement": "no scheme of rank at most 23 (freed products may vanish) and support at most 138 over every field keeps the supports of any 20 products of this pattern",
+   "params": {
+    "K": 3,
+    "budget": 138,
+    "nshards": 64,
+    "code_sha256": "697c779073dba902c435bca10ff75469b3ab261e7ebed32fe313da8a1434ad68"
+   },
+   "field_class": "every field",
+   "covers_char": {
+    "3": true,
+    "5": true,
+    "7": true
+   },
+   "reps": 1771,
+   "status": {
+    "UNSAT": 1771
+   },
+   "solved_sets": {
+    "R_only": 0,
+    "new": 0,
+    "open": 0,
+    "capped": 0
+   },
+   "hits_by_kind": {
+    "R": 0,
+    "S139": 0,
+    "new": 0
+   },
+   "new_hits": [],
+   "contradictions": [],
+   "rows_with_cores_without_xcheck_unsat": 0,
+   "cores": 0,
+   "open": [],
+   "cpu_h": 0.464,
+   "hit_files": []
+  },
+  {
+   "name": "L113",
+   "qdir": "B3_L113",
+   "b_complete": true,
+   "statement": "no scheme of rank at most 23 (freed products may vanish) and support at most 138 over every field keeps the supports of any 20 products of this pattern",
+   "params": {
+    "K": 3,
+    "budget": 138,
+    "nshards": 64,
+    "code_sha256": "697c779073dba902c435bca10ff75469b3ab261e7ebed32fe313da8a1434ad68"
+   },
+   "field_class": "every field",
+   "covers_char": {
+    "3": true,
+    "5": true,
+    "7": true
+   },
+   "reps": 1771,
+   "status": {
+    "UNSAT": 1771
+   },
+   "solved_sets": {
+    "R_only": 0,
+    "new": 0,
+    "open": 0,
+    "capped": 0
+   },
+   "hits_by_kind": {
+    "R": 0,
+    "S139": 0,
+    "new": 0
+   },
+   "new_hits": [],
+   "contradictions": [],
+   "rows_with_cores_without_xcheck_unsat": 0,
+   "cores": 0,
+   "open": [],
+   "cpu_h": 0.466,
+   "hit_files": []
+  },
+  {
+   "name": "L114",
+   "qdir": "B3_L114",
+   "b_complete": true,
+   "statement": "no scheme of rank at most 23 (freed products may vanish) and support at most 138 over every field keeps the supports of any 20 products of this pattern",
+   "params": {
+    "K": 3,
+    "budget": 138,
+    "nshards": 64,
+    "code_sha256": "697c779073dba902c435bca10ff75469b3ab261e7ebed32fe313da8a1434ad68"
+   },
+   "field_class": "every field",
+   "covers_char": {
+    "3": true,
+    "5": true,
+    "7": true
+   },
+   "reps": 1771,
+   "status": {
+    "UNSAT": 1771
+   },
+   "solved_sets": {
+    "R_only": 0,
+    "new": 0,
+    "open": 0,
+    "capped": 0
+   },
+   "hits_by_kind": {
+    "R": 0,
+    "S139": 0,
+    "new": 0
+   },
+   "new_hits": [],
+   "contradictions": [],
+   "rows_with_cores_without_xcheck_unsat": 0,
+   "cores": 0,
+   "open": [],
+   "cpu_h": 0.465,
+   "hit_files": []
+  },
+  {
+   "name": "L115",
+   "qdir": "B3_L115",
+   "b_complete": true,
+   "statement": "no scheme of rank at most 23 (freed products may vanish) and support at most 138 over every field keeps the supports of any 20 products of this pattern",
+   "params": {
+    "K": 3,
+    "budget": 138,
+    "nshards": 64,
+    "code_sha256": "697c779073dba902c435bca10ff75469b3ab261e7ebed32fe313da8a1434ad68"
+   },
+   "field_class": "every field",
+   "covers_char": {
+    "3": true,
+    "5": true,
+    "7": true
+   },
+   "reps": 1771,
+   "status": {
+    "UNSAT": 1771
+   },
+   "solved_sets": {
+    "R_only": 0,
+    "new": 0,
+    "open": 0,
+    "capped": 0
+   },
+   "hits_by_kind": {
+    "R": 0,
+    "S139": 0,
+    "new": 0
+   },
+   "new_hits": [],
+   "contradictions": [],
+   "rows_with_cores_without_xcheck_unsat": 0,
+   "cores": 0,
+   "open": [],
+   "cpu_h": 0.463,
+   "hit_files": []
+  },
+  {
+   "name": "L116",
+   "qdir": "B3_L116",
+   "b_complete": true,
+   "statement": "no scheme of rank at most 23 (freed products may vanish) and support at most 138 over every field keeps the supports of any 20 products of this pattern",
+   "params": {
+    "K": 3,
+    "budget": 138,
+    "nshards": 64,
+    "code_sha256": "697c779073dba902c435bca10ff75469b3ab261e7ebed32fe313da8a1434ad68"
+   },
+   "field_class": "every field",
+   "covers_char": {
+    "3": true,
+    "5": true,
+    "7": true
+   },
+   "reps": 1771,
+   "status": {
+    "UNSAT": 1771
+   },
+   "solved_sets": {
+    "R_only": 0,
+    "new": 0,
+    "open": 0,
+    "capped": 0
+   },
+   "hits_by_kind": {
+    "R": 0,
+    "S139": 0,
+    "new": 0
+   },
+   "new_hits": [],
+   "contradictions": [],
+   "rows_with_cores_without_xcheck_unsat": 0,
+   "cores": 0,
+   "open": [],
+   "cpu_h": 0.462,
+   "hit_files": []
+  },
+  {
+   "name": "L117",
+   "qdir": "B3_L117",
+   "b_complete": true,
+   "statement": "no scheme of rank at most 23 (freed products may vanish) and support at most 138 over every field keeps the supports of any 20 products of this pattern",
+   "params": {
+    "K": 3,
+    "budget": 138,
+    "nshards": 64,
+    "code_sha256": "697c779073dba902c435bca10ff75469b3ab261e7ebed32fe313da8a1434ad68"
+   },
+   "field_class": "every field",
+   "covers_char": {
+    "3": true,
+    "5": true,
+    "7": true
+   },
+   "reps": 1771,
+   "status": {
+    "UNSAT": 1771
+   },
+   "solved_sets": {
+    "R_only": 0,
+    "new": 0,
+    "open": 0,
+    "capped": 0
+   },
+   "hits_by_kind": {
+    "R": 0,
+    "S139": 0,
+    "new": 0
+   },
+   "new_hits": [],
+   "contradictions": [],
+   "rows_with_cores_without_xcheck_unsat": 0,
+   "cores": 0,
+   "open": [],
+   "cpu_h": 0.464,
+   "hit_files": []
+  },
+  {
+   "name": "L118",
+   "qdir": "B3_L118",
+   "b_complete": true,
+   "statement": "no scheme of rank at most 23 (freed products may vanish) and support at most 138 over every field keeps the supports of any 20 products of this pattern",
+   "params": {
+    "K": 3,
+    "budget": 138,
+    "nshards": 64,
+    "code_sha256": "697c779073dba902c435bca10ff75469b3ab261e7ebed32fe313da8a1434ad68"
+   },
+   "field_class": "every field",
+   "covers_char": {
+    "3": true,
+    "5": true,
+    "7": true
+   },
+   "reps": 1771,
+   "status": {
+    "UNSAT": 1771
+   },
+   "solved_sets": {
+    "R_only": 0,
+    "new": 0,
+    "open": 0,
+    "capped": 0
+   },
+   "hits_by_kind": {
+    "R": 0,
+    "S139": 0,
+    "new": 0
+   },
+   "new_hits": [],
+   "contradictions": [],
+   "rows_with_cores_without_xcheck_unsat": 0,
+   "cores": 0,
+   "open": [],
+   "cpu_h": 0.463,
+   "hit_files": []
+  },
+  {
+   "name": "L119",
+   "qdir": "B3_L119",
+   "b_complete": true,
+   "statement": "no scheme of rank at most 23 (freed products may vanish) and support at most 138 over every field keeps the supports of any 20 products of this pattern",
+   "params": {
+    "K": 3,
+    "budget": 138,
+    "nshards": 64,
+    "code_sha256": "697c779073dba902c435bca10ff75469b3ab261e7ebed32fe313da8a1434ad68"
+   },
+   "field_class": "every field",
+   "covers_char": {
+    "3": true,
+    "5": true,
+    "7": true
+   },
+   "reps": 1771,
+   "status": {
+    "UNSAT": 1771
+   },
+   "solved_sets": {
+    "R_only": 0,
+    "new": 0,
+    "open": 0,
+    "capped": 0
+   },
+   "hits_by_kind": {
+    "R": 0,
+    "S139": 0,
+    "new": 0
+   },
+   "new_hits": [],
+   "contradictions": [],
+   "rows_with_cores_without_xcheck_unsat": 0,
+   "cores": 0,
+   "open": [],
+   "cpu_h": 0.467,
+   "hit_files": []
+  },
+  {
+   "name": "L120",
+   "qdir": "B3_L120",
+   "b_complete": true,
+   "statement": "no scheme of rank at most 23 (freed products may vanish) and support at most 138 over every field keeps the supports of any 20 products of this pattern",
+   "params": {
+    "K": 3,
+    "budget": 138,
+    "nshards": 64,
+    "code_sha256": "697c779073dba902c435bca10ff75469b3ab261e7ebed32fe313da8a1434ad68"
+   },
+   "field_class": "every field",
+   "covers_char": {
+    "3": true,
+    "5": true,
+    "7": true
+   },
+   "reps": 1771,
+   "status": {
+    "UNSAT": 1771
+   },
+   "solved_sets": {
+    "R_only": 0,
+    "new": 0,
+    "open": 0,
+    "capped": 0
+   },
+   "hits_by_kind": {
+    "R": 0,
+    "S139": 0,
+    "new": 0
+   },
+   "new_hits": [],
+   "contradictions": [],
+   "rows_with_cores_without_xcheck_unsat": 0,
+   "cores": 0,
+   "open": [],
+   "cpu_h": 0.464,
+   "hit_files": []
+  },
+  {
+   "name": "L121",
+   "qdir": "B3_L121",
+   "b_complete": true,
+   "statement": "no scheme of rank at most 23 (freed products may vanish) and support at most 138 over every field keeps the supports of any 20 products of this pattern",
+   "params": {
+    "K": 3,
+    "budget": 138,
+    "nshards": 64,
+    "code_sha256": "697c779073dba902c435bca10ff75469b3ab261e7ebed32fe313da8a1434ad68"
+   },
+   "field_class": "every field",
+   "covers_char": {
+    "3": true,
+    "5": true,
+    "7": true
+   },
+   "reps": 1771,
+   "status": {
+    "UNSAT": 1771
+   },
+   "solved_sets": {
+    "R_only": 0,
+    "new": 0,
+    "open": 0,
+    "capped": 0
+   },
+   "hits_by_kind": {
+    "R": 0,
+    "S139": 0,
+    "new": 0
+   },
+   "new_hits": [],
+   "contradictions": [],
+   "rows_with_cores_without_xcheck_unsat": 0,
+   "cores": 0,
+   "open": [],
+   "cpu_h": 0.465,
+   "hit_files": []
+  },
+  {
+   "name": "L122",
+   "qdir": "B3_L122",
+   "b_complete": true,
+   "statement": "no scheme of rank at most 23 (freed products may vanish) and support at most 138 over every field keeps the supports of any 20 products of this pattern",
+   "params": {
+    "K": 3,
+    "budget": 138,
+    "nshards": 64,
+    "code_sha256": "697c779073dba902c435bca10ff75469b3ab261e7ebed32fe313da8a1434ad68"
+   },
+   "field_class": "every field",
+   "covers_char": {
+    "3": true,
+    "5": true,
+    "7": true
+   },
+   "reps": 1771,
+   "status": {
+    "UNSAT": 1771
+   },
+   "solved_sets": {
+    "R_only": 0,
+    "new": 0,
+    "open": 0,
+    "capped": 0
+   },
+   "hits_by_kind": {
+    "R": 0,
+    "S139": 0,
+    "new": 0
+   },
+   "new_hits": [],
+   "contradictions": [],
+   "rows_with_cores_without_xcheck_unsat": 0,
+   "cores": 0,
+   "open": [],
+   "cpu_h": 0.462,
+   "hit_files": []
+  },
+  {
+   "name": "L123",
+   "qdir": "B3_L123",
+   "b_complete": true,
+   "statement": "no scheme of rank at most 23 (freed products may vanish) and support at most 138 over every field keeps the supports of any 20 products of this pattern",
+   "params": {
+    "K": 3,
+    "budget": 138,
+    "nshards": 64,
+    "code_sha256": "697c779073dba902c435bca10ff75469b3ab261e7ebed32fe313da8a1434ad68"
+   },
+   "field_class": "every field",
+   "covers_char": {
+    "3": true,
+    "5": true,
+    "7": true
+   },
+   "reps": 1771,
+   "status": {
+    "UNSAT": 1771
+   },
+   "solved_sets": {
+    "R_only": 0,
+    "new": 0,
+    "open": 0,
+    "capped": 0
+   },
+   "hits_by_kind": {
+    "R": 0,
+    "S139": 0,
+    "new": 0
+   },
+   "new_hits": [],
+   "contradictions": [],
+   "rows_with_cores_without_xcheck_unsat": 0,
+   "cores": 0,
+   "open": [],
+   "cpu_h": 0.466,
+   "hit_files": []
+  },
+  {
+   "name": "L124",
+   "qdir": "B3_L124",
+   "b_complete": true,
+   "statement": "no scheme of rank at most 23 (freed products may vanish) and support at most 138 over every field keeps the supports of any 20 products of this pattern",
+   "params": {
+    "K": 3,
+    "budget": 138,
+    "nshards": 64,
+    "code_sha256": "697c779073dba902c435bca10ff75469b3ab261e7ebed32fe313da8a1434ad68"
+   },
+   "field_class": "every field",
+   "covers_char": {
+    "3": true,
+    "5": true,
+    "7": true
+   },
+   "reps": 1771,
+   "status": {
+    "UNSAT": 1771
+   },
+   "solved_sets": {
+    "R_only": 0,
+    "new": 0,
+    "open": 0,
+    "capped": 0
+   },
+   "hits_by_kind": {
+    "R": 0,
+    "S139": 0,
+    "new": 0
+   },
+   "new_hits": [],
+   "contradictions": [],
+   "rows_with_cores_without_xcheck_unsat": 0,
+   "cores": 0,
+   "open": [],
+   "cpu_h": 0.463,
+   "hit_files": []
+  },
+  {
+   "name": "L125",
+   "qdir": "B3_L125",
+   "b_complete": true,
+   "statement": "no scheme of rank at most 23 (freed products may vanish) and support at most 138 over every field keeps the supports of any 20 products of this pattern",
+   "params": {
+    "K": 3,
+    "budget": 138,
+    "nshards": 64,
+    "code_sha256": "697c779073dba902c435bca10ff75469b3ab261e7ebed32fe313da8a1434ad68"
+   },
+   "field_class": "every field",
+   "covers_char": {
+    "3": true,
+    "5": true,
+    "7": true
+   },
+   "reps": 1771,
+   "status": {
+    "UNSAT": 1771
+   },
+   "solved_sets": {
+    "R_only": 0,
+    "new": 0,
+    "open": 0,
+    "capped": 0
+   },
+   "hits_by_kind": {
+    "R": 0,
+    "S139": 0,
+    "new": 0
+   },
+   "new_hits": [],
+   "contradictions": [],
+   "rows_with_cores_without_xcheck_unsat": 0,
+   "cores": 0,
+   "open": [],
+   "cpu_h": 0.466,
+   "hit_files": []
+  },
+  {
+   "name": "L126",
+   "qdir": "B3_L126",
+   "b_complete": true,
+   "statement": "no scheme of rank at most 23 (freed products may vanish) and support at most 138 over every field keeps the supports of any 20 products of this pattern",
+   "params": {
+    "K": 3,
+    "budget": 138,
+    "nshards": 64,
+    "code_sha256": "697c779073dba902c435bca10ff75469b3ab261e7ebed32fe313da8a1434ad68"
+   },
+   "field_class": "every field",
+   "covers_char": {
+    "3": true,
+    "5": true,
+    "7": true
+   },
+   "reps": 1771,
+   "status": {
+    "UNSAT": 1771
+   },
+   "solved_sets": {
+    "R_only": 0,
+    "new": 0,
+    "open": 0,
+    "capped": 0
+   },
+   "hits_by_kind": {
+    "R": 0,
+    "S139": 0,
+    "new": 0
+   },
+   "new_hits": [],
+   "contradictions": [],
+   "rows_with_cores_without_xcheck_unsat": 0,
+   "cores": 0,
+   "open": [],
+   "cpu_h": 0.462,
+   "hit_files": []
+  },
+  {
+   "name": "L127",
+   "qdir": "B3_L127",
+   "b_complete": true,
+   "statement": "no scheme of rank at most 23 (freed products may vanish) and support at most 138 over every field keeps the supports of any 20 products of this pattern",
+   "params": {
+    "K": 3,
+    "budget": 138,
+    "nshards": 64,
+    "code_sha256": "697c779073dba902c435bca10ff75469b3ab261e7ebed32fe313da8a1434ad68"
+   },
+   "field_class": "every field",
+   "covers_char": {
+    "3": true,
+    "5": true,
+    "7": true
+   },
+   "reps": 1771,
+   "status": {
+    "UNSAT": 1771
+   },
+   "solved_sets": {
+    "R_only": 0,
+    "new": 0,
+    "open": 0,
+    "capped": 0
+   },
+   "hits_by_kind": {
+    "R": 0,
+    "S139": 0,
+    "new": 0
+   },
+   "new_hits": [],
+   "contradictions": [],
+   "rows_with_cores_without_xcheck_unsat": 0,
+   "cores": 0,
+   "open": [],
+   "cpu_h": 0.461,
+   "hit_files": []
+  },
+  {
+   "name": "L128",
+   "qdir": "B3_L128",
+   "b_complete": true,
+   "statement": "no scheme of rank at most 23 (freed products may vanish) and support at most 138 over every field keeps the supports of any 20 products of this pattern",
+   "params": {
+    "K": 3,
+    "budget": 138,
+    "nshards": 64,
+    "code_sha256": "697c779073dba902c435bca10ff75469b3ab261e7ebed32fe313da8a1434ad68"
+   },
+   "field_class": "every field",
+   "covers_char": {
+    "3": true,
+    "5": true,
+    "7": true
+   },
+   "reps": 1771,
+   "status": {
+    "UNSAT": 1771
+   },
+   "solved_sets": {
+    "R_only": 0,
+    "new": 0,
+    "open": 0,
+    "capped": 0
+   },
+   "hits_by_kind": {
+    "R": 0,
+    "S139": 0,
+    "new": 0
+   },
+   "new_hits": [],
+   "contradictions": [],
+   "rows_with_cores_without_xcheck_unsat": 0,
+   "cores": 0,
+   "open": [],
+   "cpu_h": 0.462,
+   "hit_files": []
+  },
+  {
+   "name": "L129",
+   "qdir": "B3_L129",
+   "b_complete": true,
+   "statement": "no scheme of rank at most 23 (freed products may vanish) and support at most 138 over every field keeps the supports of any 20 products of this pattern",
+   "params": {
+    "K": 3,
+    "budget": 138,
+    "nshards": 64,
+    "code_sha256": "697c779073dba902c435bca10ff75469b3ab261e7ebed32fe313da8a1434ad68"
+   },
+   "field_class": "every field",
+   "covers_char": {
+    "3": true,
+    "5": true,
+    "7": true
+   },
+   "reps": 1771,
+   "status": {
+    "UNSAT": 1771
+   },
+   "solved_sets": {
+    "R_only": 0,
+    "new": 0,
+    "open": 0,
+    "capped": 0
+   },
+   "hits_by_kind": {
+    "R": 0,
+    "S139": 0,
+    "new": 0
+   },
+   "new_hits": [],
+   "contradictions": [],
+   "rows_with_cores_without_xcheck_unsat": 0,
+   "cores": 0,
+   "open": [],
+   "cpu_h": 0.465,
+   "hit_files": []
+  },
+  {
+   "name": "L130",
+   "qdir": "B3_L130",
+   "b_complete": true,
+   "statement": "no scheme of rank at most 23 (freed products may vanish) and support at most 138 over every field keeps the supports of any 20 products of this pattern",
+   "params": {
+    "K": 3,
+    "budget": 138,
+    "nshards": 64,
+    "code_sha256": "697c779073dba902c435bca10ff75469b3ab261e7ebed32fe313da8a1434ad68"
+   },
+   "field_class": "every field",
+   "covers_char": {
+    "3": true,
+    "5": true,
+    "7": true
+   },
+   "reps": 1771,
+   "status": {
+    "UNSAT": 1771
+   },
+   "solved_sets": {
+    "R_only": 0,
+    "new": 0,
+    "open": 0,
+    "capped": 0
+   },
+   "hits_by_kind": {
+    "R": 0,
+    "S139": 0,
+    "new": 0
+   },
+   "new_hits": [],
+   "contradictions": [],
+   "rows_with_cores_without_xcheck_unsat": 0,
+   "cores": 0,
+   "open": [],
+   "cpu_h": 0.462,
+   "hit_files": []
+  },
+  {
+   "name": "L131",
+   "qdir": "B3_L131",
+   "b_complete": true,
+   "statement": "no scheme of rank at most 23 (freed products may vanish) and support at most 138 over every field keeps the supports of any 20 products of this pattern",
+   "params": {
+    "K": 3,
+    "budget": 138,
+    "nshards": 64,
+    "code_sha256": "697c779073dba902c435bca10ff75469b3ab261e7ebed32fe313da8a1434ad68"
+   },
+   "field_class": "every field",
+   "covers_char": {
+    "3": true,
+    "5": true,
+    "7": true
+   },
+   "reps": 1771,
+   "status": {
+    "UNSAT": 1771
+   },
+   "solved_sets": {
+    "R_only": 0,
+    "new": 0,
+    "open": 0,
+    "capped": 0
+   },
+   "hits_by_kind": {
+    "R": 0,
+    "S139": 0,
+    "new": 0
+   },
+   "new_hits": [],
+   "contradictions": [],
+   "rows_with_cores_without_xcheck_unsat": 0,
+   "cores": 0,
+   "open": [],
+   "cpu_h": 0.462,
+   "hit_files": []
+  },
+  {
+   "name": "L132",
+   "qdir": "B3_L132",
+   "b_complete": true,
+   "statement": "no scheme of rank at most 23 (freed products may vanish) and support at most 138 over every field keeps the supports of any 20 products of this pattern",
+   "params": {
+    "K": 3,
+    "budget": 138,
+    "nshards": 64,
+    "code_sha256": "697c779073dba902c435bca10ff75469b3ab261e7ebed32fe313da8a1434ad68"
+   },
+   "field_class": "every field",
+   "covers_char": {
+    "3": true,
+    "5": true,
+    "7": true
+   },
+   "reps": 1771,
+   "status": {
+    "UNSAT": 1771
+   },
+   "solved_sets": {
+    "R_only": 0,
+    "new": 0,
+    "open": 0,
+    "capped": 0
+   },
+   "hits_by_kind": {
+    "R": 0,
+    "S139": 0,
+    "new": 0
+   },
+   "new_hits": [],
+   "contradictions": [],
+   "rows_with_cores_without_xcheck_unsat": 0,
+   "cores": 0,
+   "open": [],
+   "cpu_h": 0.462,
+   "hit_files": []
+  },
+  {
+   "name": "L133",
+   "qdir": "B3_L133",
+   "b_complete": true,
+   "statement": "no scheme of rank at most 23 (freed products may vanish) and support at most 138 over every field keeps the supports of any 20 products of this pattern",
+   "params": {
+    "K": 3,
+    "budget": 138,
+    "nshards": 64,
+    "code_sha256": "697c779073dba902c435bca10ff75469b3ab261e7ebed32fe313da8a1434ad68"
+   },
+   "field_class": "every field",
+   "covers_char": {
+    "3": true,
+    "5": true,
+    "7": true
+   },
+   "reps": 1771,
+   "status": {
+    "UNSAT": 1771
+   },
+   "solved_sets": {
+    "R_only": 0,
+    "new": 0,
+    "open": 0,
+    "capped": 0
+   },
+   "hits_by_kind": {
+    "R": 0,
+    "S139": 0,
+    "new": 0
+   },
+   "new_hits": [],
+   "contradictions": [],
+   "rows_with_cores_without_xcheck_unsat": 0,
+   "cores": 0,
+   "open": [],
+   "cpu_h": 0.462,
+   "hit_files": []
+  },
+  {
+   "name": "L134",
+   "qdir": "B3_L134",
+   "b_complete": true,
+   "statement": "no scheme of rank at most 23 (freed products may vanish) and support at most 138 over every field keeps the supports of any 20 products of this pattern",
+   "params": {
+    "K": 3,
+    "budget": 138,
+    "nshards": 64,
+    "code_sha256": "697c779073dba902c435bca10ff75469b3ab261e7ebed32fe313da8a1434ad68"
+   },
+   "field_class": "every field",
+   "covers_char": {
+    "3": true,
+    "5": true,
+    "7": true
+   },
+   "reps": 1771,
+   "status": {
+    "UNSAT": 1771
+   },
+   "solved_sets": {
+    "R_only": 0,
+    "new": 0,
+    "open": 0,
+    "capped": 0
+   },
+   "hits_by_kind": {
+    "R": 0,
+    "S139": 0,
+    "new": 0
+   },
+   "new_hits": [],
+   "contradictions": [],
+   "rows_with_cores_without_xcheck_unsat": 0,
+   "cores": 0,
+   "open": [],
+   "cpu_h": 0.474,
+   "hit_files": []
+  },
+  {
+   "name": "L135",
+   "qdir": "B3_L135",
+   "b_complete": true,
+   "statement": "no scheme of rank at most 23 (freed products may vanish) and support at most 138 over every field keeps the supports of any 20 products of this pattern",
+   "params": {
+    "K": 3,
+    "budget": 138,
+    "nshards": 64,
+    "code_sha256": "697c779073dba902c435bca10ff75469b3ab261e7ebed32fe313da8a1434ad68"
+   },
+   "field_class": "every field",
+   "covers_char": {
+    "3": true,
+    "5": true,
+    "7": true
+   },
+   "reps": 1771,
+   "status": {
+    "UNSAT": 1771
+   },
+   "solved_sets": {
+    "R_only": 0,
+    "new": 0,
+    "open": 0,
+    "capped": 0
+   },
+   "hits_by_kind": {
+    "R": 0,
+    "S139": 0,
+    "new": 0
+   },
+   "new_hits": [],
+   "contradictions": [],
+   "rows_with_cores_without_xcheck_unsat": 0,
+   "cores": 0,
+   "open": [],
+   "cpu_h": 0.472,
+   "hit_files": []
+  },
+  {
+   "name": "L136",
+   "qdir": "B3_L136",
+   "b_complete": true,
+   "statement": "no scheme of rank at most 23 (freed products may vanish) and support at most 138 over every field keeps the supports of any 20 products of this pattern",
+   "params": {
+    "K": 3,
+    "budget": 138,
+    "nshards": 64,
+    "code_sha256": "697c779073dba902c435bca10ff75469b3ab261e7ebed32fe313da8a1434ad68"
+   },
+   "field_class": "every field",
+   "covers_char": {
+    "3": true,
+    "5": true,
+    "7": true
+   },
+   "reps": 1771,
+   "status": {
+    "UNSAT": 1771
+   },
+   "solved_sets": {
+    "R_only": 0,
+    "new": 0,
+    "open": 0,
+    "capped": 0
+   },
+   "hits_by_kind": {
+    "R": 0,
+    "S139": 0,
+    "new": 0
+   },
+   "new_hits": [],
+   "contradictions": [],
+   "rows_with_cores_without_xcheck_unsat": 0,
+   "cores": 0,
+   "open": [],
+   "cpu_h": 0.467,
+   "hit_files": []
+  },
+  {
+   "name": "L137",
+   "qdir": "B3_L137",
+   "b_complete": true,
+   "statement": "no scheme of rank at most 23 (freed products may vanish) and support at most 138 over every field keeps the supports of any 20 products of this pattern",
+   "params": {
+    "K": 3,
+    "budget": 138,
+    "nshards": 64,
+    "code_sha256": "697c779073dba902c435bca10ff75469b3ab261e7ebed32fe313da8a1434ad68"
+   },
+   "field_class": "every field",
+   "covers_char": {
+    "3": true,
+    "5": true,
+    "7": true
+   },
+   "reps": 1771,
+   "status": {
+    "UNSAT": 1771
+   },
+   "solved_sets": {
+    "R_only": 0,
+    "new": 0,
+    "open": 0,
+    "capped": 0
+   },
+   "hits_by_kind": {
+    "R": 0,
+    "S139": 0,
+    "new": 0
+   },
+   "new_hits": [],
+   "contradictions": [],
+   "rows_with_cores_without_xcheck_unsat": 0,
+   "cores": 0,
+   "open": [],
+   "cpu_h": 0.465,
+   "hit_files": []
+  },
+  {
+   "name": "L138",
+   "qdir": "B3_L138",
+   "b_complete": true,
+   "statement": "no scheme of rank at most 23 (freed products may vanish) and support at most 138 over every field keeps the supports of any 20 products of this pattern",
+   "params": {
+    "K": 3,
+    "budget": 138,
+    "nshards": 64,
+    "code_sha256": "697c779073dba902c435bca10ff75469b3ab261e7ebed32fe313da8a1434ad68"
+   },
+   "field_class": "every field",
+   "covers_char": {
+    "3": true,
+    "5": true,
+    "7": true
+   },
+   "reps": 1771,
+   "status": {
+    "UNSAT": 1771
+   },
+   "solved_sets": {
+    "R_only": 0,
+    "new": 0,
+    "open": 0,
+    "capped": 0
+   },
+   "hits_by_kind": {
+    "R": 0,
+    "S139": 0,
+    "new": 0
+   },
+   "new_hits": [],
+   "contradictions": [],
+   "rows_with_cores_without_xcheck_unsat": 0,
+   "cores": 0,
+   "open": [],
+   "cpu_h": 0.466,
+   "hit_files": []
+  },
+  {
+   "name": "L139",
+   "qdir": "B3_L139",
+   "b_complete": true,
+   "statement": "no scheme of rank at most 23 (freed products may vanish) and support at most 138 over every field keeps the supports of any 20 products of this pattern",
+   "params": {
+    "K": 3,
+    "budget": 138,
+    "nshards": 64,
+    "code_sha256": "697c779073dba902c435bca10ff75469b3ab261e7ebed32fe313da8a1434ad68"
+   },
+   "field_class": "every field",
+   "covers_char": {
+    "3": true,
+    "5": true,
+    "7": true
+   },
+   "reps": 1771,
+   "status": {
+    "UNSAT": 1771
+   },
+   "solved_sets": {
+    "R_only": 0,
+    "new": 0,
+    "open": 0,
+    "capped": 0
+   },
+   "hits_by_kind": {
+    "R": 0,
+    "S139": 0,
+    "new": 0
+   },
+   "new_hits": [],
+   "contradictions": [],
+   "rows_with_cores_without_xcheck_unsat": 0,
+   "cores": 0,
+   "open": [],
+   "cpu_h": 0.464,
+   "hit_files": []
+  },
+  {
+   "name": "L140",
+   "qdir": "B3_L140",
+   "b_complete": true,
+   "statement": "no scheme of rank at most 23 (freed products may vanish) and support at most 138 over every field keeps the supports of any 20 products of this pattern",
+   "params": {
+    "K": 3,
+    "budget": 138,
+    "nshards": 64,
+    "code_sha256": "697c779073dba902c435bca10ff75469b3ab261e7ebed32fe313da8a1434ad68"
+   },
+   "field_class": "every field",
+   "covers_char": {
+    "3": true,
+    "5": true,
+    "7": true
+   },
+   "reps": 1771,
+   "status": {
+    "UNSAT": 1771
+   },
+   "solved_sets": {
+    "R_only": 0,
+    "new": 0,
+    "open": 0,
+    "capped": 0
+   },
+   "hits_by_kind": {
+    "R": 0,
+    "S139": 0,
+    "new": 0
+   },
+   "new_hits": [],
+   "contradictions": [],
+   "rows_with_cores_without_xcheck_unsat": 0,
+   "cores": 0,
+   "open": [],
+   "cpu_h": 0.465,
+   "hit_files": []
+  },
+  {
+   "name": "L141",
+   "qdir": "B3_L141",
+   "b_complete": true,
+   "statement": "no scheme of rank at most 23 (freed products may vanish) and support at most 138 over every field keeps the supports of any 20 products of this pattern",
+   "params": {
+    "K": 3,
+    "budget": 138,
+    "nshards": 64,
+    "code_sha256": "697c779073dba902c435bca10ff75469b3ab261e7ebed32fe313da8a1434ad68"
+   },
+   "field_class": "every field",
+   "covers_char": {
+    "3": true,
+    "5": true,
+    "7": true
+   },
+   "reps": 1771,
+   "status": {
+    "UNSAT": 1771
+   },
+   "solved_sets": {
+    "R_only": 0,
+    "new": 0,
+    "open": 0,
+    "capped": 0
+   },
+   "hits_by_kind": {
+    "R": 0,
+    "S139": 0,
+    "new": 0
+   },
+   "new_hits": [],
+   "contradictions": [],
+   "rows_with_cores_without_xcheck_unsat": 0,
+   "cores": 0,
+   "open": [],
+   "cpu_h": 0.462,
+   "hit_files": []
+  }
+ ]
+}

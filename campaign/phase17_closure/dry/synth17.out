@@ -1,0 +1,76 @@
+summarize17.py sha256 9feba67b1a0a8b51fe585ae00b019ded9861f9aaf1be146ea0b1ff7496db71a3
+make_sets17.py sha256 ca9076b7843c19f9c906b88db0daa8bc827393475a9f6bf45d6690db0641333e
+PASS make_sets17: E17_T holds T's second-solver time-out
+PASS make_sets17: E17_S28 holds the cegar time-out and the time-out hidden by X's INTERRUPTED row
+PASS make_sets17: V1 is G0's 11 undecided sets with their reasons
+PASS make_sets17: a pattern-level undecided set is listed by reason, not run
+PASS make_sets17: blocks record completability (S28 has a set outside C17, T none)
+PASS make_sets17: V2 takes the 10 rows with a cegar time
+PASS make_sets17: Phase 16 shard digests recorded
+PASS make_sets17: an unclean Phase 16 folder lists its sets and does not stop the build
+PASS cls maps the three reasons
+PASS cls refuses a reason outside the three
+PASS regress: equal without Phase 17 rows (exit 0)
+PASS regress: the folders' CPU is not compared
+PASS strata: T and S28 incomplete before Phase 17; V1 and V2 pending
+PASS strata: Phase 17 rows not used before V2 has passed
+PASS strata: a listed set whose Phase 17 row is not used is labelled so, with the manifest's reason
+PASS strata: SOLVED rows and HIT files of unused Phase 17 folders are still reported (exit 2)
+PASS strata: with V2 passed and V1 pending, T's statement is provisional
+PASS strata: provisional flags on the entry and the programme rule
+PASS strata: a FAILED file in E17_V1 makes V1 failed and Phase 17 rows unused
+PASS strata: with V1 passed, T complete from Phase 17, no flag
+PASS strata: closed table with time after the cegar step
+PASS strata: a recorded second-solver disagreement in a C17 folder: no Phase 17 row used, reason stated
+PASS strata: a V1 second-solver shortfall flags T's closure in the statement
+PASS strata: the programme rule is not met with a closure of an unchecked class
+PASS strata: after a V1 disagreement Phase 17 rows are not used
+PASS strata: labels: raised limit, interrupted, pattern-level
+PASS strata: a C17 row replacing Phase 16's INTERRUPTED row is no conflict
+PASS strata: undecided replaced rows go to the undecided table
+PASS strata: a set listed as not run is labelled with the manifest's reason
+PASS strata: listed sets without a Phase 17 row are labelled not run, by the manifest's reason (not X's INTERRUPTED row)
+PASS strata: a C17 row for a set Phase 16 decided is a conflict (exit 2)
+PASS strata: a SOLVED row and a HIT file exit 2
+PASS strata: a Phase 17 folder with Phase 14's code SHA is unclean, its stratum incomplete
+PASS strata: a changed Phase 16 shard file exits 5
+PASS strata: a Phase 16 shard file not in manifest17 exits 5
+PASS strata: limits of r14c.py differing from the registration exit 5
+PASS strata: a block folder holding only a STOP (stopped before its pass) is skipped
+PASS strata: an exception of V1's evaluation gives V1 'pending' with the error, not 'failed', and the report is written
+PASS strata: programme rule records V1 and V2
+PASS cleanq: clean exits 0
+PASS cleanq: {'hits': ['HIT_y.json']} exits 6
+PASS cleanq: {'missing': 1} exits 3
+PASS cleanq: pattern cap 1,000 is a header mismatch (exit 4)
+PASS v1: all decided and agreeing (exit 0), both classes checked
+PASS v1: a shortfall passes with the second-solver class unchecked
+PASS v1: a status disagreement with Q3 exits 3
+PASS v1: more patterns than Q3 exits 3
+PASS v1: a support-137 scheme exits 4
+PASS v1: a missing set counts as not decided (exit 0, listed)
+PASS v1: the Phase 14 code SHA in the header exits 2
+PASS v1 --partial: rows so far agreeing exit 0, an unclean header is not judged
+PASS v1 --partial: a disagreement among the rows so far exits 3
+PASS v1 --partial: a hit among the rows so far exits 4
+PASS v1: a recorded second-solver disagreement exits 3 (partial and final)
+PASS v1 --partial: no E17_V1 folder yet exits 0
+PASS v1: a class with no V1 set is unchecked
+PASS v_state: no V1 set gives 'none'
+PASS cap_record: a valid amendment is in force with its digest; malformed, lowered, too high or two-line ones are invalid
+PASS v2: same status with a count differing passes (counts reported, 9 equal)
+PASS v2: a status disagreement exits 3
+PASS v2: 7 of 10 decided exits 2
+PASS v2: a missing set exits 2
+PASS pilot: same status exits 0
+PASS pilot: a status disagreement exits 3
+PASS pilot: a pilot set not run exits 1
+PASS project: E17_T's mean from the pilot and V1 second-solver rows (not V2's), at least the pilot mean; V1's CPU not counted
+PASS project: fits just above used + 1.2 x projection + one wave
+PASS project: without a C17 cegar row the cegar mean is at least 28 h
+PASS project: with a C17 cegar row the cegar mean is the pooled mean of V1's and C17's rows
+PASS project: a class without reference rows uses 28 h
+PASS project: a block's finished sets are not counted again
+PASS interrupted: CPU of INTERRUPTED rows from the shard files
+PASS reason_of: pattern-level, NOT_EXHAUSTED and missing rows
+SYNTH17_OK

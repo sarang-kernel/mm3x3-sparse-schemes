@@ -1,0 +1,123 @@
+{
+ "qdir": "Q2k4",
+ "params": {
+  "K": 4,
+  "budget": 137,
+  "cap": 1000,
+  "code_sha256": "feadfa5163876b9c82aa2347f2c55b7635d6052c5ffaa4014e39108f3526c680",
+  "nshards": 32,
+  "order_seed": 12,
+  "order_sha256": "01d42f546c40ceb2ef30c4e569fe4512bfac2ef8466fca65b683dadad8b72df3",
+  "reps": 4465,
+  "scheme": "S139",
+  "sets_file": null,
+  "sets_sha256": "8fe6544e36e61bcec9f9cd77b8adb750ac91ee6df831bfd1abc35cb2d9e915c3"
+ },
+ "headers_consistent": true,
+ "statement": {
+  "field_class": "every field",
+  "covers_char": {
+   "3": true,
+   "5": true,
+   "7": true
+  }
+ },
+ "shards_with_header": [
+  0,
+  1,
+  2,
+  3,
+  4,
+  5,
+  6,
+  7,
+  8,
+  9,
+  10,
+  11,
+  12,
+  13,
+  14,
+  15,
+  16,
+  17,
+  18,
+  19,
+  20,
+  21,
+  22,
+  23,
+  24,
+  25,
+  26,
+  27,
+  28,
+  29,
+  30,
+  31
+ ],
+ "skipped_lines": 0,
+ "all": {
+  "processed": 4465,
+  "decided": 4465,
+  "status": {
+   "UNSAT": 4443,
+   "ALL_REFUTED": 22
+  },
+  "pattern_verdicts": {
+   "infeasible_all_fields": 50
+  },
+  "field_class_of_refuted_sets": "every field",
+  "covers_char_of_refuted_sets": {
+   "3": true,
+   "5": true,
+   "7": true
+  },
+  "open": []
+ },
+ "prefix_is_seeded_sample": true,
+ "prefix": {
+  "processed": 4465,
+  "decided": 4465,
+  "status": {
+   "UNSAT": 4443,
+   "ALL_REFUTED": 22
+  },
+  "pattern_verdicts": {
+   "infeasible_all_fields": 50
+  },
+  "field_class_of_refuted_sets": "every field",
+  "covers_char_of_refuted_sets": {
+   "3": true,
+   "5": true,
+   "7": true
+  },
+  "open": []
+ },
+ "beyond_prefix": {
+  "processed": 0,
+  "decided": 0,
+  "status": {},
+  "pattern_verdicts": {},
+  "field_class_of_refuted_sets": "every field",
+  "covers_char_of_refuted_sets": {
+   "3": true,
+   "5": true,
+   "7": true
+  },
+  "open": []
+ },
+ "sample_prefix_m": 4465,
+ "complete": true,
+ "missing_count": 0,
+ "missing_rep_index": [],
+ "conflicting_duplicates": [],
+ "hits": [],
+ "hit_files": [],
+ "cpu_h_rows": 0.448,
+ "cpu_h_shards": 0.451,
+ "wall_h_summed": 0.447,
+ "xchecks": {
+  "UNSAT": 56
+ }
+}

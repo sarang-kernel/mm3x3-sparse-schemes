@@ -1,0 +1,42 @@
+{
+ "date": "2026-11-14",
+ "tool": "campaign/phase12_gpu/w3/run139eq.py (gl3equiv.find_equiv over 6 role maps)",
+ "files": 198,
+ "distinct_schemes": 87,
+ "by_class_distinct": {
+  "laneA": 17,
+  "classD": 27,
+  "c235e": 21,
+  "smirnov": 22
+ },
+ "by_class_files": {
+  "laneA": 37,
+  "classD": 55,
+  "c235e": 56,
+  "smirnov": 50
+ },
+ "new_classes": 0,
+ "cpu_hours": 24.81,
+ "max_seconds": 5062.1,
+ "tries_hist": {
+  "1": 15,
+  "2": 16,
+  "3": 6,
+  "4": 7,
+  "5": 12,
+  "6": 11,
+  "8": 2,
+  "9": 8,
+  "10": 7,
+  "12": 3
+ },
+ "invariant_match_sets": {
+  "c235e": 11,
+  "classD": 7,
+  "none": 48,
+  "laneA": 12,
+  "smirnov": 9
+ },
+ "control": "4/4 representatives under a random gauge found in their own class (first try)",
+ "note_invariants": "48 of 87 schemes match no representative on the slot-wise invariant tuple, since role maps permute the u, v, w slots; the invariants only order the search, the class is decided by an explicit map."
+}

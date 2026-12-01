@@ -1,0 +1,36 @@
+51a259366b034ba0e4e623df0e1e58fc522e34fe331f1f932007539aa1a0782e  PREREG_phase12.md
+bab7c1463fa388997cd01bbfd38edd915815eecc06a4c12c418fef16bfecc4c0  b2_ladder_cmd.sh
+a4371a0cd0975d2afff5b7415b235daac3a60359db9337d5edcf84f08229f3f3  flipgpu.py
+ffeed43393a34efc25ad8a48eefbfc10fdfd8f8d9eff01c3cb1eecffa16646b1  flipgpu_kernel.cu
+b16952c466735f613b59f224491ce6bbcdac75f14e0fb0f84ce1785545cd1609  starts_strict_v2.npz
+cb13dcecf0acf6162887979e9155b83fb74e508ff4ec3db4e3098aaa46256451  starts_school.npz
+e10ee05dc524500eea49705442b1005e2b07c73153a3b07bb5044eed9b53c7f8  ckpt_census.py
+52b46d1bb1b6eb339317d667da1eaea11fa8fb7c086bda918816ee3a2eacd5f2  rec_census.py
+22cfb77f6cd8d4528c82a04fdf74467c037a59a22b4ab0d43c95e04ebc52444c  hitcheck.py
+7b5ef6da798494070db4a52a205f3105fc993955d3516c19963492014e628477  b2_stat.py
+b7b9bbd62061530def843d17785658cabf441a1a0a143ae8dc708c2bd3565623  canon_maps.npy
+fc844694c99629a7f5057ac822741f13c8df983c64b5657178262ae4039b029b  R_key.json
+b43097dcadc2f63ff4e8e1b5beaead1a43a6067c9be89f59092e3a34571b4a1d  known_keys.json
+control on GPU 4, GPU_DUTY 0.9
+{"walk_steps": 304611328000, "busy_s": 160.8, "walk_steps_per_busy_s": 1894785552, "min_best_support": 139, "min_rank_now": 23, "min_recorded_rank": 23, "records_dropped_buffer": 0, "records_dropped_low_rank": 0, "scramble_min_best_support": null, "verify": {"sample": 4096, "current_valid": 4096, "current_support_consistent": 4096, "best_written": 144, "best_valid": 144, "records": 5459, "records_valid": 5459}}
+CONTROL_OK 139 {"sample": 4096, "current_valid": 4096, "current_support_consistent": 4096, "best_written": 144, "best_valid": 144, "records": 5459, "records_valid": 5459}
+== units
+B2/r2_u00 try 1 pplus 0.002 cap 150 seed 5200 gpu 4: 85 %, 15271 MiB, 65811 MiB
+B2/r2_u00 rc=0
+B2/r2_u01 try 1 pplus 0.002 cap 165 seed 5201 gpu 7: 82 %, 14460 MiB, 66622 MiB
+B2/r2_u01 rc=0
+B2/r2_u02 try 1 pplus 0.002 cap 150 seed 5202 gpu 7: 85 %, 14454 MiB, 66628 MiB
+B2/r2_u02 rc=0
+B2/r2_u03 try 1 pplus 0.002 cap 165 seed 5203 gpu 1: 98 %, 24857 MiB, 56225 MiB
+B2/r2_u03 rc=0
+B2/r2_u04 try 1 pplus 0.002 cap 150 seed 5204 gpu 1: 94 %, 15877 MiB, 65205 MiB
+B2/r2_u04 rc=0
+B2/r2_u05 try 1 pplus 0.002 cap 165 seed 5205 gpu 1: 73 %, 17353 MiB, 63729 MiB
+B2/r2_u05 rc=0
+== statistics (config, ranked, levels)
+B2/r2_u00/ 0.002 150 True {"cand": 0, "N138": 0, "N139": 0, "D139": 1295, "N140": 1}
+B2/r2_u01/ 0.002 165 True {"cand": 0, "N138": 0, "N139": 0, "D139": 1834, "N140": 1}
+B2/r2_u02/ 0.002 150 True {"cand": 0, "N138": 0, "N139": 0, "D139": 1258, "N140": 1}
+B2/r2_u03/ 0.002 165 True {"cand": 0, "N138": 0, "N139": 0, "D139": 1797, "N140": 3}
+B2/r2_u04/ 0.002 150 True {"cand": 0, "N138": 0, "N139": 0, "D139": 1287, "N140": 1}
+B2/r2_u05/ 0.002 165 True {"cand": 0, "N138": 0, "N139": 0, "D139": 1931, "N140": 3}
