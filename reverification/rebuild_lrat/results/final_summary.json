@@ -1,0 +1,55 @@
+{
+ "description": "Final totals of the LRAT certification of the three rebuild sweeps of the 138 (computed from results/<mode>.jsonl on 13 Nov 2026). cpu_h is the sum of the per-instance wall times (encode + solve + Lean check).",
+ "finished_local": "2026-11-13 10:55:13",
+ "total_instances": 10597,
+ "total_certified": 10597,
+ "total_cpu_h": 414.3,
+ "total_proof_gb": 304.3,
+ "sweeps": {
+  "m5mod3": {
+   "lines": 3066,
+   "reps": 3066,
+   "certified": 3066,
+   "lean_ok": 3066,
+   "rc": {
+    "20": 3066
+   },
+   "lean_errors": 0,
+   "cpu_h": 42.0,
+   "proof_gb": 60.7,
+   "max_proof_mb": 320,
+   "max_wall_s": 880,
+   "max_steps": 2131820
+  },
+  "m4mod5": {
+   "lines": 4465,
+   "reps": 4465,
+   "certified": 4465,
+   "lean_ok": 4465,
+   "rc": {
+    "20": 4465
+   },
+   "lean_errors": 0,
+   "cpu_h": 127.0,
+   "proof_gb": 78.4,
+   "max_proof_mb": 108,
+   "max_wall_s": 553,
+   "max_steps": 844538
+  },
+  "m5mod5": {
+   "lines": 3066,
+   "reps": 3066,
+   "certified": 3066,
+   "lean_ok": 3066,
+   "rc": {
+    "20": 3066
+   },
+   "lean_errors": 0,
+   "cpu_h": 245.3,
+   "proof_gb": 165.2,
+   "max_proof_mb": 1283,
+   "max_wall_s": 6528,
+   "max_steps": 7134696
+  }
+ }
+}

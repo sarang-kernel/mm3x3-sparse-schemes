@@ -1,0 +1,17 @@
+Traceback (most recent call last):
+  File "C:\Users\saran\Documents\mm3x3-sweeps\phase5\S5_ml_reformulations_process\drv_census.py", line 52, in <module>
+    json.dump(cen, open(os.path.join(OUT, "coefficient_census.json"), "w"), indent=1)
+  File "C:\Users\saran\<toolhome>\conda\envs\python\Lib\json\__init__.py", line 179, in dump
+    for chunk in iterable:
+  File "C:\Users\saran\<toolhome>\conda\envs\python\Lib\json\encoder.py", line 430, in _iterencode
+    yield from _iterencode_list(o, _current_indent_level)
+  File "C:\Users\saran\<toolhome>\conda\envs\python\Lib\json\encoder.py", line 326, in _iterencode_list
+    yield from chunks
+  File "C:\Users\saran\<toolhome>\conda\envs\python\Lib\json\encoder.py", line 406, in _iterencode_dict
+    yield from chunks
+  File "C:\Users\saran\<toolhome>\conda\envs\python\Lib\json\encoder.py", line 439, in _iterencode
+    o = _default(o)
+        ^^^^^^^^^^^
+  File "C:\Users\saran\<toolhome>\conda\envs\python\Lib\json\encoder.py", line 180, in default
+    raise TypeError(f'Object of type {o.__class__.__name__} '
+TypeError: Object of type bool is not JSON serializable
