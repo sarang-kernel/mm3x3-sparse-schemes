@@ -1,0 +1,12 @@
+Exception in thread Thread-1:
+Traceback (most recent call last):
+  File "C:\Users\saran\<toolhome>\conda\envs\python\Lib\threading.py", line 1045, in _bootstrap_inner
+    self.run()
+  File "C:\Users\saran\<toolhome>\conda\envs\python\Lib\threading.py", line 1401, in run
+    self.function(*self.args, **self.kwargs)
+  File "C:\Users\saran\<toolhome>\conda\envs\python\Lib\site-packages\pysat\solvers.py", line 1074, in interrupt
+    self.solver.interrupt()
+  File "C:\Users\saran\<toolhome>\conda\envs\python\Lib\site-packages\pysat\solvers.py", line 2169, in interrupt
+{"name": "12_a_s3_p3_fc120_t1_1202001_cube305", "p": 3, "wall": 300, "cube": {"gen": 0, "pattern": 305}, "flip": null, "planted": false, "full": false, "sb": true, "rank": 22, "n_generators": 15, "n_identities": 138, "nvars": 16734, "nclauses": 76724, "encode_sec": 0.6, "merged_cells": 0, "contradictory_cells": 0, "status": "UNSAT", "solve_sec": 418.3, "sec": 418.9}
+    raise NotImplementedError('Limited solve is currently unsupported by CaDiCaL.')
+NotImplementedError: Limited solve is currently unsupported by CaDiCaL.
