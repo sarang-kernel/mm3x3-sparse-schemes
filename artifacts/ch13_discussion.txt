@@ -1,0 +1,432 @@
+SOURCE BUNDLE FOR ch13_discussion
+
+===== FILE: reports/REPORT.md (selected sections: ['7.', 'Abstract']) =====
+## Abstract
+
+We report a computational campaign to find a bilinear scheme for 3×3 matrix multiplication with rank 23 and support (number of nonzero coefficients) at most 137, one below the best scheme in hand (support 138, coefficients in ±2^k, k ∈ [−3, 3]) and two below the best published scheme (Smirnov 2013, support 139, coefficients ±1). The campaign ran entirely on one 8-core desktop and used exact SAT solving over finite fields, flip-graph local search, quality-diversity search, linear and integer programming, symmetry-restricted exact search, and a survey of every published rank-23 scheme we could obtain (17,376 from Heule, Kauers and Seidl, plus six cyclically symmetric decompositions from Ballard, Ikenmeyer, Landsberg and Ryder and five 2025–26 low-addition schemes). No scheme of support ≤ 137 was found and no rank-22 scheme was found. The main positive results are certificates: (i) no rank-23 scheme valid modulo 3 with support ≤ 137 differs from the 138 in at most 5 of its 23 products (all 33,649 five-subsets, and all 8,855 four-subsets also modulo 5); (ii) no scheme of support ≤ 138 (mod 3) differs from Smirnov's 139 in at most 5 products; (iii) the same 4-product rigidity holds for the three best non-Smirnov schemes known (142, 142, 144) and 9–12-product rigidity for the best cyclically symmetric schemes (147, 150, 153). We also measured that the only known improvement in this regime, from the 139 to the 138, changed 19 of 23 products once the two schemes are optimally aligned, which places it far outside the reach of any exact local method available to us. Two algorithmic contributions made the certificates affordable: a Kruskal-uniqueness pre-filter that settles 72–90% of rebuild instances with no solver call, and a span restriction on the SAT encoding that gives a further 2–15×; together they reduced the 5-product sweep from an estimated 208 hours to 5.7 hours. We document every instrument's calibration, including three instruments that failed their positive controls and were therefore not used as evidence, and two inherited tools whose implicit mod-3 assumptions had silently produced empty searches in earlier work.
+ Phases 2 and 3 (§10–§12) add a route theorem around Smirnov's 139, a mod-5 five-product certificate, an analytic lower bound of 87 on the support of any rank-23 scheme over any field, and drat-trim-checked DRAT proofs for 102 of 103 sampled certificates. Phase 7 (§16) answered most outreach questions from public data — over all 62,239 published F₂ decompositions the orbit-minimum support is ≥ 139, attained only by Smirnov's class, so any sparser integer scheme must reduce to an unpublished F₂ class; Smirnov's border-rank-20 algorithm yields no 22 — and audited every citation (`results/CITATION_AUDIT.md`). Phase 8 (§17) counted the 138s — three exact ones (R and two dyadic siblings), inequivalent under every gauge tested (§17), one scheme mod 3, and nothing else on their support pattern with ±2^k coefficients — and showed the 138 is an isolated minimum in its F₃ gauge orbit and in its flip graphs over F₃, F₅, F₇, F₁₁, F₁₃ and Z[1/2].
+
+## 7. Synthesis
+
+### 7.1 What is proven
+Let "mod-p certificate" mean: no rank-23 scheme valid modulo p with the stated support bound exists in the stated neighbourhood; by the reduction law this excludes every rational scheme with p-adic-unit coefficients there.
+
+| Scheme | Neighbourhood | Bound | Modulus | Status |
+|---|---|---|---|---|
+| the 138 | ≤ 4 products rebuilt | ≤ 137 | 3 and 5 | proven (all 8,855 subsets via 4,465 mirror-orbit representatives, each prime) |
+| the 138 | ≤ 5 products rebuilt | ≤ 137 | 3 **and 5** | proven (33,649/33,649 at each prime; mod 5 in phase 2) |
+| Smirnov 139 ↔ the 138 | any scheme keeping ≥ 20 Smirnov products + 1 product of the 138 | any support | 3 | proven impossible (21,660/21,660; phase 2) |
+| the 138 | 4 structured 6-product neighbourhoods | ≤ 137 | 3 | proven (phase 2) |
+| the 138 | self-mirror + 1 mirrored pair, symmetric | ≤ 137 | 5 and 7 | proven (20/20), gauge caveat |
+| Smirnov 139 | ≤ 5 products rebuilt | ≤ 138 | 3 | proven (33,649/33,649); mod 2 by earlier lanes |
+| C01 144; published 142 ×2 | ≤ 4 products rebuilt | support − 1 | 3 | proven |
+| cyclic 147 | any 3 generators (9+ products) | 144 | 3 | proven (84/84); 4 generators 118/126 |
+| cyclic 150, 153 | any 3 generators | support − 3 | 3 | 84/84; 163/165 (2 timeouts) |
+| cyclic 150 | any 4 generators | 147 | 3 | in progress: 94 UNSAT, 16 timeouts of 126 at archive time |
+
+### 7.2 What is observed but not proven
+- Every objective-driven search (flip graphs mod 2 and mod 3, capped walks, MAP-Elites) ends in Smirnov's core class, whose floor is the 138; every other core class floors at ≥ 142 (134 classes seen; 19 of our 21 perfect classes are absent from the earlier 565-class enumeration).
+- The 139 → 138 step changed 19 of 23 products. Improving steps in this regime appear to be large; exact local methods reach 5–12.
+- 6–7-product structured neighbourhoods of the 138 are unresolved (10/10 timeouts at 3 h).
+- No rank-22 scheme was found by 450M mod-5 flip steps from rank-23 starts (weak evidence: the instrument's calibration was marginal).
+
+### 7.3 What was not covered
+- Schemes whose coefficients involve 3 (or 1/3) beyond 4 product changes of the 138 (a mod-5 five-product sweep was estimated at 1–2 days and not run).
+- Coefficients non-unit at both 3 and 5 (e.g. 1/15) within 4 products (would need mod 7; a p = 7 instance ran ~16× slower than p = 5).
+- Changes of 6 or more products outside the structured families; a 137 far from every known scheme.
+- The 115 open symmetric 9-product cases and the 42 open k = 2 p = 5 cases from earlier work.
+- Idea 7 of the user's list (evolving search operators): judged to need far more compute than one desktop.
+
+### 7.4 Instrument scorecard
+| Instrument | Calibration outcome | Used as evidence? |
+|---|---|---|
+| Exact rebuild SAT (≤ 5 products; ≤ 7 with a known target) | passed (gates A, B, C) | yes |
+| Exact rebuild SAT, 8–12 products unconstrained | **failed** gate C | no |
+| Scaled-mirror SAT at p = 5, 7 | passed (recovers the 138) | yes, with gauge caveat |
+| Kruskal pre-filter | theorem; audited empirically | yes |
+| Span restriction | passed (7/7 SAT, 4/4 UNSAT agreement) | yes |
+| Flip-graph walker (mod 3) | validity perfect; **cannot reach 139/138 from a cold start** | weak |
+| Flip-graph walker (mod 5), rank reduction | **failed** from schoolbook; marginal from rank 23 | weak |
+| Capped planting walker (inherited) | works only on Smirnov's core | not for other cores |
+| Column-generation LP | pricing passed; relaxation vacuous | no (vacuous) |
+| Recombination MIP | **failed** gate (cannot find the known 139) | no |
+| Cyclic global solve | **failed** control | no |
+| Cyclic partial rebuilds (≤ 4 generators) | passed | yes |
+| Core classifier | passed on 4 reference schemes | yes |
+
+### 7.5 Failures and corrections made during the campaign
+- Two inherited tools were valid only mod 3 (silent empty searches); corrected and documented (`MOD7_CORRECTION.md`).
+- Two of this campaign's experiments repeated ideas the handover had already recorded as failed (recombination ≈ earlier exact assembly; column-generation LP ≈ earlier convex relaxations); recorded in `OVERLAP_AUDIT.md` with the rule "check the handover's tried-list before every new experiment".
+- Reporting errors caught by review and corrected in the artifacts: a claim that three cores had received 10× longer runs when only one had; a Lane B core filename written from memory rather than computed (the computed match agreed); a missing author attribution on one paper.
+- Process: the first launch of the MAP-Elites watcher and the first mod-5 rank-22 walkers died with their launching shell and had to be relaunched detached; a watcher stop condition matched calibration files rather than real hits and was fixed.
+
+### 7.6 Recommendations
+1. **Submit to the hill.** Smirnov's 139 (+14 over the 153 baseline) is public, citable and validated (`mm3x3_ready_to_submit.tar.gz`); submit it now. Submit the 138 (+15) once its attribution to the C. Sharma et al. report is settled.
+2. **If more compute becomes available**, the informative next steps are, in order: the mod-5 five-product sweep of the 138 (1–2 days on 8 cores); the 6–7-product structured neighbourhoods with 24 h limits; a mod-7 four-product sweep; finishing the earlier lanes' 115 symmetric cases with the Kruskal filter and span restriction applied.
+3. **Methodologically**, the two cheap filters (Kruskal uniqueness, span restriction) apply to any exact neighbourhood search over tensor decompositions and should be used by default; so should flip-based positive controls for every neighbourhood instrument.
+
+### 7.7 Disposition of the eight-idea programme
+Midway through the campaign the user supplied an eight-point programme (ideas 0–7) with the suggested order 0 → 4 → 3 → 1 → 2 → 5 → 6 → 7. Under the standing overlap rule each idea was first checked against the inherited record; the disposition was:
+
+| Idea | Content | Disposition |
+|---|---|---|
+| 0 | Product distance 139↔138; 5-product sweep around the 139 mod 3 at budget 138 as the missing positive control | **Run** (§6.9). Distance 19; sweep all UNSAT; gate C passed on a flip-worsened 138. |
+| 1 | Min-conflicts / MaxSAT search with the support cap as a hard constraint, minimising violated Brent identities | **Already in the record**: the inherited walk3/walk5/mode-C/mode-D walkers are exactly WalkSAT over GF(3) with a hard cap; ~89,640 cap-137 starts (~41 h) ended 70% of the time one identity short, at the 138 minus one entry (P5, P10, P11). Not repeated. |
+| 2 | Structured ("relatedness") neighbourhoods of 6–12 products | **Run** (§6.10). 28 neighbourhoods designed, 5 removed by Kruskal, 10 of size 6–7 run (all timeouts); the 8–12 set not run because the instrument fails gate C at that size. |
+| 3 | Jacobian rank of the 729 identities at the 138 and 139 (local rigidity), then Gröbner-basis support minimisation along any remaining family | **Already in the record**: handover fact 8 reports the zero-preserving deformation space (1 direction at the 138, 3 at Smirnov's), and the inherited continuation/deformation experiments (P9) failed; the single-sided GL3(F3) basis sweep (P17) proves the 138 basis-minimal. Not repeated. |
+| 4 | Symmetry parity laws (support mod \|G\| determined by self-mapped products) to choose targets; add parity constraints to symmetric SAT | **Already in the record**: handover fact 5 (a mirror-symmetric 137 needs an odd count on the 9 fixed positions, hence must change slots 0, 2 or 22, which P7/P12 already free) and the cyclic law support ≡ 0 mod 3 (P17; used in §6.14 to set cyclic budgets at support − 3). Not repeated as a separate experiment. |
+| 5 | Quality-diversity (MAP-Elites) over core classes | **Run** (§6.11), two launches, 134 classes, no improvement at the top. |
+| 6 | Exact assembly from a library built from all 17,376 published schemes | **Run in modified form** (§6.12): the collection was downloaded and censused mod 3; its class-best schemes were merged into the MAP-Elites archive and the two 142s were certified 4-product rigid. The full million-part exact-cover assembly was not attempted after the recombination MIP (§6.7) failed its gate on a 17,496-part library (and the earlier P8 assembly had already proven 138 optimal over its library). |
+| 7 | Evolving the search programs themselves (operators, cap schedules, neighbourhood choice), scored by reproducing the 138 | **Not run**: judged to require far more compute than one desktop; left as the first item for any future funded effort. |
+
+
+
+===== FILE: results/ALL_EFFORTS_SUMMARY.md =====
+# 3×3 matmul hill: summary of all efforts (prior workers + this session), Oct 21 2026 (v7, phases 1–6 included)
+
+## Standing
+| | |
+|---|---|
+| Hill baseline (Laderman) | 153 |
+| Best public, submittable now | Smirnov 139 (+14) |
+| Best in hand | 138 (+15), provenance unresolved (handover credits C. Sharma et al.) |
+| Found below 138 | nothing, by any effort |
+| Submitted to the hill | nothing yet |
+
+## A. Prior workers (from HANDOVER.md, the mm3x3 package, Lane B archives)
+| # | Who | What | Result | Verified by us |
+|---|---|---|---|---|
+| P1 | Earlier workers (mod-2 lane) | Mod-2 flip-graph walks, annealing, parallel tempering; seeds from all 17,376 published schemes | Everything converged to Smirnov's 139; best other families 140/141 | Not re-run (reported in handover) |
+| P2 | Earlier workers (mod-2 lane) | Exact SAT mod 2 around Smirnov's 139 | All 8,855 four-product and all 33,649 five-product rebuilds impossible at 138 (DRAT-certified; 200 checked in Lean) | Not re-run |
+| P3 | Earlier workers | Unconstrained mod-3 walks | Floor 139 near Smirnov | Not re-run |
+| P4 | Lane A | Mod-3 walk with Smirnov's 81 core entries planted + support cap (walk3) | **Found the 138** (handover: reproduced from C. Sharma et al., Sep 30 2026) | Yes: 138 exact over Q |
+| P5 | Lane A | Capped walks around the 138 at cap 137 (wipe 9–21 products); one core product unplanted; Smirnov's core in 9 other bases | 0/2,400; 0/540; 0 hits (540 runs each) | Not re-run |
+| P6 | Lane A | Mod-5 capped walk | Too weak from scratch; 0/800 around the 138 at cap 137 | Not re-run |
+| P7 | Lane A | Exact mod-3 SAT: 5 random 4-product sets; self-mirror slots + any 1 mirrored pair | No 137; the 10 one-pair cases proven | Partly: we later did all 8,855 (row 6 below) |
+| P8 | Lane A | Exact assembly from aligned parts (CP-SAT), 95-part library | Optimum 138 (proven); library too uniform | Not re-run |
+| P9 | Earlier workers | Continuous deformation, real random starts, cyclic/transpose symmetry classes, CP-SAT, crossover, plain global SAT | All failed | Not re-run |
+| P10 | mm3x3 package | Mode C (symmetric) 34,380 + mode D 55,260 cap-137 walk starts, ~41 h on 16 threads | 0 hits; ~70% end 1 identity short = the 138 minus one entry (identity 115) | Yes: counts and near-miss reproduced |
+| P11 | mm3x3 package | Mode E: ban one mirror orbit of the 138's entries | Even cap 138 drops to 0/30, so the walk funnels only into the 138 | Yes |
+| P12 | mm3x3 package | Exact symmetric SAT proof: 3 self-mirror + 3 of 10 mirrored pairs (120 cases) | 5/120 done, all UNSAT (3.3–14.8 h each); 115 open | Yes: logs agree |
+| P13 | mm3x3 package (not packaged) | GL(3,3)^3 gauge-orbit scan; ~20,300 alternative cores; hypergraph/SDP relaxations; continuation from 4,812 published schemes | 138 minimal in its orbit; nothing below 139 | No: data not in archives |
+| P14 | Lane B (both sessions) | Shape cap MAXSHAPE=3 | Hit rate on the 138 rises from 3/10 to 7–8/10 | Yes |
+| P15 | Lane B | 565 mirror-compatible core orbits (287 scanned); 6,000 shape-capped seeds in Smirnov's basin; cyclic Z3 cores (44 orbits) | No other core reaches Smirnov's results; no 137 | Core count yes; runs not re-run |
+| P16 | Lane B | Symmetric SAT k=3 backbones; GF(5) m=4 on 13 random sets | Backbone B UNSAT; backbone A 15/60 uncapped; GF(5) sets UNSAT | Partly (GF(5) spot checks reproduced) |
+| P17 | Lane B | Proven structural laws: single-sided GL3(F3) sweep minimal at 138; cyclic schemes have support ≡ 0 mod 3 | Proven (exhaustive / counting) | Sweep yes |
+
+## B. This session
+| # | Who | What | Result | Verified by us |
+|---|---|---|---|---|
+| S1 | This session | Verified bundle + 3 archives from first principles | All valid; the 3 archives are one 138 (byte-identical); no 137 anywhere | — |
+| S2 | This session | Spec review, retrospective, submission package | Smirnov 139 + the 138 pass all rules; packaged, not submitted | — |
+| S3 | This session | Tool audit | Two inherited tools valid only mod 3 (silent empty searches); mirror needs scaling (−2)^k | — |
+| S4 | This session | Scaled-mirror symmetric exact SAT, k=1, budget 137 | 20/20 UNSAT at p=5 and p=7 | — |
+| S5 | This session | Same, k=2 at p=5 | 3 UNSAT, 42 timeouts | — |
+| S6 | This session | Every 4-product rebuild of the 138, mod 3 | 8,855/8,855 UNSAT (23.7 CPU-h) | — |
+| S7 | This session | Every 4-product rebuild of the 138, mod 5 | 8,855/8,855 UNSAT (112 CPU-h) | — |
+| S8 | This session | Mod-3 flip graph from schoolbook (no Smirnov input) | Best 143; couldn't recover 139/138; the 143 has Smirnov's core | — |
+| S9 | This session | 70-walk population → core classes → planting | 7 new core classes (144–162), same block shape; none improved; planting only works on Smirnov's core | — |
+| S10 | This session | Every 4-product rebuild of the new-core 144 | 8,855/8,855 UNSAT (33.4 CPU-h) | — |
+| S11 | This session | Column generation with exact pricing | LPs vacuous (rank LP = 1, support LP ≤ 27); finds only Smirnov | — |
+| S12 | This session | Recombination MIP over symmetric copies | Check failed (can't find the known 139) | — |
+| S13 | This session | Rank-22 flip walks mod 5 | 45 seeds × 10M steps: no rank 22 | — |
+| S14 | This session | Speed-up: Kruskal filter + span restriction | 72–90% of instances proven without SAT; 5-product sweep ~208 h → 5.7 h | — |
+| S15 | This session | Every 5-product rebuild of the 138, mod 3 | 33,649/33,649 UNSAT (5.7 h) | — |
+| S16 | This session | Literature check | Rank ≥ 22 proven for integer schemes (arXiv 2610.01639) | — |
+| S17 | This session | Idea 0: product distance 139↔138; all 4- and 5-product rebuilds of the 139 mod 3 at 138 | distance 19; all UNSAT; gate C passed | — |
+| S18 | This session | Idea 2: structured 6–12-product neighbourhoods | 10/10 size 6–7 timeouts (open); 8–12 not run | — |
+| S19 | This session | Idea 5: MAP-Elites launch 1 (17,962 mutations) and 2 (+28 HKS cell bests, 17,004 mutations) | 115 → 134 cells; top 138/142/142/144 unchanged | — |
+| S20 | This session | HKS census: 17,376 schemes verified, basis-descended mod 3, core-classified | best 139; best non-Smirnov 142 ×2; 28 classes | — |
+| S21 | This session | Every 4-product rebuild of both HKS 142s, mod 3, at 141 | 8,855/8,855 UNSAT each (655 + 1,438 solver instances after Kruskal) | — |
+| S22 | This session | 2025–26 low-addition schemes (52, 55, 56, 58, 60 additions) rebuilt and measured | supports 149–177; 148–155 after basis change; all in known classes | — |
+| S23 | This session | Cyclic-subspace exact search on the six BILR schemes | 147: k3 84/84, k4 118/126 UNSAT; 150: k3 84/84, k4 94 UNSAT + 16 timeouts of 110 done; 153: k3 163/165; chain continuing | — |
+
+| S25 | This session (phase 2) | Phase 2: route 139→138 exact first step (≤3 products) + sampled 3–5 freed + 6–8 freed both directions | 21,660 + 18,504 UNSAT; 53 UNSAT/140 timeouts; 0 SAT | — |
+| S26 | This session (phase 2) | Phase 2: idea 3 deformation analysis | zero-preserving dims 1 (138) / 3 (139); asymptotic degeneration, no finite 137 | — |
+| S27 | This session (phase 2) | Phase 2: every 5-product rebuild of the 138, mod 5 | 3,066/3,066 solver UNSAT + 13,831 Kruskal; complete | — |
+| S28 | This session (phase 2) | Phase 2: cyclic cleanup + deferred levels (186 k3, 201 k3) | all 3-generator levels complete; 4-generator open cases 4/31/13 | — |
+| S29 | This session (phase 2) | Phase 2: 42 open mirror k=2 p=5 cases + gauge-free variant | 18 (+10 gauge-free) UNSAT; 24 open | — |
+| S30 | This session (phase 2) | Phase 2: ten structured 6–7-product neighbourhoods, 24 h | 4 UNSAT (size 6); 6 open (size 7) | — |
+| S31 | This session (phase 2) | Phase 2: symmetric 9-product cases — Kruskal + pilot | 20/120 Kruskal UNSAT; pilot 0/6 in 4 h; full run not launched | — |
+| S32 | This session (phase 2) | Phase 2: symmetry census of 17,376 schemes | 4 symmetric schemes only (138, Laderman, two cyclic BILR) | — |
+| S33 | This session (post-phase 2) | Flip-graph components between 5 schemes at support cap 150 | 138 ↔ flip139 and HKS c235e → Smirnov connected; 138 never >4 shared with any ±1 139 | — |
+| S34 | This session (phase 3, track T) | Analytic lower bound on support of any rank-23 scheme | per slot ≥ 29, support ≥ 87, any field | — |
+| S35 | This session (phase 3, track G) | Global unplanted support-bounded SAT ladder, p = 2 and 3 | find-gates timed out; B = 69 UNSAT; B = 80 open after 16 CPU-h | — |
+| S36 | This session (phase 3, track P) | DRAT proof logging + drat-trim on 103 sampled UNSAT certificates | 102/103 VERIFIED, 1 timeout, 0 rejected; gates pass | — |
+| S37 | This session (phase 3, track P) | Cube-and-conquer on the six 7-product neighbourhoods | gate pass; 74/3,066 cubes (44 UNSAT, 30 timeouts); all 6 open | — |
+| S38 | This session (phase 4, track D) | Rank-22 reduction lemma + 2-adic analysis of the 138 | F_2/Z rank = 23 (Tomar 2026); rational 22 needs even denominators; shadows mod odd p | — |
+| S39 | This session (phase 4, track A) | Symmetric rank-22 exact SAT over F_3/F_5 | 38 symmetry classes excluded (no S3 with f=16, no cyclic f=19/22 over F_3); 35 open; no SAT | — |
+| S40 | This session (phase 4, track B) | Flip-graph rank reduction mod 3/5/7 from 17,390 schemes | 18,239 walks / 5,331,200,000 moves; min rank 23 everywhere; Laderman isolated mod 3 | — |
+| S41 | This session (phase 4, track R) | Rank-rigidity certificates around 15 schemes | no rank-22 within 3 products (over C) / 4 products (mod 3) of any known scheme | — |
+| S42 | This session (phase 5) | Catalogues: 131 ways, 122 untried methods, gates, scoring protocol | method space enumerated | — |
+| S43 | This session (phase 5, lead) | M1–M7: dyadic CP-SAT, LM+dyadic rounding, novelty, late-acceptance, exact dyadic walker, tabu, HKS portfolio | 0 points; M5 gate passes inside the 138's component only; best independent 139 | — |
+| S44 | This session (phase 5, slices S1–S5) | 131 untried method-lines across exact/metaheuristic/continuous/algebraic/ML slices | 0 points; Smirnov's mod-3 component closed with one 139; continuous solutions dense; A4/transvection/Cohn–Umans/syzygy/index-shift exclusions | — |
+| S45 | This session (phase 6) | Border-rank obstruction to SDP/continuous relaxations | relaxations see border rank ≤ 20; cannot separate rank 22 from 23 | — |
+| S46 | This session (phase 6) | Barrier height, plus-augmented BFS from Smirnov mod 3 to cap 158 | basin closed at every cap; 895,443,394 excursions; nothing ≤ 138 | — |
+| S47 | This session (phase 6) | Basin census, exhaustive flip BFS from 318 starts (318 done) | floors ≥ 139 outside the 138's basin; max shared with the 138 = 1 | — |
+| S49 | This session (phase 6) | Equivalence classification of support-139 states under GL3(F3)^3 ⋊ S3; dyadic BFS | four inequivalent classes, two new vs HKS (Lane A, class D — new as integer classes; mod 2 all four are Smirnov's F₂ class, S54); dyadic cap-145 component >1.5 M states, no 138 | — |
+| S48 | This session (phase 6) | Imagination catalogue (30 analogies) + GL_k move analysis | 3 computations, no construction; capped rank-23 move set incomplete (full flip graph weakly connected, Kauers–Moosbauer 2023) | — |
+| S50 | This session (phase 6) | Complete 4-product rebuild sweeps for Lane A 139, c235e and class D at budget 138 | 8,855/8,855 UNSAT each (all four 139 classes 4-product rigid mod 3) | — |
+| S51 | This session (phase 6) | Irreducible/non-monomial symmetry rank-22 SAT over F_3 at 4 h wall (11 instances) | 11/11 TIMEOUT — open | — |
+| S52 | This session (phase 6) | Z13 Singer symmetry: exact orbit-equation argument (after SAT and cubes failed) | theorem: no Z13-invariant decomposition of rank < 26 over F_3 | — |
+| S53 | This session (phase 6) | Track R mod-3 leftovers re-run; exact dyadic BFS cap 144 | m=5 mod 3 complete for all 15 schemes (no rank-22 within 5 products); Smirnov Z[1/2] component closed at cap 144, no 138 | — |
+| S54 | This session (phase 7) | F₂ orbit-minimum support of all 62,239 published F₂ decompositions | min 139, Smirnov's class only; none ≤ 138 | — |
+| S55 | This session (phase 7) | HKS duplicate check | 2 exact duplicate pairs | — |
+| S56 | This session (phase 7) | Smirnov ε-algorithm error-rank test | no rank-22 route absorbing ≤ 6 products | — |
+| S57 | This session (phase 7) | fast-matmul rank-23 schemes | F₂ floors ≥ 139 | — |
+| S58 | This session (phase 7) | citation and novelty audit; outreach answers and email drafts | 17 corrections; 78 references <!-- phase7-2026-10-23 --> | — |
+| S59–S66 | This session (phase 8) | 138 inventory; F₃ gauge-orbit scan; flip BFS over F₃–F₁₃ and Z[1/2]; excursion ladder from the 138; complete dyadic pattern enumeration; sub-pattern searches | three exact 138s (R, A, B), inequivalent under the gauges tested, one mod-3 scheme; the 138 isolated in every test; nothing ≤ 137 <!-- phase8-2026-10-28 --> | — |
+
+## Combined certificates around the 138 and Smirnov's 139
+| Neighbourhood | Mod 2 | Mod 3 | Mod 5 |
+|---|---|---|---|
+| Smirnov 139, rebuild ≤ 5 products, budget 138 | all impossible (P2) | all UNSAT (S17) | — |
+| The 138, rebuild ≤ 4 products, budget 137 | blind (138 invisible mod 2) | all UNSAT (S6) | all UNSAT (S7) |
+| The 138, rebuild 5 products, budget 137 | blind | all UNSAT (S15) | all UNSAT (S27) |
+| The 138, symmetric 9-product cases | — | 5/120 UNSAT (P12); 20/120 by Kruskal (S31) | — |
+| The 138, 10 structured 6–7-product neighbourhoods, budget 137 | — | 4 size-6 UNSAT at 24 h (S30); 6 size-7 open after 24 h and a partial cube pass (S37) | — |
+| HKS 142 ×2, rebuild ≤ 4 products, budget 141 | — | all UNSAT (S21) | — |
+| C01 144, rebuild ≤ 4 products, budget 143 | — | all UNSAT (S10) | — |
+| Cyclic 147 / 150 / 153, any 3 generators, budget support − 3 | — | 84/84; 84/84; 163/165 (S23) | — |
+
+## Lower bound (phase 3)
+Any rank-23 scheme over any field has support ≥ 87 (each factor slot ≥ 29); known schemes have per-slot 44–51 (S34).  Global SAT could not improve this computationally (S35).
+
+## Rank 22 (phase 4)
+Impossible over F_2 and Z (Tomar, arXiv 2610.11823).  Over F_3: impossible with the symmetric structures of S39; impossible within 4 products of any known scheme (S41).  Over C: impossible within 3 products of any known scheme.  No reduction found in 5.3 × 10^9 flip moves (S40).  Open over F_3, Q, C in general.
+
+## Phases 5–6 (the scored sweep and the cross-field clues)
+Phase 5 ran or decided 93 of 138 method-lines from the untried pool under a pre-registered scoring rule and scored 0 points; its structural outputs (closed flip components with floors equal to the known supports; dense-only continuous solutions; exact symmetry exclusions) are in REPORT §14.  Phase 6 closed the relaxation direction on principle (border rank), measured the barrier between Smirnov's basin and the 138's (> cap 158 mod 3), and censused every known scheme's basin (318/318 starts; floors ≥ 139 except the 138's own); REPORT §15.
+
+
+===== FILE: results/RETROSPECTIVE.md =====
+# Retrospective: the 3x3 matmul campaign, read against the original hill spec
+
+Written after re-reading `matrix-multiplication-tensor-3x3` (hill v0.1.0) directly, rather than through
+`HANDOVER.md`. Everything factual below was re-verified in this session.
+
+## 0. What the original spec says that the handover does not
+
+| | hill spec | HANDOVER.md |
+| --- | --- | --- |
+| metric | lexicographic: **rank** (min) then **support** (min) | "Score: rank first, then support" -- same, but then fixes rank |
+| rank allowed | **1 to 40 rows** | "A scheme is 23 products" (sentence 1 of section 1) |
+| baseline to beat | **Laderman's rank-23 decomposition** (the spec names it but prints no support value; `laderman.txt` computes to support 153, and HANDOVER.md's table also gives 153) | reframes the bar as "beat 138" |
+| support | "a compactness tie-breaker, **not a claimed addition count**" | "Naive additions = support - 55" |
+| rank 22 | "would be a major result" | "famous open problem; don't expect it" |
+| submission | `hills eval <submission> -H ... --final` | "Official hill run not done by us" |
+
+Two of these matter a lot.
+
+(Throughout below, "153" is the computed support of Laderman's decomposition, not a figure quoted by the
+hill spec -- the spec names Laderman as the baseline without giving a number.)
+
+**The goal was mis-set.** The hill scores support continuously against that Laderman baseline. The campaign set a
+binary target -- 137 or nothing -- against an ambient literature bar of 138. The consequence is that a
+verified 15-point improvement over the actual baseline was treated as "not a result", and the project ran
+for weeks in a state it experienced as failure while holding a large, bankable win.
+
+**Rank was frozen by inheritance, not by decision.** Rank is the *primary* metric; support is the
+tie-break. The entire campaign -- every experiment in the corpus -- optimises the tie-break. Searching all
+three archives plus the handover, the string "rank 22" occurs exactly twice, both the same sentence.
+"Don't expect it" is a probability judgment, and probably the right one; it is not a plan, a time-box, or a
+documented decision, and section 9.1 of the handover specifically instructs listing the assumptions a
+method cannot see past. Rank is the one assumption that never made the list.
+
+## 1. What was done well
+
+1. **Verification discipline exceeds what the hill requires.** The section-6 standard (valid mod p -> lift ->
+   all 729 exact over Q -> independent cross-checkers -> coefficient bounds -> check it is not a known scheme
+   in disguise) is stricter than the evaluator. It is also actually followed: I re-derived every claim
+   independently and found no overstatement anywhere in three archives.
+2. **Calibrate before trusting silence.** Every tool ships with a documented expected hit rate. This is the
+   strongest habit in the project and it has already paid for itself twice -- it is how the all-ones core
+   planting bug surfaced (a tool that could not repair even 2 freed products), and it is why the cap-137
+   negatives mean anything at all.
+3. **Negative results stated precisely,** with "proven" and "not found" kept apart. `laneB-sparse` opens
+   with "No 137 was found." That is rare and it is correct.
+4. **Structural-law methodology.** Turning properties of the best known object into constraints that say
+   where the next improvement must live (facts 4-8) is the right way to attack a search like this, and it
+   produced real laws.
+5. **The shape cap is the best single idea in the corpus.** `MAXSHAPE=3` roughly doubles the hit rate on the
+   138 (about 3/10 -> 7-8/10 on the same seeds). It came from thinking about structure, not from more compute.
+6. **Reproducibility engineering.** A dependency-free `verify.py` whose documented output reproduces
+   verbatim, expected outputs for each quick-start step, resumable jobs, retained logs. I re-ran their
+   checks as shipped and they work.
+7. **Cheap lane coordination** -- partitioning by seed range costs nothing and prevents duplicated work.
+
+## 2. What went wrong
+
+1. **Nothing was ever submitted.** The hill baseline is support 153. Two schemes in hand pass the full
+   729-identity check and every format rule: the 138, and Smirnov's public 139. This is the clearest
+   process failure in the project, and it is the cheapest to fix.
+2. **Method monoculture.** Essentially every experiment is the same support-capped local search with a
+   planted core, varied one axis at a time (prime, involution class, core, shape cap, freed-product count).
+   Section 9.2 warns "when a whole family of methods agrees, suspect the shared representation" -- and then
+   30+ experiments share one representation. The exact-SAT work is the only exception and the only thing
+   that produces certificates rather than silence.
+3. **An implicit mod-3 assumption was baked into inherited tools, twice, silently.** The all-ones core
+   planting is only valid mod 3 (81/81 core values are 1 mod 3; 49/81 at other primes), and the naive value
+   mirror `x[p] == x[mirror(p)]` is only valid mod 3 (the true multiplier is lambda = (-2)^k, and -2 = 1 mod 3).
+   Both failure modes are identical and both are silent: the target leaves the search space and the run
+   reports 0 hits with no error. Two instances of one class of bug is a pattern, not bad luck.
+4. **Compute allocation was inverted.** About 41 h went into 89,640 cap-137 walk starts, all in the same
+   basin. The project's own near-miss analysis then showed those starts funnel to a single state -- the 138
+   minus one entry, one violated identity -- in ~70% of cases. The marginal information from start #40,000
+   is approximately zero. Over the same period 5 of 120 exact cases completed, each of which is a theorem.
+5. **The kill-criterion arrived after the compute, not before.** The near-miss diagnosis is the most
+   valuable single result in the corpus and it is what should have terminated the walk campaign. It was
+   produced as a post-hoc explanation instead of a stopping rule.
+6. **Provenance is unresolved** (see the separate verification report). A release-formatted package with a
+   single-author `CITATION.cff` is built around a scheme the project's own handover attributes to an
+   outside report.
+
+## 3. What to do differently
+
+**Immediately**
+
+1. Submit. `mm3x3_ready_to_submit.tar.gz` contains two validated directories, each with exactly one
+   `solution.json`, both passing all 729 identities and every stated format rule. Submit the 138 if the
+   attribution question resolves in your favour; otherwise submit Smirnov's 139 now (public, citable, still
+   14 points under baseline) and the 138 once provenance is settled.
+2. Stop the cap-137 walks in the Smirnov basin. They are saturated and the near-miss data proves it.
+
+**Next**
+
+3. Build the one missing tool: exact SAT at p = 7 with the scaled mirror `x[mirror(p)] == lambda(p)*x[p]`,
+   `lambda = (-2)^k`. No solver in the corpus combines p != 3 with the symmetry, it is the only untried
+   combination, and it converts search into certificates. The lambda tables are already in
+   `lane_b_handover.tgz`.
+4. Adopt an explicit kill criterion for any walk configuration: when the best-residual histogram
+   concentrates on one state, that configuration is exhausted -- stop it and record the state.
+5. Unit-test every inherited tool on a *new* prime before trusting it, not only on mod 3. Both bugs above
+   die instantly under that rule.
+
+**Structurally**
+
+6. Separate the hill target from the literature target in the goal statement. "Beat 153 on the hill;
+   separately, try to beat 138 in the literature" would have banked the win and kept the research ambition.
+7. Make rank an explicit, time-boxed line item -- even a bounded effort that concludes "no" in writing -- so
+   that the primary metric stops being invisible.
+8. For the next real attempt, change the representation rather than the parameters. Everything tried so far
+   lives in the same encoding; the handover's own section 9.6 lists the alternatives (coding theory, design
+   theory, tropical/degeneration views) and none were tried.
+
+
+===== FILE: hpc/docs/OPEN_PROBLEMS.md =====
+# Open problems of the campaign, with what exists and what is missing (22 Oct 2026)
+
+> **Citation erratum (23 Oct 2026, phase 7).** Row 1: the "≥10⁹ vCPU-h" figure is superseded by `results/COST_MODEL_F3_addendum.md` (~10^7.4 CPU-h optimistic, conditional on F₃ capacity tables). New opportunities with public code: port the F₂-only matrix module of Wang's tensor-rank-lower-bound (MIT) to F₃ to bound R(S) over F₃; run Perminov's open-source flip-graph framework over Z₃; Tomar's programs (Zenodo 10.5281/zenodo.23236154, Apache-2.0). Row 2 gains Proposition 7.1 (RESULT_phase7 §2). Full list: `results/CITATION_AUDIT.md`. <!-- phase7-2026-10-23 -->
+
+| # | question | status | code here | missing |
+|---|---|---|---|---|
+| 1 | Is there a rank-22 scheme over F_3 (hence a candidate over Z[1/2])? | open; excluded for every order-13 symmetry, A4, transvections, cyclic f=19/22, S3 f=16, and within 5 products of any known scheme | J1, J7, hensel.py | a Tomar-style exhaustive F_3 enumeration (see COST_MODEL: ≥10⁹ vCPU-h by our scaling; needs Wang-style capacity tables over F_3) |
+| 2 | Is there a support-137 rank-23 scheme? | open; floor 87 proven; every known scheme 4- or 5-product rigid; flip basins of all 318 known schemes closed mod 3 with floors ≥139 | J2, J3, J4, J6, J8 | an exact dyadic excursion BFS (flipbfs_exc over Z[1/2]) — not written; a complete move set for bilinear schemes (theory) |
+| 3 | Is the 138 reachable from Smirnov's 139 over Z[1/2]? | closed NO at cap 144; cap ≥145 needs ≥10 GB | J2 | a disk-backed or parallel BFS for caps ≥147 |
+| 4 | The ten non-monomial symmetric rank-22 instances and 42 track-A classes | open (TIMEOUT at 4 h / 30 min) | J1 | lookahead cube-and-conquer; or an algebraic reduction for order-2/3 symmetries (the orbit-equation trick needs order coprime to 3 and one orbit) |
+| 5 | Rank-rigidity beyond m=5 | m=5 mod 3 complete; m=5 mod 5/7, m=6, m=7 open | J5 | compute only |
+| 6 | How many GL3(F3)^3 ⋊ S3 classes does the HKS collection have, and which of the 4 known 139 classes do they meet? | sig2 nearly complete | J9 | compute only |
+| 7 | Rank 22 over Q(√2), Q(i), Q(√−3) (extension fields) | untried | symsat/linsat support F4, F9 (rings in make_ring) | instance generation for the extension-field shadows; same solvers |
+| 8 | Lower bound: raise Bläser's 19 for structured sub-families | untried | — | substitution-method formalisation (Lean, as Tomar) |
+
+## Tomar-style exhaustive enumeration over F_3 — the cost model
+# Cost model: a Tomar-style exact rank-22 decision over F_3
+
+Reference: Tomar (arXiv 2610.11823) decided rank 22 over F_2 by enumerating all sets of 22 nonzero first factors in F_2^{3×3} (511 candidates) satisfying capacity constraints from the substitution method, up to a symmetry group of order 56,448, then running a completion search on each leaf; ≈478,000 vCPU-h, Lean-checked.
+
+Over F_3 the first-factor space has 9,841 projective points (3^9 − 1 = 19,682 nonzero matrices, two scalars), the analogous projective symmetry group has order ≈ 63,078,912, and the field has three elements for every coefficient in the completion search.
+
+| model | assumption | cost ratio F_3 / F_2 | projected vCPU-h |
+|---|---|---|---|
+| A (unpruned orbit count) | cost ∝ C(n,22)/|G| | 10^25 | astronomically infeasible |
+| B, effective depth 3 | pruned tree; branching scales with (n3/n2) over 3 effective levels | 10^3.9 | 10^9.5 |
+| B, effective depth 4 | same, 4 levels | 10^5.1 | 10^10.8 |
+| B, effective depth 5 | same, 5 levels | 10^6.4 | 10^12.1 |
+| B, effective depth 6 | same, 6 levels | 10^7.7 | 10^13.4 |
+
+Reading: even the most optimistic pruning model (B, depth 3) puts a complete F_3 decision at ~10^9 vCPU-h — a thousand times the F_2 computation, which itself was a cluster-scale, months-long project.  The capacity tables that make the F_2 enumeration tractable also need recomputing over F_3 (Wang-style class tables), which is a research project in its own right.  Conclusion: a Tomar-style F_3 decision is not a compute purchase; it is a new paper, and only its authors can estimate it properly — which is the first question in the outreach note.  Cheaper exact targets over F_3 do exist: symmetric sub-families (track A), neighbourhood rigidity (track R), and the substitution-method *lower* bound over F_3 (currently 19, Bläser), where raising the bound to 20–21 with Wang's method would be publishable and desktop-feasible for small subspace classes.
+
+
+===== FILE: results/RESULT_phase8.md =====
+# RESULT — Phase 8 (28 October 2026): how many 138s there are, and how isolated the 138 is
+<!-- phase8-2026-10-28 -->
+
+Code `phase8/code/`, outputs `phase8/results/` (`phase8_summary.json`, `inventory138.json`, `isolation_series.json`,
+`f3orbit_*.json`), run folders `phase8/runs/`, logs `phase8/logs/`. New scheme files: `data/schemes/s138_variantA_exact.txt`,
+`s138_variantB_exact.txt` (+ hill-format `*_solution.json`), each verified against all 729 Brent identities over Q.
+
+## 1. How many 138s we hold
+A scan of every scheme-like file under `Documents/mm3x3-sweeps` (5,879 candidates, 1,533 distinct
+contents) found 71 files with support ≤ 138: 25 exact rank-23 files, 22 mod-3, 16 mod-5 and 1 mod-7 files (the rest are the rank-27 schoolbook).  Nothing has support ≤ 137.
+
+| exact 138 | origin | relation to the reference R |
+|---|---|---|
+| **R** (`best138_solution.json`, 21 files) | inherited | — |
+| g_maxsat_m4, g_rc2_m4 | phase-5 S1 gates (re-completion of 4 products + lift) | diagonal-gauge copies of R (X, Y, Z diagonal with entries ±2^k) |
+| **A** (= gate g_inc_m4) | phase-5 S1 gate | **not** equivalent to R |
+| **B** (= gate g_maxsat_m3) | phase-5 S1 gate | **not** equivalent to R or A |
+
+All mod-3/5/7 files are reductions or relabelled frames of R.  **Answer: three exact 138s (R, A, B), pairwise inequivalent under every gauge tested below, one scheme mod 3.**
+A and B have exactly R's support pattern, rank profile (15 × (1,1,1), 4 × (1,1,2), 4 × (2,2,2)) and reduction mod 3; after the best alignment by symmetries each differs from R by a factor 2 in 22 coefficients, and their sign invariants differ from R's.  Inequivalence was tested in two ways: (i) no signed permutation of indices with any rational diagonal gauge and any of the six slot symmetries maps R to A or B; (ii) for every slot symmetry compatible with the pattern, the linear conditions for a gauge X, Y, Z ∈ GL₃(Q) that respects the product correspondence given by their common mod-3 image have a one-dimensional solution for X and Z but **none for Y**.  A gauge inducing a different product correspondence is not excluded by this test.
+
+**Complete enumeration on the pattern.** All exact schemes with R's support pattern whose coefficients are ±2^k, |k| ≤ S after normalisation, were enumerated by CP-SAT with the per-product scalings and the diagonal torus fixed loss-free (unimodular choice of 6 coordinates), and every solution re-verified over Q:
+
+| S | solutions | classes | mod-3 images | time |
+|---|---|---|---|---|
+| 3 | 2 | 2 | 1 | 2.3 s |
+| 4 | 2 | 2 | 1 | 10.2 s |
+| 5 | 3 | 3 | 1 | 32.4 s |
+| 6 | 3 | 3 | 1 | 76.9 s |
+| 7 | 3 | 3 | 1 | 167.0 s |
+| 8 | 3 | 3 | 1 | 292.5 s |
+
+The count saturates at **3 = {R, A, B}** for S = 5…8 (coefficients 1/256 … 256).  Each of R, A, B has a one-dimensional non-trivial tangent space (Jacobian rank 85 on 138 nonzeros, trivial orbit 52), so each lies on a real one-parameter family of support-138 schemes (phase 2 traced R's); on this pattern only these three family points are dyadic.  For comparison the 139 patterns carry many dyadic points (|k| ≤ 3):
+
+| 139 pattern | dyadic schemes (up to product scaling and diagonal gauge) | mod-3 images |
+|---|---|---|
+| smirnov | 1400 | 8 |
+| laneA | 1624 | 8 |
+| c235e | 1624 | 8 |
+| classD | 824 | 8 |
+
+## 2. The 138 is an isolated minimum everywhere we can look
+**Gauge orbit over F₃ (complete).** For each scheme the support of every frame (A, B, C) ∈ PGL₃(F₃)³ (5,616³ = 1.77·10¹¹ frames) was evaluated exactly with separable lookup tables (`f3orbit.py`; table entries checked against direct transforms).  R, Smirnov, Lane A, c235e and class D all attain their own support (138 / 139) as the minimum, at exactly 13,824 frames = the signed-permutation (monomial) frames.  For R no other frame has support ≤ 146 (second run with threshold 146), for the 139s none ≤ 141.  This replaces the earlier, unpackaged claim that basis change cannot sparsify these schemes with a reproducible computation.
+
+**Flip components of R over five fields and over Z[1/2].** Exhaustive BFS (`bfsp.c`, calibrated against the phase-6 census: 233 / 769 / 2,563 states reproduced exactly):
+
+| ring | caps run | largest component | support-138 states |
+|---|---|---|---|
+| F11 | 144, 146, 148 | 55,411 at cap 148 (CLOSED) | 1 |
+| F13 | 144, 146 | 21,553 at cap 146 (CLOSED) | 1 |
+| F3 | 140, 142, 144, 146, 148, 150, 152, 154, 156, 158 | 968 at cap 158 (CLOSED) | 1 |
+| F5 | 138, 139, 140, 141, 142, 144, 146, 148, 150, 152, 154, 156, 158 | 26,397 at cap 158 (CLOSED) | 1 |
+| F7 | 138, 139, 140, 141, 142, 144, 146, 148, 150, 152, 154, 156 | 184,312 at cap 156 (CLOSED) | 1 |
+| Z[1/2] (grid 1/16) | 141, 142 | 45,067 at cap 142 (CLOSED) | 1 |
+| Z[1/2] (grid 1/32) | 141, 142 | 80,065 at cap 142 (CLOSED) | 1 |
+| Z[1/2] (grid 1/8, |x|<=8) | 138, 139, 140, 141, 142, 143, 144 | 25,411 at cap 144 (CLOSED) | 1 |
+| Z[1/2] variant A | 139, 140, 141, 142, 143 | 62,833 at cap 143 (CLOSED) | 1 |
+| Z[1/2] variant B | 139, 140, 141, 142, 143 | 53,821 at cap 143 (CLOSED) | 1 |
+
+Over F₃ the capped component grows only from 952 to 968 states between caps 156 and 158.  A and B have their own exact components (closed at cap 143: 62,833 and 53,821 states), each again with a single 138.  Rank-24 excursions (`flipbfs_exc.c`, depth 1) from R mod 3 enlarge the home set only to 1,951 states at caps 158/156 (1.66·10⁸ excursions at the top cap): still one 138, nothing ≤ 137.  The four 139 classes have identical mod-5 and mod-7 component sizes and histograms (221 / 4,805 and 409 / 14,817 at caps 143 / 147), one 139 each.
+
+**Sub-pattern searches (complete in their space).** No scheme with support inside the pattern of R, A or B and dyadic coefficients (|k| ≤ 4) has support ≤ 137; none inside the patterns of Smirnov, c235e or class D has support ≤ 138 (CP-SAT INFEASIBLE in < 1 s; positive controls at the schemes' own supports solved to proven optimality).  Lane A's instance was not decided in 400 s.
+
+| start pattern | budget | status | time |
+|---|---|---|---|
+| 138ref | 137 | INFEASIBLE | 0.7 s |
+| 138A | 137 | INFEASIBLE | 0.6 s |
+| 138B | 137 | INFEASIBLE | 0.6 s |
+| smirnov | 138 | INFEASIBLE | 0.6 s |
+| laneA | 138 | UNKNOWN | 400.0 s |
+| c235e | 138 | INFEASIBLE | 0.6 s |
+| classD | 138 | INFEASIBLE | 0.7 s |
+| gate138 | 138 | OPTIMAL | 2.1 s |
+| gatesmirnov | 139 | OPTIMAL | 1.0 s |
+
+**Mod-3 basins of all dyadic 139s.** The 30 distinct mod-3 images of the dyadic schemes on the four 139 patterns all have the same mod-3 component as Smirnov at cap 150 (2,563 states, floor 139): no new route to 138.
+
+## 3. Methods that reach a 138, and what was tried this phase
+Reach a 138: (1) Smirnov-core planted capped walk mod 3 + Hensel lift (inherited; R); (2) mod-3 SAT re-completion + rational lifting (phase-5 gates; A and B — recognised only now as distinct schemes); (3) complete dyadic enumeration on the pattern (this phase; R, A, B, and nothing else); (4) exact flip moves from inside R's component.  New this phase without a new 138: F₃ gauge-orbit scan, flip BFS over F₅–F₁₃, wide-grid Z[1/2] BFS, excursion ladder from R, sub-pattern searches, basins of 30 new mod-3 139 images.  A hybrid dyadic rebuild (m products free, the rest pattern-fixed with free dyadic values) was too slow for CP-SAT (UNKNOWN at 120 s even for m = 1 at budget 137) and is not used as evidence.
+
+## 4. Reading
+Everything that can be enumerated says the same thing: the support-138 schemes we know are R and its two dyadic siblings A and B, all three with the same mod-3 image, and that mod-3 scheme is an isolated minimum — in its F₃ gauge orbit, in the flip graphs over F₃, F₅, F₇, F₁₁, F₁₃ and Z[1/2], under rank-24 excursions, and inside its own support pattern.  A support-137 scheme, if it exists, is not a local modification of these objects in any of the senses tested; together with Proposition 7.1 it must either be non-2-integral with a different mod-3 image, or reduce to an F₂ class outside every published collection.

@@ -1,0 +1,105 @@
+# No line-ending conversion for any file: the repository stores the bytes exactly as they are on disk.
+* -text
+# Binary formats: no textual diff or merge.
+*.tgz binary
+*.tar.gz binary
+*.zip binary
+*.zst binary
+*.npy binary
+*.npz binary
+*.pkl binary
+*.sqlite binary
+*.drat binary
+*.lrat binary
+*.exe binary
+*.dll binary
+*.a binary
+*.lib binary
+*.obj binary
+*.o binary
+*.pdf binary
+*.png binary
+# Files larger than 10 MB are stored in Git LFS (README.md, Version control).
+artifacts/mm3x3_campaign_archive.tgz filter=lfs diff=lfs merge=lfs -text
+artifacts/mm3x3_sparse_schemes_release.tgz filter=lfs diff=lfs merge=lfs -text
+artifacts/trackP_run.tgz filter=lfs diff=lfs merge=lfs -text
+campaign/archive_work/backup_post_b7/phase2/logs/symcensus__census.jsonl filter=lfs diff=lfs merge=lfs -text
+campaign/archive_work/backup_post_b7/phase2/logs/symcensus__hks_exp.jsonl filter=lfs diff=lfs merge=lfs -text
+campaign/archive_work/mm3x3_campaign_archive/phase2/logs/symcensus__census.jsonl filter=lfs diff=lfs merge=lfs -text
+campaign/archive_work/mm3x3_campaign_archive/phase2/logs/symcensus__hks_exp.jsonl filter=lfs diff=lfs merge=lfs -text
+campaign/hks/census.jsonl filter=lfs diff=lfs merge=lfs -text
+campaign/hks/hks_exp.jsonl filter=lfs diff=lfs merge=lfs -text
+campaign/lean/mm3x3_lean_verification/cnf/proofs/R138_m4_b137_3-10-16-20.lrat filter=lfs diff=lfs merge=lfs -text
+campaign/phase12_gpu/results/B2/long/B2L_u00-08_20261117T1215Z/ctl_school/records.jsonl filter=lfs diff=lfs merge=lfs -text
+campaign/phase12_gpu/results/B2/long/B2L_u09-17_20261120T0535Z/ctl_school/records.jsonl filter=lfs diff=lfs merge=lfs -text
+campaign/phase12_gpu/results/B2/long/B2L_u12-20_20261120T0744Z/ctl_school/records.jsonl filter=lfs diff=lfs merge=lfs -text
+campaign/phase12_gpu/results/B2/long/B2L_u21-29_20261120T1609Z/ctl_school/records.jsonl filter=lfs diff=lfs merge=lfs -text
+campaign/phase12_gpu/results/B2/long/B2L_u30-35_20261120T2226Z/ctl_school/records.jsonl filter=lfs diff=lfs merge=lfs -text
+campaign/phase12_gpu/results/B2/rung1/ctl_school/records.jsonl filter=lfs diff=lfs merge=lfs -text
+campaign/phase12_gpu/results/B2/rung2/ctl_school/records.jsonl filter=lfs diff=lfs merge=lfs -text
+campaign/phase12_gpu/results/G03/ctl_school/records.jsonl filter=lfs diff=lfs merge=lfs -text
+campaign/phase13_patterns/results/Q5/P13Q5_u100-108_20261121T0332Z/ctl_school/records.jsonl filter=lfs diff=lfs merge=lfs -text
+campaign/phase2/symcensus/census.jsonl filter=lfs diff=lfs merge=lfs -text
+campaign/phase2/symcensus/hks_exp.jsonl filter=lfs diff=lfs merge=lfs -text
+campaign/phase3/trackG/archive/mm3x3_campaign_archive/phase2/logs/symcensus__census.jsonl filter=lfs diff=lfs merge=lfs -text
+campaign/phase3/trackG/archive/mm3x3_campaign_archive/phase2/logs/symcensus__hks_exp.jsonl filter=lfs diff=lfs merge=lfs -text
+campaign/phase3/trackP/archive/mm3x3_campaign_archive/phase2/logs/symcensus__census.jsonl filter=lfs diff=lfs merge=lfs -text
+campaign/phase3/trackP/archive/mm3x3_campaign_archive/phase2/logs/symcensus__hks_exp.jsonl filter=lfs diff=lfs merge=lfs -text
+campaign/phase3/trackP/proofs/cyclic_00.cnf filter=lfs diff=lfs merge=lfs -text
+campaign/phase3/trackP/proofs/cyclic_00.drat filter=lfs diff=lfs merge=lfs -text
+campaign/phase3/trackP/proofs/cyclic_01.cnf filter=lfs diff=lfs merge=lfs -text
+campaign/phase3/trackP/proofs/cyclic_02.cnf filter=lfs diff=lfs merge=lfs -text
+campaign/phase3/trackP/proofs/cyclic_03.cnf filter=lfs diff=lfs merge=lfs -text
+campaign/phase3/trackP/proofs/cyclic_04.cnf filter=lfs diff=lfs merge=lfs -text
+campaign/phase3/trackP/proofs/cyclic_05.cnf filter=lfs diff=lfs merge=lfs -text
+campaign/phase3/trackP/proofs/cyclic_06.cnf filter=lfs diff=lfs merge=lfs -text
+campaign/phase3/trackP/proofs/cyclic_07.cnf filter=lfs diff=lfs merge=lfs -text
+campaign/phase3/trackP/proofs/cyclic_08.cnf filter=lfs diff=lfs merge=lfs -text
+campaign/phase3/trackP/proofs/cyclic_08.drat filter=lfs diff=lfs merge=lfs -text
+campaign/phase3/trackP/proofs/cyclic_09.cnf filter=lfs diff=lfs merge=lfs -text
+campaign/phase3/trackP/proofs/cyclic_10.cnf filter=lfs diff=lfs merge=lfs -text
+campaign/phase3/trackP/proofs/cyclic_11.cnf filter=lfs diff=lfs merge=lfs -text
+campaign/phase3/trackP/proofs/cyclic_12.cnf filter=lfs diff=lfs merge=lfs -text
+campaign/phase3/trackP/proofs/cyclic_13.cnf filter=lfs diff=lfs merge=lfs -text
+campaign/phase3/trackP/proofs/cyclic_13.drat filter=lfs diff=lfs merge=lfs -text
+campaign/phase3/trackP/proofs/cyclic_14.cnf filter=lfs diff=lfs merge=lfs -text
+campaign/phase3/trackP/proofs/cyclic_15.cnf filter=lfs diff=lfs merge=lfs -text
+campaign/phase3/trackP/proofs/cyclic_16.cnf filter=lfs diff=lfs merge=lfs -text
+campaign/phase3/trackP/proofs/cyclic_17.cnf filter=lfs diff=lfs merge=lfs -text
+campaign/phase3/trackP/proofs/cyclic_18.cnf filter=lfs diff=lfs merge=lfs -text
+campaign/phase3/trackP/proofs/cyclic_19.cnf filter=lfs diff=lfs merge=lfs -text
+campaign/phase3/trackP/proofs/m5_17.drat filter=lfs diff=lfs merge=lfs -text
+campaign/phase3/trackP/proofs/m5_18.drat filter=lfs diff=lfs merge=lfs -text
+campaign/phase3/trackP/proofs/m5p5_00.drat filter=lfs diff=lfs merge=lfs -text
+campaign/phase3/trackP/proofs/m5p5_07.drat filter=lfs diff=lfs merge=lfs -text
+campaign/phase3/trackP/proofs/m5p5_08.drat filter=lfs diff=lfs merge=lfs -text
+campaign/phase3/trackP/proofs/m5p5_12.drat filter=lfs diff=lfs merge=lfs -text
+campaign/phase3/trackP/proofs/symk2_00.cnf filter=lfs diff=lfs merge=lfs -text
+campaign/phase3/trackP/proofs/symk2_00.drat filter=lfs diff=lfs merge=lfs -text
+campaign/phase3/trackP/proofs/symk2_01.cnf filter=lfs diff=lfs merge=lfs -text
+campaign/phase3/trackP/proofs/symk2_01.drat filter=lfs diff=lfs merge=lfs -text
+campaign/phase3/trackP/proofs/symk2_02.cnf filter=lfs diff=lfs merge=lfs -text
+campaign/phase3/trackP/proofs/symk2_02.drat filter=lfs diff=lfs merge=lfs -text
+campaign/phase3/trackP/trackP_run.tgz filter=lfs diff=lfs merge=lfs -text
+campaign/phase4/trackA/archive/mm3x3_campaign_archive/phase2/logs/symcensus__census.jsonl filter=lfs diff=lfs merge=lfs -text
+campaign/phase4/trackA/archive/mm3x3_campaign_archive/phase2/logs/symcensus__hks_exp.jsonl filter=lfs diff=lfs merge=lfs -text
+campaign/phase4/trackB/archive/mm3x3_campaign_archive/phase2/logs/symcensus__census.jsonl filter=lfs diff=lfs merge=lfs -text
+campaign/phase4/trackB/archive/mm3x3_campaign_archive/phase2/logs/symcensus__hks_exp.jsonl filter=lfs diff=lfs merge=lfs -text
+campaign/phase4/trackB/runs/starts/hks_all.txt filter=lfs diff=lfs merge=lfs -text
+campaign/phase5/S1_exact/archive/mm3x3_campaign_archive/phase2/logs/symcensus__census.jsonl filter=lfs diff=lfs merge=lfs -text
+campaign/phase5/S1_exact/archive/mm3x3_campaign_archive/phase2/logs/symcensus__hks_exp.jsonl filter=lfs diff=lfs merge=lfs -text
+campaign/phase5/S2_metaheuristics_physics/archive/mm3x3_campaign_archive/phase2/logs/symcensus__census.jsonl filter=lfs diff=lfs merge=lfs -text
+campaign/phase5/S2_metaheuristics_physics/archive/mm3x3_campaign_archive/phase2/logs/symcensus__hks_exp.jsonl filter=lfs diff=lfs merge=lfs -text
+campaign/phase5/S3_continuous_bounds/archive/mm3x3_campaign_archive/phase2/logs/symcensus__census.jsonl filter=lfs diff=lfs merge=lfs -text
+campaign/phase5/S3_continuous_bounds/archive/mm3x3_campaign_archive/phase2/logs/symcensus__hks_exp.jsonl filter=lfs diff=lfs merge=lfs -text
+campaign/phase5/S4_algebra_combinatorics/archive/hks_exp.jsonl filter=lfs diff=lfs merge=lfs -text
+campaign/phase5/S4_algebra_combinatorics/archive/mm3x3_campaign_archive/phase2/logs/symcensus__census.jsonl filter=lfs diff=lfs merge=lfs -text
+campaign/phase5/S4_algebra_combinatorics/archive/mm3x3_campaign_archive/phase2/logs/symcensus__hks_exp.jsonl filter=lfs diff=lfs merge=lfs -text
+campaign/phase5/S5_ml_reformulations_process/archive/mm3x3_campaign_archive/phase2/logs/symcensus__census.jsonl filter=lfs diff=lfs merge=lfs -text
+campaign/phase5/S5_ml_reformulations_process/archive/mm3x3_campaign_archive/phase2/logs/symcensus__hks_exp.jsonl filter=lfs diff=lfs merge=lfs -text
+campaign/phase5/S5_ml_reformulations_process/hks/hks_all.npy filter=lfs diff=lfs merge=lfs -text
+campaign/phase5/S5_ml_reformulations_process/hks/hks_exp.jsonl filter=lfs diff=lfs merge=lfs -text
+campaign/phase8/runs/f3_R1.npy filter=lfs diff=lfs merge=lfs -text
+campaign/phase8/runs/f3_R2.npy filter=lfs diff=lfs merge=lfs -text
+campaign/phase19_excursion/results/H/H_R_p5_2853c7106205.bin filter=lfs diff=lfs merge=lfs -text
+campaign/phase19_excursion/results/H/H_R_p5_ec19877e3ed7.bin filter=lfs diff=lfs merge=lfs -text

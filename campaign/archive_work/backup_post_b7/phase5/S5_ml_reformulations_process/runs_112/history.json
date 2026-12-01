@@ -1,0 +1,142 @@
+[
+ {
+  "code": "def score(f):\n    return -f[1]\n",
+  "fit": 157.0,
+  "bests": [
+   157,
+   157
+  ],
+  "sec": 7.383631706237793,
+  "src": "baseline"
+ },
+ {
+  "code": "def score(f):\n    return 0.0\n",
+  "fit": 157.0,
+  "bests": [
+   157,
+   157
+  ],
+  "sec": 7.297592401504517,
+  "src": "uniform"
+ },
+ {
+  "code": "def score(f):\n    bias, d, nz1, nz2, zero_flag, merge1, merge2, rep1, rep2, slotA, slotB, excess = f\n\n    # how far above the known-good plateau we currently are\n    excess = excess if excess > 0.0 else 0.0\n    urgency = 1.0 + 0.08 * excess\n\n    # core: reward moves that shrink support, scaled by how badly we need to shrink\n    s = -d * urgency\n\n    # reward merge/reduction opportunities on either new vector\n    s += 0.6 * (merge1 + merge2)\n\n    # penalise creating dense new vectors\n    s -= 0.25 * (nz1 + nz2)\n\n    # reward replacing vectors that were dense (progress even if d isn't very negative yet)\n    s += 0.2 * (rep1 + rep2)\n\n    # strongly discourage accidental rank drops (zero vector)\n    s -= 1.5 * zero_flag\n\n    # mild preference for shared-slot A/B symmetry breaking (slight bonus for A)\n    s += 0.05 * slotA - 0.02 * slotB\n\n    return float(s)\n",
+  "fit": 157.0,
+  "bests": [
+   157,
+   157
+  ],
+  "sec": 6.426975727081299,
+  "src": "gen0"
+ },
+ {
+  "code": "def score(f):\n    bias, d, nz1, nz2, zero_flag, merge1, merge2, rep1, rep2, slotA, slotB, excess = f\n\n    # distance above the known-good plateau (clamped)\n    excess = excess if excess > 0.0 else 0.0\n\n    # urgency grows with excess, but saturates so it doesn't blow up far from target\n    urgency = 1.0 + 0.1 * excess / (1.0 + 0.02 * excess)\n\n    merge = merge1 + merge2\n    dense = nz1 + nz2\n    rep = rep1 + rep2\n\n    # core: reward support reduction, scaled by urgency\n    s = -d * urgency\n\n    # reward merge/reduction opportunities, a bit more when urgency is high\n    s += (0.55 + 0.04 * urgency) * merge\n\n    # synergy bonus: a sparsifying move that also sets up a merge is extra valuable\n    s -= 0.15 * d * merge\n\n    # penalise dense new vectors, slightly more strongly as we approach the plateau\n    s -= (0.22 + 0.015 * urgency) * dense\n\n    # reward replacing vectors that were already dense (progress signal)\n    s += 0.18 * rep\n\n    # strongly discourage accidental rank drops\n    s -= 1.8 * zero_flag\n\n    # tiny tie-breaking preference\n    s += 0.05 * slotA - 0.02 * slotB\n\n    return float(s)\n",
+  "fit": 157.0,
+  "bests": [
+   157,
+   157
+  ],
+  "sec": 14.914736986160278,
+  "src": "gen1"
+ },
+ {
+  "code": "def score(f):\n    bias, d, nz1, nz2, zero_flag, merge1, merge2, rep1, rep2, slotA, slotB, excess = f\n\n    # clamp excess and build a smooth, saturating urgency signal\n    excess = excess if excess > 0.0 else 0.0\n    urgency = 1.0 + 0.9 * math.tanh(excess / 12.0)\n\n    merge = merge1 + merge2\n    dense = nz1 + nz2\n    rep = rep1 + rep2\n\n    # core: reward support reduction, scaled by urgency\n    s = -d * urgency\n\n    # merge opportunities are valuable on their own, and even more so\n    # when they coincide with a sparsifying move (synergy)\n    s += 0.5 * merge\n    s += 0.25 * merge * max(-d, 0.0)\n\n    # penalise dense new vectors, but sublinearly so one very dense\n    # vector doesn't dominate the score\n    s -= 0.2 * math.sqrt(dense) if dense > 0.0 else 0.0\n\n    # reward replacing vectors that were already dense (real progress,\n    # even on moves that look support-neutral)\n    s += 0.15 * rep\n\n    # a move that both replaces dense vectors and creates sparse ones\n    # is especially good\n    s += 0.1 * rep - 0.1 * dense\n\n    # strongly discourage accidental rank drops, a bit more so near\n    # the plateau where rank matters most\n    s -= (1.6 + 0.05 * excess) * zero_flag\n\n    # tiny, fixed tie-breaking preference (kept small so it never\n    # dominates real signal)\n    s += 0.04 * slotA - 0.015 * slotB\n\n    return float(s)\n",
+  "fit": 157.0,
+  "bests": [
+   157,
+   157
+  ],
+  "sec": 20.301288843154907,
+  "src": "gen2"
+ },
+ {
+  "code": "def score(f):\n    bias, d, nz1, nz2, zero_flag, merge1, merge2, rep1, rep2, slotA, slotB, excess = f\n\n    excess = excess if excess > 0.0 else 0.0\n    merge = merge1 + merge2\n    dense = nz1 + nz2\n    rep = rep1 + rep2\n\n    # sparsification reward with diminishing returns for very large |d|,\n    # sign preserved, scaled up when far from the plateau\n    mag = math.log1p(abs(d))\n    s = (mag if d < 0.0 else -mag) * (1.0 + 0.12 * excess)\n\n    # merge/reduction opportunities matter always, but matter *more*\n    # the closer we already are to the plateau (fine-tuning regime)\n    closeness = 1.0 / (1.0 + 0.05 * excess)\n    s += (0.8 + 0.6 * closeness) * merge\n\n    # synergy: a sparsifying move that lands on a mergeable vector\n    # is especially valuable\n    s += 0.3 * merge * max(-d, 0.0)\n\n    # mildly penalise dense new vectors, sublinearly so one dense\n    # vector doesn't dominate\n    s -= 0.18 * math.sqrt(dense) if dense > 0.0 else 0.0\n\n    # reward replacing vectors that were already dense\n    s += 0.15 * rep\n\n    # strongly discourage accidental rank drops, a bit more so near\n    # the plateau\n    s -= (2.0 + 0.1 * excess) * zero_flag\n\n    # tiny fixed tie-breaking preference\n    s += 0.05 * slotA - 0.02 * slotB\n\n    return float(s)\n",
+  "fit": 157.0,
+  "bests": [
+   157,
+   157
+  ],
+  "sec": 19.13186526298523,
+  "src": "gen3"
+ },
+ {
+  "code": "def score(f):\n    bias, d, nz1, nz2, zero_flag, merge1, merge2, rep1, rep2, slotA, slotB, excess = f\n\n    excess = excess if excess > 0.0 else 0.0\n\n    merge = merge1 + merge2\n\n    # Real density change: how much sparser are the new vectors compared\n    # to the ones they replace (this is the quantity that actually drives\n    # long-term support reduction, independent of the one-step d signal).\n    delta_density = (rep1 - nz1) + (rep2 - nz2)\n\n    # Far from the plateau we want big, decisive sparsifications; close to\n    # the plateau we want to favor careful merge/reduction opportunities\n    # that chip away at support without risking a jump back up.\n    d_weight = 1.0 + 0.06 * excess\n    merge_weight = 0.4 + 1.1 / (1.0 + 0.05 * excess)\n\n    s = -d * d_weight\n    s += merge_weight * merge\n    s += 0.45 * delta_density\n\n    # synergy: a move that both sparsifies now AND sets up a merge is\n    # worth extra, but only credit the sparsifying part (clip d>0 to 0)\n    s += 0.2 * merge * max(-d, 0.0)\n\n    # mild, sublinear penalty for dense new vectors so a single dense\n    # vector doesn't dominate the decision\n    dense = nz1 + nz2\n    s -= 0.2 * math.sqrt(dense) if dense > 0.0 else 0.0\n\n    # rank drops are almost always bad, regardless of how close we are\n    # to the plateau\n    s -= 1.7 * zero_flag\n\n    # tiny fixed tie-break\n    s += 0.05 * slotA - 0.02 * slotB\n\n    return float(s)\n",
+  "fit": 157.0,
+  "bests": [
+   157,
+   157
+  ],
+  "sec": 17.79297924041748,
+  "src": "gen4"
+ },
+ {
+  "code": "def score(f):\n    bias, d, nz1, nz2, zero_flag, merge1, merge2, rep1, rep2, slotA, slotB, excess = f\n\n    excess = excess if excess > 0.0 else 0.0\n\n    # Phase signal: >0 means we're above the known plateau (need to push down),\n    # <=0 means we're at/near it (need to consolidate without regressing).\n    push_phase = 1.0 / (1.0 + math.exp(-0.25 * (excess - 2.0)))   # ~0 near/below plateau, ~1 far above\n    fine_phase = 1.0 - push_phase\n\n    merge = merge1 + merge2\n    dense = nz1 + nz2\n    rep = rep1 + rep2\n\n    # actual density drop achieved by this move (replaced-vector density minus new density)\n    delta_density = (rep1 - nz1) + (rep2 - nz2)\n\n    # core sparsification term, stronger while we still need to push support down\n    s = -d * (1.0 + 0.9 * push_phase)\n\n    # merges weighted by how dense the vector they are displacing was: a merge\n    # that eliminates a previously-dense vector is worth more than one that\n    # eliminates an already-sparse one\n    s += (0.5 + 0.5 * fine_phase) * merge\n    s += 0.25 * (merge1 * rep1 + merge2 * rep2) / 4.0\n\n    # reward genuine density reduction directly (independent of raw d)\n    s += 0.4 * delta_density\n\n    # synergy: sparsifying move that also opens a merge, extra credit while pushing\n    s += 0.2 * push_phase * merge * max(-d, 0.0)\n\n    # penalise dense new vectors, a bit more sharply once we're fine-tuning\n    pen = 0.18 + 0.1 * fine_phase\n    s -= pen * (dense + 0.15 * dense * dense / 8.0)\n\n    # credit for having replaced dense vectors at all\n    s += 0.15 * rep\n\n    # rank drops are always severe, slightly more so near the plateau\n    s -= (1.6 + 0.3 * fine_phase) * zero_flag\n\n    # tiny fixed tie-break\n    s += 0.05 * slotA - 0.02 * slotB\n\n    return float(s)\n",
+  "fit": 157.0,
+  "bests": [
+   157,
+   157
+  ],
+  "sec": 14.194823980331421,
+  "src": "gen5"
+ },
+ {
+  "code": "def score(f):\n    bias, d, nz1, nz2, zero_flag, merge1, merge2, rep1, rep2, slotA, slotB, excess = f\n\n    excess = excess if excess > 0.0 else 0.0\n\n    # smooth urgency: grows with distance above plateau, saturates for large excess\n    urgency = 1.0 + 2.0 * excess / (6.0 + excess)\n\n    merge = merge1 + merge2\n    dense = nz1 + nz2\n    rep = rep1 + rep2\n\n    # actual density change achieved: replaced density minus new density\n    delta_density = (rep1 - nz1) + (rep2 - nz2)\n\n    # core: reward support reduction, scaled by urgency\n    s = -d * urgency\n\n    # reward genuine density reduction directly -- this is the signal that\n    # should matter most when d itself is 0 (support-neutral move that still\n    # trades a dense vector for a sparse one)\n    s += 0.5 * delta_density\n\n    # merge/reduction opportunities, weighted by how dense the vector being\n    # displaced actually was (a merge that removes a dense vector is worth\n    # more than one removing an already-sparse vector)\n    s += 0.35 * merge + 0.15 * (merge1 * rep1 + merge2 * rep2) / 4.0\n\n    # synergy: sparsifying move that also opens a merge opportunity\n    s += 0.2 * merge * max(-d, 0.0)\n\n    # penalise dense new vectors, mildly superlinear so two moderately dense\n    # vectors are worse than one very dense one being compensated elsewhere\n    if dense > 0.0:\n        s -= 0.16 * dense + 0.03 * dense * dense\n\n    # credit for replacing vectors that were already dense, independent of\n    # whether a merge was flagged\n    s += 0.12 * rep\n\n    # rank drops (zero vector) are almost always bad; keep this penalty large\n    # and fixed so it dominates regardless of phase\n    s -= 2.0 * zero_flag\n\n    # tiny fixed tie-break preference\n    s += 0.05 * slotA - 0.02 * slotB\n\n    return float(s)\n",
+  "fit": 157.0,
+  "bests": [
+   157,
+   157
+  ],
+  "sec": 12.746580600738525,
+  "src": "gen6"
+ },
+ {
+  "code": "def score(f):\n    bias, d, nz1, nz2, zero_flag, merge1, merge2, rep1, rep2, slotA, slotB, excess = f\n\n    excess = excess if excess > 0.0 else 0.0\n\n    # Two-regime urgency: far above the plateau we chase raw sparsification;\n    # near/at it we favor careful, density-verified consolidation.\n    urgency = 1.0 + 1.5 * (excess / (5.0 + excess))\n\n    merge = merge1 + merge2\n    dense = nz1 + nz2\n    rep = rep1 + rep2\n\n    # The most trustworthy progress signal: how much sparser the new\n    # vectors are than the ones they displace (works even when the\n    # one-step support delta d is zero or misleading).\n    delta_density = (rep1 - nz1) + (rep2 - nz2)\n\n    # core sparsification reward\n    s = -d * urgency\n\n    # direct reward for genuine density reduction, weighted a bit more\n    # heavily as we approach the plateau (fine-tuning regime)\n    s += (0.35 + 0.3 / (1.0 + 0.15 * excess)) * delta_density\n\n    # merge opportunities, weighted by how dense the vector they'd remove\n    # currently is -- removing a dense vector via merge is worth more\n    s += 0.3 * merge + 0.2 * (merge1 * rep1 + merge2 * rep2) / 4.0\n\n    # synergy: a sparsifying move that also opens a merge is extra valuable,\n    # mostly while we still have excess support to shed\n    s += 0.18 * (urgency - 1.0) * merge * max(-d, 0.0)\n\n    # penalise dense new vectors, sublinear in total but with a small\n    # quadratic kicker so two dense vectors together are extra bad\n    if dense > 0.0:\n        s -= 0.17 * math.sqrt(dense) + 0.015 * dense * dense\n\n    # reward replacing vectors that were already dense, independent of\n    # whether a merge flag fired\n    s += 0.14 * rep\n\n    # rank drops are almost always catastrophic for this search; keep the\n    # penalty large and slightly stronger near the plateau where a zero\n    # vector would squander hard-won progress\n    s -= (1.8 + 0.08 * (6.0 - min(excess, 6.0))) * zero_flag\n\n    # tiny fixed tie-break preference between slots\n    s += 0.05 * slotA - 0.02 * slotB\n\n    return float(s)\n",
+  "fit": 157.0,
+  "bests": [
+   157,
+   157
+  ],
+  "sec": 16.727882385253906,
+  "src": "gen7"
+ },
+ {
+  "code": "def score(f):\n    bias, d, nz1, nz2, zero_flag, merge1, merge2, rep1, rep2, slotA, slotB, excess = f\n\n    excess = excess if excess > 0.0 else 0.0\n\n    # Rank drops destroy a valid rank-23 decomposition -- this is a hard\n    # veto regardless of how far above the plateau we are. Give it a huge,\n    # flat penalty so no amount of merge/density signal can outweigh it.\n    if zero_flag >= 0.5:\n        return -50.0 + 0.03 * slotA - 0.01 * slotB\n\n    merge = merge1 + merge2\n    rep = rep1 + rep2\n    dense = nz1 + nz2\n\n    # The most reliable long-run progress signal: how much sparser the new\n    # vectors are than the dense ones they replace. This stays meaningful\n    # even on support-neutral (d == 0) moves.\n    delta_density = rep - dense\n\n    # Smooth phase switch: urgency -> 1 far above the plateau (push hard for\n    # raw sparsification), -> 0 near/at it (favor careful consolidation).\n    urgency = 1.0 / (1.0 + math.exp(-(excess - 5.0) / 4.0))\n\n    # Core sparsification term, amplified while far from the plateau.\n    s = -d * (0.6 + 1.4 * urgency)\n\n    # Merge/reduction opportunities matter always, but weigh them more when\n    # we're close to the plateau and need fine-grained consolidation rather\n    # than brute-force shrinking.\n    s += (1.0 - 0.5 * urgency) * 0.6 * merge\n\n    # Direct reward for genuine density reduction (replaced vs. new nonzeros).\n    s += 0.4 * delta_density\n\n    # Extra bonus when a merge opportunity coincides with a move that is\n    # already sparsifying support this step.\n    s += 0.25 * merge * max(-d, 0.0)\n\n    # Mild, sublinear penalty on dense new vectors so a single very dense\n    # vector doesn't dominate the decision but is still discouraged.\n    if dense > 0.0:\n        s -= 0.15 * math.log1p(dense)\n\n    # Small direct credit for displacing vectors that were already dense,\n    # independent of whether the merge flag specifically fired.\n    s += 0.1 * rep\n\n    # Tiny fixed tie-breaking preference between slots.\n    s += 0.03 * slotA - 0.01 * slotB\n\n    return float(s)\n",
+  "fit": 157.0,
+  "bests": [
+   157,
+   157
+  ],
+  "sec": 17.857677459716797,
+  "src": "gen8"
+ },
+ {
+  "code": "def score(f):\n    bias, d, nz1, nz2, zero_flag, merge1, merge2, rep1, rep2, slotA, slotB, excess = f\n\n    excess = excess if excess > 0.0 else 0.0\n\n    # Rank drops destroy the decomposition outright -- treat as a hard veto,\n    # not just a large penalty, so no combination of merge/density signals\n    # can ever outweigh it.\n    if zero_flag >= 0.5:\n        return -60.0 + 0.03 * slotA - 0.01 * slotB\n\n    merge = merge1 + merge2\n    rep = rep1 + rep2\n    dense = nz1 + nz2\n    worst = max(nz1, nz2)\n\n    # Actual density change achieved by the move (replaced density minus new\n    # density) -- trustworthy even when the one-step support delta d is 0.\n    delta_density = rep - dense\n\n    # Sharper, threshold-like phase switch instead of a smooth sigmoid:\n    # once we're clearly above the known plateau, chase raw sparsification\n    # hard; once close, shift weight to verified density reduction and\n    # merge consolidation.\n    if excess > 4.0:\n        phase = 1.0\n    elif excess <= 0.0:\n        phase = 0.0\n    else:\n        phase = excess / 4.0\n\n    # core sparsification term\n    s = -d * (0.7 + 1.6 * phase)\n\n    # genuine density reduction, weighted up as we approach the plateau\n    s += (0.35 + 0.35 * (1.0 - phase)) * delta_density\n\n    # merge opportunities are worth more when they displace vectors that\n    # were already dense (a merge removing junk is better than one removing\n    # something already sparse)\n    s += 0.45 * merge * (1.0 + 0.25 * rep)\n\n    # extra credit when a sparsifying move simultaneously opens a merge\n    s += 0.25 * merge * max(-d, 0.0)\n\n    # penalise dense new vectors: mild on the sum, sharper on the single\n    # worst vector (one very dense vector is costlier than two moderate ones)\n    if dense > 0.0:\n        s -= 0.11 * dense\n    if worst > 0.0:\n        s -= 0.05 * worst * worst\n\n    # direct credit for displacing vectors that were already dense\n    s += 0.12 * rep\n\n    # tiny fixed tie-break between slots\n    s += 0.05 * slotA - 0.02 * slotB\n\n    return float(s)\n",
+  "fit": 157.0,
+  "bests": [
+   157,
+   157
+  ],
+  "sec": 9.443697452545166,
+  "src": "gen9"
+ },
+ {
+  "code": "def score(f):\n    bias, d, nz1, nz2, zero_flag, merge1, merge2, rep1, rep2, slotA, slotB, excess = f\n\n    excess = excess if excess > 0.0 else 0.0\n\n    # Hard veto on rank drops -- never worth it regardless of phase.\n    if zero_flag >= 0.5:\n        return -100.0\n\n    merge = merge1 + merge2\n    rep = rep1 + rep2\n    dense = nz1 + nz2\n\n    # Verified density change: how much sparser the new vectors are than\n    # the ones they replace. This is the ground-truth progress signal,\n    # trustworthy even when d (one-step support delta) is 0 or noisy.\n    delta_density = (rep1 - nz1) + (rep2 - nz2)\n\n    # Linear phase in [0,1]: 0 at/below plateau, saturating by excess=8.\n    phase = excess / (excess + 8.0)\n\n    # Core term: raw support delta, weighted more heavily while far above\n    # plateau (need decisive shrinkage), less once close (avoid thrash).\n    s = -d * (0.8 + 1.2 * phase)\n\n    # Verified density reduction always matters, a bit more near plateau\n    # where we want careful, confirmed progress rather than raw d noise.\n    s += (0.3 + 0.35 * (1.0 - phase)) * delta_density\n\n    # Merge/reduction opportunities: scale by how dense the vector being\n    # displaced was -- a merge erasing a dense vector is worth more.\n    s += 0.3 * merge\n    s += 0.18 * (merge1 * rep1 + merge2 * rep2) / 4.0\n\n    # Synergy bonus: a move that sparsifies now AND opens a merge.\n    s += 0.2 * merge * max(-d, 0.0)\n\n    # Penalize dense new vectors -- mild sqrt term plus a small quadratic\n    # kicker on the single densest vector (one very dense vector hurts\n    # more than two moderately dense ones).\n    if dense > 0.0:\n        s -= 0.18 * math.sqrt(dense)\n    worst = nz1 if nz1 > nz2 else nz2\n    s -= 0.02 * worst * worst\n\n    # Credit for displacing already-dense vectors, independent of the\n    # merge flag firing.\n    s += 0.13 * rep\n\n    # Tiny fixed tie-break between slots.\n    s += 0.05 * slotA - 0.02 * slotB\n\n    return float(s)\n",
+  "fit": 157.0,
+  "bests": [
+   157,
+   157
+  ],
+  "sec": 7.861461162567139,
+  "src": "gen10"
+ },
+ {
+  "code": "def score(f):\n    bias, d, nz1, nz2, zero_flag, merge1, merge2, rep1, rep2, slotA, slotB, excess = f\n\n    excess = excess if excess > 0.0 else 0.0\n\n    merge = merge1 + merge2\n    rep = rep1 + rep2\n    dense = nz1 + nz2\n    delta_density = (rep1 - nz1) + (rep2 - nz2)\n\n    # Smooth tanh-based phase in [0,1]: saturates quickly once clearly above\n    # the plateau, drops off near/at it.\n    phase = 0.5 * (1.0 + math.tanh((excess - 3.0) / 3.0))\n\n    # Rank drops: not an absolute constant veto, but a very large fixed\n    # penalty that still leaves room for density-based tie-breaking among\n    # forced/only-available moves (avoids degenerate ties across many\n    # equally-bad rank-dropping candidates).\n    rank_pen = -40.0 - 5.0 * phase\n\n    # Core sparsification: raw support delta, amplified while far above\n    # the plateau.\n    s = -d * (0.7 + 1.5 * phase)\n\n    # Verified density reduction (ground truth, robust to noisy d), with\n    # slightly more weight as we approach the plateau (careful consolidation).\n    s += (0.3 + 0.35 * (1.0 - phase)) * delta_density\n\n    # Merge opportunities, weighted directly by how dense the vector they'd\n    # displace currently is -- not normalized down, so a merge erasing a\n    # genuinely dense vector gets real credit.\n    s += 0.22 * merge\n    s += 0.3 * (merge1 * rep1 + merge2 * rep2) / (1.0 + dense)\n\n    # Synergy: sparsifying move that simultaneously opens a merge, scaled by\n    # how much support it actually removes.\n    s += 0.22 * merge * max(-d, 0.0)\n\n    # Penalise dense new vectors: linear term plus a quadratic kicker on the\n    # single worst vector, tempered when we're already near the plateau\n    # (where large structural moves are riskier) and relaxed a bit when far\n    # above it (willing to tolerate a denser intermediate to shed support).\n    worst = nz1 if nz1 > nz2 else nz2\n    s -= (0.14 + 0.05 * (1.0 - phase)) * dense\n    s -= (0.03 + 0.02 * (1.0 - phase)) * worst * worst\n\n    # Credit for displacing already-dense vectors, independent of merge flag.\n    s += 0.13 * rep\n\n    # Rank-drop handling: apply the heavy penalty but still let the above\n    # (density/merge) terms act as a tie-breaker among equally bad options.\n    if zero_flag >= 0.5:\n        s += rank_pen\n\n    # tiny fixed tie-break between slots\n    s += 0.05 * slotA - 0.02 * slotB\n\n    return float(s)\n",
+  "fit": 157.0,
+  "bests": [
+   157,
+   157
+  ],
+  "sec": 10.116355180740356,
+  "src": "gen11"
+ }
+]

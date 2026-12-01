@@ -1,0 +1,46 @@
+{
+ "files_scanned": 5879,
+ "distinct_files_parsed": 1533,
+ "files_with_support_le138": 71,
+ "by_type": {
+  "p3_s138_r23": 22,
+  "Q_s138_r23": 25,
+  "p5_s138_r23": 16,
+  "p7_s138_r23": 1,
+  "Q_s81_r27": 6,
+  "p3_s99_r27": 1
+ },
+ "exact_rank23_s138_variants": [
+  {
+   "group": "best138_solution.json",
+   "files": 21,
+   "copies": 76,
+   "equivalent_to_reference": true
+  },
+  {
+   "group": "g_inc_m4.json.scheme.txt",
+   "files": 1,
+   "copies": 2,
+   "equivalent_to_reference": false
+  },
+  {
+   "group": "g_maxsat_m3.json.scheme.txt",
+   "files": 1,
+   "copies": 2,
+   "equivalent_to_reference": false
+  },
+  {
+   "group": "g_maxsat_m4.json.scheme.txt",
+   "files": 1,
+   "copies": 2,
+   "equivalent_to_reference": true
+  },
+  {
+   "group": "g_rc2_m4.json.scheme.txt",
+   "files": 1,
+   "copies": 2,
+   "equivalent_to_reference": true
+  }
+ ],
+ "conclusion": "3 pairwise inequivalent exact 138s (reference R; variant A = phase-5 gate g_inc_m4; variant B = g_maxsat_m3); g_maxsat_m4 and g_rc2_m4 are diagonal-gauge copies of R; every mod-p 138 file is a reduction of R; one class mod 3."
+}

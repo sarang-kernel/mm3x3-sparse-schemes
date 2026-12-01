@@ -1,0 +1,2 @@
+- Launch 1: deadline 16 h; stopped_because=deadline; resolved 4431/4465, all UNSAT.
+- Launch 2 (resumption of the 34 unresolved cases, declared 2026-10-07 13:41 after launch 1 hit its deadline; same code, same calibration gate, same stop rules, deadline 1 h).

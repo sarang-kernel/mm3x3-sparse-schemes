@@ -1,0 +1,23 @@
+#,field,approach,mechanism,status,feasibility,promise,note,already_run_by_lead
+1,A. Exact search & logic,"SMT with bit-vector/integer theory (Z3, cvc5) over Z[1/2]","coefficients = ±2^k encoded as bounded integers; exact over Q, no prime shadow",UNTRIED,M,4,directly attacks the ring Tomar leaves open,no
+2,A. Exact search & logic,CP-SAT (OR-Tools) with integer domains {−8..8},constraint programming with linearised products and propagation,UNTRIED,M,3,bilinear terms via table constraints; good at support minimisation,no
+3,A. Exact search & logic,MaxSAT / weighted support minimisation,"hard Brent clauses, soft ""coefficient is zero"" clauses",UNTRIED,H,2,turns the support race into one optimisation call per neighbourhood,no
+4,A. Exact search & logic,Triangular decomposition / regular chains,case-split the polynomial system into triangular sets,UNTRIED,L,2,Maple RegularChains; same scale limits as Gröbner,no
+5,A. Exact search & logic,Resultants and elimination on small residual systems,"for m−1 unknown products rebuilding a residual, eliminate variables one slot at a time",UNTRIED,M,2,alternative decision procedure for track R survivors over Q,no
+6,A. Exact search & logic,Nullstellensatz infeasibility certificates (degree-bounded LP),find polynomials g_i with Σ g_i f_i = 1 by linear algebra,UNTRIED,M,3,would give field-independent (char 0) UNSAT certificates; degree may be high,no
+7,A. Exact search & logic,Positivstellensatz / SOS infeasibility over R,real infeasibility of Brent equations under support bound,UNTRIED,L,2,Lasserre hierarchy on 27·23 variables is beyond a desktop except for small residuals,no
+8,A. Exact search & logic,BDD/ZDD enumeration of factor patterns,decision diagrams over nonzero patterns; count/enumerate shape multisets,UNTRIED,M,2,useful for exhausting pattern classes before SAT,no
+9,A. Exact search & logic,Substitution-method bounds computed over F_3,rank(T mod subspace) tables à la Wang/Rudich–Rousseau over F_3,UNTRIED,L,3,lower-bound route; Lean formalisation exists for F_2 to copy,no
+55,A. Exact search & logic,Dyadic CP-SAT finder (coefficients ±2^k as integers scaled by 8),"exact over Q: integer products via AddMultiplicationEquality, support as a sum of Booleans",UNTRIED,H,3,phase-5 batch 1,yes
+56,A. Exact search & logic,Pseudo-Boolean (PB) solver with exact rational sums,"scale denominators, encode each Brent identity as a PB equality over one-hot coefficients",UNTRIED,H,3,RoundingSat / Sat4j PB; exact over Z[1/2],no
+57,A. Exact search & logic,Lazy-clause-generation CP (Chuffed/Gecode) on the support objective,"branch on nonzero patterns, propagate identities",UNTRIED,M,2,,no
+58,A. Exact search & logic,Answer-set programming (clingo) formulation,stable-model search with symmetry-breaking rules,UNTRIED,M,2,,no
+59,A. Exact search & logic,Mixed-integer bilinear programming (Gurobi/SCIP spatial B&B),McCormick envelopes on products of bounded integers,UNTRIED,M,2,free solvers only (SCIP/HiGHS),no
+60,A. Exact search & logic,"QBF / 2QBF formulation of ""no completion exists""","∀ completions ∃ violated identity, for small residuals",UNTRIED,L,1,,no
+61,A. Exact search & logic,Knowledge compilation (d-DNNF) of factor-pattern feasibility,"compile the pattern constraints once, query many budgets",UNTRIED,L,1,,no
+62,A. Exact search & logic,Core-guided MaxSAT (RC2) for minimum support given a fixed core,"soft zero-literals, hard identities",UNTRIED,H,2,,no
+63,A. Exact search & logic,Incremental SAT with assumption-based neighbourhood sweeps,"one solver instance, assumptions select the freed subset",UNTRIED,H,2,engineering speed-up of the certificates,no
+64,A. Exact search & logic,Streamliners from the shape law (≤3 nonzeros per factor) as hard constraints,search only shape-law schemes globally,UNTRIED,H,2,B2 law holds for the 138; unknown for a 137,no
+65,A. Exact search & logic,Exact cover (Knuth DLX) over needed terms with cancellation columns,products as rows covering 27 needed monomials plus zero-sum side constraints,UNTRIED,M,2,,no
+66,A. Exact search & logic,Gröbner bases of residual systems mod p then lift,small residual systems (m−1 products) decided algebraically,UNTRIED,M,2,alternative to SAT for track R survivors,no
+67,A. Exact search & logic,Sparse-polynomial system solving via monodromy (numerical) for residuals,count solutions of the residual system over C,UNTRIED,M,2,decides the m = 4 survivors over C,no

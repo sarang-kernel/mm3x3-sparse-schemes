@@ -1,0 +1,246 @@
+SOURCE BUNDLE FOR ch03_methods
+
+===== FILE: reports/REPORT.md (selected sections: ['3.', '4.', '8.']) =====
+## 3. Methodological conventions
+
+Four rules were applied to every experiment and are the reason the negative results below carry weight.
+
+1. **Pre-registration.** Before any sweep, a `PREREG_*.md` file fixed the question, the instance set, solver limits, calibration gates, stop rules and the interpretation of each outcome, and was saved as an artifact. Amendments were appended and dated before any changed run was launched (e.g. `PREREG_nbhd_6to12.md`, `PREREG_cyclic.md`).
+2. **Calibration before trusting silence.** Every instrument had to reproduce a known answer before its negative results were accepted: rebuild a scheme back to its own support (gate A), return UNSAT on instances independently known to be UNSAT (gate B), and, from the 139-neighbourhood sweep onward, recover a *known improvement* (gate C: a scheme deliberately worsened by one support-raising flip must be rebuilt to a lower support). Instruments that failed gate C were not used as evidence (§6.6, §6.7, §6.9).
+3. **Timeouts are unresolved, never UNSAT.** Conflict-limit and wall-limit hits were logged as LIMIT/TIMEOUT and either finished in a declared resumption launch (`LAUNCHES.md` in each run folder) or reported as incomplete.
+4. **Novelty test for any candidate.** The canonical fingerprint is the multiset of rank-one product tensors (invariant to product order and per-product rescaling), compared against the known schemes' orbits under the 1,296-element monomial symmetry group; a core-class comparison under the same group is applied to new schemes (`classify_cores.py`).
+
+All long runs executed as detached processes writing append-only JSON logs to a per-run folder on the user's disk (`Documents\mm3x3-sweeps\<run>\`), resumable from the log, pausable with a `STOP` file.
+
+
+## 4. Instruments
+
+### 4.1 Exact rebuild SAT (mod p)
+Given a valid scheme mod p, fix 23−m of its products and ask whether the remaining m can be rebuilt so that all 729 identities hold mod p with total support ≤ budget. Encoding (inherited `gf3lns.py`/`gfplns.py`): one-hot ternary (p-ary) coefficients, a mod-p counter per identity over the freed products, and a sequential-counter cardinality constraint on support. Solver: CaDiCaL 1.5.3 via PySAT. We added:
+- **Loss-free symmetry breaking** (`gf3lns_sb.py`): first nonzero of U and of V in each freed product is 1 (per-product rescaling gauge), and freed products are sorted by the position of their first nonzero U entry (they form an unordered set). Validated against the unmodified solver (identical results; 1.2–6× faster).
+- **Scaled-mirror symmetric variant** (`gfpbbsym.py`): enforces x[mirror(q)] = λ(q)·x[q] over mirror-closed freed sets at any prime; the first exact solver in the corpus combining p ≠ 3 with the symmetry.
+- **Kruskal pre-filter.** If the k-ranks of the freed products' U, V and W factor matrices satisfy k_U + k_V + k_W ≥ 2m + 2, Kruskal's theorem gives a unique rank-m decomposition of their sum, so no rebuild can change support: the instance is UNSAT at budget−1 with no solver call. Computed by exhaustive k-rank over GF(3) in microseconds. Audited empirically: every Kruskal-certified instance we also ran through the solver returned UNSAT (6/6, 6/6, 6/6, 2/2 across runs).
+- **Span restriction** (`gf3lns_span.py`): if a flattening of the freed products' summed tensor has rank m, every rebuilt factor in that slot lies in its m-dimensional column space (3^m candidates instead of 3^9). Encoded as x = Σ c_q b_q (mod 3) with mod-3 counters. Sound (necessary condition). Measured gain 2.5× mean, 10–15× when two slots are restricted.
+- **Conflict-budget worker** (`m4worker.py`, `span_worker.py`, `m5worker.py`): one instance per process, so solver crashes cannot take down a sweep.
+
+Solver backends were benchmarked in isolated processes (`bench_sat.py`): glucose4 was 12% faster than cadical153; kissat 4.0.4 and CaDiCaL 3.0 crash with an access violation in this Windows PySAT build. Parallel throughput saturates at 6 workers on the 8-core machine (472 → 1,316 instances/h from 1 to 6 workers; no gain at 8).
+
+### 4.2 Flip-graph walker over GF(3) (`flipgf3.c`)
+A rank-preserving flip (two products sharing a factor up to scale exchange a multiple of their other factors), a rank-reducing merge (two products sharing two factors), and a rank-raising plus move, over GF(3), with every state an exact valid scheme. Phase A reduces rank from any start (e.g. the 27-product schoolbook scheme) to a target; phase B anneals support at fixed rank with periodic basis descent over GL_3(F_3) (11,232 matrices per side) and allows excursions to rank+1 that must return within L steps. A CHECK mode re-verifies all 729 identities after every move; it never fired. Instrument bugs found and fixed during development: Laderman's scheme has zero factor-sharing pairs mod 3 and is an isolated vertex (a walker started there never moves); random flip-partner sampling failed ~28% of steps and firing plus-moves on failure pinned the rank at the ceiling (fixed by exact enumeration of sharing pairs). A general-prime version (`flipgfp.c`) exists; at p = 5 proportional factors are too rare for rank reduction from scratch (§6.9).
+
+### 4.3 Core classifier (`classify_cores.py`)
+For a mod-3 scheme, the *core* is the set of products that compute each of the 27 needed terms a_ij b_jk c_ki. If every needed term is covered by exactly one product (perfect pairing), the assignment of needed cells to products is canonicalised under the 1,296-element monomial group and used as a class key; otherwise the cell-multiplicity profile is the key. Calibrated: Smirnov's 139, the 138 and the flip-graph 143 fall in one class; Laderman is non-perfect ({1: 23, 3: 4}).
+
+### 4.4 MAP-Elites driver (`mapelites.py`)
+An archive with one cell per core class holding its lowest-support valid scheme; parents drawn uniformly over cells; mutation = one flip-graph walk (300k annealing steps with basis descent); both the walk's best and final states are offered to the archive; any support ≤ 137 or rank < 23 stops the run.
+
+### 4.5 Column generation (`price.c`, `recomb_mip.py`)
+Exact pricing over all 9,841² ≈ 97M sign-normalised (u, v) pairs in {−1,0,1}^9, choosing w entrywise (w_k = sign(g_k) where |g_k| exceeds the per-entry cost), in 3–6 s on 3 cores; LP master in HiGHS; exact 0/1 integer programs over product pools.
+
+### 4.6 Cyclic-subspace exact solver (`cyc3sat.py`, `symdescent.py`)
+Schemes invariant under (u, v, w) → (v, w, u) (which is the cyclic symmetry of the trace form in our coordinates, with no index permutation): F cube products (u,u,u) and K = (23−F)/3 orbits; support ≡ 0 (mod 3). Same encoding as 4.1 with shared variables, gauge symmetry breaking per orbit, and planting of any subset of generators. Soundness verified by planting a known cyclic scheme (SAT in 1.5 s, exact over Z).
+
+### 4.7 Verification pipeline (`verify_candidate.py`, `gfplift.py`, exact checkers)
+mod-p validity → Hensel lift → rational reconstruction → all 729 identities over Q → coefficient bounds → hill submission format → novelty test (§3.4).
+
+
+## 8. Reproducibility
+
+- `code/`: every program written in the campaign (C sources compile with `gcc -O3 -march=native`; Python needs `python-sat`, `numpy`, `scipy`).
+- `prereg/`: the pre-registration of every sweep, including amendments.
+- `results/`: the result document of every experiment, plus the verification report, retrospective, overlap audit and progress summaries.
+- `logs/`: one JSON line per solver instance for every exhaustive sweep (set, budget, status, seconds).
+- `data/`: schemes (the 138 mod 3, Smirnov's 139, the C01 144, both published 142s, the six cyclic schemes, the MAP-Elites archive with all elites, the HKS census), the mirror involution `pi.txt`, and the cyclic-subspace run folder.
+- `inputs/`: the inherited handover bundle and archives, the hill specification as provided, the exact 138 (`best138_solution.json`).
+- `figures/`: Figures 1–6 at 300 dpi.
+- Conventions: scheme text files are `n` followed by `n` lines of 27 integers (u[0..8] v[0..8] w[0..8]); values 2 in mod-3 files mean −1.
+- Hardware: Windows, 8 logical cores, 16 GiB RAM; no GPU; no remote compute.
+
+
+
+===== FILE: results/OPTIMIZATION.md =====
+# Making the exact rebuild sweeps cheaper (measured Oct 8 2026)
+
+## Where the time went (C01 m=4 sweep, 8855 instances, 33.4 solver CPU-h)
+- Python process startup: 4.3% of wall. CNF encoding plus solver load: ~0.4 s of a 2–12 s instance. **85–95% is the SAT search itself.**
+- Instance cost is uniform: the slowest 10% of instances account for only 18% of the time.
+
+## Levers measured
+| lever | gain | notes |
+|---|---|---|
+| incremental solver (one CNF, counter starts and support bound as assumptions) | ~6% | correct (3/3 calibration SAT, 6/6 UNSAT agree), but few learned clauses carry across subsets |
+| SAT backend | ≤12% | 8 fixed UNSAT instances: glucose4 52.9 s, cadical153 59.9 s, glucose42 61.2 s, cadical195 61.3 s, minisat22 82.6 s, lingeling 135.4 s, maplechrono >200 s; kissat404 and cadical300 crash (access violation) in this Windows pysat build |
+| more parallel workers | saturates | 1/2/4/6/8 workers → 472/796/1164/1316/1317 instances/h; beyond 6 workers there is no gain |
+| **Kruskal pre-filter** (exact) | **5–10× fewer SAT calls** | see below |
+| **span restriction** (exact) | **~2.5× mean on what remains, up to 10–15×** | see below |
+
+## Kruskal pre-filter
+If the freed products' factor matrices have k-ranks with k_U + k_V + k_W ≥ 2m+2, Kruskal's theorem says the residual has rank m and a unique rank-m decomposition up to scaling. The theorem holds over any field, including GF(3). A unique decomposition cannot change support, so the instance is UNSAT at budget − 1 without any SAT call.
+- m=4, C01: 7423/8855 certified (83.8%). They used 29.2 of the 33.4 solver CPU-h, i.e. 87% of the sweep was spent on instances settled by microsecond linear algebra.
+- m=4, the 138: 7974/8855 (90.1%).
+- m=5, the 138: 27538/33649 (81.8%), leaving 6111. m=5, C01: 24362/33649 (72.4%).
+- Uncertified cases are dominated by k-rank profile (1,m,m): two freed products share a factor up to scale, which is exactly where flips act.
+
+## Span restriction
+If a flattening of the residual has rank m, every new factor in that slot lies in its m-dimensional column space: 3^m candidate vectors instead of 3^9. It is encoded as x = Σ c_q b_q (mod 3) with mod-3 counters. Sound (a necessary condition).
+- Calibration: 7/7 SAT at current support with valid schemes; 4/4 known-UNSAT m=4 instances agree. m=4 timings: 12.5 s vs 38.1 s.
+- m=5, the 138, budget 137, 6 uncertified instances (6 in parallel): base [122.5, 67.3, 145.5, 152.6, 40.3, 271.5] s (mean 133); span [35.2, 57.6, 13.5, 9.9, 4.4, 200.3] s (mean 53). With 2 restricted slots the gain was 10–15×; with 1 slot, 1.2–3.5×.
+
+## Consequence for the m=5 rebuild of the 138 (previously judged infeasible locally)
+- Before: all 33649 subsets × ~133 s / 6 workers ≈ 208 h wall.
+- Now: 6111 uncertified × ~53 s / 6 workers ≈ 15 h wall. Halving with the mirror involution's orbit reduction would give ≈ 8 h.
+- Caveat: a 6-instance sample with a heavy tail (one instance 200 s). Expect roughly 10–30 h wall.
+
+
+===== FILE: results/MOD7_CORRECTION.md =====
+# Correction for the Lane B record: the mod-7 symmetric walk was dropped on a tool artifact
+
+`REPORT.md` §5.8 records "Mod-7 symmetric walk: negative -- 0/12 at cap 138 on Smirnov's core
+(the 138 is a valid mod-7 scheme with full support). Dropped." The claim table carries it as
+**Empirical (0/12)**, and the addendum hardens it to "the shape law ... does not make mod-7 walks work".
+
+That conclusion rests on a search space that provably did not contain the target. Two independent
+encoding faults, either one sufficient:
+
+1. **All-ones core planting is valid only mod 3.** At the 81 core positions the 138's values are
+   1 in all 81 cases mod 3, but only 49 of 81 at p = 5, 7, 11, 13. Planting ones at p = 7 pins 32
+   coefficients to values the target does not have.
+2. **The naive value mirror is valid only mod 3.** The 138's mirror symmetry over Q is a *scaled*
+   symmetry, `x[mirror(p)] = lambda(p) * x[p]` with `lambda(p) = (-2)^k`. Because -2 = 1 (mod 3) the
+   multiplier is identically 1 there and nowhere else. Enforcing `x[mirror(p)] == x[p]` at p = 7
+   excludes the 138.
+
+## The 2x2 that separates instrument from result
+
+All runs: Smirnov's mirror map, cap 138, same binary (`walk7`), p = 7 unless stated.
+
+| | mirror | core planting | task | hits |
+| --- | --- | --- | --- | --- |
+| A | naive | all-ones | from scratch, seeds 10000-10011 | 0/12 |
+| B | scaled `(-2)^k` | true residues | from scratch, seeds 10000-10011 | 0/12 |
+| C | scaled `(-2)^k` | true residues | repair: 14 of 23 products wiped, seeds 1-20 | **20/20** |
+| D | naive | all-ones | repair: 14 of 23 products wiped, seeds 1-20 | 0/20 |
+| E | p = 3, scaled (= naive there) | true residues | from scratch, seeds 11-20 | 4/10 |
+
+* **A reproduces the reported 0/12.**
+* **D is the diagnosis.** With 14 of 23 products wiped the answer is nine products away and the rest
+  of the scheme is frozen at the correct values. A correct instrument solves this trivially -- C does,
+  20 times out of 20. The configuration actually used solves it 0 times out of 20. It was broken.
+* **B is the honest nuance.** With the encoding fixed, the *from-scratch* mod-7 walk still scores 0/12.
+  Compared with E (4/10 at p = 3), this says the capped walk weakens as p grows -- the move set is
+  p-1 values per position instead of 2 -- which matches the handover's note that mod 5 was "too weak
+  from scratch". So the reported *number* was reproducible, for a reason unrelated to the one assumed.
+
+## Corrected claim-table rows
+
+| Claim | Old status | Corrected status |
+| --- | --- | --- |
+| Mod-7 symmetric walk cannot find the 138 | Empirical (0/12) | **Withdrawn** -- measured with an encoding that excluded the target |
+| The shape law does not make mod-7 walks work | Empirical (12 seeds) | **Withdrawn** -- same encoding |
+| Mod-7 symmetric walk, from scratch at cap 138, finds nothing | -- | **Empirical (0/12)**, correct encoding; p = 3 control 4/10 |
+| Mod-7 symmetric walk in repair mode reaches the 138 | -- | **Empirical (20/20)**, 14 of 23 products freed |
+
+## Why this matters for the campaign
+
+The useful 137 searches are run in repair mode around the 138, not from scratch. That is precisely the
+mode in which the mod-7 symmetric walk works once the encoding is fixed. The lead was closed on evidence
+from the one mode where it was never going to be informative.
+
+The same correction applies to any mod-p experiment in the corpus that used `smirnov_core.txt` with
+`plant=ones`, or enforced the unscaled mirror at p != 3. Multiplier tables (`mirror_lambda_p{3,5,7,11,13}.txt`),
+true-residue cores (`core_mod{p}.txt`) and the solver (`walk7.c`) are in `lane_b_handover.tgz`.
+
+
+===== FILE: results/FLIPGRAPH_RESULTS.md =====
+# A core-free search: the mod-3 flip graph (results)
+
+Goal: search for sparse rank-23 schemes without Smirnov's planted core or any imposed symmetry, i.e. outside the
+framework every previous success used.
+
+## What was built (all new to this project)
+
+| component | what it does | validation |
+| --- | --- | --- |
+| `flipgf3.c` | flip-graph walk over GF(3): flips (rank kept), reductions (rank -1), plus moves (rank +1); every state is an exact valid scheme | CHECK mode re-verifies all 729 identities after **every** move; no failures |
+| basis descent (in `flipgf3.c`) | cyclic single-sided basis change over GL3(F3) (11,232 matrices per side), derived from A->XAY^-1, B->YBZ^-1 | reproduces the project's own Python sweep exactly (313 -> 250 -> 204 -> 169); 138/139/153 are local minima, as previously proven; validity kept under 20 random basis changes |
+| basis hopping | random-restart basis search | **control: scrambled Smirnov 139 (support 320) -> 139 in 400/400 restarts; scrambled 138 (315) -> 138 in 400/400** |
+| hybrid | flips + periodic basis descent | as above |
+| `lnsdescent.py` | exact rebuild descent (symmetry-broken SAT) from any start | each step independently re-validated |
+| fingerprint | multiset of (rank u, rank v, rank w) per product mod 3; invariant under basis change and role permutation | 138: 15/4/4, Smirnov 139: 11/8/4, Laderman has rank-3 factors |
+
+## Results
+
+1. **Rank 23 from schoolbook, unaided.** Starting from the 27-product schoolbook algorithm, 16 of 28 seeds walked down
+   to rank 23 by flips and reductions alone (12 stalled at rank 24-25 within 4M flips).
+2. **Supports from scratch:** best per seed after flip+basis annealing: 143, 144, 147, 148, 148, 149, 150, 150, 151,
+   152, 157, 159, 162, 169, 169, 172. Ten of sixteen beat Laderman's 153.
+3. **The undirected walk finds Smirnov's structure by itself.** The 144 has Smirnov's fingerprint; the 143 has a
+   different fingerprint but its core (which product computes which needed term) is **Smirnov's core up to the
+   1,296-element symmetry group**. The 143 lifts to an exact rational scheme with coefficients +/-1 (support 143,
+   0/729 failures over Q).
+4. **Calibration was not passed by the flip graph itself.** From the 144 and 143 it could not reach 139/138:
+   - 30M-step annealing (7 runs): zero improvement;
+   - 400 random basis restarts: 144 and 143 are already basis-optimal (so 144 is NOT Smirnov's 139 in another basis);
+   - ~100 exact random 4-product rebuilds each (plus a few 5-product): zero improvement.
+5. **Planting the 143's core** in the capped mod-3 walk: cap 143 4/14 (calibration), cap 141 5/28, cap 140 10/56,
+   cap 139 8/56, cap 138 0/28; 13 distinct files at support 139. All 13 have Smirnov's fingerprint and lift to exact
+   +/-1 schemes: consistent with Smirnov's 139 in a rotated frame. **Not new**, because the core is Smirnov's.
+
+## Instrument problems caught before they became results
+
+* Laderman's scheme has **no** pair of products sharing a factor mod 3: it is an isolated point in the flip graph.
+  The first runs reported "153 on every seed" because the walker never moved.
+* Random sampling of flip partners failed ~28% of the time and each failure triggered a plus move, pinning the rank
+  at the ceiling. Fixed by exact enumeration of candidate pairs.
+
+## What this says
+
+* The flip graph is a working, core-free explorer, and the hybrid with basis search is essential (313 -> 169 from
+  basis alone). It is not, at this budget, a search engine for the record region.
+* Independently of the campaign, an unbiased walk from schoolbook gravitates to Smirnov's core and fingerprint.
+  This is evidence (not proof) that Smirnov's structure dominates the low-support landscape mod 3 at rank 23, which
+  supports, rather than undermines, the campaign's anchoring on it.
+
+## On SDP / lattice formulations (user suggestion)
+
+The archives record SDP lifts as tried without going below 139. Lattice reduction needs a linear problem; the
+Brent equations are trilinear, and when two of U, V, W are fixed the third is uniquely determined (handover fact 8),
+leaving nothing to reduce. Lattice methods already enter where the problem is linear: rational reconstruction when
+lifting mod-p schemes to Q.
+
+
+===== FILE: prereg/PREREG_m4_sweep.md =====
+# Pre-registration: exhaustive 4-product rebuild of the 138 at support 137, mod 3
+
+Written 2026-10-06 09:48 local, BEFORE the sweep runs.
+
+## Question
+Is there a scheme, valid mod 3, with support <= 137, that agrees with the 138 (mod 3) on at least 19 of its
+23 products? Non-symmetric: no mirror constraint is imposed on the rebuild.
+
+## Why this, why now
+Every exact exclusion near the 138 so far is either symmetric (gf3bbsym, symsat3, gfpbbsym) or a random sample
+(5 random 4-sets mod 3, 13 mod 5). The complete non-symmetric 4-product neighbourhood has never been checked.
+It is finite, cheap, and returns a certificate either way.
+
+## Method
+* Solver: gf3lns.solve, encoding unchanged (calibrated: 6/6 random sets SAT at budget 138, 16/16 UNSAT at 137
+  in 11-30 s each with 7 workers).
+* Space: all C(23,4) = 8,855 four-sets, reduced to 4,465 orbit representatives under the mirror (a verified
+  tensor symmetry that fixes the 138 mod 3).
+* Phase 1: the 780 representatives containing slot 2 (the near-miss slot: deleting one W entry of slot 2 gives
+  support 137 with exactly one identity wrong). Phase 2: the other 3,685.
+* Per instance: wall limit 300 s (10x the slowest observed) and a 10M-conflict backstop inside the solver.
+
+## Stop rules (fixed now)
+1. Calibration gate at launch: 5 random sets at budget 138 must all be SAT, else abort.
+2. Any SAT at support <= 137: stop immediately. Re-validate with independent code, lift to Q, check all 729
+   identities exactly, check against known schemes. Nothing is claimed before that.
+3. More than 2% TIMEOUT/LIMIT/ERR among the first 100 instances: stop and debug the instrument.
+4. Hard deadline: 4.5 h wall for both phases combined. On deadline, stop and report exact coverage.
+5. TIMEOUT and LIMIT are reported as unresolved, never as UNSAT.
+
+## What each outcome means
+* All UNSAT: proven (mod 3) -- no support-137 scheme is within 4 products of the 138 in any scheme whose
+  coefficients are units mod 3 (which includes every +/-2^k scheme). Says nothing about 3 or 1/3 coefficients.
+* SAT: a candidate, not a result, until stop rule 2 completes.

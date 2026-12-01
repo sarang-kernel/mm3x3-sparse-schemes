@@ -1,0 +1,26 @@
+#,field,approach,mechanism,status,feasibility,promise,note,already_run_by_lead
+26,"D. Algebra, representation theory & number theory","Larger symmetry groups (Z3×Z3, Z9, A4, S4 sub-actions of GL3^3)",non-monomial symmetries conjugate under GL3,UNTRIED,M,3,symmetry census found only monomial stabilisers; GL3-conjugates never searched,no
+27,"D. Algebra, representation theory & number theory","Schemes over quadratic extensions Q(√2), Q(i), Q(√−3)",rank can drop over a field extension; a 22 over Q(√2) would be new mathematics even if not a hill entry,UNTRIED,M,3,"mod-p shadows: p splitting in the extension; hill requires rationals so this is science, not scoring",no
+28,"D. Algebra, representation theory & number theory",Cyclotomic / DFT bases (Winograd-style),diagonalise cyclic structure with roots of unity,UNTRIED,M,2,non-commutativity limits the trick,no
+29,"D. Algebra, representation theory & number theory",Structure-tensor view: M3(K) ⊗ L ≅ algebra isomorphisms,decompositions from algebra maps over extension fields,UNTRIED,L,2,relates to Cohn–Umans group-theoretic method,no
+30,"D. Algebra, representation theory & number theory",Quiver / module-theoretic reformulation,schemes as modules over a path algebra,UNTRIED,L,1,reformulation without an algorithm,no
+31,"D. Algebra, representation theory & number theory","Shadow-first search: fix a mod-2 collision pattern, solve mod 3","choose the leading 2-adic level's collision groups, then complete over F_3",UNTRIED,M,3,streamliner suggested by track D §4,no
+32,"D. Algebra, representation theory & number theory",Galois-cohomology / descent of a scheme over an extension to Q,"if a 22 exists over Q(√d) with conjugate symmetry, descend",UNTRIED,L,1,only relevant after an extension-field hit,no
+33,"E. Combinatorics, designs & coding",Latin-square / design constructions (Laderman's index patterns),build products from combinatorial designs on the 3×3 index set,UNTRIED,H,2,how Laderman reasoned in 1976; systematic enumeration never done,no
+34,"E. Combinatorics, designs & coding",Polyhedral/zonotope view of support vectors,support as a lattice point of a polytope cut by Brent constraints,UNTRIED,L,1,reformulation,no
+35,"E. Combinatorics, designs & coding","Difference sets / finite-geometry (PG(2,2), Fano plane) ansätze",index 3×3 by a projective plane point/line structure,UNTRIED,H,1,speculative but cheap to enumerate,no
+92,"D. Algebra, representation theory & number theory",Exhaustive stabiliser-subgroup ansätze under GL3^3 (non-monomial),"enumerate conjugacy classes of small subgroups, impose invariance",UNTRIED,M,3,census found only monomial stabilisers among published schemes,no
+93,"D. Algebra, representation theory & number theory",Twisted symmetries (invariance up to a nontrivial permutation of products with scalars),σ·scheme = scheme with product relabelling and λ scalings,UNTRIED,M,2,,no
+94,"D. Algebra, representation theory & number theory",Schemes over Q(√2) with Galois-conjugate pairs of products,"search over the quadratic field, descend if conjugation-invariant",UNTRIED,M,2,,no
+95,"D. Algebra, representation theory & number theory",Schemes over Q(ζ_3) / Eisenstein integers,cube roots of unity match the Z3 symmetry,UNTRIED,M,2,,no
+96,"D. Algebra, representation theory & number theory",Trace-form (Waring) decompositions of tr(XYZ) of length 22–23,symmetric algorithms via apolarity; cactus decompositions,UNTRIED,M,2,,no
+97,"D. Algebra, representation theory & number theory",Group-algebra search over all groups of order ≤ 60 (triple product property),Cohn–Umans embeddings exhaustively,UNTRIED,H,2,,no
+98,"D. Algebra, representation theory & number theory",Structured matrices: Toeplitz/circulant/Hankel-indexed products,products built from structured 3×3 patterns,UNTRIED,H,1,,no
+99,"D. Algebra, representation theory & number theory","Modular lifting from F_9, F_25 (extension fields)",shadows over small extension fields instead of prime fields,UNTRIED,M,2,,no
+100,"D. Algebra, representation theory & number theory",Hensel lifting of F_3 pseudo-solutions with free denominators,lift partial solutions and let 2-adic poles appear,UNTRIED,M,2,,no
+101,"D. Algebra, representation theory & number theory",Invariant-theory degree bounds and syzygies of the leading 2-adic level,classify possible leading-level syzygies for rank 22,UNTRIED,M,2,,no
+102,"E. Combinatorics, designs & coding",Exhaustive index-pattern designs for the 27 needed terms (Laderman-style),enumerate how needed terms are grouped into products,UNTRIED,M,2,,no
+103,"E. Combinatorics, designs & coding",Steiner-system / block-design indexing of products,products indexed by blocks of a design on 9 points,UNTRIED,H,1,,no
+104,"E. Combinatorics, designs & coding",Graph-colouring formulation of cancellation structure,conflict graph of spurious terms must be coverable,UNTRIED,M,1,,no
+105,"E. Combinatorics, designs & coding",Sparse-code constraint: factor vectors as low-weight codewords of a ternary code,restrict factors to a code with good cancellation,UNTRIED,M,1,,no
+106,"E. Combinatorics, designs & coding",Integer-partition enumeration of shape multisets with the slot-rank lemma,"list all admissible per-slot nonzero profiles, seed searches",UNTRIED,H,2,,no

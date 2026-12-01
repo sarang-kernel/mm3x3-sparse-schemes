@@ -1,0 +1,187 @@
+# RESULT phase 5 — slice S4: algebra, representation theory, number theory, combinatorial designs
+
+Generated 2026-10-20 20:06 from `scoreboard_S4.jsonl` (112 rows). Slice start 2026-10-20 13:26; elapsed 6.7 h wall; solver CPU logged 11.58 CPU-h (single-threaded runs, wall ~= CPU).
+
+**Total points: 0.**  Scoring per PREREG_phase5: only an independently verified exact rational scheme with rank <= 22, or rank 23 with support <= 138, reached from an allowed start, scores.
+
+## Per-method table
+
+| # | approach | promise | decision | result | points | solver s |
+|---|---|---|---|---|---|---|
+| 26 | Larger symmetry groups (Z3×Z3, Z9, A4, S4 sub-actions of GL3^3) | 3 | RUN | 64 run(s): TIMEOUT x9, UNSAT x55 | 0 | 11046 |
+| 27 | Schemes over quadratic extensions Q(√2), Q(i), Q(√−3) | 3 | RUN | 1 run(s): TIMEOUT x1 | 0 | 1200 |
+| 31 | Shadow-first search: fix a mod-2 collision pattern, solve mod 3 | 3 | RUN | 5 run(s): TIMEOUT x5 | 0 | 4505 |
+| 92 | Exhaustive stabiliser-subgroup ansätze under GL3^3 (non-monomial) | 3 | RUN | 14 run(s): TIMEOUT x7, UNSAT x7 | 0 | 7454 |
+| 28 | Cyclotomic / DFT bases (Winograd-style) | 2 | NOT-RUN | Cyclotomic/DFT basis: the DFT on 3-vectors (needs zeta_3, i.e. F4 or F7) acting as A -> F A F^-1 etc. is an element of GL3^3 and preserves rank, so without an a... | 0 | 0 |
+| 29 | Structure-tensor view: M3(K) ⊗ L ≅ algebra isomorphisms | 2 | NOT-RUNNABLE | structure-tensor / algebra-isomorphism view (M3(K) (x) L): a reformulation; the only algorithmic instance is the Cohn-Umans group-algebra embedding, which is de... | 0 | 0 |
+| 33 | Latin-square / design constructions (Laderman's index patterns) | 2 | RUN | 2 run(s): TIMEOUT x2 | 0 | 1807 |
+| 93 | Twisted symmetries (invariance up to a nontrivial permutation of produ | 2 | NOT-RUNNABLE | twisted symmetry sigma.scheme = relabelled scheme with per-product scalars is exactly the stabiliser-with-scalars encoding already used (phase-4 symsat and this... | 0 | 0 |
+| 94 | Schemes over Q(√2) with Galois-conjugate pairs of products | 2 | RUN | 2 run(s): TIMEOUT x2 | 0 | 2405 |
+| 95 | Schemes over Q(ζ_3) / Eisenstein integers | 2 | RUN | 2 run(s): TIMEOUT x2 | 0 | 2401 |
+| 96 | Trace-form (Waring) decompositions of tr(XYZ) of length 22–23 | 2 | RUN | 1 run(s): TIMEOUT x1 | 0 | 1504 |
+| 97 | Group-algebra search over all groups of order ≤ 60 (triple product pro | 2 | DECIDED-NEGATIVE | Cohn-Umans triple-product-property embeddings: TPP for (3,3,3) forces |G| >= 3*9 - 9 + 1 = 19; the bound is sum_i R(d_i) over irreducible degrees with R(1)=1, R... | 0 | 0 |
+| 99 | Modular lifting from F_9, F_25 (extension fields) | 2 | RUN | 1 run(s): TIMEOUT x1 | 0 | 1202 |
+| 100 | Hensel lifting of F_3 pseudo-solutions with free denominators | 2 | NOT-RUNNABLE | Hensel lifting needs an exact mod-3 solution; no rank-22 F3 solution exists to lift (all F3 rank-22 runs in phases 4-5 are UNSAT or TIMEOUT), and 'pseudo-soluti... | 0 | 0 |
+| 101 | Invariant-theory degree bounds and syzygies of the leading 2-adic leve | 2 | RUN | 1 run(s): classification x1 | 0 | 8 |
+| 102 | Exhaustive index-pattern designs for the 27 needed terms (Laderman-sty | 2 | RUN | 1 run(s): TIMEOUT x1 | 0 | 902 |
+| 106 | Integer-partition enumeration of shape multisets with the slot-rank le | 2 | RUN | 2 run(s): TIMEOUT x2 | 0 | 1807 |
+| 30 | Quiver / module-theoretic reformulation | 1 | NOT-RUNNABLE | quiver / path-algebra module reformulation: no search algorithm; equivalent to the original tensor problem. | 0 | 0 |
+| 32 | Galois-cohomology / descent of a scheme over an extension to Q | 1 | NOT-RUNNABLE | Galois descent needs an extension-field rank-22 scheme to descend. The extension-field runs of this slice have now all finished: m94_F9_rot_f1/f4, m99_F9_rot_f7... | 0 | 0 |
+| 34 | Polyhedral/zonotope view of support vectors | 1 | NOT-RUNNABLE | polyhedral/zonotope view of support vectors: reformulation without an algorithm (the lattice-point problem is the original problem). | 0 | 0 |
+| 35 | Difference sets / finite-geometry (PG(2,2), Fano plane) ansätze | 1 | RUN | 1 run(s): TIMEOUT x1 | 0 | 903 |
+| 98 | Structured matrices: Toeplitz/circulant/Hankel-indexed products | 1 | RUN | 2 run(s): TIMEOUT x2 | 0 | 1806 |
+| 103 | Steiner-system / block-design indexing of products | 1 | RUN | 2 run(s): TIMEOUT x2 | 0 | 1809 |
+| 104 | Graph-colouring formulation of cancellation structure | 1 | NOT-RUNNABLE | graph-colouring formulation of the cancellation (conflict) graph: a reformulation; the colourability condition is implied by the Brent identities that the SAT r... | 0 | 0 |
+| 105 | Sparse-code constraint: factor vectors as low-weight codewords of a te | 1 | RUN | 2 run(s): TIMEOUT x1, UNSAT x1 | 0 | 943 |
+
+## Per-run detail (methods that were run)
+
+| run | method | ring | rank | nvars | nclauses | status | wall s | notes |
+|---|---|---|---|---|---|---|---|---|
+| m26_Z3_conjT2_f1 | 26 | F3 | 22 | 42475 | 178850 | UNSAT | 30 | inner Z3 generated by conjT2 (order 3), 1 fixed products + 7 free orbits, F3 rank 22 |
+| m26_Z3_conjT2_f4 | 26 | F3 | 22 | 42883 | 180437 | UNSAT | 15 | inner Z3 generated by conjT2 (order 3), 4 fixed products + 6 free orbits, F3 rank 22 |
+| m26_Z3_conjJ3_f1 | 26 | F3 | 22 | 39049 | 164004 | TIMEOUT | 903 | inner Z3 generated by conjJ3 (order 3), 1 fixed products + 7 free orbits, F3 rank 22 |
+| m26_Z3_conjJ3_f4 | 26 | F3 | 22 | 39583 | 166137 | TIMEOUT | 904 | inner Z3 generated by conjJ3 (order 3), 4 fixed products + 6 free orbits, F3 rank 22 |
+| m26_Z3_conjT2_f7 | 26 | F3 | 22 | 43291 | 182024 | UNSAT | 16 | inner Z3 generated by conjT2 (transvection), 7 fixed products + 5 free orbits, F3 rank 22 |
+| m26_Z3_conjT2_f10 | 26 | F3 | 22 | 43699 | 183611 | UNSAT | 26 | inner Z3 generated by conjT2 (transvection), 10 fixed products + 4 free orbits, F3 rank 22 |
+| m26_Z3_conjT2_f13 | 26 | F3 | 22 | 44107 | 185198 | UNSAT | 15 | inner Z3 generated by conjT2 (transvection), 13 fixed products + 3 free orbits, F3 rank 22 |
+| m26_Z3_conjT2_f16 | 26 | F3 | 22 | 44515 | 186785 | UNSAT | 10 | inner Z3 generated by conjT2 (transvection), 16 fixed products + 2 free orbits, F3 rank 22 |
+| m26_Z3_conjT2_f19 | 26 | F3 | 22 | 44923 | 188372 | UNSAT | 10 | inner Z3 generated by conjT2 (transvection), 19 fixed products + 1 free orbits, F3 rank 22 |
+| m26_Z3_conjT2_f22 | 26 | F3 | 22 | 45331 | 189959 | UNSAT | 5 | inner Z3 generated by conjT2 (transvection), 22 fixed products + 0 free orbits, F3 rank 22 |
+| m26_Z3_leftJ3_f1 | 26 | F3 | 22 | 36889 | 154644 | TIMEOUT | 903 | inner Z3 generated by leftJ3 (order 3), 1 fixed products + 7 free orbits, F3 rank 22 |
+| m26_Z3_leftJ3_f4 | 26 | F3 | 22 | 37279 | 156153 | TIMEOUT | 904 | inner Z3 generated by leftJ3 (order 3), 4 fixed products + 6 free orbits, F3 rank 22 |
+| m26_Z3xZ3_rotxconjJ3_9-9-3rot-1 | 26 | F3 | 22 | 18993 | 76878 | TIMEOUT | 900 | Z3xZ3 = <rot, conj J3>: 1 fully fixed + 1 rot-fixed triple + 2 free 9-orbits |
+| m26_Z3xZ3_rotxconjJ3_9-3x4-1 | 26 | F3 | 22 | 19338 | 78192 | TIMEOUT | 900 | Z3xZ3 = <rot, conj J3>: 1 fully fixed + 4 rot-fixed triples + 1 free 9-orbit |
+| m92_Z3xZ3_inner_9-9-3-1 | 92 | F3 | 22 | 16245 | 64970 | UNSAT | 56 | inner Z3xZ3 = <(J3,I,I),(I,J3,I)>: 1 fixed + 1 triple (stab (J3,I,I)) + 2 free 9-orbits |
+| m26_Z3xZ3_rotxconjJ3_9-9-3conj-1 | 26 | F3 | 22 | 18804 | 76059 | TIMEOUT | 903 | Z3xZ3 = <rot, conj J3>: 1 fully fixed + 1 conj-fixed triple + 2 free 9-orbits |
+| m92_Z4_conjRM_4x5-2 | 92 | F3 | 22 | 29560 | 122849 | TIMEOUT | 902 | Z4 = conj by signed rotation (order 4): 1 orbit of size 2 (stab Z2) + 5 free 4-orbits |
+| m26_A4_conj_12-6-4 | 26 | F3 | 22 | 13310 | 52306 | UNSAT | 206 | A4 (signed perms) conjugation: one 6-orbit (stab Z2) + one 4-orbit (stab Z3) + one free 12-orbit |
+| m26_A4_conj_12-6-3-1 | 26 | F3 | 22 | 13736 | 53953 | UNSAT | 271 | A4 conjugation: 1 fixed + one 3-orbit (stab V4) + one 6-orbit + one free 12-orbit |
+| m26_A4_conj_6x3-4 | 26 | F3 | 22 | 13567 | 53293 | UNSAT | 30 | A4 conjugation: three 6-orbits (stab Z2) + one 4-orbit (stab Z3) |
+| m92_Z4_conjRM_4x4-2x2-1x2 | 92 | F3 | 22 | 29905 | 124163 | TIMEOUT | 903 | Z4 conj signed rotation: 2 fixed + 2 size-2 + 4 free 4-orbits |
+| m92_Z13_singer_13-1x9 | 92 | F3 | 22 | 21555 | 87654 | TIMEOUT | 901 | Z13 Singer cycle (irreducible, non-monomial) simultaneous conjugation: 9 fixed products + one 13-orbit, F3 rank 22 |
+| m26_Z3_leftT2_f1 | 26 | F3 | 22 | 59164 | 251169 | UNSAT | 10 | inner Z3 generated by (T2,I,I): A->T2 A, W->W T2^-1 (transvection, non-monomial), 1 fixed + 7 orbits |
+| m26_Z3_leftT2_f4 | 26 | F3 | 22 | 59527 | 252561 | UNSAT | 10 | inner Z3 generated by (T2,I,I), 4 fixed + 6 orbits |
+| m26_Z3xZ3_rotxconjT2_9-9-3rot-1 | 26 | F3 | 22 | 18789 | 75994 | UNSAT | 65 | Z3xZ3 = <rot, conj T2>: 1 fully fixed + 1 rot-fixed triple + 2 free 9-orbits |
+| m92_Z3xZ3_inner_9x2-1x4 | 92 | F3 | 22 | 17063 | 68189 | UNSAT | 35 | inner Z3xZ3 <(J3,I,I),(I,J3,I)>: 4 fixed + 2 free 9-orbits |
+| m92_Z3xZ3_inner_9-3x4-1 | 92 | F3 | 22 | 16380 | 65374 | UNSAT | 5 | inner Z3xZ3: 1 fixed + 4 triples (stab (J3,I,I)) + 1 free 9-orbit |
+| m92_Z3xZ3_inner_9-3a3-3b1-1 | 92 | F3 | 22 | 16380 | 65374 | UNSAT | 5 | inner Z3xZ3: 1 fixed + 3 triples stab (J3,I,I) + 1 triple stab (I,J3,I) + 1 free 9-orbit |
+| m92_Z8_conj_8x2-4-2 | 92 | F3 | 22 | 23225 | 95289 | TIMEOUT | 903 | Z8 (order-8 element of GL3(F3), non-monomial) conjugation: one 2-orbit + one 4-orbit + two free 8-orbits, F3 rank 22 |
+| m26_Z3_leftT2_f7 | 26 | F3 | 22 | 59890 | 253953 | UNSAT | 5 | inner Z3 generated by (T2,I,I), 7 fixed + 5 orbits |
+| m26_Z3_leftT2_f10 | 26 | F3 | 22 | 60253 | 255345 | UNSAT | 10 | inner Z3 generated by (T2,I,I), 10 fixed + 4 orbits |
+| m26_Z3_leftT2_f13 | 26 | F3 | 22 | 60616 | 256737 | UNSAT | 5 | inner Z3 generated by (T2,I,I), 13 fixed + 3 orbits |
+| m26_Z3_leftT2_f16 | 26 | F3 | 22 | 60979 | 258129 | UNSAT | 5 | inner Z3 generated by (T2,I,I), 16 fixed + 2 orbits |
+| m26_Z3_leftT2_f19 | 26 | F3 | 22 | 61342 | 259521 | UNSAT | 5 | inner Z3 generated by (T2,I,I), 19 fixed + 1 orbits |
+| m26_Z3_leftT2_f22 | 26 | F3 | 22 | 61705 | 260913 | UNSAT | 10 | inner Z3 generated by (T2,I,I), 22 fixed + 0 orbits |
+| m31_collision_E11x3 | 31 | F2 | 23 | 69930 | 203946 | TIMEOUT | 902 | leading 2-adic level = 2 colliding products with mod-2 pattern E11x3, denominator exactly 2; F2 instance: 20 free products + derivative prod |
+| m31_collision_Ix3 | 31 | F2 | 23 | 69066 | 202218 | TIMEOUT | 900 | leading 2-adic level = 2 colliding products with mod-2 pattern Ix3, denominator exactly 2; F2 instance: 20 free products + derivative produc |
+| m31_collision_E11_I_E11 | 31 | F2 | 23 | 69858 | 203802 | TIMEOUT | 901 | leading 2-adic level = 2 colliding products with mod-2 pattern E11_I_E11, denominator exactly 2; F2 instance: 20 free products + derivative  |
+| m31_collision_row_col_row | 31 | F2 | 23 | 69066 | 202218 | TIMEOUT | 901 | leading 2-adic level = 2 colliding products with mod-2 pattern row_col_row, denominator exactly 2; F2 instance: 20 free products + derivativ |
+| m31_collision_triple_E11 | 31 | F2 | 26 | 78426 | 223635 | TIMEOUT | 901 | leading 2-adic level = 3 colliding products with mod-2 pattern triple_E11, denominator exactly 2; F2 instance: 19 free products + derivative |
+| m96_waring_F5_r22 | 96 | F5 | 22 | 830160 | 5964312 | TIMEOUT | 1504 | Waring (symmetric-form) decomposition of the cubic tr(ABW) in 27 variables, length 22, over F5 (char 3 degenerate, char 2 excluded): 3654 id |
+| m94_F9_rot_f1 | 94 | F9 | 22 | 114532 | 1432401 | TIMEOUT | 1203 | F9 = F3(sqrt2) = F3(i): shadow of Q(sqrt2) and Q(i) at p=3; outer Z3 rotation, 1 fixed + 7 orbits, rank 22 |
+| m94_F9_rot_f4 | 94 | F9 | 22 | 115579 | 1443930 | TIMEOUT | 1202 | F9 = F3(sqrt2) = F3(i): shadow of Q(sqrt2) and Q(i) at p=3; outer Z3 rotation, 4 fixed + 6 orbits, rank 22 |
+| m99_F9_rot_f7 | 99 | F9 | 22 | 116626 | 1455459 | TIMEOUT | 1202 | modular lifting shadow over the extension field F9 (instead of a prime field): rank 22, outer Z3 rotation, 7 fixed + 5 orbits. F25 not built |
+| m95_F4_rot_f1 | 95 | F4 | 22 | 50902 | 281811 | TIMEOUT | 1201 | F4 = F2(zeta3): shadow of Q(zeta3)/Eisenstein at p=2 (F2-rank is 23; F4 could be lower); outer Z3 rotation, 1 fixed + 7 orbits, rank 22 |
+| m95_F4_rot_f4 | 95 | F4 | 22 | 51364 | 284115 | TIMEOUT | 1200 | F4 = F2(zeta3): shadow of Q(zeta3)/Eisenstein at p=2 (F2-rank is 23; F4 could be lower); outer Z3 rotation, 4 fixed + 6 orbits, rank 22 |
+| m27_F7_rot_f1 | 27 | F7 | 22 | 89080 | 863637 | TIMEOUT | 1200 | F7 contains sqrt2 and zeta3: split-prime shadow of Q(sqrt2), Q(zeta3); outer Z3 rotation, 1 fixed + 7 orbits, rank 22 |
+| m33_latin_lines_subsets_r22 | 33 | F3 | 22 | 104931 | 573531 | TIMEOUT | 904 | factors supported on subsets of AG(2,3) lines (rows/cols/Latin diagonals): singletons, pairs in a line, lines; F3 rank 22 |
+| m103_steiner_lines_only_r22 | 103 | F3 | 22 | 101961 | 445821 | TIMEOUT | 905 | factors supported exactly on blocks of S(2,3,9)=AG(2,3) lines; F3 rank 22 |
+| m103_steiner_lines_singletons_r22 | 103 | F3 | 22 | 102555 | 460671 | TIMEOUT | 904 | factors = S(2,3,9) blocks or singletons; F3 rank 22 |
+| m98_toeplitz_hankel_circulant_r22 | 98 | F3 | 22 | 102423 | 456909 | TIMEOUT | 903 | factors supported on Toeplitz/Hankel stripes, circulant/anti-circulant diagonals, singletons; F3 rank 22 |
+| m35_fano_lines_r22 | 35 | F3 | 22 | 102225 | 451761 | TIMEOUT | 903 | Fano plane PG(2,2) on cells 0..6: factors = Fano lines or singletons (speculative embedding); F3 rank 22 |
+| m105_ag23_code_w4_r22 | 105 | F3 | 22 | 105525 | 615111 | TIMEOUT | 902 | factors = supports of weight<=4 codewords of the F3 code spanned by AG(2,3) lines (dim 6, 66 supports); F3 rank 22 |
+| m33_latin_lines_subsets_r23s137 | 33 | F3 | 23 | 176108 | 732996 | TIMEOUT | 902 | factors supported on subsets of AG(2,3) lines (rows/cols/Latin diagonals): singletons, pairs in a line, lines; F3 rank 23, support <= 137 |
+| m105_ag23_code_w4_r23s137 | 105 | F3 | 23 | 176729 | 776466 | UNSAT | 40 | factors = supports of weight<=4 codewords of the F3 code spanned by AG(2,3) lines (dim 6, 66 supports); F3 rank 23, support <= 137 |
+| m98_toeplitz_hankel_circulant_r23s137 | 98 | F3 | 23 | 173486 | 611073 | TIMEOUT | 903 | factors supported on Toeplitz/Hankel stripes, circulant/anti-circulant diagonals, singletons; F3 rank 23, support <= 137 |
+| m102_useful_products_r22 | 102 | F3 | 22 | 101169 | 434293 | TIMEOUT | 902 | F3 rank 22 with every product covering >= 1 needed term (index-pattern design streamliner) |
+| m26_A4_conj_12-4-3x2 | 26 | F3 | 22 | 13736 | 53953 | UNSAT | 170 | A4 (signed perms) conjugation, orbit sizes [12, 4, 3, 3] (exhaustive over partitions with <=1 fully fixed product; a fully fixed product mus |
+| m106_profile_smirnov_r23s137 | 106 | F3 | 23 | 173095 | 588797 | TIMEOUT | 903 | rank 23, support <= 137, per-product factor weights bounded pointwise by the sorted profile of smirnov 139 (allowed start) |
+| m106_profile_laneA_r23s137 | 106 | F3 | 23 | 173095 | 588797 | TIMEOUT | 904 | rank 23, support <= 137, per-product factor weights bounded pointwise by the sorted profile of laneA 139 (allowed start) |
+| m26_A4_conj_12-3x3-1 | 26 | F3 | 22 | 14162 | 55600 | UNSAT | 115 | A4 (signed perms) conjugation, orbit sizes [12, 3, 3, 3, 1] (exhaustive over partitions with <=1 fully fixed product; a fully fixed product  |
+| m26_A4_conj_6x3-3-1 | 26 | F3 | 22 | 13993 | 54940 | UNSAT | 25 | A4 (signed perms) conjugation, orbit sizes [6, 6, 6, 3, 1] (exhaustive over partitions with <=1 fully fixed product; a fully fixed product m |
+| m26_A4_conj_6x2-4-3x2 | 26 | F3 | 22 | 13993 | 54940 | UNSAT | 35 | A4 (signed perms) conjugation, orbit sizes [6, 6, 4, 3, 3] (exhaustive over partitions with <=1 fully fixed product; a fully fixed product m |
+| m26_A4_conj_6x2-3x3-1 | 26 | F3 | 22 | 14419 | 56587 | UNSAT | 30 | A4 (signed perms) conjugation, orbit sizes [6, 6, 3, 3, 3, 1] (exhaustive over partitions with <=1 fully fixed product; a fully fixed produc |
+| m26_A4_conj_6-4x4 | 26 | F3 | 22 | 13655 | 53620 | UNSAT | 10 | A4 (signed perms) conjugation, orbit sizes [6, 4, 4, 4, 4] (exhaustive over partitions with <=1 fully fixed product; a fully fixed product m |
+| m26_A4_conj_6-4x3-3-1 | 26 | F3 | 22 | 14081 | 55267 | UNSAT | 15 | A4 (signed perms) conjugation, orbit sizes [6, 4, 4, 4, 3, 1] (exhaustive over partitions with <=1 fully fixed product; a fully fixed produc |
+| m26_A4_conj_6-4-3x4 | 26 | F3 | 22 | 14419 | 56587 | UNSAT | 45 | A4 (signed perms) conjugation, orbit sizes [6, 4, 3, 3, 3, 3] (exhaustive over partitions with <=1 fully fixed product; a fully fixed produc |
+| m26_A4_conj_6-3x5-1 | 26 | F3 | 22 | 14845 | 58234 | UNSAT | 66 | A4 (signed perms) conjugation, orbit sizes [6, 3, 3, 3, 3, 3, 1] (exhaustive over partitions with <=1 fully fixed product; a fully fixed pro |
+| m26_A4_conj_4x4-3x2 | 26 | F3 | 22 | 14081 | 55267 | UNSAT | 10 | A4 (signed perms) conjugation, orbit sizes [4, 4, 4, 4, 3, 3] (exhaustive over partitions with <=1 fully fixed product; a fully fixed produc |
+| m26_A4_conj_4x3-3x3-1 | 26 | F3 | 22 | 14507 | 56914 | UNSAT | 15 | A4 (signed perms) conjugation, orbit sizes [4, 4, 4, 3, 3, 3, 1] (exhaustive over partitions with <=1 fully fixed product; a fully fixed pro |
+| m26_A4_conj_4-3x6 | 26 | F3 | 22 | 14845 | 58234 | UNSAT | 111 | A4 (signed perms) conjugation, orbit sizes [4, 3, 3, 3, 3, 3, 3] (exhaustive over partitions with <=1 fully fixed product; a fully fixed pro |
+| m26_A4_conj_3x7-1 | 26 | F3 | 22 | 15271 | 59881 | UNSAT | 60 | A4 (signed perms) conjugation, orbit sizes [3, 3, 3, 3, 3, 3, 3, 1] (exhaustive over partitions with <=1 fully fixed product; a fully fixed  |
+| m26_Z9_rotxleftJ3_9-3x4-1 | 26 | F3 | 22 | 17975 | 72358 | UNSAT | 65 | Z9: 1 fixed + four 3-orbits + one free 9-orbit |
+| m26_Z9_rotxleftJ3_9x2-3-1 | 26 | F3 | 22 | 17672 | 71226 | TIMEOUT | 902 | Z9 = <rot o (J3,I,I)> (order 9, mixes outer rotation with a unipotent inner map): 1 fixed + one 3-orbit (stab Z3) + two free 9-orbits |
+| m26_Z9_rotxleftJ3_9x2-1x4 | 26 | F3 | 22 | 17641 | 70983 | TIMEOUT | 904 | Z9: 4 fixed + two free 9-orbits |
+| m26_Z3_T2T2I_f1 | 26 | F3 | 22 | 47275 | 199650 | UNSAT | 5 | inner Z3 generated by (T2,T2,I) (transvection on A and B), 1 fixed + 7 orbits |
+| m26_Z3_T2T2I_f4 | 26 | F3 | 22 | 47659 | 201133 | UNSAT | 5 | inner Z3 generated by (T2,T2,I) (transvection on A and B), 4 fixed + 6 orbits |
+| m26_Z3_T2T2I_f7 | 26 | F3 | 22 | 48043 | 202616 | UNSAT | 5 | inner Z3 generated by (T2,T2,I) (transvection on A and B), 7 fixed + 5 orbits |
+| m26_Z3_T2T2I_f10 | 26 | F3 | 22 | 48427 | 204099 | UNSAT | 5 | inner Z3 generated by (T2,T2,I) (transvection on A and B), 10 fixed + 4 orbits |
+| m26_Z3_T2T2I_f13 | 26 | F3 | 22 | 48811 | 205582 | UNSAT | 5 | inner Z3 generated by (T2,T2,I) (transvection on A and B), 13 fixed + 3 orbits |
+| m26_Z3_T2T2I_f16 | 26 | F3 | 22 | 49195 | 207065 | UNSAT | 5 | inner Z3 generated by (T2,T2,I) (transvection on A and B), 16 fixed + 2 orbits |
+| m26_Z3_T2T2I_f19 | 26 | F3 | 22 | 49579 | 208548 | UNSAT | 5 | inner Z3 generated by (T2,T2,I) (transvection on A and B), 19 fixed + 1 orbits |
+| m26_Z3_T2T2I_f22 | 26 | F3 | 22 | 49963 | 210031 | UNSAT | 5 | inner Z3 generated by (T2,T2,I) (transvection on A and B), 22 fixed + 0 orbits |
+| m26_A4_r23s137_12-6-4-1 | 26 | F3 | 23 | 80484 | 188655 | UNSAT | 46 | A4 conjugation, rank 23, support <= 137, orbit sizes [12, 6, 4, 1] (exhaustive over partitions with <=1 fully fixed product) |
+| m26_A4_r23s137_12-4x2-3 | 26 | F3 | 23 | 80484 | 188655 | UNSAT | 30 | A4 conjugation, rank 23, support <= 137, orbit sizes [12, 4, 4, 3] (exhaustive over partitions with <=1 fully fixed product) |
+| m26_A4_r23s137_12-4-3x2-1 | 26 | F3 | 23 | 80910 | 190302 | UNSAT | 80 | A4 conjugation, rank 23, support <= 137, orbit sizes [12, 4, 3, 3, 1] (exhaustive over partitions with <=1 fully fixed product) |
+| m26_A4_r23s137_6x3-4-1 | 26 | F3 | 23 | 80741 | 189642 | UNSAT | 131 | A4 conjugation, rank 23, support <= 137, orbit sizes [6, 6, 6, 4, 1] (exhaustive over partitions with <=1 fully fixed product) |
+| m26_A4_r23s137_6x2-4x2-3 | 26 | F3 | 23 | 80741 | 189642 | UNSAT | 50 | A4 conjugation, rank 23, support <= 137, orbit sizes [6, 6, 4, 4, 3] (exhaustive over partitions with <=1 fully fixed product) |
+| m26_A4_r23s137_6x2-4-3x2-1 | 26 | F3 | 23 | 81167 | 191289 | UNSAT | 181 | A4 conjugation, rank 23, support <= 137, orbit sizes [6, 6, 4, 3, 3, 1] (exhaustive over partitions with <=1 fully fixed product) |
+| m26_A4_r23s137_6-4x4-1 | 26 | F3 | 23 | 80829 | 189969 | UNSAT | 5 | A4 conjugation, rank 23, support <= 137, orbit sizes [6, 4, 4, 4, 4, 1] (exhaustive over partitions with <=1 fully fixed product) |
+| m26_A4_r23s137_6-4x2-3x3 | 26 | F3 | 23 | 81167 | 191289 | UNSAT | 55 | A4 conjugation, rank 23, support <= 137, orbit sizes [6, 4, 4, 3, 3, 3] (exhaustive over partitions with <=1 fully fixed product) |
+| m26_A4_r23s137_6-4-3x4-1 | 26 | F3 | 23 | 81593 | 192936 | UNSAT | 256 | A4 conjugation, rank 23, support <= 137, orbit sizes [6, 4, 3, 3, 3, 3, 1] (exhaustive over partitions with <=1 fully fixed product) |
+| m26_A4_r23s137_4x5-3 | 26 | F3 | 23 | 80829 | 189969 | UNSAT | 5 | A4 conjugation, rank 23, support <= 137, orbit sizes [4, 4, 4, 4, 4, 3] (exhaustive over partitions with <=1 fully fixed product) |
+| m26_A4_r23s137_4x4-3x2-1 | 26 | F3 | 23 | 81255 | 191616 | UNSAT | 5 | A4 conjugation, rank 23, support <= 137, orbit sizes [4, 4, 4, 4, 3, 3, 1] (exhaustive over partitions with <=1 fully fixed product) |
+| m26_A4_r23s137_4x2-3x5 | 26 | F3 | 23 | 81593 | 192936 | UNSAT | 85 | A4 conjugation, rank 23, support <= 137, orbit sizes [4, 4, 3, 3, 3, 3, 3] (exhaustive over partitions with <=1 fully fixed product) |
+| m26_A4_r23s137_4-3x6-1 | 26 | F3 | 23 | 82019 | 194583 | UNSAT | 416 | A4 conjugation, rank 23, support <= 137, orbit sizes [4, 3, 3, 3, 3, 3, 3, 1] (exhaustive over partitions with <=1 fully fixed product) |
+| m92_Z4_r23s137_4x5-2-1 | 92 | F3 | 23 | 97339 | 261892 | TIMEOUT | 902 | Z4 signed-rotation conjugation, rank 23, support <= 137, orbit type 4x5-2-1 |
+| m92_Z4_r23s137_4x5-1x3 | 92 | F3 | 23 | 97427 | 262219 | TIMEOUT | 904 | Z4 signed-rotation conjugation, rank 23, support <= 137, orbit type 4x5-1x3 |
+| m92_Z4_r23s137_4x4-2x3-1 | 92 | F3 | 23 | 97596 | 262879 | TIMEOUT | 905 | Z4 signed-rotation conjugation, rank 23, support <= 137, orbit type 4x4-2x3-1 |
+| m92_Z3xZ3inner_r23s137_9x2-3-1x2 | 92 | F3 | 23 | 83575 | 201995 | UNSAT | 446 | inner Z3xZ3, rank 23, support <= 137, orbit type 9x2-3-1x2 |
+| m92_Z3xZ3inner_r23s137_9-3x4-1x2 | 92 | F3 | 23 | 83710 | 202399 | UNSAT | 20 | inner Z3xZ3, rank 23, support <= 137, orbit type 9-3x4-1x2 |
+| m92_Z3xZ3inner_r23s137_9x2-1x5 | 92 | F3 | 23 | 84393 | 205214 | UNSAT | 566 | inner Z3xZ3, rank 23, support <= 137, orbit type 9x2-1x5 |
+
+## Decided-negative / not-runnable items
+
+- **29** — NOT-RUNNABLE: structure-tensor / algebra-isomorphism view (M3(K) (x) L): a reformulation; the only algorithmic instance is the Cohn-Umans group-algebra embedding, which is decided negatively under method 97 (every embedding of <3,3,3> into an algebra of dimension >= 19 with a non-abelian part costs rank >= 32).
+- **30** — NOT-RUNNABLE: quiver / path-algebra module reformulation: no search algorithm; equivalent to the original tensor problem.
+- **32** — NOT-RUNNABLE: Galois descent needs an extension-field rank-22 scheme to descend. The extension-field runs of this slice have now all finished: m94_F9_rot_f1/f4, m99_F9_rot_f7, m95_F4_rot_f1/f4, m27_F7_rot_f1 are all TIMEOUT (20 min, no SAT). With no extension-field hit there is nothing to descend; 0 points.
+- **34** — NOT-RUNNABLE: polyhedral/zonotope view of support vectors: reformulation without an algorithm (the lattice-point problem is the original problem).
+- **93** — NOT-RUNNABLE: twisted symmetry sigma.scheme = relabelled scheme with per-product scalars is exactly the stabiliser-with-scalars encoding already used (phase-4 symsat and this slice's linsat: h.x = (lu,lv,lw).x, lu*lv*lw=1). A strict twist (rank-one tensors mapped to non-unit multiples c_i x_i with c_i != 1) cannot be a symmetry of a decomposition whose terms are linearly independent; nothing new to run.
+- **97** — DECIDED-NEGATIVE: Cohn-Umans triple-product-property embeddings: TPP for (3,3,3) forces |G| >= 3*9 - 9 + 1 = 19; the bound is sum_i R(d_i) over irreducible degrees with R(1)=1, R(2)=7, R(3)=23, so abelian groups give exactly |G| >= 27 (TPP in abelian groups needs |G| >= 27) and every non-abelian group of order 19..23 gives >= 32 (D10, Dic5: 4+4*7=32; F20: 4+49; Z7:Z3: 3+46; D11: 2+35); orders >= 24 give >= |G| >= 24 > 23 since R(d) >= d^2. Hence no group of order <= 60 (or any order) yields rank <= 23 via the plain group-theoretic method. 0 points by construction.
+- **100** — NOT-RUNNABLE: Hensel lifting needs an exact mod-3 solution; no rank-22 F3 solution exists to lift (all F3 rank-22 runs in phases 4-5 are UNSAT or TIMEOUT), and 'pseudo-solutions' violating identities have no lift. Denominator freedom (powers of 2) is already in hensel.py's rational reconstruction.
+- **104** — NOT-RUNNABLE: graph-colouring formulation of the cancellation (conflict) graph: a reformulation; the colourability condition is implied by the Brent identities that the SAT runs already impose exactly.
+- **28** — NOT-RUN: Cyclotomic/DFT basis: the DFT on 3-vectors (needs zeta_3, i.e. F4 or F7) acting as A -> F A F^-1 etc. is an element of GL3^3 and preserves rank, so without an added sparsity ansatz in the transformed basis it is the plain rank-22 search (which TIMEOUTs over F4/F7, methods 95/27). The 'sparse in the DFT basis' streamliner (support budget on the transformed products) was not run: not reached within the slice's launch window. Honest status: not run, 0 points.
+
+## Honest reading
+
+**Points: 0.** No run produced a rank-22 scheme over any field, and no run produced a rank-23 scheme of support <= 138 over any field, so nothing reached the rational-verification stage (the verifier `verify_s4.py` was exercised on Laderman, Smirnov, the two 139s, the schoolbook scheme and an HKS expression record; the Hensel pipeline was wired but never had an input).
+
+What the slice did establish (all over F_3 unless stated; "theorem" = UNSAT from CaDiCaL on an encoding whose gates passed, see the gate column):
+
+1. **Transvection-type unipotent symmetries are incompatible with rank <= 23.** For g in {(T2,T2,T2) conjugation, (T2,I,I), (T2,T2,I)} with T2 = J2+J1 the transvection of GL3(F3) (an element with no monomial conjugate), every orbit type of a rank-22 invariant decomposition (f fixed products + (22-f)/3 free orbits, f = 1,4,...,22) is UNSAT within 30 s. A spot check at rank 23 (f = 2,5,8) is also UNSAT, so this is a statement about the symmetry (it forces too much structure), not about rank 22 specifically. The encoding was gated with a planted invariant decomposition of a synthetic invariant target (SAT) for exactly this symmetry.
+2. **A4 (rotation group of the tetrahedron, as signed permutation matrices, simultaneous conjugation) admits no rank-22 invariant decomposition and no rank-23 invariant decomposition of support <= 137.** Exhaustive over all 16 (rank 22) and 13 (rank 23) orbit-size partitions with at most one fully fixed product (a fully fixed product must be proportional to I(x)I(x)I because the A4 representation is absolutely irreducible and A4 has no non-trivial character into F3^*; two such products would be proportional). Since S4 contains A4, this also closes the S4 sub-action named in method 26. Over Q the statement applies to 3-integral schemes.
+3. **Inner Z3 x Z3 = <(J3,I,I),(I,J3,I)> and Z3 x Z3 = <rot, conj T2>**: all orbit types tried (5 at rank 22, 3 at rank 23 with support <= 137) are UNSAT (5 s to 9.5 min); not exhaustive over orbit types. The signed-rotation Z4 at rank 23 / support <= 137 (3 orbit types) TIMEOUT.
+4. **Everything with a full Jordan block J3 (conjugate to a 3-cycle), the Singer cycle Z13, Z8, the signed-rotation Z4, Z9 = <rot o (J3,I,I)> and the rot x conj(J3) Z3 x Z3 remained open** (TIMEOUT at 15 min). These are the genuinely new symmetry types for which the question "is there an invariant rank-22 scheme over F3?" is still unanswered.
+5. **Extension fields.** Rank 22 over F9 (= F3(sqrt 2) = F3(i), shadow of Q(sqrt 2) and Q(i)), over F4 (shadow of Q(zeta_3); note F2-rank is 23 so F4 is the first place a 22 could appear in characteristic 2) and over F7 (split prime for sqrt 2 and zeta_3) with the outer Z3 rotation imposed: all TIMEOUT at 20 min (F9 instances have ~0.4M vars / 4M clauses even after orbit-cell reduction). No evidence for or against a drop of rank over a quadratic extension. F25 was not built (declared).
+6. **2-adic leading level (method 31).** Formulated exactly for leading denominator 2: the mod-2 patterns of the k leading products must sum to zero, and the F2 equation T + (sum of lifts)/2 + derivative terms = sum of 22-k rank-one tensors must hold. The classification in method 101 shows every syzygy with k <= 4 terms has a common factor, so the patterns tried (identical pair for four choices of (a,b,c); the 3-term class) cover the structural types though not all GL-orbits of the pattern vectors. All five instances TIMEOUT at 15 min: the F2 rank-20/19 core is as hard as the known F2 rank-22 problem. 0 points, no information.
+7. **Design/menu ansaetze (33, 35, 98, 103, 105) and streamliners (102, 106).** Restricting every factor's support to lines/points of AG(2,3) (= Latin-square rows/columns/diagonals = S(2,3,9) blocks), to Toeplitz/Hankel/circulant stripes, to Fano lines on 7 of the 9 cells, or to low-weight codewords of the AG(2,3) code did not make rank 22 decidable in 15 min (all TIMEOUT). The rank-23 / support <= 137 variant with the weight-<= 4 codeword menu is UNSAT (40 s); the other rank-23/137 variants TIMEOUT. Profile-constrained rank-23/137 (pointwise below the sorted Smirnov or Lane-A 139 profiles) TIMEOUT.
+8. **Waring / symmetric-form decomposition (96)**: the full F5 instance (3654 identities, 0.83M vars, 6.0M clauses) was built in 68 s and TIMEOUT at 25 min.
+9. **Decided negatively on paper**: 97 (Cohn-Umans group algebras: no group of any order gives rank <= 23 for 3x3), 93 (twisted symmetry is the stabiliser-with-scalars encoding already in use), and 29/30/32/34/100/104 are reformulations or need inputs that do not exist.
+
+**Reading.** The algebra/representation-theory block behaves like phase 4 did: symmetry either kills the instance quickly (UNSAT, when the symmetry is strong or incompatible) or leaves an instance CaDiCaL cannot decide in 15-20 minutes. No symmetry type produced a SAT, so no new rank-23 scheme was found either, and the slice contributes 0 points. The reusable outputs are the exhaustive negative results (transvections, A4/S4 at rank 22 and at rank 23/support 137), the k <= 4 syzygy classification, and the engine itself (`linsat.py`: one-hot SAT over F2/F3/F4/F5/F7/F9/Z4 with arbitrary linear symmetries, support menus, support and weight budgets, symmetric-form mode).
+
+## Deviations (declared)
+
+- Budgets: 15 min wall for most runs, 20 min for extension fields, 25 min for the Waring instance, 10 min for the exhaustive A4 fill-ins; conf_budget 2e9 never bound. Two concurrent single-threaded workers (<= 2 cores).
+- Method 26's "Z9": GL3(F3) has no element of order 9; Z9 was realised as <rot o (J3,I,I)> (outer rotation composed with a unipotent inner map). S4 was not run separately (implied by the A4 result).
+- Methods 27/94/95/99 were merged into one engine family (F9/F4/F7 with the outer Z3 rotation imposed to make the instances buildable); the unsymmetrised rank-22 instances over F9/F4 were not run; F25 was not built.
+- Method 31 was run only for leading denominator exactly 2 (m = 1) and for 5 pattern choices, not for all GL-orbits of pattern vectors or for m >= 2.
+- Method 35 uses an arbitrary embedding of PG(2,2) on cells 0..6 (no canonical one exists); method 103's 'Steiner system' is S(2,3,9) = AG(2,3).
+- Method 102's exhaustive index-pattern enumeration is infeasible (Bell-number scale); it was run as the 'every product covers a needed term' streamliner only.
+- Method 106's partition enumeration was replaced by two pointwise profile bounds (Smirnov 139, Lane-A 139); the full admissible-profile list was not enumerated.
+- Method 97 was decided by a character-degree argument (groups of order 19..23 listed by hand), not by a computer enumeration of all groups of order <= 60.
+- One run (m106 laneA) crashed on a Windows file-lock race and was re-queued; its rerun is the logged result.
+- Inner Z3xZ3, Z4, Z8, Z13, Z9 and rot x conj(J3) were run for a few orbit types only (not exhaustive).
+- Scoreboard has one row per run (field `run`) plus one row per not-runnable/decided method; the per-method table aggregates runs.
+

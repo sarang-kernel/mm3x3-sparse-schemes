@@ -1,0 +1,13 @@
+Traceback (most recent call last):
+  File "C:\Users\saran\Documents\mm3x3-sweeps\phase5\S3_continuous_bounds\methods.py", line 404, in <module>
+    Tn, Sidx = family_tangent(x, R, mask)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\saran\Documents\mm3x3-sweeps\phase5\S3_continuous_bounds\numcore.py", line 134, in family_tangent
+    u, s, vt = np.linalg.svd(null, full_matrices=False); return u[:, s > 1e-6], S
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\saran\<toolhome>\conda\envs\python\Lib\site-packages\numpy\linalg\_linalg.py", line 1841, in svd
+    u, s, vh = gufunc(a, signature=signature)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\saran\<toolhome>\conda\envs\python\Lib\site-packages\numpy\linalg\_linalg.py", line 153, in _raise_linalgerror_svd_nonconvergence
+    raise LinAlgError("SVD did not converge")
+numpy.linalg.LinAlgError: SVD did not converge

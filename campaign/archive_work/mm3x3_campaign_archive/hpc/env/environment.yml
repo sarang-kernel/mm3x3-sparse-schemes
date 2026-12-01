@@ -1,0 +1,13 @@
+name: mm3x3
+channels: [conda-forge]
+dependencies:
+  - python=3.11
+  - numpy
+  - scipy
+  - sympy
+  - psutil
+  - pip
+  - gcc_linux-64   # or use the system gcc/module
+  - pip:
+      - python-sat[pblib,aiger]   # provides cadical153 / glucose4 used by every worker
+      - ortools                   # only for cpsat_dyadic.py (optional)

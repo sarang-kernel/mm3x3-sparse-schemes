@@ -1,0 +1,14 @@
+Traceback (most recent call last):
+  File "C:\Users\saran\Documents\mm3x3-sweeps\phase5\S3_continuous_bounds\methods.py", line 359, in <module>
+    U, V, W = als_step(U, V, W, reg=1e-8)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\saran\Documents\mm3x3-sweeps\phase5\S3_continuous_bounds\numcore.py", line 96, in als_step
+    K = khatri(U, W); V = np.linalg.solve(K @ K.T + reg * np.eye(R), K @ T2.T).T
+        ^^^^^^^^^^^^
+  File "C:\Users\saran\Documents\mm3x3-sweeps\phase5\S3_continuous_bounds\numcore.py", line 94, in khatri
+    def khatri(A, B): return np.einsum('rj,rk->rjk', A, B).reshape(R, 81)
+                             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\saran\<toolhome>\conda\envs\python\Lib\site-packages\numpy\_core\einsumfunc.py", line 1610, in einsum
+    return c_einsum(*operands, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+ValueError: operands could not be broadcast together with remapped shapes [original->remapped]: (9,20)->(9,20,newaxis) (20,9)->(20,newaxis,9) 

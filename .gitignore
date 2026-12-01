@@ -1,0 +1,22 @@
+# Third-party Lean toolchain and its downloaded archives (reproducible from the official Lean 4.35.0 release;
+# file sizes and SHA-256 digests are listed in campaign/UNTRACKED_MANIFEST.tsv)
+campaign/lean/toolchain/
+campaign/lean/_dl/*.zip
+campaign/lean/_dl/*.zst
+# Build outputs (rebuilt by `lake build` or by the compilers)
+**/.lake/
+**/__pycache__/
+*.pyc
+*.olean
+*.ilean
+# Temporary work files of the LRAT driver and of interactive checks
+campaign/lean/mm3x3_lean_verification/cnf/work*/
+campaign/lean/mm3x3_lean_verification/scratch/
+campaign/lean/mm3x3_lean_verification/results/second_kernel/*.ndjson
+# Editor and operating system files
+Thumbs.db
+desktop.ini
+reverification/rebuild_lrat/work/
+reverification/bin/
+reverification/**/STOP
+/scratch/

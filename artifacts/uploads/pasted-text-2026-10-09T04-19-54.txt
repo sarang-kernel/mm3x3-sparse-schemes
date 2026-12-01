@@ -1,0 +1,49 @@
+Reading your two tables together, three patterns stand out. Every objective-driven search falls into one basin, Smirnov's core (P1, P3, S8, P15). The 138 is rigid: banning a single mirror pair kills even 138 (P11), and every rewrite of up to 5 products fails (S6, S7, S15). And nearly every method is local and stays inside the space of valid schemes. The one global exact method, P8, is limited by its 95-part library. So the genuinely different directions are the ones that measure the landscape before searching, step outside valid schemes, go non-local in a structured way, or use algebra and symmetry instead of walks. Here they are, roughly in the order I'd run them.
+
+**0. First, one cheap measurement that reframes everything**
+
+Compute the product distance between Smirnov's 139 and the 138: how many products differ once the two are aligned for scaling and basis. Then run your S15-style 5-product sweep around the 139, mod 3, at budget 138. This is the positive control missing from your record. P2 couldn't do it, because mod 2 can't see the 138.
+
+- If the sweep finds the 138, your certificate method is validated on a real improvement, and you know the typical size of an improving step.
+- If it doesn't, the last known improvement needed 6 or more coordinated changes, so 4–5 product sweeps were structurally too small from the start.
+
+This also ties back to your shortest-distance intuition. In product distance, your certificates already prove that any 137 with no thirds in its coefficients is at least 6 products away from the 138 as written.
+
+**1. Search outside valid schemes**
+
+Flip walks, capped walks and SAT all stay inside valid schemes. When the valid region is fragmented, which the 138's rigidity strongly suggests, the classic remedy is to cross the infeasible region. Make "support ≤ 137" the hard constraint, and minimize the number of violated Brent equations instead. Each move changes one coefficient mod 3, and only about 81 equations need rechecking per move, so it's very fast. Start from the 138 with one nonzero forced off (138 starting points), plus your near-misses from P10. Whenever a state drops below roughly 10 violated equations, hand the products involved to exact SAT for repair. This is min-conflicts local search, or equivalently MaxSAT with the support cap as a hard constraint, and nothing in your record does it. The inner loop is the place where Swift will pay off.
+
+**2. Structured large neighborhoods**
+
+Your exhaustive sweeps cover every subset of up to 5 products. All 6-product subsets would be 100,947 instances, but you don't need all of them. Borrow "relatedness" neighborhoods from operations research: rebuild together the products that interact. Examples include all products feeding one output entry, all products touching one A or B coordinate, a mirror pair plus everything sharing a factor with it, or the products with the highest combined support. That gives a few hundred neighborhoods of 6–12 products instead of millions of random ones. Kruskal pruning still applies up to 12 products, because each factor's k-rank is capped at 9 and the uniqueness condition needs the three to sum to at least 2k + 2. It just triggers less often as the neighborhood grows.
+
+**3. Algebra instead of walks: is the 138 rigid?**
+
+Compute the rank of the Jacobian of the 729 Brent equations at the 138 and at the 139. That rank gives an upper bound on the local dimension of the solution set, and it has been computed before for known 3×3 rank-23 solutions. Subtract the dimensions that come from the symmetry group and per-product rescaling.
+
+- If nothing is left, the 138 is locally rigid. That explains why P9's continuous deformation failed, and you can stop spending on continuous methods there.
+- If freedom remains, every coefficient is a polynomial in a handful of family parameters, and support minimization becomes an exact algebraic question: what is the largest set of coefficients that can vanish simultaneously? That can be answered with Gröbner bases instead of random walks.
+
+The same applies to P17. If its change-of-basis sweep ran over a finite set of matrices, the exact question over all rational bases is a polynomial system in about 24 parameters, which is small enough to attack symbolically.
+
+**4. Use symmetry laws to choose targets**
+
+Your cyclic law (support divisible by 3) is a special case of a general fact. For a symmetry group G that permutes coordinates, support mod |G| is determined entirely by the products that map to themselves. For your mirror symmetry, mirror pairs contribute an even amount. A self-mirror product contributes an odd amount exactly when its W factor has an odd number of nonzero entries on the coordinates the mirror fixes (the diagonal entries of C, if the mirror acts by transposing C). So any mirror-symmetric 137 needs an odd count there. Check that on the 138: if its count is even, every mirror-symmetric 137 must change the self-mirror products, which tells you which products to rebuild. Two practical consequences follow. Cyclic-symmetric searches can never land on 137, so any cap-137 cyclic runs were hopeless and the right cyclic target is 135. And you can add these parity constraints to the symmetric SAT cases, which may close some of P12's 115 open cases quickly.
+
+**5. Quality-diversity instead of a single objective**
+
+When one attractor dominates, pushing harder on the objective just returns to it, which is what your record shows. Quality-diversity algorithms such as MAP-Elites were designed for exactly this kind of deceptive landscape. You keep an archive with one cell per core type, using your classifier from S9 and P15, and store the lowest-support scheme found for each core. Parents are chosen evenly across cells rather than by support, so non-Smirnov cores keep improving instead of being discarded at 144–162. S9 was a single snapshot of this idea; making it continuous is the different part.
+
+**6. Scale up the one global exact method**
+
+P8 proved 138 optimal, but only over a 95-part library. Build the library from every product in the 17,376 published schemes plus their symmetry images, which could be millions of parts, and solve the exact assembly with SAT or integer programming. This is recombination at the level of exact cover, unlike P9's crossover, and it's the only approach here that searches globally across cores.
+
+**7. Evolve the search programs, not just the schemes**
+
+This is the Navier–Stokes and AlphaEvolve move. Have worker groups write and mutate move operators, cap schedules and neighborhood choices. Score each variant by whether it reproduces the 138 (the positive control) and how close it gets to 137. Your verifier and certificate pipeline become the referee. It's the most expensive item, so run it last, once ideas 0–4 have told you which kind of search to evolve.
+
+**A note before you submit**
+
+Your standing table credits the 138 to C. Sharma et al. If that holds, submit it with their attribution, or resolve the provenance first. The certificates and the Kruskal speedup are yours either way.
+
+My suggested order is 0 → 4 → 3 → 1 → 2 → 5 → 6 → 7: two cheap measurements, then the theory that tells you where to search, then the searches themselves. I can write the min-conflicts searcher from idea 1 in Swift with a Python wrapper around your existing verifier if you'd like to start there.

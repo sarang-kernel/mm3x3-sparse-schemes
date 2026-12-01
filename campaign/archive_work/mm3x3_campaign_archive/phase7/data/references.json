@@ -1,0 +1,626 @@
+[
+ {
+  "key": "Strassen1969",
+  "cite": "V. Strassen, *Gaussian elimination is not optimal*, Numer. Math. 13 (1969) 354–356.",
+  "status": "S",
+  "topic": "classical",
+  "used": "REPORT §1 (context)",
+  "note": ""
+ },
+ {
+  "key": "HopcroftKerr1971",
+  "cite": "J. E. Hopcroft, L. R. Kerr, *On minimizing the number of multiplications necessary for matrix multiplication*, SIAM J. Appl. Math. 20 (1971) 30–36.",
+  "status": "S",
+  "topic": "classical",
+  "used": "100_WAYS #82",
+  "note": ""
+ },
+ {
+  "key": "Winograd1971",
+  "cite": "S. Winograd, *On multiplication of 2×2 matrices*, Linear Algebra Appl. 4 (1971) 381–388.",
+  "status": "S",
+  "topic": "classical",
+  "used": "100_WAYS #54",
+  "note": ""
+ },
+ {
+  "key": "Brent1970",
+  "cite": "R. P. Brent, *Algorithms for matrix multiplication*, Tech. Rep. STAN-CS-70-157, Stanford University (1970).",
+  "status": "S",
+  "topic": "classical",
+  "used": "Brent equations (throughout)",
+  "note": ""
+ },
+ {
+  "key": "Laderman1976",
+  "cite": "J. D. Laderman, *A noncommutative algorithm for multiplying 3×3 matrices using 23 multiplications*, Bull. Amer. Math. Soc. 82 (1976) 126–128.",
+  "status": "S",
+  "topic": "upper bound",
+  "used": "REPORT §1, §9",
+  "note": ""
+ },
+ {
+  "key": "Kruskal1977",
+  "cite": "J. B. Kruskal, *Three-way arrays: rank and uniqueness of trilinear decompositions, with application to arithmetic complexity and statistics*, Linear Algebra Appl. 18 (1977) 95–138.",
+  "status": "S",
+  "topic": "uniqueness",
+  "used": "REPORT §9, Kruskal pre-filter",
+  "note": ""
+ },
+ {
+  "key": "Bini1979",
+  "cite": "D. Bini, M. Capovani, F. Romani, G. Lotti, *O(n^2.7799) complexity for n×n approximate matrix multiplication*, Inform. Process. Lett. 8 (1979) 234–235.",
+  "status": "S",
+  "topic": "border rank",
+  "used": "100_WAYS #43, CLUES §1",
+  "note": ""
+ },
+ {
+  "key": "Schoenhage1981",
+  "cite": "A. Schönhage, *Partial and total matrix multiplication*, SIAM J. Comput. 10 (1981) 434–455.",
+  "status": "S",
+  "topic": "border rank",
+  "used": "RESULT_phase7 (Schönhage ⟨3,3,3;21⟩ approximate algorithm file)",
+  "note": ""
+ },
+ {
+  "key": "Blaeser2003",
+  "cite": "M. Bläser, *On the complexity of the multiplication of matrices of small formats*, J. Complexity 19 (2003) 43–60.",
+  "status": "S",
+  "topic": "lower bound",
+  "used": "REPORT §15.5 Z13 theorem, RESULT_phase6 §5e",
+  "note": ""
+ },
+ {
+  "key": "Smirnov2013",
+  "cite": "A. V. Smirnov, *The bilinear complexity and practical algorithms for matrix multiplication*, Comput. Math. Math. Phys. 53 (2013) 1781–1795, doi:10.1134/S0965542513120129.",
+  "status": "W",
+  "topic": "upper bound / support 139 / border rank ≤ 20",
+  "used": "REPORT §1, §9, CLUES, RESULT_phase6",
+  "note": ""
+ },
+ {
+  "key": "CourtoisBardHulme2011",
+  "cite": "Nicolas T. Courtois, Gregory V. Bard, Daniel Hulme, *A New General-Purpose Method to Multiply 3x3 Matrices Using Only 23 Multiplications*, arXiv 1108.2830 (2011-08-14).",
+  "status": "A",
+  "topic": "upper bound",
+  "used": "HKS census, schemes inventory",
+  "note": ""
+ },
+ {
+  "key": "deSilvaLim2008",
+  "cite": "V. de Silva, L.-H. Lim, *Tensor rank and the ill-posedness of the best low-rank approximation problem*, SIAM J. Matrix Anal. Appl. 30 (2008) 1084–1127; arXiv math/0607647.",
+  "status": "A",
+  "topic": "border rank / ill-posedness",
+  "used": "CLUES §1, REPORT §15.1 (was uncited)",
+  "note": ""
+ },
+ {
+  "key": "DurVidalCirac2000",
+  "cite": "W. Dür, G. Vidal, J. I. Cirac, *Three qubits can be entangled in two inequivalent ways*, Phys. Rev. A 62 (2000) 062314; arXiv quant-ph/0005115.",
+  "status": "A",
+  "topic": "W-state rank 3 / border rank 2",
+  "used": "CLUES §1, REPORT §15.1 (was uncited)",
+  "note": ""
+ },
+ {
+  "key": "Landsberg2012",
+  "cite": "J. M. Landsberg, *Tensors: Geometry and Applications*, Graduate Studies in Mathematics 128, American Mathematical Society (2012).",
+  "status": "S",
+  "topic": "border rank, symmetry",
+  "used": "CLUES §1 (was uncited)",
+  "note": ""
+ },
+ {
+  "key": "CohnUmans2003",
+  "cite": "H. Cohn, C. Umans, *A group-theoretic approach to fast matrix multiplication*, Proc. 44th FOCS (2003) 438–449; arXiv math/0307321.",
+  "status": "A",
+  "topic": "group-algebra method",
+  "used": "RESULT_phase5_S4 #97 (was uncited)",
+  "note": ""
+ },
+ {
+  "key": "Wang2026a",
+  "cite": "Chengu Wang, *Automated Lower Bounds for Bilinear Complexity over Finite Fields*, arXiv 2603.07280 (2026-03-07).",
+  "status": "A",
+  "topic": "lower bound ≥ 20 over F₂ (automated substitution method; 496 subspace classes)",
+  "used": "PREREG_phase4, CLUES, COST_MODEL",
+  "note": ""
+ },
+ {
+  "key": "Wang2026b",
+  "cite": "Chengu Wang, *A Lower Bound of 21 for 3×3 Matrix Multiplication over F₂*, arXiv 2609.06725 (2026-09-06).",
+  "status": "A",
+  "topic": "lower bound ≥ 21 over F₂",
+  "used": "RESULT_phase4_trackD, PREREG_phase4 (cited there only as \"Yang (≥ 21)\")",
+  "note": ""
+ },
+ {
+  "key": "Yang2026",
+  "cite": "Shuxing Yang, Rui Zhao, Junyao Wu et al., *A Structural Proof of the Lower Bound 21 for 3×3 Matrix Multiplication over F₂*, arXiv 2609.18722 (2026-09-16).",
+  "status": "A",
+  "topic": "independent structural proof of ≥ 21 over F₂ (Lean)",
+  "used": "RESULT_phase4_trackD, PREREG_phase4 (\"Yang (≥ 21)\")",
+  "note": ""
+ },
+ {
+  "key": "RudichRousseau2026",
+  "cite": "Isaac Rudich, Louis-Martin Rousseau, *Lower Bound of 22 for 3x3 Matrix Multiplication over the Integers*, arXiv 2610.01639 (2026-10-01).",
+  "status": "A",
+  "topic": "lower bound ≥ 22 over the integers (Lean; Zenodo 10.5281/zenodo.23047901)",
+  "used": "REPORT §1.2, §9 (cited as \"Rudich et al.\")",
+  "note": ""
+ },
+ {
+  "key": "Tomar2026",
+  "cite": "Tejasvi Singh Tomar, *The rank of 3x3 matrix multiplication over F2 is 23*, programs and Lean formalisation Zenodo 10.5281/zenodo.23236154 (github.com/tejasvi/rank333-f2, v1.0, Apache-2.0); kernel-only proof Zenodo 10.5281/zenodo.23304899; paper record Zenodo 10.5281/zenodo.23484413; arXiv 2610.11823 (2026-10-08).",
+  "status": "A",
+  "topic": "R_F₂(⟨3,3,3⟩) = 23, hence R_Z = 23",
+  "used": "REPORT §13.1 and throughout (missing from §9)",
+  "note": ""
+ },
+ {
+  "key": "Beuchert2026",
+  "cite": "S. Beuchert, *Independent verification of the Wang F₂-certificate for R(⟨3,3,3⟩) ≥ 20*, Zenodo 10.5281/zenodo.20752782 (2026-06-18).",
+  "status": "Z",
+  "topic": "verification",
+  "used": "RESULT_phase7 (context)",
+  "note": ""
+ },
+ {
+  "key": "DAmbrosio2026",
+  "cite": "I. D'Ambrosio, *The exact F₂-rank of 2×3 by 3×4 matrix multiplication*, Zenodo 10.5281/zenodo.21895176 (2026-08-11).",
+  "status": "Z",
+  "topic": "restriction lemmas used by Tomar",
+  "used": "context",
+  "note": ""
+ },
+ {
+  "key": "Burichenko2014",
+  "cite": "Vladimir P. Burichenko, *On symmetries of the Strassen algorithm*, arXiv 1408.6273 (2014-08-26).",
+  "status": "A",
+  "topic": "symmetry",
+  "used": "100_WAYS #51 (author cited without reference)",
+  "note": ""
+ },
+ {
+  "key": "Burichenko2015",
+  "cite": "V. P. Burichenko, *Symmetries of matrix multiplication algorithms. I*, arXiv 1508.01110 (2015-08-05).",
+  "status": "A",
+  "topic": "symmetry (Aut of Laderman: S₄)",
+  "used": "symmetric sections",
+  "note": ""
+ },
+ {
+  "key": "Burichenko2016",
+  "cite": "V. P. Burichenko, *The isotropy group of the matrix multiplication tensor*, Trudy Inst. Mat. 24 (2016) 106–118; arXiv 2210.16565 (2022-10-29).",
+  "status": "A",
+  "topic": "isotropy group of ⟨n,n,n⟩",
+  "used": "GL3(F3)^3 ⋊ S3 action",
+  "note": ""
+ },
+ {
+  "key": "Burichenko2022a",
+  "cite": "Vladimir P. Burichenko, *Non-existence of a short algorithm for multiplication of 3×3 matrices with group S₄×S₃*, arXiv 2211.03404 (2022-11-07).",
+  "status": "A",
+  "topic": "no length-≤23 algorithm with group S₄×S₃ (part I)",
+  "used": "symmetric exclusions (Track A, phase 6)",
+  "note": ""
+ },
+ {
+  "key": "Burichenko2022b",
+  "cite": "Vladimir P. Burichenko, *Non-existence of a short algorithm for multiplication of 3×3 matrices with group S₄×S₃, II*, Tr. Inst. Mat. 31(1) (2023) 101–111; arXiv 2211.04032 (2022-11-08).",
+  "status": "A",
+  "topic": "part II of the S₄×S₃ result",
+  "used": "symmetric exclusions",
+  "note": ""
+ },
+ {
+  "key": "Burichenko2022c",
+  "cite": "Vladimir Burichenko, *On automorphism group of a possible short algorithm for multiplication of 3×3 matrices*, Math. Notes 119 (2026) 203–213; arXiv 2211.06485 (2022-11-11).",
+  "status": "A",
+  "topic": "Aut of a length-≤22 algorithm embeds in S_l×S₃",
+  "used": "Z13 theorem context, 100_WAYS #51",
+  "note": ""
+ },
+ {
+  "key": "BallardEtAl2019",
+  "cite": "Grey Ballard, Christian Ikenmeyer, J. M. Landsberg, Nick Ryder, *The geometry of rank decompositions of matrix multiplication II: 3×3 matrices*, J. Pure Appl. Algebra 223 (2019); arXiv 1801.00843 (2018-01-02).",
+  "status": "A",
+  "topic": "Z₃-invariant rank-23 decompositions (six cyclic schemes used as starts)",
+  "used": "REPORT §9, RESULT_cyclic",
+  "note": ""
+ },
+ {
+  "key": "ChiantiniEtAl2019",
+  "cite": "Luca Chiantini, Christian Ikenmeyer, J. M. Landsberg, Giorgio Ottaviani, *The geometry of rank decompositions of matrix multiplication I: 2x2 matrices*, arXiv 1610.08364 (2016-10-25).",
+  "status": "A",
+  "topic": "geometry of decompositions, 2×2",
+  "used": "context",
+  "note": ""
+ },
+ {
+  "key": "ChiantiniHauensteinEtAl2018",
+  "cite": "Luca Chiantini, Jonathan D. Hauenstein, Christian Ikenmeyer et al., *Polynomials and the exponent of matrix multiplication*, arXiv 1706.05074 (2017-06-15).",
+  "status": "A",
+  "topic": "Waring/symmetric decompositions of the matmul polynomial",
+  "used": "100_WAYS #56, #61",
+  "note": ""
+ },
+ {
+  "key": "GrochowMoore2016",
+  "cite": "Joshua A. Grochow, Cristopher Moore, *Matrix multiplication algorithms from group orbits*, arXiv 1612.01527 (2016-12-05).",
+  "status": "A",
+  "topic": "algorithms from group orbits",
+  "used": "symmetric sections (was uncited)",
+  "note": ""
+ },
+ {
+  "key": "ConnerHarperLandsberg2019",
+  "cite": "Austin Conner, Alicia Harper, J. M. Landsberg, *New lower bounds for matrix multiplication and the 3x3 determinant*, arXiv 1911.07981 (2019-11-18).",
+  "status": "A",
+  "topic": "border rank of ⟨3,3,3⟩ ≥ 17",
+  "used": "100_WAYS #57 (\"border rank ≥ 17\", was uncited)",
+  "note": ""
+ },
+ {
+  "key": "JasonYang2024",
+  "cite": "Jason Yang, *Ruling Out Low-rank Matrix Multiplication Tensor Decompositions with Symmetries via SAT*, ISSAC 2024; code github.com/coolcomputery/Matrix-Multiplication-Tensor-Decomposition; arXiv 2402.01011 (2024-02-01).",
+  "status": "A",
+  "topic": "symmetric rank ≤ 21 decompositions over F₂ excluded by SAT",
+  "used": "symmetric rank-22 exclusions (was uncited)",
+  "note": ""
+ },
+ {
+  "key": "MoosbauerPoole2025",
+  "cite": "Jakob Moosbauer, Michael Poole, *Flip Graphs with Symmetry and New Matrix Multiplication Schemes*, ISSAC 2025, 233–239, doi:10.1145/3747199.3747566; arXiv 2502.04514 (2025-02-06).",
+  "status": "A",
+  "topic": "flip graphs with symmetry",
+  "used": "RESULT_phase4_trackB",
+  "note": ""
+ },
+ {
+  "key": "HKS2019",
+  "cite": "Marijn J. H. Heule, Manuel Kauers, Martina Seidl, *Local Search for Fast Matrix Multiplication*, SAT 2019; arXiv 1903.11391 (2019-03-27).",
+  "status": "A",
+  "topic": "SAT-based local search for ⟨3,3,3;23⟩",
+  "used": "context",
+  "note": ""
+ },
+ {
+  "key": "HKS2021",
+  "cite": "Marijn J. H. Heule, Manuel Kauers, Martina Seidl, *New ways to multiply 3×3-matrices*, J. Symbolic Comput. 104 (2021) 899–916; collection www.algebra.uni-linz.ac.at/research/matrix-multiplication; arXiv 1905.10192 (2019-05-24).",
+  "status": "A",
+  "topic": "17,376 schemes (census, starts)",
+  "used": "REPORT §6.12, §9",
+  "note": ""
+ },
+ {
+  "key": "KauersMoosbauer2023",
+  "cite": "Manuel Kauers, Jakob Moosbauer, *Flip Graphs for Matrix Multiplication*, ISSAC 2023, 381–388; arXiv 2212.01175 (2022-12-02).",
+  "status": "A",
+  "topic": "flip graphs; F₂ rank-≤23 component census (584 components); Theorem 9 weak connectivity",
+  "used": "REPORT §9 (listed as 2022, no venue), RESULT_phase4_trackB; precedent for our mod-3 census (was not credited)",
+  "note": ""
+ },
+ {
+  "key": "KauersMoosbauer2022",
+  "cite": "M. Kauers, J. Moosbauer, *A normal form for matrix multiplication schemes*, Algebraic Informatics (CAI 2022), LNCS 13706 (2022) 149–160.",
+  "status": "S",
+  "topic": "normal form used for the 333x23 canonical files",
+  "used": "RESULT_phase7 (Kauers collection)",
+  "note": ""
+ },
+ {
+  "key": "Kauers333x23",
+  "cite": "M. Kauers, collection of ⟨3,3,3;23⟩ schemes over F₂, http://www.algebra.uni-linz.ac.at/people/mkauers/333x23.tgz (SHA-256 bfe79080…ca1923; 64,159 files, 62,239 F₂ decompositions).",
+  "status": "W",
+  "topic": "F₂ collection (this phase: orbit-minimum support census)",
+  "used": "RESULT_phase7",
+  "note": ""
+ },
+ {
+  "key": "AraiEtAl2024",
+  "cite": "Y. Arai, Y. Ichikawa, K. Hukushima, *Adaptive flip graph algorithm for matrix multiplication*, ISSAC 2024.",
+  "status": "S",
+  "topic": "plus transitions",
+  "used": "RESULT_phase4_trackB, PREREG_phase4",
+  "note": ""
+ },
+ {
+  "key": "KauersWood2025a",
+  "cite": "Manuel Kauers, Isaac Wood, *Consequences of the Moosbauer-Poole Algorithms*, arXiv 2505.05896 (2025-05-09).",
+  "status": "A",
+  "topic": "consequences of the Moosbauer–Poole algorithms",
+  "used": "context",
+  "note": ""
+ },
+ {
+  "key": "KauersWood2025b",
+  "cite": "Manuel Kauers, Isaac Wood, *Exploring the Meta Flip Graph for Matrix Multiplication*, arXiv 2510.19787 (2025-10-22).",
+  "status": "A",
+  "topic": "meta flip graph",
+  "used": "context",
+  "note": ""
+ },
+ {
+  "key": "Perminov2026a",
+  "cite": "A. I. Perminov, *Fast Matrix Multiplication in Small Formats: Discovering New Schemes with an Open-Source Flip Graph Framework*, code github.com/dronperminov/FastMatrixMultiplication; arXiv 2603.02398 (2026-03-02).",
+  "status": "A",
+  "topic": "open-source flip-graph framework (Z₂, Z₃, ternary)",
+  "used": "RESULT_phase4_trackB, 100_WAYS #111",
+  "note": ""
+ },
+ {
+  "key": "Perminov2026b",
+  "cite": "A. I. Perminov, *Meta Flip Graph meets Serendipitous Product: new Fast Matrix Multiplication results*, arXiv 2606.02480 (2026-06-01).",
+  "status": "A",
+  "topic": "meta flip graph + serendipitous product",
+  "used": "RESULT_phase4_trackB",
+  "note": ""
+ },
+ {
+  "key": "Perminov2025b",
+  "cite": "A. I. Perminov, *Fast Matrix Multiplication via Ternary Meta Flip Graphs*, arXiv 2511.20317 (2025-11-25).",
+  "status": "A",
+  "topic": "ternary meta flip graphs",
+  "used": "context",
+  "note": ""
+ },
+ {
+  "key": "Fawzi2022",
+  "cite": "A. Fawzi et al., *Discovering faster matrix multiplication algorithms with reinforcement learning*, Nature 610 (2022) 47–53.",
+  "status": "W",
+  "topic": "AlphaTensor",
+  "used": "100_WAYS #86 (was uncited)",
+  "note": ""
+ },
+ {
+  "key": "Novikov2025",
+  "cite": "Alexander Novikov, Ngân Vũ, Marvin Eisenberger et al., *AlphaEvolve: A coding worker for scientific and algorithmic discovery*, arXiv 2506.13131 (2025-06-16).",
+  "status": "A",
+  "topic": "AlphaEvolve",
+  "used": "100_WAYS #87, S5 #112 (was uncited)",
+  "note": ""
+ },
+ {
+  "key": "Andreini2026",
+  "cite": "Paolo Andreini, Alessandra Bernardi, Monica Bianchini et al., *Neural Learning of Fast Matrix Multiplication Algorithms: A StrassenNet Approach*, arXiv 2602.21797 (2026-02-25).",
+  "status": "A",
+  "topic": "StrassenNet: rank 23 markedly lower error than ≤ 22 (numerical)",
+  "used": "CLUES §1 (similar numerics, was uncited)",
+  "note": ""
+ },
+ {
+  "key": "BensonBallard2015",
+  "cite": "Austin R. Benson, Grey Ballard, *A Framework for Practical Parallel Fast Matrix Multiplication*, PPoPP 2015; code github.com/arbenson/fast-matmul (BSD-2-Clause); arXiv 1409.2908 (2014-09-09).",
+  "status": "A",
+  "topic": "explicit Smirnov ⟨3,3,3;20⟩ border-rank algorithm and Grey Ballard rank-23 schemes",
+  "used": "RESULT_phase7 (new)",
+  "note": ""
+ },
+ {
+  "key": "SolomonikBlaeser2026",
+  "cite": "Edgar Solomonik, Markus Bläser, *Simultaneous Matrix Multiplication by Tensor Contraction Aggregation*, arXiv 2610.26563 (2026-10-19).",
+  "status": "A",
+  "topic": "uses the Smirnov rank-20 base; points to Benson–Ballard source",
+  "used": "RESULT_phase7 (new)",
+  "note": ""
+ },
+ {
+  "key": "MoranSchwartzYuan2026",
+  "cite": "Yoav Moran, Oded Schwartz, Shuncheng Yuan, *Complex to Rational Fast Matrix Multiplication*, arXiv 2602.13171 (2026-02-13).",
+  "status": "A",
+  "topic": "complex-to-rational equivalence of schemes",
+  "used": "related to the 138 / 2-adic discussion (new)",
+  "note": ""
+ },
+ {
+  "key": "Stapleton2025",
+  "cite": "Joshua Stapleton, *A 60-Addition, Rank-23 Scheme for Exact 3x3 Matrix Multiplication*, arXiv 2508.03857 (2025-08-05).",
+  "status": "A",
+  "topic": "60-addition scheme (support 152)",
+  "used": "REPORT §6.13, §9",
+  "note": ""
+ },
+ {
+  "key": "Martensson2025",
+  "cite": "Erik Mårtensson, Paul Stankovski Wagner, Joshua Stapleton, *A Rank 23 Algorithm for Multiplying 3 x 3 Matrices with an Arithmetic Complexity of 59*, arXiv 2601.05272 (2025-12-18).",
+  "status": "A",
+  "topic": "59-addition scheme (no scheme file in the paper)",
+  "used": "RESULT_addition_papers (cited by ID only)",
+  "note": ""
+ },
+ {
+  "key": "Perminov2025a",
+  "cite": "A. I. Perminov, *A 58-Addition, Rank-23 Scheme for General 3x3 Matrix Multiplication*, arXiv 2512.21980 (2025-12-26).",
+  "status": "A",
+  "topic": "58-addition scheme",
+  "used": "REPORT §6.13, §9",
+  "note": ""
+ },
+ {
+  "key": "Sun2026",
+  "cite": "Yinqi Sun, *An Exact 56-Addition, Rank-23 Scheme for General 3*3 Matrix Multiplication*, arXiv 2604.27645 (2026-04-30).",
+  "status": "A",
+  "topic": "56-addition scheme",
+  "used": "REPORT §6.13, §9",
+  "note": ""
+ },
+ {
+  "key": "Karunaratne2026",
+  "cite": "Samurdhi Karunaratne, Anushka Idamekorala, *55 Additions Suffice for 3x3 Matrix Multiplication at Rank 23*, arXiv 2607.28676 (2026-07-28).",
+  "status": "A",
+  "topic": "55-addition scheme",
+  "used": "REPORT §6.13, §9",
+  "note": ""
+ },
+ {
+  "key": "Nielsen2026",
+  "cite": "Hugo Nielsen, *A 52-Addition, Rank-23 Scheme for Exact 3 x 3 Matrix Multiplication*, arXiv 2609.06588 (2026-09-06).",
+  "status": "A",
+  "topic": "52-addition scheme (Karstadt–Schwartz basis change)",
+  "used": "REPORT §6.13, §9 (author given as \"H. M. Nielsen\"; arXiv lists Hugo Nielsen)",
+  "note": ""
+ },
+ {
+  "key": "KarstadtSchwartz2020",
+  "cite": "E. Karstadt, O. Schwartz, *Matrix multiplication, a little faster*, J. ACM 67 (2020) Art. 1 (SPAA 2017).",
+  "status": "S",
+  "topic": "alternative-basis method",
+  "used": "REPORT §6.13 (was uncited)",
+  "note": ""
+ },
+ {
+  "key": "Sedoglavic",
+  "cite": "A. Sedoglavic, *Yet another catalogue of fast matrix multiplication algorithms*, https://fmm.univ-lille.fr (⟨3×3×3:23⟩ page consulted 2026-10-23).",
+  "status": "W",
+  "topic": "catalogue (exact algorithms)",
+  "used": "RESULT_phase5_S5 #49, this phase",
+  "note": ""
+ },
+ {
+  "key": "WangCode",
+  "cite": "C. Wang, *tensor-rank-lower-bound* (MIT), https://github.com/wcgbg/tensor-rank-lower-bound (matrix module F₂-specific: problems/matrix/f2_matrix*.h).",
+  "status": "G",
+  "topic": "framework for F_q lower bounds",
+  "used": "COST_MODEL addendum (new)",
+  "note": ""
+ },
+ {
+  "key": "PySAT",
+  "cite": "A. Ignatiev, A. Morgado, J. Marques-Silva, *PySAT: a Python toolkit for prototyping with SAT oracles*, SAT 2018, LNCS 10929, 428–437.",
+  "status": "S",
+  "topic": "software (85 scripts)",
+  "used": "code/, phase4–6, hpc/",
+  "note": ""
+ },
+ {
+  "key": "CaDiCaL",
+  "cite": "A. Biere, K. Fazekas, M. Fleury, M. Heisinger, *CaDiCaL, Kissat, Paracooba, Plingeling and Treengeling entering the SAT Competition 2020*, Proc. SAT Competition 2020, 51–53.",
+  "status": "S",
+  "topic": "software (CaDiCaL 1.5.3 via PySAT; kissat in hpc/)",
+  "used": "code/, hpc/",
+  "note": ""
+ },
+ {
+  "key": "Glucose",
+  "cite": "G. Audemard, L. Simon, *Predicting learnt clauses quality in modern SAT solvers*, IJCAI 2009, 399–404.",
+  "status": "S",
+  "topic": "software (Glucose 4 via PySAT)",
+  "used": "code/, hpc/",
+  "note": ""
+ },
+ {
+  "key": "DRATtrim",
+  "cite": "N. Wetzler, M. J. H. Heule, W. A. Hunt Jr., *DRAT-trim: efficient checking and trimming using expressive clausal proofs*, SAT 2014, LNCS 8561, 422–429 (patched copy in hpc/common, MIT-style licence header retained).",
+  "status": "S",
+  "topic": "software (proof checking)",
+  "used": "phase3 track P, hpc/",
+  "note": ""
+ },
+ {
+  "key": "CubeConquer",
+  "cite": "M. J. H. Heule, O. Kullmann, S. Wieringa, A. Biere, *Cube and conquer: guiding CDCL SAT solvers by lookaheads*, HVC 2011, LNCS 7261, 50–65 (march_cu).",
+  "status": "S",
+  "topic": "software / method",
+  "used": "phase3 track P, hpc/J7",
+  "note": ""
+ },
+ {
+  "key": "ORTools",
+  "cite": "L. Perron, F. Didier, *CP-SAT*, Google OR-Tools, https://developers.google.com/optimization.",
+  "status": "S",
+  "topic": "software",
+  "used": "phase5 M1, inherited assemble.py",
+  "note": ""
+ },
+ {
+  "key": "SCIP",
+  "cite": "The SCIP Optimization Suite, https://scipopt.org; PySCIPOpt (S. Maher et al., ICMS 2016).",
+  "status": "S",
+  "topic": "software",
+  "used": "phase5 m59",
+  "note": ""
+ },
+ {
+  "key": "Z3",
+  "cite": "L. de Moura, N. Bjørner, *Z3: an efficient SMT solver*, TACAS 2008, LNCS 4963, 337–340.",
+  "status": "S",
+  "topic": "software",
+  "used": "phase5 m01",
+  "note": ""
+ },
+ {
+  "key": "clingo",
+  "cite": "M. Gebser, R. Kaminski, B. Kaufmann, T. Schaub, *Multi-shot ASP solving with clingo*, Theory Pract. Log. Program. 19 (2019) 27–82.",
+  "status": "S",
+  "topic": "software",
+  "used": "phase5 m58",
+  "note": ""
+ },
+ {
+  "key": "NumPy",
+  "cite": "C. R. Harris et al., *Array programming with NumPy*, Nature 585 (2020) 357–362.",
+  "status": "S",
+  "topic": "software",
+  "used": "throughout",
+  "note": ""
+ },
+ {
+  "key": "SciPy",
+  "cite": "P. Virtanen et al., *SciPy 1.0*, Nature Methods 17 (2020) 261–272.",
+  "status": "S",
+  "topic": "software",
+  "used": "inherited code, phase 2–6",
+  "note": ""
+ },
+ {
+  "key": "SymPy",
+  "cite": "A. Meurer et al., *SymPy: symbolic computing in Python*, PeerJ Comput. Sci. 3 (2017) e103.",
+  "status": "S",
+  "topic": "software",
+  "used": "inherited crosscheck, phase5 m66",
+  "note": ""
+ },
+ {
+  "key": "Matplotlib",
+  "cite": "J. D. Hunter, *Matplotlib: a 2D graphics environment*, Comput. Sci. Eng. 9 (2007) 90–95.",
+  "status": "S",
+  "topic": "software",
+  "used": "figures",
+  "note": ""
+ },
+ {
+  "key": "AppelHaken1977",
+  "cite": "K. Appel, W. Haken, *Every planar map is four colorable*, Illinois J. Math. 21 (1977) 429–490, 491–567.",
+  "status": "S",
+  "topic": "analogy (computer-assisted exhaustive proof)",
+  "used": "IMAGINATION_catalogue",
+  "note": ""
+ },
+ {
+  "key": "Gonthier2008",
+  "cite": "G. Gonthier, *Formal proof — the four-color theorem*, Notices Amer. Math. Soc. 55 (2008) 1382–1393.",
+  "status": "S",
+  "topic": "analogy (formal verification)",
+  "used": "IMAGINATION_catalogue",
+  "note": ""
+ },
+ {
+  "key": "BayerDiaconis1992",
+  "cite": "D. Bayer, P. Diaconis, *Trailing the dovetail shuffle to its lair*, Ann. Appl. Probab. 2 (1992) 294–313.",
+  "status": "S",
+  "topic": "analogy (card shuffling / mixing)",
+  "used": "IMAGINATION_catalogue",
+  "note": ""
+ },
+ {
+  "key": "Reidemeister1927",
+  "cite": "K. Reidemeister, *Elementare Begründung der Knotentheorie*, Abh. Math. Sem. Univ. Hamburg 5 (1927) 24–32.",
+  "status": "S",
+  "topic": "analogy (complete move sets in knot theory)",
+  "used": "IMAGINATION_catalogue, REPORT §15.4",
+  "note": ""
+ }
+]

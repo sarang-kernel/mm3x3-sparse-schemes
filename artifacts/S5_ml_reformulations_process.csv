@@ -1,0 +1,24 @@
+#,field,approach,mechanism,status,feasibility,promise,note,already_run_by_lead
+39,G. Machine learning,Learned flip-move selection (idea 7),policy network trained on walks that reduced support,UNTRIED,M,2,the one untried item of the original programme,no
+40,G. Machine learning,Surrogate model predicting SAT/UNSAT of subsets to order cubes,GNN/boosted trees on subset features,UNTRIED,H,2,would prioritise the 143-h cube passes,no
+41,G. Machine learning,"Generative model over the 17,376 HKS schemes",VAE/diffusion in scheme space; sample and repair by SAT,UNTRIED,M,2,all HKS schemes are ±1 → mod-2-visible → cannot contain a 22 by Tomar; useful only for support,no
+42,G. Machine learning,Latent interpolation between known schemes,walk in a learned latent space between Smirnov and the 138,UNTRIED,M,1,components are disconnected at low support; latent paths pass through invalid schemes,no
+43,G. Machine learning,Bayesian optimisation of solver streamliners,"tune cube variables, walls, symmetry choices",UNTRIED,H,2,"engineering gain, not a new direction",no
+44,G. Machine learning,Program synthesis of index-pattern rules,search for a rule generating products from index arithmetic,UNTRIED,M,1,Laderman-style rediscovery,no
+47,I. Reformulations & external structure,Matrix-pencil / simultaneous-diagonalisation view of slices,9 slices as 9×9 matrices; rank via joint decompositions (Jennrich-type),UNTRIED,M,2,exact for rank ≤ 9 slices only; heuristic beyond,no
+48,I. Reformulations & external structure,"Restriction from larger formats (⟨3,3,4⟩, ⟨3,4,3⟩, ⟨4,4,4⟩ schemes)",project a bigger scheme onto 3×3,UNTRIED,H,1,"best ⟨3,3,4⟩ has rank 29 → no gain; worth a census for support only",no
+49,I. Reformulations & external structure,"Census of coefficient rings in public catalogues (FMM Lille, Perminov)",which 3×3 schemes are non-2-integral besides the 138,UNTRIED,H,2,only non-2-integral schemes can be deformed toward a 22,no
+50,I. Reformulations & external structure,Approximate-algorithm catalogue → exact 22 via error cancellation at special ε,enumerate ε values and border-rank algorithms,UNTRIED,M,2,"same as the ε = 2^{-k} item, extended to all catalogued approximate algorithms",no
+51,"J. Process, people & compute","Contact the field (Smirnov, Kauers, Heule, Tomar, Perminov) for data and compute","obtain border-rank algorithms, flip-graph collections, Lean infrastructure",UNTRIED,H,3,cheapest high-value action remaining,no
+52,"J. Process, people & compute",Cloud or cluster compute for a Tomar-style F_3 enumeration,scale the only method that ever closed a case,UNTRIED,L,4,cost estimate first; likely 10^5–10^6 CPU-h,no
+53,"J. Process, people & compute",Crowd / Polymath-style open problem page,publish the archive and open items for others to attack,UNTRIED,H,2,the archive is already written for this,no
+54,"J. Process, people & compute",Submit the exclusions to the matrix-challenges SAT benchmark community,rank-22 mod-3 symmetric instances as public benchmarks,UNTRIED,H,2,makes the open instances someone else's compute problem,no
+112,G. Machine learning,generator-guided program search (AlphaEvolve-style) over search heuristics,the generator proposes/mutates heuristics scored by support reached,UNTRIED,M,2,,no
+113,G. Machine learning,Imitation learning of the 139→138 step from aligned pairs,learn which 19-product changes work,UNTRIED,L,1,one example only,no
+114,G. Machine learning,Contrastive embedding of schemes to predict flip-component membership,guide walks toward unexplored components,UNTRIED,M,1,,no
+115,G. Machine learning,Active learning over cube ordering for 7-product neighbourhoods,predict UNSAT-fast cubes,UNTRIED,H,2,,no
+118,I. Reformulations & external structure,Census of non-2-integral schemes in public catalogues,find other dyadic schemes to deform,UNTRIED,H,2,,no
+119,I. Reformulations & external structure,Rank-24 and rank-25 low-support schemes as intermediate waypoints,"search support-minimal schemes at higher rank, then reduce",UNTRIED,H,2,plus-transitions do this implicitly,no
+120,I. Reformulations & external structure,"Transposition/cyclic-image canonicalisation to dedupe 17,376 HKS schemes into true classes",reduce redundant starts,UNTRIED,H,1,,no
+121,"J. Process, people & compute",Public rank-22 F_3 benchmark set,release the open symmetric instances,UNTRIED,H,2,,no
+122,"J. Process, people & compute",Cost model for a Tomar-style F_3 enumeration,estimate CPU-hours before anyone pays for them,UNTRIED,H,2,,yes

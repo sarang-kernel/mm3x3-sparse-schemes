@@ -1,0 +1,164 @@
+[
+ {
+  "type": "experiment",
+  "phase": "11",
+  "family": "method_sweep",
+  "status": "negative_incomplete",
+  "title": "Phase 11 strict track: 50 different algorithms from starts outside R's flip component",
+  "summary": "T01-T50 (T01-T10 from Phase 10, T11-T50 new in four slices: exact/combinatorial, continuous, stochastic local search, population/learning). No scheme of support <=138 and none of rank 22; lowest support 139 (19 of 50 methods). Controls failed for 11 methods (T13 T15 T16 T18 T25 T27 T29 T38 T44 T46 T50). Most negatives are timeouts or samples at 25-65% of a core.",
+  "numbers": {
+   "methods": 50,
+   "best_support": 139,
+   "control_failed": 11
+  },
+  "lesson": "On this machine one-core scored runs of 12-20 min reach 139 routinely and nothing lower; a method only counts as evidence when its control passed and its coverage is stated.",
+  "do_not_repeat": true,
+  "retry_only_if": "a method is materially new (not a configuration) or the compute is an order of magnitude larger",
+  "paths": [
+   "campaign/phase11_methods/RESULT_phase11_methods.md",
+   "campaign/phase11_methods/ledger.jsonl",
+   "campaign/phase11_methods/agent_results/"
+  ]
+ },
+ {
+  "type": "experiment",
+  "phase": "11",
+  "family": "method_sweep",
+  "status": "negative_incomplete",
+  "title": "Phase 11 sub-method track: 90 configurations of the 50 strict algorithms",
+  "summary": "90 configurations covering all 50 parents (ids Txx.cN); made the failed controls of T13 T15 T16 T18 T25 T27 T29 T44 T46 T50 pass; nothing below support 139, no rank 22. Coverage partial in most configurations.",
+  "numbers": {
+   "configurations": 90,
+   "parents": 50,
+   "best_support": 139
+  },
+  "paths": [
+   "campaign/phase11_methods/RESULT_phase11_methods.md",
+   "campaign/phase11_methods/fragments/"
+  ]
+ },
+ {
+  "type": "experiment",
+  "phase": "11",
+  "family": "family_S(v)",
+  "status": "success",
+  "title": "Phase 11 R-allowed track: 27 new support-138 classes, 89 in total",
+  "summary": "Ways R07-R17 (Hensel lifting, Gauss-Newton with rational recognition, CP-SAT small integers, rational flip BFS from S(5/2), S(7/2), S(11/2), continuation, multimodular reconstruction, SAT admissibility, interpolation, prescribed j via the conic j^2-j=s^2, certificates) produced 58 verified support-138 schemes, 27 new j values; s138_89_classes.json holds 89 pairwise inequivalent classes, all on R's pattern.",
+  "numbers": {
+   "schemes_138": 58,
+   "new_classes": 27,
+   "total_classes": 89
+  },
+  "paths": [
+   "campaign/phase11_methods/s138_89_classes.json",
+   "campaign/phase11_methods/audit/audit_rows.jsonl",
+   "campaign/phase11_methods/agent_results/rtrack_round1.json",
+   "campaign/phase11_methods/agent_results/rtrack_round2_output.json"
+  ]
+ },
+ {
+  "type": "fact",
+  "phase": "11",
+  "family": "rebuild",
+  "status": "negative_complete",
+  "title": "No support<=137 scheme keeps the supports of 19 of R's 23 products (any field)",
+  "summary": "R14 decided all 4465 representatives of the 8855 four-subsets (order-2 automorphism) by CDCL SAT admissibility at budget 137: 4461 UNSAT, 4 SAT with 21 nonzero products; R17 refuted the 4 by integer certificates (D=+-1) and Groebner {1} over Q; the lead's F2/F3 check agrees. Also k=3: R's own pattern is the only admissible pattern <=138 keeping 20 of R's supports.",
+  "numbers": {
+   "representatives": 4465,
+   "sat": 4,
+   "refuted": 4
+  },
+  "paths": [
+   "campaign/phase11_methods/agent_results/rtrack_round3_output.json",
+   "campaign/phase11_methods/audit/R14_rank21_check_F2_F3.json",
+   "campaign/phase11_methods/audit/R14_rank21_pattern4_check_F2_F3.json"
+  ]
+ },
+ {
+  "type": "fact",
+  "phase": "11",
+  "family": "rank22",
+  "status": "negative_complete",
+  "title": "The 8 admissible rank-22 patterns from 139-class and BILR rebuilds are infeasible over every field",
+  "summary": "T09.c1/c2 found 8 admissible rank-22 patterns (supports 143,143,143,144,144,144,183,183); T09.c4 refuted all by F2 parity, CP-SAT F3/F5, Groebner {1} over Q with saturated lattice and integer certificates; lead's independent F2/F3 check agrees.",
+  "numbers": {
+   "patterns": 8
+  },
+  "paths": [
+   "campaign/phase11_methods/track3a/rank22_candidates/",
+   "campaign/phase11_methods/audit/rank22_check_F2_F3.json",
+   "campaign/phase11_methods/agent_results/configs_T01_T10_round2_output.json"
+  ]
+ },
+ {
+  "type": "fact",
+  "phase": "11",
+  "family": "pattern_dpll",
+  "status": "negative_complete",
+  "title": "No support<=138 scheme with entries in Z_(2) inside any collection, start or slice-4 139 support",
+  "summary": "T47.c1: parity DPLL over sub-patterns decided all 17,451 universes (13 starts, 62 slice-4 139s, 17,376 collection supports) at budget 138; schemes with even denominators (1/2) are not covered.",
+  "numbers": {
+   "universes": 17451
+  },
+  "paths": [
+   "campaign/phase11_methods/agent_results/configs_T41_T50_round1_output.json"
+  ]
+ },
+ {
+  "type": "fact",
+  "phase": "11",
+  "family": "classification",
+  "status": "info",
+  "title": "All 198 Phase 11 support-139 schemes lie on the known 139 pattern; length-2 trace fingerprint does not separate the four 139 classes",
+  "summary": "The four known 139 classes (Smirnov, Lane A, C235e, ClassD) share one pattern key and one trace fingerprint; all 198 saved 139s match both, so none is shown to be new. Separating them needs the pairwise GL test (~5 min per pair), not run. On R's pattern the fingerprint separates all 62 known classes.",
+  "numbers": {
+   "schemes_139": 198
+  },
+  "paths": [
+   "campaign/phase11_methods/audit/audit139_rows.jsonl",
+   "campaign/phase11_methods/audit/known139_fingerprints.json",
+   "campaign/phase11_methods/audit/known62_fingerprints.json"
+  ]
+ },
+ {
+  "type": "failure",
+  "phase": "11",
+  "family": "controls",
+  "status": "instrument_too_weak",
+  "title": "Perturbation controls for flip-based searches are weak",
+  "summary": "Recovering a 139 class after 30-200 random flips is passed by a plain greedy baseline in seconds; a stronger control (reach 139 from collection schemes of support 150-160, timed against Metropolis) failed for 4 configurations in T41-T50 (T42.c1, T43.c1, T49.c1, T49.c2) and could not be established in T31-T40.",
+  "lesson": "Use a timed yardstick control (plain Metropolis) and collection starts, not perturbed 139s.",
+  "paths": [
+   "campaign/phase11_methods/agent_results/slice3_round1.json",
+   "campaign/phase11_methods/agent_results/configs_T41_T50_round1_output.json",
+   "campaign/phase11_methods/agent_results/configs_T31_T40_round1_output.json"
+  ]
+ },
+ {
+  "type": "env",
+  "phase": "11",
+  "family": "platform",
+  "status": "info",
+  "title": "Worker environment lessons (Phase 11)",
+  "summary": "Sandboxed kernels of workers could not open the Documents grant for the first 3-3.5 h (they worked on mirrors); edit_file writes reach python subprocesses with a delay of seconds (poll before running); PowerShell copies add a UTF-8 BOM (ledger.py merge now reads utf-8-sig); host.query truncates long cell values (page payloads with substr in 1000-char steps); a transient API outage stopped two workers, resumed by message.",
+  "paths": [
+   "campaign/phase11_methods/ledger.py",
+   "campaign/phase11_methods/agent_results/"
+  ]
+ },
+ {
+  "type": "open_question",
+  "phase": "11",
+  "family": "lrat",
+  "status": "undecided_timeout",
+  "title": "LRAT m5mod5 queue rate on one contended core",
+  "summary": "m5mod5 certification continued with one worker: 178 result lines of 3066 at 23:42 on 4 Nov; at the observed rate the queue needs many days.",
+  "numbers": {
+   "lines": 178,
+   "total": 3066
+  },
+  "paths": [
+   "reverification/rebuild_lrat/results/m5mod5.jsonl"
+  ]
+ }
+]

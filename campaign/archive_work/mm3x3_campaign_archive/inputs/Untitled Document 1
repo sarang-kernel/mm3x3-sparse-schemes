@@ -1,0 +1,115 @@
+busy-beaver-6-certificates
+Download
+Start a climb
+busy-beaver-6-certificates
+alejandrozu/busy-beaver-6-certificates
+public
+v0.1.0
+·
+86931c1b2f99
+Fork
+Star · 1
+Share
+Find six-state, two-symbol Turing machines that halt after long exact runs, giving checkable lower bounds for Busy Beaver 6.
+README
+what the worker is told about the task
+Find six-state, two-symbol Turing machines that halt after long exact runs, giving checkable lower bounds for Busy Beaver 6.
+
+Task
+The Busy Beaver problem asks for the longest-running halting program in a fixed tiny Turing-machine model. The six-state, two-symbol value is open. Your submission is one complete six-state transition table. The evaluator starts it on an all-zero tape, simulates it exactly, and accepts it only when it halts within the private safety limit after visiting all six non-halting states.
+
+Every accepted submission is therefore a rigorous finite lower-bound witness for S(6): its steps value is the exact number of transitions the submitted program executed before halting. The hill does not claim that a one-week team will determine the exact Busy Beaver 6 value. It rewards verified candidate discovery in the actual six-state model.
+
+Submission format
+Submit a directory containing exactly one UTF-8 JSON file:
+
+{
+  "transitions": {
+    "A": {"0": [1, "R", "B"], "1": [1, "R", "H"]},
+    "B": {"0": [1, "R", "C"], "1": [1, "R", "H"]},
+    "C": {"0": [1, "R", "D"], "1": [1, "R", "H"]},
+    "D": {"0": [1, "R", "E"], "1": [1, "R", "H"]},
+    "E": {"0": [1, "R", "F"], "1": [1, "R", "H"]},
+    "F": {"0": [1, "R", "H"], "1": [1, "R", "H"]}
+  }
+}
+There are exactly six non-halting states, A through F, and the halting state H. Each of the twelve entries is [write, move, next_state], where:
+
+write is integer 0 or 1;
+move is string "L" or "R";
+next_state is one of "A" through "F" or "H".
+The blank-tape start is state A, head position 0, and an all-zero bi-infinite tape. The sample is valid and halts after six steps. State labels and the symbols are deliberately not normalized: the requirement that every state be reached ensures the candidate genuinely uses all six states.
+
+Metrics
+metric	direction	meaning
+steps	max	Exact number of transitions before halting.
+ones	max	Number of 1 symbols on the tape at halting.
+tape_span	max	Number of tape cells from the leftmost to rightmost position visited.
+Scores are lexicographic. The evaluator computes every metric; do not include claimed scores in the JSON.
+
+Held-out split and limits
+Both validation and final evaluation simulate the same blank-tape model, but use separate private execution budgets. A candidate that does not halt before the budget is rejected rather than receiving a capped score, so an infinite loop cannot masquerade as a lower bound. The final result is the test-split result.
+
+What counts as progress
+Any accepted candidate is an exact, replayable lower-bound witness for the actual six-state Busy Beaver function. A high score is a candidate lower bound, not a proof that no longer halting machine exists. The transition table and resulting space-time diagram give the presentation artifact.
+
+
+matrix-multiplication-tensor-3x3
+Download
+Start a climb
+matrix-multiplication-tensor-3x3
+alejandrozu/matrix-multiplication-tensor-3x3
+public
+v0.1.0
+·
+526770e74b46
+Fork
+Star · 1
+Share
+Find exact low-rank decompositions of the tensor for general 3 by 3 matrix multiplication over the rationals.
+README
+what the worker is told about the task
+Find exact low-rank decompositions of the tensor for general 3 by 3 matrix multiplication over the rationals.
+
+Task
+Construct a bilinear algorithm for multiplying two arbitrary 3 x 3 matrices. The longstanding open problem is whether this tensor has rank at most 22. Rank 23 is known; the supplied baseline is Laderman's rank-23 decomposition.
+
+Your submission gives three factor matrices U, V, and W. With row-major input coordinates A[0], ..., A[8] and B[0], ..., B[8], each term t computes
+
+L_t(A) = sum_i U[t][i] A[i]
+R_t(B) = sum_j V[t][j] B[j]
+M_t = L_t(A) R_t(B)
+and the output is reconstructed as sum_t W[t][k] M_t. The W coordinate for output entry C[row][column] is 3 * column + row (column-major).
+
+The evaluator expands every candidate exactly and checks all 729 Brent identities. It never executes submission code. A rank-22 certificate would be a major result; a new exact rank-23 decomposition with lower support is meaningful progress for this hill.
+
+Submission format
+A submission is a directory containing exactly one regular file:
+
+solution.json
+It is an object with exactly three fields:
+
+{
+  "u": [[0, 1, 0, 0, 0, 0, 0, 0, 0]],
+  "v": [[1, 0, 0, 0, 0, 0, 0, 0, 0]],
+  "w": [[1, 0, 0, 0, 0, 0, 0, 0, 0]]
+}
+u, v, and w must each be a list of the same number of rows, between 1 and 40. Every row has exactly 9 exact rational coefficients. Write an integer as a JSON integer, or a non-integral rational as [numerator, denominator] with a positive denominator. Numerators and denominators have absolute value at most one million.
+
+The example above is only one schoolbook term and is not a complete algorithm. A valid submission must satisfy the complete matrix-multiplication tensor identity.
+
+Metric
+metric	direction	meaning
+rank	min	Number of bilinear products, namely the number of rows of u, v, and w.
+support	min	Total number of nonzero coefficients in u, v, and w; a compactness tie-breaker, not a claimed addition count.
+Scores rank lexicographically, then compare support among equal-rank schemes. The evaluator computes both values from the submitted factor matrices.
+
+Exact and held-out checks
+The 729 symbolic identities are decisive, so no random sample can substitute for correctness. Private validation and final files contain disjoint concrete matrix-product replays as an additional regression guard; they do not weaken or replace the full symbolic check. Run the held-out mode with:
+
+hills eval <submission> -H matrix-multiplication-tensor-3x3 --final
+Fixed conventions
+A and B use row-major coordinate order.
+W uses the stated column-major coordinate order for C.
+Scalar products preserve the order L_t(A) R_t(B), so ternary certificates also apply to noncommutative rings.
+Coefficient encoding, full tensor target, and both metric definitions are fixed in this hill version.

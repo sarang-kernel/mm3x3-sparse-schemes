@@ -1,0 +1,8 @@
+# PREREG — irreducible / non-monomial symmetry ansätze at rank 22 over F_3, re-run at a 4 h wall (phase 6, 21 Oct 2026)
+
+Motivation: the user's "Standard Model" prompt — colour-like irreducible group actions.  Slice S4 (phase 5) encoded rank-22 schemes over F_3 invariant under non-monomial subgroups of GL3(F3)^3 (simultaneous conjugation by a full Jordan block J3, left-only J3, Z3×Z3 = rotation × conj(J3), the signed-rotation Z4, the Singer cycle Z13 (irreducible on F_3^3), and Z8), with the orbit structures listed below; all 11 instances TIMED OUT at 15 min and are the only representation-theoretic ansätze not yet decided.
+Instances (unchanged `job.json` from S4 except `wall`): m26_Z3_conjJ3_f1, m26_Z3_conjJ3_f4, m26_Z3_leftJ3_f1, m26_Z3_leftJ3_f4, m26_Z3xZ3_rotxconjJ3_9-9-3rot-1, m26_Z3xZ3_rotxconjJ3_9-3x4-1, m26_Z3xZ3_rotxconjJ3_9-9-3conj-1, m92_Z4_conjRM_4x5-2, m92_Z4_conjRM_4x4-2x2-1x2, m92_Z13_singer_13-1x9, m92_Z8_conj_8x2-4-2.
+Encoder/solver: S4's `linsat.py` one-hot encoding over F_3 with solver-chosen stabiliser scalars, loss-free symmetry breaking, via `linworker.py` (unchanged); gates were passed in S4 (planted cyclic BILR, planted Laderman under conjugation, GL3-conjugated schoolbook under non-monomial Z3/Z2).
+Budget: wall 14400 s per instance, 4 concurrent workers (`queue_driver.py 4`), ≈11–15 h wall, ≤ 44 CPU-h.
+Outcomes: UNSAT = theorem (no rank-22 scheme over F_3 with that symmetry and orbit structure); SAT = a rank-22 scheme over F_3 (would be verified independently, then Hensel-lifted toward Z[1/2]); TIMEOUT = open, never read as UNSAT.
+Scoring (PREREG_phase5 rule): only a verified rank-22 scores; UNSATs score 0 and are recorded as exclusions.

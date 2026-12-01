@@ -1,0 +1,22 @@
+[
+ {
+  "type": "fact",
+  "phase": "reverification",
+  "family": "proof_certificate",
+  "status": "negative_complete",
+  "title": "LRAT certification of the three rebuild sweeps of the 138 is complete: 10,597 of 10,597 certified",
+  "summary": "m5mod3 3066/3066, m4mod5 4465/4465, m5mod5 3066/3066 instances certified (CaDiCaL UNSAT, binary LRAT proof accepted by the Lean standard library's verified checker via mm3x3verify), no failure. Finished 13 Nov 2026 10:55 local; 414.3 h of instance time, 304.3 GB of proofs checked and deleted (largest 1283 MB, longest instance 6528 s). Supersedes the Phase 11 open item on the m5mod5 queue rate. Mod-3 and mod-5 solve times of the same subsets correlate at 0.95 (log scale), which predicts m5mod5 cost well.",
+  "numbers": {
+   "instances": 10597,
+   "certified": 10597,
+   "cpu_h": 414.3,
+   "proof_gb": 304.3
+  },
+  "lesson": "The detached queue dies with the daemon; resumable results files plus a monitor that relaunches the queue kept the run going; mod-3 timings forecast the mod-5 tail.",
+  "paths": [
+   "reverification/rebuild_lrat/results/final_summary.json",
+   "reverification/rebuild_lrat/results/m5mod5.jsonl",
+   "reverification/rebuild_lrat/monitor_11nov.jsonl"
+  ]
+ }
+]

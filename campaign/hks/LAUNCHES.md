@@ -1,0 +1,4 @@
+- census pass 1: 2026-10-11 10:39 local (on partial download)
+- census pass 2: 2026-10-11 11:09 local
+- census pass 3: 2026-10-11 12:09 local
+- census pass 4 (final): 2026-10-11 14:00 local
