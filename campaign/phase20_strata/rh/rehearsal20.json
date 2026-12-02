@@ -1,0 +1,110 @@
+{
+ "exits": {
+  "E20_RH_TC": 0,
+  "E20_RH": 0
+ },
+ "checks": {
+  "E20_RH_TC_code_sha256": true,
+  "E20_RH_TC_all_sets_have_rows": true,
+  "E20_RH_code_sha256": true,
+  "E20_RH_all_sets_have_rows": true,
+  "tc_solved_R_138": true,
+  "no_support_137": true,
+  "longest_E17_T_closure_status": true,
+  "cpu_within_120_h": true,
+  "memory_sampled": true
+ },
+ "rows": {
+  "3,10,18,20,21,22": {
+   "qdir": "E20_RH_TC",
+   "status": "SOLVED",
+   "reason": "SOLVED",
+   "cpu_s": 33757.01,
+   "cegar_s": 5241.85,
+   "after_cegar_s": 28549.340000000004,
+   "classes": [
+    "second_solver"
+   ],
+   "patterns": 2,
+   "kinds": [
+    [
+     "R",
+     138,
+     true
+    ]
+   ]
+  },
+  "3,5,8,20,21,22": {
+   "qdir": "E20_RH",
+   "status": "ALL_REFUTED",
+   "reason": "ALL_REFUTED",
+   "cpu_s": 38952.17,
+   "cegar_s": 4262.49,
+   "after_cegar_s": 34728.6,
+   "classes": [
+    "second_solver"
+   ],
+   "patterns": 7,
+   "kinds": []
+  },
+  "3,8,9,18,19,20": {
+   "qdir": "E20_RH",
+   "status": "UNDECIDED",
+   "reason": "second_solver_timeout",
+   "cpu_s": 48819.76,
+   "cegar_s": null,
+   "after_cegar_s": null,
+   "classes": [],
+   "patterns": null,
+   "kinds": []
+  },
+  "3,8,10,20,21,22": {
+   "qdir": "E20_RH",
+   "status": "ALL_REFUTED",
+   "reason": "ALL_REFUTED",
+   "cpu_s": 28297.8,
+   "cegar_s": 3985.3,
+   "after_cegar_s": 24336.36,
+   "classes": [
+    "second_solver"
+   ],
+   "patterns": 1,
+   "kinds": []
+  },
+  "3,8,11,13,20,22": {
+   "qdir": "E20_RH",
+   "status": "ALL_REFUTED",
+   "reason": "ALL_REFUTED",
+   "cpu_s": 19585.7,
+   "cegar_s": 3458.75,
+   "after_cegar_s": 16139.61,
+   "classes": [
+    "second_solver"
+   ],
+   "patterns": 8,
+   "kinds": []
+  },
+  "3,8,16,17,21,22": {
+   "qdir": "E20_RH",
+   "status": "ALL_REFUTED",
+   "reason": "ALL_REFUTED",
+   "cpu_s": 13379.05,
+   "cegar_s": 2708.02,
+   "after_cegar_s": 10677.609999999999,
+   "classes": [
+    "second_solver"
+   ],
+   "patterns": 8,
+   "kinds": []
+  }
+ },
+ "longest_E17_T_closure": {
+  "freed": "3,8,11,13,20,22",
+  "phase17": "ALL_REFUTED",
+  "rehearsal": "ALL_REFUTED"
+ },
+ "cpu_h": 50.78,
+ "peak_worker_tree_rss_gib": 0.58,
+ "w20": 64,
+ "ok": true
+}

@@ -1,0 +1,19 @@
+summarize20.py sha256 3b3010d02ef95aab5396e86a55ed6c54f677f1b96d83a40647f89d8395447f4d
+DIGEST summarize20.py 3b3010d02ef95aab5396e86a55ed6c54f677f1b96d83a40647f89d8395447f4d
+DIGEST make_sets20.py 28ed677fca3b2ea41e0d765284c07317a773a3fb433ce18857fccb687a84c104
+DIGEST t20_synth.py 8e370e4e51ec2f18f3af33cc942859d3a1f7855c70b376ab974222aab6e9f41e
+DIGEST ../phase17_closure/summarize17.py 9feba67b1a0a8b51fe585ae00b019ded9861f9aaf1be146ea0b1ff7496db71a3
+DIGEST ../phase16_r6/summarize16.py 8a55d30d133402c1587a7c90ec613a8042ae0f8845331cba211cf7433ee2f91f
+DIGEST ../phase13_patterns/summarize13.py b147a8628f437b7c6e801315d18b94375eff10719c7ef1f22cc550fec0a8d514
+DIGEST ../phase14_cores/summarize14.py 53fed575f96b2e10ac33100b69e9f3c39a6431d7a2720658f66da882fbc07c27
+PASS manifest20: block sizes
+PASS manifest20: roles
+PASS manifest20: known-hard sets per stratum 37 to 42 are 10, 11, 22, 28, 30, 5
+PASS manifest20: budgets (TC 138, CAL 137, S37 137, S38 137)
+PASS blocks: H sets in E20_CAL only; S37 and S38 disjoint and of their stratum
+PASS blocks: S37 and S38 hold representatives without a credited Q3 row
+PASS regress: equal to the Phase 17 report of ledger 627 with no Phase 20 row
+PASS class rule on E17_T's 86 closures: 83 second-solver (1 of them also cegar), 3 in neither (2,353, 3,461, 3,595 s after cegar)
+PASS class rule on V1's 4 decided rows: 4 second-solver, 2 also cegar (cegar_s 9,878 and 6,647 s); neither class checked without G20
+PASS class rule on Phase 17's 120 closures (recounted from raw shard fields): 115 second-solver, 1 both, 4 neither
+T20_REAL_OK

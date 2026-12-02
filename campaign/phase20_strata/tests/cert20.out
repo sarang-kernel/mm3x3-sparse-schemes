@@ -1,0 +1,21 @@
+DIGEST cert20.py 9a7f1b97e378032dfc1935680f89d9bcffe849f25f72b1b5ec6d3ca3f3ddaeeb
+DIGEST t20_cert.py 46ca3c7d0fe4cab9d965eec3271121efb6e4827c613b1c5bf1f4b30ad4dec080
+PASS evaluate: everything certified is a pass
+PASS evaluate: 5 of V1 certified, the first 3 controls and the SAT controls, the rest not run is a pass
+PASS evaluate: a control SAT fails
+PASS evaluate: a SAT control UNSAT fails
+PASS evaluate: a rejected proof fails (also on a V1 set)
+PASS evaluate: 3 V1 time-outs are inconclusive, not fail
+PASS evaluate: 3 V1 sets SAT leave fewer than 5 that can pass: fail, with alerts
+PASS evaluate: the third control not completed is inconclusive
+PASS evaluate: a checker failure on a control is inconclusive (not a pass, not a fail)
+PASS evaluate: precedence, a fail among otherwise passing results fails
+PASS evaluate: a construction error makes otherwise passing results inconclusive
+PASS evaluate: a construction error with a fail is a fail
+PASS checker output: 'c VERIFIED' verified, 'c NOT VERIFIED' rejected, other neither
+PASS cap path: run exits 0, ENDED and pilot20.json written, outcome inconclusive
+PASS cap path: the started sets (at most 4) read 'inconclusive: the pilot's CPU cap', none started after the cap
+PASS cap path: no step process left, no proof file left
+PASS cap path: the killed steps' CPU is recorded and cpu.json is final
+run stdout tail: fied": false, "bad_rejected": true, "sat_rc": 10, "ok": true} | {"outcome": "inconclusive", "fail": [], "alerts": [], "construction_error": false, "v1_certified": 0, "v1_cannot_pass": 0, "v1_not_run": 7, "controls_run": 3, "controls_certified": 0, "first3_certified": false, "sat_controls_sat": false} | 
+CERT20_OK

@@ -1,0 +1,6 @@
+check_cores20 files: OK
+check_cores20: OK (d173a4bfecc0c979b0daa14d4ba88688a29287302f386388e70fc6c1c9106ea6)
+{"files": {"E20_TC": 9, "E20_CAL": 125, "E20_S37": 5255, "E20_S38": 4612, "E20_RH": 5, "E20_RH_TC": 1}, "known_hard": {"37": 10, "38": 11, "39": 22, "40": 28, "41": 30, "42": 5}, "categories": {"37": {"representatives": 7962, "decided": 2697, "no_deciding_row": 5265}, "38": {"representatives": 6475, "decided": 1852, "no_deciding_row": 4623}, "39": {"representatives": 4104, "decided": 1200, "no_deciding_row": 2904}, "40": {"representatives": 2094, "decided": 572, "no_deciding_row": 1522}, "41": {"representatives": 756, "decided": 186, "no_deciding_row": 570}, "42": {"representatives": 110, "decided": 30, "no_deciding_row": 80}}}
+2026-12-01T19:18:14Z start: E20_RH_TC (W 1, budget 138, cap 20 h) and E20_RH (W 5, budget 137, cap 100 h) in /data/ruchita-v2/runs/P15_lib_20261122/campaign/phase20_rehearsal
+2026-12-02T08:53:08Z run_q14.sh exits: E20_RH_TC 0, E20_RH 0
+{"ok": true, "checks": {"E20_RH_TC_code_sha256": true, "E20_RH_TC_all_sets_have_rows": true, "E20_RH_code_sha256": true, "E20_RH_all_sets_have_rows": true, "tc_solved_R_138": true, "no_support_137": true, "longest_E17_T_closure_status": true, "cpu_within_120_h": true, "memory_sampled": true}, "cpu_h": 50.78, "peak_gib": 0.58, "w20": 64}

@@ -1,0 +1,77 @@
+driver sha256 c6733c0451c463b4b4938b5984f3cdf46a90ecd242aa7bb362a4b2cc51d76cea
+DIGEST p20_driver.sh c6733c0451c463b4b4938b5984f3cdf46a90ecd242aa7bb362a4b2cc51d76cea
+DIGEST t20_dry.sh e068731fc28dc6d3d6294928d1a982ca090a8f71cb50047d2e637e5b94e71de4
+PASS D1 driver end, exit 0
+PASS D1 block order TC, CAL, S37, S38, once each
+PASS D1 budget, W = min(64, sets), pattern cap 5000, seed and the cap less the other folders' CPU
+PASS D1 first start: set build, then the regression, then started20, before any question
+PASS D1 gates in order: tc after TC, g20 after CAL, undecided and project before S37 and S38
+PASS D1 the projection uses the cap and the block's W
+PASS D1 reports after CAL, S37, S38 and at the end; DONE files
+PASS D1 the phase cap and the process count logged
+PASS D2 a restart after the end runs nothing again
+PASS D3 a failed TC halts before CAL
+PASS D3b a hit in TC alerts and halts
+PASS D3c a support-138 scheme off R's pattern alerts and halts
+PASS D4 a G20 disagreement reports, then halts before S37
+PASS D4b a hit in CAL alerts and the driver goes on
+PASS D4c an unclean CAL in the G20 evaluation halts
+PASS D5 S37 that does not fit halts with exit 6 and an alert, before S37
+PASS D5 with the amendment at 9,000 a block that still does not fit is 'not run (cap)'; S38 runs
+PASS D5b an amendment of 8,500 sets the caps
+PASS D5c a malformed, too low or too high amendment ('9000') halts at the start
+PASS D5c a malformed, too low or too high amendment ('5000 ledger=P20.cap1') halts at the start
+PASS D5c a malformed, too low or too high amendment ('9500 ledger=P20.cap1') halts at the start
+PASS D5c a malformed, too low or too high amendment ('8000 ledger=P20 cap1') halts at the start
+PASS D6 more than 5 undecided H37 sets: exit 6, an alert, S37 not run
+PASS D6 a recorded 'run' decision runs S37
+PASS D6b a recorded 'skip' lists S37 'not run (decision)'; S38 runs
+PASS D6c a malformed decision file halts
+PASS D6d 5 undecided H37 sets do not need a decision
+PASS D7 more than 25 undecided sets before S38: exit 6, S37 done, S38 not run
+PASS D7 a recorded skip ends the driver with S38 'not run (decision)'
+PASS D8 a CPU-cap STOP is final for the block (no resume); the unrun sets are 'not run (cap)'; S38 runs
+PASS D8b missing sets without the cap halt
+PASS D9 a hand STOP halts, also at a restart; renamed, the block resumes with the W of its headers
+PASS D10 one resume pass after unfinished work
+PASS D10b only one resume pass; work left after it is logged and the missing sets halt
+PASS D11 a nonzero exit of run_q14.sh halts
+PASS D12 a second-solver disagreement reports, then halts, also at a restart without another pass
+PASS D13 W 64 waits while more than 96 - 64 of our processes run, then runs; W 9 does not wait at 40
+PASS D13b W 9 starts at 87 processes; W 64 waits until 32
+PASS D14 free memory below 200 GiB during a pass is logged and alerted
+PASS D15 HIT files of a budget-137 block are alerted during the pass; an unclean block reports and halts
+PASS D15b clean but HIT files goes on
+PASS D15c a header mismatch halts
+PASS D16 a second driver exits 4 while one runs
+PASS D17 SOLVED rows, HIT files or conflicts in the report alert and the driver goes on
+PASS D17b a report finding a changed input halts
+PASS D17c an error of the report halts
+PASS D18 E20_ folders before the first start halt
+PASS D19 a copy differing from the Phase 17 instrument halts
+PASS D20 a file differing from pinned20.sha256 halts
+PASS D20b a file differing from pinned17.sha256 halts
+PASS D21 r14x.py differing from the Phase 13 run tree's halts
+PASS D22 a failed set build halts
+PASS D23 a regression that is not equal halts before any question
+PASS D24 a copy without controls.json halts
+PASS D25 a restart with a changed set file halts
+PASS D26 the rehearsal's W (rh/w20) bounds W
+PASS D26b a W outside 1 to 64 in rh/w20 halts
+PASS D27 a hit with a disagreement in CAL (g20 exit 7) alerts, reports and halts before S37
+PASS D28 a report finding an invalid SOLVED row or a second-solver disagreement (exit 3) halts with an alert
+PASS D29 a pinned file changed while a block runs halts before the next block
+PASS D30 the watcher writes STOP on a second-solver disagreement during the pass; the driver reports and halts
+PASS D31 less than 0.5 h of the cap left: the block is not started, listed 'not run (cap)', the driver halts
+PASS D32 set files differing from the rehearsal's halt at the first start
+awk: warning: escape sequence `\.' treated as plain `.'
+awk: warning: escape sequence `\.' treated as plain `.'
+PASS D33 procs: 2 phase-20 workers with their children, a Phase 17 worker, fbp3 under q18.py, cadical and a cegar step with its child under cert20.py run = 6; not another user's tree, not the awk line
+PASS D33 procs_detail lists the 6 roots by program
+PASS D34 the cap STOP text: the monitor of the pinned summarize13.py writes 'CPU cap ...', run_q14.sh runs it, the driver reads it as final
+the three sed edits:
+> MEMEVERY=2
+> procs() { cat "$HERE/stub_procs" 2> /dev/null || echo 0; }
+> procs_orig() {  # our compute processes: user's processes whose command line names our trees or environments and a registered
+> free_gb() { cat "$HERE/stub_free" 2> /dev/null || echo 999; }
+DRY20_OK

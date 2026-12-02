@@ -1,0 +1,86 @@
+{"what": "h37", "parts": {}}
+{"what": "s38", "parts": {"H38: finished, not deciding": 1, "E20_S37: no row": 6}}
+{"what": "s38", "parts": {"H38: finished, not deciding": 1, "E20_S37: finished, not deciding": 1, "E20_S37: unfinished": 1}}
+{"what": "h37", "parts": {"H37: no row": 1}}
+{"what": "h37", "parts": {"H37: unfinished": 1}}
+{"what": "s38", "parts": {"E20_S37: no row": 6}}
+{"what": "h37", "parts": {}}
+{"what": "s38", "parts": {}}
+PASS the scratch copy equals summarize20.py
+summarize20.py sha256 3b3010d02ef95aab5396e86a55ed6c54f677f1b96d83a40647f89d8395447f4d
+DIGEST summarize20.py 3b3010d02ef95aab5396e86a55ed6c54f677f1b96d83a40647f89d8395447f4d
+DIGEST t20_synth.py 8e370e4e51ec2f18f3af33cc942859d3a1f7855c70b376ab974222aab6e9f41e
+DIGEST ../phase17_closure/summarize17.py 9feba67b1a0a8b51fe585ae00b019ded9861f9aaf1be146ea0b1ff7496db71a3
+DIGEST ../phase16_r6/summarize16.py 8a55d30d133402c1587a7c90ec613a8042ae0f8845331cba211cf7433ee2f91f
+PASS summarize20 imported from the scratch tree
+PASS TC: every set SOLVED with a valid support-138 scheme on R's pattern passes (exit 0)
+PASS TC: a scheme of support 137 is a hit (exit 4)
+PASS TC: a support-138 scheme off R's pattern (exit 5)
+PASS TC: an undecided set fails (exit 3)
+PASS TC: an invalid scheme fails (exit 3)
+PASS TC: a header with another code is unclean (exit 2)
+PASS cleanq: HIT files of the budget-138 TC folder do not make it unclean (exit 0)
+PASS cleanq: a budget other than manifest20's is a header mismatch (exit 4)
+PASS G20: all agree; every stratum passes (exit 0)
+PASS G20: the image and the costliest sets are counted, not pooled as random pairs
+PASS H check: H37 agrees with its C2_Q3 row; H38 without a C2_Q3 row is not compared
+PASS G20: 11 decided of 18 in a stratum is inconclusive, the others pass
+PASS G20: 3 of 7 ALL_REFUTED controls decided is inconclusive (the 4-of-7 rule)
+PASS G20: 4 of 7 decided passes
+PASS G20: a status disagreement (exit 3)
+PASS G20: more patterns than Q3's credited row is a disagreement (exit 3)
+PASS H check: H37 against its C2_Q3 row disagrees (exit 3)
+PASS G20: a SOLVED row of support 137 in E20_CAL is a hit (exit 4)
+PASS V20: 5 second-solver rows, 2 of them G20, check the class
+PASS V20: 4 rows do not check the class
+PASS V20: 5 rows with 1 from G20 do not check the class (2 of 5 from G20)
+PASS V20: the cegar class (cegar time above 6,000 s) is checked with 2 G20 and 3 V1 rows; a row in both classes counts in both
+PASS class rule: thresholds are strict (3,600 s after cegar and 6,000 s of cegar are not in a class)
+PASS undecided: h37 0 (H37 decided), s38 7 (H38 undecided, E20_S37's 6 sets without a row)
+PASS projection S37: u = max(Q3's share, E16_S36's 1 %)
+PASS projection S37: pooled random G20 pairs of 37 and 38 (20 UNSAT, 6 ALL_REFUTED) give rho 1.4 and 5.0
+PASS projection S37: the formula of Section 4
+PASS projection S37: rho_U follows the pairs (2.0); T the mean of the undecided rows (20 h); H rows never in rho
+PASS projection S37: fewer than 3 decided ALL_REFUTED pairs give the default 5.0 (the costliest sets do not count)
+PASS projection S38 without E20_S37 rows: S37's rule
+PASS projection S38: u = E20_S37's undecided share plus one standard error (finished rows only)
+PASS projection S38: rho_U from E20_S37's rows over Q3's mean at 37; rho_A default with fewer than 3 rows
+PASS undecided: s38 counts H38 and E20_S37's undecided and INTERRUPTED rows
+PASS used: E20_ 100 h, rehearsal 100 h, pilot 200 h and its reserve 400 h
+PASS used: no reserve once the pilot ended
+PASS gate: used + 1.2 x projection + 768 <= cap fits (exit 0), else exit 1
+PASS entries: S37 complete with 7 Phase 20 rows (6 from E20_S37, H37 from E20_CAL), G20 pass, a statement naming Phase 20
+PASS entries: S38 incomplete; unrun sets of a block stopped at the cap are 'not run (cap)'; H38's row named
+PASS entries: strata 39 to 42 with open sets list them as not run in Phase 20 or are complete
+PASS entries: a recorded skip lists S38's sets as 'not run (decision)'
+PASS entries: a block the gate skipped (results/NOT_RUN_CAP_E20_S38) lists its sets as 'not run (cap)'
+PASS entries: a second-solver-class closure without a checked class is named in the statement
+PASS programme rule: not met with an unchecked class or S38 incomplete
+PASS conflicts: a Phase 20 row for a credited set and a non-representative set outside the controls
+PASS hits: a SOLVED row of support 137 in a block is listed; the stratum has no statement
+PASS hits: HIT files of a budget-137 block without a SOLVED row are listed and withhold the statements (veto)
+PASS programme rule: met with TC, G20 at 37 and 38, both strata complete and no unchecked closure
+PASS programme rule: not met without TC
+PASS entries: S37 uses the Phase 17 closure (1 on Phase 17's rows); no time class, nothing flagged
+PASS Phase 17 closures by time rule: a second-solver-class Phase 17 closure with the class unchecked in V20 is named and blocks the rule
+PASS Phase 17 closures by time rule: with the class checked in V20 the rule is met
+PASS veto: none in the passing state
+PASS veto: a G20 disagreement at s = 40 withholds the statements of 37 and 38 (exit 3) and the rule
+PASS g20: a hit together with a disagreement exits 7 (alert and halt)
+PASS invalid: a SOLVED row of support 137 failing the re-check in E20_CAL exits 3 and vetoes
+PASS invalid: in a block it is listed and withholds S37's statement
+PASS veto: a second-solver disagreement noted in E20_S38's shard file withholds S37's statement
+PASS veto: an unclean E20_S38 withholds S37's statement
+PASS veto: a TC that did not pass withholds S37's statement
+PASS veto: restored state passes again
+PASS hit: a valid hit on an H38 set (HIT file in E20_CAL) is listed; S37 keeps its statement, S38 has none, the rule is not met
+PASS Phase 17 conflict: carried as a conflict (undecided), S37 incomplete
+PASS withhold: input errors set every statement of 37 to 42 to None, with the reason
+PASS undecided: an H37 set without a row counts
+PASS undecided: an H37 set with an INTERRUPTED row counts
+PASS undecided: s38 counts E20_S37's sets without a row (6) when E20_S37 did not run
+PASS undecided: 0 in the passing state
+PASS entries: an H set not reached by a CAL stopped at the cap is 'not run (cap)'
+PASS statements: a complete stratum with Phase 20 rows and an inconclusive G20 has no statement
+PASS entries without Phase 20 rows: S37 and S38 incomplete, no Phase 20 source
+T20_SYNTH_OK
