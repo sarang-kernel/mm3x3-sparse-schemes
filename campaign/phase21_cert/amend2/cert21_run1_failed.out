@@ -1,0 +1,41 @@
+DIGEST cert21.py 9934f959932e3a3beed2d1675f4a9b480daa71349b554a958bf2b8c4d386766e
+DIGEST t21_cert.py fbcaf11318ad127c3cb5dc0bafdb5d93121167aa63f4879ff032bfbcc853bd5a
+SCRATCH /ephemeral/sarang/t21/20261208T161139Z
+{"tools": {"cadical": "a00b12a1b2a54044b171cbd70818e77fd459e3e49da9de29c4d7cc589e45a918", "lrat-check": "24a561223ea0f61618b6d0d6741cc859d35778fb9d1f13c3fa2a183e0f39dd36"}, "unsat_rc": 20, "check_rc": 0, "check_verified": true, "bad_line": 0, "bad_rc": 1, "bad_verified": false, "bad_rejected": true, "cut_line": 192, "cut_rc": 1, "cut_verified": false, "sat_rc": 10, "sat_witness": true, "ok": true}
+PASS A: the tools' self-test passes (UNSAT and verified, one changed hint rejected, SAT with a witness)
+PASS A: the proof cut before its empty clause is not verified (a short write is not accepted)
+PASS B 3,8,11,16: switch off ALL_REFUTED with cores and second solver UNSAT; on a pending row (lists, no second solver)
+PASS B 3,8,11,16: cores_list and residual_list equal the switch-off row's cores and residual patterns
+PASS B 3,8,11,16: the rows are equal apart from times and the P3 and P4 fields
+PASS B 3,8,16,20: switch off ALL_REFUTED with cores and second solver UNSAT; on a pending row (lists, no second solver)
+PASS B 3,8,16,20: cores_list and residual_list equal the switch-off row's cores and residual patterns
+PASS B 3,8,16,20: the rows are equal apart from times and the P3 and P4 fields
+PASS B 3,8,16,22: switch off ALL_REFUTED with cores and second solver UNSAT; on a pending row (lists, no second solver)
+PASS B 3,8,16,22: cores_list and residual_list equal the switch-off row's cores and residual patterns
+PASS B 3,8,16,22: the rows are equal apart from times and the P3 and P4 fields
+PASS B 8,16,20,22: switch off ALL_REFUTED with cores and second solver UNSAT; on a pending row (lists, no second solver)
+PASS B 8,16,20,22: cores_list and residual_list equal the switch-off row's cores and residual patterns
+PASS B 8,16,20,22: the rows are equal apart from times and the P3 and P4 fields
+PASS B k2: switch off ALL_REFUTED with cores and second solver UNSAT; on a pending row (lists, no second solver)
+PASS B k2: cores_list and residual_list equal the switch-off row's cores and residual patterns
+PASS B k2: the rows are equal apart from times and the P3 and P4 fields
+PASS B k4: SOLVED both ways (one residual pattern, no core); the switch-on row carries the lists, no pending reason
+PASS B k13: NOT_EXHAUSTED both ways, no lists, the switch recorded
+PASS B k14: NOT_EXHAUSTED both ways, no lists, the switch recorded
+PASS B k15: UNDECIDED both ways, no lists, the switch recorded
+PASS B k16: switch off ALL_REFUTED with no core (residual decided by R17); on a pending row with no cores
+PASS B unsat: UNSAT both ways with no pattern, no lists
+PASS B run: exit 0, one header (scheme R, budget 137, the copy's code SHA-256), four pending rows
+PASS B run: the rows equal the in-process switch-on rows apart from times
+FAIL C: exit 0; 6 pending jobs, 1 audit job and 4 closure jobs, every one checked at the first attempt
+PASS C: builds: captured = own = read-back digest, the DIMACS header read back, rebuild equal to the lists (pending)
+FAIL C: each pending digest equals the formula rebuilt in this process from the row
+PASS C: a closure (switch-off row's detail) has the digest of the pending job of the same set
+FAIL C: the audit job is the UNSAT row's pattern formula alone
+FAIL C: no proof left, every DIMACS file kept compressed, k16's formula with no core clause
+FAIL C: summarize21's join: every pending row ALL_REFUTED, tier III, ended
+Traceback (most recent call last):
+  File "/data/ruchita-v2/runs/P15_lib_20261122/campaign/phase21_cert/t21_cert.py", line 311, in <module>
+    abs(json.load(open(os.path.join(dC, "cert", "cpu.json")))["cpu_s"] - sum(x["cpu_s"] for x in rr)) <= 1.0 * len(rr) + 1)
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '/ephemeral/sarang/t21/20261208T161139Z/C/cert/cpu.json'

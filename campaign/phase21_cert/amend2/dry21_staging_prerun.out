@@ -1,0 +1,129 @@
+DIGEST p21_driver.sh b0bbb8b916a6209e10de2839e19584b58fa8565f04f910f99f86fe3668df09fa
+DIGEST t21_dry.sh 830bccf82cc92d5eb0e08525e26fedbff8a6b0858cd157bc0c21c337c137206c
+DIGEST cert21.py 9934f959932e3a3beed2d1675f4a9b480daa71349b554a958bf2b8c4d386766e
+PASS D1 driver end, exit 0
+PASS D1 block order: TC, CTL, H, S42, S41, then E21_P20 once Phase 20 has ended, S40a-c, S39a-f, once each
+PASS D1 every shard pass runs with P21_CERT_PENDING=1
+PASS D1 budgets, W = min(sets, 24) while Phase 20 runs and min(sets, 56) after, cap 5000, seeds
+PASS D1 the pool limit: 8 while Phase 20 runs, 40 after; P20_ENDED written
+PASS D1 first start: set build, then the regression, then started21
+PASS D1 gates: tc, ctl, E21_H's gate, hard 42 then S42's gate, ..., E21_P20's gate, SEC7 last (then its timed refreshes only)
+PASS D1 each stratum waits for its own E21_H rows (pending --s MAN S E21_H)
+PASS D1 later blocks of a stratum wait for the main pass and count undecided sets
+PASS D1 admitted blocks recorded; sec7.json, SECTION7_GO and END written; the pool started with the copy
+PASS D1 sec7.json holds the cap less admitted and reserve (8000 - 10 - 500)
+PASS D1 the pool's cap files: cap.json 8000, other_used.json the shards' CPU
+PASS D2 a restart after the end runs nothing again
+PASS D3 a set decided wrongly in TC halts before CTL, with the alert for Phase 20
+PASS D3b a hit in TC alerts and halts
+PASS D3c a TC set left undecided halts
+PASS D4 CTL not final and E21_H not yet allowed: the driver waits, then CTL passes and E21_H runs
+PASS D4b CTL can no longer become inconclusive: E21_H starts before CTL is final; CTL's final evaluation at the end
+PASS D4c CTL inconclusive: logged, the driver goes on
+PASS D4d a CTL disagreement reports, alerts Phase 20 and halts before E21_H
+PASS D5 E21_H that does not fit halts with exit 6 and an alert
+PASS D5 with the amendment at 9,000 it is 'not run (cap)' and the driver halts
+PASS D5b an amendment of 8,500 sets the caps (gates and cap.json)
+PASS D5c a malformed, too low or too high amendment ('9000') halts at the start
+PASS D5c a malformed, too low or too high amendment ('5000 ledger=P21.cap1') halts at the start
+PASS D5c a malformed, too low or too high amendment ('9500 ledger=P21.cap1') halts at the start
+PASS D5c a malformed, too low or too high amendment ('8000 ledger=P21 cap1') halts at the start
+PASS D6 h_42 > 0: exit 6 before S42 with a decision alert; the k = 6 statement is out of reach
+PASS D6 a recorded 'run' runs S42
+PASS D6b a recorded 'skip' lists S42 'not run (decision)'; S41 runs
+PASS D6c a malformed decision file halts
+PASS D6d undecided sets in S40a: a decision before S40b (exit 6), S40a done
+PASS D6d a skip lists S40b and S40c 'not run (decision)'; S39 runs
+PASS D7 S41 that does not fit: exit 6, S42 done
+PASS D7 at 9,000 still not fitting: S41 'not run (cap)', S40 runs
+PASS D7b a re-gate that does not fit lists the stratum's remaining blocks 'not run (cap)'
+PASS D8 a monitor CPU-cap STOP is final for the block; its unrun sets 'not run (cap)'; S41 runs
+PASS D8b the live total reaching the cap during a pass: the driver writes the STOP 'CPU cap (live total ...)', final
+PASS D8c a hand STOP halts, also at a restart; renamed, the block resumes with the W of its headers
+PASS D9 one resume pass after unfinished work
+PASS D9b a nonzero exit of run_q14.sh halts
+PASS D9c HIT files of a budget-137 block are alerted during the pass; clean but HIT files goes on
+PASS D9d an unclean block reports and halts
+PASS D10 Phase 20 halted (no 'driver end'): still running for Phase 21 (W 24, pool 8, no E21_P20); the driver waits at the end
+PASS D10 declared ended (p20_ended with a ledger entry, no Phase 20 process): E21_P20 runs, the driver ends
+PASS D10b declared ended while a Phase 20 process runs: still running (W 24)
+PASS D10c Phase 20 ended at the start: W 56 (S41's 100 sets), pool 40, E21_P20 after S42
+PASS D10d a pool queue longer than twice its limit: W 20 and pool 12 while Phase 20 runs
+PASS D10e ... and after it a queue longer than twice the pool limit (81 > 80): W 56, pool 40 (the same split)
+PASS D11 a block waits while our processes + W + free pool slots exceed 96 (85 + 4 + 8), then runs
+PASS D11b while Phase 20 runs, a block waits while ours outside Phase 20 + W + free pool slots exceed 32 (21 + 4 + 8)
+PASS D11c after Phase 20 the outside count does not hold a block
+t21_dry.sh: line 296: 992329 Killed                  env -u P21_CORES -u P21_CERT_DIR P21_P13RUN="$B22/p13run" P21_P14RUN="$B22/p14run" P21_C2DIR="$B22/p14run/C2_Q3" P21_OURS="$B22/" bash p21_driver.sh > drv1.out 2>&1
+PASS D22 a driver killed while its pool lives starts again: it takes the lock and keeps the running pool
+PASS D12 free memory below 200 GiB: the driver waits for 250 GiB, alerts during a pass
+PASS D13 a fault of the shared cegar code recorded by Phase 20 halts Phase 21 at the start
+PASS D13b ... during a pass: the watcher writes the block's STOP and cert/STOP, the driver halts
+PASS D13c Phase 20's ALERT_E20_HALT file halts Phase 21
+PASS D14 a pool halt stops the driver (no Phase 20 alert)
+PASS D14d a sat outcome's pool halt: the Phase 20 alert, then the halt
+PASS D14e a stalled pool (disk or memory) halts the driver
+PASS D14f the pool dies during a pass and cannot be restarted: the block's STOP 'pool restart failed', then the halt
+PASS D14g after END the driver waits for the pool's normal end (the pool lingers 4 s; killed early it would not log its end)
+PASS D14h a pool that exits after END without its normal end is restarted; the report follows its normal end
+PASS D14i the Section 7 limit not refreshed twice in a row (cert/sec7.json then 2 h old): an alert and a halt
+PASS D14k the watch rounds are timed: in the final wait (POLL 6 s, watcher sleep 1 s, MEMEVERY 2 s) a memory round at every call
+PASS D14j a pool that exits at every start: after 4 starts within 1 h an alert with the tail of pool.out and a halt
+PASS D14b a cap that keeps back every queued job with none running: the waits end (rows stay without a certificate)
+PASS D14c E21_H's rows: the strata wait for the pool's jobs (pending count) before the reachability rule
+PASS D15 E21_P20 without its ledger entry: exit 6 with an alert naming its SHA-256
+PASS D15b an empty E21_P20 is recorded (E21_P20.empty) and the driver ends
+PASS D16 a second driver exits 4 while one runs
+PASS D17 a file differing from pinned21.sha256 halts
+PASS D17b a file differing from pinned17.sha256 halts
+PASS D17c r14x.py differing from the Phase 13 run tree's halts
+PASS D17d a copy differing from the registered instrument halts
+PASS D17e no pinned self-test of the tools halts
+PASS D17f a copy without controls.json halts
+PASS D17g E21_ folders before the first start halt
+PASS D17h a failed set build halts
+PASS D17i a regression that is not equal halts before any question
+PASS D17j a restart with a changed set file halts
+PASS D17k set files differing from the rehearsal's halt at the first start
+PASS D18 a report with SOLVED rows, HIT files or conflicts alerts and the driver goes on
+PASS D18 a report with an invalid SOLVED row, a pool halt or a CTL disagreement halts with an alert
+PASS D18 a report finding a changed input halts
+PASS D18 an error of the report halts
+PASS D19w the rehearsal's W (rh/w21) bounds W
+PASS D19x a W outside 1 to 80 in rh/w21 halts
+PASS D19 the controls-run check names the copy's controls command (pattern test, no such process started)
+PASS D20 p21_driver.sh's PROGS and procs() equal the pinned p20_driver.sh's
+awk: warning: escape sequence `\.' treated as plain `.'
+awk: warning: escape sequence `\.' treated as plain `.'
+awk: warning: escape sequence `\.' treated as plain `.'
+PASS D21 the count: 2 Phase 20 shards, 3 Phase 21 shards (cegar, R17 and pattern-solver children not again), 5 pool steps (xcore_build, solve, check, digest, decode with its R17 child) = 10; the pool process itself, another user's tree and the awk line not (10)
+PASS D21 outside Phase 20's trees: 8 (8)
+PASS D21 procs_detail lists the roots by program (1 lrat-check;1 cadical;3 xcore;5 r14c.py run;)
+PASS P1 count: 96 of our processes: no job starts (96 + 1 > 96)
+PASS P1 count: 95: the job starts (95 + 1 <= 96)
+PASS P2 the pool limit (2) bounds the running jobs
+PASS P3 at most 4 tail jobs: a fifth waits, a main job passes it
+PASS P4 disk: 40 running main jobs reserve 4 TB: no further job
+PASS P4 disk: 39 running main jobs: a 40th starts (4 TB at the limit)
+PASS P4 disk: free space less one job's reservation below 1 TB: no start
+PASS P4 disk: exactly 1 TB left after the reservation: the job starts
+PASS P5 memory: MemAvailable 150 GiB: an alert, no start
+PASS P5 memory: 230 GiB (between 200 and 250): still no start
+PASS P5 memory: 260 GiB: starts again
+PASS P6 the watchdog kills the newest solve when the free space falls below 0.75 TB (fake proof writer); the older solve runs on
+PASS P7 stall: the count keeps the queue back for 2 h: not stalled (the clock restarts)
+PASS P7 stall: the disk keeps the queue back for 2 h: stalled
+PASS P7 stall: the same for 30 min: not stalled
+PASS P7 stall: memory keeps the queue back for 2 h: stalled
+PASS P7 stall: the driver's files missing (the driver away): not stalled
+PASS P7 stall: a Section 7 job waiting for cert/sec7.json (missing) for 2 h: not stalled
+PASS P7 stall: every queued job kept back by a cap: not stalled
+the six sed edits:
+> CAPEVERY=2
+> MEMEVERY=2
+> P20TREES='dry21_p20_(cores|strata|cert)'
+> procs() { cat "$HERE/stub_procs" 2> /dev/null || echo 0; }
+> procs_orig() {  # our compute processes: user's processes whose command line names our trees or environments and a registered
+> procs_outside20() { cat "$HERE/stub_outside" 2> /dev/null || echo 0; }
+> procs_outside20_orig() {  # the counted roots whose command line does not name Phase 20's trees
+> free_gb() { cat "$HERE/stub_free" 2> /dev/null || echo 999; }
+DRY21_OK

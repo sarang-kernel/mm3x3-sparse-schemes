@@ -1,0 +1,192 @@
+2026-12-02T09:51:57Z driver start pid=2414039 python=/ephemeral/sarang/envs/qc/bin/python P20W=64 MAXW=96 CAP_H=8000 CAP_MIN=6000 CAP_MAX=9000 free=1742GiB
+check_cores20 files: OK
+check_cores20: OK (d173a4bfecc0c979b0daa14d4ba88688a29287302f386388e70fc6c1c9106ea6)
+2026-12-02T09:51:58Z phase cap in force: 8000 CPU-h
+{"files": {"E20_TC": 9, "E20_CAL": 125, "E20_S37": 5255, "E20_S38": 4612, "E20_RH": 5, "E20_RH_TC": 1}, "known_hard": {"37": 10, "38": 11, "39": 22, "40": 28, "41": 30, "42": 5}, "categories": {"37": {"representatives": 7962, "decided": 2697, "no_deciding_row": 5265}, "38": {"representatives": 6475, "decided": 1852, "no_deciding_row": 4623}, "39": {"representatives": 4104, "decided": 1200, "no_deciding_row": 2904}, "40": {"representatives": 2094, "decided": 572, "no_deciding_row": 1522}, "41": {"representatives": 756, "decided": 186, "no_deciding_row": 570}, "42": {"representatives": 110, "decided": 30, "no_deciding_row": 80}}}
+{"equal": true, "differences": []}
+2026-12-02T09:52:04Z first start: set files written, regression equal (started20)
+check_cores20 files: OK
+check_cores20: OK (d173a4bfecc0c979b0daa14d4ba88688a29287302f386388e70fc6c1c9106ea6)
+2026-12-02T09:52:05Z E20_TC: our compute processes 3 (3 cert20.py cegar;); starting with W 9
+2026-12-02T09:52:05Z start E20_TC pass 1: R 6 138 9 5000 - 221 7349.22 /data/ruchita-v2/runs/P15_lib_20261122/campaign/phase20_strata/sets20/E20_TC.json
+2026-12-02T10:52:05Z free memory 1740 GiB; our compute processes 8
+2026-12-02T11:52:06Z free memory 1741 GiB; our compute processes 7
+2026-12-02T12:52:06Z free memory 1741 GiB; our compute processes 6
+2026-12-02T13:52:07Z free memory 1741 GiB; our compute processes 6
+2026-12-02T14:52:07Z free memory 1740 GiB; our compute processes 6
+2026-12-02T15:52:08Z free memory 1741 GiB; our compute processes 6
+2026-12-02T16:52:08Z free memory 1734 GiB; our compute processes 5
+2026-12-02T17:52:08Z free memory 1735 GiB; our compute processes 1
+2026-12-02T18:39:14Z E20_TC pass 1 rc=0; INTERRUPTED and ERROR rows so far: {"qdir": "E20_TC", "rows": 0, "cpu_h": 0.0}
+{"processed": 9, "decided": 9, "status": {"SOLVED": 9}, "complete": false, "m": 9, "hits": [{"freed": [3, 10, 18, 20, 21, 22], "support": 138, "valid": true, "products_nonzero": 23}, {"freed": [0, 3, 5, 9, 10, 16], "support": 138, "valid": true, "products_nonzero": 23}, {"freed": [0, 7, 8, 10, 12, 21], "support": 138, "valid": true, "products_nonzero": 23}, {"freed": [1, 5, 9, 16, 20, 21], "support": 138, "valid": true, "products_nonzero": 23}, {"freed": [0, 1, 3, 5, 12, 19], "support": 138, "valid": true, "products_nonzero": 23}, {"freed": [5, 8, 12, 18, 21, 22], "support": 138, "valid": true, "products_nonzero": 23}, {"freed": [1, 5, 7, 9, 12, 14], "support": 138, "valid": true, "products_nonzero": 23}, {"freed": [0, 8, 10, 18, 19, 20], "support": 138, "valid": true, "products_nonzero": 23}, {"freed": [0, 3, 5, 8, 14, 17], "support": 138, "valid": true, "products_nonzero": 23}], "hit_files": ["HIT_0_1_3_5_12_19.json", "HIT_0_3_5_8_14_17.json", "HIT_0_3_5_9_10_16.json", "HIT_0_7_8_10_12_21.json", "HIT_0_8_10_18_19_20.json", "HIT_1_5_7_9_12_14.json", "HIT_1_5_9_16_20_21.json", "HIT_3_10_18_20_21_22.json", "HIT_5_8_12_18_21_22.json"], "cpu_h": 22.968, "statement": {"field_class": "n/a (question not complete)", "covers_char": null}, "path": "E20_TC/summary_20261202T183914Z.json"}
+{"qdir": "E20_TC", "clean": true, "header_ok": true, "code_sha256": "d173a4bfecc0c979b0daa14d4ba88688a29287302f386388e70fc6c1c9106ea6", "rows_with_cores_without_xcheck_unsat": 0, "clean_but_hit_files": false, "missing": 0, "status": {"SOLVED": 9}}
+2026-12-02T18:39:17Z TC passed (/data/ruchita-v2/runs/P15_lib_20261122/campaign/phase20_strata/results/tc20_20261202T183914Z.json)
+check_cores20 files: OK
+check_cores20: OK (d173a4bfecc0c979b0daa14d4ba88688a29287302f386388e70fc6c1c9106ea6)
+2026-12-02T18:39:19Z E20_CAL: our compute processes 0 (); starting with W 64
+2026-12-02T18:39:19Z start E20_CAL pass 1: R 6 137 64 5000 - 222 7897.16 /data/ruchita-v2/runs/P15_lib_20261122/campaign/phase20_strata/sets20/E20_CAL.json
+2026-12-02T19:39:19Z free memory 1722 GiB; our compute processes 46
+2026-12-02T20:39:20Z free memory 1723 GiB; our compute processes 38
+2026-12-02T21:39:20Z free memory 1723 GiB; our compute processes 33
+2026-12-02T22:39:21Z free memory 1723 GiB; our compute processes 32
+2026-12-02T23:39:22Z free memory 1745 GiB; our compute processes 30
+2026-12-03T00:39:22Z free memory 1726 GiB; our compute processes 27
+2026-12-03T01:39:23Z free memory 1729 GiB; our compute processes 20
+2026-12-03T02:39:23Z free memory 1730 GiB; our compute processes 20
+2026-12-03T03:39:24Z free memory 1731 GiB; our compute processes 16
+2026-12-03T04:39:24Z free memory 1732 GiB; our compute processes 9
+2026-12-03T05:39:25Z free memory 1734 GiB; our compute processes 8
+2026-12-03T06:39:26Z free memory 1732 GiB; our compute processes 8
+2026-12-03T07:39:26Z free memory 1733 GiB; our compute processes 8
+2026-12-03T08:39:27Z free memory 1734 GiB; our compute processes 6
+2026-12-03T09:39:27Z free memory 1735 GiB; our compute processes 4
+2026-12-03T10:39:28Z free memory 1738 GiB; our compute processes 3
+2026-12-03T11:39:28Z free memory 1710 GiB; our compute processes 2
+2026-12-03T12:39:28Z free memory 1759 GiB; our compute processes 2
+2026-12-03T13:39:29Z free memory 1663 GiB; our compute processes 29
+2026-12-03T14:39:30Z free memory 1769 GiB; our compute processes 19
+2026-12-03T15:39:30Z free memory 1744 GiB; our compute processes 11
+2026-12-03T16:39:31Z free memory 1743 GiB; our compute processes 9
+2026-12-03T17:39:31Z free memory 1744 GiB; our compute processes 9
+2026-12-03T18:39:32Z free memory 1744 GiB; our compute processes 3
+2026-12-03T19:39:32Z free memory 1745 GiB; our compute processes 1
+2026-12-03T20:39:33Z free memory 1744 GiB; our compute processes 1
+2026-12-03T21:36:10Z E20_CAL pass 1 rc=0; INTERRUPTED and ERROR rows so far: {"qdir": "E20_CAL", "rows": 0, "cpu_h": 0.0}
+{"processed": 125, "decided": 118, "status": {"UNSAT": 73, "ALL_REFUTED": 45, "UNDECIDED": 7}, "complete": false, "m": 125, "hits": [], "hit_files": [], "cpu_h": 342.481, "statement": {"field_class": "n/a (question not complete)", "covers_char": null}, "path": "E20_CAL/summary_20261203T213610Z.json"}
+{"qdir": "E20_CAL", "clean": true, "header_ok": true, "code_sha256": "d173a4bfecc0c979b0daa14d4ba88688a29287302f386388e70fc6c1c9106ea6", "rows_with_cores_without_xcheck_unsat": 0, "clean_but_hit_files": false, "missing": 0, "status": {"UNSAT": 73, "ALL_REFUTED": 45, "UNDECIDED": 7}}
+2026-12-03T21:36:10Z G20 evaluated (/data/ruchita-v2/runs/P15_lib_20261122/campaign/phase20_strata/results/g20_20261203T213610Z.json)
+2026-12-03T21:36:18Z report written: /data/ruchita-v2/runs/P15_lib_20261122/campaign/phase20_strata/results/strata20_20261203T213610Z.json
+{"what": "h37", "parts": {}}
+2026-12-03T21:36:18Z E20_S37: undecided sets so far (h37): 0
+{"question": "E20_S37", "s": 37, "sets_left": 5255, "q3": {"n": 2322, "mean": {"UNSAT": 629.841412037037, "ALL_REFUTED": 1061.7661333333335}, "a": 0.06459948320413436, "u": 0.00516795865633075}, "u_terms": {"q3": 0.00516795865633075, "e16_s36": 0.0075096407550233404, "rule": "s37"}, "rho_pairs": {"UNSAT": 20, "ALL_REFUTED": 6}, "u": 0.0075096407550233404, "a": 0.06459948320413436, "rho": {"UNSAT": 0.9213237081993453, "ALL_REFUTED": 7.289685837513876}, "T_h": 15.0, "undecided_rows_so_far": 7, "per_set_s": 1444.0, "projection_h": 2107.8, "expected_undecided": 39.5, "used": {"e20": 365.45, "rehearsal": 50.78, "pilot": 29.09, "pilot_reserve": 0.0, "total": 445.32}, "reserve_h": 768.0, "cap_h": 8000.0, "w": 64, "fits": true}
+check_cores20 files: OK
+check_cores20: OK (d173a4bfecc0c979b0daa14d4ba88688a29287302f386388e70fc6c1c9106ea6)
+2026-12-03T21:36:20Z E20_S37: our compute processes 0 (); starting with W 64
+2026-12-03T21:36:20Z start E20_S37 pass 1: R 6 137 64 5000 - 237 7554.68 /data/ruchita-v2/runs/P15_lib_20261122/campaign/phase20_strata/sets20/E20_S37.json
+2026-12-03T22:36:21Z free memory 1727 GiB; our compute processes 64
+2026-12-03T23:36:21Z free memory 1726 GiB; our compute processes 64
+2026-12-04T00:36:22Z free memory 1725 GiB; our compute processes 64
+2026-12-04T01:36:23Z free memory 1726 GiB; our compute processes 64
+2026-12-04T02:36:23Z free memory 1723 GiB; our compute processes 64
+2026-12-04T03:36:24Z free memory 1725 GiB; our compute processes 64
+2026-12-04T04:36:25Z free memory 1725 GiB; our compute processes 64
+2026-12-04T05:36:26Z free memory 1725 GiB; our compute processes 64
+2026-12-04T06:36:26Z free memory 1725 GiB; our compute processes 64
+2026-12-04T07:36:27Z free memory 1724 GiB; our compute processes 64
+2026-12-04T08:36:28Z free memory 1725 GiB; our compute processes 64
+2026-12-04T09:36:28Z free memory 1709 GiB; our compute processes 64
+2026-12-04T10:36:29Z free memory 1716 GiB; our compute processes 64
+2026-12-04T11:36:30Z free memory 1720 GiB; our compute processes 64
+2026-12-04T12:36:31Z free memory 1723 GiB; our compute processes 63
+2026-12-04T13:36:31Z free memory 1734 GiB; our compute processes 60
+2026-12-04T14:36:32Z free memory 1734 GiB; our compute processes 57
+2026-12-04T15:36:33Z free memory 1720 GiB; our compute processes 53
+2026-12-04T16:36:34Z free memory 1724 GiB; our compute processes 47
+2026-12-04T17:36:34Z free memory 1725 GiB; our compute processes 41
+2026-12-04T18:36:35Z free memory 1726 GiB; our compute processes 38
+2026-12-04T19:36:36Z free memory 1727 GiB; our compute processes 33
+2026-12-04T20:36:36Z free memory 1729 GiB; our compute processes 27
+2026-12-04T21:36:37Z free memory 1730 GiB; our compute processes 24
+2026-12-04T22:36:37Z free memory 1731 GiB; our compute processes 21
+2026-12-04T23:36:38Z free memory 1731 GiB; our compute processes 17
+2026-12-05T00:36:39Z free memory 1732 GiB; our compute processes 16
+2026-12-05T01:36:39Z free memory 1733 GiB; our compute processes 13
+2026-12-05T02:36:40Z free memory 1731 GiB; our compute processes 7
+2026-12-05T03:36:41Z free memory 1672 GiB; our compute processes 7
+2026-12-05T04:36:41Z free memory 1674 GiB; our compute processes 2
+2026-12-05T05:36:42Z free memory 1674 GiB; our compute processes 1
+2026-12-05T05:41:30Z E20_S37 pass 1 rc=0; INTERRUPTED and ERROR rows so far: {"qdir": "E20_S37", "rows": 0, "cpu_h": 0.0}
+{"processed": 5255, "decided": 5255, "status": {"UNSAT": 4956, "ALL_REFUTED": 299}, "complete": true, "m": 5255, "hits": [], "hit_files": [], "cpu_h": 1456.124, "statement": {"field_class": "every field", "covers_char": {"3": true, "5": true, "7": true}}, "path": "E20_S37/summary_20261205T054131Z.json"}
+{"qdir": "E20_S37", "clean": true, "header_ok": true, "code_sha256": "d173a4bfecc0c979b0daa14d4ba88688a29287302f386388e70fc6c1c9106ea6", "rows_with_cores_without_xcheck_unsat": 0, "clean_but_hit_files": false, "missing": 0, "status": {"UNSAT": 4956, "ALL_REFUTED": 299}}
+2026-12-05T05:41:38Z report written: /data/ruchita-v2/runs/P15_lib_20261122/campaign/phase20_strata/results/strata20_20261205T054131Z.json
+{"what": "s38", "parts": {"H38: finished, not deciding": 1}}
+2026-12-05T05:41:38Z E20_S38: undecided sets so far (s38): 1
+{"question": "E20_S38", "s": 38, "sets_left": 4612, "q3": {"n": 1863, "mean": {"UNSAT": 899.6128655660377, "ALL_REFUTED": 1537.4444871794872}, "a": 0.08373590982286634, "u": 0.005904455179817499}, "u_terms": {"q3": 0.005904455179817499, "previous_block": 0.0, "se": 0.0, "previous_rows": 5255, "rule": "s38"}, "rho_rows": {"UNSAT": 4956, "ALL_REFUTED": 299}, "u": 0.005904455179817499, "a": 0.08373590982286634, "rho": {"UNSAT": 1.0573158845614494, "ALL_REFUTED": 6.115925473550001}, "T_h": 15.0, "undecided_rows_so_far": 7, "per_set_s": 1972.1, "projection_h": 2526.5, "expected_undecided": 27.2, "used": {"e20": 1821.57, "rehearsal": 50.78, "pilot": 29.09, "pilot_reserve": 0.0, "total": 1901.44}, "reserve_h": 768.0, "cap_h": 8000.0, "w": 64, "fits": true}
+check_cores20 files: OK
+check_cores20: OK (d173a4bfecc0c979b0daa14d4ba88688a29287302f386388e70fc6c1c9106ea6)
+2026-12-05T05:41:40Z E20_S38: our compute processes 0 (); starting with W 64
+2026-12-05T05:41:40Z start E20_S38 pass 1: R 6 137 64 5000 - 238 6098.56 /data/ruchita-v2/runs/P15_lib_20261122/campaign/phase20_strata/sets20/E20_S38.json
+2026-12-05T06:41:40Z free memory 1656 GiB; our compute processes 64
+2026-12-05T07:41:41Z free memory 1655 GiB; our compute processes 64
+2026-12-05T08:41:42Z free memory 1650 GiB; our compute processes 64
+2026-12-05T09:41:43Z free memory 1650 GiB; our compute processes 64
+2026-12-05T10:41:44Z free memory 1652 GiB; our compute processes 64
+2026-12-05T11:41:44Z free memory 1663 GiB; our compute processes 64
+2026-12-05T12:41:45Z free memory 1653 GiB; our compute processes 64
+2026-12-05T13:41:46Z free memory 1718 GiB; our compute processes 64
+2026-12-05T14:41:47Z free memory 1717 GiB; our compute processes 64
+2026-12-05T15:41:47Z free memory 1716 GiB; our compute processes 64
+2026-12-05T16:41:48Z free memory 1715 GiB; our compute processes 64
+2026-12-05T17:41:49Z free memory 1715 GiB; our compute processes 64
+2026-12-05T18:41:50Z free memory 1716 GiB; our compute processes 64
+2026-12-05T19:41:50Z free memory 1715 GiB; our compute processes 64
+2026-12-05T20:41:51Z free memory 1715 GiB; our compute processes 64
+2026-12-05T21:41:52Z free memory 1715 GiB; our compute processes 64
+2026-12-05T22:41:52Z free memory 1714 GiB; our compute processes 64
+2026-12-05T23:41:53Z free memory 1715 GiB; our compute processes 62
+2026-12-06T00:41:54Z free memory 1715 GiB; our compute processes 62
+2026-12-06T01:41:55Z free memory 1715 GiB; our compute processes 62
+2026-12-06T02:41:55Z free memory 1715 GiB; our compute processes 62
+2026-12-06T03:41:56Z free memory 1715 GiB; our compute processes 62
+2026-12-06T04:41:57Z free memory 1715 GiB; our compute processes 61
+2026-12-06T05:41:58Z free memory 1704 GiB; our compute processes 86
+2026-12-06T06:41:59Z free memory 1704 GiB; our compute processes 87
+2026-12-06T07:41:59Z free memory 1698 GiB; our compute processes 89
+2026-12-06T08:42:00Z free memory 1700 GiB; our compute processes 86
+2026-12-06T09:42:01Z free memory 1700 GiB; our compute processes 82
+2026-12-06T10:42:02Z free memory 1707 GiB; our compute processes 79
+2026-12-06T11:42:03Z free memory 1714 GiB; our compute processes 74
+2026-12-06T12:42:04Z free memory 1717 GiB; our compute processes 67
+2026-12-06T13:42:04Z free memory 1718 GiB; our compute processes 63
+2026-12-06T14:42:05Z free memory 1719 GiB; our compute processes 56
+2026-12-06T15:42:06Z free memory 1721 GiB; our compute processes 52
+2026-12-06T16:42:06Z free memory 1717 GiB; our compute processes 71
+2026-12-06T17:42:07Z free memory 1716 GiB; our compute processes 68
+2026-12-06T18:42:08Z free memory 1718 GiB; our compute processes 61
+2026-12-06T19:42:09Z free memory 1720 GiB; our compute processes 52
+2026-12-06T20:42:09Z free memory 1723 GiB; our compute processes 45
+2026-12-06T21:42:10Z free memory 1725 GiB; our compute processes 40
+2026-12-06T22:42:11Z free memory 1725 GiB; our compute processes 40
+2026-12-06T23:42:11Z free memory 1718 GiB; our compute processes 60
+2026-12-07T00:42:12Z free memory 1719 GiB; our compute processes 59
+2026-12-07T01:42:13Z free memory 1720 GiB; our compute processes 56
+2026-12-07T02:42:14Z free memory 1720 GiB; our compute processes 54
+2026-12-07T03:42:14Z free memory 1721 GiB; our compute processes 53
+2026-12-07T04:42:15Z free memory 1720 GiB; our compute processes 52
+2026-12-07T05:42:16Z free memory 1721 GiB; our compute processes 50
+2026-12-07T06:42:17Z free memory 1722 GiB; our compute processes 48
+2026-12-07T07:42:17Z free memory 1722 GiB; our compute processes 48
+2026-12-07T08:42:18Z free memory 1722 GiB; our compute processes 46
+2026-12-07T09:42:19Z free memory 1723 GiB; our compute processes 45
+2026-12-07T10:42:19Z free memory 1723 GiB; our compute processes 41
+2026-12-07T11:42:20Z free memory 1724 GiB; our compute processes 38
+2026-12-07T12:42:21Z free memory 1725 GiB; our compute processes 34
+2026-12-07T13:42:22Z free memory 1726 GiB; our compute processes 33
+2026-12-07T14:42:22Z free memory 1700 GiB; our compute processes 26
+2026-12-07T15:42:23Z free memory 1702 GiB; our compute processes 18
+2026-12-07T16:42:24Z free memory 1703 GiB; our compute processes 14
+2026-12-07T17:42:24Z free memory 1704 GiB; our compute processes 13
+2026-12-07T18:42:25Z free memory 1696 GiB; our compute processes 36
+2026-12-07T19:42:26Z free memory 1676 GiB; our compute processes 36
+2026-12-07T20:42:27Z free memory 1676 GiB; our compute processes 36
+2026-12-07T21:42:28Z free memory 1676 GiB; our compute processes 35
+2026-12-07T22:42:29Z free memory 1676 GiB; our compute processes 35
+2026-12-07T23:42:29Z free memory 1676 GiB; our compute processes 35
+2026-12-08T00:42:30Z free memory 1675 GiB; our compute processes 34
+2026-12-08T01:42:31Z free memory 1696 GiB; our compute processes 34
+2026-12-08T02:42:32Z free memory 1696 GiB; our compute processes 34
+2026-12-08T03:42:32Z free memory 1696 GiB; our compute processes 34
+2026-12-08T04:42:33Z free memory 1696 GiB; our compute processes 33
+2026-12-08T05:42:34Z free memory 1697 GiB; our compute processes 31
+2026-12-08T06:42:35Z free memory 1698 GiB; our compute processes 24
+2026-12-08T07:42:35Z free memory 1700 GiB; our compute processes 21
+2026-12-08T08:42:36Z free memory 1700 GiB; our compute processes 19
+2026-12-08T09:42:37Z free memory 1701 GiB; our compute processes 16
+2026-12-08T10:42:37Z free memory 1702 GiB; our compute processes 14
+2026-12-08T11:42:38Z free memory 1702 GiB; our compute processes 7
+2026-12-08T12:16:19Z E20_S38 pass 1 rc=0; INTERRUPTED and ERROR rows so far: {"qdir": "E20_S38", "rows": 0, "cpu_h": 0.0}
+{"processed": 4612, "decided": 4594, "status": {"UNSAT": 4185, "ALL_REFUTED": 409, "UNDECIDED": 18}, "complete": false, "m": 4612, "hits": [], "hit_files": [], "cpu_h": 2601.771, "statement": {"field_class": "n/a (question not complete)", "covers_char": null}, "path": "E20_S38/summary_20261208T121620Z.json"}
+{"qdir": "E20_S38", "clean": true, "header_ok": true, "code_sha256": "d173a4bfecc0c979b0daa14d4ba88688a29287302f386388e70fc6c1c9106ea6", "rows_with_cores_without_xcheck_unsat": 0, "clean_but_hit_files": false, "missing": 0, "status": {"UNSAT": 4185, "ALL_REFUTED": 409, "UNDECIDED": 18}}
+2026-12-08T12:16:28Z report written: /data/ruchita-v2/runs/P15_lib_20261122/campaign/phase20_strata/results/strata20_20261208T121620Z.json
+2026-12-08T12:16:37Z report written: /data/ruchita-v2/runs/P15_lib_20261122/campaign/phase20_strata/results/strata20_20261208T121628Z.json
+2026-12-08T12:16:37Z driver end

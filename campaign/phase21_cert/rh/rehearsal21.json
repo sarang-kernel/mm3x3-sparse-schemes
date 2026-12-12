@@ -1,0 +1,129 @@
+{
+ "exits": {
+  "E21_RH": 0,
+  "E21_RH_TC": 0
+ },
+ "checks": {
+  "E21_RH_code_sha256": true,
+  "E21_RH_all_sets_have_rows": true,
+  "E21_RH_TC_code_sha256": true,
+  "E21_RH_TC_all_sets_have_rows": true,
+  "rh_pending_and_certified": true,
+  "tc_solved_R_138": true,
+  "no_support_137": true,
+  "pilot_proof_bit_for_bit_and_verified": false,
+  "no_pool_halt": true,
+  "cpu_within_80_h": true,
+  "memory_sampled": true
+ },
+ "rows": {
+  "0,8,10,12,14,22": {
+   "qdir": "E21_RH",
+   "status": "UNDECIDED",
+   "reason": "certificate_pending",
+   "joined": "ALL_REFUTED",
+   "tier": "checked",
+   "cpu_s": 869.29,
+   "pool_cpu_s": 1060.5,
+   "cores": 1,
+   "residual": 0,
+   "switch": true,
+   "kinds": []
+  },
+  "7,8,10,12,17,21": {
+   "qdir": "E21_RH",
+   "status": "UNDECIDED",
+   "reason": "certificate_pending",
+   "joined": "ALL_REFUTED",
+   "tier": "checked",
+   "cpu_s": 536.4,
+   "pool_cpu_s": 663.5,
+   "cores": 1,
+   "residual": 0,
+   "switch": true,
+   "kinds": []
+  },
+  "0,3,8,12,20,21": {
+   "qdir": "E21_RH_TC",
+   "status": "SOLVED",
+   "reason": null,
+   "joined": "SOLVED",
+   "tier": null,
+   "cpu_s": 1104.27,
+   "pool_cpu_s": 0.0,
+   "cores": 0,
+   "residual": 1,
+   "switch": true,
+   "kinds": [
+    [
+     "R",
+     138,
+     true
+    ]
+   ]
+  }
+ },
+ "pilot_resolve": {
+  "cpu_s": 1.9,
+  "solve": {
+   "rc": -9,
+   "cpu_s": 1.8,
+   "wall_s": 1.8
+  },
+  "check": {
+   "rc": 1,
+   "cpu_s": 0.2,
+   "wall_s": 0.2,
+   "verified": false
+  },
+  "proof_sha256": "bbd84e752b9fe088b72593932cde90e0270ba64479ea68e9a32e271a5c180973",
+  "pilot_sha256": "8bdab13202ea7f89129acc1cdfd402ef72339b1487ffd2423dbbd9282492db3e",
+  "equal": false,
+  "proof_bytes": 8556544,
+  "maxrss_kb": 34992
+ },
+ "records": [
+  {
+   "job": "pending:E21_RH:7,8,10,12,17,21:58b283c5d1fbd5cf",
+   "outcome": "checked",
+   "attempt": 1,
+   "cpu_s": 663.5,
+   "rss_kb": {
+    "xcore_build": 132092,
+    "solve": 44816,
+    "check": 39984,
+    "digest": 16596
+   },
+   "proof_size": 1907342373
+  },
+  {
+   "job": "pending:E21_RH:0,8,10,12,14,22:c944619124ad8665",
+   "outcome": "checked",
+   "attempt": 1,
+   "cpu_s": 1060.5,
+   "rss_kb": {
+    "xcore_build": 133776,
+    "solve": 54512,
+    "check": 39936,
+    "digest": 16620
+   },
+   "proof_size": 2905216367
+  }
+ ],
+ "cpu_h": {
+  "shards": 0.7,
+  "pool": 0.48,
+  "pilot": 0.0,
+  "total": 1.18
+ },
+ "peak_rss_gib": {
+  "shard": 0.354,
+  "pool": 0.128
+ },
+ "memory": {
+  "memtotal_gib": 1842.6,
+  "quarter_gib": 460.6
+ },
+ "w21": 80,
+ "ok": false
+}

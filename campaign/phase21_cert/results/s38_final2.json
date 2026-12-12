@@ -1,0 +1,238 @@
+{
+ "src_phase20": {
+  "q3": 1852,
+  "p16": 0,
+  "p17": 0,
+  "p20": 4604,
+  "none": 19
+ },
+ "statuses_phase20": {
+  "UNSAT": 5887,
+  "ALL_REFUTED": 569,
+  "undecided": 19
+ },
+ "statuses_e21_p20": {
+  "ALL_REFUTED": 19
+ },
+ "e21_p20_header_budget": 137,
+ "phase20_undecided": 19,
+ "e21_p20_decided": 19,
+ "covered": true,
+ "complete": true,
+ "g20": "pass",
+ "field_class_phase20_rows": "every field",
+ "field_class_with_phase21": "every field",
+ "refuted_rows": {
+  "phase20_and_earlier": 569,
+  "e21_p20": 19
+ },
+ "nc17": {
+  "cegar": 0
+ },
+ "nc20": {
+  "cegar": 7
+ },
+ "cegar_sets_phase20": [
+  [
+   3,
+   8,
+   9,
+   10,
+   11,
+   16
+  ],
+  [
+   3,
+   8,
+   9,
+   13,
+   18,
+   22
+  ],
+  [
+   3,
+   8,
+   9,
+   13,
+   20,
+   22
+  ],
+  [
+   3,
+   8,
+   11,
+   14,
+   16,
+   18
+  ],
+  [
+   3,
+   8,
+   11,
+   14,
+   16,
+   22
+  ],
+  [
+   3,
+   11,
+   14,
+   16,
+   20,
+   22
+  ],
+  [
+   8,
+   9,
+   13,
+   18,
+   20,
+   22
+  ]
+ ],
+ "cegar_sets_phase17": [],
+ "section7_cegar20": [
+  {
+   "freed": [
+    3,
+    8,
+    9,
+    10,
+    11,
+    16
+   ],
+   "last": {
+    "src": "E20_S38",
+    "outcome": "checked",
+    "answer": "UNSAT",
+    "check": "verified"
+   }
+  },
+  {
+   "freed": [
+    3,
+    8,
+    9,
+    13,
+    18,
+    22
+   ],
+   "last": {
+    "src": "E20_S38",
+    "outcome": "checked",
+    "answer": "UNSAT",
+    "check": "verified"
+   }
+  },
+  {
+   "freed": [
+    3,
+    8,
+    9,
+    13,
+    20,
+    22
+   ],
+   "last": {
+    "src": "E20_S38",
+    "outcome": "checked",
+    "answer": "UNSAT",
+    "check": "verified"
+   }
+  },
+  {
+   "freed": [
+    3,
+    8,
+    11,
+    14,
+    16,
+    18
+   ],
+   "last": {
+    "src": "E20_S38",
+    "outcome": "checked",
+    "answer": "UNSAT",
+    "check": "verified"
+   }
+  },
+  {
+   "freed": [
+    3,
+    8,
+    11,
+    14,
+    16,
+    22
+   ],
+   "last": {
+    "src": "E20_S38",
+    "outcome": "checked",
+    "answer": "UNSAT",
+    "check": "verified"
+   }
+  },
+  {
+   "freed": [
+    3,
+    11,
+    14,
+    16,
+    20,
+    22
+   ],
+   "last": {
+    "src": "E20_S38",
+    "outcome": "checked",
+    "answer": "UNSAT",
+    "check": "verified"
+   }
+  },
+  {
+   "freed": [
+    8,
+    9,
+    13,
+    18,
+    20,
+    22
+   ],
+   "last": {
+    "src": "E20_S38",
+    "outcome": "checked",
+    "answer": "UNSAT",
+    "check": "verified"
+   }
+  }
+ ],
+ "section7_cegar17": [],
+ "closed20_digest": "70f5d968ab8642427cdf702bca2c57b4c0d7bd77c17dae1a5d2009e17d6ff155",
+ "n_reps": 50601,
+ "s_values": [
+  27,
+  28,
+  29,
+  30,
+  31,
+  32,
+  33,
+  34,
+  35,
+  36,
+  37,
+  38,
+  39,
+  40,
+  41,
+  42
+ ],
+ "strata_reps": {
+  "37": 7962,
+  "38": 6475,
+  "39": 4104,
+  "40": 2094,
+  "41": 756,
+  "42": 110
+ },
+ "stmt_phase20_function": "no scheme of rank at most 23 (freed products may vanish) and support at most 137 over every field keeps exactly the supports of the 17 products of R outside any freed sextuple whose supports in R sum to 38 (uncertified UNSAT answers of one solver with the second-solver checks of PREREG_phase16.md Section 3; 1852 of the representatives rest on Phase 13 Q3's rows and instrument, 0 on Phase 16's rows, 0 on Phase 17's rows and 4604 on Phase 20's rows, the rows of Phases 17 and 20 obtained with the limits of PREREG_phase17.md Section 2 (XCORE_TIMEOUT 43200, CEGAR_TIME_LIMIT 42000, CERT_END 43000, CEGAR_TIMEOUT 43200 s; code SHA-256 d173a4bfecc0c979...); closed: 7 cegar-class sets of Phase 20 without an agreement check of their class in V20; list digest of Phase 20's closures 70f5d968ab864242...)"
+}

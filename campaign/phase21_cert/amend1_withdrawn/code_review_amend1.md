@@ -1,0 +1,14 @@
+# Code review of amendment 1 (process limits), 3 December 2026
+
+Reviewer: the code reviewer. Static review of the change set against the pinned files; the tests had not been run. Verdict: CHANGES, with four should-level and two nit-level findings, none affecting the soundness of any proof.
+
+| finding | severity | claim | fix asked |
+|---|---|---|---|
+| A1 | should | The procedure installed the amended files and rewrote the pins without first waiting for the draining pool to exit; the running pool checks every file of pinned21.sha256 (Phase 20's pin among them) every hour, so any change while it runs halts it, and removing cert/STOP while the old pool lives lets the old limits admit jobs again. | Write cert/STOP, wait until the pool has exited and state.json shows no job, change pinned files only then, and remove cert/STOP after the re-pin. |
+| A2 | should | No registered command could write the new pins: pin21.sh refuses once the phase has started, and the order of the two pins was not stated (pinned21 records pinned20's digest, and t21_dry's D20 checks pinned20). | An amendment mode of the pin step that keeps every check except the not-started ones, and the order: Phase 20's files and pin first, then Phase 21's files, tests and pin, then the two drivers. |
+| A3 | should | The effect statement understated the load risk: 187 of ours plus other users' processes can oversubscribe 208 logical CPUs; whether 208 counts physical cores was not stated; decided rows can become undecided through wall-time limits; CPU per row grows under contention, so the projections and the end-date estimate used rates from the old load; Phase 20's wall-time class rule sends more rows to Phase 21. | State these, word the effect as decided rows can only become undecided, label the estimate, and register a rule for lowering W later that does not depend on outcomes. |
+| A4 | should | The dry checks did not test the new W constants or the limits at their boundaries. | Check the projection arguments of each variant and test one over and at each limit. |
+| A5 | nit | Section 8's dry-test limit and Section 9's W rule were not named; rh/w21 was set by hand without saying so. | Name the sections and state how rh/w21 was written. |
+| A6 | nit | The Phase 20 restart is sound as coded, but the driver's processes should be stopped by explicit PIDs, its output must go to a file, and the outcome of the pass that runs across the restart must be recorded. | Kill by PID, confirm the output file, record the orphaned pass's outcome. |
+
+Disposition: A1, A2, A4, A5 and A6 were addressed in a revised draft. A3 was tested by measurement on 6 December (bench_ht.txt): the node's 208 logical CPUs are 104 physical cores with two hardware threads each, and a thread runs at about 0.61 of its speed when its core's sibling is busy. The amendment was withdrawn before installation, and both phases kept their pinned limits (ledger entry 637).

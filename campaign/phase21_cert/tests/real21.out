@@ -1,0 +1,20 @@
+DIGEST summarize21.py 8f43adf61dfa87c3dad95b43367d444e976152981e7b362b3fac52424a648728
+DIGEST make_sets21.py 597bea1d483eac806978d677e43fbd4ff310edab555affeb32dfadea10728596
+DIGEST t21_synth.py fe0ed0b53ba9bc98e4b845d970902ca81c9e55d1ad458fa5b320f4d889c7f346
+PASS manifest21: block sizes
+PASS manifest21: budgets (TC and RH_TC 138, the rest 137)
+PASS set files: SHA-256 and set digests as in manifest21
+PASS manifest21: manifest20's SHA-256 and categories at s = 39 to 42
+PASS manifest21: known-hard sets 22, 28, 30, 5 at s = 39 to 42, equal to manifest20's
+PASS manifest21: roles (TC 4, V1 4 + 7, G20_U 8, G20_A 27, H39 to H42 = 22, 28, 30, 5)
+PASS E21_TC: one credited Q3 UNSAT set per stratum
+PASS E21_CTL: 46 sets, each with ctl_expected = its credited Q3 status
+PASS E21_CTL: 2 G20_U sets per stratum, all V1 sets, manifest20's G20_A sets of s = 39 to 42
+PASS E21_H: the known-hard sets in descending s
+PASS bulk blocks: sets of their stratum, canonical, no credited Q3 row, not known-hard, no role
+PASS bulk blocks with E21_H: the 5,076 sets without a deciding row (2,904, 1,522, 570, 80)
+PASS blocks are disjoint
+PASS rehearsal: credited ALL_REFUTED sets of s = 40 and 41 and a credited UNSAT set of s = 42, outside every role and block
+audit selection on the bulk sets (if all were UNSAT): 96 of 4991
+PASS regress: with no E21 row, the entries of s = 39 to 42 equal summarize20's
+T21_REAL_OK

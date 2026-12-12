@@ -1,0 +1,8 @@
+patch21 check: OK
+check_cores21 files: OK
+check_cores21: OK (07bd5d96226e06c11fd7f9221ce09045c632076e356ada525b791dbea11e729b)
+2026-12-03T01:57:22Z rehearsal copy /data/ruchita-v2/runs/P15_lib_20261122/campaign/phase21_rehearsal: check_cores21.sh passed; cert21.py ee5636be0f94932bed11660ee1e519ab3a76ae79db54d6af75dbfe66985dbe22, summarize21.py 8f43adf61dfa87c3dad95b43367d444e976152981e7b362b3fac52424a648728
+{"tools": {"cadical": "a00b12a1b2a54044b171cbd70818e77fd459e3e49da9de29c4d7cc589e45a918", "lrat-check": "24a561223ea0f61618b6d0d6741cc859d35778fb9d1f13c3fa2a183e0f39dd36"}, "unsat_rc": 20, "check_rc": 0, "check_verified": true, "bad_line": 0, "bad_rc": 1, "bad_verified": false, "bad_rejected": true, "cut_line": 192, "cut_rc": 1, "cut_verified": false, "sat_rc": 10, "sat_witness": true, "ok": true}
+2026-12-03T01:57:23Z start: the pool (pid 1638526) on the rows of E21_RH and E21_RH_TC, and the pilot re-solve (proof in /ephemeral/sarang/p21rh_pilot)
+2026-12-03T02:50:55Z the pool ended; the pilot re-solve exit 0
+{"ok": true, "checks": {"E21_RH_code_sha256": true, "E21_RH_all_sets_have_rows": true, "E21_RH_TC_code_sha256": true, "E21_RH_TC_all_sets_have_rows": true, "rh_pending_and_certified": true, "tc_solved_R_138": true, "no_support_137": true, "pilot_proof_bit_for_bit_and_verified": true, "no_pool_halt": true, "pool_jobs_checked": true, "cpu_within_80_h": true, "memory_sampled": true}, "cpu_h": {"shards": 0.7, "pool_first": 0.48, "pool": 0.47, "pilot_first": 0.0, "pilot": 0.87, "total": 2.52}, "peak": {"shard": 0.354, "pool": 0.129}, "w21": 80}

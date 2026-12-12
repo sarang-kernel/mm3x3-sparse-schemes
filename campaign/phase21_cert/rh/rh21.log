@@ -1,0 +1,14 @@
+patch21 check: OK
+check_cores21 files: OK
+check_cores21: files OK (code SHA-256 not checked)
+CORES21_OK
+patch21 check: OK
+check_cores21 files: OK
+check_cores21: OK (07bd5d96226e06c11fd7f9221ce09045c632076e356ada525b791dbea11e729b)
+2026-12-02T21:57:56Z rehearsal copy /data/ruchita-v2/runs/P15_lib_20261122/campaign/phase21_rehearsal: check_cores21.sh passed; controls.json 000e08e49029f033dd71167be0fc8211eedd57a315023f2b5fbad38cbdb78bd8 (phase21_cores's)
+{"files": {"E21_TC": 4, "E21_CTL": 46, "E21_H": 85, "E21_S42": 75, "E21_S41": 540, "E21_S40a": 498, "E21_S40b": 498, "E21_S40c": 498, "E21_S39a": 481, "E21_S39b": 481, "E21_S39c": 480, "E21_S39d": 480, "E21_S39e": 480, "E21_S39f": 480, "E21_RH": 2, "E21_RH_TC": 1}, "categories": {"39": {"representatives": 4104, "decided": 1200, "no_deciding_row": 2904}, "40": {"representatives": 2094, "decided": 572, "no_deciding_row": 1522}, "41": {"representatives": 756, "decided": 186, "no_deciding_row": 570}, "42": {"representatives": 110, "decided": 30, "no_deciding_row": 80}}}
+{"tools": {"cadical": "a00b12a1b2a54044b171cbd70818e77fd459e3e49da9de29c4d7cc589e45a918", "lrat-check": "24a561223ea0f61618b6d0d6741cc859d35778fb9d1f13c3fa2a183e0f39dd36"}, "unsat_rc": 20, "check_rc": 0, "check_verified": true, "bad_line": 0, "bad_rc": 1, "bad_verified": false, "bad_rejected": true, "sat_rc": 10, "sat_witness": true, "ok": true}
+2026-12-02T21:57:58Z start: E21_RH (W 2, budget 137, cap 50 h), E21_RH_TC (W 1, budget 138, cap 15 h), the pool (pid 518906) and the pilot re-solve
+2026-12-02T22:17:59Z run_q14.sh exits: E21_RH 0, E21_RH_TC 0; waiting for the pool and the pilot re-solve
+2026-12-02T22:30:59Z the pool ended; the pilot re-solve exit 0
+{"ok": false, "checks": {"E21_RH_code_sha256": true, "E21_RH_all_sets_have_rows": true, "E21_RH_TC_code_sha256": true, "E21_RH_TC_all_sets_have_rows": true, "rh_pending_and_certified": true, "tc_solved_R_138": true, "no_support_137": true, "pilot_proof_bit_for_bit_and_verified": false, "no_pool_halt": true, "cpu_within_80_h": true, "memory_sampled": true}, "cpu_h": {"shards": 0.7, "pool": 0.48, "pilot": 0.0, "total": 1.18}, "peak": {"shard": 0.354, "pool": 0.128}, "w21": 80}

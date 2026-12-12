@@ -1,0 +1,89 @@
+DIGEST t21_synth.py fe0ed0b53ba9bc98e4b845d970902ca81c9e55d1ad458fa5b320f4d889c7f346
+DIGEST summarize21.py 8f43adf61dfa87c3dad95b43367d444e976152981e7b362b3fac52424a648728
+copy of summarize21.py in the scratch tree: equal
+DIGEST cert21.py ee5636be0f94932bed11660ee1e519ab3a76ae79db54d6af75dbfe66985dbe22
+copy of cert21.py in the scratch tree: equal
+DIGEST make_sets21.py 597bea1d483eac806978d677e43fbd4ff310edab555affeb32dfadea10728596
+copy of make_sets21.py in the scratch tree: equal
+PASS join: a checked record with the row's digest: ALL_REFUTED, tier III, ended
+PASS join: digest mismatch: UNDECIDED certificate_digest_mismatch with an event
+PASS join: a record of another row (line SHA-256): digest mismatch
+PASS join: no record: UNDECIDED certificate_pending, not ended
+PASS join: rejected at attempt 1: tail pending (not ended); at attempt 2: certificate_rejected (ended)
+PASS join: limit at attempt 1: tail pending (not ended); at attempt 2: certificate_limit (ended)
+PASS join: crash at attempt 1: tail pending (not ended); at attempt 2: certificate_crash (ended)
+PASS join: disk at attempt 1: tail pending (not ended); at attempt 2: certificate_disk (ended)
+PASS join: sat: UNDECIDED certificate_sat, ended
+PASS join: construction: UNDECIDED certificate_construction, ended
+PASS join: cap: UNDECIDED certificate_cap, ended
+PASS join: the last attempt wins (limit, then checked: ALL_REFUTED; both attempts' CPU)
+PASS join: rejected, then other proof bytes checked: ALL_REFUTED with an event
+PASS join: rejected, then the same proof bytes checked: UNDECIDED checker_inconsistent
+PASS join: an UNSAT row is tier I, ended, without a record
+PASS join: a halt record: certificate_pending, not ended (the attempt runs again)
+PASS join: a halt record at attempt 2: not ended
+PASS join: a checked record with build_ok false: certificate_record_mismatch (ended, with an event)
+PASS join: a checked record with read-back digest differs: certificate_record_mismatch (ended, with an event)
+PASS join: a checked record with own digest differs: certificate_record_mismatch (ended, with an event)
+PASS join: a checked record with check not verified: certificate_record_mismatch (ended, with an event)
+PASS join: a checked record with another CODE21: certificate_record_mismatch (ended, with an event)
+PASS join: the record's tools equal selftest.json's: ALL_REFUTED; other tools: certificate_record_mismatch
+PASS cleanq: a clean complete folder exits 0
+PASS cleanq: a row without p21_switch is unclean (exit 2)
+PASS cleanq: a row with xcheck_cores is unclean (exit 2)
+PASS cleanq: an ALL_REFUTED row is unclean (exit 2)
+PASS cleanq: a pending row without its lists is unclean (exit 2)
+PASS cleanq: a header budget other than the manifest's exits 4
+PASS cleanq: controls.json of other code exits 4
+PASS cleanq: a missing set exits 3
+PASS cleanq: a HIT file in a budget-137 folder exits 6
+PASS TC: four SOLVED rows with R-138 schemes pass (exit 0)
+PASS TC: an UNSAT row exits 3
+PASS TC: a pending row exits 3
+PASS TC: a NOT_EXHAUSTED row exits 8
+PASS CTL: every set agrees: pass, ended, can_start (46 agree)
+PASS CTL: one undecided set: still a pass
+PASS CTL: four undecided sets: inconclusive
+PASS CTL: an expected UNSAT set with a pending row is not final while its job has not ended
+PASS CTL: an expected UNSAT set certified ALL_REFUTED: disagree, can_start false
+PASS CTL: more patterns than Q3's credited row: disagree (pattern count)
+PASS CTL: a pending row without a record: not final, can_start (45 agree)
+PASS CTL: an unclean row: unclean
+PASS E21_H: s = 42 with one NOT_EXHAUSTED row: h = 1, final
+PASS E21_H: s = 41 all UNSAT: h = 0
+PASS E21_H: a set C2_Q3 refuted ALL_REFUTED and decided UNSAT here: a C2_Q3 mismatch (exit 3)
+PASS E21_H: a pending row without a record: not final
+PASS pending: --s counts the stratum's own unended rows (s = 42: 1, s = 41: 0); --main: 1
+PASS E21_H: an ERROR row and a missing row count in h (h = 3 with the NOT_EXHAUSTED row), not final
+PASS E21_H: SOLVED here against C2_Q3's deciding ALL_REFUTED: a C2_Q3 mismatch
+PASS projection: no Phase 21 row: Q3 shares, u = q, mU 1.4 x and mA 2.75 x Q3's means, mH = T = 43,200 s
+PASS projection: the per-set value is the registered formula (11732.7 s)
+PASS projection: E21_H final for s = 42 with h = 1 of 5: u = q x 2/7, mH and T from E21_H's rows
+PASS projection: 40 measured rows: a = 10/40, u = q = (6 + 1)/42, mU and mA from them (shard and pool CPU)
+PASS projection: fewer than 10 UNSAT rows: mU from Phase 20's G20_U rows
+PASS gate: S41 fits a large cap; reserve = W x max(4 h, p95 shard) + pool x max(2 h, p95 pool) + 4 x 30 h (596.4 h)
+PASS gate: S41 does not fit a cap just below used + 1.2 x projection + reserve (exit 1)
+PASS admitted: S40's re-gate does not count its own admitted blocks; S39's gate counts them (1.2 x 1732.5 h)
+PASS admitted: a block whose shards ended counts its 10 unended jobs at max(1 h, mean pool CPU) x 1.2 = 12 h
+PASS Section 7: the SEC7 target has no projection of its own; admitted and reserve are reported
+PASS used: shards (cpu files) + pool (cpu.json) + rehearsal (shards and pool) + measurements
+PASS entries: s = 42 complete with every Phase 21 row decided; tiers add up (UNSAT tier I, checked closures tier III)
+PASS entries: s = 42's statement names the tiers and the checked proofs
+PASS entries: s = 41 incomplete; its pending rows without a record undecided ('certificate_pending (Phase 21 row)')
+PASS entries: a Phase 21 row of a credited set outside the controls is a conflict
+PASS entries: s = 40 'not run (cap)' and s = 39 'not run (decision)' for sets with no row
+PASS undecided: ERROR row 1 + main-pass pending 1 + 5 missing sets = 7 (the tail-pending row is not counted)
+PASS section7: audit 5 selected, 4 run (one cap-killed), 1 not run (cap), checked 3, no discrepancy, 1 without a decision, r median 1.2 max 3.0; closures by source; pilot digests equal
+PASS audit clause after END: the counts (5 of the sample, 4 re-solved, 3 checked, 0 discrepancies, 1 without a decision, 1 not run)
+PASS section7: a closure whose digest differs from the pilot's and a sat audit are reported
+PASS strata: a sat in Section 7 and a pilot digest difference veto every statement (exit 3)
+PASS E21_P20: the second-solver rows of E20_CAL's H37/H38 sets, E20_S37 and E20_S38 only
+PASS E21_P20: the other undecided rows listed by reason
+PASS pool: without SECTION7_GO, a pending job and a tail retry (limit at attempt 1), no audit
+PASS pool: with SECTION7_GO, one audit job: the non-trivial UNSAT row whose key is 0 mod 50; order pending, tail, Section 7
+PASS pool: a halt at attempt 1 is requeued as attempt 1 (main pass)
+PASS pool: limit at attempt 1, then a halt at attempt 2: requeued as attempt 2 (tail) with prev = the limit record
+PASS pool: halt, rejected (attempt 1), halt, then checked with the same proof bytes (attempt 2): the pool halts (checker inconsistent)
+PASS pool: ... checked with other proof bytes: no halt, an alert
+PASS join: halt records between a rejection and a check with the same proof bytes: checker_inconsistent
+T21_SYNTH_OK

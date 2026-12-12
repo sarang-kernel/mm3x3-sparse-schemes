@@ -1,0 +1,60 @@
+DIGEST cert21.py 9934f959932e3a3beed2d1675f4a9b480daa71349b554a958bf2b8c4d386766e
+DIGEST t21_cert.py fbcaf11318ad127c3cb5dc0bafdb5d93121167aa63f4879ff032bfbcc853bd5a
+SCRATCH /ephemeral/sarang/t21/20261208T164259Z
+{"tools": {"cadical": "a00b12a1b2a54044b171cbd70818e77fd459e3e49da9de29c4d7cc589e45a918", "lrat-check": "24a561223ea0f61618b6d0d6741cc859d35778fb9d1f13c3fa2a183e0f39dd36"}, "unsat_rc": 20, "check_rc": 0, "check_verified": true, "bad_line": 0, "bad_rc": 1, "bad_verified": false, "bad_rejected": true, "cut_line": 192, "cut_rc": 1, "cut_verified": false, "sat_rc": 10, "sat_witness": true, "ok": true}
+PASS A: the tools' self-test passes (UNSAT and verified, one changed hint rejected, SAT with a witness)
+PASS A: the proof cut before its empty clause is not verified (a short write is not accepted)
+PASS B 3,8,11,16: switch off ALL_REFUTED with cores and second solver UNSAT; on a pending row (lists, no second solver)
+PASS B 3,8,11,16: cores_list and residual_list equal the switch-off row's cores and residual patterns
+PASS B 3,8,11,16: the rows are equal apart from times and the P3 and P4 fields
+PASS B 3,8,16,20: switch off ALL_REFUTED with cores and second solver UNSAT; on a pending row (lists, no second solver)
+PASS B 3,8,16,20: cores_list and residual_list equal the switch-off row's cores and residual patterns
+PASS B 3,8,16,20: the rows are equal apart from times and the P3 and P4 fields
+PASS B 3,8,16,22: switch off ALL_REFUTED with cores and second solver UNSAT; on a pending row (lists, no second solver)
+PASS B 3,8,16,22: cores_list and residual_list equal the switch-off row's cores and residual patterns
+PASS B 3,8,16,22: the rows are equal apart from times and the P3 and P4 fields
+PASS B 8,16,20,22: switch off ALL_REFUTED with cores and second solver UNSAT; on a pending row (lists, no second solver)
+PASS B 8,16,20,22: cores_list and residual_list equal the switch-off row's cores and residual patterns
+PASS B 8,16,20,22: the rows are equal apart from times and the P3 and P4 fields
+PASS B k2: switch off ALL_REFUTED with cores and second solver UNSAT; on a pending row (lists, no second solver)
+PASS B k2: cores_list and residual_list equal the switch-off row's cores and residual patterns
+PASS B k2: the rows are equal apart from times and the P3 and P4 fields
+PASS B k4: SOLVED both ways (one residual pattern, no core); the switch-on row carries the lists, no pending reason
+PASS B k13: NOT_EXHAUSTED both ways, no lists, the switch recorded
+PASS B k14: NOT_EXHAUSTED both ways, no lists, the switch recorded
+PASS B k15: UNDECIDED both ways, no lists, the switch recorded
+PASS B k16: switch off ALL_REFUTED with no core (residual decided by R17); on a pending row with no cores
+PASS B unsat: UNSAT both ways with no pattern, no lists
+PASS B run: exit 0, one header (scheme R, budget 137, the copy's code SHA-256), four pending rows
+PASS B run: the rows equal the in-process switch-on rows apart from times
+PASS C: exit 0; 6 pending jobs, 1 audit job and 4 closure jobs, every one checked at the first attempt
+PASS C: builds: captured = own = read-back digest, the DIMACS header read back, rebuild equal to the lists (pending)
+PASS C: each pending digest equals the formula rebuilt in this process from the row
+PASS C: a closure (switch-off row's detail) has the digest of the pending job of the same set
+PASS C: the audit job is the UNSAT row's pattern formula alone
+PASS C: no proof left, every DIMACS file kept compressed, k16's formula with no core clause
+PASS C: summarize21's join: every pending row ALL_REFUTED, tier III, ended
+PASS C: the CPU of the pool is recorded (cpu.json = the records' sum within a second per job)
+PASS D1: k2 has a core whose removal leaves second_solver's formula satisfiable (control k12)
+PASS D1: the pool halts (exit 5, POOL_HALT 'sat outcome'), outcome sat, build ok and rebuild equal
+PASS D1: the model satisfies the DIMACS file, is decoded to 5 freed rows and decided (infeasible_all_fields)
+PASS D2: attempt 1 rejected (proof kept, ALERT_*_REJECTED), the tail pass reuses the DIMACS file and its proof is checked
+PASS D2: the same proof bytes got two verdicts: the pool halts
+PASS D3: rejected then checked with other proof bytes: an alert, no halt
+PASS D3: a rejected proof of a control halts
+PASS D3: one final rejection is an alert; the second halts
+PASS E1: both jobs end attempt 1 at the proof limit and are checked in the tail pass (reused DIMACS); exit 0 at END
+PASS E2: attempt 1: solve, check and memory outcomes and one checked job ({'3,8,16,22': ('limit', 'memory_or_failure'), '8,16,20,22': ('checked', None), '3,8,11,16': ('limit', 'solve'), '3,8,16,20': ('limit', 'check')})
+PASS E2: the three limited jobs are checked in the tail pass with the kept DIMACS file
+PASS E2: the memory step's peak and the steps' CPU are recorded
+PASS F: the hanging solve ran and a SIGKILLed pool leaves no process naming the proof folder
+PASS F: the restart kills the orphan, removes the partial proof and certifies the job
+PASS G: the 10 pilot closures rebuilt from their Phase 17 rows have the pilot's clause digests
+PASS G: the 3 SAT controls' pattern formulas have the pilot's digests (audit mode)
+PASS G: Phase 20's closures only after P20_ENDED, and only of the second-solver or cegar class
+PASS H: a cap that keeps back every job: exit 0 at END, one record with outcome cap, not started, no CPU
+PASS H: joined UNDECIDED certificate_cap, ended
+PASS H2: without sec7.json audit jobs do not start and are not counted as capped
+PASS H2: the audit's cap (190 + 15 > 200 CPU-h) keeps audit jobs back, not closure or pending jobs
+PASS H2: the Section 7 limit (190 + 15 > 200 CPU-h) keeps closure jobs back, not pending jobs
+CERT21_OK

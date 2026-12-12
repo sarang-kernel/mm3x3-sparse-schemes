@@ -1,0 +1,474 @@
+{
+ "rows": [
+  {
+   "s": 38,
+   "status": "ALL_REFUTED",
+   "cls": "cegar",
+   "e21_p20": true,
+   "n": 6
+  },
+  {
+   "s": 38,
+   "status": "ALL_REFUTED",
+   "cls": "neither",
+   "e21_p20": true,
+   "n": 13
+  },
+  {
+   "s": 39,
+   "status": "ALL_REFUTED",
+   "cls": "cegar",
+   "e21_p20": false,
+   "n": 110
+  },
+  {
+   "s": 39,
+   "status": "ALL_REFUTED",
+   "cls": "neither",
+   "e21_p20": false,
+   "n": 463
+  },
+  {
+   "s": 39,
+   "status": "UNSAT",
+   "cls": "cegar",
+   "e21_p20": false,
+   "n": 46
+  },
+  {
+   "s": 39,
+   "status": "UNSAT",
+   "cls": "neither",
+   "e21_p20": false,
+   "n": 2278
+  },
+  {
+   "s": 39,
+   "status": "UNSAT",
+   "cls": "second_solver",
+   "e21_p20": false,
+   "n": 7
+  },
+  {
+   "s": 40,
+   "status": "ALL_REFUTED",
+   "cls": "cegar",
+   "e21_p20": false,
+   "n": 105
+  },
+  {
+   "s": 40,
+   "status": "ALL_REFUTED",
+   "cls": "neither",
+   "e21_p20": false,
+   "n": 237
+  },
+  {
+   "s": 40,
+   "status": "UNSAT",
+   "cls": "cegar",
+   "e21_p20": false,
+   "n": 47
+  },
+  {
+   "s": 40,
+   "status": "UNSAT",
+   "cls": "neither",
+   "e21_p20": false,
+   "n": 1127
+  },
+  {
+   "s": 40,
+   "status": "UNSAT",
+   "cls": "second_solver",
+   "e21_p20": false,
+   "n": 6
+  },
+  {
+   "s": 41,
+   "status": "ALL_REFUTED",
+   "cls": "cegar",
+   "e21_p20": false,
+   "n": 44
+  },
+  {
+   "s": 41,
+   "status": "ALL_REFUTED",
+   "cls": "neither",
+   "e21_p20": false,
+   "n": 216
+  },
+  {
+   "s": 41,
+   "status": "UNSAT",
+   "cls": "cegar",
+   "e21_p20": false,
+   "n": 4
+  },
+  {
+   "s": 41,
+   "status": "UNSAT",
+   "cls": "neither",
+   "e21_p20": false,
+   "n": 306
+  },
+  {
+   "s": 42,
+   "status": "ALL_REFUTED",
+   "cls": "cegar",
+   "e21_p20": false,
+   "n": 10
+  },
+  {
+   "s": 42,
+   "status": "ALL_REFUTED",
+   "cls": "neither",
+   "e21_p20": false,
+   "n": 29
+  },
+  {
+   "s": 42,
+   "status": "UNSAT",
+   "cls": "neither",
+   "e21_p20": false,
+   "n": 41
+  }
+ ],
+ "examples": {
+  "42": [
+   {
+    "freed": [
+     3,
+     8,
+     10,
+     18,
+     20,
+     22
+    ],
+    "block": "E21_H",
+    "status": "ALL_REFUTED",
+    "cegar_s": 12185.76
+   },
+   {
+    "freed": [
+     3,
+     5,
+     8,
+     18,
+     20,
+     22
+    ],
+    "block": "E21_H",
+    "status": "ALL_REFUTED",
+    "cegar_s": 19484.59
+   },
+   {
+    "freed": [
+     3,
+     5,
+     8,
+     10,
+     18,
+     22
+    ],
+    "block": "E21_H",
+    "status": "ALL_REFUTED",
+    "cegar_s": 11168.58
+   },
+   {
+    "freed": [
+     0,
+     3,
+     5,
+     8,
+     20,
+     22
+    ],
+    "block": "E21_S42",
+    "status": "ALL_REFUTED",
+    "cegar_s": 6845.42
+   },
+   {
+    "freed": [
+     3,
+     8,
+     10,
+     18,
+     21,
+     22
+    ],
+    "block": "E21_S42",
+    "status": "ALL_REFUTED",
+    "cegar_s": 6082.97
+   }
+  ],
+  "41": [
+   {
+    "freed": [
+     3,
+     8,
+     9,
+     10,
+     18,
+     22
+    ],
+    "block": "E21_H",
+    "status": "ALL_REFUTED",
+    "cegar_s": 10638.78
+   },
+   {
+    "freed": [
+     3,
+     8,
+     14,
+     18,
+     20,
+     21
+    ],
+    "block": "E21_H",
+    "status": "ALL_REFUTED",
+    "cegar_s": 6729.84
+   },
+   {
+    "freed": [
+     0,
+     3,
+     5,
+     8,
+     9,
+     18
+    ],
+    "block": "E21_H",
+    "status": "ALL_REFUTED",
+    "cegar_s": 7294.73
+   },
+   {
+    "freed": [
+     3,
+     8,
+     10,
+     16,
+     18,
+     22
+    ],
+    "block": "E21_H",
+    "status": "ALL_REFUTED",
+    "cegar_s": 13177.34
+   },
+   {
+    "freed": [
+     0,
+     8,
+     9,
+     18,
+     20,
+     21
+    ],
+    "block": "E21_H",
+    "status": "ALL_REFUTED",
+    "cegar_s": 6730.29
+   }
+  ],
+  "40": [
+   {
+    "freed": [
+     8,
+     9,
+     10,
+     17,
+     18,
+     22
+    ],
+    "block": "E21_H",
+    "status": "UNSAT",
+    "cegar_s": 6801.34
+   },
+   {
+    "freed": [
+     3,
+     5,
+     8,
+     9,
+     16,
+     22
+    ],
+    "block": "E21_H",
+    "status": "ALL_REFUTED",
+    "cegar_s": 9457.05
+   },
+   {
+    "freed": [
+     3,
+     8,
+     9,
+     10,
+     16,
+     22
+    ],
+    "block": "E21_H",
+    "status": "ALL_REFUTED",
+    "cegar_s": 10469.83
+   },
+   {
+    "freed": [
+     3,
+     5,
+     9,
+     16,
+     18,
+     22
+    ],
+    "block": "E21_H",
+    "status": "ALL_REFUTED",
+    "cegar_s": 10295.19
+   },
+   {
+    "freed": [
+     3,
+     9,
+     16,
+     18,
+     20,
+     22
+    ],
+    "block": "E21_H",
+    "status": "ALL_REFUTED",
+    "cegar_s": 8433.86
+   }
+  ],
+  "39": [
+   {
+    "freed": [
+     3,
+     6,
+     8,
+     16,
+     20,
+     22
+    ],
+    "block": "E21_H",
+    "status": "ALL_REFUTED",
+    "cegar_s": 6982.42
+   },
+   {
+    "freed": [
+     3,
+     8,
+     11,
+     16,
+     20,
+     22
+    ],
+    "block": "E21_H",
+    "status": "ALL_REFUTED",
+    "cegar_s": 8906.5
+   },
+   {
+    "freed": [
+     3,
+     8,
+     9,
+     14,
+     16,
+     20
+    ],
+    "block": "E21_H",
+    "status": "ALL_REFUTED",
+    "cegar_s": 7767.33
+   },
+   {
+    "freed": [
+     3,
+     8,
+     9,
+     16,
+     19,
+     22
+    ],
+    "block": "E21_H",
+    "status": "ALL_REFUTED",
+    "cegar_s": 6966.54
+   },
+   {
+    "freed": [
+     3,
+     8,
+     9,
+     11,
+     20,
+     22
+    ],
+    "block": "E21_H",
+    "status": "ALL_REFUTED",
+    "cegar_s": 6914.18
+   }
+  ],
+  "38": [
+   {
+    "freed": [
+     3,
+     8,
+     9,
+     11,
+     16,
+     22
+    ],
+    "block": "E21_P20",
+    "status": "ALL_REFUTED",
+    "cegar_s": 6595.66
+   },
+   {
+    "freed": [
+     3,
+     5,
+     8,
+     13,
+     16,
+     20
+    ],
+    "block": "E21_P20",
+    "status": "ALL_REFUTED",
+    "cegar_s": 6086.99
+   },
+   {
+    "freed": [
+     3,
+     8,
+     13,
+     16,
+     20,
+     22
+    ],
+    "block": "E21_P20",
+    "status": "ALL_REFUTED",
+    "cegar_s": 6374.41
+   },
+   {
+    "freed": [
+     3,
+     8,
+     9,
+     11,
+     14,
+     20
+    ],
+    "block": "E21_P20",
+    "status": "ALL_REFUTED",
+    "cegar_s": 6107.09
+   },
+   {
+    "freed": [
+     3,
+     8,
+     9,
+     11,
+     16,
+     20
+    ],
+    "block": "E21_P20",
+    "status": "ALL_REFUTED",
+    "cegar_s": 6965.86
+   }
+  ]
+ }
+}
