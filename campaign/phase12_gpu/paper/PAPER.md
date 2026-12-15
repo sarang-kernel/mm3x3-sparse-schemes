@@ -1,6 +1,6 @@
 # Searching for sparser rank-23 schemes for 3x3 matrix multiplication: a record of methods, certificates and failures
 
-Version 1.4, 12 December 2026; it extends version 1.3 of 24 November 2026 by Phases 13 to 21 (Sections 17 to 25); the corrections to earlier versions are listed in ERRATA.md. Computations ran from 4 October to 12 December 2026: Phases 1 to 11 on one 8-core desktop computer, Phase 12 on a shared GPU node with exact computations beside the walks, and Phases 13 to 21, from 20 November to 12 December 2026, on the shared node of Phase 12. The recount of Section 29.7 was made on 18 November 2026 from logged results. Phases 20 and 21 were registered on 2 and 3 December 2026; Phase 20 ended on 8 December 2026 and Phase 21 on 12 December 2026 (Sections 24 and 25).
+Version 1.4.1, 12 December 2026; it extends version 1.3 of 24 November 2026 by Phases 13 to 21 (Sections 17 to 25). Version 1.4.1 differs from version 1.4 of the same day only in its reference list, which was checked against the Crossref, arXiv and Zenodo records and the publishers' pages, and in the citation labels that this check changed; the corrections to earlier versions are listed in ERRATA.md (Section 8 for version 1.4.1). Computations ran from 4 October to 12 December 2026: Phases 1 to 11 on one 8-core desktop computer, Phase 12 on a shared GPU node with exact computations beside the walks, and Phases 13 to 21, from 20 November to 12 December 2026, on the shared node of Phase 12. The recount of Section 29.7 was made on 18 November 2026 from logged results. Phases 20 and 21 were registered on 2 and 3 December 2026; Phase 20 ended on 8 December 2026 and Phase 21 on 12 December 2026 (Sections 24 and 25).
 
 ## Contents
 
@@ -132,8 +132,8 @@ Table 2 states, for each result, the closest prior work we found and what we cla
 | F2 support floor: orbit-minimum support at least 139 over all 62,239 published F2 decompositions, reached only by Smirnov's class | Kauers and Moosbauer 2023 (components, not support); Tomar 2026 | new, conditional on the collection |
 | support at least 87 for every rank-23 scheme over any field | no study of minimum support found | new and elementary |
 | four inequivalent integer support-139 classes over F3 | Smirnov 2013 (one class); Heule, Kauers and Seidl 2021 (c235e) | new integer classes, not new schemes over F2 |
-| no decomposition of rank below 26 over F3 has a symmetry of order 13 | Burichenko 2022a, 2022b, 2022c; Jason Yang 2024; Ballard, Ikenmeyer, Landsberg and Ryder 2019; Moosbauer and Poole 2025 | new |
-| symmetric rank-22 exclusions over F3 | Jason Yang 2024 (F2, rank at most 21); Burichenko 2022a, 2022b | new as F3 instances; the method is Jason Yang's |
+| no decomposition of rank below 26 over F3 has a symmetry of order 13 | Burichenko 2022, 2023, 2026; Jason Yang 2024; Ballard, Ikenmeyer, Landsberg and Ryder 2019; Moosbauer and Poole 2025 | new |
+| symmetric rank-22 exclusions over F3 | Jason Yang 2024 (F2, rank at most 21); Burichenko 2022, 2023 | new as F3 instances; the method is Jason Yang's |
 | census of 318 schemes modulo 3, barriers, exact closure over Z[1/2] at cap 144, extended to cap 145 on the same grid in Phase 12 (Section 16.2.4) | Kauers and Moosbauer 2023 (F2 census); Perminov 2026a | new numbers for a credited method |
 | error tensor of Smirnov's approximate algorithm has full flattening rank; no rank 22 by absorbing at most 6 products | Bini, Capovani, Romani and Lotti 1979; Solomonik and Bläser 2026 | new small negative result |
 | Kruskal pre-filter and span restriction for rebuilds | Kruskal 1977; SAT encodings of Heule, Kauers and Seidl | engineering contribution |
@@ -234,7 +234,7 @@ The general lower bound on the rank of T is 19 (Bläser 2003). In 2026 the bound
 | rank at least 21 | F2 | Wang 2026b; independently Yang et al. 2026 |
 | rank at least 22 | F2 and the integers | Rudich and Rousseau 2026 (1 October 2026) |
 | rank equal to 23 | F2, hence the integers | Tomar 2026 (8 October 2026) |
-| border rank at least 17 | general | Conner, Harper and Landsberg 2019 |
+| border rank at least 17 | general | Conner, Harper and Landsberg 2023 |
 
 Table 4 shows that rank 22 was excluded over F2 and over the integers during 2026, while for F3, Q and C the best rank bound remains 19.
 
@@ -242,9 +242,9 @@ Tomar's result appeared on 8 October 2026, during Phase 1 of this study. It come
 
 The step from F2 to the integers is the reduction law of Section 2.4. An integer scheme of rank 22 would reduce modulo 2 to a scheme over F2 of rank at most 22, which Tomar's theorem excludes. The same argument applies to a rational scheme whose denominators are all odd. A rational scheme of rank 22 must therefore have an even denominator somewhere. This is an immediate corollary of Tomar (2026); Moran, Schwartz and Yuan (2026) study the related passage from complex to rational schemes. We found no earlier lower bound on the support of a rank-23 scheme; our bound of 87 (Section 1.5) is elementary.
 
-Symmetry has been used to exclude schemes. Burichenko studied the symmetries of Strassen's algorithm and of matrix multiplication algorithms in general (Burichenko 2014; Burichenko 2015). He proved that no algorithm for 3x3 matrices of length at most 23 has the symmetry group $S_4 \times S_3$ (Burichenko 2022a; Burichenko 2022b) and that the automorphism group of a hypothetical algorithm of length at most 22 embeds in a group $S_l \times S_3$ (Burichenko 2022c). This embedding does not imply our result on symmetries of order 13, since a 13-cycle embeds in $S_l$ for every $l$ of 13 or more. Jason Yang (2024) ruled out symmetric decompositions over F2 of rank at most 21 with SAT, Ballard, Ikenmeyer, Landsberg and Ryder (2019) studied the geometry of rank-23 decompositions, including cyclically symmetric ones, and Moosbauer and Poole (2025) searched flip graphs with symmetry. Chiantini, Ikenmeyer, Landsberg and Ottaviani (2019) did the same geometric study for 2x2 matrices, and Chiantini, Hauenstein, Ikenmeyer et al. (2018) related polynomials to the exponent of matrix multiplication.
+Symmetry has been used to exclude schemes. Burichenko studied the symmetries of Strassen's algorithm and of matrix multiplication algorithms in general (Burichenko 2014; Burichenko 2015). He proved that no algorithm for 3x3 matrices of length at most 23 has the symmetry group $S_4 \times S_3$ (Burichenko 2022; Burichenko 2023) and that the automorphism group of a hypothetical algorithm of length at most 22 embeds in a group $S_l \times S_3$ (Burichenko 2026). This embedding does not imply our result on symmetries of order 13, since a 13-cycle embeds in $S_l$ for every $l$ of 13 or more. Jason Yang (2024) ruled out symmetric decompositions over F2 of rank at most 21 with SAT, Ballard, Ikenmeyer, Landsberg and Ryder (2019) studied the geometry of rank-23 decompositions, including cyclically symmetric ones, and Moosbauer and Poole (2025) searched flip graphs with symmetry. Chiantini, Ikenmeyer, Landsberg and Ottaviani (2019) did the same geometric study for 2x2 matrices, and Chiantini, Hauenstein, Ikenmeyer et al. (2018) related polynomials to the exponent of matrix multiplication.
 
-The border rank of T is the smallest $r$ such that T is a limit of tensors of rank $r$. It can be smaller than the rank. Approximate algorithms, which compute AB up to an error that vanishes as a parameter goes to zero, go back to Bini, Capovani, Romani and Lotti (1979). Schönhage (1981) gave an approximate algorithm for 3x3 matrices with 21 products, and Smirnov gave one of border rank 20. With the lower bound of Conner, Harper and Landsberg (2019), the border rank of T therefore lies between 17 and 20, well below 23. This creates a known obstruction for continuous relaxations of the Brent equations. A continuous optimiser can drive the residual towards zero along tensors of rank 23 that approach T without converging to a scheme. The underlying ill-posedness of best low-rank approximation was shown by de Silva and Lim (2008) and is treated by Landsberg (2012); the three-qubit W state of Dür, Vidal and Cirac (2000) is the standard small example, and Andreini et al. (2026) report similar numerical behaviour. Our contribution on this point is a measurement only (Section 11).
+The border rank of T is the smallest $r$ such that T is a limit of tensors of rank $r$. It can be smaller than the rank. Approximate algorithms, which compute AB up to an error that vanishes as a parameter goes to zero, go back to Bini, Capovani, Romani and Lotti (1979). Schönhage (1981) gave an approximate algorithm for 3x3 matrices with 21 products, and Smirnov gave one of border rank 20. With the lower bound of Conner, Harper and Landsberg (2023), the border rank of T therefore lies between 17 and 20, well below 23. This creates a known obstruction for continuous relaxations of the Brent equations. A continuous optimiser can drive the residual towards zero along tensors of rank 23 that approach T without converging to a scheme. The underlying ill-posedness of best low-rank approximation was shown by de Silva and Lim (2008) and is treated by Landsberg (2012); the three-qubit W state of Dür, Vidal and Cirac (2000) is the standard small example, and Andreini et al. (2026) report similar numerical behaviour. Our contribution on this point is a measurement only (Section 11).
 
 ### 2.9 What the prior results leave open
 
@@ -1205,14 +1205,14 @@ The gate passed: after seeding, both 142s were elites (cell0001 in the C01 class
 
 #### 5.6.4 The 2025 to 2026 low-addition schemes
 
-Six recent papers report rank-23 schemes with 52 to 60 additions after common subexpressions are shared. They postdate the Heule, Kauers and Seidl collection and had never been checked for support, which is what the hill scores, so a check was a cheap lookup (results/RESULT_addition_papers.md). The sources were arXiv 2609.06588 (Nielsen 2026, 52 additions), 2607.28676 (Karunaratne and Idamekorala 2026, 55), 2604.27645 (Sun 2026, 56), 2512.21980 (Perminov 2025, 58) and 2508.03857 (Stapleton 2025, 60). The paper with 59 additions, arXiv 2601.05272, gives no scheme in the paper itself, only an external repository, which was not fetched. Authors were taken from the author fields of the arXiv abstract pages; the attribution of the 52-addition paper was corrected in Phase 7 (results/CITATION_AUDIT.md). The schemes were parsed from the papers' own listings or verification code. The 52-addition scheme is stated in a changed basis (the Karstadt and Schwartz technique), so we composed it with the three basis-change matrices from the paper's own verification script; the result has per-slot supports 52, 52 and 45. Two parsing faults were caught by the exactness check. The first parse of the 56-addition scheme reproduced the wrong tensor, because a product definition was split across a line break in the rendered text; a corrected parser fixed it. The 58-addition scheme is given as straight-line code and was evaluated symbolically with small custom classes for linear forms. The rule taken from this was to verify every parsed scheme exactly before use and to prefer source files over rendered text.
+Six recent papers report rank-23 schemes with 52 to 60 additions after common subexpressions are shared. They postdate the Heule, Kauers and Seidl collection and had never been checked for support, which is what the hill scores, so a check was a cheap lookup (results/RESULT_addition_papers.md). The sources were arXiv 2609.06588 (Nielsen 2026, 52 additions), 2607.28676 (Karunaratne and Idamekorala 2026, 55), 2604.27645 (Sun 2026, 56), 2512.21980 (Perminov 2025a, 58) and 2508.03857 (Stapleton 2025, 60). The paper with 59 additions, arXiv 2601.05272, gives no scheme in the paper itself, only an external repository, which was not fetched. Authors were taken from the author fields of the arXiv abstract pages; the attribution of the 52-addition paper was corrected in Phase 7 (results/CITATION_AUDIT.md). The schemes were parsed from the papers' own listings or verification code. The 52-addition scheme is stated in a changed basis (the Karstadt and Schwartz technique), so we composed it with the three basis-change matrices from the paper's own verification script; the result has per-slot supports 52, 52 and 45. Two parsing faults were caught by the exactness check. The first parse of the 56-addition scheme reproduced the wrong tensor, because a product definition was split across a line break in the rendered text; a corrected parser fixed it. The 58-addition scheme is given as straight-line code and was evaluated symbolically with small custom classes for linear forms. The rule taken from this was to verify every parsed scheme exactly before use and to prefer source files over rendered text.
 
 | scheme | support as published | best support after basis change mod 3 (40 restarts) | perfect pairing | core class (MAP-Elites cell) | class best known |
 |---|---|---|---|---|---|
 | 52 additions (Nielsen 2026) | 149 | 148 | yes | Smirnov's | 138 |
 | 55 additions (Karunaratne and Idamekorala 2026) | 177 | 155 | no | cell0002 | 142 |
 | 56 additions (Sun 2026) | 175 | 153 | yes | cell0001 | 142 |
-| 58 additions (Perminov 2025) | 175 | 153 | yes | cell0001 | 142 |
+| 58 additions (Perminov 2025a) | 175 | 153 | yes | cell0001 | 142 |
 | 60 additions (Stapleton 2025) | 152 | 147 | yes | cell0034 | 145 |
 
 The table shows that all five schemes are far from 138 and fall into classes that already contain better schemes.
@@ -1889,7 +1889,7 @@ The lemma fixed the design of the other tracks. Tracks A and B work mod 3, 5 and
 
 #### 8.2.1 Why a symmetric search
 
-By the second statement of the lemma, an exclusion over F3 or F5 is a necessary-condition test for rank-22 schemes in $\mathbb{Z}[1/2]$. The gates of Section 8.2.4 show that even a symmetric rank-23 instance could not be solved from scratch in 2 hours, so an unrestricted exact search over F3 is out of reach. Imposing a symmetry group reduces both the unknowns (only one generator per orbit of products is free) and the equations (one Brent identity per orbit of cells). Earlier exclusions of symmetric schemes were made over F2: J. Yang (ISSAC 2024, arXiv 2402.01011; F2, rank at most 21), Burichenko (arXiv 2211.03404, 2211.04032, 2211.06485), Ballard et al. (arXiv 1801.00843) and Moosbauer and Poole (ISSAC 2025). Tomar's theorem covers the F2 case, so the odd-prime versions are new. The symmetric classes are also not empty at rank 23: the six BILR schemes in the archive are invariant under the cyclic rotation of the three slots, and the 138 mod 3 is invariant under a mirror involution. A SAT answer at rank 22 would have been verified and lifted. An UNSAT answer for a class is a theorem about that class. A TIMEOUT leaves the class open. The track is documented in (results/RESULT_phase4_trackA.md); its log has 604 records.
+By the second statement of the lemma, an exclusion over F3 or F5 is a necessary-condition test for rank-22 schemes in $\mathbb{Z}[1/2]$. The gates of Section 8.2.4 show that even a symmetric rank-23 instance could not be solved from scratch in 2 hours, so an unrestricted exact search over F3 is out of reach. Imposing a symmetry group reduces both the unknowns (only one generator per orbit of products is free) and the equations (one Brent identity per orbit of cells). Earlier exclusions of symmetric schemes were made over F2: J. Yang (arXiv 2402.01011; F2, rank at most 21), Burichenko (arXiv 2211.03404, 2211.04032, 2211.06485), Ballard et al. (arXiv 1801.00843) and Moosbauer and Poole (ISSAC 2025). Tomar's theorem covers the F2 case, so the odd-prime versions are new. The symmetric classes are also not empty at rank 23: the six BILR schemes in the archive are invariant under the cyclic rotation of the three slots, and the 138 mod 3 is invariant under a mirror involution. A SAT answer at rank 22 would have been verified and lifted. An UNSAT answer for a class is a theorem about that class. A TIMEOUT leaves the class open. The track is documented in (results/RESULT_phase4_trackA.md); its log has 604 records.
 
 #### 8.2.2 The symmetry group
 
@@ -1989,7 +1989,7 @@ Five caveats complete the record. The literal gate (c) was undecided, not passed
 
 #### 8.3.1 Why a flip-graph walk
 
-Flip graphs were introduced by Kauers and Moosbauer, who found their new schemes mostly over F2 (Kauers and Moosbauer 2023). A flip keeps the rank fixed and changes two products that share a factor; a reduction merges two products into one and lowers the rank; plus transitions raise the rank by one and let a walk escape a plateau (Arai, Ichikawa and Hukushima 2024); Moosbauer and Poole (2025) added symmetry. For 3x3 these searches rediscover rank 23 and have never produced 22, and after Tomar's theorem a mod-2 flip graph cannot contain a rank-22 vertex at all. Perminov's open-source framework runs flip graphs over Z2, Z3 and the integer ternary set and improved 79 formats, none of them 3x3x3, where the best remains 23 (Perminov 2026; arXiv 2603.02398 and the follow-up arXiv 2606.02480). Its Z3 runs are the published analogue of this track. Our design differs in two ways: it starts from every published rank-23 scheme rather than from the standard algorithm, and it bounds the excursions above rank 23. The reasoning was simple. If a rank-22 scheme over F3 lies close in the flip graph to some known rank-23 scheme, then a walk from that scheme that attempts a reduction after every move should reach it. The primary modulus was 3, because an earlier observation of the campaign was that over F5 two random vectors are rarely proportional, so reductions are rare and mod-5 flip graphs are a weak instrument for lowering rank; p = 5 and p = 7 were secondary and used only for the 14 starts outside the HKS collection. A rank-22 state would have been verified mod $p$ and lifted as in track A. A negative result would be reported as a calibrated negative: N starts times S moves mod 3 never left rank 23 (results/RESULT_phase4_trackB.md).
+Flip graphs were introduced by Kauers and Moosbauer, who found their new schemes mostly over F2 (Kauers and Moosbauer 2023). A flip keeps the rank fixed and changes two products that share a factor; a reduction merges two products into one and lowers the rank; plus transitions raise the rank by one and let a walk escape a plateau (Arai, Ichikawa and Hukushima 2024); Moosbauer and Poole (2025) added symmetry. For 3x3 these searches rediscover rank 23 and have never produced 22, and after Tomar's theorem a mod-2 flip graph cannot contain a rank-22 vertex at all. Perminov's open-source framework runs flip graphs over Z2, Z3 and the integer ternary set and improved 79 formats, none of them 3x3x3, where the best remains 23 (Perminov 2026a, 2026b; arXiv 2603.02398 and the follow-up arXiv 2606.02480). Its Z3 runs are the published analogue of this track. Our design differs in two ways: it starts from every published rank-23 scheme rather than from the standard algorithm, and it bounds the excursions above rank 23. The reasoning was simple. If a rank-22 scheme over F3 lies close in the flip graph to some known rank-23 scheme, then a walk from that scheme that attempts a reduction after every move should reach it. The primary modulus was 3, because an earlier observation of the campaign was that over F5 two random vectors are rarely proportional, so reductions are rare and mod-5 flip graphs are a weak instrument for lowering rank; p = 5 and p = 7 were secondary and used only for the 14 starts outside the HKS collection. A rank-22 state would have been verified mod $p$ and lifted as in track A. A negative result would be reported as a calibrated negative: N starts times S moves mod 3 never left rank 23 (results/RESULT_phase4_trackB.md).
 
 #### 8.3.2 The walker and the run configuration
 
@@ -3175,7 +3175,7 @@ The citation audit of Phase 7 corrected several statements in the Phase 6 notes 
 
 The SDP analogy deserved a careful look because it works well in its home setting. In shortest-vector and MaxCut-type problems the objective is quadratic, and the integrality condition $x_i^2 = 1$ lifts to a positive semidefinite matrix $X = xx^T$ with $X_{ii} = 1$. The relaxation is tight up to a bounded factor, and a rounding step recovers a good integer point. The same move for tensor rank lifts the bilinear Brent system to moment matrices (the Shor relaxation and the Lasserre hierarchy), or replaces rank by a convex surrogate such as the nuclear norm. A relaxation that separated rank 22 from rank 23 for T would have changed the direction of the whole study, because it would have given a lower-bound or search method that is not tied to any prime.
 
-The obstruction is a known fact about tensors, and it can be stated simply. The border rank of a tensor is the smallest $r$ such that the tensor is a limit of tensors of rank at most $r$. The set of tensors of border rank at most $r$ is therefore the closure of the set of tensors of rank at most $r$. Any method that is continuous in the tensor works over this closure. This covers SDP and Lasserre relaxations at every level, the nuclear norm, alternating least squares, gradient descent and Riemannian optimisation. Such a method sees border rank, not rank. For T the border rank is at most 20 (Smirnov 2013) and at least 17 (Conner, Harper and Landsberg, arXiv 1911.07981), while the rank is 23 over F2 and over Z (Tomar 2026) and at most 23 over Q. The question "22 or 23?" therefore lives entirely in the part of the rank-22 set that is not closed. A continuous method cannot tell the two answers apart, however deep the hierarchy goes. Quantum information has the same phenomenon in its best-known example, the W-state, which has rank 3 and border rank 2 (Dür, Vidal and Cirac 2000). The obstruction and the ill-posedness of best low-rank approximation are standard (Bini et al. 1979; de Silva and Lim 2008; Landsberg 2012). What we add is a measurement on T.
+The obstruction is a known fact about tensors, and it can be stated simply. The border rank of a tensor is the smallest $r$ such that the tensor is a limit of tensors of rank at most $r$. The set of tensors of border rank at most $r$ is therefore the closure of the set of tensors of rank at most $r$. Any method that is continuous in the tensor works over this closure. This covers SDP and Lasserre relaxations at every level, the nuclear norm, alternating least squares, gradient descent and Riemannian optimisation. Such a method sees border rank, not rank. For T the border rank is at most 20 (Smirnov 2013) and at least 17 (Conner, Harper and Landsberg 2023, arXiv 1911.07981), while the rank is 23 over F2 and over Z (Tomar 2026) and at most 23 over Q. The question "22 or 23?" therefore lives entirely in the part of the rank-22 set that is not closed. A continuous method cannot tell the two answers apart, however deep the hierarchy goes. Quantum information has the same phenomenon in its best-known example, the W-state, which has rank 3 and border rank 2 (Dür, Vidal and Cirac 2000). The obstruction and the ill-posedness of best low-rank approximation are standard (Bini et al. 1979; de Silva and Lim 2008; Landsberg 2012). What we add is a measurement on T.
 
 The measurement used alternating least squares (ALS). ALS fixes two of the three sets of factor vectors, solves a linear least-squares problem for the third set, and cycles through the three roles. We ran 1,500 sweeps and kept the best of 3 random starts, at rank 22 and at rank 23. The rank-23 run is the control: exact rank-23 schemes exist, so a sound implementation must find a genuine solution there. At rank 22 the residual kept falling, from 0.210 to 0.107, while the largest coefficient kept growing, from 25 to 53. This is the signature of degeneration: the iterates approach a point of the closure and the coefficients diverge. At rank 23 the residual fell from 1.000 to 0.029 while the largest coefficient stayed bounded, moving from 9 to 11, which is a genuine solution. Andreini et al. (arXiv 2602.21797) report the same numerical contrast between rank at most 22 and rank 23. Slice S3 of Phase 5 (Section 10) supplies the complementary fact. Every exact numerical rank-23 solution that S3 found lies on a family of dimension 30 to 48 and is dense, with support 579 to 621. The obstruction explains these dense, irrational solutions after the fact: even where continuous methods converge, they do not land on sparse rational points.
 
@@ -3412,7 +3412,7 @@ Cube-and-conquer on the Singer instance. Cube-and-conquer splits a hard SAT inst
 
 The Singer cycle excluded by an orbit equation. A representation-theoretic argument then settled the $\mathbb{Z}_{13}$ case without a SAT solver, using an exact computation of 140 seconds (phase6/z13_orbit/z13_orbit.py, z13_orbit_result.json). Let g generate the action, simultaneous conjugation by a Singer cycle. On the coordinates of a product it is a block-diagonal 27×27 matrix with three 9×9 blocks $M_u$, $M_v$, $M_w$, each of order 13. The argument has four steps. First, a rank-one product $a \otimes b \otimes c$ fixed by g has each factor an eigenvector of its block, with eigenvalues in $\mathbb{F}_3^* = \{1, -1\}$ whose product is 1. The blocks have odd order, so -1 is not an eigenvalue, and every factor lies in the fixed space $W_s = \mathrm{Fix}(M_s)$, which has dimension 3. The fixed part of any invariant scheme therefore lies in $W_u \otimes W_v \otimes W_w$, of dimension 27. Second, every other orbit has size 13, so a scheme of rank below 26 has at most one such orbit. Zero orbits are impossible, because T does not lie in $W^{\otimes 3}$ (456 of its 729 coordinates survive the projection off $W^{\otimes 3}$). Third, with exactly one orbit $O = \sum_k g^k \cdot (a \otimes b \otimes c)$, the difference $T - O$ lies in $W^{\otimes 3}$, which means $\Phi(O) = \Phi(T)$ for $\Phi = I - P_u \otimes P_v \otimes P_w$ with $P_s = \sum_k M_s^k$. The averaging operator would normally carry a factor 1/13, but 13 is congruent to 1 mod 3, so $P_s$ is itself the projector onto the fixed space. For a fixed $a$ the equation is linear in the 81 unknowns of $Y = b \otimes c$, and we relax it by letting $Y$ be an arbitrary 9×9 array instead of a rank-one one. Relaxing can only add solutions, so an inconsistent relaxed system proves that no orbit exists for that $a$. Fourth, we enumerated $a$ over nonzero vectors up to scalars and up to the action of g, which gives 769 representatives, and solved each 729×81 linear system over F3. No $a$ is consistent. The controls behaved as expected. Planted orbit sums are consistent at their own $a$ in 5 of 5 cases. For a random $a$ tested against a planted sum, 6 of 20 systems are consistent, which shows that the relaxation is loose in general and makes its uniform inconsistency for T a stronger finding.
 
-Theorem (over F3). No decomposition of T of rank below 26 is invariant under simultaneous conjugation by a Singer cycle of order 13. In particular there is no $\mathbb{Z}_{13}$-symmetric scheme of rank 22 or 23 over F3, and hence none with this symmetry over Z or $\mathbb{Z}[1/2]$. This settles the instance that CaDiCaL and 48 cubes could not, and it is the first of the symmetric families of Phases 4 and 5 to be closed by structure rather than by search. The related literature on symmetric decompositions includes Jason Yang (ISSAC 2024) and Burichenko (arXiv 2211.03404 and 2211.06485).
+Theorem (over F3). No decomposition of T of rank below 26 is invariant under simultaneous conjugation by a Singer cycle of order 13. In particular there is no $\mathbb{Z}_{13}$-symmetric scheme of rank 22 or 23 over F3, and hence none with this symmetry over Z or $\mathbb{Z}[1/2]$. This settles the instance that CaDiCaL and 48 cubes could not, and it is the first of the symmetric families of Phases 4 and 5 to be closed by structure rather than by search. The related literature on symmetric decompositions includes Jason Yang (2024; arXiv 2402.01011) and Burichenko (arXiv 2211.03404 and 2211.06485).
 
 The argument extends to every symmetry of order 13. Elements of order 13 in $GL_3(\mathbb{F}_3)^3 \rtimes S_3$ lie in $GL_3(\mathbb{F}_3)^3$, since 13 does not divide 6. Up to conjugacy, change of generator, Frobenius maps in each slot and permutation of slots there are exactly 9 classes of the form $(g^a, g^b, g^c)$ (z13_all_embeddings.py and its .json output).
 
@@ -5630,7 +5630,7 @@ Phase 8. The public write-up and the readme stated that the three support-138 sc
 
 #### 26.6.3 Citation errors
 
-A citation audit on 23 October 2026 checked the report against the literature (results/CITATION_AUDIT.md). The sentence on the current best bounds was outdated even at the start of the campaign: lower bounds over $\mathbb{F}_2$ rose during 2026 to at least 20 (Wang 2026), then to at least 21 (Wang 2026; Yang et al. 2026, independently), then to at least 22 including over the integers (Rudich and Rousseau 2026), and Tomar (2026) proved during the campaign that the rank over $\mathbb{F}_2$ and over $\mathbb{Z}$ is 23, so rank 22 remains open only over $\mathbb{F}_3$, $\mathbb{Q}$ and $\mathbb{C}$. The audit also found a bound credited to Yang alone that is due to Wang and, independently, Yang et al.; a two-author paper cited as "Rudich et al."; an author name given as "H. M. Nielsen" where the listing reads Hugo Nielsen; the flip-graph paper dated 2022 instead of its venue (Kauers and Moosbauer 2023, ISSAC, preprint posted in December 2022); a catalogue entry with the arXiv number of a different paper by an overlapping set of authors (1610.08364 instead of 1706.05074); a Zenodo record taken for Wang's code that is in fact an independent verification of Wang's certificate by S. Beuchert; a citation about tensor-rank lower bounds that was caught before archiving; and border-rank background presented without its sources (Bini et al. 1979; de Silva and Lim 2008; Landsberg 2012; Dür, Vidal and Cirac 2000; Conner, Harper and Landsberg; Andreini et al. 2026). Historical phase records were not rewritten; erratum headers were added instead (prereg/PREREG_phase4.md).
+A citation audit on 23 October 2026 checked the report against the literature (results/CITATION_AUDIT.md). The sentence on the current best bounds was outdated even at the start of the campaign: lower bounds over $\mathbb{F}_2$ rose during 2026 to at least 20 (Wang 2026a), then to at least 21 (Wang 2026b; Yang et al. 2026, independently), then to at least 22 including over the integers (Rudich and Rousseau 2026), and Tomar (2026) proved during the campaign that the rank over $\mathbb{F}_2$ and over $\mathbb{Z}$ is 23, so rank 22 remains open only over $\mathbb{F}_3$, $\mathbb{Q}$ and $\mathbb{C}$. The audit also found a bound credited to Yang alone that is due to Wang and, independently, Yang et al.; a two-author paper cited as "Rudich et al."; an author name given as "H. M. Nielsen" where the listing reads Hugo Nielsen; the flip-graph paper dated 2022 instead of its venue (Kauers and Moosbauer 2023, ISSAC, preprint posted in December 2022); a catalogue entry with the arXiv number of a different paper by an overlapping set of authors (1610.08364 instead of 1706.05074); a Zenodo record taken for Wang's code that is in fact an independent verification of Wang's certificate by S. Beuchert; a citation about tensor-rank lower bounds that was caught before archiving; and border-rank background presented without its sources (Bini et al. 1979; de Silva and Lim 2008; Landsberg 2012; Dür, Vidal and Cirac 2000; Conner, Harper and Landsberg 2023; Andreini et al. 2026). Historical phase records were not rewritten; erratum headers were added instead (prereg/PREREG_phase4.md).
 
 #### 26.6.4 Errors found by independent review
 
@@ -5980,175 +5980,182 @@ On 18 November 2026, while the citations of the paper were checked against the a
 
 ## References
 
-The list below gives every work consulted during the study, grouped by topic as in the working bibliography (results/REFERENCES.md). Each entry ends with a status letter: A means the record was checked against the arXiv API, Z against Zenodo, G against GitHub, W against the publisher page, and S means standard bibliographic data not re-fetched.
+The list below gives every work cited or consulted during the study, grouped by topic as in the working bibliography (results/REFERENCES.md). Each entry begins with the label used for it in the text. Titles are those of the version of record and are copied exactly, with mathematical symbols written in plain text. Each entry ends with a status letter: C means the record was checked against the Crossref record of its DOI, A against the arXiv API, Z against Zenodo, G against GitHub, W against the publisher or journal web page, and S means standard bibliographic data not re-fetched. The list was last checked on 12 December 2026.
 
 ### Classical results and theory
 
-V. Strassen, Gaussian elimination is not optimal, Numer. Math. 13 (1969) 354 to 356. Status S.
+[Strassen 1969] V. Strassen, Gaussian elimination is not optimal, Numer. Math. 13(4) (1969) 354 to 356, doi:10.1007/BF02165411. Status C.
 
-J. E. Hopcroft, L. R. Kerr, On minimizing the number of multiplications necessary for matrix multiplication, SIAM J. Appl. Math. 20 (1971) 30 to 36. Status S.
+[Hopcroft and Kerr 1971] J. E. Hopcroft, L. R. Kerr, On Minimizing the Number of Multiplications Necessary for Matrix Multiplication, SIAM J. Appl. Math. 20(1) (1971) 30 to 36, doi:10.1137/0120004. Status C.
 
-S. Winograd, On multiplication of 2×2 matrices, Linear Algebra Appl. 4 (1971) 381 to 388. Status S.
+[Winograd 1971] S. Winograd, On multiplication of 2 × 2 matrices, Linear Algebra Appl. 4(4) (1971) 381 to 388, doi:10.1016/0024-3795(71)90009-7. Status C.
 
-R. P. Brent, Algorithms for matrix multiplication, Tech. Rep. STAN-CS-70-157, Stanford University (1970). Status S.
+[Brent 1970] R. P. Brent, Algorithms for Matrix Multiplication, Tech. Rep. STAN-CS-70-157, Computer Science Department, Stanford University (1970), doi:10.21236/AD0705509. Status C.
 
-J. D. Laderman, A noncommutative algorithm for multiplying 3×3 matrices using 23 multiplications, Bull. Amer. Math. Soc. 82 (1976) 126 to 128. Status S.
+[Laderman 1976] J. D. Laderman, A noncommutative algorithm for multiplying 3×3 matrices using 23 multiplications, Bull. Amer. Math. Soc. 82(1) (1976) 126 to 128, doi:10.1090/S0002-9904-1976-13988-2. Status C.
 
-J. B. Kruskal, Three-way arrays: rank and uniqueness of trilinear decompositions, with application to arithmetic complexity and statistics, Linear Algebra Appl. 18 (1977) 95 to 138. Status S.
+[Kruskal 1977] J. B. Kruskal, Three-way arrays: rank and uniqueness of trilinear decompositions, with application to arithmetic complexity and statistics, Linear Algebra Appl. 18(2) (1977) 95 to 138, doi:10.1016/0024-3795(77)90069-6. Status C.
 
-D. Bini, M. Capovani, F. Romani, G. Lotti, O(n^2.7799) complexity for n×n approximate matrix multiplication, Inform. Process. Lett. 8 (1979) 234 to 235. Status S.
+[Bini et al. 1979] D. Bini, M. Capovani, F. Romani, G. Lotti, O(n^2.7799) complexity for n × n approximate matrix multiplication, Inform. Process. Lett. 8(5) (1979) 234 to 235, doi:10.1016/0020-0190(79)90113-3. Status C.
 
-A. Schönhage, Partial and total matrix multiplication, SIAM J. Comput. 10 (1981) 434 to 455. Status S.
+[Schönhage 1981] A. Schönhage, Partial and Total Matrix Multiplication, SIAM J. Comput. 10(3) (1981) 434 to 455, doi:10.1137/0210032. Status C.
 
-M. Bläser, On the complexity of the multiplication of matrices of small formats, J. Complexity 19 (2003) 43 to 60. Status S.
+[Bläser 2003] M. Bläser, On the complexity of the multiplication of matrices of small formats, J. Complexity 19(1) (2003) 43 to 60, doi:10.1016/S0885-064X(02)00007-9. Status C.
 
-A. V. Smirnov, The bilinear complexity and practical algorithms for matrix multiplication, Comput. Math. Math. Phys. 53 (2013) 1781 to 1795, doi:10.1134/S0965542513120129. Status W.
+[Smirnov 2013] A. V. Smirnov, The bilinear complexity and practical algorithms for matrix multiplication, Comput. Math. Math. Phys. 53(12) (2013) 1781 to 1795, doi:10.1134/S0965542513120129. Status C.
 
-Nicolas T. Courtois, Gregory V. Bard, Daniel Hulme, A New General-Purpose Method to Multiply 3x3 Matrices Using Only 23 Multiplications, arXiv 1108.2830 (2011-08-14). Status A.
+[Courtois, Bard and Hulme 2011] Nicolas T. Courtois, Gregory V. Bard, Daniel Hulme, A New General-Purpose Method to Multiply 3x3 Matrices Using Only 23 Multiplications, arXiv 1108.2830 (2011-08-14). Status A.
 
-H. Cohn, C. Umans, A group-theoretic approach to fast matrix multiplication, Proc. 44th FOCS (2003) 438 to 449; arXiv math/0307321. Status A.
+[Cohn and Umans 2003] H. Cohn, C. Umans, A group-theoretic approach to fast matrix multiplication, Proc. 44th Annual IEEE Symposium on Foundations of Computer Science (FOCS 2003) (2003) 438 to 449, doi:10.1109/SFCS.2003.1238217, arXiv math/0307321. Status C.
 
-V. de Silva, L.-H. Lim, Tensor rank and the ill-posedness of the best low-rank approximation problem, SIAM J. Matrix Anal. Appl. 30 (2008) 1084 to 1127; arXiv math/0607647. Status A.
+[de Silva and Lim 2008] V. de Silva, L.-H. Lim, Tensor Rank and the Ill-Posedness of the Best Low-Rank Approximation Problem, SIAM J. Matrix Anal. Appl. 30(3) (2008) 1084 to 1127, doi:10.1137/06066518X, arXiv math/0607647. Status C.
 
-W. Dür, G. Vidal, J. I. Cirac, Three qubits can be entangled in two inequivalent ways, Phys. Rev. A 62 (2000) 062314; arXiv quant-ph/0005115. Status A.
+[Dür, Vidal and Cirac 2000] W. Dür, G. Vidal, J. I. Cirac, Three qubits can be entangled in two inequivalent ways, Phys. Rev. A 62 (2000) 062314, doi:10.1103/PhysRevA.62.062314, arXiv quant-ph/0005115. Status C.
 
-J. M. Landsberg, Tensors: Geometry and Applications, Graduate Studies in Mathematics 128, American Mathematical Society (2012). Status S.
+[Landsberg 2012] J. M. Landsberg, Tensors: Geometry and Applications, Graduate Studies in Mathematics 128, American Mathematical Society (2012), doi:10.1090/gsm/128. Status C.
 
 ### Lower bounds (2026)
 
-Chengu Wang, Automated Lower Bounds for Bilinear Complexity over Finite Fields, arXiv 2603.07280 (2026-03-07). Status A.
+[Wang 2026a] Chengu Wang, Automated Lower Bounds for Bilinear Complexity over Finite Fields, arXiv 2603.07280 (2026-03-07). Status A.
 
-Chengu Wang, A Lower Bound of 21 for 3×3 Matrix Multiplication over F₂, arXiv 2609.06725 (2026-09-06). Status A.
+[Wang 2026b] Chengu Wang, A Lower Bound of 21 for 3×3 Matrix Multiplication over F₂, arXiv 2609.06725 (2026-09-06). Status A.
 
-Shuxing Yang, Rui Zhao, Junyao Wu et al., A Structural Proof of the Lower Bound 21 for 3×3 Matrix Multiplication over F₂, arXiv 2609.18722 (2026-09-16). Status A.
+[Yang et al. 2026] Shuxing Yang, Rui Zhao, Junyao Wu et al., A Structural Proof of the Lower Bound 21 for 3×3 Matrix Multiplication over F₂, arXiv 2609.18722 (2026-09-16). Status A.
 
-Isaac Rudich, Louis-Martin Rousseau, Lower Bound of 22 for 3x3 Matrix Multiplication over the Integers, arXiv 2610.01639 (2026-10-01). Status A.
+[Rudich and Rousseau 2026] Isaac Rudich, Louis-Martin Rousseau, Lower Bound of 22 for 3x3 Matrix Multiplication over the Integers, arXiv 2610.01639 (2026-10-01). Status A.
 
-Tejasvi Singh Tomar, The rank of 3x3 matrix multiplication over F2 is 23, programs and Lean formalisation Zenodo 10.5281/zenodo.23236154 (github.com/tejasvi/rank333-f2, v1.0, Apache-2.0); kernel-only proof Zenodo 10.5281/zenodo.23304899; paper record Zenodo 10.5281/zenodo.23484413; arXiv 2610.11823 (2026-10-08). Status A.
+[Tomar 2026] Tejasvi Singh Tomar, The rank of 3x3 matrix multiplication over F2 is 23, arXiv 2610.11823 (2026-10-08, revised 2026-10-19), Zenodo records: "The rank of 3×3 matrix multiplication over F2 is 23" (v6), doi:10.5281/zenodo.23484413; "Programs, data and Lean formalization for the rank of 3×3 matrix multiplication over F2" (v1.0, 2026-10-08), doi:10.5281/zenodo.23236154; "Kernel-only Lean proof that the rank of 3×3 matrix multiplication over F2 is 23" (2026-10-11), doi:10.5281/zenodo.23304899. Status A.
 
-S. Beuchert, Independent verification of the Wang F₂-certificate for R(⟨3,3,3⟩) ≥ 20, Zenodo 10.5281/zenodo.20752782 (2026-06-18). Status Z.
+[Beuchert 2026] S. Beuchert, Independent Verification of the Wang F₂-Certificate for R(⟨3,3,3⟩) ≥ 20, Zenodo (2026-06-18), doi:10.5281/zenodo.20752782. Status Z.
 
-I. D'Ambrosio, The exact F₂-rank of 2×3 by 3×4 matrix multiplication, Zenodo 10.5281/zenodo.21895176 (2026-08-11). Status Z.
+[D'Ambrosio 2026] I. D'Ambrosio, The Exact F2-Rank of 2x3 by 3x4 Matrix Multiplication, Zenodo (2026-08-11), doi:10.5281/zenodo.21895176. Status Z.
 
 ### Symmetry and structure
 
-Vladimir P. Burichenko, On symmetries of the Strassen algorithm, arXiv 1408.6273 (2014-08-26). Status A.
+[de Groote 1978] H. F. de Groote, On varieties of optimal algorithms for the computation of bilinear mappings II. optimal algorithms for 2 × 2-matrix multiplication, Theoret. Comput. Sci. 7(2) (1978) 127 to 148, doi:10.1016/0304-3975(78)90045-2. Status C.
 
-V. P. Burichenko, Symmetries of matrix multiplication algorithms. I, arXiv 1508.01110 (2015-08-05). Status A.
+[Burichenko 2014] Vladimir P. Burichenko, On symmetries of the Strassen algorithm, arXiv 1408.6273 (2014-08-26). Status A.
 
-V. P. Burichenko, The isotropy group of the matrix multiplication tensor, Trudy Inst. Mat. 24 (2016) 106 to 118; arXiv 2210.16565 (2022-10-29). Status A.
+[Burichenko 2015] V. P. Burichenko, Symmetries of matrix multiplication algorithms. I, arXiv 1508.01110 (2015-08-05). Status A.
 
-Vladimir P. Burichenko, Non-existence of a short algorithm for multiplication of 3×3 matrices with group S₄×S₃, arXiv 2211.03404 (2022-11-07). Status A.
+[Burichenko 2016] V. P. Burichenko, The isotropy group of the matrix multiplication tensor, Trudy Inst. Mat. (Proc. Inst. Math. NAS Belarus) 24(2) (2016) 106 to 118, arXiv 2210.16565. Status A.
 
-Vladimir P. Burichenko, Non-existence of a short algorithm for multiplication of 3×3 matrices with group S₄×S₃, II, Tr. Inst. Mat. 31(1) (2023) 101 to 111; arXiv 2211.04032 (2022-11-08). Status A.
+[Burichenko 2022] V. P. Burichenko, Non-existence of a short algorithm for multiplication of 3×3 matrices with group S₄×S₃, Trudy Inst. Mat. (Proc. Inst. Math. NAS Belarus) 30(1 and 2) (2022) 99 to 116, arXiv 2211.03404. Status W.
 
-Vladimir Burichenko, On automorphism group of a possible short algorithm for multiplication of 3×3 matrices, Math. Notes 119 (2026) 203 to 213; arXiv 2211.06485 (2022-11-11). Status A.
+[Burichenko 2023] V. P. Burichenko, Non-existence of a short algorithm for multiplication of 3×3 matrices whose group is S₄×S₃, II, Trudy Inst. Mat. (Proc. Inst. Math. NAS Belarus) 31(1) (2023) 101 to 111, arXiv 2211.04032, the arXiv version is titled "Non-existence of a short algorithm for multiplication of 3×3 matrices with group S₄×S₃, II". Status W.
 
-Grey Ballard, Christian Ikenmeyer, J. M. Landsberg, Nick Ryder, The geometry of rank decompositions of matrix multiplication II: 3×3 matrices, J. Pure Appl. Algebra 223 (2019); arXiv 1801.00843 (2018-01-02). Status A.
+[Burichenko 2026] V. P. Burichenko, On the Automorphism Group of a Possible Short Algorithm for Multiplying 3×3 Matrices, Math. Notes 119(1 and 2) (2026) 203 to 213, doi:10.1134/S0001434626600390, arXiv 2211.06485, Russian original in Mat. Zametki 119 (2026) 168 to 180, doi:10.4213/mzm14586; the arXiv version is titled "On automorphism group of a possible short algorithm for multiplication of 3×3 matrices". Status C.
 
-Luca Chiantini, Christian Ikenmeyer, J. M. Landsberg, Giorgio Ottaviani, The geometry of rank decompositions of matrix multiplication I: 2x2 matrices, arXiv 1610.08364 (2016-10-25). Status A.
+[Ballard, Ikenmeyer, Landsberg and Ryder 2019] Grey Ballard, Christian Ikenmeyer, J. M. Landsberg, Nick Ryder, The geometry of rank decompositions of matrix multiplication II: 3 × 3 matrices, J. Pure Appl. Algebra 223(8) (2019) 3205 to 3224, doi:10.1016/j.jpaa.2018.10.014, arXiv 1801.00843. Status C.
 
-Luca Chiantini, Jonathan D. Hauenstein, Christian Ikenmeyer et al., Polynomials and the exponent of matrix multiplication, arXiv 1706.05074 (2017-06-15). Status A.
+[Chiantini, Ikenmeyer, Landsberg and Ottaviani 2019] Luca Chiantini, Christian Ikenmeyer, J. M. Landsberg, Giorgio Ottaviani, The Geometry of Rank Decompositions of Matrix Multiplication I: 2 × 2 Matrices, Exp. Math. 28(3) (2019) 322 to 327, doi:10.1080/10586458.2017.1403981, arXiv 1610.08364. Status C.
 
-Joshua A. Grochow, Cristopher Moore, Matrix multiplication algorithms from group orbits, arXiv 1612.01527 (2016-12-05). Status A.
+[Chiantini et al. 2018] Luca Chiantini, Jonathan D. Hauenstein, Christian Ikenmeyer, J. M. Landsberg, Giorgio Ottaviani, Polynomials and the exponent of matrix multiplication, Bull. Lond. Math. Soc. 50(3) (2018) 369 to 389, doi:10.1112/blms.12147, arXiv 1706.05074. Status C.
 
-Austin Conner, Alicia Harper, J. M. Landsberg, New lower bounds for matrix multiplication and the 3x3 determinant, arXiv 1911.07981 (2019-11-18). Status A.
+[Grochow and Moore 2016] Joshua A. Grochow, Cristopher Moore, Matrix multiplication algorithms from group orbits, arXiv 1612.01527 (2016-12-05). Status A.
 
-Jason Yang, Ruling Out Low-rank Matrix Multiplication Tensor Decompositions with Symmetries via SAT, ISSAC 2024; code github.com/coolcomputery/Matrix-Multiplication-Tensor-Decomposition; arXiv 2402.01011 (2024-02-01). Status A.
+[Conner, Harper and Landsberg 2023] Austin Conner, Alicia Harper, J. M. Landsberg, New lower bounds for matrix multiplication and det₃, Forum Math. Pi 11 (2023) e17, doi:10.1017/fmp.2023.14, arXiv 1911.07981, the arXiv version is titled "New lower bounds for matrix multiplication and the 3x3 determinant". Status C.
 
-Jakob Moosbauer, Michael Poole, Flip Graphs with Symmetry and New Matrix Multiplication Schemes, ISSAC 2025, 233 to 239, doi:10.1145/3747199.3747566; arXiv 2502.04514 (2025-02-06). Status A.
+[Jason Yang 2024] Jason Yang, Ruling Out Low-rank Matrix Multiplication Tensor Decompositions with Symmetries via SAT, arXiv 2402.01011 (2024-02-01), code github.com/coolcomputery/Matrix-Multiplication-Tensor-Decomposition. Status A.
 
-Yoav Moran, Oded Schwartz, Shuncheng Yuan, Complex to Rational Fast Matrix Multiplication, arXiv 2602.13171 (2026-02-13). Status A.
+[Moosbauer and Poole 2025] Jakob Moosbauer, Michael Poole, Flip Graphs with Symmetry and New Matrix Multiplication Schemes, Proc. 2025 International Symposium on Symbolic and Algebraic Computation (ISSAC 2025) (2025) 233 to 239, doi:10.1145/3747199.3747566, arXiv 2502.04514. Status C.
+
+[Moran, Schwartz and Yuan 2026] Yoav Moran, Oded Schwartz, Shuncheng Yuan, Complex to Rational Fast Matrix Multiplication, Proc. 2026 International Symposium on Symbolic and Algebraic Computation (ISSAC 2026) (2026) 297 to 304, doi:10.1145/3815436.3815461, arXiv 2602.13171. Status C.
 
 ### Search methods, collections and catalogues
 
-Marijn J. H. Heule, Manuel Kauers, Martina Seidl, Local Search for Fast Matrix Multiplication, SAT 2019; arXiv 1903.11391 (2019-03-27). Status A.
+[Heule, Kauers and Seidl 2019] Marijn J. H. Heule, Manuel Kauers, Martina Seidl, Local Search for Fast Matrix Multiplication, Theory and Applications of Satisfiability Testing (SAT 2019), LNCS 11628, Springer (2019) 155 to 163, doi:10.1007/978-3-030-24258-9_10, arXiv 1903.11391. Status C.
 
-Marijn J. H. Heule, Manuel Kauers, Martina Seidl, New ways to multiply 3×3-matrices, J. Symbolic Comput. 104 (2021) 899 to 916; collection www.algebra.uni-linz.ac.at/research/matrix-multiplication; arXiv 1905.10192 (2019-05-24). Status A.
+[Heule, Kauers and Seidl 2021] Marijn J. H. Heule, Manuel Kauers, Martina Seidl, New ways to multiply 3 × 3-matrices, J. Symbolic Comput. 104 (2021) 899 to 916, doi:10.1016/j.jsc.2020.10.003, arXiv 1905.10192, collection www.algebra.uni-linz.ac.at/research/matrix-multiplication. Status C.
 
-M. Kauers, J. Moosbauer, A normal form for matrix multiplication schemes, Algebraic Informatics (CAI 2022), LNCS 13706 (2022) 149 to 160. Status S.
+[Kauers and Moosbauer 2022] M. Kauers, J. Moosbauer, A Normal Form for Matrix Multiplication Schemes, Algebraic Informatics (CAI 2022), LNCS 13706, Springer (2022) 149 to 160, doi:10.1007/978-3-031-19685-0_11. Status C.
 
-Manuel Kauers, Jakob Moosbauer, Flip Graphs for Matrix Multiplication, ISSAC 2023, 381 to 388; arXiv 2212.01175 (2022-12-02). Status A.
+[Kauers and Moosbauer 2023] Manuel Kauers, Jakob Moosbauer, Flip Graphs for Matrix Multiplication, Proc. 2023 International Symposium on Symbolic and Algebraic Computation (ISSAC 2023) (2023) 381 to 388, doi:10.1145/3597066.3597120, arXiv 2212.01175. Status C.
 
-M. Kauers, collection of ⟨3,3,3;23⟩ schemes over F₂, http://www.algebra.uni-linz.ac.at/people/mkauers/333x23.tgz (SHA-256 bfe79080…ca1923; 64,159 files, 62,239 F₂ decompositions). Status W.
+[Kauers collection] M. Kauers, collection of ⟨3,3,3;23⟩ schemes over F₂, http://www.algebra.uni-linz.ac.at/people/mkauers/333x23.tgz (SHA-256 bfe79080…ca1923; 64,159 files, 62,239 F₂ decompositions). Status W.
 
-Y. Arai, Y. Ichikawa, K. Hukushima, Adaptive flip graph algorithm for matrix multiplication, ISSAC 2024. Status S.
+[Arai, Ichikawa and Hukushima 2024] Y. Arai, Y. Ichikawa, K. Hukushima, Adaptive Flip Graph Algorithm for Matrix Multiplication, Proc. 2024 International Symposium on Symbolic and Algebraic Computation (ISSAC 2024) (2024) 292 to 298, doi:10.1145/3666000.3669701. Status C.
 
-Manuel Kauers, Isaac Wood, Consequences of the Moosbauer-Poole Algorithms, arXiv 2505.05896 (2025-05-09). Status A.
+[Kauers and Wood 2025a] Manuel Kauers, Isaac Wood, Consequences of the Moosbauer-Poole Algorithms, ACM Commun. Comput. Algebra 59(4) (2025) 74 to 76, doi:10.1145/3832046.3832048, arXiv 2505.05896. Status C.
 
-Manuel Kauers, Isaac Wood, Exploring the Meta Flip Graph for Matrix Multiplication, arXiv 2510.19787 (2025-10-22). Status A.
+[Kauers and Wood 2025b] Manuel Kauers, Isaac Wood, Exploring the Meta Flip Graph for Matrix Multiplication, arXiv 2510.19787 (2025-10-22). Status A.
 
-A. I. Perminov, Fast Matrix Multiplication via Ternary Meta Flip Graphs, arXiv 2511.20317 (2025-11-25). Status A.
+[Perminov 2025b] A. I. Perminov, Fast Matrix Multiplication via Ternary Meta Flip Graphs, arXiv 2511.20317 (2025-11-25). Status A.
 
-A. I. Perminov, Fast Matrix Multiplication in Small Formats: Discovering New Schemes with an Open-Source Flip Graph Framework, code github.com/dronperminov/FastMatrixMultiplication; arXiv 2603.02398 (2026-03-02). Status A.
+[Perminov 2026a] A. I. Perminov, Fast Matrix Multiplication in Small Formats: Discovering New Schemes with an Open-Source Flip Graph Framework, arXiv 2603.02398 (2026-03-02), code github.com/dronperminov/FastMatrixMultiplication. Status A.
 
-A. I. Perminov, Meta Flip Graph meets Serendipitous Product: new Fast Matrix Multiplication results, arXiv 2606.02480 (2026-06-01). Status A.
+[Perminov 2026b] A. I. Perminov, Meta Flip Graph meets Serendipitous Product: new Fast Matrix Multiplication results, arXiv 2606.02480 (2026-06-01). Status A.
 
-A. Fawzi et al., Discovering faster matrix multiplication algorithms with reinforcement learning, Nature 610 (2022) 47 to 53. Status W.
+[Fawzi et al. 2022] A. Fawzi et al., Discovering faster matrix multiplication algorithms with reinforcement learning, Nature 610 (2022) 47 to 53, doi:10.1038/s41586-022-05172-4. Status C.
 
-Alexander Novikov, Ngân Vũ, Marvin Eisenberger et al., AlphaEvolve: A coding worker for scientific and algorithmic discovery, arXiv 2506.13131 (2025-06-16). Status A.
+[Novikov et al. 2025] Alexander Novikov, Ngân Vũ, Marvin Eisenberger et al., AlphaEvolve: A coding agent for scientific and algorithmic discovery, arXiv 2506.13131 (2025-06-16). Status A.
 
-Paolo Andreini, Alessandra Bernardi, Monica Bianchini et al., Neural Learning of Fast Matrix Multiplication Algorithms: A StrassenNet Approach, arXiv 2602.21797 (2026-02-25). Status A.
+[Andreini et al. 2026] Paolo Andreini, Alessandra Bernardi, Monica Bianchini et al., Neural Learning of Fast Matrix Multiplication Algorithms: a Geometric Perspective, arXiv 2602.21797 (2026-02-25), current arXiv title; version 1 was titled "Neural Learning of Fast Matrix Multiplication Algorithms: A StrassenNet Approach". Status A.
 
-Austin R. Benson, Grey Ballard, A Framework for Practical Parallel Fast Matrix Multiplication, PPoPP 2015; code github.com/arbenson/fast-matmul (BSD-2-Clause); arXiv 1409.2908 (2014-09-09). Status A.
+[Benson and Ballard 2015] Austin R. Benson, Grey Ballard, A Framework for Practical Parallel Fast Matrix Multiplication, Proc. 20th ACM SIGPLAN Symposium on Principles and Practice of Parallel Programming (PPoPP 2015) (2015) 42 to 53, doi:10.1145/2688500.2688513, arXiv 1409.2908, code github.com/arbenson/fast-matmul (BSD-2-Clause). Status C.
 
-Edgar Solomonik, Markus Bläser, Simultaneous Matrix Multiplication by Tensor Contraction Aggregation, arXiv 2610.26563 (2026-10-19). Status A.
+[Solomonik and Bläser 2026] Edgar Solomonik, Markus Bläser, Simultaneous Matrix Multiplication by Tensor Contraction Aggregation, arXiv 2610.26563 (2026-10-19). Status A.
 
-A. Sedoglavic, Yet another catalogue of fast matrix multiplication algorithms, https://fmm.univ-lille.fr (⟨3×3×3:23⟩ page consulted 2026-10-23). Status W.
+[Sedoglavic catalogue] A. Sedoglavic, Yet another catalogue of fast matrix multiplication algorithms, https://fmm.univ-lille.fr (⟨3×3×3:23⟩ page consulted 2026-10-23). Status W.
 
-C. Wang, tensor-rank-lower-bound (MIT), https://github.com/wcgbg/tensor-rank-lower-bound (matrix module F₂-specific: problems/matrix/f2_matrix.h). Status G.
+[Wang repository] C. Wang, tensor-rank-lower-bound, MIT licence, https://github.com/wcgbg/tensor-rank-lower-bound (matrix module F₂-specific: problems/matrix/f2_matrix.h). Status G.
 
 ### Low-addition rank-23 schemes (2025 to 26)
 
-Joshua Stapleton, A 60-Addition, Rank-23 Scheme for Exact 3x3 Matrix Multiplication, arXiv 2508.03857 (2025-08-05). Status A.
+[Stapleton 2025] Joshua Stapleton, A 60-Addition, Rank-23 Scheme for Exact 3x3 Matrix Multiplication, arXiv 2508.03857 (2025-08-05). Status A.
 
-Erik Mårtensson, Paul Stankovski Wagner, Joshua Stapleton, A Rank 23 Algorithm for Multiplying 3 x 3 Matrices with an Arithmetic Complexity of 59, arXiv 2601.05272 (2025-12-18). Status A.
+[Mårtensson, Stankovski Wagner and Stapleton 2025] Erik Mårtensson, Paul Stankovski Wagner, Joshua Stapleton, A Rank 23 Algorithm for Multiplying 3 x 3 Matrices with an Arithmetic Complexity of 59, arXiv 2601.05272 (2025-12-18). Status A.
 
-A. I. Perminov, A 58-Addition, Rank-23 Scheme for General 3x3 Matrix Multiplication, arXiv 2512.21980 (2025-12-26). Status A.
+[Perminov 2025a] A. I. Perminov, A 58-Addition, Rank-23 Scheme for General 3x3 Matrix Multiplication, arXiv 2512.21980 (2025-12-26). Status A.
 
-Yinqi Sun, An Exact 56-Addition, Rank-23 Scheme for General 33 Matrix Multiplication, arXiv 2604.27645 (2026-04-30). Status A.
+[Sun 2026] Yinqi Sun, An Exact 56-Addition, Rank-23 Scheme for General 3*3 Matrix Multiplication, arXiv 2604.27645 (2026-04-30). Status A.
 
-Samurdhi Karunaratne, Anushka Idamekorala, 55 Additions Suffice for 3x3 Matrix Multiplication at Rank 23, arXiv 2607.28676 (2026-07-28). Status A.
+[Karunaratne and Idamekorala 2026] Samurdhi Karunaratne, Anushka Idamekorala, 55 Additions Suffice for 3x3 Matrix Multiplication at Rank 23, arXiv 2607.28676 (2026-07-28). Status A.
 
-Hugo Nielsen, A 52-Addition, Rank-23 Scheme for Exact 3 x 3 Matrix Multiplication, arXiv 2609.06588 (2026-09-06). Status A.
+[Nielsen 2026] Hugo Nielsen, A 52-Addition, Rank-23 Scheme for Exact 3 x 3 Matrix Multiplication, arXiv 2609.06588 (2026-09-06), also SSRN, doi:10.2139/ssrn.7553180. Status A.
 
-E. Karstadt, O. Schwartz, Matrix multiplication, a little faster, J. ACM 67 (2020) Art. 1 (SPAA 2017). Status S.
+[Karstadt and Schwartz 2020] E. Karstadt, O. Schwartz, Matrix Multiplication, a Little Faster, J. ACM 67(1) (2020) 1:1 to 1:31, doi:10.1145/3364504, conference version SPAA 2017. Status C.
 
 ### Software used
 
-A. Ignatiev, A. Morgado, J. Marques-Silva, PySAT: a Python toolkit for prototyping with SAT oracles, SAT 2018, LNCS 10929, 428 to 437. Status S.
+[Ignatiev, Morgado and Marques-Silva 2018] A. Ignatiev, A. Morgado, J. Marques-Silva, PySAT: A Python Toolkit for Prototyping with SAT Oracles, Theory and Applications of Satisfiability Testing (SAT 2018), LNCS 10929, Springer (2018) 428 to 437, doi:10.1007/978-3-319-94144-8_26. Status C.
 
-A. Biere, K. Fazekas, M. Fleury, M. Heisinger, CaDiCaL, Kissat, Paracooba, Plingeling and Treengeling entering the SAT Competition 2020, Proc. SAT Competition 2020, 51 to 53. Status S.
+[Biere et al. 2020] A. Biere, K. Fazekas, M. Fleury, M. Heisinger, CaDiCaL, Kissat, Paracooba, Plingeling and Treengeling Entering the SAT Competition 2020, Proc. of SAT Competition 2020: Solver and Benchmark Descriptions, Department of Computer Science Report Series B B-2020-1, University of Helsinki (2020). Status W.
 
-G. Audemard, L. Simon, Predicting learnt clauses quality in modern SAT solvers, IJCAI 2009, 399 to 404. Status S.
+[Audemard and Simon 2009] G. Audemard, L. Simon, Predicting Learnt Clauses Quality in Modern SAT Solvers, Proc. 21st International Joint Conference on Artificial Intelligence (IJCAI 2009) (2009) 399 to 404. Status S.
 
-N. Wetzler, M. J. H. Heule, W. A. Hunt Jr., DRAT-trim: efficient checking and trimming using expressive clausal proofs, SAT 2014, LNCS 8561, 422 to 429 (patched copy in hpc/common, MIT-style licence header retained). Status S.
+[Wetzler, Heule and Hunt 2014] N. Wetzler, M. J. H. Heule, W. A. Hunt Jr., DRAT-trim: Efficient Checking and Trimming Using Expressive Clausal Proofs, Theory and Applications of Satisfiability Testing (SAT 2014), LNCS 8561, Springer (2014) 422 to 429, doi:10.1007/978-3-319-09284-3_31, patched build used. Status C.
 
-M. J. H. Heule, O. Kullmann, S. Wieringa, A. Biere, Cube and conquer: guiding CDCL SAT solvers by lookaheads, HVC 2011, LNCS 7261, 50 to 65 (march_cu). Status S.
+[Heule, Kullmann, Wieringa and Biere 2011] M. J. H. Heule, O. Kullmann, S. Wieringa, A. Biere, Cube and Conquer: Guiding CDCL SAT Solvers by Lookaheads, Hardware and Software: Verification and Testing (HVC 2011), LNCS 7261, Springer (2012) 50 to 65, doi:10.1007/978-3-642-34188-5_8, march_cu. Status C.
 
-L. Perron, F. Didier, CP-SAT, Google OR-Tools, https://developers.google.com/optimization. Status S.
+[Perron and Didier 2026] L. Perron, F. Didier, CP-SAT, Google OR-Tools v9.15 (release of 12 January 2026), https://developers.google.com/optimization/cp/cp_solver/. Status W.
 
-The SCIP Optimization Suite, https://scipopt.org; PySCIPOpt (S. Maher et al., ICMS 2016). Status S.
+[Maher et al. 2016] S. Maher, M. Miltenberger, J. P. Pedroso, D. Rehfeldt, R. Schwarz, F. Serrano, PySCIPOpt: Mathematical Programming in Python with the SCIP Optimization Suite, Mathematical Software (ICMS 2016), LNCS 9725, Springer (2016) 301 to 307, doi:10.1007/978-3-319-42432-3_37, SCIP Optimization Suite, https://scipopt.org. Status C.
 
-L. de Moura, N. Bjørner, Z3: an efficient SMT solver, TACAS 2008, LNCS 4963, 337 to 340. Status S.
+[de Moura and Bjørner 2008] L. de Moura, N. Bjørner, Z3: An Efficient SMT Solver, Tools and Algorithms for the Construction and Analysis of Systems (TACAS 2008), LNCS 4963, Springer (2008) 337 to 340, doi:10.1007/978-3-540-78800-3_24. Status C.
 
-M. Gebser, R. Kaminski, B. Kaufmann, T. Schaub, Multi-shot ASP solving with clingo, Theory Pract. Log. Program. 19 (2019) 27 to 82. Status S.
+[Gebser et al. 2019] M. Gebser, R. Kaminski, B. Kaufmann, T. Schaub, Multi-shot ASP solving with clingo, Theory Pract. Log. Program. 19(1) (2019) 27 to 82, doi:10.1017/S1471068418000054. Status C.
 
-C. R. Harris et al., Array programming with NumPy, Nature 585 (2020) 357 to 362. Status S.
+[Harris et al. 2020] C. R. Harris et al., Array programming with NumPy, Nature 585 (2020) 357 to 362, doi:10.1038/s41586-020-2649-2. Status C.
 
-P. Virtanen et al., SciPy 1.0, Nature Methods 17 (2020) 261 to 272. Status S.
+[Virtanen et al. 2020] P. Virtanen et al., SciPy 1.0: fundamental algorithms for scientific computing in Python, Nature Methods 17(3) (2020) 261 to 272, doi:10.1038/s41592-019-0686-2. Status C.
 
-A. Meurer et al., SymPy: symbolic computing in Python, PeerJ Comput. Sci. 3 (2017) e103. Status S.
+[Meurer et al. 2017] A. Meurer et al., SymPy: symbolic computing in Python, PeerJ Comput. Sci. 3 (2017) e103, doi:10.7717/peerj-cs.103. Status C.
 
-J. D. Hunter, Matplotlib: a 2D graphics environment, Comput. Sci. Eng. 9 (2007) 90 to 95. Status S.
+[Hunter 2007] J. D. Hunter, Matplotlib: A 2D Graphics Environment, Comput. Sci. Eng. 9(3) (2007) 90 to 95, doi:10.1109/MCSE.2007.55. Status C.
 
 ### Analogies cited in the imagination catalogue
 
-K. Appel, W. Haken, Every planar map is four colorable, Illinois J. Math. 21 (1977) 429 to 490, 491 to 567. Status S.
+[Appel and Haken 1977] K. Appel, W. Haken, Every planar map is four colorable. Part I: Discharging, Illinois J. Math. 21(3) (1977) 429 to 490, doi:10.1215/ijm/1256049011. Status C.
 
-G. Gonthier, Formal proof , the four-color theorem, Notices Amer. Math. Soc. 55 (2008) 1382 to 1393. Status S.
+[Appel, Haken and Koch 1977] K. Appel, W. Haken, J. Koch, Every planar map is four colorable. Part II: Reducibility, Illinois J. Math. 21(3) (1977) 491 to 567, doi:10.1215/ijm/1256049012. Status C.
 
-D. Bayer, P. Diaconis, Trailing the dovetail shuffle to its lair, Ann. Appl. Probab. 2 (1992) 294 to 313. Status S.
+[Gonthier 2008] G. Gonthier, Formal Proof—The Four-Color Theorem, Notices Amer. Math. Soc. 55(11) (2008) 1382 to 1393. Status W.
 
-K. Reidemeister, Elementare Begründung der Knotentheorie, Abh. Math. Sem. Univ. Hamburg 5 (1927) 24 to 32. Status S.
+[Bayer and Diaconis 1992] D. Bayer, P. Diaconis, Trailing the Dovetail Shuffle to its Lair, Ann. Appl. Probab. 2(2) (1992) 294 to 313, doi:10.1214/aoap/1177005705. Status C.
 
+[Reidemeister 1927] K. Reidemeister, Elementare Begründung der Knotentheorie, Abh. Math. Sem. Univ. Hamburg 5 (1927) 24 to 32, doi:10.1007/BF02952507. Status C.
+
+### Other works cited
+
+[OpenAI 2026] OpenAI, On the Navier-Stokes Millennium Prize Problem, web page, https://openai.com/index/navier-stokes-solution/ (8 September 2026). Status S.

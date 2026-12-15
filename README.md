@@ -1,6 +1,16 @@
 # mm3x3-sparse-schemes
 
-This repository holds the complete record of a computational campaign on sparse schemes for 3×3 matrix multiplication. The campaign looked for a rank-22 scheme, or a rank-23 scheme whose total number of nonzero coefficients (its support) is at most 137, the target set by the hill `alejandrozu/matrix-multiplication-tensor-3x3`, which ranks schemes by rank and then by support. The best scheme in hand has rank 23 and support 138. The campaign ran from 4 October 2026; its methods, certificates and negative results are written up in the release paper `artifacts/PAPER.md`, its long form `artifacts/PAPER_with_appendices.md` and the release package `artifacts/mm3x3_sparse_schemes_release.tgz`. `CHANGELOG.md` gives the history of the work in dated entries, and `ERRATA.md` lists the corrections made to the study after its release.
+This repository holds the complete record of a computational campaign on sparse schemes for 3×3 matrix multiplication. The campaign looked for a rank-22 scheme, or a rank-23 scheme whose total number of nonzero coefficients (its support) is at most 137, the target set by the hill `alejandrozu/matrix-multiplication-tensor-3x3`, which ranks schemes by rank and then by support. It ran in twenty-one phases from 4 October to 12 December 2026 and found neither. The best scheme in hand has rank 23 and support 138; rank 22 is impossible for schemes with integer coefficients by the 2026 theorem that the rank over F2 is 23.
+
+## Results and documents
+
+The campaign report, version 1.4.1 of 12 December 2026, is `campaign/phase12_gpu/paper/PAPER.md`; its long form with Appendices A to F is `campaign/phase12_gpu/paper/PAPER_with_appendices.md`. A short paper in LaTeX (13 pages) that states the main results is in `campaign/phase12_gpu/paper/latex/` (`main.tex`, `refs.bib`, `figures/` and the compiled `main.pdf`). The positive results are certificates: no scheme of support at most 137 that is valid modulo 3 or modulo 5 differs from the support-138 scheme R in five or fewer products; over every field, no scheme of rank at most 23 and support at most 137 keeps the supports of any 18 of the 23 products of R, and none keeps exactly the supports of the other 17 products when any six products are freed (all 50,601 orbit representatives, stated in tiers of evidence with the flags of Section 25.11 of the report); and no flip path through 3-primitive rank-23 schemes over the 3-local integers takes R below support 138. The report states for each result what it does and does not show.
+
+`CHANGELOG.md` gives the history of the work in dated entries, and `ERRATA.md` lists the corrections made after each release. The release archive of version 1.4, `artifacts/mm3x3_sparse_schemes_release.tgz`, packs the record of all phases in the layout described in its own README; earlier versions remain in the history of that path. Every analysis-session file saved as an artifact is under `artifacts/`.
+
+## Licence and citation
+
+Code is released under the MIT licence (`LICENSE`); data, text and records are released under CC BY 4.0 (`LICENSE-DATA.md`), which also names the third-party material that keeps its own terms. `CITATION.cff` gives the preferred citation.
 
 ## Layout
 
@@ -32,4 +42,4 @@ The commits carry the neutral identity `mm3x3 project <mm3x3-project@localhost>`
 
 ## Where to start
 
-For the results, read `artifacts/PAPER_with_appendices.md` together with `ERRATA.md`. For the machine-checked part of the study, read `campaign/lean/mm3x3_lean_verification/VERIFICATION_REPORT.md`. For the items checked after that pass, and the corrections they produced, read `reverification/README.md`.
+For the results, read the LaTeX paper (`campaign/phase12_gpu/paper/latex/main.pdf`), then the campaign report `campaign/phase12_gpu/paper/PAPER.md` together with `ERRATA.md`. For the registered phases, read the ledger `campaign/phase11_methods/ledger.jsonl` and the result reports of each phase folder (for example `campaign/phase21_cert/RESULT_phase21.md`). For the machine-checked part of the first eleven phases, read `campaign/lean/mm3x3_lean_verification/VERIFICATION_REPORT.md`. For the items checked after that pass, and the corrections they produced, read `reverification/README.md`.

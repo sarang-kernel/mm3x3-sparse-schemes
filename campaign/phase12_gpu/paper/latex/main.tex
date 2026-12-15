@@ -1,0 +1,233 @@
+\documentclass[11pt]{article}
+
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage[a4paper,margin=25mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage[authoryear,round]{natbib}
+\usepackage{microtype}
+\usepackage{caption}
+\usepackage[hidelinks]{hyperref}
+\usepackage{url}
+
+\captionsetup{font=small,labelfont=bf}
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
+\setlength{\bibsep}{2pt}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}{Proposition}
+\theoremstyle{definition}
+\newtheorem{definition}{Definition}
+
+\newcommand{\F}{\mathbb{F}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\Zp}[1]{\mathbb{Z}_{(#1)}}
+
+\title{Sparse rank-23 schemes for $3\times 3$ matrix multiplication:\\
+certificates around a scheme of support 138}
+\author{Sarang Vehale}
+\date{12 December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+A bilinear scheme for the product of two $3\times 3$ matrices is a list of products of linear forms whose weighted sums give the nine entries of the product. Its rank is the number of products and its support is the number of nonzero coefficients it uses. Rank 23 has stood since 1976, and in 2026 it was shown to be optimal over $\F_2$ and hence over the integers, so for schemes with integer coefficients the remaining questions concern other costs. We study the support. The sparsest published rank-23 scheme has support 139, and a scheme R of support 138 with coefficients $\pm 2^k$, $-3\le k\le 3$, was available at the start of this work. We asked whether a rank-23 scheme of support at most 137 exists, and found none in twenty-one phases of exact and heuristic computation. The positive results are certificates. No scheme of support at most 137 that is valid modulo 3 or modulo 5 differs from R in five or fewer products. Over every field, no scheme of rank at most 23 and support at most 137 keeps the supports of any 18 of the 23 products of R, and none keeps exactly the supports of the other 17 products when any six products are freed; the last statement covers all 50,601 orbit representatives of freed sextuples, rests in part on one solver's UNSAT answers, and is stated in tiers of evidence, with proofs checked by an independent checker for the most recent part. The schemes of support 138 on the pattern of R form a one-parameter rational family with infinitely many inequivalent members, and R is an isolated minimum of the support in every space we could enumerate. Reduction modulo a prime shows that no flip path through 3-primitive rank-23 schemes over $\Zp{3}$ takes R below support 138. Two speed-ups, a pre-filter based on Kruskal's uniqueness theorem and a span restriction of the SAT encoding, made the local certificates affordable on a desktop computer. We also report the instruments that failed their controls and the errors we found and corrected.
+\end{abstract}
+
+\section{Introduction}
+
+The product $C=AB$ of two $3\times 3$ matrices can be computed with 27 multiplications by the schoolbook method and with 23 by the method of \citet{laderman1976}. Every method in this paper is a bilinear scheme: each multiplication multiplies a linear combination of the entries of $A$ by a linear combination of the entries of $B$, and each entry of $C$ is a linear combination of these products. The number of products is the rank of the scheme. Rank 23 has not been improved in fifty years. During 2026 a sequence of lower bounds over the field with two elements \citep{wang2026a,wang2026b,yangetal2026,rudich2026} ended with the theorem that the rank of $3\times 3$ matrix multiplication over $\F_2$ is 23 \citep{tomar2026}. A scheme of rank 22 with integer coefficients would reduce modulo 2 to a scheme of rank at most 22 over $\F_2$, so no such scheme exists. Rank 22 remains open over $\F_3$, over $\Q$ and over $\mathbb{C}$.
+
+For schemes with integer coefficients the rank therefore cannot be improved, and the open questions about rank-23 schemes concern their other costs. This paper is about the support, the total number of nonzero coefficients of a scheme. A linear combination with $n$ nonzero terms needs $n-1$ additions, so at fixed rank each coefficient removed from a scheme lowers by one the number of additions needed without any sharing of common subexpressions. Support is also the second key of a public benchmark, the hill \texttt{alejandrozu/matrix-multiplication-tensor-3x3}, which ranks exact rational schemes first by rank and then by support and names Laderman's scheme, of support 153, as its baseline. The sparsest published rank-23 scheme is that of \citet{smirnov2013}, with support 139 and coefficients $\pm 1$. The collection of \citet{heule2021} holds 17,376 rank-23 schemes with coefficients in $\{-1,0,1\}$, none of support below 139.
+
+A scheme of support 138, which we call R, was in hand when this work began. Its coefficients are $\pm 2^k$ with $k$ from $-3$ to $3$. The notes we inherited from earlier search efforts attribute it to a report by C.~Sharma and coauthors dated 30 September 2026; we could not trace this report or find the scheme in any catalogue, collection or repository we searched, so we make no claim to it, and it has not been submitted to the benchmark. A simple fact explains why it was not met by earlier searches. If every coefficient of a rational scheme is a unit at a prime $p$, reduction modulo $p$ gives a valid scheme over $\F_p$ with the same support. R uses halves, quarters and eighths, so it has no image modulo 2, while searches over coefficients $\pm 1$ are in effect searches modulo 2. It does have an image modulo 3, where $2\equiv -1$. For the same reason every certificate below states its modulus, and a certificate modulo $p$ covers exactly the rational schemes whose coefficients are units at $p$.
+
+Our question was whether a rank-23 scheme of support at most 137 exists. We did not find one, and we did not find a scheme of rank 22. The contribution of the paper is a set of certificates that exclude such schemes from specified neighbourhoods of the sparsest known schemes, structural facts about the schemes of support 138, two speed-ups for exact neighbourhood searches, and a record of the methods that were tried, how each was validated, and what its result does and does not show. Section~\ref{sec:defs} gives definitions and prior results. Section~\ref{sec:methods} describes the instruments and the rules under which their results were accepted. Section~\ref{sec:results} states the results, Section~\ref{sec:failures} the failures and corrections, and Section~\ref{sec:discussion} discusses what the evidence implies. The full record, about 250,000 words with every experiment, is version 1.4.1 of the campaign report in the repository named in Section~\ref{sec:data}; section numbers of that report are cited below as ``report, Section $n$''.
+
+\section{Definitions and prior results}\label{sec:defs}
+
+\subsection{Schemes, the Brent equations and support}
+
+Let $T=\sum_{i,j,k=1}^{3} a_{ij}\otimes b_{jk}\otimes c_{ki}$ be the matrix multiplication tensor in $(\F^{3\times 3})^{\otimes 3}$ over a field or ring $\F$. A scheme of rank $r$ is a decomposition
+\begin{equation}
+T=\sum_{t=1}^{r} u_t\otimes v_t\otimes w_t, \qquad u_t,v_t,w_t\in \F^{3\times 3}.
+\end{equation}
+Comparing coefficients gives the $9^3=729$ Brent equations \citep{brent1970}, cubic in the $27r$ unknown entries of the factor matrices. The support of a scheme is the number of nonzero entries among all $u_t$, $v_t$ and $w_t$. The support pattern of a scheme is the set of positions of these entries. A scheme of rank $r$ and support $s$ can be carried out with at most $s-2r-9$ additions if every product uses an entry of $A$ and of $B$ and every entry of $C$ uses a product. Schemes designed for few additions share common subexpressions and can need far fewer additions than this bound while having large support (see also \citealp{karstadt2020}). The number of additions of a rank-23 scheme fell from 60 to 52 during 2025 and 2026 \citep{stapleton2025,martensson2025,perminov2025a,sun2026,karunaratne2026,nielsen2026}; the schemes with 60, 58, 56, 55 and 52 additions, rebuilt from their papers, have supports 152, 175, 175, 177 and 149 in the standard basis (report, Section 5).
+
+\subsection{Symmetries, basis changes and reduction}
+
+The group $GL_3(\F)^3$ acts on schemes by changes of basis, $(u,v,w)\mapsto(PuQ^{-1},QvR^{-1},RwP^{-1})$, and $T$ is also invariant under a cyclic permutation of the three factors and under a transposition that reverses their order. A change of basis preserves rank but in general not support; it preserves support when $P$, $Q$ and $R$ are monomial, that is, signed permutation matrices times diagonal matrices. Rescaling the three factors of one product by scalars with product 1 also preserves the scheme and its support.
+
+\begin{proposition}[Reduction law]\label{prop:reduction}
+Let $S$ be a scheme over $\Q$ all of whose nonzero coefficients are units at a prime $p$. Then reducing every coefficient modulo $p$ gives a scheme over $\F_p$ with the same rank and the same support pattern.
+\end{proposition}
+
+The proof is immediate from the Brent equations. Consequently a proof modulo $p$ that no scheme of a given form exists excludes every rational scheme of that form whose coefficients are units at $p$, and nothing more.
+
+\subsection{Flip graphs}
+
+A flip \citep{kauers2023} takes two products whose factors in one slot are proportional, for instance $x\otimes y\otimes z$ and $x\otimes y'\otimes z'$, and replaces them by $x\otimes (y+\lambda y')\otimes z$ and $x\otimes y'\otimes (z'-\lambda z)$. It preserves the rank unless a product vanishes, and a reduction merges two products that share two factors up to scalars and so lowers the rank. The flip graph has schemes as vertices and flips as edges. Its components over finite fields can be enumerated exactly when they are finite, and walks on it have produced many new schemes \citep{kauers2023,arai2024,moosbauer2025,kauers2025a,kauers2025b,perminov2025b,perminov2026a,perminov2026b}. A plus transition goes up to rank 24 by splitting a product and lets a walk leave a component.
+
+\subsection{Prior results}
+
+Table~\ref{tab:bounds} lists the lower bounds that frame the problem. The border rank of $T$, the smallest rank of schemes that approximate $T$ arbitrarily well, lies between 17 \citep{conner2023} and 20 \citep{smirnov2013}; it is far below 23, which matters for continuous methods, since they see border rank rather than rank \citep{desilva2008}. Exact search methods for schemes include local search with SAT \citep{heule2019,heule2021}, flip graphs \citep{kauers2023}, symmetry-restricted search \citep{ballard2019,burichenko2014,burichenko2015,burichenko2022,burichenko2023,burichenko2026,yang2024} and reinforcement learning \citep{fawzi2022}. To our knowledge no earlier study treats the minimum support of a rank-23 scheme as its object.
+
+\begin{table}[t]
+\centering
+\caption{Lower bounds on the rank of $3\times 3$ matrix multiplication relevant to this work.}\label{tab:bounds}
+\small
+\begin{tabular}{L{3.6cm}L{5.0cm}L{5.6cm}}
+\toprule
+bound & field or ring & source \\
+\midrule
+rank at least 19 & every field; still the best for $\F_3$, $\Q$, $\mathbb{C}$ & \citet{blaser2003} \\
+rank at least 20 & $\F_2$ & \citet{wang2026a}; checked by \citet{beuchert2026} \\
+rank at least 21 & $\F_2$ & \citet{wang2026b}; independently \citet{yangetal2026} \\
+rank at least 22 & $\F_2$ and $\Z$ & \citet{rudich2026} \\
+rank equal to 23 & $\F_2$, hence $\Z$ & \citet{tomar2026} \\
+border rank at least 17 & $\mathbb{C}$ & \citet{conner2023} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Methods}\label{sec:methods}
+
+\subsection{Rules for evidence}
+
+Three rules governed what counted as a result. First, every instrument had to reproduce a known answer before its negative results were accepted. Gate A asks the instrument to rebuild a scheme back to its own support, gate B asks it to return UNSAT on instances known to be UNSAT, and gate C asks it to recover a planted improvement: a scheme is worsened by one support-raising flip and the instrument must rebuild it to lower support. An instrument that failed its gate contributed no evidence. Second, a solver that reaches a time or conflict limit decides nothing, so every limit was logged as undecided and either finished in a declared resumption or reported as open. Third, from the eleventh phase on, every method was registered before it ran, with its start, budget, controls and the statement that a complete run would license, in a hash-chained ledger that records later corrections only by appended entries. Every registration from the thirteenth phase on went through review rounds whose findings and changes are kept in the repository.
+
+\subsection{Exact rebuilds modulo a prime}
+
+A rebuild of $k$ products keeps $23-k$ products of a scheme fixed and asks for $k$ new products such that the result is a scheme of support at most a budget $B$. Over $\F_p$ each coefficient takes finitely many values, so the Brent equations restricted to the freed products and the support bound become a Boolean formula, which we solved with CaDiCaL and Glucose through PySAT \citep{pysat,biere2020,audemard2009}. An UNSAT answer proves that no such scheme exists modulo $p$. For a sample of answers the solver emitted a DRAT proof, checked by drat-trim \citep{drattrim}.
+
+Two observations made the sweeps over all $k$-subsets affordable (Figure~\ref{fig:filter}). The first is a pre-filter based on Kruskal's theorem \citep{kruskal1977}. Put the first factors of the $m$ freed products side by side as the columns of a matrix $U$, and form $V$ and $W$ likewise. If the Kruskal ranks satisfy $k_U+k_V+k_W\ge 2m+2$, the sum of the freed products has a unique decomposition into $m$ rank-one terms up to scaling and order. A rebuild must replace the freed products by $m$ products with the same sum, which are then the old ones up to scaling, so the instance is UNSAT at any budget below the current support with no solver call. The theorem holds over every field, and the Kruskal ranks are computed exhaustively over $\F_3$ in microseconds. Every certified instance that was also run through a solver returned UNSAT. The second observation is a span restriction. If a flattening of the sum of the freed products has rank exactly $m$, every new first factor must lie in its column space, which leaves $p^m$ candidates instead of $p^9$; the same holds for the other two slots. The restriction is a necessary condition and loses no solution. It passed gates A and B and reduced the mean time on a sample of hard five-product instances from 133~s to 53~s. Together the two observations reduced the five-product sweep around R from an estimated 208 hours to 5.7 hours measured.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{figures/fig_filter.pdf}
+\caption{Cost of exact neighbourhood certificates. (a) Share of rebuild instances modulo 3 that the Kruskal pre-filter settles without a solver call, for four-product and five-product rebuilds of R and of a scheme C01 of support 144 with a different core (8,855 and 33,649 instances respectively). (b) Wall time of the five-product rebuild of R with six workers: the estimate before the two speed-ups and the measured time after them.}\label{fig:filter}
+\end{figure}
+
+\subsection{Rebuilds at the level of support patterns}
+
+The certificates above concern schemes valid modulo a given prime. A second family of instruments works with support patterns and gives statements over every field. In a pattern-level rebuild with $k$ freed products, the other $23-k$ products keep their supports but their values are free, and the freed products may take any support or vanish, so rank at most 22 is included in every question. A pattern is admissible if every cell of $T$ with coefficient 1 receives at least one term from the products and no cell with coefficient 0 receives exactly one term; every scheme over any field has an admissible pattern. For each freed set an incremental SAT solver enumerates the admissible patterns of total support at most the budget, and each admissible pattern is then refuted or solved. The refutation is an integer certificate: exact integer combinations of the cells with two terms rewrite every term of a cell as a sign times a monomial, and if some cell then reduces to a nonzero integer constant $D$, every solution would have $D=0$. When the values $D$ have greatest common divisor 1 the pattern has no solution over any field; in all our runs the values were $\pm 1$. A freed set ends UNSAT (no admissible pattern), ALL\_REFUTED (every admissible pattern refuted), SOLVED, or undecided. The freed sets are taken up to the automorphisms of the pattern, which for R form a group of order 2, so that, for example, the 100,947 freed sextuples of R fall into 50,601 orbit representatives.
+
+When the number of admissible patterns is large, certificate cores close a freed set at once: the cells used by the certificate of a refuted pattern form a core, and one clause excludes every pattern that agrees with it on the core. Cores were found by a counterexample-guided loop. In the twenty-first phase CaDiCaL~3.1.0 emitted an LRAT proof of the unsatisfiability of each core-closed formula, which an independent checker, lrat-check from the drat-trim distribution \citep{drattrim}, verified; the largest checked proof had 26.6~GB.
+
+\subsection{Flip-graph enumeration and walks}
+
+Flip components were enumerated exhaustively over $\F_p$ for $p\in\{3,5,7,11,13\}$ and over dyadic grids of $\Z[1/2]$ by breadth-first search under a support cap, with states taken up to the rescaling and the order of products. Walks with and without plus transitions ran on CPUs and, from the twelfth phase on, on a GPU, modulo 3 and modulo 2. A walk that finds nothing is a sample, not a proof. Candidates found modulo $p$ were lifted to exact rational schemes and verified over $\Q$ with exact arithmetic; the main claims of the first eleven phases were also re-verified in the Lean~4 proof assistant (report, Section 29).
+
+\section{Results}\label{sec:results}
+
+\subsection{The schemes of support 138}
+
+Three exact dyadic files of support 138 were known: R, and two schemes A and B that searches of the fifth phase produced. They share R's support pattern and one reduction modulo 3. A complete enumeration with a constraint solver of all schemes on this pattern with coefficients $\pm 2^k$, $|k|\le 8$ after normalisation, finds exactly these three, and the family described below shows that the same holds for every bound on the exponents. B is the image of A under a symmetry of the problem that our early tests did not include, and R and A are inequivalent under the full symmetry group over $\Q$ and every extension field (report, Section 29). Over $\Q$ the rank-23 schemes with R's support pattern form, up to rescaling and diagonal changes of basis, one rational curve $S(v)$, and two members are equivalent exactly when they have the same value of the invariant $j(v)=v^2/(2v-1)$, computed from traces of products of the factor matrices. There are therefore infinitely many pairwise inequivalent schemes of support 138, of which only R and the class of A and B are dyadic; 89 classes were written out as exactly verified files. Every scheme of support 138 produced in this work, over any field, has the support pattern of R.
+
+R is an isolated minimum of the support wherever we could enumerate. Over $\F_3$, among all $5616^3\approx 1.77\cdot 10^{11}$ changes of basis in $GL_3(\F_3)^3$, support 138 is attained only at the 13,824 monomial ones, and no other change of basis gives support at most 146. The flip component of R has a single state of support 138 over $\F_3$ and $\F_5$ at cap 158, over $\F_7$ at cap 156, over $\F_{11}$ at cap 148, over $\F_{13}$ at cap 146, and over $\Z[1/2]$ at caps up to 144.
+
+\subsection{Neighbourhood certificates modulo a prime}
+
+Table~\ref{tab:local} lists the certificates obtained by exact rebuilds. Each row is a proof for its modulus and covers the rational schemes whose coefficients are units at that prime. The table shows that the sparsest known schemes are locally rigid: no scheme valid modulo 3 or modulo 5 with support at most 137 differs from R in five or fewer products. A sample of 103 UNSAT answers was certified with DRAT proofs, of which drat-trim verified 102 and timed out on one; none was rejected.
+
+\begin{table}[t]
+\centering
+\caption{Neighbourhood certificates by exact rebuild. A rebuild of $k$ products covers every scheme that agrees with the reference scheme in at least $23-k$ products. The three further support-139 classes are inequivalent to Smirnov's scheme over $\F_3$ but reduce to its class modulo 2.}\label{tab:local}
+\small
+\begin{tabular}{L{4.1cm}L{2.0cm}L{1.4cm}L{1.6cm}L{1.4cm}L{2.9cm}}
+\toprule
+reference scheme & support & rebuild of & bound & modulus & instances decided UNSAT \\
+\midrule
+R & 138 & 4 & 137 & 3 and 5 & 8,855 of 8,855 \\
+R & 138 & 5 & 137 & 3 and 5 & 33,649 of 33,649 \\
+Smirnov's scheme & 139 & 5 & 138 & 3 & 33,649 of 33,649 \\
+three further 139 classes & 139 & 4 & 138 & 3 & 8,855 of 8,855 each \\
+C01 and the two sparsest schemes of the collection & 144, 142, 142 & 4 & own support $-1$ & 3 & 8,855 of 8,855 each \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+These certificates are local, so we measured how far a real improvement travels. The only known improvement in this regime, from Smirnov's 139 to R, changes 19 of the 23 products when the two schemes are aligned as well as possible, far beyond the five products that the exact rebuild reaches. A written argument gives a global lower bound of 87 on the support of every rank-23 scheme over every field, with at least 29 nonzero coefficients in each slot (report, Section 7); it is far below 137 and does not decide the question.
+
+\subsection{Statements over every field}
+
+The pattern-level rebuilds give statements that hold over every field, because their refutations hold cell by cell in every characteristic. Table~\ref{tab:pattern} lists them. A library of 142 further known patterns of support 139 to 145 was assembled for these questions (report, Section 18). As a positive control predicted before the run, the instrument found at budget 138 with four freed products of the library patterns exactly the 1,554 solutions on the pattern of R that a combinatorial count of overlaps had predicted, and no scheme of support 138 on another pattern.
+
+\begin{table}[t]
+\centering
+\caption{Pattern-level statements over every field: no scheme of rank at most 23 and support at most the bound keeps the supports of the kept products. They rest on uncertified UNSAT answers of one SAT solver, on integer certificates that hold in every characteristic and on the construction of certificate cores; a second solver re-solved one UNSAT answer in 100 and every set closed with cores in Phases 14 to 20, while sets credited from earlier runs and sets refuted through residual patterns alone have no second-solver check.}\label{tab:pattern}
+\small
+\begin{tabular}{L{6.0cm}L{3.9cm}L{2.3cm}L{1.9cm}}
+\toprule
+pattern & kept products & bound & report \\
+\midrule
+R & any 19 of 23 & 137 & 15.5, 17 \\
+R, and the common pattern of the four support-139 classes & any 18 of 23 & 137 & 17.8, 18.8 \\
+each of the 142 library patterns of support 139 to 145 & any 20 or 19 & 137 & 18.8 \\
+the 27 library patterns of support 139 to 141 & any 18 & 137 & 19.8 \\
+each library pattern & any 20 or 19 & 138, only R's pattern & 19.8 \\
+R & exactly the 17 outside any freed sextuple & 137 & 20, 21, 24, 25 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{The six-product rebuild of R}
+
+The last row of Table~\ref{tab:pattern} took four phases. We ordered the 50,601 orbit representatives of freed sextuples by their removed support $s$, the sum of the supports in R of the six freed products. R's products have supports 7 (ten products), 6 (six), 5 (four) and 4 (three), so $s$ runs from 27 to 42, and the six new products of a solution must have total support at most $s-1$. Figure~\ref{fig:strata} shows the result: every representative of every stratum was decided, 47,268 as UNSAT and 3,333 as ALL\_REFUTED, with no solution of support at most 137. A separate block of 11,806 representatives related to known transitions, which lies inside the strata, has its own statement with the same outcome.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{figures/fig_strata.pdf}
+\caption{Six-product rebuild of R by removed support. Each bar counts the orbit representatives of freed sextuples in one stratum and splits them into sets with no admissible pattern of support at most 137 (UNSAT) and sets in which every admissible pattern was refuted (ALL\_REFUTED); the number above a bar is the stratum's total, 50,601 in all. Rows from an earlier sampled run of the thirteenth phase contribute to every stratum; the bands name the phases that completed each range. No stratum contains a solution.}\label{fig:strata}
+\end{figure}
+
+The evidence behind this statement differs between strata, and we state it in three tiers. In tier (i) a set rests on one solver's exhaustion of patterns: its UNSAT answer, or its ALL\_REFUTED answer when it was credited from the earlier sampled run without a proof. In tier (ii) a set was closed with cores and its core-closed formula was re-solved by a second solver. In tier (iii) a set was closed with cores and its core-closed formula has an LRAT proof that the independent checker verified. In the strata 39 to 42, completed in the twenty-first phase, all 1,214 ALL\_REFUTED representatives run in that phase are in tier (iii), 392 further ALL\_REFUTED representatives are credited from the sampled run, and the UNSAT rows are in tier (i). An audit of a sample of 69 of that phase's own UNSAT rows, about 2 percent, re-solved each on the pattern formula alone with a checked proof and found no discrepancy, which bounds the rate of false UNSAT answers among those rows at about 4.3 percent with 95 percent confidence; the UNSAT rows of earlier phases were not audited.
+
+Two classes of closure carry flags. In the strata 35 to 37 and in the separate block, 120 closures obtained at raised time limits in the seventeenth phase belonged to a class that the registered validation could not check at the time; 116 of them lie in the class of second-solver closures that a later validation checked, one also belongs to the class described next, and four belong to neither. In the strata 37 and 38, 14 rows (8 closures and 6 later rows) belong to a class whose cores came from a counterexample-guided loop that ran beyond the time limit at which that loop had been validated. The final formulas of all 14 have checked proofs, but a proof of a core-closed formula does not check the step that produced the cores, so these rows stay flagged and the programme rule registered for the six-product question is not met. Read with these qualifications, the result is: no scheme of rank at most 23 and support at most 137 over any field keeps exactly the supports of the 17 products of R outside any freed sextuple.
+
+\subsection{Flip paths modulo a prime}
+
+Exhaustive flip searches over $\Z[1/2]$ grow quickly with the support cap. Reduction modulo a prime replaces them by a statement at every cap. Let $p$ be a prime and O a ring with $\Z\subseteq O\subseteq\Zp{p}$, where $\Zp{p}$ is the ring of rationals with denominator prime to $p$. A scheme over O is $p$-primitive if no factor of any product is divisible by $p$, and its image is the scheme over $\F_p$ obtained by reducing primitive representatives of the factors. The mod-$p$ component $C(S')$ of a scheme $S'$ over $\F_p$ is the set of rank-23 schemes reachable from it by flips over $\F_p$; it has no rank drop if no flip of any of its states produces a zero product or a pair that admits a reduction.
+
+\begin{theorem}[report, Section 22]\label{thm:flip}
+Let $S$ be a $p$-primitive rank-23 scheme over O whose image $S'$ admits no reduction and has a finite mod-$p$ component $C(S')$ with no rank drop. Let $S=S_0,S_1,\dots,S_m$ be rank-23 schemes over O, each obtained from the previous one by one flip. Then every $S_i$ is $p$-primitive, its image lies in $C(S')$, and the support of $S_i$ is at least the minimum support over $C(S')$.
+\end{theorem}
+
+The proof is an induction along the path. Since $\Zp{p}$ is a valuation ring, the two products of a flip can be written with primitive factors, and the flip multiplier lies in $\Zp{p}$ whenever the new products have coefficients in O. If $p$ divides the multiplier the images do not change; otherwise the images are those of a flip over $\F_p$, which stays in $C(S')$ and, since the component has no rank drop, produces $p$-primitive products. Reduction never turns a zero coefficient into a nonzero one, so the support of a scheme is at least that of its image. The mod-3 component of R is finite, has no rank drop and has minimum support 138, so no scheme connected to R by flips through rank-23 schemes over $\Zp{3}$ has support below 138, at any cap and on any grid; the same argument gives the bound 139 for Smirnov's scheme and the three other support-139 classes. A second theorem extends the bound 138 to paths that leave rank 23 by one plus transition with unit scalars, take at most 3 flips at rank 24 with rank-24 support at most 158, or at most 4 flips with support at most 154, through 3-primitive rank-24 schemes, and return (report, Section 23). Both proofs are written out and were reviewed but are not machine-checked, and their instances rest on exact enumerations by our programs. They do not cover schemes that are not $p$-primitive, plus moves with non-unit scalars, or deeper excursions.
+
+\subsection{Searches that found nothing}
+
+Many searches were run as samples, under the rule that a sample that finds nothing is not a proof. They include flip-graph walks modulo 2 and modulo 3, capped walks, quality-diversity search with MAP-Elites, linear, integer and constraint programming \citep{cpsat,pyscipopt,z3,clingo}, continuous optimisation, symmetry-restricted exact search over cyclic and other subspaces \citep{ballard2019}, and a scored sweep of 122 further methods drawn from ten fields. None of them found a scheme of support below 138. A census of the 17,376 schemes of \citet{heule2021} after basis descents modulo 3 found support 139 at best, reached by Smirnov's scheme and two others, and 142 at best outside Smirnov's class. Over all 62,239 published decompositions over $\F_2$ in the collection of Kauers \citep{kauerscoll}, the smallest support in each orbit under change of basis is at least 139, reached only by Smirnov's class; hence a rational scheme with odd denominators and support below 139 reduces modulo 2 to a class over $\F_2$ that is not in this collection. Fifty further algorithms in ninety registered configurations, all from starts that do not derive from R, reached 139 at best. On a GPU, sampled walks with plus transitions from R's family made $1.30\cdot 10^{14}$ steps without a state below 138, and three walks from collection schemes reached support 138, each time on R's pattern and in a known class.
+
+For rank 22 the search was secondary. A rational scheme of rank 22 must have an even denominator, since its reduction modulo 2 would contradict the theorem of \citet{tomar2026}, so it was sought through its images modulo odd primes. No rank-22 scheme lies within five products of any of 15 reference schemes modulo 3; 38 symmetry classes of rank-22 schemes are excluded over $\F_3$ and $\F_5$; no decomposition of rank below 26 over $\F_3$ has a symmetry of order 13; and 5.3 billion flip moves modulo 3, 5 and 7 from 17,390 schemes never went below rank 23. Since freed products may vanish, every pattern-level statement of Table~\ref{tab:pattern} also excludes rank at most 22 within its budget, and Theorem~\ref{thm:flip} excludes rank drops along the paths it covers.
+
+\section{Failures and corrections}\label{sec:failures}
+
+Two tools inherited from the earlier work were silently valid only modulo 3: one planted entries of Smirnov's core with the value 1, which holds only modulo 3, and the other imposed a symmetry whose true multiplier $(-2)^k$ equals 1 only modulo 3. Run modulo 7 they searched a space that did not contain R and returned empty results without an error. After the fix the repaired tool recovered R modulo 7 in 20 of 20 trials, against 0 of 20 before, and we adopted the rule of testing every inherited tool on a known answer at each new prime. Several of our own instruments failed their gates and were not used as evidence: the unconstrained exact rebuild of 8 to 12 products failed gate C, a global solve in the cyclic subspace could not rediscover a known scheme, a recombination program could not find the known 139, and the walker for rank reduction failed its calibration from the schoolbook scheme. A re-verification in Lean~4 found two errors in the first release: the three dyadic files of support 138 hold two schemes up to symmetry, not three, and the file distributed as Smirnov's scheme held a different support-139 scheme. A later recount found that a statement on the four-product rebuild of R had rested on one of 16 admissible patterns of one freed set; the remaining 15 were refuted afterwards and the statement stands. The stratum flags of the previous section were themselves corrected once, after an independent code review, to name 7 closures and 6 later rows in the stratum 38. Every correction is recorded in the errata file of the repository and, for the registered phases, as an appended ledger entry.
+
+\section{Discussion}\label{sec:discussion}
+
+The evidence does not show that no scheme of support 137 exists. It shows where such a scheme cannot be. If its coefficients are units at 3 or at 5, it is not within five products of R. Over every field it does not keep the supports of 18 or more of the products of R or of the common support-139 pattern, of 19 or more of the products of any of 142 further known patterns, or, in the tiered form above, exactly the supports of 17 of the products of R. It cannot be reached from R by flips through 3-primitive schemes over $\Zp{3}$ or by the short excursions through rank 24 that were enumerated. If all its denominators are odd, it reduces modulo 2 to a class over $\F_2$ outside every published collection. Each of these exclusions is local or tied to published data, and the space that remains is large.
+
+The observed evidence points the same way. The only improvement whose distance we measured changed 19 of 23 products, every objective-driven search ended in the class of Smirnov's core, whose floor is R, and every capped flip basin we enumerated outside R's basin has a floor of 139 or more. Agreement among searches is still not proof, the more so because many of them share one representation, flips with a support cap. What we observe is that improving steps in this regime are large, and if that holds in general the next improvement lies outside the reach of exact local methods.
+
+Several computations remain open and are described with their cost in the report (Section 27.6): the six open seven-product neighbourhoods of R, of which a cube-and-conquer pass \citep{cubeconquer} decided 74 of 3,066 cubes; symmetric nine-product cases and open mirror-symmetric cases modulo 5; the five-product pattern rebuilds of the library patterns of support 142 to 145; and, for rank, the images of a rank-22 scheme over extension fields and a lower bound over $\F_3$ above Bl\"aser's 19, for which the public program of \citet{wangrepo} could be ported. A complete decision of rank 22 over $\F_3$ in the style of \citet{tomar2026} would require capacity tables over $\F_3$ that do not yet exist.
+
+Two points of method may be of use beyond this problem. The Kruskal pre-filter and the span restriction apply to any exact neighbourhood search in tensor decompositions and should be used by default. And the practice that did most for the reliability of the results was to calibrate an instrument on a known answer before trusting its silence, to record time-outs as undecided, and to register each question with the statement that its complete run would license before running it.
+
+\section{Data and code availability}\label{sec:data}
+
+All code, data, logs, certificates, registrations, review records and the hash-chained ledger of this work are in the repository \url{https://github.com/sarang-kernel/mm3x3-sparse-schemes} and in its release archive 1.4. The campaign report, version 1.4.1, describes every experiment in full, including those summarised here in a sentence. The scheme files are exact over $\Q$ and can be verified against the 729 Brent equations with any computer algebra system. The software used includes PySAT, CaDiCaL, Glucose, drat-trim, CP-SAT, SCIP, Z3, clingo, NumPy, SciPy, SymPy and Matplotlib \citep{pysat,biere2020,audemard2009,drattrim,cpsat,pyscipopt,z3,clingo,numpy,scipy,sympy,matplotlib}. Code is released under the MIT licence and data, text and records under the Creative Commons Attribution 4.0 licence.
+
+\paragraph{Competing interests.} The author declares no competing interests.
+
+\bibliographystyle{plainnat}
+\bibliography{refs}
+
+\end{document}

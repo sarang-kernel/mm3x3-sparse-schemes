@@ -8,6 +8,8 @@ BANNED = """leverage utilize utilise robust comprehensive delve seamless cutting
 empower synergy holistic paradigm tapestry realm intricate meticulous showcase underscore foster navigate journey embark elevate streamline
 transformative innovative revolutionize vibrant profound notably furthermore moreover crucial crucially pivotal powerful exciting remarkable
 boasts bespoke multifaceted nuanced myriad plethora essentially arguably unveil spearhead landscape""".split()
+# Exact titles of cited works that contain a dash (version 1.4.1); the dash check skips a line that quotes one of them.
+EXEMPT_TITLES = ["Formal Proof\u2014The Four-Color Theorem"]
 PHRASES = ["deep dive", "key insight", "it is important to note", "it is worth noting", "plays a key role", "a testament to", "in conclusion"]
 def lint(text, bundle=None):
     probs = []; in_code = False
@@ -16,7 +18,7 @@ def lint(text, bundle=None):
         if in_code: continue
         s = line.lstrip()
         if re.match(r"^([-*+\u2022\u25cf]\s|\d+[.)]\s|\([a-z0-9]+\)\s)", s): probs.append((i, "list line", line[:80]))
-        if "\u2014" in line or "\u2013" in line or "\u2012" in line or "\u2015" in line: probs.append((i, "em/en dash", line[:80]))
+        if not any(x in line for x in EXEMPT_TITLES) and ("\u2014" in line or "\u2013" in line or "\u2012" in line or "\u2015" in line): probs.append((i, "em/en dash", line[:80]))
         if re.search(r"\s--\s|\w--\w", line) and not s.startswith("|"): probs.append((i, "double-hyphen dash", line[:80]))
         low = line.lower()
         for w in BANNED:
