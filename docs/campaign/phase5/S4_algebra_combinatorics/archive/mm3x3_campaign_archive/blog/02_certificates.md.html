@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Part 2 — Certificates: proving there is nothing nearby | Sparse rank-23 schemes</title>
+<meta name="description" content="Record of a computational search for sparse rank-23 schemes for 3x3 matrix multiplication: results, certificates, data and failures.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&family=Schibsted+Grotesk:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="../../../../../../../assets/site.css">
+<script defer src="../../../../../../../assets/site.js"></script>
+</head>
+<body data-root="../../../../../../../">
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+<div class="top-inner">
+<a class="brand" href="../../../../../../../index.html">Sparse rank-23 schemes<span class="brand-sub"> for 3×3 matrix multiplication</span></a>
+<nav class="nav" aria-label="Site"><a href="../../../../../../../index.html">Overview</a><a href="../../../../../../../results.html">Results</a><a href="../../../../../../../paper.html">Paper</a><a href="../../../../../../../report/index.html">Report</a><a href="../../../../../../../phases.html">Phases</a><a href="../../../../../../../schemes.html">Schemes</a><a href="../../../../../../../ledger.html">Ledger</a><a href="../../../../../../../docs/index.html" aria-current="page">Documents</a><a href="../../../../../../../files/index.html">Files</a><a href="../../../../../../../figures.html">Figures</a><a href="../../../../../../../references.html">References</a><a href="../../../../../../../downloads.html">Downloads</a><a href="../../../../../../../search.html">Search</a></nav>
+</div>
+</header>
+<div class="frame no-side">
+
+<main id="main" class="main">
+<p class="crumbs"><a href="../../../../../../index.html">Documents</a> / <a href="../../../../../../../files/campaign/index.html">campaign</a> / <a href="../../../../../../../files/campaign/phase5/index.html">phase5</a> / <a href="../../../../../../../files/campaign/phase5/S4_algebra_combinatorics/index.html">S4_algebra_combinatorics</a> / <a href="../../../../../../../files/campaign/phase5/S4_algebra_combinatorics/archive/index.html">archive</a> / <a href="../../../../../../../files/campaign/phase5/S4_algebra_combinatorics/archive/mm3x3_campaign_archive/index.html">mm3x3_campaign_archive</a> / <a href="../../../../../../../files/campaign/phase5/S4_algebra_combinatorics/archive/mm3x3_campaign_archive/blog/index.html">blog</a> / 02_certificates.md</p><p class="meta">3.4 KB. <a href="https://github.com/sarang-kernel/mm3x3-sparse-schemes/blob/678567e161aca89afc6cfd34ccd9b21a44031e35/campaign/phase5/S4_algebra_combinatorics/archive/mm3x3_campaign_archive/blog/02_certificates.md">View on GitHub</a>, <a href="https://raw.githubusercontent.com/sarang-kernel/mm3x3-sparse-schemes/678567e161aca89afc6cfd34ccd9b21a44031e35/campaign/phase5/S4_algebra_combinatorics/archive/mm3x3_campaign_archive/blog/02_certificates.md">raw Markdown</a>.</p><article class="doc"><h1 id="part-2--certificates-proving-there-is-nothing-nearby">Part 2 — Certificates: proving there is nothing nearby</h1>
+<p>Local search tells you where it got stuck. Exact search can tell you that nothing better exists within a stated distance. We used a SAT solver for the latter: fix most of a scheme's 23 products, free a few, and ask whether the freed ones can be rebuilt with fewer nonzeros in total, modulo a prime. UNSAT is a theorem about that neighbourhood.</p>
+<h2 id="pre-registration-and-gates">Pre-registration and gates</h2>
+<p>Every sweep was pre-registered: the instance set, the limits, the stop rules, and what each outcome would mean, written and saved before launch. Every sweep had gates: rebuild random subsets back to the scheme's own support (must succeed), confirm UNSAT on cases independently known to be UNSAT, and, from the 139-sweep onward, recover a <em>known improvement</em> — a copy of the scheme deliberately made worse by one flip must be repaired to a lower support. Timeouts were never counted as UNSAT; they were finished in declared resumption launches or reported as unresolved.</p>
+<h2 id="what-was-proved">What was proved</h2>
+<table>
+<thead>
+<tr>
+<th>Scheme</th>
+<th>Rebuild</th>
+<th>Bound</th>
+<th>Modulus</th>
+<th>Instances</th>
+<th>Result</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>the 138</td>
+<td>any 4 products</td>
+<td>137</td>
+<td>3</td>
+<td>8,855</td>
+<td>all UNSAT</td>
+</tr>
+<tr>
+<td>the 138</td>
+<td>any 4 products</td>
+<td>137</td>
+<td>5</td>
+<td>8,855</td>
+<td>all UNSAT</td>
+</tr>
+<tr>
+<td>the 138</td>
+<td>any 5 products</td>
+<td>137</td>
+<td>3</td>
+<td>33,649</td>
+<td>all UNSAT</td>
+</tr>
+<tr>
+<td>Smirnov 139</td>
+<td>any 4 or 5 products</td>
+<td>138</td>
+<td>3</td>
+<td>8,855 + 33,649</td>
+<td>all UNSAT</td>
+</tr>
+<tr>
+<td>best non-Smirnov schemes (142, 142, 144)</td>
+<td>any 4 products</td>
+<td>support − 1</td>
+<td>3</td>
+<td>8,855 each</td>
+<td>all UNSAT</td>
+</tr>
+</tbody>
+</table>
+<p>So: no rational scheme with support ≤ 137 whose coefficients avoid the prime 3 (which includes every ±2^k scheme, like the 138 itself) differs from the 138 in five or fewer products. Changing four products also fails if the coefficients avoid 5 (which includes thirds). A 137 within four products of the 138 would need coefficients divisible by both 3 and 5 — something like 1/15.</p>
+<p><img src="../figures/fig2_certificates.png" alt="Certificates" /></p>
+<h2 id="making-it-affordable">Making it affordable</h2>
+<p>The first 4-product sweep of the 138 cost 24 CPU-hours; the mod-5 version cost 112. A 5-product sweep was estimated at about 208 hours of wall time on our 6 usable cores — out of reach. Two observations changed that.</p>
+<p><strong>Kruskal's theorem.</strong> If the freed products' factor matrices are &quot;independent enough&quot; (their k-ranks sum to at least 2m + 2 for m freed products), their sum has only one decomposition into m products. Then no rebuild can change the support, and the instance is UNSAT without any solver call. The check takes microseconds and holds over any field. It settles 90% of 4-product subsets of the 138, 82% of 5-product subsets, 76% for Smirnov's 139. We audited it: every Kruskal-certified instance we also sent to the solver came back UNSAT.</p>
+<p><strong>Span restriction.</strong> When a flattening of the freed products' sum has full rank m, every rebuilt factor in that slot must lie in an m-dimensional subspace: 243 candidate vectors instead of 19,683 for m = 5. Encoding that into the SAT instance gave a further 2.5× on average and 10–15× when two slots are restricted.</p>
+<p>Together: the 5-product sweep of the 138 took <strong>5.7 hours</strong>.</p>
+<p><img src="../figures/fig3_speedup.png" alt="Speed-up" /></p>
+<h2 id="what-the-certificates-do-not-say">What the certificates do not say</h2>
+<p>They say nothing about schemes with thirds beyond radius 4, nothing about changes of six or more products, and nothing about schemes far from every known one. Part 4 explains why that last gap is the one that matters.</p>
+<p><a href="03_search.md">Next: Part 3 — Searching without a map</a></p>
+</article>
+</main>
+</div>
+<footer class="foot">
+<div class="foot-inner">
+<p>Built from commit <a href="https://github.com/sarang-kernel/mm3x3-sparse-schemes/tree/678567e161aca89afc6cfd34ccd9b21a44031e35"><code>678567e161ac</code></a> of <a href="https://github.com/sarang-kernel/mm3x3-sparse-schemes">sarang-kernel/mm3x3-sparse-schemes</a>, committed 16 December 2026, 04:39 UTC. Code is under the MIT licence; data, text and records are under CC BY 4.0. <a href="../../../../../../../cite.html">How to cite</a>.</p>
+</div>
+</footer>
+</body>
+</html>

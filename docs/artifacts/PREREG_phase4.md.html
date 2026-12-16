@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PREREG — Phase 4 (declared 2026-10-19 20:32 before any instance ran): rank 22 | Sparse rank-23 schemes</title>
+<meta name="description" content="Record of a computational search for sparse rank-23 schemes for 3x3 matrix multiplication: results, certificates, data and failures.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&family=Schibsted+Grotesk:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="../../assets/site.css">
+<script defer src="../../assets/site.js"></script>
+</head>
+<body data-root="../../">
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+<div class="top-inner">
+<a class="brand" href="../../index.html">Sparse rank-23 schemes<span class="brand-sub"> for 3×3 matrix multiplication</span></a>
+<nav class="nav" aria-label="Site"><a href="../../index.html">Overview</a><a href="../../results.html">Results</a><a href="../../paper.html">Paper</a><a href="../../report/index.html">Report</a><a href="../../phases.html">Phases</a><a href="../../schemes.html">Schemes</a><a href="../../ledger.html">Ledger</a><a href="../../docs/index.html" aria-current="page">Documents</a><a href="../../files/index.html">Files</a><a href="../../figures.html">Figures</a><a href="../../references.html">References</a><a href="../../downloads.html">Downloads</a><a href="../../search.html">Search</a></nav>
+</div>
+</header>
+<div class="frame no-side">
+
+<main id="main" class="main">
+<p class="crumbs"><a href="../index.html">Documents</a> / <a href="../../files/artifacts/index.html">artifacts</a> / PREREG_phase4.md</p><p class="meta">6.1 KB. <a href="https://github.com/sarang-kernel/mm3x3-sparse-schemes/blob/678567e161aca89afc6cfd34ccd9b21a44031e35/artifacts/PREREG_phase4.md">View on GitHub</a>, <a href="https://raw.githubusercontent.com/sarang-kernel/mm3x3-sparse-schemes/678567e161aca89afc6cfd34ccd9b21a44031e35/artifacts/PREREG_phase4.md">raw Markdown</a>.</p><article class="doc"><h1 id="prereg--phase-4-declared-2026-10-19-2032-before-any-instance-ran-rank-22">PREREG — Phase 4 (declared 2026-10-19 20:32 before any instance ran): rank 22</h1>
+<p>User direction: &quot;if we can achieve rank 22 try something in that direction; conduct elaborate experiments&quot;.</p>
+<h2 id="state-of-knowledge-checked-19-oct-2026">State of knowledge (checked 19 Oct 2026)</h2>
+<ul>
+<li>Laderman 1976: rank ≤ 23.  Bläser 2003: rank ≥ 19 over every field.</li>
+<li>2026 over F_2: Wang ≥ 20 (Mar), Yang ≥ 21, Rudich–Rousseau ≥ 22 (arXiv 2610.01639, Lean), <strong>Tomar (arXiv 2610.11823, 8 Oct 2026): R_F2(⟨3,3,3⟩) = 23</strong>, Lean-verified, ≈478,000 vCPU-h (substitution method + enumeration of first-factor sets up to a group of order 56,448 + completion search).  Corollary: R_Z = 23; no integer-coefficient (hence no ±1 / ternary) rank-22 scheme exists.</li>
+<li>Open: rank over F_3, Q, C (char 0: 19 ≤ R ≤ 23); border rank over F_2.</li>
+<li><strong>Consequence used throughout this phase.</strong>  A rank-22 scheme over Q, written with primitive integer u_r, v_r, has some w_r with an even denominator (else reduce mod 2 → contradiction).  For every odd prime p not dividing any denominator its reduction is a rank-22 scheme over F_p.  In particular a rank-22 scheme in Z[1/2] (the ring of the 138) exists only if F_3-, F_5- and F_7-rank are ≤ 22.  So exact negatives mod 3/5/7 are necessary-condition tests for the ring where the only non-±1 champion lives, and every rank-22 F_p scheme found is a candidate for Hensel lifting to Z[1/2] (never to Z).</li>
+<li>Prior rank-22 work in this project: mod-5 flip walks from 45 rank-23 seeds (phase 1, none); laneB1 symmetric exclusions over GF(2) (now subsumed by Tomar).</li>
+</ul>
+<h2 id="track-a--symmetric-rank-22-exact-search-over-f_3-and-f_5-delegated">Track A — symmetric rank-22 exact search over F_3 and F_5 (delegated)</h2>
+<p>Classes: (i) Z3-cyclic (u,v,w)→(v,w,u) with f fixed products, f ∈ {1,4,7,10,13,16,19,22}, 22 = f + 3m; (ii) scaled-mirror involution symmetry: the five involution conjugacy classes used in the symmetry census (sizes 9/27/27/18/54), s self-mapped products with s ≡ 22 mod 2 (s ∈ {0,2,4,6,8}), λ ∈ F_p^* for the scaling at p = 5 (λ = 1 at p = 3); (iii) S3 = ⟨cyclic, compatible involution⟩ orbit types (n1,n2,n3,n6) with n1+2n2+3n3+6n6 = 22.  Encoding: one-hot coefficients, mod-p identity counters (gf3lns/gfplns family; cyc3sat.py generalised to rank r), loss-free gauge symmetry breaking only.  Cube-and-conquer on the first generator's nonzero pattern when a plain run times out (30 min plain; 20 min per cube; 3 workers; 10 h wall per class family).
+Gates (each 2 h): (a) cyclic f = 2, rank 23, p = 3 must be SAT (BILR schemes exist) — if it fails, a planted check (fix all coefficients of a BILR scheme) must be accepted; (b) mirror class 4, s = 3, rank 23, p = 3 must accept the 138 when planted and should be found unplanted; (c) soundness: one flipped target bit at rank 23 must be UNSAT.  If (a)/(b) unplanted finds fail, the instrument is &quot;unable to find&quot;; UNSAT verdicts still stand provided the planted checks and (c) pass.
+Outcomes: UNSAT for a class ⇒ theorem &quot;no rank-22 scheme over F_p with that symmetry&quot; (new for odd p); SAT ⇒ verify exactly mod p, attempt Hensel lift to Z/p^k and rational reconstruction in Z[1/2], then exact verification over Q.  TIMEOUT ⇒ open.  Every claim with instance counts.</p>
+<h2 id="track-b--flip-graph-rank-reduction-over-f_3-f_5-f_7-from-every-known-rank-23-scheme-delegated">Track B — flip-graph rank reduction over F_3, F_5, F_7 from every known rank-23 scheme (delegated)</h2>
+<p>Starts: all 17,376 HKS schemes (±1, valid over Z hence mod every p), Laderman, Smirnov 139, Lane A 139, the 138 (mod 3/5/7 versions), the six BILR cyclic schemes.  Walker: flipgfp.c (Kauers–Moosbauer flips, reductions when two factors become proportional, plus-transitions to rank 24 when stuck — Arai et al. adaptive flip graph), ternary restriction NOT imposed (pointless after Tomar).  Per start: S steps mod 3 (S fixed in the run config before launch, same for all starts), reduction attempted at every step; record min rank reached, number of near-reductions (pairs of products whose u (or v, w) differ in ≤ 1 coordinate), distinct schemes visited (hash).  Secondary: the same from the 10 non-HKS starts at p = 5 and 7.
+Gates: (a) from the schoolbook scheme (rank 27) mod 3 the walker must reach rank 23 (known to work mod 2/3); (b) a planted rank-reducible instance (a rank-23 scheme with one product split into two, rank 24) must be reduced back to 23 within 10^4 steps.
+Outcomes: any rank-22 state ⇒ verify mod p, lift as in Track A.  Otherwise: the distribution of min rank and near-reduction counts, as a calibrated negative (&quot;N starts × S steps mod 3 never left rank 23&quot;).</p>
+<h2 id="track-r--rank-rigidity-certificates-around-the-known-schemes-lead">Track R — rank-rigidity certificates around the known schemes (lead)</h2>
+<p>For scheme X (138, Smirnov 139, Laderman, Lane A 139, HKS c235e, the two HKS 142s, C01 144, six BILR) and m ∈ {2,…,7}: for every m-subset of X's products, let R = T − Σ(kept products).  A rank-22 scheme sharing ≥ 23 − m products with X exists iff some such R has rank ≤ m − 1.  Step 1 (exact, over Q and over F_p): the three flattening ranks of R are lower bounds on its rank; if any exceeds m − 1 the subset is refuted.  Step 2: surviving subsets are decided mod 3 (and mod 5 where X is valid) by SAT for &quot;R = Σ_{m−1} rank-one terms&quot; (one-hot, mod-p counters, no support bound).  Gate: planted — for a known rank-23 scheme, removing m products and asking for m replacements must be SAT (the removed products themselves).  Outcomes: &quot;no rank-22 scheme over F_p agrees with X in ≥ 23 − m products&quot; per (X, p, m) with counts; over Q the flattening step alone gives the exact statement for the refuted subsets.</p>
+<h2 id="track-d--2-adic-structure-and-theory-note-lead">Track D — 2-adic structure and theory note (lead)</h2>
+<p>(i) Write the reduction lemma above with proof.  (ii) Compute the 2-adic valuation structure of the 138: normalise u_r, v_r primitive, record ν_r = v_2(w_r); the products at the most negative level must sum to zero mod 2 as rank-one tensors (a syzygy); verify and describe the levels.  (iii) The rank-22 version of Track T's bound (|U|,|V|,|W| ≥ 29, support ≥ 87 — unchanged since ⌊22/3⌋ = 7).  No compute beyond exact checks.</p>
+<h2 id="rules-unchanged">Rules (unchanged)</h2>
+<p>TIMEOUT is never UNSAT; every SAT is verified by independent code; identifiers and counts are computed into documents, never typed; every track writes RESULT_phase4_&lt;track&gt;.md; the lead audits deviations before reporting.</p>
+</article>
+</main>
+</div>
+<footer class="foot">
+<div class="foot-inner">
+<p>Built from commit <a href="https://github.com/sarang-kernel/mm3x3-sparse-schemes/tree/678567e161aca89afc6cfd34ccd9b21a44031e35"><code>678567e161ac</code></a> of <a href="https://github.com/sarang-kernel/mm3x3-sparse-schemes">sarang-kernel/mm3x3-sparse-schemes</a>, committed 16 December 2026, 04:39 UTC. Code is under the MIT licence; data, text and records are under CC BY 4.0. <a href="../../cite.html">How to cite</a>.</p>
+</div>
+</footer>
+</body>
+</html>

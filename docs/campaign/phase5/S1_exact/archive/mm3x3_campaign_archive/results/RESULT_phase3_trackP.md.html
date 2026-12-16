@@ -1,0 +1,1809 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RESULT — Phase 3, Track P: checkable proofs (DRAT + drat-trim) and cube-and-conquer on the open cases | Sparse rank-23 schemes</title>
+<meta name="description" content="Record of a computational search for sparse rank-23 schemes for 3x3 matrix multiplication: results, certificates, data and failures.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&family=Schibsted+Grotesk:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="../../../../../../../assets/site.css">
+<script defer src="../../../../../../../assets/site.js"></script>
+</head>
+<body data-root="../../../../../../../">
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+<div class="top-inner">
+<a class="brand" href="../../../../../../../index.html">Sparse rank-23 schemes<span class="brand-sub"> for 3×3 matrix multiplication</span></a>
+<nav class="nav" aria-label="Site"><a href="../../../../../../../index.html">Overview</a><a href="../../../../../../../results.html">Results</a><a href="../../../../../../../paper.html">Paper</a><a href="../../../../../../../report/index.html">Report</a><a href="../../../../../../../phases.html">Phases</a><a href="../../../../../../../schemes.html">Schemes</a><a href="../../../../../../../ledger.html">Ledger</a><a href="../../../../../../../docs/index.html" aria-current="page">Documents</a><a href="../../../../../../../files/index.html">Files</a><a href="../../../../../../../figures.html">Figures</a><a href="../../../../../../../references.html">References</a><a href="../../../../../../../downloads.html">Downloads</a><a href="../../../../../../../search.html">Search</a></nav>
+</div>
+</header>
+<div class="frame no-side">
+
+<main id="main" class="main">
+<p class="crumbs"><a href="../../../../../../index.html">Documents</a> / <a href="../../../../../../../files/campaign/index.html">campaign</a> / <a href="../../../../../../../files/campaign/phase5/index.html">phase5</a> / <a href="../../../../../../../files/campaign/phase5/S1_exact/index.html">S1_exact</a> / <a href="../../../../../../../files/campaign/phase5/S1_exact/archive/index.html">archive</a> / <a href="../../../../../../../files/campaign/phase5/S1_exact/archive/mm3x3_campaign_archive/index.html">mm3x3_campaign_archive</a> / <a href="../../../../../../../files/campaign/phase5/S1_exact/archive/mm3x3_campaign_archive/results/index.html">results</a> / RESULT_phase3_trackP.md</p><p class="meta">25.7 KB. <a href="https://github.com/sarang-kernel/mm3x3-sparse-schemes/blob/678567e161aca89afc6cfd34ccd9b21a44031e35/campaign/phase5/S1_exact/archive/mm3x3_campaign_archive/results/RESULT_phase3_trackP.md">View on GitHub</a>, <a href="https://raw.githubusercontent.com/sarang-kernel/mm3x3-sparse-schemes/678567e161aca89afc6cfd34ccd9b21a44031e35/campaign/phase5/S1_exact/archive/mm3x3_campaign_archive/results/RESULT_phase3_trackP.md">raw Markdown</a>.</p><article class="doc"><h1 id="result--phase-3-track-p-checkable-proofs-drat--drat-trim-and-cube-and-conquer-on-the-open-cases">RESULT — Phase 3, Track P: checkable proofs (DRAT + drat-trim) and cube-and-conquer on the open cases</h1>
+<p>Generated 2026-10-19 05:49 by <code>code/make_result.py</code> from the run logs in <code>C:\Users\saran\Documents\mm3x3-sweeps\phase3\trackP\</code> (proofs/log.jsonl, proofs/gateB_corrupt.jsonl, cubes/cubes.jsonl).  Pre-registration: PREREG_phase3.md, section <em>Track P</em>.</p>
+<p><strong>Headline.</strong> No SAT cube outside the gates: no scheme with support ≤ 137 was found.  Proof study: 102 of 103 sampled UNSAT certificates re-proved with drat-trim-checked DRAT proofs, 1 timeout, 0 rejected; all gates passed.  Cube-and-conquer: gate passed; the six 7-product neighbourhoods remain open after a partial pass (74 of 3066 cubes).</p>
+<h2 id="questions">Questions</h2>
+<ol>
+<li>Do this campaign's UNSAT certificates survive independent proof checking?  Re-solve a stratified, seeded sample of archived UNSAT instances with CaDiCaL 1.5.3 emitting DRAT proofs and check every proof with drat-trim built from source.</li>
+<li>Can cube-and-conquer (split on the nonzero pattern of the first freed product's U factor, 20 min per cube, 3 workers) finish the six 7-product neighbourhoods of the 138 at budget 137 mod 3 that timed out at 24 h, and (if time remains) the open symmetric k=2 p=5 cases?</li>
+</ol>
+<h2 id="method">Method</h2>
+<ul>
+<li>Instances are rebuilt with the archive's own encoders, imported unchanged (<code>gf3lns_span.py</code>, <code>gfplns_span.py</code>, <code>gfpbbsym.py</code>, <code>cyc3sat.py</code>, route logic of <code>route_worker.py</code>); only the <code>Solver</code> class they call is swapped for a capturing class (<a class="path" href="https://github.com/sarang-kernel/mm3x3-sparse-schemes/blob/678567e161aca89afc6cfd34ccd9b21a44031e35/campaign/phase3/trackP/code/pworker.py"><code>code/pworker.py</code></a>) that writes the exact clause list to DIMACS, solves it with CaDiCaL 1.5.3 (PySAT <code>cadical153</code>) with binary DRAT tracing to a named file, and runs <code>drat-trim CNF DRAT</code> on UNSAT.</li>
+<li>Checker: <code>drat-trim</code> from github.com/marijnheule/drat-trim (single C file) compiled with MinGW gcc 14.2.0.  Two Windows port edits were needed and are recorded: <code>getc_unlocked</code> → <code>getc</code>, and the input/proof files opened with <code>&quot;rb&quot;</code> instead of <code>&quot;r&quot;</code> (Windows text mode stops at a 0x1A byte inside binary proofs).</li>
+<li>PySAT caveat found and worked around: on Windows, PySAT's <code>with_proof=True</code> for CaDiCaL returns a truncated proof (CaDiCaL's <code>FILE*</code> buffer is never flushed; the trace ends at a 64 KiB boundary).  <code>pworker.py</code> passes its own file to <code>cadical153_tracepr</code>, deletes the solver (<code>cadical153_del</code>) and then calls <code>ucrtbase.fflush(NULL)</code> before reading; proofs are complete (they end with the empty clause) and drat-trim verifies them.</li>
+<li>SAT models are re-verified by <code>verify_modp()</code> in <code>pworker.py</code>, which recomputes the 729 Brent identities from the matrix-product definition and shares no code with the encoders.</li>
+<li>Sampling: <code>random.Random(20261018)</code>, 20 instances per family drawn from the archived UNSAT logs (pool sizes: m4 4465, m5 3066, m5p5 3060, route 21660, cyclic 82, symk2_unsat 19), plus 3 symmetric k=2 cases.  Per-instance wall limit 3600 s (solve + check) with 3 concurrent workers on the shared 8-core machine.</li>
+</ul>
+<h2 id="part-1--proof-logging-and-checking">Part 1 — proof logging and checking</h2>
+<h3 id="gates">Gates</h3>
+<ul>
+<li><strong>Gate A (known-SAT instance must give SAT and no UNSAT proof):</strong> gate_sat_m4_b138 (set [0, 1, 2, 6] b138): solver verdict <strong>SAT</strong>, model independently valid mod 3 = True, support 138; the solver's trace (1423139 bytes, no empty clause) fed to drat-trim gives <strong>NOT VERIFIED</strong> (<code>c ERROR: no conflict</code>).  → PASS.</li>
+<li><strong>Gate B (corrupted proof must be rejected):</strong> operationalised before running as <em>delete one seeded-random lemma from the drat-trim core</em> (seed 20261018; one instance per family, chosen by the same seed).  A uniformly random line deletion was also run but is informational only — DRAT deletion lines are optional and non-core lemmas are redundant, so such a proof may legitimately still verify.  Results:</li>
+</ul>
+<table>
+<thead>
+<tr>
+<th>instance</th>
+<th>proof lines</th>
+<th>core lemmas</th>
+<th>core lemma deleted</th>
+<th>checker on core-deleted proof</th>
+<th>random line deleted</th>
+<th>checker on random-deleted proof</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>m4_06</td>
+<td>205444</td>
+<td>14567</td>
+<td><code>-39 -224 -278 0</code></td>
+<td><strong>NOT VERIFIED</strong></td>
+<td><code>-11339 0</code></td>
+<td>VERIFIED</td>
+</tr>
+<tr>
+<td>m5_10</td>
+<td>443992</td>
+<td>49322</td>
+<td><code>-18285 345 0</code></td>
+<td><strong>NOT VERIFIED</strong></td>
+<td><code>d 277 -20550 20553 0</code></td>
+<td>VERIFIED</td>
+</tr>
+<tr>
+<td>m5p5_02</td>
+<td>389793</td>
+<td>16456</td>
+<td><code>6961 -41472 -26 -6145 -411 281 61 -95 91</code></td>
+<td><strong>NOT VERIFIED</strong></td>
+<td><code>d 43463 506 -43462 0</code></td>
+<td>VERIFIED</td>
+</tr>
+<tr>
+<td>route_14</td>
+<td>24962</td>
+<td>1</td>
+<td><code>0</code></td>
+<td><strong>VERIFIED</strong></td>
+<td><code>d -2308 2305 0</code></td>
+<td>VERIFIED</td>
+</tr>
+<tr>
+<td>cyclic_16</td>
+<td>623976</td>
+<td>2803</td>
+<td><code>-46220 46223 0</code></td>
+<td><strong>NOT VERIFIED</strong></td>
+<td><code>-53058 53065 0</code></td>
+<td>VERIFIED</td>
+</tr>
+<tr>
+<td>symk2_01</td>
+<td>2705546</td>
+<td>310858</td>
+<td><code>-361 1232 1006 -35491 40381 386 -35466 -</code></td>
+<td><strong>NOT VERIFIED</strong></td>
+<td><code>d -57382 -24325 0</code></td>
+<td>VERIFIED</td>
+</tr>
+</tbody>
+</table>
+<p>5 of 6 core-deleted proofs were rejected.  The exception(s) ['route_14'] have a core of [1] lemma(s) — the empty clause only: the formula is refuted by unit propagation alone, so drat-trim verifies it with <em>any</em> proof file (including the empty proof) and no corruption of the proof can be detected there.  That is a property of the instance (trivially UNSAT), not a checker failure; the gate is judged on the instances with a non-trivial core: 5/5 rejected → <strong>PASS</strong>.</p>
+<h3 id="per-instance-table">Per-instance table</h3>
+<table>
+<thead>
+<tr>
+<th>family</th>
+<th>instance</th>
+<th>parameters</th>
+<th>restricted slots</th>
+<th>vars</th>
+<th>clauses</th>
+<th>solver verdict</th>
+<th>solve s</th>
+<th>proof bytes</th>
+<th>checker verdict</th>
+<th>check s</th>
+<th>wall s</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>m4</td>
+<td>m4_00</td>
+<td>set [1, 4, 7, 16] b137</td>
+<td>[0, 1, 2]</td>
+<td>27678</td>
+<td>104144</td>
+<td>UNSAT</td>
+<td>0.66</td>
+<td>971878</td>
+<td>VERIFIED</td>
+<td>1.28</td>
+<td>4.0</td>
+</tr>
+<tr>
+<td>m4</td>
+<td>m4_01</td>
+<td>set [3, 6, 20, 21] b137</td>
+<td>[0, 1, 2]</td>
+<td>28478</td>
+<td>106016</td>
+<td>UNSAT</td>
+<td>3.26</td>
+<td>2258266</td>
+<td>VERIFIED</td>
+<td>2.22</td>
+<td>7.5</td>
+</tr>
+<tr>
+<td>m4</td>
+<td>m4_02</td>
+<td>set [2, 6, 15, 17] b137</td>
+<td>[0, 2]</td>
+<td>26935</td>
+<td>102508</td>
+<td>UNSAT</td>
+<td>0.67</td>
+<td>948819</td>
+<td>VERIFIED</td>
+<td>1.23</td>
+<td>3.8</td>
+</tr>
+<tr>
+<td>m4</td>
+<td>m4_03</td>
+<td>set [6, 16, 18, 21] b137</td>
+<td>[0, 1, 2]</td>
+<td>28227</td>
+<td>105320</td>
+<td>UNSAT</td>
+<td>2.61</td>
+<td>1457649</td>
+<td>VERIFIED</td>
+<td>1.26</td>
+<td>5.9</td>
+</tr>
+<tr>
+<td>m4</td>
+<td>m4_04</td>
+<td>set [8, 9, 12, 18] b137</td>
+<td>[0, 1]</td>
+<td>28371</td>
+<td>105504</td>
+<td>UNSAT</td>
+<td>1.48</td>
+<td>753078</td>
+<td>VERIFIED</td>
+<td>1.1</td>
+<td>4.6</td>
+</tr>
+<tr>
+<td>m4</td>
+<td>m4_05</td>
+<td>set [14, 18, 21, 22] b137</td>
+<td>[0, 1, 2]</td>
+<td>28547</td>
+<td>105928</td>
+<td>UNSAT</td>
+<td>1.67</td>
+<td>1544981</td>
+<td>VERIFIED</td>
+<td>1.77</td>
+<td>5.5</td>
+</tr>
+<tr>
+<td>m4</td>
+<td>m4_06</td>
+<td>set [0, 1, 17, 18] b137</td>
+<td>[0, 1, 2]</td>
+<td>28167</td>
+<td>105060</td>
+<td>UNSAT</td>
+<td>2.61</td>
+<td>2366411</td>
+<td>VERIFIED</td>
+<td>2.78</td>
+<td>6.9</td>
+</tr>
+<tr>
+<td>m4</td>
+<td>m4_07</td>
+<td>set [1, 5, 16, 17] b137</td>
+<td>[0, 1, 2]</td>
+<td>28070</td>
+<td>105036</td>
+<td>UNSAT</td>
+<td>1.53</td>
+<td>1141315</td>
+<td>VERIFIED</td>
+<td>1.52</td>
+<td>4.5</td>
+</tr>
+<tr>
+<td>m4</td>
+<td>m4_08</td>
+<td>set [2, 6, 8, 17] b137</td>
+<td>[0, 1, 2]</td>
+<td>27690</td>
+<td>104196</td>
+<td>UNSAT</td>
+<td>1.11</td>
+<td>1075106</td>
+<td>VERIFIED</td>
+<td>1.47</td>
+<td>3.9</td>
+</tr>
+<tr>
+<td>m4</td>
+<td>m4_09</td>
+<td>set [1, 10, 12, 13] b137</td>
+<td>[0, 1, 2]</td>
+<td>27839</td>
+<td>104436</td>
+<td>UNSAT</td>
+<td>1.04</td>
+<td>1042714</td>
+<td>VERIFIED</td>
+<td>1.34</td>
+<td>3.8</td>
+</tr>
+<tr>
+<td>m4</td>
+<td>m4_10</td>
+<td>set [1, 8, 13, 14] b137</td>
+<td>[0, 1, 2]</td>
+<td>27690</td>
+<td>104196</td>
+<td>UNSAT</td>
+<td>0.75</td>
+<td>917103</td>
+<td>VERIFIED</td>
+<td>1.09</td>
+<td>3.2</td>
+</tr>
+<tr>
+<td>m4</td>
+<td>m4_11</td>
+<td>set [1, 3, 8, 14] b137</td>
+<td>[0, 1, 2]</td>
+<td>28227</td>
+<td>105320</td>
+<td>UNSAT</td>
+<td>1.16</td>
+<td>1019023</td>
+<td>VERIFIED</td>
+<td>1.32</td>
+<td>4.0</td>
+</tr>
+<tr>
+<td>m4</td>
+<td>m4_12</td>
+<td>set [12, 14, 15, 18] b137</td>
+<td>[0, 1, 2]</td>
+<td>28034</td>
+<td>104880</td>
+<td>UNSAT</td>
+<td>1.22</td>
+<td>1077118</td>
+<td>VERIFIED</td>
+<td>1.5</td>
+<td>4.1</td>
+</tr>
+<tr>
+<td>m4</td>
+<td>m4_13</td>
+<td>set [8, 10, 12, 18] b137</td>
+<td>[0, 1, 2]</td>
+<td>28734</td>
+<td>106356</td>
+<td>UNSAT</td>
+<td>1.32</td>
+<td>1028055</td>
+<td>VERIFIED</td>
+<td>1.37</td>
+<td>4.1</td>
+</tr>
+<tr>
+<td>m4</td>
+<td>m4_14</td>
+<td>set [2, 3, 14, 19] b137</td>
+<td>[0, 1, 2]</td>
+<td>27863</td>
+<td>104540</td>
+<td>UNSAT</td>
+<td>1.06</td>
+<td>1141644</td>
+<td>VERIFIED</td>
+<td>1.18</td>
+<td>3.8</td>
+</tr>
+<tr>
+<td>m4</td>
+<td>m4_15</td>
+<td>set [1, 7, 9, 11] b137</td>
+<td>[0]</td>
+<td>27206</td>
+<td>102776</td>
+<td>UNSAT</td>
+<td>3.13</td>
+<td>2213056</td>
+<td>VERIFIED</td>
+<td>1.78</td>
+<td>6.4</td>
+</tr>
+<tr>
+<td>m4</td>
+<td>m4_16</td>
+<td>set [0, 3, 10, 16] b137</td>
+<td>[0, 1, 2]</td>
+<td>28607</td>
+<td>106188</td>
+<td>UNSAT</td>
+<td>0.88</td>
+<td>1004257</td>
+<td>VERIFIED</td>
+<td>1.1</td>
+<td>3.4</td>
+</tr>
+<tr>
+<td>m4</td>
+<td>m4_17</td>
+<td>set [0, 1, 12, 16] b137</td>
+<td>[0, 1, 2]</td>
+<td>28239</td>
+<td>105372</td>
+<td>UNSAT</td>
+<td>0.9</td>
+<td>1044824</td>
+<td>VERIFIED</td>
+<td>0.99</td>
+<td>3.2</td>
+</tr>
+<tr>
+<td>m4</td>
+<td>m4_18</td>
+<td>set [2, 7, 17, 18] b137</td>
+<td>[0, 1, 2]</td>
+<td>27851</td>
+<td>104488</td>
+<td>UNSAT</td>
+<td>0.69</td>
+<td>1080459</td>
+<td>VERIFIED</td>
+<td>1.1</td>
+<td>3.1</td>
+</tr>
+<tr>
+<td>m4</td>
+<td>m4_19</td>
+<td>set [1, 5, 18, 21] b137</td>
+<td>[0, 1, 2]</td>
+<td>28418</td>
+<td>105756</td>
+<td>UNSAT</td>
+<td>1.28</td>
+<td>1171815</td>
+<td>VERIFIED</td>
+<td>1.36</td>
+<td>4.0</td>
+</tr>
+<tr>
+<td>m5</td>
+<td>m5_00</td>
+<td>set [3, 10, 11, 13, 16] b137</td>
+<td>[1, 2]</td>
+<td>35508</td>
+<td>132251</td>
+<td>UNSAT</td>
+<td>10.33</td>
+<td>4719768</td>
+<td>VERIFIED</td>
+<td>6.38</td>
+<td>18.4</td>
+</tr>
+<tr>
+<td>m5</td>
+<td>m5_01</td>
+<td>set [1, 2, 6, 11, 15] b137</td>
+<td>[2]</td>
+<td>33898</td>
+<td>128828</td>
+<td>UNSAT</td>
+<td>5.78</td>
+<td>3005729</td>
+<td>VERIFIED</td>
+<td>1.87</td>
+<td>9.2</td>
+</tr>
+<tr>
+<td>m5</td>
+<td>m5_02</td>
+<td>set [3, 6, 10, 15, 21] b137</td>
+<td>[0, 2]</td>
+<td>35781</td>
+<td>132935</td>
+<td>UNSAT</td>
+<td>8.45</td>
+<td>4226249</td>
+<td>VERIFIED</td>
+<td>5.5</td>
+<td>15.3</td>
+</tr>
+<tr>
+<td>m5</td>
+<td>m5_03</td>
+<td>set [2, 6, 8, 15, 22] b137</td>
+<td>[0, 2]</td>
+<td>35121</td>
+<td>131586</td>
+<td>UNSAT</td>
+<td>5.5</td>
+<td>3059391</td>
+<td>VERIFIED</td>
+<td>2.77</td>
+<td>9.8</td>
+</tr>
+<tr>
+<td>m5</td>
+<td>m5_04</td>
+<td>set [0, 3, 5, 6, 15] b137</td>
+<td>[0, 2]</td>
+<td>35766</td>
+<td>132870</td>
+<td>UNSAT</td>
+<td>16.93</td>
+<td>5461622</td>
+<td>VERIFIED</td>
+<td>7.78</td>
+<td>26.9</td>
+</tr>
+<tr>
+<td>m5</td>
+<td>m5_05</td>
+<td>set [6, 15, 17, 18, 20] b137</td>
+<td>[0, 2]</td>
+<td>35493</td>
+<td>132186</td>
+<td>UNSAT</td>
+<td>15.48</td>
+<td>5437960</td>
+<td>VERIFIED</td>
+<td>8.72</td>
+<td>26.4</td>
+</tr>
+<tr>
+<td>m5</td>
+<td>m5_06</td>
+<td>set [0, 6, 15, 16, 20] b137</td>
+<td>[0, 2]</td>
+<td>35553</td>
+<td>132446</td>
+<td>UNSAT</td>
+<td>10.66</td>
+<td>3674397</td>
+<td>VERIFIED</td>
+<td>4.0</td>
+<td>16.7</td>
+</tr>
+<tr>
+<td>m5</td>
+<td>m5_07</td>
+<td>set [6, 9, 12, 15, 16] b137</td>
+<td>[0, 2]</td>
+<td>35278</td>
+<td>131758</td>
+<td>UNSAT</td>
+<td>10.24</td>
+<td>4860539</td>
+<td>VERIFIED</td>
+<td>8.57</td>
+<td>20.2</td>
+</tr>
+<tr>
+<td>m5</td>
+<td>m5_08</td>
+<td>set [6, 9, 15, 16, 20] b137</td>
+<td>[0, 2]</td>
+<td>35308</td>
+<td>131888</td>
+<td>UNSAT</td>
+<td>8.25</td>
+<td>3207869</td>
+<td>VERIFIED</td>
+<td>4.03</td>
+<td>13.8</td>
+</tr>
+<tr>
+<td>m5</td>
+<td>m5_09</td>
+<td>set [2, 3, 6, 12, 15] b137</td>
+<td>[0, 2]</td>
+<td>35046</td>
+<td>131261</td>
+<td>UNSAT</td>
+<td>8.91</td>
+<td>3391231</td>
+<td>VERIFIED</td>
+<td>5.42</td>
+<td>15.9</td>
+</tr>
+<tr>
+<td>m5</td>
+<td>m5_10</td>
+<td>set [0, 1, 2, 3, 5] b137</td>
+<td>[1, 2]</td>
+<td>35691</td>
+<td>132545</td>
+<td>UNSAT</td>
+<td>19.09</td>
+<td>6038860</td>
+<td>VERIFIED</td>
+<td>12.78</td>
+<td>33.7</td>
+</tr>
+<tr>
+<td>m5</td>
+<td>m5_11</td>
+<td>set [0, 6, 7, 15, 20] b137</td>
+<td>[0, 2]</td>
+<td>35568</td>
+<td>132511</td>
+<td>UNSAT</td>
+<td>16.67</td>
+<td>5568785</td>
+<td>VERIFIED</td>
+<td>8.85</td>
+<td>27.2</td>
+</tr>
+<tr>
+<td>m5</td>
+<td>m5_12</td>
+<td>set [3, 6, 13, 15, 19] b137</td>
+<td>[0, 2]</td>
+<td>34842</td>
+<td>130890</td>
+<td>UNSAT</td>
+<td>5.57</td>
+<td>3570577</td>
+<td>VERIFIED</td>
+<td>3.49</td>
+<td>10.5</td>
+</tr>
+<tr>
+<td>m5</td>
+<td>m5_13</td>
+<td>set [0, 8, 12, 18, 20] b137</td>
+<td>[1]</td>
+<td>36496</td>
+<td>134070</td>
+<td>UNSAT</td>
+<td>43.88</td>
+<td>8904081</td>
+<td>VERIFIED</td>
+<td>26.16</td>
+<td>71.4</td>
+</tr>
+<tr>
+<td>m5</td>
+<td>m5_14</td>
+<td>set [6, 9, 15, 17, 20] b137</td>
+<td>[0, 2]</td>
+<td>35308</td>
+<td>131888</td>
+<td>UNSAT</td>
+<td>12.67</td>
+<td>4593586</td>
+<td>VERIFIED</td>
+<td>6.88</td>
+<td>21.2</td>
+</tr>
+<tr>
+<td>m5</td>
+<td>m5_15</td>
+<td>set [1, 2, 5, 7, 18] b137</td>
+<td>[1, 2]</td>
+<td>35523</td>
+<td>132316</td>
+<td>UNSAT</td>
+<td>8.19</td>
+<td>3308078</td>
+<td>VERIFIED</td>
+<td>5.08</td>
+<td>15.0</td>
+</tr>
+<tr>
+<td>m5</td>
+<td>m5_16</td>
+<td>set [0, 6, 12, 15, 18] b137</td>
+<td>[0, 2]</td>
+<td>35706</td>
+<td>132610</td>
+<td>UNSAT</td>
+<td>15.28</td>
+<td>5179435</td>
+<td>VERIFIED</td>
+<td>9.79</td>
+<td>26.5</td>
+</tr>
+<tr>
+<td>m5</td>
+<td>m5_17</td>
+<td>set [3, 13, 16, 17, 22] b137</td>
+<td>[2]</td>
+<td>35431</td>
+<td>131880</td>
+<td>UNSAT</td>
+<td>57.58</td>
+<td>10530000</td>
+<td>VERIFIED</td>
+<td>31.59</td>
+<td>90.7</td>
+</tr>
+<tr>
+<td>m5</td>
+<td>m5_18</td>
+<td>set [3, 8, 9, 11, 16] b137</td>
+<td>[2]</td>
+<td>35642</td>
+<td>132300</td>
+<td>UNSAT</td>
+<td>72.1</td>
+<td>12645872</td>
+<td>VERIFIED</td>
+<td>44.42</td>
+<td>118.4</td>
+</tr>
+<tr>
+<td>m5</td>
+<td>m5_19</td>
+<td>set [0, 1, 2, 20, 22] b137</td>
+<td>[1, 2]</td>
+<td>35706</td>
+<td>132610</td>
+<td>UNSAT</td>
+<td>21.67</td>
+<td>6371670</td>
+<td>VERIFIED</td>
+<td>13.29</td>
+<td>37.2</td>
+</tr>
+<tr>
+<td>m5p5</td>
+<td>m5p5_00</td>
+<td>set [3, 7, 8, 14, 16] b137</td>
+<td>[2]</td>
+<td>44594</td>
+<td>430864</td>
+<td>UNSAT</td>
+<td>800.16</td>
+<td>56610876</td>
+<td>VERIFIED</td>
+<td>396.59</td>
+<td>1201.3</td>
+</tr>
+<tr>
+<td>m5p5</td>
+<td>m5p5_01</td>
+<td>set [0, 1, 2, 12, 22] b137</td>
+<td>[1, 2]</td>
+<td>44944</td>
+<td>432373</td>
+<td>UNSAT</td>
+<td>52.35</td>
+<td>8112724</td>
+<td>VERIFIED</td>
+<td>37.49</td>
+<td>97.0</td>
+</tr>
+<tr>
+<td>m5p5</td>
+<td>m5p5_02</td>
+<td>set [1, 2, 13, 14, 18] b137</td>
+<td>[1]</td>
+<td>44095</td>
+<td>429748</td>
+<td>UNSAT</td>
+<td>38.58</td>
+<td>4428608</td>
+<td>VERIFIED</td>
+<td>14.27</td>
+<td>59.7</td>
+</tr>
+<tr>
+<td>m5p5</td>
+<td>m5p5_03</td>
+<td>set [3, 6, 11, 12, 13] b137</td>
+<td>[1, 2]</td>
+<td>44761</td>
+<td>431881</td>
+<td>UNSAT</td>
+<td>62.9</td>
+<td>7922885</td>
+<td>VERIFIED</td>
+<td>27.7</td>
+<td>98.1</td>
+</tr>
+<tr>
+<td>m5p5</td>
+<td>m5p5_04</td>
+<td>set [6, 12, 15, 16, 22] b137</td>
+<td>[0, 2]</td>
+<td>44891</td>
+<td>432399</td>
+<td>UNSAT</td>
+<td>47.62</td>
+<td>6883983</td>
+<td>VERIFIED</td>
+<td>22.67</td>
+<td>79.2</td>
+</tr>
+<tr>
+<td>m5p5</td>
+<td>m5p5_05</td>
+<td>set [1, 2, 3, 6, 13] b137</td>
+<td>[1, 2]</td>
+<td>44559</td>
+<td>431743</td>
+<td>UNSAT</td>
+<td>11.41</td>
+<td>3330106</td>
+<td>VERIFIED</td>
+<td>6.92</td>
+<td>26.9</td>
+</tr>
+<tr>
+<td>m5p5</td>
+<td>m5p5_06</td>
+<td>set [1, 2, 10, 11, 17] b137</td>
+<td>[1, 2]</td>
+<td>44754</td>
+<td>432259</td>
+<td>UNSAT</td>
+<td>11.72</td>
+<td>4058825</td>
+<td>VERIFIED</td>
+<td>7.61</td>
+<td>28.4</td>
+</tr>
+<tr>
+<td>m5p5</td>
+<td>m5p5_07</td>
+<td>set [0, 6, 15, 17, 19] b137</td>
+<td>[0, 2]</td>
+<td>44686</td>
+<td>431341</td>
+<td>UNSAT</td>
+<td>129.31</td>
+<td>14982055</td>
+<td>VERIFIED</td>
+<td>86.5</td>
+<td>223.6</td>
+</tr>
+<tr>
+<td>m5p5</td>
+<td>m5p5_08</td>
+<td>set [3, 6, 8, 16, 22] b137</td>
+<td>[1]</td>
+<td>44469</td>
+<td>429964</td>
+<td>UNSAT</td>
+<td>1441.54</td>
+<td>141772640</td>
+<td>VERIFIED</td>
+<td>1074.8</td>
+<td>2525.0</td>
+</tr>
+<tr>
+<td>m5p5</td>
+<td>m5p5_09</td>
+<td>set [0, 2, 6, 8, 15] b137</td>
+<td>[0, 2]</td>
+<td>44704</td>
+<td>431899</td>
+<td>UNSAT</td>
+<td>21.54</td>
+<td>3673646</td>
+<td>VERIFIED</td>
+<td>10.87</td>
+<td>40.2</td>
+</tr>
+<tr>
+<td>m5p5</td>
+<td>m5p5_10</td>
+<td>set [0, 6, 8, 15, 16] b137</td>
+<td>[0, 2]</td>
+<td>44991</td>
+<td>433119</td>
+<td>UNSAT</td>
+<td>28.17</td>
+<td>3166010</td>
+<td>VERIFIED</td>
+<td>9.39</td>
+<td>45.1</td>
+</tr>
+<tr>
+<td>m5p5</td>
+<td>m5p5_11</td>
+<td>set [6, 12, 13, 14, 15] b137</td>
+<td>[0, 2]</td>
+<td>44520</td>
+<td>431013</td>
+<td>UNSAT</td>
+<td>34.61</td>
+<td>7599303</td>
+<td>VERIFIED</td>
+<td>17.26</td>
+<td>59.6</td>
+</tr>
+<tr>
+<td>m5p5</td>
+<td>m5p5_12</td>
+<td>set [1, 9, 11, 13, 18] b137</td>
+<td>[]</td>
+<td>43604</td>
+<td>427569</td>
+<td>UNSAT</td>
+<td>1133.5</td>
+<td>75851198</td>
+<td>VERIFIED</td>
+<td>418.72</td>
+<td>1558.2</td>
+</tr>
+<tr>
+<td>m5p5</td>
+<td>m5p5_13</td>
+<td>set [2, 6, 15, 18, 22] b137</td>
+<td>[0, 2]</td>
+<td>44754</td>
+<td>432259</td>
+<td>UNSAT</td>
+<td>8.7</td>
+<td>3982986</td>
+<td>VERIFIED</td>
+<td>5.41</td>
+<td>20.3</td>
+</tr>
+<tr>
+<td>m5p5</td>
+<td>m5p5_14</td>
+<td>set [1, 2, 7, 8, 17] b137</td>
+<td>[1, 2]</td>
+<td>44786</td>
+<td>432061</td>
+<td>UNSAT</td>
+<td>19.66</td>
+<td>5649111</td>
+<td>VERIFIED</td>
+<td>9.49</td>
+<td>35.2</td>
+</tr>
+<tr>
+<td>m5p5</td>
+<td>m5p5_15</td>
+<td>set [1, 11, 13, 14, 16] b137</td>
+<td>[1, 2]</td>
+<td>44670</td>
+<td>432093</td>
+<td>UNSAT</td>
+<td>6.28</td>
+<td>3356061</td>
+<td>VERIFIED</td>
+<td>5.27</td>
+<td>16.6</td>
+</tr>
+<tr>
+<td>m5p5</td>
+<td>m5p5_16</td>
+<td>set [2, 3, 11, 13, 19] b137</td>
+<td>[1, 2]</td>
+<td>44645</td>
+<td>431913</td>
+<td>UNSAT</td>
+<td>6.02</td>
+<td>3506500</td>
+<td>VERIFIED</td>
+<td>4.41</td>
+<td>15.7</td>
+</tr>
+<tr>
+<td>m5p5</td>
+<td>m5p5_17</td>
+<td>set [2, 6, 13, 15, 21] b137</td>
+<td>[0]</td>
+<td>43871</td>
+<td>429044</td>
+<td>UNSAT</td>
+<td>22.1</td>
+<td>4783758</td>
+<td>VERIFIED</td>
+<td>5.81</td>
+<td>33.1</td>
+</tr>
+<tr>
+<td>m5p5</td>
+<td>m5p5_18</td>
+<td>set [1, 6, 15, 16, 20] b137</td>
+<td>[0, 2]</td>
+<td>44779</td>
+<td>432439</td>
+<td>UNSAT</td>
+<td>7.44</td>
+<td>2167367</td>
+<td>VERIFIED</td>
+<td>3.06</td>
+<td>14.2</td>
+</tr>
+<tr>
+<td>m5p5</td>
+<td>m5p5_19</td>
+<td>set [2, 6, 15, 20, 22] b137</td>
+<td>[0, 2]</td>
+<td>44754</td>
+<td>432259</td>
+<td>UNSAT</td>
+<td>11.83</td>
+<td>3423967</td>
+<td>VERIFIED</td>
+<td>4.91</td>
+<td>20.4</td>
+</tr>
+<tr>
+<td>route</td>
+<td>route_00</td>
+<td>freed [2, 4, 5] plant 19</td>
+<td>[]</td>
+<td>12555</td>
+<td>48408</td>
+<td>UNSAT</td>
+<td>0.01</td>
+<td>140847</td>
+<td>VERIFIED</td>
+<td>0.36</td>
+<td>1.2</td>
+</tr>
+<tr>
+<td>route</td>
+<td>route_01</td>
+<td>freed [4, 5] plant 17</td>
+<td>[]</td>
+<td>7371</td>
+<td>25644</td>
+<td>UNSAT</td>
+<td>0.0</td>
+<td>149336</td>
+<td>VERIFIED</td>
+<td>0.32</td>
+<td>1.0</td>
+</tr>
+<tr>
+<td>route</td>
+<td>route_02</td>
+<td>freed [7, 8, 13] plant 12</td>
+<td>[]</td>
+<td>12555</td>
+<td>48408</td>
+<td>UNSAT</td>
+<td>0.01</td>
+<td>121414</td>
+<td>VERIFIED</td>
+<td>0.4</td>
+<td>1.3</td>
+</tr>
+<tr>
+<td>route</td>
+<td>route_03</td>
+<td>freed [9, 13, 16] plant 16</td>
+<td>[]</td>
+<td>12555</td>
+<td>48408</td>
+<td>UNSAT</td>
+<td>0.02</td>
+<td>127883</td>
+<td>VERIFIED</td>
+<td>0.75</td>
+<td>2.1</td>
+</tr>
+<tr>
+<td>route</td>
+<td>route_04</td>
+<td>freed [2, 4, 9] plant 14</td>
+<td>[]</td>
+<td>12555</td>
+<td>48408</td>
+<td>UNSAT</td>
+<td>0.02</td>
+<td>120915</td>
+<td>VERIFIED</td>
+<td>0.72</td>
+<td>2.3</td>
+</tr>
+<tr>
+<td>route</td>
+<td>route_05</td>
+<td>freed [2, 4, 5] plant 13</td>
+<td>[]</td>
+<td>12555</td>
+<td>48408</td>
+<td>UNSAT</td>
+<td>0.02</td>
+<td>124066</td>
+<td>VERIFIED</td>
+<td>0.62</td>
+<td>2.0</td>
+</tr>
+<tr>
+<td>route</td>
+<td>route_06</td>
+<td>freed [3, 6] plant 19</td>
+<td>[]</td>
+<td>7371</td>
+<td>25644</td>
+<td>UNSAT</td>
+<td>0.0</td>
+<td>119363</td>
+<td>VERIFIED</td>
+<td>0.51</td>
+<td>1.7</td>
+</tr>
+<tr>
+<td>route</td>
+<td>route_07</td>
+<td>freed [1, 5, 19] plant 17</td>
+<td>[]</td>
+<td>12555</td>
+<td>48408</td>
+<td>UNSAT</td>
+<td>0.02</td>
+<td>123075</td>
+<td>VERIFIED</td>
+<td>0.66</td>
+<td>2.2</td>
+</tr>
+<tr>
+<td>route</td>
+<td>route_08</td>
+<td>freed [7, 15, 20] plant 9</td>
+<td>[]</td>
+<td>12555</td>
+<td>48408</td>
+<td>UNSAT</td>
+<td>0.04</td>
+<td>124518</td>
+<td>VERIFIED</td>
+<td>0.67</td>
+<td>2.0</td>
+</tr>
+<tr>
+<td>route</td>
+<td>route_09</td>
+<td>freed [1, 3, 21] plant 14</td>
+<td>[]</td>
+<td>12555</td>
+<td>48408</td>
+<td>UNSAT</td>
+<td>0.03</td>
+<td>125479</td>
+<td>VERIFIED</td>
+<td>0.72</td>
+<td>2.1</td>
+</tr>
+<tr>
+<td>route</td>
+<td>route_10</td>
+<td>freed [3, 9, 14] plant 11</td>
+<td>[]</td>
+<td>12555</td>
+<td>48408</td>
+<td>UNSAT</td>
+<td>0.02</td>
+<td>122054</td>
+<td>VERIFIED</td>
+<td>0.67</td>
+<td>2.1</td>
+</tr>
+<tr>
+<td>route</td>
+<td>route_11</td>
+<td>freed [5, 6, 21] plant 15</td>
+<td>[]</td>
+<td>12555</td>
+<td>48408</td>
+<td>UNSAT</td>
+<td>0.03</td>
+<td>122495</td>
+<td>VERIFIED</td>
+<td>0.75</td>
+<td>2.2</td>
+</tr>
+<tr>
+<td>route</td>
+<td>route_12</td>
+<td>freed [2, 4, 13] plant 12</td>
+<td>[]</td>
+<td>12555</td>
+<td>48408</td>
+<td>UNSAT</td>
+<td>0.02</td>
+<td>121666</td>
+<td>VERIFIED</td>
+<td>0.66</td>
+<td>2.1</td>
+</tr>
+<tr>
+<td>route</td>
+<td>route_13</td>
+<td>freed [4, 21] plant 3</td>
+<td>[]</td>
+<td>7371</td>
+<td>25644</td>
+<td>UNSAT</td>
+<td>0.0</td>
+<td>127535</td>
+<td>VERIFIED</td>
+<td>0.55</td>
+<td>1.6</td>
+</tr>
+<tr>
+<td>route</td>
+<td>route_14</td>
+<td>freed [1, 17] plant 15</td>
+<td>[]</td>
+<td>7371</td>
+<td>25644</td>
+<td>UNSAT</td>
+<td>0.0</td>
+<td>172616</td>
+<td>VERIFIED</td>
+<td>0.56</td>
+<td>1.5</td>
+</tr>
+<tr>
+<td>route</td>
+<td>route_15</td>
+<td>freed [4, 11, 18] plant 12</td>
+<td>[]</td>
+<td>12555</td>
+<td>48408</td>
+<td>UNSAT</td>
+<td>0.02</td>
+<td>123852</td>
+<td>VERIFIED</td>
+<td>0.64</td>
+<td>2.0</td>
+</tr>
+<tr>
+<td>route</td>
+<td>route_16</td>
+<td>freed [4, 11, 17] plant 19</td>
+<td>[]</td>
+<td>12555</td>
+<td>48408</td>
+<td>UNSAT</td>
+<td>0.03</td>
+<td>124350</td>
+<td>VERIFIED</td>
+<td>0.68</td>
+<td>2.0</td>
+</tr>
+<tr>
+<td>route</td>
+<td>route_17</td>
+<td>freed [5, 18, 19] plant 5</td>
+<td>[]</td>
+<td>12555</td>
+<td>48408</td>
+<td>UNSAT</td>
+<td>0.03</td>
+<td>124331</td>
+<td>VERIFIED</td>
+<td>0.69</td>
+<td>2.1</td>
+</tr>
+<tr>
+<td>route</td>
+<td>route_18</td>
+<td>freed [2, 4, 18] plant 17</td>
+<td>[]</td>
+<td>12555</td>
+<td>48408</td>
+<td>UNSAT</td>
+<td>0.02</td>
+<td>122369</td>
+<td>VERIFIED</td>
+<td>0.71</td>
+<td>2.1</td>
+</tr>
+<tr>
+<td>route</td>
+<td>route_19</td>
+<td>freed [1, 3, 17] plant 16</td>
+<td>[]</td>
+<td>12555</td>
+<td>48408</td>
+<td>UNSAT</td>
+<td>0.02</td>
+<td>124786</td>
+<td>VERIFIED</td>
+<td>0.63</td>
+<td>2.0</td>
+</tr>
+<tr>
+<td>cyclic</td>
+<td>cyclic_00</td>
+<td>lad_F5_s153 free F0,F2,O1,O2 b150</td>
+<td>-</td>
+<td>138377</td>
+<td>560960</td>
+<td>UNSAT</td>
+<td>79.21</td>
+<td>15880602</td>
+<td>VERIFIED</td>
+<td>105.83</td>
+<td>193.5</td>
+</tr>
+<tr>
+<td>cyclic</td>
+<td>cyclic_01</td>
+<td>lad_F5_s153 free F0,F1,F3,O3 b150</td>
+<td>-</td>
+<td>138377</td>
+<td>560996</td>
+<td>UNSAT</td>
+<td>1.12</td>
+<td>5613475</td>
+<td>VERIFIED</td>
+<td>5.79</td>
+<td>17.1</td>
+</tr>
+<tr>
+<td>cyclic</td>
+<td>cyclic_02</td>
+<td>lad_F5_s153 free F0,F3,O3,O4 b150</td>
+<td>-</td>
+<td>138377</td>
+<td>560960</td>
+<td>UNSAT</td>
+<td>2.04</td>
+<td>5686786</td>
+<td>VERIFIED</td>
+<td>7.2</td>
+<td>19.0</td>
+</tr>
+<tr>
+<td>cyclic</td>
+<td>cyclic_03</td>
+<td>lad_F5_s153 free F0,F1,O3,O4 b150</td>
+<td>-</td>
+<td>138377</td>
+<td>560960</td>
+<td>UNSAT</td>
+<td>1.87</td>
+<td>5656785</td>
+<td>VERIFIED</td>
+<td>6.76</td>
+<td>18.7</td>
+</tr>
+<tr>
+<td>cyclic</td>
+<td>cyclic_04</td>
+<td>lad_F5_s153 free F0,F1,F4,O5 b150</td>
+<td>-</td>
+<td>138377</td>
+<td>560996</td>
+<td>UNSAT</td>
+<td>0.26</td>
+<td>1191069</td>
+<td>VERIFIED</td>
+<td>4.35</td>
+<td>14.9</td>
+</tr>
+<tr>
+<td>cyclic</td>
+<td>cyclic_05</td>
+<td>lad_F5_s153 free F0,F1,O1,O3 b150</td>
+<td>-</td>
+<td>138377</td>
+<td>560960</td>
+<td>UNSAT</td>
+<td>5.08</td>
+<td>5436018</td>
+<td>VERIFIED</td>
+<td>10.59</td>
+<td>25.6</td>
+</tr>
+<tr>
+<td>cyclic</td>
+<td>cyclic_06</td>
+<td>lad_F5_s153 free F0,F3,F4,O2 b150</td>
+<td>-</td>
+<td>138377</td>
+<td>560996</td>
+<td>UNSAT</td>
+<td>7.26</td>
+<td>5416949</td>
+<td>VERIFIED</td>
+<td>11.5</td>
+<td>28.4</td>
+</tr>
+<tr>
+<td>cyclic</td>
+<td>cyclic_07</td>
+<td>lad_F5_s153 free F0,F1,F3,O4 b150</td>
+<td>-</td>
+<td>138377</td>
+<td>560996</td>
+<td>UNSAT</td>
+<td>1.55</td>
+<td>5484078</td>
+<td>VERIFIED</td>
+<td>5.96</td>
+<td>17.2</td>
+</tr>
+<tr>
+<td>cyclic</td>
+<td>cyclic_08</td>
+<td>lad_F5_s153 free F0,F2,O0,O1 b150</td>
+<td>-</td>
+<td>138377</td>
+<td>560960</td>
+<td>UNSAT</td>
+<td>64.77</td>
+<td>12589655</td>
+<td>VERIFIED</td>
+<td>60.14</td>
+<td>134.4</td>
+</tr>
+<tr>
+<td>cyclic</td>
+<td>cyclic_09</td>
+<td>lad_F5_s153 free F0,F2,F4,O4 b150</td>
+<td>-</td>
+<td>138377</td>
+<td>560996</td>
+<td>UNSAT</td>
+<td>0.79</td>
+<td>1205370</td>
+<td>VERIFIED</td>
+<td>4.63</td>
+<td>15.1</td>
+</tr>
+<tr>
+<td>cyclic</td>
+<td>cyclic_10</td>
+<td>lad_F5_s153 free F0,F1,O2,O5 b150</td>
+<td>-</td>
+<td>138377</td>
+<td>560960</td>
+<td>UNSAT</td>
+<td>2.37</td>
+<td>5335225</td>
+<td>VERIFIED</td>
+<td>8.09</td>
+<td>19.8</td>
+</tr>
+<tr>
+<td>cyclic</td>
+<td>cyclic_11</td>
+<td>lad_F5_s153 free F0,F2,O1,O4 b150</td>
+<td>-</td>
+<td>138377</td>
+<td>560960</td>
+<td>UNSAT</td>
+<td>3.03</td>
+<td>5035671</td>
+<td>VERIFIED</td>
+<td>8.18</td>
+<td>20.6</td>
+</tr>
+<tr>
+<td>cyclic</td>
+<td>cyclic_12</td>
+<td>lad_F5_s153 free F0,F3,F4,O5 b150</td>
+<td>-</td>
+<td>138377</td>
+<td>560996</td>
+<td>UNSAT</td>
+<td>0.52</td>
+<td>1043819</td>
+<td>VERIFIED</td>
+<td>4.27</td>
+<td>14.3</td>
+</tr>
+<tr>
+<td>cyclic</td>
+<td>cyclic_13</td>
+<td>lad_F5_s153 free F0,F1,O1,O2 b150</td>
+<td>-</td>
+<td>138377</td>
+<td>560960</td>
+<td>UNSAT</td>
+<td>93.18</td>
+<td>15990831</td>
+<td>VERIFIED</td>
+<td>114.7</td>
+<td>217.2</td>
+</tr>
+<tr>
+<td>cyclic</td>
+<td>cyclic_14</td>
+<td>lad_F5_s153 free F0,F1,O0,O5 b150</td>
+<td>-</td>
+<td>138377</td>
+<td>560960</td>
+<td>UNSAT</td>
+<td>3.19</td>
+<td>5341908</td>
+<td>VERIFIED</td>
+<td>7.92</td>
+<td>21.8</td>
+</tr>
+<tr>
+<td>cyclic</td>
+<td>cyclic_15</td>
+<td>lad_F5_s153 free F0,F2,O3,O5 b150</td>
+<td>-</td>
+<td>138377</td>
+<td>560960</td>
+<td>UNSAT</td>
+<td>0.45</td>
+<td>1085781</td>
+<td>VERIFIED</td>
+<td>4.67</td>
+<td>15.6</td>
+</tr>
+<tr>
+<td>cyclic</td>
+<td>cyclic_16</td>
+<td>lad_F5_s153 free F0,F2,O3,O4 b150</td>
+<td>-</td>
+<td>138377</td>
+<td>560960</td>
+<td>UNSAT</td>
+<td>2.23</td>
+<td>5664457</td>
+<td>VERIFIED</td>
+<td>9.5</td>
+<td>23.2</td>
+</tr>
+<tr>
+<td>cyclic</td>
+<td>cyclic_17</td>
+<td>lad_F5_s153 free F0,F3,O2,O5 b150</td>
+<td>-</td>
+<td>138377</td>
+<td>560960</td>
+<td>UNSAT</td>
+<td>2.82</td>
+<td>6710300</td>
+<td>VERIFIED</td>
+<td>11.31</td>
+<td>24.4</td>
+</tr>
+<tr>
+<td>cyclic</td>
+<td>cyclic_18</td>
+<td>lad_F5_s153 free F0,F1,O4,O5 b150</td>
+<td>-</td>
+<td>138377</td>
+<td>560960</td>
+<td>UNSAT</td>
+<td>7.96</td>
+<td>5558248</td>
+<td>VERIFIED</td>
+<td>13.13</td>
+<td>34.0</td>
+</tr>
+<tr>
+<td>cyclic</td>
+<td>cyclic_19</td>
+<td>lad_F5_s153 free F0,F2,F4,O0 b150</td>
+<td>-</td>
+<td>138377</td>
+<td>560996</td>
+<td>UNSAT</td>
+<td>2.68</td>
+<td>5580204</td>
+<td>VERIFIED</td>
+<td>8.19</td>
+<td>23.2</td>
+</tr>
+<tr>
+<td>symk2</td>
+<td>symk2_00</td>
+<td>pairs 6,11;7,19 b137</td>
+<td>-</td>
+<td>-</td>
+<td>-</td>
+<td>TIMEOUT</td>
+<td>-</td>
+<td>-</td>
+<td>-</td>
+<td>-</td>
+<td>3600.3</td>
+</tr>
+<tr>
+<td>symk2</td>
+<td>symk2_01</td>
+<td>pairs 7,19;13,15 b137</td>
+<td>-</td>
+<td>61244</td>
+<td>600524</td>
+<td>UNSAT</td>
+<td>1229.64</td>
+<td>53248751</td>
+<td>VERIFIED</td>
+<td>317.7</td>
+<td>1560.1</td>
+</tr>
+<tr>
+<td>symk2</td>
+<td>symk2_02</td>
+<td>pairs 6,11;14,16 b137</td>
+<td>-</td>
+<td>61470</td>
+<td>600972</td>
+<td>UNSAT</td>
+<td>1140.37</td>
+<td>51057358</td>
+<td>VERIFIED</td>
+<td>284.04</td>
+<td>1435.6</td>
+</tr>
+</tbody>
+</table>
+<h3 id="summary">Summary</h3>
+<table>
+<thead>
+<tr>
+<th>family</th>
+<th>description</th>
+<th>sampled</th>
+<th>solver UNSAT</th>
+<th>proofs VERIFIED</th>
+<th>TIMEOUT (no verdict)</th>
+<th>median solve s</th>
+<th>max solve s</th>
+<th>median check s</th>
+<th>max check s</th>
+<th>total proof MB</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>m4</td>
+<td>mod-3, 4-product rebuild of the 138, budget 137 (gf3lns_span + span restriction)</td>
+<td>20</td>
+<td>20</td>
+<td>20</td>
+<td>0</td>
+<td>1.19</td>
+<td>3.26</td>
+<td>1.33</td>
+<td>2.78</td>
+<td>25.3</td>
+</tr>
+<tr>
+<td>m5</td>
+<td>mod-3, 5-product rebuild of the 138, budget 137 (gf3lns_span + span restriction)</td>
+<td>20</td>
+<td>20</td>
+<td>20</td>
+<td>0</td>
+<td>11.66</td>
+<td>72.1</td>
+<td>7.33</td>
+<td>44.42</td>
+<td>107.8</td>
+</tr>
+<tr>
+<td>m5p5</td>
+<td>mod-5, 5-product rebuild of the 138 (ours138_mod5), budget 137 (gfplns_span p=5 + span restriction)</td>
+<td>20</td>
+<td>20</td>
+<td>20</td>
+<td>0</td>
+<td>25.14</td>
+<td>1441.54</td>
+<td>10.18</td>
+<td>1074.8</td>
+<td>365.3</td>
+</tr>
+<tr>
+<td>route</td>
+<td>route-exact first step: Smirnov aligned minus 2-3 products, one 138 product planted, budget 999 (gf3lns_span + spans)</td>
+<td>20</td>
+<td>20</td>
+<td>20</td>
+<td>0</td>
+<td>0.02</td>
+<td>0.04</td>
+<td>0.66</td>
+<td>0.75</td>
+<td>2.6</td>
+</tr>
+<tr>
+<td>cyclic</td>
+<td>Z3-cyclic symmetric descent instances (cyc3sat: planted BILR start, freed generators, budget support-3)</td>
+<td>20</td>
+<td>20</td>
+<td>20</td>
+<td>0</td>
+<td>2.53</td>
+<td>93.18</td>
+<td>8.13</td>
+<td>114.7</td>
+<td>121.5</td>
+</tr>
+<tr>
+<td>symk2</td>
+<td>scaled-mirror symmetric k=2, p=5, budget 137 (gfpbbsym, FREEW unset)</td>
+<td>3</td>
+<td>2</td>
+<td>2</td>
+<td>1</td>
+<td>1185.01</td>
+<td>1229.64</td>
+<td>300.87</td>
+<td>317.7</td>
+<td>104.3</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Fraction of sampled certificates independently verified: 102/103 = 0.990</strong> (the remaining 1 gave no solver verdict within the wall limit and are reported as <em>not verified</em>, not as failures: no proof was ever rejected).  Every checked proof was accepted by drat-trim (<code>s VERIFIED</code>); no <code>s NOT VERIFIED</code> occurred on an uncorrupted proof.</p>
+<p>Checker rejections of genuine proofs: 0.</p>
+<h2 id="part-2--cube-and-conquer">Part 2 — cube-and-conquer</h2>
+<p>Split: the first freed product (in the encoder's symmetry-broken order, i.e. the freed product whose U factor has the earliest first nonzero entry) is given a fixed 3×3 nonzero pattern of its U factor; the 511 nonzero patterns are the cubes, run as unit clauses on the encoder's own 'U entry nonzero' literals (located structurally and asserted in <a class="path" href="https://github.com/sarang-kernel/mm3x3-sparse-schemes/blob/678567e161aca89afc6cfd34ccd9b21a44031e35/campaign/phase3/trackP/code/ccworker.py"><code>code/ccworker.py</code></a>).  Each cube is a separate process with a hard 1200 s wall; a kill is recorded as TIMEOUT (open), never as UNSAT.  Cubes are ordered by number of nonzeros, then mask.  Workers: 3.</p>
+<h3 id="gate-c--the-cube-split-must-recover-the-known-improvement">Gate C — the cube split must recover the known improvement</h3>
+<p>Instance: <code>control_flip.txt</code> (the 138 with one support-raising flip applied; support 142, differs from the 138 in products 6 and 15), freed set [5, 6, 7, 15, 17, 18, 22], budget 141, mod 3 — the earlier phase-2 gate C instance.  Cubes run before the first SAT cube: 46 ({'UNSAT': 36, 'TIMEOUT': 9, 'SAT': 1}).  SAT cube: pattern <code>111000000</code> in 379.7 s, model support 141, independently valid mod 3 = True (file <code>hit_gate_flip7_111000000_s141.txt</code>).  → <strong>PASS</strong>.</p>
+<p>Observation from the gate: cubes by (U[0] of the pattern, status): {('0', 'UNSAT'): 36, ('1', 'TIMEOUT'): 9, ('1', 'SAT'): 1}; max solver time among UNSAT gate cubes 2.3 s.  Interpretation (not a computed fact): the fixed products appear to leave a residual that needs an A[0,0] term, so some freed product must have U[0] ≠ 0 and the ordering constraint puts it first, which is why U[0]=0 cubes are refuted at once while U[0]≠0 cubes are hard.  Cube <code>100000000</code> (also consistent with the known 138, whose products 7 = <code>111000000</code> and 15 = <code>100000000</code> are tied at first-nonzero index 0) timed out at 1200 s; cube <code>111000000</code> was SAT.</p>
+<h3 id="i-the-six-7-product-neighbourhoods-of-the-138-budget-137-mod-3">(i) The six 7-product neighbourhoods of the 138, budget 137, mod 3</h3>
+<p>Run: <a class="path" href="https://github.com/sarang-kernel/mm3x3-sparse-schemes/blob/678567e161aca89afc6cfd34ccd9b21a44031e35/campaign/phase3/trackP/code/ccdriver2.py"><code>code/ccdriver2.py</code></a>, cases round-robin (cube i of every case before cube i+1), 3 workers, 1200 s per cube, planned budget 8.0 h wall; actually stopped after 3.46 h (stopped by lead (driver killed); partial pass) with 74 of 3066 cubes done.  Observed throughput 21.4 cubes/h (3 workers; 30 of the 74 cubes hit the 1200 s wall), i.e. one complete pass over the six cases would need about <strong>143 h</strong> on this machine at this granularity — far beyond the budget, so no case could close; the per-case counts below are a partial pass and are reported as such.</p>
+<table>
+<thead>
+<tr>
+<th>case (freed products)</th>
+<th>restricted slots</th>
+<th>cubes total</th>
+<th>cubes run</th>
+<th>UNSAT (closed)</th>
+<th>TIMEOUT (open)</th>
+<th>not run</th>
+<th>verdict</th>
+<th>solver s in UNSAT cubes (max)</th>
+<th>wall h</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>[0, 2, 3, 8, 16, 18, 21]</td>
+<td>[]</td>
+<td>511</td>
+<td>13</td>
+<td>7</td>
+<td>6</td>
+<td>498</td>
+<td>open</td>
+<td>2.1</td>
+<td>2.0</td>
+</tr>
+<tr>
+<td>[1, 3, 7, 9, 11, 12, 21]</td>
+<td>[]</td>
+<td>511</td>
+<td>13</td>
+<td>9</td>
+<td>4</td>
+<td>498</td>
+<td>open</td>
+<td>2.2</td>
+<td>1.34</td>
+</tr>
+<tr>
+<td>[2, 3, 5, 8, 10, 14, 16]</td>
+<td>[]</td>
+<td>511</td>
+<td>12</td>
+<td>7</td>
+<td>5</td>
+<td>499</td>
+<td>open</td>
+<td>2.2</td>
+<td>1.67</td>
+</tr>
+<tr>
+<td>[3, 5, 8, 10, 14, 16, 22]</td>
+<td>[]</td>
+<td>511</td>
+<td>12</td>
+<td>6</td>
+<td>6</td>
+<td>499</td>
+<td>open</td>
+<td>2.1</td>
+<td>2.0</td>
+</tr>
+<tr>
+<td>[3, 5, 8, 14, 16, 20, 22]</td>
+<td>[1]</td>
+<td>511</td>
+<td>12</td>
+<td>6</td>
+<td>6</td>
+<td>499</td>
+<td>open</td>
+<td>1.8</td>
+<td>2.0</td>
+</tr>
+<tr>
+<td>[3, 7, 10, 12, 15, 21, 22]</td>
+<td>[2]</td>
+<td>511</td>
+<td>12</td>
+<td>9</td>
+<td>3</td>
+<td>499</td>
+<td>open</td>
+<td>2.1</td>
+<td>1.01</td>
+</tr>
+</tbody>
+</table>
+<p>Across the six cases: 74 cubes run, 44 UNSAT, 30 TIMEOUT, 0 SAT; 10.0 CPU-h.  cubes by (U[0] of the pattern, status): {('1', 'TIMEOUT'): 20, ('0', 'UNSAT'): 44, ('0', 'TIMEOUT'): 10}.</p>
+<h3 id="ii-the-open-symmetric-k2-p5-cases">(ii) The open symmetric k=2 p=5 cases</h3>
+<p><strong>Not run.</strong> The pass over (i) consumed the available time at 21.4 cubes/h; the 23 open specs (derived from <code>sym_k2__symk2.jsonl</code>: no UNSAT at budget 137 with FREEW unset; the task text says 24, the log gives 23) are listed in <a class="path" href="https://github.com/sarang-kernel/mm3x3-sparse-schemes/blob/678567e161aca89afc6cfd34ccd9b21a44031e35/campaign/phase3/trackP/cubes/cases.json"><code>cubes/cases.json</code></a> with the same split ready to run.</p>
+<h2 id="claims">Claims</h2>
+<ol>
+<li><strong>Proof checking.</strong> 102 of 103 sampled UNSAT certificates (99.0%) are now backed by DRAT proofs accepted by drat-trim; both pre-registered gates passed (Gate A: SAT instance → SAT, trace not accepted as a proof; Gate B: core-lemma deletion rejected on every instance with a non-trivial core).  No proof was rejected.  The checked families cover the mod-3 m=4 exhaustive sweep, the mod-3 m=5 and mod-5 m=5 sweeps, the route-exact first step, the cyclic descent and the symmetric k=2 cases; the sample is 103 of 32352 archived certificates, so this is a spot check of the solver/encoder pipeline, not a re-proof of every instance.</li>
+<li><strong>Cube-and-conquer, 7-product neighbourhoods.</strong> Gate C passed (the known improvement is recovered by the split).  0 of the 6 cases were closed (all 511 cubes UNSAT); the rest remain <strong>open</strong> — TIMEOUT cubes are never counted as UNSAT.  No cube was SAT: no scheme with support ≤ 137 was found.</li>
+<li><strong>No scheme at or below support 137 was found</strong> in any part of this track (0 SAT cubes outside the gates; all SAT models in the gates have support ≥ 138).</li>
+</ol>
+<h2 id="caveats-and-deviations">Caveats and deviations</h2>
+<ul>
+<li>The symmetric k=2 proof instances are slow with proof logging (the two that finished needed ~1200 s solve + ~300 s check); <code>symk2_00</code> hit the 3600 s per-instance wall in the main run and is reported as TIMEOUT / not verified.</li>
+<li><code>phase2/logs/sym_k2__specs.json</code> named in the task is not in the archive; the open symmetric cases were derived from <code>sym_k2__symk2.jsonl</code> (23 open specs, not 24 as stated in the task) and <a class="path" href="https://github.com/sarang-kernel/mm3x3-sparse-schemes/blob/678567e161aca89afc6cfd34ccd9b21a44031e35/campaign/phase2/sym_k2/specs.json"><code>specs.json</code></a> from the phase-2 run folder on this machine; <code>control_flip.txt</code> was taken from the phase-2 <code>nbhd_24h</code> run folder on this machine (identical role to the archive's gate C instance).</li>
+<li>Cube order: the first cube run (<code>ccdriver.py</code>) processed the gate case and was stopped after the SAT cube; the six open cases were then run round-robin (<code>ccdriver2.py</code>) so that all six receive equal coverage within the time budget — this changes only the order in which pre-registered cubes are run, not the cubes, limits or the UNSAT criterion.  The round-robin pass was stopped early on the lead's instruction once the throughput made it clear no case could close; the symmetric k=2 cases (ii) were not started.</li>
+<li>Proof sizes are those of CaDiCaL's binary DRAT; drat-trim was run in default (backward) mode with a 7200 s limit; checks with no verdict: 0.</li>
+<li>The proof-logging run and the cube runs shared the 8-core machine with two other tracks; all times are wall-clock under that load.</li>
+</ul>
+<h2 id="compute">Compute</h2>
+<p>Proof study 4.0 process-hours (3 concurrent), Gate B 0.29 h, cube-and-conquer 13.2 process-hours (gate 3.1 h + six cases 10.0 h); total 17.5 process-hours.</p>
+<h2 id="files">Files</h2>
+<ul>
+<li><a class="path" href="https://github.com/sarang-kernel/mm3x3-sparse-schemes/blob/678567e161aca89afc6cfd34ccd9b21a44031e35/campaign/phase3/trackP/proofs/specs.jsonl"><code>proofs/specs.jsonl</code></a>, <a class="path" href="https://github.com/sarang-kernel/mm3x3-sparse-schemes/blob/678567e161aca89afc6cfd34ccd9b21a44031e35/campaign/phase3/trackP/proofs/sample_seed.json"><code>proofs/sample_seed.json</code></a> — the seeded sample; <a class="path" href="https://github.com/sarang-kernel/mm3x3-sparse-schemes/blob/678567e161aca89afc6cfd34ccd9b21a44031e35/campaign/phase3/trackP/proofs/log.jsonl"><code>proofs/log.jsonl</code></a> — per-instance records; <a class="path" href="https://github.com/sarang-kernel/mm3x3-sparse-schemes/blob/678567e161aca89afc6cfd34ccd9b21a44031e35/campaign/phase3/trackP/proofs/gateB_corrupt.jsonl"><code>proofs/gateB_corrupt.jsonl</code></a> — Gate B; <code>proofs/*.cnf</code>, <code>proofs/*.drat</code> — the checked CNF/proof pairs; <a class="path" href="https://github.com/sarang-kernel/mm3x3-sparse-schemes/blob/678567e161aca89afc6cfd34ccd9b21a44031e35/campaign/phase3/trackP/cubes/cases.json"><code>cubes/cases.json</code></a>, <a class="path" href="https://github.com/sarang-kernel/mm3x3-sparse-schemes/blob/678567e161aca89afc6cfd34ccd9b21a44031e35/campaign/phase3/trackP/cubes/cubes.jsonl"><code>cubes/cubes.jsonl</code></a>, <code>cubes/status*.json</code>, <code>cubes/hit_*.txt</code> — cube-and-conquer; <code>code/</code> — all scripts; <a class="path" href="https://github.com/sarang-kernel/mm3x3-sparse-schemes/blob/678567e161aca89afc6cfd34ccd9b21a44031e35/campaign/phase3/trackP/drat-trim/drat-trim.c"><code>drat-trim/drat-trim.c</code></a> (patched) and the binary.</li>
+</ul>
+</article>
+</main>
+</div>
+<footer class="foot">
+<div class="foot-inner">
+<p>Built from commit <a href="https://github.com/sarang-kernel/mm3x3-sparse-schemes/tree/678567e161aca89afc6cfd34ccd9b21a44031e35"><code>678567e161ac</code></a> of <a href="https://github.com/sarang-kernel/mm3x3-sparse-schemes">sarang-kernel/mm3x3-sparse-schemes</a>, committed 16 December 2026, 04:39 UTC. Code is under the MIT licence; data, text and records are under CC BY 4.0. <a href="../../../../../../../cite.html">How to cite</a>.</p>
+</div>
+</footer>
+</body>
+</html>

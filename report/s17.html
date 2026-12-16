@@ -1,0 +1,260 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>17. Phase 13: pattern-level rebuilds with every admissible pattern decided, and a rerun of the G02 walk settings | Sparse rank-23 schemes</title>
+<meta name="description" content="Record of a computational search for sparse rank-23 schemes for 3x3 matrix multiplication: results, certificates, data and failures.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&family=Schibsted+Grotesk:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="../assets/site.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+<script defer src="../assets/site.js"></script>
+</head>
+<body data-root="../">
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+<div class="top-inner">
+<a class="brand" href="../index.html">Sparse rank-23 schemes<span class="brand-sub"> for 3×3 matrix multiplication</span></a>
+<nav class="nav" aria-label="Site"><a href="../index.html">Overview</a><a href="../results.html">Results</a><a href="../paper.html">Paper</a><a href="../report/index.html" aria-current="page">Report</a><a href="../phases.html">Phases</a><a href="../schemes.html">Schemes</a><a href="../ledger.html">Ledger</a><a href="../docs/index.html">Documents</a><a href="../files/index.html">Files</a><a href="../figures.html">Figures</a><a href="../references.html">References</a><a href="../downloads.html">Downloads</a><a href="../search.html">Search</a></nav>
+</div>
+</header>
+<div class="frame with-side">
+<aside class="side" aria-label="Section navigation"><p class="side-h"><a href="index.html">Campaign report</a></p><ol>
+<li><a href="abstract.html" data-slug="abstract">Abstract</a></li>
+<li><a href="s01.html" data-slug="s01"><span class="num">1</span>Introduction</a></li>
+<li><a href="s02.html" data-slug="s02"><span class="num">2</span>Problem, definitions and prior results</a></li>
+<li><a href="s03.html" data-slug="s03"><span class="num">3</span>Inherited material and earlier search lanes</a></li>
+<li><a href="s04.html" data-slug="s04"><span class="num">4</span>Methods, instruments and conventions</a></li>
+<li><a href="s05.html" data-slug="s05"><span class="num">5</span>Phase 1: exhaustive rebuilds, census and walks</a></li>
+<li><a href="s06.html" data-slug="s06"><span class="num">6</span>Phase 2: deeper neighbourhoods, symmetry and deformation</a></li>
+<li><a href="s07.html" data-slug="s07"><span class="num">7</span>Phase 3: checkable proofs and structurally different attacks</a></li>
+<li><a href="s08.html" data-slug="s08"><span class="num">8</span>Phase 4: the search for rank 22</a></li>
+<li><a href="s09.html" data-slug="s09"><span class="num">9</span>Phase 5, part one: the scored sweep of untried methods (design, exact methods, metaheuristic and physics-inspired methods)</a></li>
+<li><a href="s10.html" data-slug="s10"><span class="num">10</span>Phase 5, part two: continuous and bound methods, algebra and combinatorics, learning and reformulation methods</a></li>
+<li><a href="s11.html" data-slug="s11"><span class="num">11</span>Phase 6: clues from other fields, barriers and the four 139 classes</a></li>
+<li><a href="s12.html" data-slug="s12"><span class="num">12</span>Phases 7 and 8: public data, literature audit, the support-138 schemes and their isolation, computations prepared for a cluster</a></li>
+<li><a href="s13.html" data-slug="s13"><span class="num">13</span>Phase 9: the support-138 schemes on the pattern of R form a one-parameter family</a></li>
+<li><a href="s14.html" data-slug="s14"><span class="num">14</span>Phase 10: more members of the family, and searches that can go below 138</a></li>
+<li><a href="s15.html" data-slug="s15"><span class="num">15</span>Phase 11: fifty algorithms on independent starts, their configurations, and methods that start from R</a></li>
+<li><a href="s16.html" data-slug="s16"><span class="num">16</span>Phase 12: GPU flip-graph walks, lifting, and the CPU work beside them</a></li>
+<li><a href="s17.html" data-slug="s17" aria-current="page"><span class="num">17</span>Phase 13: pattern-level rebuilds with every admissible pattern decided, and a rerun of the G02 walk settings</a></li>
+<li><a href="s18.html" data-slug="s18"><span class="num">18</span>Phase 14: certificate cores, the open sets of Phase 13, and rebuilds of a library of 142 patterns</a></li>
+<li><a href="s19.html" data-slug="s19"><span class="num">19</span>Phase 15: support-138 schemes near the library, and five-product rebuilds of the lowest library patterns</a></li>
+<li><a href="s20.html" data-slug="s20"><span class="num">20</span>Phase 16: six-product rebuilds of R in ascending removed support</a></li>
+<li><a href="s21.html" data-slug="s21"><span class="num">21</span>Phase 17: closure of Phase 16&#x27;s time-outs at raised limits</a></li>
+<li><a href="s22.html" data-slug="s22"><span class="num">22</span>Phase 18: reduction modulo p of flip components</a></li>
+<li><a href="s23.html" data-slug="s23"><span class="num">23</span>Phase 19: excursions through rank 24 modulo p</a></li>
+<li><a href="s24.html" data-slug="s24"><span class="num">24</span>Phase 20: six-product rebuilds of R in strata 37 and 38, and a pilot of checked proofs</a></li>
+<li><a href="s25.html" data-slug="s25"><span class="num">25</span>Phase 21: checked proofs for the closures of strata 39 to 42</a></li>
+<li><a href="s26.html" data-slug="s26"><span class="num">26</span>Failures, errors and corrections</a></li>
+<li><a href="s27.html" data-slug="s27"><span class="num">27</span>Discussion and conclusions</a></li>
+<li><a href="s28.html" data-slug="s28"><span class="num">28</span>Reproducibility</a></li>
+<li><a href="s29.html" data-slug="s29"><span class="num">29</span>Re-verification and corrections</a></li>
+<li><a href="references.html" data-slug="references">References</a></li>
+<li><a href="appendix-a.html" data-slug="appendix-a">Appendix A. Run ledger</a></li>
+<li><a href="appendix-b.html" data-slug="appendix-b">Appendix B. Experiment records</a></li>
+<li><a href="appendix-c.html" data-slug="appendix-c">Appendix C. Failure log</a></li>
+<li><a href="appendix-d.html" data-slug="appendix-d">Appendix D. Experiments not to repeat</a></li>
+<li><a href="appendix-e.html" data-slug="appendix-e">Appendix E. Open items</a></li>
+<li><a href="appendix-f.html" data-slug="appendix-f">Appendix F. Scheme files and programs</a></li>
+</ol></aside>
+<main id="main" class="main">
+<p class="crumbs"><a href="index.html">Campaign report, version 1.4.1</a> / 17. Phase 13: pattern-level rebuilds with every admissible pattern decided, and a rerun of the G02 walk settings. Source: <a href="https://github.com/sarang-kernel/mm3x3-sparse-schemes/blob/678567e161aca89afc6cfd34ccd9b21a44031e35/campaign/phase12_gpu/paper/PAPER.md">campaign/phase12_gpu/paper/PAPER.md</a></p><details class="onpage" open><summary>In this section</summary><ol><li><a href="#sec-17-1">17.1 Why this phase</a></li><li><a href="#sec-17-2">17.2 Terms and instrument</a></li><li><a href="#sec-17-3">17.3 Controls</a></li><li><a href="#sec-17-4">17.4 Registration and review</a></li><li><a href="#sec-17-5">17.5 Runs and compute</a></li><li><a href="#sec-17-6">17.6 Results of the rebuild questions</a></li><li><a href="#sec-17-7">17.7 Q5: GPU walks at the G02 settings</a></li><li><a href="#sec-17-8">17.8 What Phase 13 establishes, and what it does not</a></li><li><a href="#sec-17-9">17.9 Failures, errors and corrections</a></li><li><a href="#sec-17-10">17.10 How Phase 13 led to Phase 14</a></li></ol></details><h2 id="sec-17">17. Phase 13: pattern-level rebuilds with every admissible pattern decided, and a rerun of the G02 walk settings</h2>
+<p>Phase 13 was registered on 20 November 2026 and ran from 20 to 26 November 2026 on the shared node of Phase 12. It had two parts. The main part decided rebuilds of R and of the common support pattern of the four support-139 classes at the level of support patterns, with every admissible pattern of every freed set enumerated and decided. The second part, question Q5, reran on the GPU the temperature range, caps and plus probability of the Phase 12 run G02 with a fixed walk length. The registration is campaign/phase13_patterns/PREREG_phase13.md; the results are ledger entries 579 to 593, 596, 598, 613 and 617 of phase11_methods/ledger.jsonl; the review record is process/REVIEW_phase13.md. Paths in this section are relative to campaign/phase13_patterns unless they say otherwise. Cross-references to the old Sections <a class="xref" href="s17.html#sec-17">17</a> to <a class="xref" href="s20.html#sec-20">20</a> use their new numbers 26 to 29.</p>
+<h3 id="sec-17-1">17.1 Why this phase</h3>
+<p>There were four reasons, each tied to a result of an earlier phase.</p>
+<p>The first reason was a gap in a statement of Phase 11. Way R14 of Phase 11 asked, for each set of four freed products of R, whether an admissible pattern of support at most 137 exists (Section <a class="xref" href="s15.html#sec-15-5">15.5</a>). When the answer was SAT, the program <code>sat_rebuild.decide</code> returned the first admissible pattern of the freed set, and <a class="path" href="https://github.com/sarang-kernel/mm3x3-sparse-schemes/blob/678567e161aca89afc6cfd34ccd9b21a44031e35/campaign/phase11_methods/track2/r14_continue.py"><code>r14_continue.py</code></a> decided only that pattern. A freed set is excluded only when every one of its admissible patterns is refuted. A planning pilot counted the admissible patterns of the four SAT freed sets with no-goods (results/pilot/pilot2.jsonl): three have exactly one pattern, but {3, 8, 16, 22} has 16, of which one had been decided. The statement of ledger entry 449, that no scheme over any field with support at most 137 keeps the supports of any 19 of the 23 products of R, was therefore open for 15 patterns. Question Q0 was registered to close this gap.</p>
+<p>The second reason was that a complete pattern-level answer implies sweeps modulo a prime. A rebuild modulo an odd prime <span class="math-i">\(p\)</span> keeps <span class="math-i">\(23 - k\)</span> products of R with their values. Every entry of R is plus or minus a power of 2, which is a unit modulo <span class="math-i">\(p\)</span>, so such a rebuild also keeps their supports. If every freed set of a pattern-level question is UNSAT, or is refuted by verdicts that include characteristic <span class="math-i">\(p\)</span>, the modulo-<span class="math-i">\(p\)</span> sweep with <span class="math-i">\(k\)</span> freed products is implied. Three open items of the paper had this form: the mod-7 four-product sweep that Section <a class="xref" href="s27.html#sec-27-6">27.6</a> recommended first; strata 0 and 1 of the mod-3 six-product sweep, which Phase 12 had not run; and the five instances of stratum 2 that Phase 12 had left undecided at 1,800 s (Section <a class="xref" href="s16.html#sec-16-2-3">16.2.3</a>). The pilots gave a cost: at budget 137 the first answer for a freed set of five products of R took 7.2 s on average (48 sets), and for six products 339 s on average (24 sets, median 196 s, maximum 895 s).</p>
+<p>The third reason was the support-139 pattern. The four support-139 classes (Smirnov, Lane A, c235e and class D) share one support pattern (Section <a class="xref" href="s14.html#sec-14-3">14.3</a>). Its pattern-level rebuilds had been run only with two freed products, and at budget 138 (Section <a class="xref" href="s14.html#sec-14-4">14.4</a>). Rebuilds with three to six freed products at budget 137 ask whether the second known local minimum of the support is pattern-rigid in the same way as R.</p>
+<p>The fourth reason concerned the GPU walks. The run G02 of Phase 12 (temperature range 0.5 to 3.0, plus probability 0.0005, cap 165/170) produced the first support-138 state on the strict track, in a wall-limited run that the host watchdog stopped (Section <a class="xref" href="s16.html#sec-16-2-1">16.2.1</a>). The long run of Block 2 used plus probability 0.002 and temperatures 0.3 to 2.0, so it did not test the G02 settings (Section <a class="xref" href="s16.html#sec-16-3">16.3</a>). Question Q5 reran the G02 settings with a fixed walk length and the second start file, so that its counts can be compared with those of the long run.</p>
+<p>An outcome that would have changed our view was registered for each part: a SOLVED pattern with support at most 137 (an exact scheme), or a freed set left open, for the rebuilds; and a walk state below support 138 or below rank 23 for Q5.</p>
+<h3 id="sec-17-2">17.2 Terms and instrument</h3>
+<p>The terms of Sections <a class="xref" href="s14.html#sec-14">14</a> and <a class="xref" href="s15.html#sec-15-5">15.5</a> are used. A rebuild with <span class="math-i">\(k\)</span> freed products keeps the supports of the other <span class="math-i">\(23 - k\)</span> products of a scheme (their values are free), lets the freed products take any supports or vanish, and asks for a support pattern of total support at most a budget. The freed set is the set of the <span class="math-i">\(k\)</span> freed products. A pattern is admissible if every target cell has a term and no zero cell has exactly one term; every scheme over any field has an admissible pattern (Section <a class="xref" href="s14.html#sec-14">14</a>). Because freed products may vanish, every question also covers rank at most 22 within its budget. Freed sets were taken up to the automorphisms of the pattern, of which there are two for R and two for Smirnov's pattern (the identity and one involution). One freed set of each orbit, its orbit representative, was run. For R and for Smirnov's pattern there are 901 representatives of the freed triples, 4,465 of the quadruples, 16,897 of the quintuples and 50,601 of the sextuples.</p>
+<p>The instrument is <a class="path" href="https://github.com/sarang-kernel/mm3x3-sparse-schemes/blob/678567e161aca89afc6cfd34ccd9b21a44031e35/campaign/phase13_patterns/r14x.py"><code>r14x.py</code></a>, started by <a class="path" href="https://github.com/sarang-kernel/mm3x3-sparse-schemes/blob/678567e161aca89afc6cfd34ccd9b21a44031e35/campaign/phase13_patterns/run_q.sh"><code>run_q.sh</code></a> and summarised by <a class="path" href="https://github.com/sarang-kernel/mm3x3-sparse-schemes/blob/678567e161aca89afc6cfd34ccd9b21a44031e35/campaign/phase13_patterns/summarize13.py"><code>summarize13.py</code></a>. For each freed set it did three things. First, if the kept supports alone exceed the budget, the set is UNSAT at once. Second, it enumerates the admissible patterns with one incremental CaDiCaL 1.5.3 solver (cadical153, through PySAT): the freed rows are kept in lexicographic order, and each solution is excluded by a no-good, a clause that forbids exactly that pattern, until the encoding is UNSAT or a cap is reached. The cap was 100,000 patterns per freed set for Q0 and Q3a and 1,000 for Q1 to Q4, and an enumeration had a hard limit of 7,200 s. Third, it decides each admissible pattern in child processes with a hard limit of 900 s each and at most 14,400 s of decisions per freed set: the integer certificate of way R17 and its moduli test first, and the exact pattern solver of Phase 10 if they do not decide (Section <a class="xref" href="s14.html#sec-14-2">14.2</a>).</p>
+<p>The integer certificate works as follows. Using exact integer combinations of the binomial cells, which hold over any field, it rewrites every term of a cell with several terms as a sign times a monomial. If the cell then reduces to a nonzero integer constant <span class="math-i">\(D\)</span>, or to <span class="math-i">\(D\)</span> times one monomial, every solution would give <span class="math-i">\(D = 0\)</span>. The verdict is infeasible_all_fields when the values <span class="math-i">\(D\)</span> of the certificate cells have greatest common divisor 1, so that no characteristic divides all of them; one cell with <span class="math-i">\(D = \pm 1\)</span> suffices. A greatest common divisor <span class="math-i">\(g &gt; 1\)</span> would exclude characteristic 0 and every prime that does not divide <span class="math-i">\(g\)</span> (verdict infeasible_char0_except); narrower verdicts (characteristic 0, real schemes, rational schemes) were defined for the moduli test and the pattern solver. The registration notes that no certificate value other than <span class="math-i">\(\pm 1\)</span> was known from earlier phases, and in Q0 every value was <span class="math-i">\(\pm 1\)</span> (entry 580).</p>
+<p>A freed set ends with one of these statuses: UNSAT (no admissible pattern), ALL_REFUTED (every admissible pattern refuted), SOLVED (a pattern solved by an exact scheme within the budget), NOT_EXHAUSTED (the cap was reached), UNDECIDED (a time limit was reached), ERROR or INTERRUPTED. A question is complete when every representative is UNSAT or ALL_REFUTED. Its statement then reads: no scheme of rank at most 23 (freed products may vanish) and support at most 137 over F keeps the supports of any <span class="math-i">\(23 - k\)</span> products of the pattern, where F is &quot;every field&quot; if every refuted pattern has the verdict infeasible_all_fields. One UNSAT freed set in 100, chosen by a hash of the set, was solved again with glucose4 on the Phase 11 encoder without the redundant clauses. No UNSAT answer carries a proof certificate.</p>
+<p>A rank question without a support bound was not registered. With three or more freed products and no bound, two freed rows with all 27 entries give every cell two terms, so every freed set is admissible by construction; the pilot found 16 of 16 at each <span class="math-i">\(k\)</span>.</p>
+<h3 id="sec-17-3">17.3 Controls</h3>
+<p>The program <a class="path" href="https://github.com/sarang-kernel/mm3x3-sparse-schemes/blob/678567e161aca89afc6cfd34ccd9b21a44031e35/campaign/phase13_patterns/run_q.sh"><code>run_q.sh</code></a> refuses to start unless <code>controls.json</code> records that every control passed, with the code SHA-256 of the current instrument files, the same interpreter and the same versions of Python, SymPy and PySAT. The controls ran on the node from 22:08:19Z to 22:11:49Z on 20 November 2026, and all 22 checks were true (ledger entry 579). The main controls were these. Control c1 takes the support-139 state of R's dyadic flip component and frees its products 1, 2 and 9 at budget 138: the instrument must find exactly one admissible pattern up to row order, solve it on R's pattern, write a HIT file that passes <code>verify.py</code>, and count 6 = 3! ordered solutions, which explains why way R08 of Phase 11 had reported five (its cap was 5). Control c5 frees products 0 to 3 of R at budget 137 and must give UNSAT, as in entry 449. Control c6 removes the first position from R's pattern and must give infeasible_all_fields. Control c7 reproduces three of the four refuted freed sets of entries 448 and 450 with one pattern each. Control c8 must find 16 sorted patterns for {3, 8, 16, 22}. Control c9 checks that the four 139 classes share one pattern with a group of two automorphisms, and that with products 0, 7 and 15 freed at budget 139 the instrument solves Smirnov's own pattern. Control c10 compares the new encoding with the Phase 11 encoding on 200 random four-product representatives of R and on further sets. Controls c11 to c17 test the verdict mapping on fixed inputs, the moduli test, the time limits, the second solver, a run with injected failures and stops, and the killing of child processes. Three paths had no control and rest on reading the code: the fall-through from a timed-out R17 child to the pattern solver, the choice of the one set in 100 for the second solver, and the reporting of a hit by <a class="path" href="https://github.com/sarang-kernel/mm3x3-sparse-schemes/blob/678567e161aca89afc6cfd34ccd9b21a44031e35/campaign/phase13_patterns/summarize13.py"><code>summarize13.py</code></a>.</p>
+<h3 id="sec-17-4">17.4 Registration and review</h3>
+<p>The registration went through five review rounds by Reviewers A, B and C (process/REVIEW_phase13.md). Table 17.1 gives the verdicts.</p>
+<table>
+<thead>
+<tr>
+<th>round</th>
+<th>Reviewer A</th>
+<th>Reviewer B</th>
+<th>Reviewer C</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>CHANGES, 6</td>
+<td>CHANGES, 5</td>
+<td>CHANGES, 6</td>
+</tr>
+<tr>
+<td>2</td>
+<td>CHANGES, 8</td>
+<td>CHANGES, 7</td>
+<td>CHANGES, 7</td>
+</tr>
+<tr>
+<td>3</td>
+<td>CHANGES, 6</td>
+<td>CHANGES, 4</td>
+<td>CHANGES, 5</td>
+</tr>
+<tr>
+<td>4</td>
+<td>CHANGES, 8</td>
+<td>CHANGES, 7</td>
+<td>CHANGES, 7</td>
+</tr>
+<tr>
+<td>5</td>
+<td>APPROVE, 9</td>
+<td>APPROVE, 8</td>
+<td>APPROVE, 8</td>
+</tr>
+</tbody>
+</table>
+<p>Table 17.1 shows that the registration was approved only in the fifth round; in round 3 the scores fell, when the reviewers found new defects in the revised code, among them three blockers.</p>
+<p>The reviews changed the design in several ways. In round 1 all three reviewers confirmed that the first-pattern gap was real. They required that field coverage follow the verdicts, so that the statement of entry 449 and the implied modular sweeps hold only for verdicts that cover the characteristic; that every statement say &quot;rank at most 23&quot;; that SOLVED count only for a valid scheme within the budget; that every child process have a hard time limit; that CPU caps be measured as CPU time; and that Q3a run the five TIMEOUT sets of Phase 12 before Q3. The 1-in-100 second-solver sample was added at Reviewer B's request. Round 1 had one blocker, from Reviewer C: the draft said that a complete pattern-level answer for <span class="math-i">\(k\)</span> freed products covers the sweeps modulo 3, 5 and 7, and that the mod-7 four-product sweep need not run once Q0 held, but only an UNSAT answer is independent of the field; an ALL_REFUTED answer covers <span class="math-i">\(\mathbb{F}_p\)</span> only if every pattern is infeasible over every field or <span class="math-i">\(p\)</span> divides none of the recorded values <span class="math-i">\(D\)</span>. Reviewer A raised the same point as a should-level finding. In round 3 the reviewers reported three blockers, one from Reviewer A and two from Reviewer B, and all three reports named the same defect: the scheme, with exact fractions, was sent as JSON to the child processes, so that every non-trivial freed set failed. It was fixed by sending 0/1 support masks, and the controls were rerun. In round 4 they found that a time-out of the R17 child ended the decision of a pattern before the pattern solver ran; after the fix the pattern solver runs within the set budget. Round 5 approved the files, and the nits were handled in the text of the registration, because the code was frozen at the reviewed hashes.</p>
+<p>The SHA-256 values of the registration, the programs, the control file and the sets files were appended to the ledger before the first scored run (entry 579). For Q5 a separate code review of three rounds approved the job scripts (APPROVE, 8 in each round). While answering its first round we found that <a class="path" href="https://github.com/sarang-kernel/mm3x3-sparse-schemes/blob/678567e161aca89afc6cfd34ccd9b21a44031e35/campaign/phase12_gpu/analysis/harvest_long.py"><code>analysis/harvest_long.py</code></a> read unit numbers with exactly two digits, so that the Q5 units (numbers 100 to 108) would have been skipped without an error; this was fixed in round 2, and the hashes were pinned in entry 584.</p>
+<h3 id="sec-17-5">17.5 Runs and compute</h3>
+<p>The rebuild questions ran on the shared node k999 at nice 19 with at most 32 worker processes (one for Q0, five for Q3a), in the registered order Q0, Q1, Q2 (k = 3, 4 and 5), Q3a, Q3 and Q4. CPU caps were 300 CPU-h for Q1, 50, 50 and 450 CPU-h for the three parts of Q2, 2,500 CPU-h for Q3 and 1,500 CPU-h for Q4; Q0 and Q3a ran to completion. Q3 was registered as expected to end as a sample at its cap, because its first answers alone were estimated at 4,765 CPU-h. Q0 started at 22:48:50Z on 20 November 2026 and Q1 at 22:49:22Z. Q3 started at 02:46:12Z on 21 November, reached its cap at 09:07:49Z on 24 November and ended at 09:07:59Z; Q4 started at 09:08:00Z on 24 November and reached its cap on 26 November at 08:24:54Z (ledger entries 582, 593, 613, 614 and 617). Q5 ran on one GPU after the long run of Block 2 had ended and its futility check had been recorded (entries 594 and 595, Section <a class="xref" href="s16.html#sec-16-3">16.3</a>).</p>
+<h3 id="sec-17-6">17.6 Results of the rebuild questions</h3>
+<p>Table 17.2 gives the outcome of each rebuild question.</p>
+<table>
+<thead>
+<tr>
+<th>question</th>
+<th>pattern</th>
+<th>k</th>
+<th>budget</th>
+<th>representatives</th>
+<th>outcome</th>
+<th>CPU-h</th>
+<th>ledger</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Q0</td>
+<td>R</td>
+<td>4</td>
+<td>137</td>
+<td>the 4 SAT sets of entries 417 and 449</td>
+<td>complete: 4 ALL_REFUTED, 19 patterns, all infeasible_all_fields</td>
+<td>0.074</td>
+<td>580</td>
+</tr>
+<tr>
+<td>Q1</td>
+<td>R</td>
+<td>5</td>
+<td>137</td>
+<td>16,897</td>
+<td>16,709 UNSAT, 184 ALL_REFUTED (5,864 patterns), 4 NOT_EXHAUSTED</td>
+<td>43.598</td>
+<td>587</td>
+</tr>
+<tr>
+<td>Q2k3</td>
+<td>Smirnov's pattern</td>
+<td>3</td>
+<td>137</td>
+<td>901</td>
+<td>complete: 900 UNSAT, 1 ALL_REFUTED</td>
+<td>0.03</td>
+<td>588</td>
+</tr>
+<tr>
+<td>Q2k4</td>
+<td>Smirnov's pattern</td>
+<td>4</td>
+<td>137</td>
+<td>4,465</td>
+<td>complete: 4,443 UNSAT, 22 ALL_REFUTED (50 patterns)</td>
+<td>0.451</td>
+<td>589</td>
+</tr>
+<tr>
+<td>Q2k5</td>
+<td>Smirnov's pattern</td>
+<td>5</td>
+<td>137</td>
+<td>16,897</td>
+<td>16,642 UNSAT, 253 ALL_REFUTED (4,478 patterns), 2 NOT_EXHAUSTED</td>
+<td>31.958</td>
+<td>591</td>
+</tr>
+<tr>
+<td>Q3a</td>
+<td>R</td>
+<td>6</td>
+<td>137</td>
+<td>the 5 TIMEOUT sets of entry 559</td>
+<td>complete: 5 UNSAT</td>
+<td>0.473</td>
+<td>592</td>
+</tr>
+<tr>
+<td>Q3</td>
+<td>R</td>
+<td>6</td>
+<td>137</td>
+<td>50,601</td>
+<td>14,705 with a row: 13,704 UNSAT, 881 ALL_REFUTED, 55 NOT_EXHAUSTED, 33 UNDECIDED, 32 INTERRUPTED</td>
+<td>2,502.814</td>
+<td>613, 614</td>
+</tr>
+<tr>
+<td>Q4</td>
+<td>Smirnov's pattern</td>
+<td>6</td>
+<td>137</td>
+<td>50,601</td>
+<td>10,481 with a row: 9,955 UNSAT, 458 ALL_REFUTED, 22 NOT_EXHAUSTED, 14 UNDECIDED, 32 INTERRUPTED</td>
+<td>1,502.383</td>
+<td>617</td>
+</tr>
+</tbody>
+</table>
+<p>Table 17.2 shows that no question produced a SOLVED pattern or a HIT file, and that every refuted pattern of every question has the verdict infeasible_all_fields. Q0, Q2k3, Q2k4 and Q3a are complete; Q1 and Q2k5 are complete except for six freed sets that reached the cap of 1,000 patterns; Q3 and Q4 ended at their CPU caps as samples.</p>
+<p>Q0. The four freed sets {3, 8, 11, 16}, {3, 8, 16, 20}, {3, 8, 16, 22} and {8, 16, 20, 22} have 1, 1, 16 and 1 admissible patterns, 19 in all. Each pattern has 21 products present, so it has rank 21; 18 have support 137 and one has support 135. All 19 were refuted by R17 certificates with <span class="math-i">\(D = \pm 1\)</span>, using 20 to 24 cells with several terms. With Q0, the statement of entry 449 holds as written: no scheme of rank at most 23 and support at most 137 over any field keeps the supports of any 19 of the 23 products of R (entry 581). Q0 used 264.63 CPU-s (0.074 CPU-h), a figure inflated by the threads described in Section <a class="xref" href="s17.html#sec-17-9">17.9</a>, in a first pass from 22:48:50Z to 22:49:20Z and a resume pass that ended at 22:49:22Z, 32 s in all (results/Q0/cpu_0.json and the run log).</p>
+<p>Q1. All 16,897 representatives of five freed products of R were processed and 16,893 were decided. The 184 ALL_REFUTED sets had 5,864 admissible patterns, all refuted over every field. Four sets reached the cap of 1,000 patterns with every enumerated pattern refuted: {3, 8, 9, 16, 22}, {3, 8, 14, 16, 22}, {3, 8, 11, 16, 22} and {3, 8, 16, 20, 22}. Each contains the set {3, 8, 16, 22} of Q0. The second solver confirmed 179 sampled UNSAT answers, with no disagreement and no time-out (results/Q1/).</p>
+<p>Q2. For Smirnov's pattern, Q2k3 decided all 901 representatives and Q2k4 all 4,465, with second-solver samples of 7 and 56 UNSAT answers and no disagreement. Hence no scheme of rank at most 23 and support at most 137 over any field keeps the supports of any 20, or any 19, of the 23 products of the common pattern of the four support-139 classes (entries 588 and 589). Q2k5 decided 16,895 of 16,897 representatives; {2, 3, 4, 18, 20} and {2, 4, 13, 18, 20} reached the cap with every enumerated pattern refuted. Its second-solver sample of 182 UNSAT answers had no disagreement (entry 591).</p>
+<p>Q3a. The five freed sets of six products of R that Phase 12 had left undecided modulo 3 at 1,800 s, {0, 1, 2, 8, 17, 18}, {1, 2, 8, 17, 18, 20}, {0, 1, 2, 8, 9, 17}, {0, 1, 2, 8, 16, 18} and {0, 1, 2, 3, 9, 17}, are UNSAT at the pattern level, in 344.7, 400.4, 280.6, 429.7 and 249.4 s. They have no admissible pattern, so the answer holds over every field, including characteristic 3. The five instances are therefore UNSAT modulo 3, and stratum 2 of the mod-3 six-product sweep of R at budget 137 has no SAT instance: 7,214 UNSAT answers of Phase 12 and these 5, none certified (entry 592). The 1-in-100 rule selected none of the five for the second solver.</p>
+<p>Q3 and Q4. These questions take the representatives of six freed products in a seeded random order. Q3 gave 14,705 of the 50,601 representatives of R a row: 14,673 ran to a result, 32 were interrupted at the stop, and 14,585 were decided; every position below 13,036 of the seeded order was processed (the prefix <span class="math-i">\(m\)</span>). Q4 gave 10,481 representatives of Smirnov's pattern a row in the same way, 32 of them interrupted at the stop, and decided 10,413, with prefix 8,895. Neither found a SOLVED pattern, and every refuted set has verdicts over every field. Neither question is complete, and neither gives a statement. The open rows of Q3 (120) and Q4 (68) were passed to Phase 14 (Section <a class="xref" href="s18.html#sec-18-6">18.6</a>), and the decided rows of Q3 were credited by Phase 16 (Section <a class="xref" href="s20.html#sec-20">20</a>).</p>
+<h3 id="sec-17-7">17.7 Q5: GPU walks at the G02 settings</h3>
+<p>Q5 ran nine units through the Block 2 machinery of Phase 12 (Section <a class="xref" href="s16.html#sec-16-3">16.3</a>): census, statistic, hit check, harvest and lifting. A unit is one run of 262,144 walks over F3 for exactly 30,000,000 steps per walk, with target rank 23, rank cap 24, cap 165 and plus cap 170, record threshold 138, record gap 20,000,000, nbest 2,000 and the second strict start file (starts_strict_v2.npz). The units kept G02's temperature range 0.5 to 3.0 and plus probability 0.0005, with seeds 5400 to 5408. They differ from G02 in the start file (G02 used the first file, whose three immobile cyclic starts took 11.5 percent of its walks), in the fixed walk length, and in the record gap. The ladder command of the job differs from that of the long run only by taking the temperature range as a parameter. No decision rule was registered; the units are reported descriptively. A walk at support 138 that lifts to a known class is reported as such and is not a result.</p>
+<p>Each job began with the 3-minute schoolbook control over F3, which passed (entries 596 and 598). The first job ran units 100 to 105 (6 units, 12,916.7 busy GPU seconds, 47,185,920,000,000 walk steps). In unit 105 (seed 5405) one walk, number 245554, started from the collection scheme hks15966 of the strict start set, reached support 138 at rank 23 and wrote one record. The census of first-best states of that unit has one state at 138 on R's pattern and all others at 139 on the known pattern or above, with no pattern off the known ones at 139 or below. The job stopped after the unit, as registered (exit 7), and the state was lifted before any further unit: <a class="path" href="https://github.com/sarang-kernel/mm3x3-sparse-schemes/blob/678567e161aca89afc6cfd34ccd9b21a44031e35/campaign/phase12_gpu/analysis/lift_classify_records.py"><code>analysis/lift_classify_records.py</code></a> Hensel-lifted it modulo <span class="math-i">\(3^{48}\)</span> and reconstructed rationals, and the exact scheme passes <code>verify.py</code> (rank 23, support 138, all 729 identities). It lies on R's pattern, its class invariant is <span class="math-i">\(j = 1\)</span>, and it is in the known class R_rescaled_height2, the class of R. The outcome is known138: a known scheme found again (entry 596; results/Q5/P13Q5_u100-108_20261121T0332Z/). The second job ran units 106 to 108 (3 units, 9,341.1 busy GPU seconds, 23,592,960,000,000 walk steps) and recorded no event (entry 598). All nine units ran their full length. Over the nine units there was one walk at support 138 or below, no state of rank below 23, and no canonical pattern off the known ones at support 139 or below. The ledger entries do not give the other descriptive counts (D139 and N140) that the registration named.</p>
+<p>The 138 has now been reached by a flip-graph walk with no planted core from three different collection schemes: hks142_nonperfect in G02 (a collection scheme in a changed basis, Section <a class="xref" href="s05.html#sec-5-6-2">5.6.2</a>), hks13946 in unit 11 of the long run, and hks15966 here (Sections <a class="xref" href="s16.html#sec-16-2-1">16.2.1</a> and <a class="xref" href="s16.html#sec-16-3">16.3</a>). Every lift is in a known class.</p>
+<h3 id="sec-17-8">17.8 What Phase 13 establishes, and what it does not</h3>
+<p>Phase 13 adds four statements over every field to those of Section <a class="xref" href="s15.html#sec-15-5">15.5</a>. With four freed products, no scheme of rank at most 23 and support at most 137 keeps the supports of any 19 of the 23 products of R (entry 449 with Q0). With three and with four freed products, no such scheme keeps the supports of any 20, or any 19, products of the common support-139 pattern (Q2k3 and Q2k4). The five open instances of the mod-3 six-product sweep of R are UNSAT, so stratum 2 of that sweep has no SAT instance (Q3a). And by the erratum of entry 581, the mod-7 four-product sweep that Section <a class="xref" href="s27.html#sec-27-6">27.6</a> recommended first is implied: every entry of R is a unit modulo 7, and the verdicts of Q0 cover characteristic 7. It is implied at the pattern level; it was not run.</p>
+<p>These statements are conditional on trusted code. Every UNSAT answer is an uncertified answer of one solver, cadical153, on the encoding of <a class="path" href="https://github.com/sarang-kernel/mm3x3-sparse-schemes/blob/678567e161aca89afc6cfd34ccd9b21a44031e35/campaign/phase13_patterns/r14x.py"><code>r14x.py</code></a>; the second solver confirmed every sampled answer (179, 7, 56 and 182 answers in Q1 and Q2), but the sample covers UNSAT sets only. That an ALL_REFUTED set has no further admissible pattern rests on the first solver alone. Each refutation rests on the R17 certificate code, which checks its integer combinations by exact arithmetic. The statements cover schemes that keep exactly the supports of the kept products. They do not cover a scheme in which a kept product gains or loses a position, and they do not bound the values of the kept products, which are free. The mod-3 implication of Q3a covers the five instances; the other strata of the six-product sweep remain as they were.</p>
+<p>Q1, Q2k5, Q3 and Q4 give no statement. The GPU walks of Q5 are a sample of the flip graph with plus transitions and decide nothing about the states that they did not visit. Q5 found the known 138 again from a new start; it does not show that a sparser scheme is out of reach of such walks.</p>
+<h3 id="sec-17-9">17.9 Failures, errors and corrections</h3>
+<p>The erratum to entry 449 (entry 581) records that the statement of Phase 11 had rested on one of the 16 admissible patterns of {3, 8, 16, 22} until Q0, and that the 4,461 UNSAT freed sets of entries 417 and 449 and the completeness of the Q0 enumeration rest on uncertified UNSAT answers of one solver. The erratum asks for corrections of Sections <a class="xref" href="s15.html#sec-15-5">15.5</a>, <a class="xref" href="s15.html#sec-15-10">15.10</a>, <a class="xref" href="s27.html#sec-27-1">27.1</a>, <a class="xref" href="s27.html#sec-27-4">27.4</a> and <a class="xref" href="s27.html#sec-27-6">27.6</a> (numbered 18.1, 18.4 and 18.6 in version 1.3); Section <a class="xref" href="s15.html#sec-15">15</a>.5 of version 1.3 already carries the correction, and the other sections are corrected in this version.</p>
+<p>The first start of the driver inherited an environment in which each R17 child process ran 127 threads (the OpenBLAS library of NumPy used up to 64 of them) and used up to 46 cores of the shared node. This broke the registered limit of 32 worker processes in effect and inflated the CPU count; entry 582 gives 264.6 CPU-s in 27.5 s of wall time for Q0. This is the measurement that entry 580 gives as 0.074 CPU-h; the 32 s of entry 580 is the span of the first pass and the resume pass, and the 27.5 s of entry 582 is the wall time of the work. Q1 was stopped by a STOP file at 22:54:14Z on 20 November, the six thread-count variables were set to 1, and the driver was restarted at 22:56:08Z with the same arguments and cap; the thread count does not change any answer, and the CPU of Q1 before the restart counts against its cap as it stands (entry 582). Entry 582 gave 1,633 freed sets as decided before the stop. A correction (entry 583) states that this count was taken at 22:59:46Z, after the restart, and that the number decided before the stop was not recorded. The controls had run with the inherited environment.</p>
+<p>To let Phase 14 run between Q3a and Q3, a second version of the driver was started at 00:39:40Z on 21 November; it adds a stop after a named question and changes no argument, cap or order (entry 585). Entry 585 described in the past tense what the new driver would do with Q1; a correction (entry 586) states that this was the designed behaviour and had not yet been observed, and entry 587 later confirmed it. Entries 587 to 589 recorded the number of CPU files as null, because the files had not been copied from the node; entry 590 gives the counts taken on the node, 32 files for 32 workers in Q1, Q2k3 and Q2k4 and one for Q0. Round 3 of the review of the Phase 14 registration could not be held at the planned time, so Phase 14 was not yet pinned; rather than leave the node idle, the Phase 13 driver was restarted at 02:46:12Z on 21 November and began Q3 (entry 593).</p>
+<p>Two defects were found before any scored run and are described in Section <a class="xref" href="s17.html#sec-17-4">17.4</a>: the transfer of exact fractions to the child processes, which made every non-trivial freed set fail, and the reading of two-digit unit numbers in the harvest program of Q5.</p>
+<h3 id="sec-17-10">17.10 How Phase 13 led to Phase 14</h3>
+<p>Phase 13 left six freed sets of five products open, four of R and two of Smirnov's pattern. In each of them the enumeration reached 1,000 admissible patterns, and every pattern was refuted over every field. The four open sets of R all contain {3, 8, 16, 22}, the freed set with 16 admissible patterns in Q0. This pointed to a weakness of the instrument: it refutes one pattern at a time, while many patterns of a freed set fail for the same reason in the same few cells. A method that excludes every pattern refuted by the same certificate at once would close these sets and the open rows of Q3 and Q4. That method, and the extension of the rebuilds from the two known patterns to other known patterns of low support, is Phase 14.</p>
+<nav class="pn" aria-label="Previous and next section"><a rel="prev" href="s16.html">Previous: 16. Phase 12: GPU flip-graph walks, lifting, and the CPU work beside them</a><a rel="next" href="s18.html">Next: 18. Phase 14: certificate cores, the open sets of Phase 13, and rebuilds of a library of 142 patterns</a></nav>
+</main>
+</div>
+<footer class="foot">
+<div class="foot-inner">
+<p>Built from commit <a href="https://github.com/sarang-kernel/mm3x3-sparse-schemes/tree/678567e161aca89afc6cfd34ccd9b21a44031e35"><code>678567e161ac</code></a> of <a href="https://github.com/sarang-kernel/mm3x3-sparse-schemes">sarang-kernel/mm3x3-sparse-schemes</a>, committed 16 December 2026, 04:39 UTC. Code is under the MIT licence; data, text and records are under CC BY 4.0. <a href="../cite.html">How to cite</a>.</p>
+</div>
+</footer>
+</body>
+</html>

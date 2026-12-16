@@ -1,0 +1,1876 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Index of programs | Sparse rank-23 schemes</title>
+<meta name="description" content="Record of a computational search for sparse rank-23 schemes for 3x3 matrix multiplication: results, certificates, data and failures.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&family=Schibsted+Grotesk:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="../../assets/site.css">
+<script defer src="../../assets/site.js"></script>
+</head>
+<body data-root="../../">
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+<div class="top-inner">
+<a class="brand" href="../../index.html">Sparse rank-23 schemes<span class="brand-sub"> for 3×3 matrix multiplication</span></a>
+<nav class="nav" aria-label="Site"><a href="../../index.html">Overview</a><a href="../../results.html">Results</a><a href="../../paper.html">Paper</a><a href="../../report/index.html">Report</a><a href="../../phases.html">Phases</a><a href="../../schemes.html">Schemes</a><a href="../../ledger.html">Ledger</a><a href="../../docs/index.html" aria-current="page">Documents</a><a href="../../files/index.html">Files</a><a href="../../figures.html">Figures</a><a href="../../references.html">References</a><a href="../../downloads.html">Downloads</a><a href="../../search.html">Search</a></nav>
+</div>
+</header>
+<div class="frame no-side">
+
+<main id="main" class="main">
+<p class="crumbs"><a href="../index.html">Documents</a> / <a href="../../files/artifacts/index.html">artifacts</a> / CODE_INDEX.md</p><p class="meta">139.5 KB. <a href="https://github.com/sarang-kernel/mm3x3-sparse-schemes/blob/678567e161aca89afc6cfd34ccd9b21a44031e35/artifacts/CODE_INDEX.md">View on GitHub</a>, <a href="https://raw.githubusercontent.com/sarang-kernel/mm3x3-sparse-schemes/678567e161aca89afc6cfd34ccd9b21a44031e35/artifacts/CODE_INDEX.md">raw Markdown</a>.</p><article class="doc"><h1 id="index-of-programs">Index of programs</h1>
+<p>Every program in the archive carries a documentation header with its purpose, method, inputs, outputs, usage, dependencies, the experiment it produced and its known limitations. The table below gives the first sentence of each purpose and the experiment. Files that occur more than once in the archive (a program copied into a run directory) are documented at the first path and listed as identical copies there; the copies carry the same header.</p>
+<h2 id="code-72-programs">code (72 programs)</h2>
+<table>
+<thead>
+<tr>
+<th>File</th>
+<th>Purpose</th>
+<th>Produced</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>code/bench_sat.py</td>
+<td>This program benchmarks SAT solver backends and their parallelism for the specific case of m=4 rebuild instances derived from scheme C01, which were found UNSAT at a support budget of 143.</td>
+<td>This file produces a solver and parallelism benchmark over the m=4 rebuild instances for scheme C01 at the 143 support budget, used to compare SAT backend performance within the research campaign; it</td>
+</tr>
+<tr>
+<td>code/census.py</td>
+<td>This program performs a mod-3 census of the Heule-Kauers-Seidl collection of rank-23 bilinear schemes for 3x3 matrix multiplication.</td>
+<td>Produces the mod-3 census data (census.jsonl) used to classify the cores of the published Heule-Kauers-Seidl rank-23 schemes for comparison against the project's own rank-23 and rank-22 search results</td>
+</tr>
+<tr>
+<td>code/chain.py</td>
+<td>This script runs a fixed sequence of flip graph search jobs, one after another, by invoking symdescent.py with a list of preset starting schemes and parameters.</td>
+<td>This file is one of three identical copies (code/chain.py, hpc/common/chain.py, data/cyclic_chain.py) used to reproduce the chained overnight search campaign described in the project as a sequence of</td>
+</tr>
+<tr>
+<td>code/classify_cores.py</td>
+<td>This program classifies mod-3 rank-23 matrix multiplication schemes by their core structure, that is, by which product term in the bilinear scheme is used to compute which needed output cell of the 3x3 matrix product.</td>
+<td>Used in the part of the study that enumerates and deduplicates mod-3 rank-23 scheme candidates (the search over rank 23 schemes with support target around or below 137) to check how many distinct core</td>
+</tr>
+<tr>
+<td>code/cyc3sat.py</td>
+<td>This program performs an exact SAT search, working modulo 3, for rank 23 bilinear schemes for 3x3 matrix multiplication that are invariant under the cyclic symmetry that cycles the three factor matrices (u,v,w) -&gt; (v,w,u).</td>
+<td>Part of the mod-3 global exact SAT search track for cyclic-symmetric rank-23 schemes, used alongside the other mod-p and Hensel lifting stages of the project in the search for rank 22 or support-138-o</td>
+</tr>
+<tr>
+<td>code/flipgf3.c</td>
+<td>This C program searches, over GF(3), for sparse bilinear (rank-one) decompositions of the 3x3 matrix multiplication tensor.</td>
+<td>One of the flip-graph GF(3) search engines (track G / Kauers-Moosbauer style flips with mod-3 search) used across phase5 and hpc parts of the campaign to search for rank 22 or rank 23 support &lt;=137 sc</td>
+</tr>
+<tr>
+<td>code/flipgfp.c</td>
+<td>This C program performs a flip-graph random search for low-rank bilinear schemes of 3x3 matrix multiplication, working over GF(p) for a chosen prime p.</td>
+<td>This is a search tool, not a fixed experiment; it is used in the flip-graph / mod-p search phases of the project (tracks involving GF(2), GF(3), GF(5), GF(7) search followed by lifting to Q or Z[1/2])</td>
+</tr>
+<tr>
+<td>code/gf3lns.py</td>
+<td>This program is a mod-3 neighbourhood (large neighbourhood search, LNS) repair step for the rank 23 bilinear scheme search.</td>
+<td>Supports the search for a sparser rank 23 bilinear scheme described in the project report (target rank 23 with support less than or equal to 137, against the inherited best of 138 and the published Sm</td>
+</tr>
+<tr>
+<td>code/gf3lns_sb.py</td>
+<td>This program is an exact mod-3 neighbourhood solver used to search for sparser rank-23 bilinear schemes for 3x3 matrix multiplication.</td>
+<td>Part of the mod-p (here mod-3) search stage of the flip graph and SAT based campaign to find a sparser bilinear scheme than the inherited 138 support scheme R, aiming at rank 22 or rank 23 with suppor</td>
+</tr>
+<tr>
+<td>code/gf3lns_span.py</td>
+<td>This program is an exact mod-3 large-neighbourhood solver for the 3x3x3 matrix multiplication bilinear scheme search.</td>
+<td>Used to attempt support reduction via local m-product rebuilds (m-product rebuild / neighbourhood moves) on candidate schemes, feeding into the overall search for a rank 22 scheme or a rank 23 scheme</td>
+</tr>
+<tr>
+<td>code/gfpbbsym.py</td>
+<td>This program searches for a lower support variant of a 3x3x3 matrix multiplication bilinear scheme by re-solving a mirror-symmetric neighbourhood of the scheme modulo a prime p.</td>
+<td>Part of the mod-p plus Hensel/rational lifting symmetry search track described in the project report, aimed at finding a sparser scheme than the inherited 138-support scheme or the published Smirnov 1</td>
+</tr>
+<tr>
+<td>code/gfplns_sb.py</td>
+<td>This program searches for a sparser exact mod-p bilinear scheme for 3x3 matrix multiplication by re-solving a small neighbourhood of m freed products while the rest of a 23-term scheme stays fixed.</td>
+<td>Part of the mod-p neighbourhood search / re-completion track (m-product rebuild) used to try to improve on the inherited 138-coefficient scheme R or match/beat Smirnov's 139, targeting the stated goal</td>
+</tr>
+<tr>
+<td>code/inherited/assemble.py</td>
+<td>This program builds one candidate rank 23 scheme for 3x3 matrix multiplication by mixing and matching slot contents taken from several parent schemes that all share a planted Smirnov core.</td>
+<td>Part of the rank 23 scheme search effort referenced in the project as recombination or m-product rebuild style re-completion of parts drawn from multiple parent schemes sharing the Smirnov core (the 1</td>
+</tr>
+<tr>
+<td>code/inherited/crosscheck2.py</td>
+<td>This script sanity checks a candidate bilinear scheme for 3x3 matrix multiplication stored as a solution.json file.</td>
+<td>Used to cross check the correctness of the submitted or inherited scheme referred to in project notes as scheme R (the inherited rank 23 support 138 scheme) or any other candidate placed at mm3x3-subm</td>
+</tr>
+<tr>
+<td>code/inherited/crosscheck_mm.py</td>
+<td>This script independently verifies that a claimed 3x3 matrix multiplication bilinear scheme (the U, V, W coefficient matrices for a rank n algorithm, where n is expected to be 22 or 23 for this study) actually computes 3x3 matrix multiplication correctly.</td>
+<td>This is a verification utility, not an experiment generator. It is used to confirm the correctness of whatever rank n scheme has been placed in mm3x3-submission, for example the inherited rank 22 sche</td>
+</tr>
+<tr>
+<td>code/inherited/findsym.py</td>
+<td>This script searches for symmetries of a GF(2) bilinear scheme for matrix multiplication, in the same spirit as equiv.c mentioned in the comment.</td>
+<td>This script is a diagnostic or exploratory tool used to check symmetry structure of a candidate scheme such as the inherited rank 23 scheme or a Smirnov-class scheme, referenced in the project as part</td>
+</tr>
+<tr>
+<td>code/inherited/flip3.c</td>
+<td>This C program performs a symmetry aware flip-graph local search for sparse rank-23 bilinear schemes of 3x3 matrix multiplication over GF(2).</td>
+<td>Part of the rank 23 flip-graph search track (track T / flip graph methods in the Kauers-Moosbauer style) used to try to beat the inherited 138 nonzero coefficient scheme and the published Smirnov 139</td>
+</tr>
+<tr>
+<td>code/inherited/gf3lift.py</td>
+<td>This program takes a 3x3 matrix multiplication bilinear scheme that was found by searching over GF(3) (integers mod 3) and attempts to lift it to an exact scheme over the rational numbers, keeping the same nonzero coefficient pattern (support).</td>
+<td>This script performs the Hensel/rational lifting stage described in the project vocabulary (mod-p search then Hensel/rational lifting to Q or Z[1/2]) used to turn GF(3) search hits into exact candidat</td>
+</tr>
+<tr>
+<td>code/inherited/gf3lns.py</td>
+<td>This program is a mod-3 neighbourhood (large neighbourhood search, LNS) repair step for the rank 23 bilinear scheme search.</td>
+<td>Supports the search for a sparser rank 23 bilinear scheme described in the project report (target rank 23 with support less than or equal to 137, against the inherited best of 138 and the published Sm</td>
+</tr>
+<tr>
+<td>code/inherited/gf3target.py</td>
+<td>This program is an exhaustive exact search, over GF(3), that tests whether the 3x3x3 matrix multiplication scheme of rank 23 (file ours138_mod3.txt, support 138, called 'ours138') can be re-expressed with a lower total support by freeing a subset of its 23 product terms and rebuilding them from scratch.</td>
+<td>Part of the mod-3 search track described in the project as searching for a sparser rank-23 bilinear scheme than the inherited 138-support scheme (variant referred to as ours138 / scheme R), targeting</td>
+</tr>
+<tr>
+<td>code/inherited/gfplift.py</td>
+<td>This program lifts a 3x3 matrix multiplication scheme found by a search over GF(p) (p set by the PRIME environment variable, default 3) into an exact scheme over the rationals, keeping the same nonzero support pattern.</td>
+<td>Used in the lift/verification stage of the overall campaign: taking a mod-p (F3 by default, or F2/F5/F7 via PRIME) candidate scheme produced by the flip graph or SAT/CP-SAT search tracks and promoting</td>
+</tr>
+<tr>
+<td>code/inherited/gfplns.py</td>
+<td>This program searches for a sparser rank 23 bilinear scheme for 3x3 matrix multiplication over the finite field GF(p), by fixing most of the 23 product terms of a known scheme and re-solving a small neighbourhood of m freed terms with a SAT solver under a support budget.</td>
+<td>Part of the mod-p flip/neighbourhood search stage of the campaign (Lane A/B mod-p search before lifting), used to try to shrink support below the inherited exact 138 scheme (variant R, A, or B) or bea</td>
+</tr>
+<tr>
+<td>code/inherited/homotopy.py</td>
+<td>This program tries to reduce the nonzero coefficient count (support) of a given bilinear scheme for 3x3 matrix multiplication, without changing its rank.</td>
+<td>A local support-reduction pass over an existing scheme, for example attempting to push the inherited rank 23 support 138 scheme ('R' variant) toward the target support of 137 or lower, or similarly sp</td>
+</tr>
+<tr>
+<td>code/inherited/laneB_audit.py</td>
+<td>This program audits a batch of candidate rank 23 bilinear schemes for 3x3 matrix multiplication to check whether they are literally the inherited 138 support scheme or sign/permutation equivalent variants of it, under the group of basis changes and sign flips.</td>
+<td>Part of the Lane B audit track described in the project report: it is used to deduplicate and classify batches of candidate schemes produced by the flip graph or SAT or other search methods against th</td>
+</tr>
+<tr>
+<td>code/inherited/laneB_b1_sweep.py</td>
+<td>This script performs a single-sided GL3(F3) gauge sweep over a given bilinear scheme for 3x3 matrix multiplication (a Brent equation solution U, V, W).</td>
+<td>Supports track B1(a) of Lane B, the single-sided gauge sweep step used to look for sparser gauge-equivalent representatives of a candidate scheme (for example scheme R or other rank 23 or rank 22 cand</td>
+</tr>
+<tr>
+<td>code/inherited/laneB_b2_shapes.py</td>
+<td>This script inspects one or more candidate bilinear schemes for 3x3 matrix multiplication (U, V, W factor triples) and prints diagnostic statistics about their structure.</td>
+<td>This is an inspection and diagnostic utility used during Lane B, phase/track B2 shape analysis of candidate schemes (for example the inherited rank 23 support 138 scheme R, or other candidate files su</td>
+</tr>
+<tr>
+<td>code/inherited/laneB_cores.py</td>
+<td>This script enumerates perfect pairing cores for the 3x3 matrix multiplication tensor that are compatible with a mirror symmetry, up to the symmetry group of the index triples that commutes with that mirror.</td>
+<td>Part of the Lane B core enumeration work referenced in the project as laneB_cores, used to classify mirror compatible core structures (structure A pattern {2,2,1^8}) against the Smirnov 139 scheme cor</td>
+</tr>
+<tr>
+<td>code/inherited/laneB_cores2.py</td>
+<td>This script enumerates &quot;structure A&quot; cores used to seed a search for sparse bilinear schemes for 3x3 matrix multiplication (the alejandrozu/matrix-multiplication-tensor-3x3 hill).</td>
+<td>Produces the enumeration and core files for &quot;structure A&quot; referenced in the project as part of the Lane B track of cores (file name laneB_cores2.py), used to seed searches toward the rank 22/23 sparse</td>
+</tr>
+<tr>
+<td>code/inherited/laneB_cores_S.py</td>
+<td>This script generates random sparse &quot;core&quot; templates for a 3x3x3 matrix multiplication tensor decomposition search, specifically for Structure S, a non-perfect pairing pattern used to seed or restrict the Brent equation solver.</td>
+<td></td>
+</tr>
+<tr>
+<td>code/inherited/laneB_cyclic.py</td>
+<td>This program enumerates core seed patterns for a bilinear scheme search that is restricted to respect a cyclic Z3 symmetry.</td>
+<td>Generates the Lane B cyclic-symmetry core seed set (cyc_map.txt and cores/C_*.txt files) used to constrain the flip graph or SAT or CP-SAT search for sparser bilinear schemes of 3x3 matrix multiplicat</td>
+</tr>
+<tr>
+<td>code/inherited/laneB_gf3bb.py</td>
+<td>This script runs a backbone guided exact search over GF(3) to try to shrink the number of nonzero coefficients (support) of a known rank 23 bilinear scheme for 3x3 matrix multiplication.</td>
+<td>Part of the Lane B track of the support reduction campaign, aimed at the rank 23 support 137 target mentioned in the project history (current best known exact support is 138, scheme R, versus Smirnov'</td>
+</tr>
+<tr>
+<td>code/inherited/laneB_gf3bbsym.py</td>
+<td>This program is a SAT-based exact search that tries to re-derive a subset of rank-23 bilinear products of a stored 3x3 matrix multiplication scheme over GF(3), while imposing the known mirror (slot) symmetry on the freed products and capping total nonzero support.</td>
+<td>Part of the Lane B mod-3 (GF3) SAT search for sparser bilinear schemes than the inherited 138-support scheme, exploring whether freed product subsets under mirror symmetry and a tightened budget admit</td>
+</tr>
+<tr>
+<td>code/inherited/laneB_gfplns.py</td>
+<td>This program searches for a sparser rank 23 bilinear scheme for 3x3 matrix multiplication over the finite field GF(p), by fixing most of the 23 product terms of a known scheme and re-solving a small neighbourhood of m freed terms with a SAT solver under a support budget.</td>
+<td>Part of the mod-p flip/neighbourhood search stage of the campaign (Lane A/B mod-p search before lifting), used to try to shrink support below the inherited exact 138 scheme (variant R, A, or B) or bea</td>
+</tr>
+<tr>
+<td>code/inherited/laneB_mirror.py</td>
+<td>This script checks the mirror symmetry of the Smirnov rank 23 scheme for 3x3x3 matrix multiplication.</td>
+<td>Supports verification of the mirror symmetry property of the Smirnov rank 23 scheme (the published Smirnov 139-support scheme referenced in the project as the 139 class) by confirming that its planted</td>
+</tr>
+<tr>
+<td>code/inherited/laneB_symgroup.py</td>
+<td>This script builds the symmetry group of the &lt;3,3,3&gt; matrix multiplication tensor, expressed as triples of index permutations acting on the 0..8 cell labels of each of the three input/output slots.</td>
+<td>Supports the Lane B symmetry analysis referenced by the file name laneB_symgroup.py, specifically the computation of the full symmetry group of the 3x3 matrix multiplication tensor, its centraliser wi</td>
+</tr>
+<tr>
+<td>code/inherited/laneB_symsat3.py</td>
+<td>This program searches, over GF(3) (mod 3 arithmetic), for a rank-23 bilinear scheme for 3x3 matrix multiplication that is mirror symmetric and contains a given planted core of fixed nonzero coefficients.</td>
+<td>Part of Lane B of the search campaign (track B, symmetric SAT search for rank 23 schemes with planted cores), aimed at the target of a sparse rank-22 or rank-23 (support &lt;= 137) scheme for 3x3 matrix</td>
+</tr>
+<tr>
+<td>code/inherited/laneB_t3.py</td>
+<td>This module is a library of shared helper routines for Lane B of the 3x3 matrix multiplication tensor search.</td>
+<td>This module does not itself reproduce a specific tabulated result; it supplies the tensor definition, scheme IO, validity checking, support counting, and gauge (sandwich) transform used across Lane B.</td>
+</tr>
+<tr>
+<td>code/inherited/laneB_verify_hits.py</td>
+<td>This script checks whether candidate mod-3 bilinear schemes for 3x3x3 matrix multiplication are actually the same scheme as a known reference scheme (the inherited 138 nonzero coefficient scheme, called R in the project), rather than a genuinely new or different scheme.</td>
+<td>Supports the Lane B verification step of the search campaign: confirming whether mod-3 hits produced by the flip graph or SAT based search are genuinely distinct from the inherited 138 nonzero coeffic</td>
+</tr>
+<tr>
+<td>code/inherited/laneB_walk6.c</td>
+<td>This program performs a support-capped local search (simulated annealing / greedy walk) over GF(p) for rank 23 bilinear schemes for 3x3 matrix multiplication, generalising walk5 by allowing an arbitrary orbit map instead of a fixed symmetry group.</td>
+<td>Part of the Lane B flip-graph/local-search track (walk5/walk6 family) searching for rank 23 schemes with support below the Laderman baseline of 153, aiming toward the campaign target of rank 23 with s</td>
+</tr>
+<tr>
+<td>code/inherited/laneB_walk6s.c</td>
+<td>This program performs a support capped local search over GF(p) to find a rank 23 (NT=23 terms) bilinear scheme for 3x3 matrix multiplication, generalising walk5 by allowing an arbitrary orbit map instead of a fixed symmetry group.</td>
+<td>Used in Lane B walk based local search runs aimed at finding rank 23 schemes with support at or below 137, or rank 22 schemes, improving on the inherited exact support 138 scheme (variant R) and the p</td>
+</tr>
+<tr>
+<td>code/inherited/laneB_what139.py</td>
+<td>This script compares two rank 23, support 139 bilinear schemes for 3x3 matrix multiplication (seeds 300026 and 300030, files tagged nz139) against the inherited rank 23 support 138 baseline scheme called ours138_mod3.</td>
+<td>Produces the slot level comparison between the 138 variant scheme referred to in the project as scheme R (ours138_mod3.txt) and the two Smirnov style 139 class seed schemes (seed300026 and seed300030,</td>
+</tr>
+<tr>
+<td>code/inherited/lift_real.py</td>
+<td>This program takes a mod 3 nonzero/zero pattern for a rank 23 bilinear scheme for 3x3 matrix multiplication and attempts to lift it to an exact rational scheme that keeps the same support (same set of nonzero coefficient positions).</td>
+<td></td>
+</tr>
+<tr>
+<td>code/inherited/lns.py</td>
+<td>This program performs a SAT-based large-neighbourhood search (LNS) to reduce the support (number of nonzero coefficients) of a rank-23 bilinear scheme for 3x3 matrix multiplication over GF(2), while keeping the rank fixed at 23.</td>
+<td>Part of the rank-23 sparsification effort (support reduction below the inherited 138 and published Smirnov 139 results, target support &lt;=137 for rank 23). Identical copies of this file appear across c</td>
+</tr>
+<tr>
+<td>code/inherited/moduli.py</td>
+<td>This script studies the local geometry of the solution variety of the Brent equations at a given matrix multiplication scheme.</td>
+<td>Supports the moduli and local-rigidity analysis referenced in the report (the Prop 7.1 style discussion of tangent space, orbit, and excess dimensions for the inherited schemes). It is used to check w</td>
+</tr>
+<tr>
+<td>code/inherited/patsolve.py</td>
+<td>This program checks, for a fixed sparsity pattern (support mask) of a rank 23 bilinear scheme for 3x3 matrix multiplication, whether real solutions to the Brent equations exist that fill exactly that pattern.</td>
+<td>This script is a verification and search tool used during the rank 23 / support reduction effort described in the project (tracks referenced as P, G, R, A, B, T and the 138 and 139 support class work)</td>
+</tr>
+<tr>
+<td>code/inherited/symmap.py</td>
+<td>This module builds and checks symmetry maps acting on terms of a bilinear scheme for 3x3 matrix multiplication over GF(2).</td>
+<td>This script analyzes the symmetry structure of the inherited 139 term scheme stored in ours139.txt (one of the 139 class schemes referenced in the study, in the Smirnov/Lane A family). It does not rep</td>
+</tr>
+<tr>
+<td>code/inherited/symsat.py</td>
+<td>This program searches for a rank-23-or-less bilinear scheme for 3x3 matrix multiplication over GF(2) that is invariant under a fixed support-preserving involution M (an order-2 symmetry of the 27 input and output bits).</td>
+<td>Part of the symmetry-restricted SAT search track used to try to improve on or match the inherited 138-coefficient-support scheme and the Smirnov 139 baseline for rank 23 (and to probe rank 22). The Sm</td>
+</tr>
+<tr>
+<td>code/inherited/walk3.c</td>
+<td>This program searches for a sparse rank-23 (NT=23) bilinear scheme for 3x3 matrix multiplication by local search over GF(3), starting from a planted partial core of fixed entries and trying to extend it to a full solution of the 729 Brent identities while keeping the number of nonzero coefficients under a hard cap.</td>
+<td>Part of the search for sparse rank-22 or rank-23 bilinear schemes for 3x3 matrix multiplication, specifically the support-capped local search method attributed to a friend's report (likely correspondi</td>
+</tr>
+<tr>
+<td>code/inherited/walk4.c</td>
+<td>This C program searches, over GF(p), for a rank 23 (or similar) bilinear scheme for 3x3 matrix multiplication whose number of nonzero coefficients in U, V, W is at most a given cap.</td>
+<td>Used in the sparsification/support-reduction phases of the campaign (tracks labeled S and R in the project vocabulary) to attempt to push a rank 23 scheme below the inherited 138 nonzero support, or t</td>
+</tr>
+<tr>
+<td>code/inherited/walk5.c</td>
+<td>This program searches for a sparse rank 23 bilinear scheme for 3x3 matrix multiplication over GF(3).</td>
+<td>Reproduces the local search method described as &quot;the friend's report&quot; for the support-capped rank 23 search with a planted core, part of the mod-p flip-graph style search campaign referenced in the pr</td>
+</tr>
+<tr>
+<td>code/inherited/zerokeep.py</td>
+<td>This script checks, for a given candidate bilinear scheme (U, V, W matrices for 3x3 matrix multiplication), whether the zero coefficients already present can be preserved or extended by moving along the tangent space of the Brent equation variety at that point.</td>
+<td>This is a diagnostic and analysis utility used during the search for sparser bilinear schemes (rank 22 or rank 23 with support less than or equal to 137 for 3x3 matrix multiplication). It does not rep</td>
+</tr>
+<tr>
+<td>code/lns.py</td>
+<td>This program performs a SAT-based large-neighbourhood search (LNS) to reduce the support (number of nonzero coefficients) of a rank-23 bilinear scheme for 3x3 matrix multiplication over GF(2), while keeping the rank fixed at 23.</td>
+<td>Part of the rank-23 sparsification effort (support reduction below the inherited 138 and published Smirnov 139 results, target support &lt;=137 for rank 23). Identical copies of this file appear across c</td>
+</tr>
+<tr>
+<td>code/lnsdescent.py</td>
+<td>This program performs an exact support descent on a rank-3 bilinear scheme for 3x3 matrix multiplication by repeatedly rebuilding a small random subset of products.</td>
+<td>Used for the large neighbourhood search (LNS) descent / m-product rebuild step of the flip graph and exact rebuild methodology described in the project (tracks involving re-completion of m freed produ</td>
+</tr>
+<tr>
+<td>code/m4p5sbworker.py</td>
+<td>This script performs one mod-p rebuild attempt on the existing rank 23, support 138 bilinear scheme named ours138.</td>
+<td>This script is a worker for mod-p rebuild attempts on the inherited exact support 138 rank 23 scheme referred to as scheme R (ours138) in the project ledger, part of the effort to reduce support below</td>
+</tr>
+<tr>
+<td>code/m4worker.py</td>
+<td>This script performs one exact mod-3 rebuild attempt for the rank 23 matrix multiplication scheme.</td>
+<td>Part of the m-product rebuild method (m4worker, i.e. freeing m products of the 138-support scheme R and attempting a cheaper re-completion) used in the search for a rank 23 scheme with support at or b</td>
+</tr>
+<tr>
+<td>code/m5worker.py</td>
+<td>This program tries to reduce the number of nonzero coefficients used by a given subset of terms (products) in a 3x3 matrix multiplication bilinear scheme, while keeping the scheme valid mod 3.</td>
+<td>Used as the per-candidate worker in the rank 23 sparsification sweep (support reduction below the inherited 138 baseline, aiming at the 137 target or better), operating on a stored scheme file such as</td>
+</tr>
+<tr>
+<td>code/mapelites.py</td>
+<td>This program runs a MAP-Elites search over rank-23 mod-3 bilinear schemes for 3x3 matrix multiplication, trying to find a valid scheme with low support (few nonzero coefficients in U, V, W), ideally support 137 or less.</td>
+<td>Part of the MAP-Elites idea-5 track described in PREREG.md, intended to search for rank-23 mod-3 schemes with support at or below the target of 137 (improving on the inherited exact support-138 scheme</td>
+</tr>
+<tr>
+<td>code/mworker.py</td>
+<td>This script performs one exact mod-3 rebuild attempt of a rank-23 (or similar) bilinear scheme for 3x3 matrix multiplication.</td>
+<td></td>
+</tr>
+<tr>
+<td>code/price.c</td>
+<td>This program is a column pricing routine used in a column generation search for sparse bilinear schemes for 3x3 matrix multiplication.</td>
+<td>This is a low level pricing kernel used repeatedly inside a column generation or cutting plane search for sparse rank-22 or rank-23 bilinear schemes (tracks referenced in the project as P, G, R, A, B,</td>
+</tr>
+<tr>
+<td>code/recomb_mip.py</td>
+<td>This program formulates recombination of a pool of candidate ternary product terms as an exact 0/1 integer program.</td>
+<td>Used as a recombination step in the broader flip graph and MIP based search for sparse bilinear schemes for 3x3 matrix multiplication (Laderman baseline support 153, best known inherited exact scheme</td>
+</tr>
+<tr>
+<td>code/span_worker.py</td>
+<td>This program tests whether a chosen subset of products in a rank 23 bilinear scheme for 3x3 matrix multiplication can be replaced (re-derived from scratch) by a cheaper set of products with fewer nonzero coefficients, while keeping the untouched products fixed.</td>
+<td>Part of the flip graph / m-product rebuild search over rank 23 schemes referenced in the project report (re-completion of m freed products, neighbourhoods). It is one of the worker scripts used to try</td>
+</tr>
+<tr>
+<td>code/sweep.py</td>
+<td>This program performs a resumable exhaustive sweep over m=4 candidate index sets for a given scheme, checking whether each set can be reduced to a lower support budget (SUPPORT-1).</td>
+<td>Part of the m=4 exhaustive sweep step referenced in PREREG.md for the matrix multiplication tensor search campaign (hill alejandrozu/matrix-multiplication-tensor-3x3). Used to test whether a scheme su</td>
+</tr>
+<tr>
+<td>code/sweep45.py</td>
+<td>This program runs a resumable sweep that tries to rebuild Smirnov's published rank 139 scheme for 3x3 matrix multiplication at a smaller nonzero-coefficient budget (138).</td>
+<td>Reproduces the Smirnov-139-at-138 m-product rebuild sweep referenced in PREREG.md, part of the support reduction search for 3x3 matrix multiplication (Laderman baseline support 153, Smirnov rank 139 s</td>
+</tr>
+<tr>
+<td>code/sweep5.py</td>
+<td>This program is a resumable parallel sweep that tries to push the inherited rank 138 scheme (&quot;ours138_mod3.txt&quot;) for 3x3 matrix multiplication down to a sparser support budget of 137 nonzero coefficients.</td>
+<td>Part of the m=5 rebuild sweep described in PREREG.md that tests whether the inherited 138-support scheme (scheme variant R per the project ledger) can be reduced to support 137 by freeing and rebuildi</td>
+</tr>
+<tr>
+<td>code/sweep_m4.py</td>
+<td>This script is a detached driver that runs a pre-registered sweep over sets of 4 products (&quot;m4&quot; sets) as part of the search for a sparser bilinear scheme for 3x3 matrix multiplication (see PREREG_m4_sweep.md).</td>
+<td>Part of the pre-registered 4-product sweep (PREREG_m4_sweep.md) searching for a rank 23 scheme with support less than or equal to 137 (or better), in the campaign tracking the inherited exact support-</td>
+</tr>
+<tr>
+<td>code/sweep_nbhd.py</td>
+<td>This script runs a resumable sweep that tries to rebuild Smirnov's 139-term mod 3 scheme for 3x3 matrix multiplication at a reduced coefficient budget of 138 nonzero terms (support 138).</td>
+<td>This script is part of the m=4 then m=5 neighbourhood rebuild sweep attempting to reduce Smirnov's 139 term mod 3 scheme to support 138 (SUP=138), as referenced by PREREG.md. It is one of the search t</td>
+</tr>
+<tr>
+<td>code/sweep_nbhd_l2.py</td>
+<td>This script runs a resumable sweep that tries to rebuild Smirnov's 139-term mod 3 scheme for 3x3 matrix multiplication at a target support (nonzero coefficient count) of 138.</td>
+<td>Part of the m=4 then m=5 rebuild sweep described in PREREG.md, targeting a reduction below the inherited 138 support scheme (file ours138_mod3.txt) derived from Smirnov's 139 term mod 3 scheme, in the</td>
+</tr>
+<tr>
+<td>code/sweep_p5.py</td>
+<td>This script is the detached driver for a pre-registered mod-5 search sweep over four-product subsets, referred to as the m4 p5 sweep (see PREREG_m4_p5.md in the same folder).</td>
+<td>Produces the raw data for the pre-registered mod-5 four-product sweep described in PREREG_m4_p5.md, part of the search for a rank-23 scheme with support at or below 137 (improving on the inherited exa</td>
+</tr>
+<tr>
+<td>code/symdescent.py</td>
+<td>This program performs an exact descent search over the symmetric subspace of cyclic schemes for 3x3 matrix multiplication.</td>
+<td>This script implements the symmetric-subspace exact descent procedure referenced in the project as part of the flip-graph / mod-p search and Hensel-lifting pipeline for finding sparser bilinear scheme</td>
+</tr>
+<tr>
+<td>code/verify_candidate.py</td>
+<td>This script is an independent verifier for a candidate mod-3 bilinear scheme for 3x3 matrix multiplication, used as a stop rule before a candidate found by search code is accepted.</td>
+<td>This is the stop-rule-2 verification step applied to any mod-3 candidate scheme produced by the project search pipeline (tracks P, G, R, A, B, T) before it can be reported as a new result. It is used</td>
+</tr>
+<tr>
+<td>code/walk6.c</td>
+<td>This program is a local search solver that tries to find a rank NT=23 bilinear (mod p) scheme for 3x3 matrix multiplication, satisfying the Brent equations while keeping the number of nonzero coefficients in the U,V,W tensors under a fixed cap.</td>
+<td>This is a search tool used in the project's hunt for a rank 23, low support (target support less than or equal to 137, versus Laderman baseline 153 and published Smirnov 139) bilinear scheme for 3x3 m</td>
+</tr>
+<tr>
+<td>code/walk7.c</td>
+<td>This program is a local search solver that looks for a sparse bilinear scheme (rank 23, NT=23 triples) for 3x3 matrix multiplication over GF(p), using the Brent-equation residual as the objective.</td>
+<td>Part of the mirror-symmetric branch of the flip/local-search track (track R) searching for sparse rank-23 (NT=23) schemes under a support cap, following on from walk4.c and walk5.c; used to explore mi</td>
+</tr>
+</tbody>
+</table>
+<h2 id="data-3-programs">data (3 programs)</h2>
+<table>
+<thead>
+<tr>
+<th>File</th>
+<th>Purpose</th>
+<th>Produced</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>data/cyclic_chain.py</td>
+<td>This script runs a fixed sequence of flip graph search jobs, one after another, by invoking symdescent.py with a list of preset starting schemes and parameters.</td>
+<td>This file is one of three identical copies (code/chain.py, hpc/common/chain.py, data/cyclic_chain.py) used to reproduce the chained overnight search campaign described in the project as a sequence of</td>
+</tr>
+<tr>
+<td>data/cyclic_cyc3sat.py</td>
+<td>This program performs an exact SAT search, working modulo 3, for rank 23 bilinear schemes for 3x3 matrix multiplication that are invariant under the cyclic symmetry that cycles the three factor matrices (u,v,w) -&gt; (v,w,u).</td>
+<td>Part of the mod-3 global exact SAT search track for cyclic-symmetric rank-23 schemes, used alongside the other mod-p and Hensel lifting stages of the project in the search for rank 22 or support-138-o</td>
+</tr>
+<tr>
+<td>data/cyclic_symdescent.py</td>
+<td>This program performs an exact descent search over the symmetric subspace of cyclic schemes for 3x3 matrix multiplication.</td>
+<td>This script implements the symmetric-subspace exact descent procedure referenced in the project as part of the flip-graph / mod-p search and Hensel-lifting pipeline for finding sparser bilinear scheme</td>
+</tr>
+</tbody>
+</table>
+<h2 id="hpc-55-programs">hpc (55 programs)</h2>
+<table>
+<thead>
+<tr>
+<th>File</th>
+<th>Purpose</th>
+<th>Produced</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>hpc/build_hpc.py</td>
+<td>This script assembles the hpc subfolder of the campaign archive.</td>
+<td>Produces the hpc/ delivery folder of the campaign archive described in README_HPC.md, covering job families J1 (symmetric rank-22 instances, slice S4 and track A), J2 (dyadic flip-graph BFS closure be</td>
+</tr>
+<tr>
+<td>hpc/common/cc_ccdriver.py</td>
+<td>This script is a parallel job driver for the cube-and-conquer style search used in the 3x3 matrix multiplication tensor decomposition study.</td>
+<td>This driver is the parallel execution use for the cube-and-conquer (cc_sym) phase of the search described in phase6, used to run batches of cube subproblems referenced in the cube-and-conquer tracks o</td>
+</tr>
+<tr>
+<td>hpc/common/cc_ccube.py</td>
+<td>This script solves one cube of a split search space for a single coefficient slot of a bilinear scheme, used inside the cube-and-conquer SAT search for sparse 3x3 matrix multiplication schemes.</td>
+<td>Used as the per-cube worker in the cube-and-conquer SAT search track (track T, phases referencing cube-and-conquer in the project vocabulary) that explores the search space for sparser bilinear scheme</td>
+</tr>
+<tr>
+<td>hpc/common/ccdriver2.py</td>
+<td>This program is a round robin variant of ccdriver.py for the cube and conquer SAT search over matrix multiplication cases.</td>
+<td>This is infrastructure code for the cube and conquer SAT search phase of the project (track P, flip graph / SAT exploration of the 3x3 matrix multiplication tensor hill). It does not by itself reprodu</td>
+</tr>
+<tr>
+<td>hpc/common/ccworker.py</td>
+<td>This program is a worker process for cube-and-conquer SAT search over sparse bilinear schemes for 3x3 matrix multiplication.</td>
+<td>Part of the cube-and-conquer (track P and the hpc/common shared copy) search infrastructure used to explore neighbourhoods of the best known 138-support rank 23 scheme and symmetry restricted mod-5 se</td>
+</tr>
+<tr>
+<td>hpc/common/chain.py</td>
+<td>This script runs a fixed sequence of flip graph search jobs, one after another, by invoking symdescent.py with a list of preset starting schemes and parameters.</td>
+<td>This file is one of three identical copies (code/chain.py, hpc/common/chain.py, data/cyclic_chain.py) used to reproduce the chained overnight search campaign described in the project as a sequence of</td>
+</tr>
+<tr>
+<td>hpc/common/classify139b.py</td>
+<td>This script checks whether a set of rank 139 bilinear schemes for 3x3 matrix multiplication are equivalent to each other under the known symmetry group (GL3 basis changes on each of the three factor slots, plus the slot permutation roles).</td>
+<td></td>
+</tr>
+<tr>
+<td>hpc/common/cyc3sat.py</td>
+<td>This program performs an exact SAT search, working modulo 3, for rank 23 bilinear schemes for 3x3 matrix multiplication that are invariant under the cyclic symmetry that cycles the three factor matrices (u,v,w) -&gt; (v,w,u).</td>
+<td>Part of the mod-3 global exact SAT search track for cyclic-symmetric rank-23 schemes, used alongside the other mod-p and Hensel lifting stages of the project in the search for rank 22 or support-138-o</td>
+</tr>
+<tr>
+<td>hpc/common/drat-trim_patched.c</td>
+<td>This file is a patched copy of the drat-trim DRAT/LRAT proof checker and trimmer by Marijn Heule and Nathan Wetzler.</td>
+<td>Used to independently certify UNSAT results from the SAT search tracks (track P and related) that rule out ranks or support levels below the best known scheme, for example confirming no rank 22 scheme</td>
+</tr>
+<tr>
+<td>hpc/common/driver.py</td>
+<td>This program is a file queue driver for the matrix multiplication scheme search.</td>
+<td>This is infrastructure code, not an experiment script itself: it is the job runner used across phases and tracks (Lane A and B, tracks P, G, R, A, B, T) to execute the many search jobs (mod-p searches</td>
+</tr>
+<tr>
+<td>hpc/common/drv_census.py</td>
+<td>This script is a worker process that drives a batch flip-graph census over a list of candidate bilinear schemes for 3x3 matrix multiplication.</td>
+<td>Part of the phase6 flip graph census step of the campaign, used to scan many candidate schemes (tracked via jobs.json) for flip graph component size, rank drop hits, and minimum support, in search of</td>
+</tr>
+<tr>
+<td>hpc/common/flipbfs.c</td>
+<td>This program explores the space of bilinear schemes reachable from a given matrix multiplication scheme by flip moves, working modulo 3.</td>
+<td>Used to characterize the flip component around known schemes in the rank 23 (and related rank) search, referenced in the project as methods 110 and 111 in the 122 method pool, part of the flip graph a</td>
+</tr>
+<tr>
+<td>hpc/common/flipbfs_dy.c</td>
+<td>This program performs an exhaustive breadth first search of the exact flip graph component reachable from a given bilinear scheme for 3x3 matrix multiplication, working over the exact ring Z[1/DEN] rather than floating point or mod p arithmetic.</td>
+<td>Used for exact component reachability checks referenced in the flip graph study of rank 23 schemes, in particular to test whether a rank 22 state or the known support 138 scheme (tag R) is reachable f</td>
+</tr>
+<tr>
+<td>hpc/common/flipbfs_exc.c</td>
+<td>This C program is a phase 6 search tool for the 3x3 matrix multiplication bilinear scheme hunt (mod 3).</td>
+<td>Part of phase 6 flip graph excursion search described in the project report (flip graph / flips / reductions, tracks involving rank 23 home states and rank 24 excursions). Used to search around the in</td>
+</tr>
+<tr>
+<td>hpc/common/flipbfs_plus.c</td>
+<td>This program performs an exhaustive breadth first search over the flip graph of bilinear schemes for 3x3 matrix multiplication mod 3, augmented with plus transitions that temporarily raise rank by one.</td>
+<td>Part of phase 6 of the project, the exhaustive flip plus BFS exploration of the rank 23 to 24 neighbourhood used to search for rank hits below 23 or support hits at or below the TARGETSUP threshold, f</td>
+</tr>
+<tr>
+<td>hpc/common/flipgf3.c</td>
+<td>This C program searches, over GF(3), for sparse bilinear (rank-one) decompositions of the 3x3 matrix multiplication tensor.</td>
+<td>One of the flip-graph GF(3) search engines (track G / Kauers-Moosbauer style flips with mod-3 search) used across phase5 and hpc parts of the campaign to search for rank 22 or rank 23 support &lt;=137 sc</td>
+</tr>
+<tr>
+<td>hpc/common/flipgfp2.c</td>
+<td>This is a phase-4 Track B flip-graph walker that searches for low-rank bilinear schemes for 3x3 matrix multiplication by random local moves over GF(p).</td>
+<td>Supports phase 4 Track B rank-reduction flip-graph search runs (tracks P,G,R,A,B,T) aiming at rank 22 or rank 23 with support &lt;=137, against the inherited 138 scheme R and published Smirnov 139 baseli</td>
+</tr>
+<tr>
+<td>hpc/common/flipx3.c</td>
+<td>This program searches for lower support bilinear schemes for 3x3 matrix multiplication over GF(3), starting from a given scheme and trying to reduce the number of terms (rank) and then the number of nonzero coefficients (support) while staying a valid mod 3 solution of the Brent equations.</td>
+<td>Belongs to phase5/S2_metaheuristics_physics, part of the 122 method pool comparing search operators (tracks labeled by MODE: SA, TA, GD, ILS, NOV, HH, PR, NMCS, BH) against the baseline flip/reduce/pl</td>
+</tr>
+<tr>
+<td>hpc/common/flipxd.c</td>
+<td>This C program performs exact flip-graph local search over schemes for 3x3 matrix multiplication, working in the ring Z[1/N] for N given by the DEN environment variable, aiming to find low-rank or sparse (low support) bilinear schemes, especially rank-23 schemes beating Laderman support 153 or approaching the rank-22 target.</td>
+<td>Part of phase 5 slice S2 metaheuristic search track for rank-23 sparse schemes, exploring the flip graph with exact rational arithmetic to find or improve on the inherited 138-support scheme R or appr</td>
+</tr>
+<tr>
+<td>hpc/common/gf3lns_span.py</td>
+<td>This program is an exact mod-3 large-neighbourhood solver for the 3x3x3 matrix multiplication bilinear scheme search.</td>
+<td>Used to attempt support reduction via local m-product rebuilds (m-product rebuild / neighbourhood moves) on candidate schemes, feeding into the overall search for a rank 22 scheme or a rank 23 scheme</td>
+</tr>
+<tr>
+<td>hpc/common/gfpbbsym.py</td>
+<td>This program searches, for a chosen prime p (p != 3), for a lower support variant of a 3x3x3 matrix multiplication bilinear scheme by solving an exact SAT encoding over a mirror symmetric neighbourhood of a given scheme.</td>
+<td>Used in the mod-p mirror symmetric SAT search branch of the campaign (phase2 and phase3 trackP, and the hpc/common copy used on compute nodes), the p != 3 generalisation of the gf3bbsym.py mod-3 symme</td>
+</tr>
+<tr>
+<td>hpc/common/gfplns_span.py</td>
+<td>This module provides an exact mod-p SAT solver that searches for a replacement set of m bilinear products in a 3x3 matrix multiplication scheme.</td>
+<td>This module implements the exact mod-p neighbourhood rebuild step used throughout the flip graph and SAT based search for sparser 3x3 matrix multiplication bilinear schemes referenced in the project (</td>
+</tr>
+<tr>
+<td>hpc/common/gl3equiv.py</td>
+<td>This module tests whether two mod-3 rank-23 bilinear schemes for 3x3 matrix multiplication are equivalent under the group GL3(F3)^3 combined with the S3 role permutations of the three matrix slots (the symmetry swapping which factor plays the role of U, V, or W).</td>
+<td>This is a verification and deduplication utility used across the rank-23 mod-3 search effort (tracks P, G, R, A, B, T and the flip graph search); it does not itself produce a tracked report table or s</td>
+</tr>
+<tr>
+<td>hpc/common/hensel.py</td>
+<td>This program takes a rank-R bilinear scheme for 3x3 matrix multiplication that is only known to satisfy the 729 Brent equations modulo a small prime p, and lifts it to an exact solution usable in the study.</td>
+<td>Used in the lifting step of the modp-search-then-lift pipeline described in the project (mod-p search over F2,F3,F5,F7 followed by Hensel/rational lifting to Q or Z[1/2]) to promote a candidate rank-2</td>
+</tr>
+<tr>
+<td>hpc/common/kinit.py</td>
+<td>This module is a shared initialization and utility library for Track A of the matrix multiplication search campaign.</td>
+<td>This file does not itself reproduce a specific table or scheme result. It is infrastructure shared by the Track A pipeline (tracks P, G, R, A, B, T; slices S1 to S5) that works toward the rank 22 or s</td>
+</tr>
+<tr>
+<td>hpc/common/linsat.py</td>
+<td>This module builds a SAT encoding that tests whether a rank r bilinear scheme for multiplying two 3x3 matrices exists over a small finite ring (F2, F3, F4, F5, F7, F9 or Z4).</td>
+<td>This module is the shared encoding library behind the SAT-based searches in the campaign, used across phase5 slice S4, phase6 sym_irreducible, and the hpc common search code. It underlies the construc</td>
+</tr>
+<tr>
+<td>hpc/common/linworker.py</td>
+<td>This script is a worker process that builds one linear-algebra-over-SAT (linsat) instance from a job specification, solves it with the CaDiCaL SAT solver through the pysat interface, and writes the outcome to a result file.</td>
+<td>This is a generic worker used across the SAT based search tracks of the campaign (tracks referred to elsewhere as S and T, and the broader flip graph and SAT/CP-SAT search for sparse bilinear schemes</td>
+</tr>
+<tr>
+<td>hpc/common/lns.py</td>
+<td>This program performs a SAT-based large-neighbourhood search (LNS) to reduce the support (number of nonzero coefficients) of a rank-23 bilinear scheme for 3x3 matrix multiplication over GF(2), while keeping the rank fixed at 23.</td>
+<td>Part of the rank-23 sparsification effort (support reduction below the inherited 138 and published Smirnov 139 results, target support &lt;=137 for rank 23). Identical copies of this file appear across c</td>
+</tr>
+<tr>
+<td>hpc/common/m5pworker.py</td>
+<td>This script is a worker that attempts to re-derive a smaller subset of coefficient triples of a bilinear scheme for 3x3 matrix multiplication over a finite field GF(p), while holding the rest of the scheme fixed.</td>
+<td>This is a single-attempt worker used inside the flip graph and SAT based search for sparser bilinear schemes, operating on rank 23 candidate schemes (23 rows) seeking to push support down from the Lad</td>
+</tr>
+<tr>
+<td>hpc/common/m5worker.py</td>
+<td>This program tries to reduce the number of nonzero coefficients used by a given subset of terms (products) in a 3x3 matrix multiplication bilinear scheme, while keeping the scheme valid mod 3.</td>
+<td>Used as the per-candidate worker in the rank 23 sparsification sweep (support reduction below the inherited 138 baseline, aiming at the 137 target or better), operating on a stored scheme file such as</td>
+</tr>
+<tr>
+<td>hpc/common/mm3group.py</td>
+<td>This module builds and exposes the monomial symmetry group (order 1296) of the 3x3 matrix multiplication tensor, representing each symmetry as a permutation of the 27 product coordinates (u index for A, v index for B, w index for C).</td>
+<td>Does not itself reproduce a specific table or scheme; it is infrastructure used by other phase4/trackA and hpc scripts that search for or verify bilinear schemes (rank 22/23 search, comparison to Smir</td>
+</tr>
+<tr>
+<td>hpc/common/pworker.py</td>
+<td>This worker rebuilds and re-solves one archived SAT/CNF instance from the Track P proof-logging campaign for the 3x3 matrix multiplication tensor decomposition search.</td>
+<td>Produces the per-instance proof and verification records underlying the Track P (trackP) proof-logging ledger entries for UNSAT exclusion runs and SAT witness confirmations referenced in the campaign</td>
+</tr>
+<tr>
+<td>hpc/common/queue_driver.py</td>
+<td>This script is a simple local job scheduler for the matrix multiplication search campaign.</td>
+<td>This script is infrastructure, not an experiment itself. It is the generic runner used across phases 5 and 6 and the hpc track to execute batches of linworker.py search jobs (for example Brent equatio</td>
+</tr>
+<tr>
+<td>hpc/common/rebuild4_sweep.py</td>
+<td>This program performs an exhaustive m=4 rebuild sweep, modulo 3, over a rank-23 bilinear scheme for 3x3 matrix multiplication.</td>
+<td>Used for the m=4 rebuild sweep track of the phase5/phase6 rebuild experiments (re-completion of m freed products, referred to in project notes as the m-product rebuild or neighbourhoods search), attem</td>
+</tr>
+<tr>
+<td>hpc/common/rebuild_worker.py</td>
+<td>This script performs one exact rebuild attempt over the field mod 3 for an arbitrary rank-23 bilinear scheme used in the matrix multiplication search (slice S2).</td>
+<td>Part of the slice S2 metaheuristics/physics track rebuild experiments (phase5/S2_metaheuristics_physics), used for m-product rebuild attempts on rank-23 schemes to try to reach the support &lt;= 137 targ</td>
+</tr>
+<tr>
+<td>hpc/common/rfilter.py</td>
+<td>This script checks, for each saved bilinear scheme, whether a reduction to a smaller rank (removing m of the 23 product terms) is ruled out by a simple linear algebra test.</td>
+<td>Used in the trackR rank-reduction effort (phase4, track R) to screen which sets of m terms might be droppable from the 23-term rank scheme (for example scheme R) as a precondition for finding a rank 2</td>
+</tr>
+<tr>
+<td>hpc/common/rworker900.py</td>
+<td>This program is a detached queue worker used in the search for sparse bilinear schemes for 3x3 matrix multiplication.</td>
+<td>Part of the mod-p search stage (F2,F3,F5,F7) of the project described in the phase4/trackR flip graph and SAT based search for a sparser rank 22 or improved rank 23 bilinear scheme for 3x3 matrix mult</td>
+</tr>
+<tr>
+<td>hpc/common/s4lib.py</td>
+<td>This module is a small job manager library used by the S4 symmetric-group search scripts in the matrix multiplication rank search project.</td>
+<td>This module is infrastructure, not an experiment itself. It underlies the S4 symmetry based search tracks (phase5 S4_algebra_combinatorics and phase6 sym_irreducible) that attempt to find sparser rank</td>
+</tr>
+<tr>
+<td>hpc/common/sweep45.py</td>
+<td>This program runs a resumable sweep that tries to rebuild Smirnov's published rank 139 scheme for 3x3 matrix multiplication at a smaller nonzero-coefficient budget (138).</td>
+<td>Reproduces the Smirnov-139-at-138 m-product rebuild sweep referenced in PREREG.md, part of the support reduction search for 3x3 matrix multiplication (Laderman baseline support 153, Smirnov rank 139 s</td>
+</tr>
+<tr>
+<td>hpc/common/sweep5.py</td>
+<td>This program is a resumable parallel sweep that tries to push the inherited rank 138 scheme (&quot;ours138_mod3.txt&quot;) for 3x3 matrix multiplication down to a sparser support budget of 137 nonzero coefficients.</td>
+<td>Part of the m=5 rebuild sweep described in PREREG.md that tests whether the inherited 138-support scheme (scheme variant R per the project ledger) can be reduced to support 137 by freeing and rebuildi</td>
+</tr>
+<tr>
+<td>hpc/common/sym_s4.py</td>
+<td>This module provides the linear symmetry group of the 3x3 matrix multiplication tensor over a finite field or ring, used throughout the search campaign to identify equivalent bilinear schemes and to restrict or expand the search space by known symmetries.</td>
+<td>Does not by itself reproduce a specific numbered result, table, or run folder; it is infrastructure used across phase5 (S4_algebra_combinatorics) and phase6 (sym_irreducible) and the hpc/common tree t</td>
+</tr>
+<tr>
+<td>hpc/common/symdescent.py</td>
+<td>This program performs an exact descent search over the symmetric subspace of cyclic schemes for 3x3 matrix multiplication.</td>
+<td>This script implements the symmetric-subspace exact descent procedure referenced in the project as part of the flip-graph / mod-p search and Hensel-lifting pipeline for finding sparser bilinear scheme</td>
+</tr>
+<tr>
+<td>hpc/common/symsat.py</td>
+<td>This module builds and solves a SAT instance that searches for a rank r bilinear scheme for 3x3 matrix multiplication over F_p, restricted to schemes whose multiset of rank-one tensors is invariant under a chosen subgroup of the monomial symmetry group defined in mm3group.py.</td>
+<td>Used by Track A phase 4 searches for symmetric rank-r schemes (cyclic, mirror, and S3-invariant ansatze) in the campaign toward rank 22 or rank 23 with support at most 137; it is the symmetric-search</td>
+</tr>
+<tr>
+<td>hpc/common/symworker.py</td>
+<td>This program runs one SAT solving attempt for the 3x3x3 matrix multiplication tensor decomposition search (Brent equations over GF(p)).</td>
+<td>This is the low level worker used across the campaign's SAT based search tracks (in particular track A and track B SAT/cube-and-conquer slices) to attempt individual symmetry class or flip configured</td>
+</tr>
+<tr>
+<td>hpc/common/verify.py</td>
+<td>This program is an independent exact verifier for candidate 3x3 matrix multiplication bilinear schemes produced during the search campaign.</td>
+<td>This is a verification utility, not an experiment driver. It is used across slice S2 (metaheuristics/physics) and shared via the identical copy in hpc/common/verify.py to confirm the rank and exact su</td>
+</tr>
+<tr>
+<td>hpc/common/verify_candidate.py</td>
+<td>This script is an independent verifier for a candidate mod-3 bilinear scheme for 3x3 matrix multiplication, used as a stop rule before a candidate found by search code is accepted.</td>
+<td>This is the stop-rule-2 verification step applied to any mod-3 candidate scheme produced by the project search pipeline (tracks P, G, R, A, B, T) before it can be reported as a new result. It is used</td>
+</tr>
+<tr>
+<td>hpc/common/verify_scheme.py</td>
+<td>This program independently checks whether a candidate bilinear scheme file encodes a correct algorithm for multiplying two 3x3 matrices.</td>
+<td>This is a generic verification tool used across the campaign rather than a single experiment. It is the independent check referenced for confirming any candidate scheme output by the search pipeline,</td>
+</tr>
+<tr>
+<td>hpc/common/z13_all_embeddings.py</td>
+<td>This program classifies all conjugacy classes of order-13 subgroups of GL3(F3)^3 x S3 that can act as a symmetry on a rank-13 bilinear scheme for 3x3 matrix multiplication.</td>
+<td>Produces the classification of order-13 subgroup embeddings referenced in the study as the argument that any invariant scheme with a symmetry group of order 13 (via a Singer cycle in GL3(F3)^3) is exc</td>
+</tr>
+<tr>
+<td>hpc/common/z13_orbit.py</td>
+<td>This program gives an exact, computer-checked proof over the finite field F3 that no symmetric decomposition of the matrix multiplication tensor &lt;3,3,3&gt; of rank less than 26 can be invariant under a given Z13 (Singer-cycle) simultaneous conjugation symmetry.</td>
+<td>Produces the exact exclusion result for Z13 (Singer-cycle) symmetric decompositions referenced in the study as ruling out this symmetry class for ranks below 26, in particular for the rank 22 and rank</td>
+</tr>
+<tr>
+<td>hpc/jobs/J5_trackR_rank_rigidity/make_jobs.py</td>
+<td>This script builds a work queue of rank-rigidity test instances for track R of the 3x3 matrix multiplication tensor search.</td>
+<td>Prepares the job queue for the track R rank-rigidity experiment referenced in the project as J5_trackR_rank_rigidity, covering the open cases m=4 mod 7, m=5 mod 5 and mod 7, and m=6, m=7 survivors mod</td>
+</tr>
+<tr>
+<td>hpc/jobs/J7_rank22_global_cnf/make_cnf.py</td>
+<td>This script writes a DIMACS CNF file encoding the fully unplanted search for a rank-22 bilinear scheme for 3x3 matrix multiplication over the finite field F_p (p = 3 or 5), subject to a total support budget on the nonzero coefficients of U, V, W.</td>
+<td>This is job J7, &quot;rank22_global_cnf&quot; in the hpc/jobs directory, part of the study's search for a rank-22 (or sparser rank-23) bilinear scheme, as described in the project's Lane A/B and track structure</td>
+</tr>
+<tr>
+<td>hpc/tools/decode_linsat_model.py</td>
+<td>This script decodes a SAT solver model back into a 3x3 matrix multiplication bilinear scheme.</td>
+<td>Used in the SAT search track (track S, CNF/PySAT/kissat/cadical workflow) to decode and verify candidate rank schemes found via mod-p SAT search before further lifting (Hensel or rational reconstructi</td>
+</tr>
+<tr>
+<td>hpc/tools/dumpshim.py</td>
+<td>dumpshim.py is a wrapper that turns any of the campaign's pysat based worker scripts into a CNF exporter instead of a solver run.</td>
+<td>Used to produce exported CNF instances for HPC solving rather than a single tabulated result itself. The module docstring records it being exercised on: linworker.py for the Z13 job (21555 vars, 87654</td>
+</tr>
+<tr>
+<td>hpc/tools/export_rebuild_cnf.py</td>
+<td>This script writes a DIMACS CNF file for one &quot;rebuild&quot; sub-problem arising in the search for sparser rank-23 (or similar) bilinear schemes for 3x3 matrix multiplication.</td>
+<td></td>
+</tr>
+<tr>
+<td>hpc/tools/verify_scheme.py</td>
+<td>This script is an independent checker for a candidate bilinear scheme for 3x3 matrix multiplication.</td>
+<td>This is a verification utility, not an experiment generator. It is used to confirm, independently of the search or optimization pipeline, that a produced scheme (such as the inherited rank 23 support</td>
+</tr>
+</tbody>
+</table>
+<h2 id="phase2-29-programs">phase2 (29 programs)</h2>
+<table>
+<thead>
+<tr>
+<th>File</th>
+<th>Purpose</th>
+<th>Produced</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>phase2/code/chain_tail.py</td>
+<td>This script is a small batch driver that runs a search program (symdescent2.py) over a short fixed list of starting states, so that a set of exploratory runs can be queued and executed unattended one after another.</td>
+<td>Part of the phase2 chain of descent search runs in the campaign; specifically the tail jobs seeded from start_addtlone_F5_s186.txt (field F5) and start_zfzt_F11_s201.txt (field F11), each run with k=3</td>
+</tr>
+<tr>
+<td>phase2/code/cleanup.py</td>
+<td>This script finishes an interrupted search campaign for sparse bilinear schemes of 3x3 matrix multiplication.</td>
+<td>Part of the Phase 2 cyclic flip-graph search campaign (track described as cyclic chain over levels s147, s150, s153 at various k and field F2/F5). It reproduces or completes the four specific unfinish</td>
+</tr>
+<tr>
+<td>phase2/code/cyc3sat.py</td>
+<td>This program performs an exact SAT search, working modulo 3, for rank 23 bilinear schemes for 3x3 matrix multiplication that are invariant under the cyclic symmetry that cycles the three factor matrices (u,v,w) -&gt; (v,w,u).</td>
+<td>Part of the mod-3 global exact SAT search track for cyclic-symmetric rank-23 schemes, used alongside the other mod-p and Hensel lifting stages of the project in the search for rank 22 or support-138-o</td>
+</tr>
+<tr>
+<td>phase2/code/deform_trace.py</td>
+<td>This program follows a one dimensional deformation path inside the solution variety of the Brent equations, starting from an exact rank 23 support 138 solution called scheme R (loaded from best138_solution.json).</td>
+<td>This is an exploratory continuation study of the inherited exact rank 23 support 138 scheme referred to as scheme R (idea 3 deformation family), attempting to push its support below 138 toward the ran</td>
+</tr>
+<tr>
+<td>phase2/code/family_descent.py</td>
+<td>This program follows a one dimensional continuation path on the algebraic variety of bilinear algorithms for 3x3 matrix multiplication, starting from a known rank 23 solution with support 138 (variant called the 138 idea 3 scheme).</td>
+<td>This script implements the &quot;1-dimensional zero-preserving deformation family of the 138 (idea 3)&quot; mentioned in the docstring, part of the gauge and continuation based exploration of the neighborhood o</td>
+</tr>
+<tr>
+<td>phase2/code/gf3lns_sb.py</td>
+<td>This program is an exact mod-3 neighbourhood solver used to search for sparser rank-23 bilinear schemes for 3x3 matrix multiplication.</td>
+<td>Part of the mod-p (here mod-3) search stage of the flip graph and SAT based campaign to find a sparser bilinear scheme than the inherited 138 support scheme R, aiming at rank 22 or rank 23 with suppor</td>
+</tr>
+<tr>
+<td>phase2/code/gf3lns_span.py</td>
+<td>This program is an exact mod-3 large-neighbourhood solver for the 3x3x3 matrix multiplication bilinear scheme search.</td>
+<td>Used to attempt support reduction via local m-product rebuilds (m-product rebuild / neighbourhood moves) on candidate schemes, feeding into the overall search for a rank 22 scheme or a rank 23 scheme</td>
+</tr>
+<tr>
+<td>phase2/code/gfpbbsym.py</td>
+<td>This program searches, for a chosen prime p (p != 3), for a lower support variant of a 3x3x3 matrix multiplication bilinear scheme by solving an exact SAT encoding over a mirror symmetric neighbourhood of a given scheme.</td>
+<td>Used in the mod-p mirror symmetric SAT search branch of the campaign (phase2 and phase3 trackP, and the hpc/common copy used on compute nodes), the p != 3 generalisation of the gf3bbsym.py mod-3 symme</td>
+</tr>
+<tr>
+<td>phase2/code/gfplns.py</td>
+<td>This program searches for a sparser rank 23 bilinear scheme for 3x3 matrix multiplication over the finite field GF(p), by fixing most of the 23 product terms of a known scheme and re-solving a small neighbourhood of m freed terms with a SAT solver under a support budget.</td>
+<td>Part of the mod-p flip/neighbourhood search stage of the campaign (Lane A/B mod-p search before lifting), used to try to shrink support below the inherited exact 138 scheme (variant R, A, or B) or bea</td>
+</tr>
+<tr>
+<td>phase2/code/gfplns_span.py</td>
+<td>This module provides an exact mod-p SAT solver that searches for a replacement set of m bilinear products in a 3x3 matrix multiplication scheme.</td>
+<td>This module implements the exact mod-p neighbourhood rebuild step used throughout the flip graph and SAT based search for sparser 3x3 matrix multiplication bilinear schemes referenced in the project (</td>
+</tr>
+<tr>
+<td>phase2/code/kruskal_sets.py</td>
+<td>This script is part of the search for a sparse rank 23 (or lower) bilinear scheme for 3x3 matrix multiplication.</td>
+<td>Supports the phase2 search for a rank 23 scheme with support at or below 137, or a rank 22 scheme, as described in the project report (see sections on Kruskal based pruning of subset search, part of t</td>
+</tr>
+<tr>
+<td>phase2/code/lns.py</td>
+<td>This program performs a SAT-based large-neighbourhood search (LNS) to reduce the support (number of nonzero coefficients) of a rank-23 bilinear scheme for 3x3 matrix multiplication over GF(2), while keeping the rank fixed at 23.</td>
+<td>Part of the rank-23 sparsification effort (support reduction below the inherited 138 and published Smirnov 139 results, target support &lt;=137 for rank 23). Identical copies of this file appear across c</td>
+</tr>
+<tr>
+<td>phase2/code/m5pworker.py</td>
+<td>This script is a worker that attempts to re-derive a smaller subset of coefficient triples of a bilinear scheme for 3x3 matrix multiplication over a finite field GF(p), while holding the rest of the scheme fixed.</td>
+<td>This is a single-attempt worker used inside the flip graph and SAT based search for sparser bilinear schemes, operating on rank 23 candidate schemes (23 rows) seeking to push support down from the Lad</td>
+</tr>
+<tr>
+<td>phase2/code/m5worker.py</td>
+<td>This program tries to reduce the number of nonzero coefficients used by a given subset of terms (products) in a 3x3 matrix multiplication bilinear scheme, while keeping the scheme valid mod 3.</td>
+<td>Used as the per-candidate worker in the rank 23 sparsification sweep (support reduction below the inherited 138 baseline, aiming at the 137 target or better), operating on a stored scheme file such as</td>
+</tr>
+<tr>
+<td>phase2/code/open6.py</td>
+<td>This script runs the final search attempt on the 6 remaining unresolved mod 5 five product instances from the flip graph search for a sparse bilinear scheme for 3x3 matrix multiplication.</td>
+<td>Part of the mod-5 search track (phase2, step labeled 03c in the docstring) aimed at resolving leftover ambiguous five-product instances found while searching for a rank 23 scheme with support at or be</td>
+</tr>
+<tr>
+<td>phase2/code/queue_runner.py</td>
+<td>This script is a simple job queue runner used to execute a sequence of long running search jobs one after another without manual supervision.</td>
+<td>This is infrastructure rather than a specific experiment: it is the mechanism used to serially run the queued search jobs (for example successive track or method runs referenced elsewhere as Lane A/B,</td>
+</tr>
+<tr>
+<td>phase2/code/route.py</td>
+<td>This program searches for a step by step transformation path from a known rank 23 bilinear scheme (START) toward a second rank 23 scheme (TARGET) for 3x3 matrix multiplication.</td>
+<td></td>
+</tr>
+<tr>
+<td>phase2/code/route_exact.py</td>
+<td>This program checks, for the inherited 138-term rank-23 bilinear scheme and the 139-term Smirnov scheme, whether any missing Smirnov product can be obtained by freeing a small number of the non-shared Smirnov products and finding a valid mod-3 completion, without any limit on how many nonzero coefficients the rebuilt products use.</td>
+<td></td>
+</tr>
+<tr>
+<td>phase2/code/route_worker.py</td>
+<td>This program performs one &quot;m-product rebuild&quot; step in the search for a sparser bilinear scheme for 3x3 matrix multiplication (the flip-graph / route search described in the project report).</td>
+<td>Part of the phase2/phase3 track P route search between known schemes (for example steps along a path connecting the inherited rank 23 support 138 scheme variants, or toward the Smirnov rank 23 support</td>
+</tr>
+<tr>
+<td>phase2/code/routewalk.c</td>
+<td>This C program (built as routewalk, source comment says flipgf3.c) performs a flip-graph local search over GF(3) to find sparse bilinear schemes for 3x3 matrix multiplication.</td>
+<td>Used in the flip graph / reduction based search tracks to explore GF(3) neighbourhoods of known schemes (such as the inherited 138-term scheme R or Smirnov's 139-term scheme) seeking lower support or</td>
+</tr>
+<tr>
+<td>phase2/code/sweep5p.py</td>
+<td>This script performs a resumable sweep that tests whether freeing m=5 sets of products from the inherited rank 23 support 138 scheme (mod a prime P) can be re-completed (rebuilt) at a lower support budget of 137.</td>
+<td>Part of PREREG_phase2 job 03: the m=5 rebuild sweep testing whether freeing 5 products from the inherited exact support 138 rank 23 scheme (scheme R) and rebuilding mod P can reach support 137 or lowe</td>
+</tr>
+<tr>
+<td>phase2/code/sweep_nbhd_24h.py</td>
+<td>This script is Phase-2 job 06 of the search for a sparser bilinear scheme for 3x3 matrix multiplication.</td>
+<td></td>
+</tr>
+<tr>
+<td>phase2/code/sym9_pilot.py</td>
+<td>This script runs a pilot search over a list of open symmetric 9-product cases, checking whether the known rank-138 scheme (reduced via mod-3 symmetry) can be certified at the 138 support level and then probing whether each case can be pushed down to a sparser support of 137 nonzero coefficients.</td>
+<td>Phase-2 job 07 as named in the module docstring: the pilot run over the open symmetric 9-product cases (mod 3, mirror symmetry) at support budget 137, starting from the inherited rank-138 scheme reduc</td>
+</tr>
+<tr>
+<td>phase2/code/symcensus.py</td>
+<td>This script computes, for each rank-23 bilinear scheme of 3x3 matrix multiplication found in the study, its stabilizer under a 1296-element group of symmetries (permutations P, Q, R of the three matrix indices combined with the six role permutations of S3 acting on the trilinear form, and a signed monomial subgroup mod 3).</td>
+<td>Phase-2 job 08 (symmetry census) referenced in the module docstring. Produces the symmetry/stabilizer data used to compare the inherited 138-support scheme (&quot;ours138_mod3&quot;), the published Smirnov 139-</td>
+</tr>
+<tr>
+<td>phase2/code/symdescent2.py</td>
+<td>This program performs an exact descent search over the symmetric subspace of generator subsets to find a sparser bilinear scheme for 3x3 matrix multiplication.</td>
+<td>Part of the phase2 symmetric-descent track (track S or similar flip/SAT descent lane referenced in the project ledger) aimed at reducing support below the inherited 138-support scheme (variant R) towa</td>
+</tr>
+<tr>
+<td>phase2/code/symk2.py</td>
+<td>This script is phase-2 job 04/05 of the rank-22/23 search campaign.</td>
+<td>Part of phase 2 of the campaign, job 04/05, targeting the 42 open k=2 p=5 scaled-mirror cases at support budget 137 (the rank 23 support ‹=137 target) using the inherited rank-138 scheme R as baseline</td>
+</tr>
+<tr>
+<td>phase2/code/wait_for.py</td>
+<td>This script is a small helper that pauses execution until a given file appears on disk.</td>
+<td>This script does not itself produce or reproduce any experiment, table, or scheme. It is infrastructure used to sequence other scripts in the phase2 pipeline, such as waiting for a search run to drop</td>
+</tr>
+<tr>
+<td>phase2/components/capwalk.c</td>
+<td>This program (compiled from capwalk.c, source comment names it flipgf3.c) performs a flip graph local search over GF(3) for sparse rank bilinear schemes of 3x3 matrix multiplication.</td>
+<td>Supports the flip graph / mod-p search phase of the campaign (vocabulary: flip graph, flips, reductions, mod-3 search) used to search for sparser schemes toward the rank 22 or rank 23 support &lt;=137 ta</td>
+</tr>
+<tr>
+<td>phase2/components/run_pairs.py</td>
+<td>This script runs a batch of capwalk.exe jobs in parallel, each job walking a pair of matrix multiplication scheme seeds (or related states) between a start state and a target state under a given support cap.</td>
+<td>Part of the support reduction and flip graph search campaign described in the project (capwalk is a walk under a support cap between two scheme states). It supports generating the batch of walk result</td>
+</tr>
+</tbody>
+</table>
+<h2 id="phase3-24-programs">phase3 (24 programs)</h2>
+<table>
+<thead>
+<tr>
+<th>File</th>
+<th>Purpose</th>
+<th>Produced</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>phase3/code/trackG/gcommon.py</td>
+<td>This module is the shared SAT encoder for Track G, which searches for rank-23 bilinear schemes for 3x3 matrix multiplication modulo a prime p, with the total number of nonzero coefficients in U, V, W bounded (support cap B).</td>
+<td>This is the shared encoder underlying Track G's rank-23 support-bounded SAT search campaign referenced in the project (search for a rank-23 scheme with support less than or equal to 137, as an alterna</td>
+</tr>
+<tr>
+<td>phase3/code/trackG/gcyc.py</td>
+<td>This program performs an exact SAT search for a rank 23 bilinear scheme for 3x3 matrix multiplication that has Z3 cyclic symmetry, working modulo 3.</td>
+<td>Part of the track G secondary cyclic search effort aiming at rank 22 or rank 23 with support at or below 137, compared against the inherited 138 support exact scheme R and the published Smirnov 139 sc</td>
+</tr>
+<tr>
+<td>phase3/code/trackG/gladder.py</td>
+<td>This script runs a sequence of support-bound rungs for one prime field, one after another, as part of the search for a sparser bilinear scheme for 3x3 matrix multiplication.</td>
+<td>Part of track G support-cap ladder experiments referenced in the project (phase3, trackG). It reproduces the sequential per-prime rung climbing procedure used to narrow the support bound for a given p</td>
+</tr>
+<tr>
+<td>phase3/code/trackG/gred.py</td>
+<td>This program searches, over a finite field Z/pZ, for a bilinear scheme for 3x3 matrix multiplication whose rank and nonzero-coefficient support stay within given caps.</td>
+<td>Part of track G (SAT-based search) of the phase 3 campaign targeting rank 22 or rank 23 with support &lt;= 137, relative to the inherited exact rank 23 support 138 scheme (&quot;R&quot;) and the published Smirnov</td>
+</tr>
+<tr>
+<td>phase3/code/trackG/grun.py</td>
+<td>This program is a small queue runner used in track G of the matrix multiplication search campaign.</td>
+<td>This is infrastructure code, not a result producing script itself. It is the generic job scheduler used by track G of the campaign to run batches of search jobs (for example flip graph or SAT based se</td>
+</tr>
+<tr>
+<td>phase3/code/trackG/grung.py</td>
+<td>This program manages one rung of the reduced global search instance (&quot;gred&quot;) for finding sparse bilinear schemes for 3x3 matrix multiplication, for a fixed modulus p and support budget B.</td>
+<td>Part of track G (trackG) of the phase 3 search for a sparse bilinear scheme for 3x3 matrix multiplication, specifically the reduced global instance family referred to in the code as &quot;gred&quot; (reduced-gl</td>
+</tr>
+<tr>
+<td>phase3/code/trackG/gverify.py</td>
+<td>This script is an independent verifier for candidate bilinear schemes for 3x3 matrix multiplication.</td>
+<td>Used to independently confirm the validity and support of any candidate scheme file produced elsewhere in the project (for example schemes written out by trackG search, flip graph reduction, or lifted</td>
+</tr>
+<tr>
+<td>phase3/code/trackG/gworker.py</td>
+<td>This program runs one SAT solve attempt for a 3x3 matrix multiplication bilinear scheme of a given rank B over a prime field p, as part of Track G of the flip graph and SAT based search for sparser schemes (target rank 22, or rank 23 with support at most 137).</td>
+<td>Used within Track G (track names referenced in project ledger as P, G, R, A, B, T) of the SAT based search for a rank 22 or rank 23 sparse bilinear scheme of 3x3 matrix multiplication, searching over</td>
+</tr>
+<tr>
+<td>phase3/code/trackP/ccdriver.py</td>
+<td>This program is the top level driver for a cube and conquer SAT search over a set of candidate matrix multiplication cases (track P).</td>
+<td>Part of the track P (trackP) cube and conquer SAT search infrastructure referenced in the campaign; it produces the raw per cube SAT/UNSAT/TIMEOUT/ERR log (cubes.jsonl) and progress snapshot (status.j</td>
+</tr>
+<tr>
+<td>phase3/code/trackP/ccdriver2.py</td>
+<td>This program is a round robin variant of ccdriver.py for the cube and conquer SAT search over matrix multiplication cases.</td>
+<td>This is infrastructure code for the cube and conquer SAT search phase of the project (track P, flip graph / SAT exploration of the 3x3 matrix multiplication tensor hill). It does not by itself reprodu</td>
+</tr>
+<tr>
+<td>phase3/code/trackP/ccworker.py</td>
+<td>This program is a worker process for cube-and-conquer SAT search over sparse bilinear schemes for 3x3 matrix multiplication.</td>
+<td>Part of the cube-and-conquer (track P and the hpc/common shared copy) search infrastructure used to explore neighbourhoods of the best known 138-support rank 23 scheme and symmetry restricted mod-5 se</td>
+</tr>
+<tr>
+<td>phase3/code/trackP/corrupt_gate.py</td>
+<td>This script is a validation (mutation testing) tool for DRAT unsatisfiability proofs produced during the SAT search for sparse bilinear schemes.</td>
+<td>This is Gate B of the proof-validation procedure (the code itself calls it &quot;Gate B&quot; in its docstring) used in track P (track names in this code base include P, G, R, A, B, T) to sanity check UNSAT/ver</td>
+</tr>
+<tr>
+<td>phase3/code/trackP/cyc3sat.py</td>
+<td>This program performs an exact SAT search, working modulo 3, for rank 23 bilinear schemes for 3x3 matrix multiplication that are invariant under the cyclic symmetry that cycles the three factor matrices (u,v,w) -&gt; (v,w,u).</td>
+<td>Part of the mod-3 global exact SAT search track for cyclic-symmetric rank-23 schemes, used alongside the other mod-p and Hensel lifting stages of the project in the search for rank 22 or support-138-o</td>
+</tr>
+<tr>
+<td>phase3/code/trackP/drat-trim_patched.c</td>
+<td>This file is a patched copy of the drat-trim DRAT/LRAT proof checker and trimmer by Marijn Heule and Nathan Wetzler.</td>
+<td>Used to independently certify UNSAT results from the SAT search tracks (track P and related) that rule out ranks or support levels below the best known scheme, for example confirming no rank 22 scheme</td>
+</tr>
+<tr>
+<td>phase3/code/trackP/gf3lns_span.py</td>
+<td>This program is an exact mod-3 large-neighbourhood solver for the 3x3x3 matrix multiplication bilinear scheme search.</td>
+<td>Used to attempt support reduction via local m-product rebuilds (m-product rebuild / neighbourhood moves) on candidate schemes, feeding into the overall search for a rank 22 scheme or a rank 23 scheme</td>
+</tr>
+<tr>
+<td>phase3/code/trackP/gfpbbsym.py</td>
+<td>This program searches, for a chosen prime p (p != 3), for a lower support variant of a 3x3x3 matrix multiplication bilinear scheme by solving an exact SAT encoding over a mirror symmetric neighbourhood of a given scheme.</td>
+<td>Used in the mod-p mirror symmetric SAT search branch of the campaign (phase2 and phase3 trackP, and the hpc/common copy used on compute nodes), the p != 3 generalisation of the gf3bbsym.py mod-3 symme</td>
+</tr>
+<tr>
+<td>phase3/code/trackP/gfplns_span.py</td>
+<td>This module provides an exact mod-p SAT solver that searches for a replacement set of m bilinear products in a 3x3 matrix multiplication scheme.</td>
+<td>This module implements the exact mod-p neighbourhood rebuild step used throughout the flip graph and SAT based search for sparser 3x3 matrix multiplication bilinear schemes referenced in the project (</td>
+</tr>
+<tr>
+<td>phase3/code/trackP/lns.py</td>
+<td>This program performs a SAT-based large-neighbourhood search (LNS) to reduce the support (number of nonzero coefficients) of a rank-23 bilinear scheme for 3x3 matrix multiplication over GF(2), while keeping the rank fixed at 23.</td>
+<td>Part of the rank-23 sparsification effort (support reduction below the inherited 138 and published Smirnov 139 results, target support &lt;=137 for rank 23). Identical copies of this file appear across c</td>
+</tr>
+<tr>
+<td>phase3/code/trackP/m5pworker.py</td>
+<td>This script is a worker that attempts to re-derive a smaller subset of coefficient triples of a bilinear scheme for 3x3 matrix multiplication over a finite field GF(p), while holding the rest of the scheme fixed.</td>
+<td>This is a single-attempt worker used inside the flip graph and SAT based search for sparser bilinear schemes, operating on rank 23 candidate schemes (23 rows) seeking to push support down from the Lad</td>
+</tr>
+<tr>
+<td>phase3/code/trackP/make_result.py</td>
+<td>This script generates RESULT_phase3_trackP.md, the written report for Phase 3 Track P of the matrix multiplication tensor search campaign.</td>
+<td>Produces the complete RESULT document for Phase 3 Track P, covering Gate A and Gate B proof-checking gates, the proof-checking sample across families m4, m5, m5p5, route, cyclic, symk2, Gate C of cube</td>
+</tr>
+<tr>
+<td>phase3/code/trackP/pdriver.py</td>
+<td>This script is a parallel driver for track P (SAT based search) in the matrix multiplication tensor decomposition study.</td>
+<td>This is infrastructure code for track P (SAT/CP based search for sparser 3x3 matrix multiplication bilinear schemes under the Brent equations), used to batch run many SAT instances (for example across</td>
+</tr>
+<tr>
+<td>phase3/code/trackP/pworker.py</td>
+<td>This worker rebuilds and re-solves one archived SAT/CNF instance from the Track P proof-logging campaign for the 3x3 matrix multiplication tensor decomposition search.</td>
+<td>Produces the per-instance proof and verification records underlying the Track P (trackP) proof-logging ledger entries for UNSAT exclusion runs and SAT witness confirmations referenced in the campaign</td>
+</tr>
+<tr>
+<td>phase3/code/trackP/route_worker.py</td>
+<td>This program performs one &quot;m-product rebuild&quot; step in the search for a sparser bilinear scheme for 3x3 matrix multiplication (the flip-graph / route search described in the project report).</td>
+<td>Part of the phase2/phase3 track P route search between known schemes (for example steps along a path connecting the inherited rank 23 support 138 scheme variants, or toward the Smirnov rank 23 support</td>
+</tr>
+<tr>
+<td>phase3/code/trackP/verify_candidate.py</td>
+<td>This script is an independent verifier for a candidate mod-3 bilinear scheme for 3x3 matrix multiplication, used as a stop rule before a candidate found by search code is accepted.</td>
+<td>This is the stop-rule-2 verification step applied to any mod-3 candidate scheme produced by the project search pipeline (tracks P, G, R, A, B, T) before it can be reported as a new result. It is used</td>
+</tr>
+</tbody>
+</table>
+<h2 id="phase4-16-programs">phase4 (16 programs)</h2>
+<table>
+<thead>
+<tr>
+<th>File</th>
+<th>Purpose</th>
+<th>Produced</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>phase4/code/trackA/driver.py</td>
+<td>This program is a file queue driver for the matrix multiplication scheme search.</td>
+<td>This is infrastructure code, not an experiment script itself: it is the job runner used across phases and tracks (Lane A and B, tracks P, G, R, A, B, T) to execute the many search jobs (mod-p searches</td>
+</tr>
+<tr>
+<td>phase4/code/trackA/hensel.py</td>
+<td>This program takes a rank-R bilinear scheme for 3x3 matrix multiplication that is only known to satisfy the 729 Brent equations modulo a small prime p, and lifts it to an exact solution usable in the study.</td>
+<td>Used in the lifting step of the modp-search-then-lift pipeline described in the project (mod-p search over F2,F3,F5,F7 followed by Hensel/rational lifting to Q or Z[1/2]) to promote a candidate rank-2</td>
+</tr>
+<tr>
+<td>phase4/code/trackA/kinit.py</td>
+<td>This module is a shared initialization and utility library for Track A of the matrix multiplication search campaign.</td>
+<td>This file does not itself reproduce a specific table or scheme result. It is infrastructure shared by the Track A pipeline (tracks P, G, R, A, B, T; slices S1 to S5) that works toward the rank 22 or s</td>
+</tr>
+<tr>
+<td>phase4/code/trackA/make_result.py</td>
+<td>This script builds the human readable report RESULT_phase4_trackA.md for Phase 4 Track A, the exact symmetric SAT search for rank 22 bilinear schemes for 3x3 matrix multiplication over F_3 and F_5.</td>
+<td>Regenerates RESULT_phase4_trackA.md for Phase 4 Track A: the exact symmetric SAT search over F_3 and F_5 for rank-22 bilinear schemes for 3x3 matrix multiplication, covering the pre-registered gates (</td>
+</tr>
+<tr>
+<td>phase4/code/trackA/mm3group.py</td>
+<td>This module builds and exposes the monomial symmetry group (order 1296) of the 3x3 matrix multiplication tensor, representing each symmetry as a permutation of the 27 product coordinates (u index for A, v index for B, w index for C).</td>
+<td>Does not itself reproduce a specific table or scheme; it is infrastructure used by other phase4/trackA and hpc scripts that search for or verify bilinear schemes (rank 22/23 search, comparison to Smir</td>
+</tr>
+<tr>
+<td>phase4/code/trackA/symsat.py</td>
+<td>This module builds and solves a SAT instance that searches for a rank r bilinear scheme for 3x3 matrix multiplication over F_p, restricted to schemes whose multiset of rank-one tensors is invariant under a chosen subgroup of the monomial symmetry group defined in mm3group.py.</td>
+<td>Used by Track A phase 4 searches for symmetric rank-r schemes (cyclic, mirror, and S3-invariant ansatze) in the campaign toward rank 22 or rank 23 with support at most 137; it is the symmetric-search</td>
+</tr>
+<tr>
+<td>phase4/code/trackA/symworker.py</td>
+<td>This program runs one SAT solving attempt for the 3x3x3 matrix multiplication tensor decomposition search (Brent equations over GF(p)).</td>
+<td>This is the low level worker used across the campaign's SAT based search tracks (in particular track A and track B SAT/cube-and-conquer slices) to attempt individual symmetry class or flip configured</td>
+</tr>
+<tr>
+<td>phase4/code/trackA/verify_scheme.py</td>
+<td>This program independently checks whether a candidate bilinear scheme file encodes a correct algorithm for multiplying two 3x3 matrices.</td>
+<td>This is a generic verification tool used across the campaign rather than a single experiment. It is the independent check referenced for confirming any candidate scheme output by the search pipeline,</td>
+</tr>
+<tr>
+<td>phase4/code/trackB/flipgfp2.c</td>
+<td>This is a phase-4 Track B flip-graph walker that searches for low-rank bilinear schemes for 3x3 matrix multiplication by random local moves over GF(p).</td>
+<td>Supports phase 4 Track B rank-reduction flip-graph search runs (tracks P,G,R,A,B,T) aiming at rank 22 or rank 23 with support &lt;=137, against the inherited 138 scheme R and published Smirnov 139 baseli</td>
+</tr>
+<tr>
+<td>phase4/code/trackB/tbcommon.py</td>
+<td>This module is a shared helper library for Track B of the matrix multiplication scheme search.</td>
+<td>This is a verification and I/O utility module, not an experiment driver; it does not by itself reproduce a specific table or run folder result. It supplies the independent correctness check (brent_res</td>
+</tr>
+<tr>
+<td>phase4/code/trackR/gfplns_span.py</td>
+<td>This module provides an exact mod-p SAT solver that searches for a replacement set of m bilinear products in a 3x3 matrix multiplication scheme.</td>
+<td>This module implements the exact mod-p neighbourhood rebuild step used throughout the flip graph and SAT based search for sparser 3x3 matrix multiplication bilinear schemes referenced in the project (</td>
+</tr>
+<tr>
+<td>phase4/code/trackR/lns.py</td>
+<td>This program performs a SAT-based large-neighbourhood search (LNS) to reduce the support (number of nonzero coefficients) of a rank-23 bilinear scheme for 3x3 matrix multiplication over GF(2), while keeping the rank fixed at 23.</td>
+<td>Part of the rank-23 sparsification effort (support reduction below the inherited 138 and published Smirnov 139 results, target support &lt;=137 for rank 23). Identical copies of this file appear across c</td>
+</tr>
+<tr>
+<td>phase4/code/trackR/make_result_R.py</td>
+<td>This script generates the final write-up for track R of phase 4 (&quot;rank-rigidity certificates&quot;), which asks whether a rank-22 scheme for 3x3 matrix multiplication could share 19 or more of its 23 rank-one product terms with any known rank-23 scheme (the 138 variant, Smirnov, Laderman, and others).</td>
+<td>Produces RESULT_phase4_trackR.md for phase 4 track R, the rank-rigidity certificate report referenced as track R in PREREG_phase4.md, covering the known rank-23 schemes including the 138 variant (list</td>
+</tr>
+<tr>
+<td>phase4/code/trackR/rfilter.py</td>
+<td>This script checks, for each saved bilinear scheme, whether a reduction to a smaller rank (removing m of the 23 product terms) is ruled out by a simple linear algebra test.</td>
+<td>Used in the trackR rank-reduction effort (phase4, track R) to screen which sets of m terms might be droppable from the 23-term rank scheme (for example scheme R) as a precondition for finding a rank 2</td>
+</tr>
+<tr>
+<td>phase4/code/trackR/rworker.py</td>
+<td>This program is a detached worker process that checks whether a residual matrix multiplication scheme R, obtained by removing a chosen set of products from a known bilinear scheme, can still be completed to a correct scheme of a smaller target rank over a finite field F_p.</td>
+<td>Produces the raw SAT/UNSAT/TIMEOUT feasibility log underlying track R (trackR) residual completion experiments referenced in the project report, where a known scheme (for example the inherited exact r</td>
+</tr>
+<tr>
+<td>phase4/code/trackR/rworker900.py</td>
+<td>This program is a detached queue worker used in the search for sparse bilinear schemes for 3x3 matrix multiplication.</td>
+<td>Part of the mod-p search stage (F2,F3,F5,F7) of the project described in the phase4/trackR flip graph and SAT based search for a sparser rank 22 or improved rank 23 bilinear scheme for 3x3 matrix mult</td>
+</tr>
+</tbody>
+</table>
+<h2 id="phase5-105-programs">phase5 (105 programs)</h2>
+<table>
+<thead>
+<tr>
+<th>File</th>
+<th>Purpose</th>
+<th>Produced</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>phase5/M1_cpsat/cpsat_dyadic.py</td>
+<td>This program searches for a replacement of a subset of the rank-23 (or rank-m-removed) bilinear scheme products for 3x3 matrix multiplication, using CP-SAT to find new free products whose coefficients lie in the dyadic set k/8 for integer k.</td>
+<td>This is one of the M1 phase5 CP-SAT methods used in the search for a sparser bilinear scheme on the matrix-multiplication-tensor-3x3 hill. Given an existing scheme (for example the inherited 138-suppo</td>
+</tr>
+<tr>
+<td>phase5/M2_lm/lm_round.py</td>
+<td>This script searches for an exact rank 23 bilinear scheme for 3x3 matrix multiplication with low support (number of nonzero coefficients in U, V, W).</td>
+<td>Part of the M2 Levenberg-Marquardt round in the project search for a sparse rank 23 scheme for 3x3 matrix multiplication (scoring target: exact rank 23, support less than or equal to 138, to match or</td>
+</tr>
+<tr>
+<td>phase5/M34_walkers/flipgf3_la.c</td>
+<td>Searches for sparse rank-R bilinear schemes for 3x3 matrix multiplication by flip-graph search over GF(3), then checks whether they lift to a sparser scheme than the current best.</td>
+<td>Part of the phase 5 M4 walkers / S2 metaheuristics-physics track exploring rank 22 and rank 23 support-138/137 targets against Smirnov support 139 at rank 23. Produces candidate scheme files toward le</td>
+</tr>
+<tr>
+<td>phase5/M34_walkers/flipgf3_nov.c</td>
+<td>Searches for sparse bilinear schemes for 3x3 matrix multiplication over GF(3) by random flip graph moves, with a self avoiding novelty variant: previously visited states are only accepted if they improve support, while novel states get a small acceptance bonus.</td>
+<td>Part of the phase 5 flip graph walker sweep (method pool, novelty search variant of flipgf3) used to search for rank reductions and sparse support schemes below the Laderman support 153 baseline, feed</td>
+</tr>
+<tr>
+<td>phase5/M34_walkers/flipgf3_tabu.c</td>
+<td>This C program searches for sparse bilinear schemes for 3x3 matrix multiplication by random walking a flip graph over GF(3).</td>
+<td>Used in phase 5, track P or G style flip graph plus simulated annealing walker runs (method M6 in the 122 method pool) searching for a rank 22 or rank 23 scheme with support at or below 137, to be com</td>
+</tr>
+<tr>
+<td>phase5/M5_dyadic/flipdy.c</td>
+<td>This program performs an exact flip graph search over the dyadic rationals Z[1/2] (coefficients restricted to n/8 for integer n) looking for sparse rank 23 bilinear schemes for 3x3 matrix multiplication.</td>
+<td>Part of the Phase 5, M5 dyadic track search for a sparse rank 23 (or better) 3x3 matrix multiplication scheme, run against the current best known schemes (inherited exact rank 138 scheme R, or Smirnov</td>
+</tr>
+<tr>
+<td>phase5/M7_hks_portfolio/drv_portA.py</td>
+<td>This script is a driver that launches a batch of flip graph search runs over a fixed list of starting representative schemes (portfolio A).</td>
+<td>This is driver script portA for the M7 hks portfolio experiment in phase5 of the matrix multiplication tensor search project. It reproduces the portA sweep of flip graph search attempts seeded from 24</td>
+</tr>
+<tr>
+<td>phase5/M7_hks_portfolio/drv_portB.py</td>
+<td>This script is a driver that launches a fixed portfolio of flip graph search runs for one worker (&quot;portB&quot;) in a larger distributed search for sparse bilinear schemes computing 3x3 matrix multiplication.</td>
+<td>Part of the M7_hks_portfolio track (portfolio of flip graph walker restarts) within phase5 of the matrix multiplication tensor search, targeting rank 23 schemes with support capped at 138 (the inherit</td>
+</tr>
+<tr>
+<td>phase5/S1_exact/build_report.py</td>
+<td>This script assembles the final results report for slice S1 of phase 5 (exact search and logic methods: SAT, SMT, CP, PB, algebraic approaches, applied to the 3x3 matrix multiplication tensor decomposition search).</td>
+<td></td>
+</tr>
+<tr>
+<td>phase5/S1_exact/common.py</td>
+<td>This module is a shared utility library for the phase-5 slice S1 exact-search and logic code.</td>
+<td>This module does not itself produce a tracked experiment result; it is the shared library underlying the phase-5 slice S1 exact-search and lift pipeline that works toward the rank 22 or rank 23 suppor</td>
+</tr>
+<tr>
+<td>phase5/S1_exact/gate.py</td>
+<td>This script is a planted-recovery gate used to test whether a candidate method module can re-complete a partially removed bilinear scheme for 3x3 matrix multiplication within a given support budget.</td>
+<td>Produces individual ledger rows (one JSON record per method, start scheme, m, seed combination) for the S1_exact slice of the project, used to assess methods against the gate138 baseline (the inherite</td>
+</tr>
+<tr>
+<td>phase5/S1_exact/lns_driver.py</td>
+<td>This script runs a generic exact large neighbourhood search (LNS) over bilinear schemes for 3x3 matrix multiplication.</td>
+<td>This is the generic LNS search driver used in phase5 track S1 (exact search) of the matrix multiplication scheme hunt described in the project report (tracks P, G, R, A, B, T; slices S1-S5). It is the</td>
+</tr>
+<tr>
+<td>phase5/S1_exact/methods/dyadic_cnf.py</td>
+<td>This module builds and solves an exact SAT encoding for completing a partial bilinear scheme for 3x3 matrix multiplication over the ring Z[1/2] (dyadic rationals).</td>
+<td>Supports the exact (rational, no modular shadow) completion search within phase5/S1_exact, part of the broader search for sparser bilinear schemes for 3x3 matrix multiplication (hill alejandrozu/matri</td>
+</tr>
+<tr>
+<td>phase5/S1_exact/methods/dyadic_model.py</td>
+<td>This module builds an abstract pseudo-Boolean (SAT plus linear arithmetic) model that searches for an exact dyadic completion of a residual in the ring Z[1/2] (integers with powers of two), with no mod-p shadow.</td>
+<td>Supports the exact dyadic (Z[1/2]) completion step of the S1_exact track (phase5/S1_exact) in the search for a sparse bilinear scheme for 3x3 matrix multiplication, used when trying to complete a part</td>
+</tr>
+<tr>
+<td>phase5/S1_exact/methods/gf3.py</td>
+<td>This module builds a SAT (CNF) encoding, over GF(3), of the Brent equations for 3x3 by 3x3 matrix multiplication bilinear schemes.</td>
+<td>Part of the mod-3 (GF(3)) exact SAT search track used in slice S1 of phase5, descended from the archive's gf3lns_span.py encoder, extended with method 63 (full-scheme mode with assumption literals), m</td>
+</tr>
+<tr>
+<td>phase5/S1_exact/methods/m01_z3.py</td>
+<td>This module is one of a pool of candidate search methods (method 1 of the &quot;100 ways&quot; pool, slice S1_exact) used to search for a sparse bilinear scheme that computes 3x3 matrix multiplication with m multiplications (the rank).</td>
+<td>Part of the S1_exact slice (ledger rows referenced elsewhere as S1-S66) used to search for completions of partially fixed Brent-equation instances at target ranks such as 22 or 23 with a support budge</td>
+</tr>
+<tr>
+<td>phase5/S1_exact/methods/m02_cpsat_int.py</td>
+<td>This module is one of a pool of interchangeable search methods used to try to complete a partially fixed bilinear scheme for 3x3 matrix multiplication (the Brent equations).</td>
+<td>Part of the Phase 5, Slice S1 exact completion search (method 2 of the 122-method pool, called &quot;method 55&quot; comparison target is the dyadic one-hot CP-SAT variant mentioned in the module docstring). Us</td>
+</tr>
+<tr>
+<td>phase5/S1_exact/methods/m03_maxsat.py</td>
+<td>This module implements method 3 of the 122-method pool used in the flip-graph / SAT search for sparse bilinear schemes for 3x3 matrix multiplication.</td>
+<td>Method 3 (MaxSAT / weighted support minimisation via LSU) and method 62 (core-guided RC2 variant, via m62_rc2.py reusing this file) of the 122-method pool (&quot;100 ways&quot;) used in phase5/S1_exact of the s</td>
+</tr>
+<tr>
+<td>phase5/S1_exact/methods/m08_shapes.py</td>
+<td>This script is method 8 in the phase5 S1_exact pool of 122 counting and enumeration techniques used to bound what is reachable before committing to a full search.</td>
+<td>Supports the support-budget feasibility checks referenced in the project as part of the search for a rank 22 or rank 23 scheme with support &lt;= 137, used to sanity check budgets such as 138 (scheme R)</td>
+</tr>
+<tr>
+<td>phase5/S1_exact/methods/m56_pb_cnf.py</td>
+<td>This module defines method 56 in the search for a sparse bilinear (rank 22 or 23) scheme for 3x3 matrix multiplication.</td>
+<td>Part of the 122-method pool (the 100 ways) used in phase5 slice S1_exact of the search for a sparse 3x3 matrix multiplication bilinear scheme, specifically method 56, used in the attempt to beat the i</td>
+</tr>
+<tr>
+<td>phase5/S1_exact/methods/m56_pb_cpsat.py</td>
+<td>This module implements method 56 of the method pool used in the search for sparse exact bilinear schemes for 3x3 matrix multiplication.</td>
+<td>Part of the S1 exact-search slice (S1_exact) method pool used across ledger rows S1-S66 in the campaign searching for bilinear schemes of 3x3 matrix multiplication with rank 22 or rank 23 with support</td>
+</tr>
+<tr>
+<td>phase5/S1_exact/methods/m58_clingo.py</td>
+<td>This module implements method 58 of the method pool, one of many alternative exact solvers tried against the same Brent equation search problem.</td>
+<td>Produces candidate exact bilinear schemes (U, V, W satisfying the Brent equations over Z[1/2]) as part of method 58 in the 122-method pool used during the exact search phase (phase5/S1_exact) of the c</td>
+</tr>
+<tr>
+<td>phase5/S1_exact/methods/m59_scip.py</td>
+<td>This module implements method 59 of the exact search pool used in phase5/S1_exact.</td>
+<td>This is method 59 (&quot;m59_scip&quot;) within the 122-method pool used in the S1_exact slice of phase5 of the search for a sparser bilinear scheme for 3x3 matrix multiplication (the alejandrozu/matrix-multipl</td>
+</tr>
+<tr>
+<td>phase5/S1_exact/methods/m62_rc2.py</td>
+<td>This module is method 62 in the method pool used for the 3x3 matrix multiplication tensor decomposition search.</td>
+<td>This method corresponds to method 62 (core-guided MaxSAT RC2) within the 122-method pool used in the S1_exact phase of the search for sparser bilinear schemes, contributing to ledger rows in the S1 se</td>
+</tr>
+<tr>
+<td>phase5/S1_exact/methods/m63_incremental.py</td>
+<td>This module implements Method 63 of the 122-method pool used in the flip graph and SAT based search for a sparser rank 23 (or rank 22) bilinear scheme for 3x3 matrix multiplication.</td>
+<td>Method 63 (m63_incremental) within the phase5 S1_exact ledger of the 122-method pool (&quot;100 ways&quot;) used in the search for a rank 22 or support &lt;=137 rank 23 scheme; part of the incremental SAT family o</td>
+</tr>
+<tr>
+<td>phase5/S1_exact/methods/m64_global.py</td>
+<td>Method 64 is a global SAT search for a sparse bilinear (rank 23) scheme for 3x3 matrix multiplication, encoded directly over GF(3) with no starting scheme.</td>
+<td>Corresponds to method #64 (&quot;m64_global&quot;) in the 122 method pool used in the ledger-tracked exact search (S1_exact phase, rank 22/23 target). A successful HIT file with a low support value documents a</td>
+</tr>
+<tr>
+<td>phase5/S1_exact/methods/m66_groebner.py</td>
+<td>This program searches for a sparser bilinear scheme for 3x3 matrix multiplication by testing whether freeing one or two product terms of a known scheme and deleting one nonzero coefficient from their pattern can be completed to a valid, strictly sparser solution of the 729 Brent equations.</td>
+<td>This is method 66 (m66) in the 122-method pool (&quot;100 ways&quot;) used in phase 5, slice S1 (exact search), as part of the campaign searching for a sparser rank 23 or rank 22 scheme than the inherited 138-s</td>
+</tr>
+<tr>
+<td>phase5/S1_exact/verify.py</td>
+<td>This script is an independent checker for candidate bilinear schemes for 3x3 matrix multiplication.</td>
+<td>This is a verification utility, not an experiment runner; it does not itself reproduce a specific table or run folder. It is used to certify any scheme file produced elsewhere in phase5/S1_exact (or o</td>
+</tr>
+<tr>
+<td>phase5/S2_metaheuristics_physics/src/beam_driver.py</td>
+<td>This program (Method 14 in the 100 ways pool) performs a beam search over partial bilinear schemes for 3x3 matrix multiplication, working modulo 3, building a rank-23 scheme product by product.</td>
+<td>Part of the phase5/S2_metaheuristics_physics slice (Method 14, one of the 122-method / &quot;100 ways&quot; pool) searching for a rank 23 scheme with support &lt;= 137, extending products taken from the Smirnov, L</td>
+</tr>
+<tr>
+<td>phase5/S2_metaheuristics_physics/src/bp3_decimate.py</td>
+<td>This program searches for a rank 23 bilinear scheme for 3x3 matrix multiplication over the integers mod 3, using belief propagation with decimation on the Brent equations encoded as a constraint satisfaction problem.</td>
+<td>Part of the rank 23 search campaign (phase5, S2_metaheuristics_physics, method 107 in the 122-method pool) aimed at beating Smirnov support 139 and the inherited support 138 scheme, by finding a zero-</td>
+</tr>
+<tr>
+<td>phase5/S2_metaheuristics_physics/src/eda_driver.py</td>
+<td>Method 13: cross entropy / estimation of distribution search over rank one products (coefficients mod 3) for finding a sparse bilinear scheme for 3x3 matrix multiplication.</td>
+<td>Part of phase5 S2 metaheuristics/physics track, method 13 in the 122 method pool, searching for rank 23 schemes with support &lt;= 137 or improvements near the inherited 138 support scheme R, benchmarked</td>
+</tr>
+<tr>
+<td>phase5/S2_metaheuristics_physics/src/fixed_worker.py</td>
+<td>This script is a worker process used in the m-product rebuild / re-completion approach to finding sparse bilinear schemes for 3x3 matrix multiplication.</td>
+<td>Part of the S2_metaheuristics_physics stage of phase5, supporting the m-product rebuild / re-completion track (track R) used while searching for a scheme better than the inherited 138 support scheme (</td>
+</tr>
+<tr>
+<td>phase5/S2_metaheuristics_physics/src/flipbfs.c</td>
+<td>This program explores the space of bilinear schemes reachable from a given matrix multiplication scheme by flip moves, working modulo 3.</td>
+<td>Used to characterize the flip component around known schemes in the rank 23 (and related rank) search, referenced in the project as methods 110 and 111 in the 122 method pool, part of the flip graph a</td>
+</tr>
+<tr>
+<td>phase5/S2_metaheuristics_physics/src/flipbfs_dy.c</td>
+<td>This program performs an exhaustive breadth first search of the exact flip graph component reachable from a given bilinear scheme for 3x3 matrix multiplication, working over the exact ring Z[1/DEN] rather than floating point or mod p arithmetic.</td>
+<td>Used for exact component reachability checks referenced in the flip graph study of rank 23 schemes, in particular to test whether a rank 22 state or the known support 138 scheme (tag R) is reachable f</td>
+</tr>
+<tr>
+<td>phase5/S2_metaheuristics_physics/src/flipcyc.c</td>
+<td>This program searches for mod 3 bilinear schemes for 3x3 matrix multiplication that stay invariant under the cyclic role swap (u,v,w) -&gt; (v,w,u), while trying to reduce rank and nonzero coefficient support below known values such as Laderman 153 or the inherited 138 scheme.</td>
+<td>Method 80 in the 122-method pool, part of the flip graph search family used in phase5 S2 metaheuristics track to search for sparse cyclic symmetric schemes near rank 22 or 23, contributing candidate l</td>
+</tr>
+<tr>
+<td>phase5/S2_metaheuristics_physics/src/flipcyc_dbg.c</td>
+<td>This C program (method 80, flipcyc) searches for sparse bilinear schemes for 3x3 matrix multiplication while preserving Z3 cyclic symmetry of the scheme under (u,v,w) -&gt; (v,w,u).</td>
+<td>Method 80 in the 122-method pool, part of phase5 S2 metaheuristics/physics track, used to search for sparser or lower-rank cyclic-symmetric variants of the rank-23/138-support scheme R or similar symm</td>
+</tr>
+<tr>
+<td>phase5/S2_metaheuristics_physics/src/flipdy.c</td>
+<td>This program performs an exact flip graph search over the dyadic rationals Z[1/2] (coefficients restricted to n/8 for integer n) looking for sparse rank 23 bilinear schemes for 3x3 matrix multiplication.</td>
+<td>Part of the Phase 5, M5 dyadic track search for a sparse rank 23 (or better) 3x3 matrix multiplication scheme, run against the current best known schemes (inherited exact rank 138 scheme R, or Smirnov</td>
+</tr>
+<tr>
+<td>phase5/S2_metaheuristics_physics/src/flipgf3_la.c</td>
+<td>Searches for sparse rank-R bilinear schemes for 3x3 matrix multiplication by flip-graph search over GF(3), then checks whether they lift to a sparser scheme than the current best.</td>
+<td>Part of the phase 5 M4 walkers / S2 metaheuristics-physics track exploring rank 22 and rank 23 support-138/137 targets against Smirnov support 139 at rank 23. Produces candidate scheme files toward le</td>
+</tr>
+<tr>
+<td>phase5/S2_metaheuristics_physics/src/flipgf3_nov.c</td>
+<td>Searches for sparse bilinear schemes for 3x3 matrix multiplication over GF(3) by random flip graph moves, with a self avoiding novelty variant: previously visited states are only accepted if they improve support, while novel states get a small acceptance bonus.</td>
+<td>Part of the phase 5 flip graph walker sweep (method pool, novelty search variant of flipgf3) used to search for rank reductions and sparse support schemes below the Laderman support 153 baseline, feed</td>
+</tr>
+<tr>
+<td>phase5/S2_metaheuristics_physics/src/flipgf3_tabu.c</td>
+<td>This C program searches for sparse bilinear schemes for 3x3 matrix multiplication by random walking a flip graph over GF(3).</td>
+<td>Used in phase 5, track P or G style flip graph plus simulated annealing walker runs (method M6 in the 122 method pool) searching for a rank 22 or rank 23 scheme with support at or below 137, to be com</td>
+</tr>
+<tr>
+<td>phase5/S2_metaheuristics_physics/src/flipx3.c</td>
+<td>This program searches for lower support bilinear schemes for 3x3 matrix multiplication over GF(3), starting from a given scheme and trying to reduce the number of terms (rank) and then the number of nonzero coefficients (support) while staying a valid mod 3 solution of the Brent equations.</td>
+<td>Belongs to phase5/S2_metaheuristics_physics, part of the 122 method pool comparing search operators (tracks labeled by MODE: SA, TA, GD, ILS, NOV, HH, PR, NMCS, BH) against the baseline flip/reduce/pl</td>
+</tr>
+<tr>
+<td>phase5/S2_metaheuristics_physics/src/flipxd.c</td>
+<td>This C program performs exact flip-graph local search over schemes for 3x3 matrix multiplication, working in the ring Z[1/N] for N given by the DEN environment variable, aiming to find low-rank or sparse (low support) bilinear schemes, especially rank-23 schemes beating Laderman support 153 or approaching the rank-22 target.</td>
+<td>Part of phase 5 slice S2 metaheuristic search track for rank-23 sparse schemes, exploring the flip graph with exact rational arithmetic to find or improve on the inherited 138-support scheme R or appr</td>
+</tr>
+<tr>
+<td>phase5/S2_metaheuristics_physics/src/gf3lns_span.py</td>
+<td>This program is an exact mod-3 large-neighbourhood solver for the 3x3x3 matrix multiplication bilinear scheme search.</td>
+<td>Used to attempt support reduction via local m-product rebuilds (m-product rebuild / neighbourhood moves) on candidate schemes, feeding into the overall search for a rank 22 scheme or a rank 23 scheme</td>
+</tr>
+<tr>
+<td>phase5/S2_metaheuristics_physics/src/hensel.py</td>
+<td>This program takes a rank-R bilinear scheme for 3x3 matrix multiplication that is only known to satisfy the 729 Brent equations modulo a small prime p, and lifts it to an exact solution usable in the study.</td>
+<td>Used in the lifting step of the modp-search-then-lift pipeline described in the project (mod-p search over F2,F3,F5,F7 followed by Hensel/rational lifting to Q or Z[1/2]) to promote a candidate rank-2</td>
+</tr>
+<tr>
+<td>phase5/S2_metaheuristics_physics/src/launch.py</td>
+<td>This module is a small helper library for slice S2 of the matrix multiplication tensor search project.</td>
+<td></td>
+</tr>
+<tr>
+<td>phase5/S2_metaheuristics_physics/src/lns.py</td>
+<td>This program performs a SAT-based large-neighbourhood search (LNS) to reduce the support (number of nonzero coefficients) of a rank-23 bilinear scheme for 3x3 matrix multiplication over GF(2), while keeping the rank fixed at 23.</td>
+<td>Part of the rank-23 sparsification effort (support reduction below the inherited 138 and published Smirnov 139 results, target support &lt;=137 for rank 23). Identical copies of this file appear across c</td>
+</tr>
+<tr>
+<td>phase5/S2_metaheuristics_physics/src/make_result.py</td>
+<td>This script builds the final result report RESULT_phase5_S2.md for the metaheuristics and physics-inspired slice of phase 5 of the matrix multiplication tensor search.</td>
+<td>Produces RESULT_phase5_S2.md, the results table for slice S2 (metaheuristics and physics-inspired methods) of phase 5 of the search for sparser bilinear schemes for 3x3 matrix multiplication, as gover</td>
+</tr>
+<tr>
+<td>phase5/S2_metaheuristics_physics/src/qubo3_anneal.py</td>
+<td>This program searches for a rank 23 bilinear (noncommutative) scheme for 3x3 matrix multiplication with a bounded number of nonzero coefficients, using simulated annealing over coefficients taken from the finite field F_3 (values 0, 1, 2).</td>
+<td>Labeled in its own docstring as method 37 (&quot;qudit QUBO over F_3&quot;) within the 122-method pool (the &quot;100 ways&quot;), under phase5 slice S2 (metaheuristics / physics-inspired search), targeting a rank 23 sch</td>
+</tr>
+<tr>
+<td>phase5/S2_metaheuristics_physics/src/queue_runner.py</td>
+<td>This script is a simple job scheduler used in slice S2 (metaheuristics and physics based search) of the matrix multiplication tensor decomposition study.</td>
+<td>This is infrastructure, not itself a search method. It is the queue runner used for slice S2 of the campaign (phase5/S2_metaheuristics_physics), used to run batches of metaheuristic or physics inspire</td>
+</tr>
+<tr>
+<td>phase5/S2_metaheuristics_physics/src/rebuild_worker.py</td>
+<td>This script performs one exact rebuild attempt over the field mod 3 for an arbitrary rank-23 bilinear scheme used in the matrix multiplication search (slice S2).</td>
+<td>Part of the slice S2 metaheuristics/physics track rebuild experiments (phase5/S2_metaheuristics_physics), used for m-product rebuild attempts on rank-23 schemes to try to reach the support &lt;= 137 targ</td>
+</tr>
+<tr>
+<td>phase5/S2_metaheuristics_physics/src/replica_rings.py</td>
+<td>This script, labeled Method 109, is a replica exchange (parallel tempering style) driver for the search for sparse bilinear schemes for 3x3 matrix multiplication.</td>
+<td>Part of the Phase 5, Slice S2 metaheuristics and physics track (directory phase5/S2_metaheuristics_physics), identified as Method 109 in the 122 method pool (&quot;100 ways&quot;). It targets rank 23 with suppo</td>
+</tr>
+<tr>
+<td>phase5/S2_metaheuristics_physics/src/spectral_gap.py</td>
+<td>This script estimates the spectral gap of the random walk on the flip graph, restricted to connected components that were capped during a breadth first search (flipbfs).</td>
+<td>Supports method 110 (flip graph spectral gap analysis) in phase5 track S2 (metaheuristics and physics based methods), part of the 122 method pool used to study the flip graph structure for 3x3 matrix</td>
+</tr>
+<tr>
+<td>phase5/S2_metaheuristics_physics/src/verify.py</td>
+<td>This program is an independent exact verifier for candidate 3x3 matrix multiplication bilinear schemes produced during the search campaign.</td>
+<td>This is a verification utility, not an experiment driver. It is used across slice S2 (metaheuristics/physics) and shared via the identical copy in hpc/common/verify.py to confirm the rank and exact su</td>
+</tr>
+<tr>
+<td>phase5/S2_metaheuristics_physics/src/vns_driver.py</td>
+<td>This program runs a search driver that tries to reduce the number of nonzero coefficients (support) of a known exact bilinear scheme for 3x3 matrix multiplication, while keeping the scheme exact modulo 3.</td>
+<td>This is the driver for method 70 (m-product SAT rebuild neighbourhoods, VNS mode) and method 108 (population annealing with exact repair, PA mode) referenced in the 122 method pool of the sparsificati</td>
+</tr>
+<tr>
+<td>phase5/S3_continuous_bounds/_t3.py</td>
+<td>This script is a quick smoke test for the fast Levenberg Marquardt style solver used to search for rank 23 bilinear schemes for 3x3 matrix multiplication.</td>
+<td>This is not tied to a specific numbered method, track, or ledger row in the study. It is an ad hoc check of the fast_lm solver in numcore.py for rank 23 (target used in the phase5/S3_continuous_bounds</td>
+</tr>
+<tr>
+<td>phase5/S3_continuous_bounds/_timing.py</td>
+<td>This script is a small timing probe for the Levenberg-Marquardt based search used to find rank 23 bilinear schemes for 3x3 matrix multiplication.</td>
+<td>No table or named experiment result. It is a timing check supporting the continuous relaxation / Levenberg-Marquardt search for rank 23 schemes described in phase5 S3 (continuous bounds), used to gaug</td>
+</tr>
+<tr>
+<td>phase5/S3_continuous_bounds/_timing2.py</td>
+<td>This is a small ad hoc timing script used during development of the continuous local-search solver for rank 23 bilinear schemes of 3x3 matrix multiplication.</td>
+<td>This script does not reproduce a specific tabulated result, scheme, or ledger row. It is a one off manual timing probe for the rank 23 continuous bounds work in phase5/S3_continuous_bounds, used to in</td>
+</tr>
+<tr>
+<td>phase5/S3_continuous_bounds/analysis_87_117.py</td>
+<td>This script performs a non-scoring diagnostic analysis of bilinear schemes for 3x3 matrix multiplication found in the project archive.</td>
+<td>Produces the data behind study items #87 (Jacobian rank and deformation-family dimension at every verified rank-23 scheme in the archive, plus an HKS sample of 30) and #117 (isolation check of the 138</td>
+</tr>
+<tr>
+<td>phase5/S3_continuous_bounds/build_result.py</td>
+<td>This script builds the final human-readable report for slice S3 of phase 5 (continuous optimisation and numerical algebraic geometry methods applied to the search for sparser 3x3 matrix multiplication bilinear schemes).</td>
+<td>Produces RESULT_phase5_S3.md, the phase 5 slice S3 result report covering continuous-optimisation and numerical-algebraic-geometry lower bound methods (method numbers up to 24 in the pool, referenced</td>
+</tr>
+<tr>
+<td>phase5/S3_continuous_bounds/charzero_116.py</td>
+<td>This script decides, over fields of characteristic 0 (the rationals Q and the complex numbers C), whether a rank-22 bilinear scheme for 3x3 matrix multiplication can be built by keeping 19 of 23 products of a track R candidate scheme and replacing the remaining 4 products (the m=4 survivors found by the phase4 track R filter).</td>
+<td>Produces charzero_116.json, the char-0 (field independent) rank-3 residual certificates for the 18 m=4 track R survivor subsets referenced in the module docstring as method #116 / #46 in the 122 metho</td>
+</tr>
+<tr>
+<td>phase5/S3_continuous_bounds/krawczyk_23.py</td>
+<td>This program applies Krawczyk interval-arithmetic certification to a numerical solution of the Brent equations for a given 3x3x3 matrix multiplication scheme.</td>
+<td>Produces an interval-certification check for a given scheme (for example &quot;laderman&quot;, the baseline rank 23 scheme, or scheme &quot;R&quot;, the inherited rank 23/support 138 scheme referenced in the project) as</td>
+</tr>
+<tr>
+<td>phase5/S3_continuous_bounds/methods.py</td>
+<td>Runs one of several numerical search methods (m22, m82 through m91, m24 family, m89) that look for a sparse exact bilinear scheme for 3x3 matrix multiplication of rank 22 or 23.</td>
+<td>Produces the numeric-search contributions to slice S3 continuous bounds runs feeding the ledger rows for rank 22/23 sparsity search; method tags like m22_lmlift, m82_irls, m83_projgrad, m25_qat, m17_r</td>
+</tr>
+<tr>
+<td>phase5/S3_continuous_bounds/numcore.py</td>
+<td>Numerical core library for slice S3 (continuous bounds track) of the 3x3 matrix multiplication rank search.</td>
+<td>Supports slice S3 continuous-bounds work: refining and rationally lifting numeric rank-22/23 candidate schemes, and perturbation/tangent-space analysis around the planted 138-term scheme (best138_solu</td>
+</tr>
+<tr>
+<td>phase5/S3_continuous_bounds/s3common.py</td>
+<td>This module is a shared support library for slice S3 (phase 5, continuous bounds) of the 3x3 matrix multiplication scheme search.</td>
+<td>Supports slice S3 (continuous bounds, phase 5) of the matrix-multiplication-tensor-3x3 hill campaign. It is infrastructure (verifier, I/O, scoreboard) shared by S3 methods rather than itself producing</td>
+</tr>
+<tr>
+<td>phase5/S4_algebra_combinatorics/build_jobs.py</td>
+<td>This script builds the job queue for slice S4 of the matrix multiplication search campaign.</td>
+<td>Builds the S4 slice job set referenced in the study as methods 26, 92, 27, 94, 95, 31, 33, 103, 98, 35, 105, 102, and 106 of the 122-method pool. These target rank 22 schemes (most jobs), rank 23 with</td>
+</tr>
+<tr>
+<td>phase5/S4_algebra_combinatorics/linsat.py</td>
+<td>This module builds a SAT encoding that tests whether a rank r bilinear scheme for multiplying two 3x3 matrices exists over a small finite ring (F2, F3, F4, F5, F7, F9 or Z4).</td>
+<td>This module is the shared encoding library behind the SAT-based searches in the campaign, used across phase5 slice S4, phase6 sym_irreducible, and the hpc common search code. It underlies the construc</td>
+</tr>
+<tr>
+<td>phase5/S4_algebra_combinatorics/linworker.py</td>
+<td>This script is a worker process that builds one linear-algebra-over-SAT (linsat) instance from a job specification, solves it with the CaDiCaL SAT solver through the pysat interface, and writes the outcome to a result file.</td>
+<td>This is a generic worker used across the SAT based search tracks of the campaign (tracks referred to elsewhere as S and T, and the broader flip graph and SAT/CP-SAT search for sparse bilinear schemes</td>
+</tr>
+<tr>
+<td>phase5/S4_algebra_combinatorics/make_result.py</td>
+<td>This script assembles a human readable results report for slice S4 (algebra, representation theory, number theory, and combinatorial designs methods) of phase 5 of the matrix multiplication search campaign.</td>
+<td>Produces RESULT_phase5_S4.md for phase 5 slice S4 (algebra, representation theory, number theory, combinatorial designs) of the 3x3 matrix multiplication tensor rank/support search. It summarizes the</td>
+</tr>
+<tr>
+<td>phase5/S4_algebra_combinatorics/methods_s4.py</td>
+<td>This module is a job-builder for the slice-S4 line of experiments in the 3x3 matrix multiplication tensor decomposition search.</td>
+<td>Supports slice S4 of the method pool (methods using S4-type symmetric orbit constructions, AG(2,3)/Fano/Toeplitz style cell menus, and the mod-2 leading-collision construction referred to as method 31</td>
+</tr>
+<tr>
+<td>phase5/S4_algebra_combinatorics/process_s4.py</td>
+<td>This program converts finished SAT/UNSAT search runs from the linworker engine into scoreboard rows for the 3x3 matrix multiplication rank/support search.</td>
+<td>Builds the phase5 S4 scoreboard rows referenced by PREREG_phase5, covering runs over rings F3, F5, F7 (and raw SAT/UNSAT/TIMEOUT/CRASH records for other rings) searching for schemes of rank 22 or an i</td>
+</tr>
+<tr>
+<td>phase5/S4_algebra_combinatorics/queue_driver.py</td>
+<td>This script is a simple local job scheduler for the matrix multiplication search campaign.</td>
+<td>This script is infrastructure, not an experiment itself. It is the generic runner used across phases 5 and 6 and the hpc track to execute batches of linworker.py search jobs (for example Brent equatio</td>
+</tr>
+<tr>
+<td>phase5/S4_algebra_combinatorics/s4lib.py</td>
+<td>This module is a small job manager library used by the S4 symmetric-group search scripts in the matrix multiplication rank search project.</td>
+<td>This module is infrastructure, not an experiment itself. It underlies the S4 symmetry based search tracks (phase5 S4_algebra_combinatorics and phase6 sym_irreducible) that attempt to find sparser rank</td>
+</tr>
+<tr>
+<td>phase5/S4_algebra_combinatorics/sym_s4.py</td>
+<td>This module provides the linear symmetry group of the 3x3 matrix multiplication tensor over a finite field or ring, used throughout the search campaign to identify equivalent bilinear schemes and to restrict or expand the search space by known symmetries.</td>
+<td>Does not by itself reproduce a specific numbered result, table, or run folder; it is infrastructure used across phase5 (S4_algebra_combinatorics) and phase6 (sym_irreducible) and the hpc/common tree t</td>
+</tr>
+<tr>
+<td>phase5/S4_algebra_combinatorics/syzygy101.py</td>
+<td>This program classifies the possible small zero sum relations (syzygies) among rank one tensors over the finite field F2, for sums of k = 2, 3, or 4 terms.</td>
+<td>Produces reference combinatorial data (class list in syzygy101_classes.json) used in phase5 slice S4 (algebra and combinatorics track) to reason about possible 2-adic level syzygies when analyzing or</td>
+</tr>
+<tr>
+<td>phase5/S4_algebra_combinatorics/verify_s4.py</td>
+<td>This script is an independent exact checker for a proposed 3x3 matrix multiplication bilinear scheme.</td>
+<td>Not an experiment-producing script itself; it is the independent correctness check used to confirm the rank and support figures reported for candidate schemes in slice S4 of phase 5 (for example confi</td>
+</tr>
+<tr>
+<td>phase5/S5_ml_reformulations_process/canon_fast.py</td>
+<td>This program groups the 17376 HKS bilinear schemes for 3x3 matrix multiplication (loaded from hks_all.npy) into equivalence classes under a large symmetry group, so that the census of distinct schemes can be counted without double counting symmetric copies.</td>
+<td>Produces the canonical class count census over the 17376 HKS schemes referenced in the S5 slice (S5_ml_reformulations_process), used as a fast upper bound on distinct scheme classes prior to or alongs</td>
+</tr>
+<tr>
+<td>phase5/S5_ml_reformulations_process/drv_112_scored.py</td>
+<td>This script runs a timed scored evaluation (run 112) of a flip-graph random walk search for sparser bilinear schemes of 3x3 matrix multiplication.</td>
+<td>Part of the #112 scored run in the S5 track (ml_reformulations_process) of phase 5, evaluating the best evolved heuristic from runs_112/best.py against allowed starting schemes Smirnov, laneA139,</td>
+</tr>
+<tr>
+<td>phase5/S5_ml_reformulations_process/drv_119.py</td>
+<td>This script is method #119 in the phase5 S5 ml_reformulations_process track.</td>
+<td>Method #119 of the 122 method pool (the &quot;100 ways&quot; ledger) in phase5 S5_ml_reformulations_process, aimed at finding rank-23 waypoints with support at or below 138 by way of intermediate rank-24 states</td>
+</tr>
+<tr>
+<td>phase5/S5_ml_reformulations_process/drv_119v3.py</td>
+<td>This script is one attempt (labelled #119, variant v3) in the search for a sparser bilinear scheme for 3x3 matrix multiplication.</td>
+<td></td>
+</tr>
+<tr>
+<td>phase5/S5_ml_reformulations_process/drv_39.py</td>
+<td>This script (driver 39 of the phase5 S5 ml_reformulations_process batch) tries to speed up flip-graph search for sparse bilinear schemes of 3x3 matrix multiplication by learning a simple move-selection policy.</td>
+<td>Part of the phase5 S5_ml_reformulations_process slice, method #39 of the 122-method pool, exploring learned move-selection policies against flip-graph walks seeded from Smirnov, Laderman, and laneA139</td>
+</tr>
+<tr>
+<td>phase5/S5_ml_reformulations_process/drv_39v2.py</td>
+<td>This script is one driver in a search for a sparser bilinear scheme for 3x3 matrix multiplication (the hill alejandrozu/matrix-multiplication-tensor-3x3).</td>
+<td>Part of the phase5/S5_ml_reformulations_process exploration (method #39, variant v2, one of the pool of about 122 search methods, S5 ledger rows). It is a candidate-generating driver intended to find</td>
+</tr>
+<tr>
+<td>phase5/S5_ml_reformulations_process/drv_40_115.py</td>
+<td>This driver builds surrogate machine learning models over cube features for the freed product subset search used in the matrix multiplication scheme hunt.</td>
+<td>Methods #40 and #115 of the 122 method pool (the 100 ways) referenced in the phase5 S5 ledger, in the ml_reformulations_process track. The scored portion targets the Smirnov 139 class rank 23 scheme a</td>
+</tr>
+<tr>
+<td>phase5/S5_ml_reformulations_process/drv_40_115v2.py</td>
+<td>This driver runs two related experiments (labeled #40 and #115 in the project method pool) that try to use machine learning on cube features to speed up the SAT search for a sparser rank 23 bilinear scheme for 3x3 matrix multiplication.</td>
+<td>Produces the results referenced in the project pool as method #40 (SAT/UNSAT classifier feasibility check, found not trainable because all logged cubes are UNSAT) and method #115 (active learning cube</td>
+</tr>
+<tr>
+<td>phase5/S5_ml_reformulations_process/drv_41.py</td>
+<td>This driver is method #41 (version 2) of the 100 ways pool in phase5 (S5_ml_reformulations_process).</td>
+<td>Reproduces method #41 v2 in the 122-method pool (S5_ml_reformulations_process, phase 5), a sparse-biased generative sampling plus SAT-repair search for sparser rank-23 bilinear schemes, targeting supp</td>
+</tr>
+<tr>
+<td>phase5/S5_ml_reformulations_process/drv_42.py</td>
+<td>This driver tests whether interpolating between known rank 23 bilinear schemes for 3x3 matrix multiplication, in product set space, can produce a new rank 23 scheme with at most 138 nonzero coefficients (mod 3).</td>
+<td>Part of method #42 in the 122 method pool (&quot;100 ways&quot;) used during Lane B / S5 phase of the search for a sparser rank 23 or rank 22 bilinear scheme, against the baseline 138 support scheme (scheme R)</td>
+</tr>
+<tr>
+<td>phase5/S5_ml_reformulations_process/drv_43.py</td>
+<td>This script (driver #43) tunes the parameters of a mod-3 simulated-annealing flip walker called flipgf3, used to search for sparse bilinear schemes for 3x3 matrix multiplication.</td>
+<td>Part of the phase5 S5_ml_reformulations_process slice, driver number 43 in the 122-method pool (&quot;100 ways&quot;), one of many candidate streamliner tuning methods explored for pushing the 3x3 matrix multip</td>
+</tr>
+<tr>
+<td>phase5/S5_ml_reformulations_process/drv_43s.py</td>
+<td>This script performs a scored re-run of the flipgf3 search program using the best configuration found by a prior Bayesian-optimization stage (run folder runs_43), seeded from two different starting schemes (Smirnov and cbh).</td>
+<td>Corresponds to ledger entry #43s (stage re-run following method #43) in the phase5 S5_ml_reformulations_process track, verifying the BO-best configuration from the Smirnov and cbh starting schemes can</td>
+</tr>
+<tr>
+<td>phase5/S5_ml_reformulations_process/drv_44.py</td>
+<td>This script is driver #44 in the phase5 S5 ledger of the 3x3 matrix multiplication rank search.</td>
+<td>Produces the result records for method #44 (program synthesis of index-pattern rules with shift-invariant products) in the 122 method pool, part of the phase5 S5 track of the project ledger. The in-ke</td>
+</tr>
+<tr>
+<td>phase5/S5_ml_reformulations_process/drv_44x.py</td>
+<td>This script is experiment method #44 in phase5 slice S5.</td>
+<td>Reproduces experiment method #44 (&quot;Program synthesis of index-pattern rules&quot;) from the 122 method pool referenced in phase5 slice S5 of the research campaign. The stated gate check for this method is</td>
+</tr>
+<tr>
+<td>phase5/S5_ml_reformulations_process/drv_47.py</td>
+<td>This script is one of the &quot;100 ways&quot; method pool drivers used in the search for a sparser rank-23 bilinear scheme for 3x3 matrix multiplication (method #47).</td>
+<td>Produces raw search output for method #47 (Jennrich / matrix-pencil seeded ALS with sparsifying L1 pass) in the 122-method pool (&quot;100 ways&quot;) used in phase5 slice S5 of the project. Any exact rank-23 c</td>
+</tr>
+<tr>
+<td>phase5/S5_ml_reformulations_process/drv_census.py</td>
+<td>This script performs a census over matrix multiplication bilinear schemes collected during the search campaign.</td>
+<td>Produces the inputs for method #120 (canonicalisation of the 17,376 HKS schemes under the tensor and permutation symmetry group) and methods #49 and #118 (coefficient-ring census, including identifyin</td>
+</tr>
+<tr>
+<td>phase5/S5_ml_reformulations_process/flipdy.c</td>
+<td>This program performs an exact flip graph search over the dyadic rationals Z[1/2] (coefficients restricted to n/8 for integer n) looking for sparse rank 23 bilinear schemes for 3x3 matrix multiplication.</td>
+<td>Part of the Phase 5, M5 dyadic track search for a sparse rank 23 (or better) 3x3 matrix multiplication scheme, run against the current best known schemes (inherited exact rank 138 scheme R, or Smirnov</td>
+</tr>
+<tr>
+<td>phase5/S5_ml_reformulations_process/flipgf3.c</td>
+<td>This C program searches, over GF(3), for sparse bilinear (rank-one) decompositions of the 3x3 matrix multiplication tensor.</td>
+<td>One of the flip-graph GF(3) search engines (track G / Kauers-Moosbauer style flips with mod-3 search) used across phase5 and hpc parts of the campaign to search for rank 22 or rank 23 support &lt;=137 sc</td>
+</tr>
+<tr>
+<td>phase5/S5_ml_reformulations_process/flipgf3_nov.c</td>
+<td>Searches for sparse bilinear schemes for 3x3 matrix multiplication over GF(3) by random flip graph moves, with a self avoiding novelty variant: previously visited states are only accepted if they improve support, while novel states get a small acceptance bonus.</td>
+<td>Part of the phase 5 flip graph walker sweep (method pool, novelty search variant of flipgf3) used to search for rank reductions and sparse support schemes below the Laderman support 153 baseline, feed</td>
+</tr>
+<tr>
+<td>phase5/S5_ml_reformulations_process/hksparse.py</td>
+<td>This module parses matrix multiplication schemes written in a compact human readable exp notation, the form (a..)<em>(b..)</em>(c..), into numeric rank-one term rows usable by the rest of the toolchain.</td>
+<td>This module is a format conversion utility used in the S5_ml_reformulations_process slice of phase5. It does not itself reproduce a specific tagged result, rank, or ledger row; it supports reproductio</td>
+</tr>
+<tr>
+<td>phase5/S5_ml_reformulations_process/idxsat.py</td>
+<td>This program searches, modulo 3, for a rank 23 bilinear scheme for 3x3 matrix multiplication that is invariant under a cyclic index shift symmetry (r,c) -&gt; (r+1,c+1) applied simultaneously to the A, B and X (result) matrices.</td>
+<td>Part of the search for sparser rank 22 or rank 23 x 3x3 matrix multiplication schemes on the flip graph hill, specifically method #44 in the 122 method pool, exploring the index shift symmetry class o</td>
+</tr>
+<tr>
+<td>phase5/S5_ml_reformulations_process/m112.py</td>
+<td>This program (method #112 in the project's method pool) performs a tiny-budget generator-guided program search, in the style of AlphaEvolve, over scoring heuristics for the flip-graph local search walker pywalk.</td>
+<td>Method #112 in the 122-method pool (the &quot;100 ways&quot; heuristic search methods), part of phase5 S5_ml_reformulations_process. It is an exploratory ML-style search for a sparser rank-23 scheme, targeting</td>
+</tr>
+<tr>
+<td>phase5/S5_ml_reformulations_process/make_report.py</td>
+<td>This script builds the final markdown report for slice S5 (machine learning, reformulations, process track) of the phase 5 search for a sparse bilinear scheme for 3x3 matrix multiplication.</td>
+<td>Produces RESULT_phase5_S5.md, the official result report for phase 5 slice S5 (machine learning, reformulations, process track) of the matrix multiplication tensor search campaign, summarizing the sco</td>
+</tr>
+<tr>
+<td>phase5/S5_ml_reformulations_process/pywalk.py</td>
+<td>This module implements a pure Python mod-3 flip graph walker used to search for sparser bilinear schemes (algorithms) for 3x3 matrix multiplication.</td>
+<td>This file is the shared engine for methods #39, #112 and #114 in the 122 method pool (phase5 / S5_ml_reformulations_process slice). It does not by itself reproduce a specific tracked result (such as t</td>
+</tr>
+<tr>
+<td>phase5/S5_ml_reformulations_process/queue.py</td>
+<td>This script runs a list of slice driver scripts one after another, making sure only one runs at a time (one core in use).</td>
+<td></td>
+</tr>
+<tr>
+<td>phase5/S5_ml_reformulations_process/repair.py</td>
+<td>This module provides a function to repair a partial 3x3x3 matrix multiplication bilinear scheme over GF(3) by filling in missing triples using a SAT solver with a bounded conflict budget.</td>
+<td>Used within the phase5 S5_ml_reformulations_process track of the mod-3 (F3) search and repair pipeline described in the project as part of the Lane A/B flip graph and mod-p lifting workflow aimed at f</td>
+</tr>
+<tr>
+<td>phase5/S5_ml_reformulations_process/runs_112/best.py</td>
+<td>This file defines a single scoring function used to rank candidate solutions during the matrix multiplication scheme search.</td>
+<td>This file supports the S5 slice of phase 5 (ml_reformulations_process) search infrastructure, specifically the scoring logic used in run 112 (runs_112) of that process. It does not itself reproduce a</td>
+</tr>
+<tr>
+<td>phase5/S5_ml_reformulations_process/runs_census/addition_papers/small_verify_52.py</td>
+<td>This script checks that a specific rank 23 bilinear scheme for multiplying two 3x3 matrices is correct.</td>
+<td>This script reproduces a correctness check for one specific rank 23 bilinear multiplication scheme for 3x3 matrices, part of the addition_papers collection of verification scripts under phase5/S5_ml_r</td>
+</tr>
+<tr>
+<td>phase5/S5_ml_reformulations_process/s5lib.py</td>
+<td>This module is a shared helper library for slice S5 of the matrix multiplication search campaign, which explores ml reformulation style methods for 3x3 matrix multiplication schemes.</td>
+<td>Supports the slice S5 methods pool referenced in the project report (the 122 method pool, ledger rows for slice S5) by providing the common scoreboard logging and job launching infrastructure. It does</td>
+</tr>
+<tr>
+<td>phase5/S5_ml_reformulations_process/verify_s5.py</td>
+<td>This script is an independent exact verifier for candidate 3x3 matrix multiplication bilinear schemes.</td>
+<td>Used in slice S5 (phase 5, S5_ml_reformulations_process) as the independent cross-check step for any candidate scheme before it is recorded, including the inherited rank 23 support 138 scheme (&quot;R&quot;) an</td>
+</tr>
+</tbody>
+</table>
+<h2 id="phase6-23-programs">phase6 (23 programs)</h2>
+<table>
+<thead>
+<tr>
+<th>File</th>
+<th>Purpose</th>
+<th>Produced</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>phase6/cc_sym/ccdriver.py</td>
+<td>This script is a parallel job driver for the cube-and-conquer style search used in the 3x3 matrix multiplication tensor decomposition study.</td>
+<td>This driver is the parallel execution use for the cube-and-conquer (cc_sym) phase of the search described in phase6, used to run batches of cube subproblems referenced in the cube-and-conquer tracks o</td>
+</tr>
+<tr>
+<td>phase6/cc_sym/ccube.py</td>
+<td>This script solves one cube of a split search space for a single coefficient slot of a bilinear scheme, used inside the cube-and-conquer SAT search for sparse 3x3 matrix multiplication schemes.</td>
+<td>Used as the per-cube worker in the cube-and-conquer SAT search track (track T, phases referencing cube-and-conquer in the project vocabulary) that explores the search space for sparser bilinear scheme</td>
+</tr>
+<tr>
+<td>phase6/classify139.py</td>
+<td>This script classifies a collection of rank 139 bilinear schemes for 3x3 matrix multiplication into equivalence classes under GL3 basis change (gauge) symmetry.</td>
+<td>Part of the phase6 classification work on the 139 nonzero coefficient rank 139 schemes referenced in the project as the 139 classes (Smirnov, Lane A, c235e, class D). It produces the classify139_resul</td>
+</tr>
+<tr>
+<td>phase6/classify139b.py</td>
+<td>This script checks whether a set of rank 139 bilinear schemes for 3x3 matrix multiplication are equivalent to each other under the known symmetry group (GL3 basis changes on each of the three factor slots, plus the slot permutation roles).</td>
+<td></td>
+</tr>
+<tr>
+<td>phase6/drv_census.py</td>
+<td>This script is a worker process that drives a batch flip-graph census over a list of candidate bilinear schemes for 3x3 matrix multiplication.</td>
+<td>Part of the phase6 flip graph census step of the campaign, used to scan many candidate schemes (tracked via jobs.json) for flip graph component size, rank drop hits, and minimum support, in search of</td>
+</tr>
+<tr>
+<td>phase6/drv_census2.py</td>
+<td>This script drives a worker-level census of flip graph components around a pool of candidate schemes for 3x3 matrix multiplication.</td>
+<td>Part of the phase6 census sweep that scans flip graph neighbourhoods of a pool of candidate schemes (the 122-method pool referenced in the project notes) looking for rank drops or reduced support rela</td>
+</tr>
+<tr>
+<td>phase6/drv_exc.py</td>
+<td>This script is a driver that launches a compiled flip-graph search program several times, each time seeding it from the published Smirnov rank 23 scheme and letting it explore nearby schemes with an excursion (temporary support increase) before pulling support back down.</td>
+<td>Part of the phase6 excursion based search starting from the Smirnov rank 23 support 139 scheme, attempting to reach the inherited rank 23 support 138 scheme ('ours138') or something better, by allowin</td>
+</tr>
+<tr>
+<td>phase6/drv_exc2.py</td>
+<td>This script launches a batch of search runs of the flipbfs_exc.exe program, which explores flip-graph neighbourhoods starting from the Smirnov rank 139 scheme to try to find a sparser or lower rank bilinear scheme for 3x3 matrix multiplication.</td>
+<td></td>
+</tr>
+<tr>
+<td>phase6/drv_plusbfs.py</td>
+<td>This script is a driver that runs the flipbfs_plus.exe search tool multiple times with a sweep of support cap settings.</td>
+<td>Part of the phase6 flip graph breadth first search sweep used to try to reduce the support of the rank 23 Smirnov scheme toward the target of 137 or below, using the inherited rank 23 support 138 sche</td>
+</tr>
+<tr>
+<td>phase6/flipbfs.c</td>
+<td>This program explores the space of bilinear schemes reachable from a given matrix multiplication scheme by flip moves, working modulo 3.</td>
+<td>Used to characterize the flip component around known schemes in the rank 23 (and related rank) search, referenced in the project as methods 110 and 111 in the 122 method pool, part of the flip graph a</td>
+</tr>
+<tr>
+<td>phase6/flipbfs_exc.c</td>
+<td>This C program is a phase 6 search tool for the 3x3 matrix multiplication bilinear scheme hunt (mod 3).</td>
+<td>Part of phase 6 flip graph excursion search described in the project report (flip graph / flips / reductions, tracks involving rank 23 home states and rank 24 excursions). Used to search around the in</td>
+</tr>
+<tr>
+<td>phase6/flipbfs_plus.c</td>
+<td>This program performs an exhaustive breadth first search over the flip graph of bilinear schemes for 3x3 matrix multiplication mod 3, augmented with plus transitions that temporarily raise rank by one.</td>
+<td>Part of phase 6 of the project, the exhaustive flip plus BFS exploration of the rank 23 to 24 neighbourhood used to search for rank hits below 23 or support hits at or below the TARGETSUP threshold, f</td>
+</tr>
+<tr>
+<td>phase6/gl3equiv.py</td>
+<td>This module tests whether two mod-3 rank-23 bilinear schemes for 3x3 matrix multiplication are equivalent under the group GL3(F3)^3 combined with the S3 role permutations of the three matrix slots (the symmetry swapping which factor plays the role of U, V, or W).</td>
+<td>This is a verification and deduplication utility used across the rank-23 mod-3 search effort (tracks P, G, R, A, B, T and the flip graph search); it does not itself produce a tracked report table or s</td>
+</tr>
+<tr>
+<td>phase6/hks_sig2.py</td>
+<td>This script computes a canonical invariant signature for a batch of rank 23 bilinear schemes stored in an array, so that near duplicate or equivalent schemes can be detected by comparing hash values instead of comparing raw tensors.</td>
+<td>Part of the phase6 deduplication and signature analysis of candidate schemes generated in phase5, specifically consuming the hks_all.npy array from the S5_ml_reformulations_process hks directory refer</td>
+</tr>
+<tr>
+<td>phase6/rebuild4_sweep.py</td>
+<td>This program performs an exhaustive m=4 rebuild sweep, modulo 3, over a rank-23 bilinear scheme for 3x3 matrix multiplication.</td>
+<td>Used for the m=4 rebuild sweep track of the phase5/phase6 rebuild experiments (re-completion of m freed products, referred to in project notes as the m-product rebuild or neighbourhoods search), attem</td>
+</tr>
+<tr>
+<td>phase6/sym_irreducible/linsat.py</td>
+<td>This module builds a SAT encoding that tests whether a rank r bilinear scheme for multiplying two 3x3 matrices exists over a small finite ring (F2, F3, F4, F5, F7, F9 or Z4).</td>
+<td>This module is the shared encoding library behind the SAT-based searches in the campaign, used across phase5 slice S4, phase6 sym_irreducible, and the hpc common search code. It underlies the construc</td>
+</tr>
+<tr>
+<td>phase6/sym_irreducible/linworker.py</td>
+<td>This script is a worker process that builds one linear-algebra-over-SAT (linsat) instance from a job specification, solves it with the CaDiCaL SAT solver through the pysat interface, and writes the outcome to a result file.</td>
+<td>This is a generic worker used across the SAT based search tracks of the campaign (tracks referred to elsewhere as S and T, and the broader flip graph and SAT/CP-SAT search for sparse bilinear schemes</td>
+</tr>
+<tr>
+<td>phase6/sym_irreducible/methods_s4.py</td>
+<td>This module is a job-builder for the slice-S4 line of experiments in the 3x3 matrix multiplication tensor decomposition search.</td>
+<td>Supports slice S4 of the method pool (methods using S4-type symmetric orbit constructions, AG(2,3)/Fano/Toeplitz style cell menus, and the mod-2 leading-collision construction referred to as method 31</td>
+</tr>
+<tr>
+<td>phase6/sym_irreducible/queue_driver.py</td>
+<td>This script is a simple local job scheduler for the matrix multiplication search campaign.</td>
+<td>This script is infrastructure, not an experiment itself. It is the generic runner used across phases 5 and 6 and the hpc track to execute batches of linworker.py search jobs (for example Brent equatio</td>
+</tr>
+<tr>
+<td>phase6/sym_irreducible/s4lib.py</td>
+<td>This module is a small job manager library used by the S4 symmetric-group search scripts in the matrix multiplication rank search project.</td>
+<td>This module is infrastructure, not an experiment itself. It underlies the S4 symmetry based search tracks (phase5 S4_algebra_combinatorics and phase6 sym_irreducible) that attempt to find sparser rank</td>
+</tr>
+<tr>
+<td>phase6/sym_irreducible/sym_s4.py</td>
+<td>This module provides the linear symmetry group of the 3x3 matrix multiplication tensor over a finite field or ring, used throughout the search campaign to identify equivalent bilinear schemes and to restrict or expand the search space by known symmetries.</td>
+<td>Does not by itself reproduce a specific numbered result, table, or run folder; it is infrastructure used across phase5 (S4_algebra_combinatorics) and phase6 (sym_irreducible) and the hpc/common tree t</td>
+</tr>
+<tr>
+<td>phase6/z13_orbit/z13_all_embeddings.py</td>
+<td>This program classifies all conjugacy classes of order-13 subgroups of GL3(F3)^3 x S3 that can act as a symmetry on a rank-13 bilinear scheme for 3x3 matrix multiplication.</td>
+<td>Produces the classification of order-13 subgroup embeddings referenced in the study as the argument that any invariant scheme with a symmetry group of order 13 (via a Singer cycle in GL3(F3)^3) is exc</td>
+</tr>
+<tr>
+<td>phase6/z13_orbit/z13_orbit.py</td>
+<td>This program gives an exact, computer-checked proof over the finite field F3 that no symmetric decomposition of the matrix multiplication tensor &lt;3,3,3&gt; of rank less than 26 can be invariant under a given Z13 (Singer-cycle) simultaneous conjugation symmetry.</td>
+<td>Produces the exact exclusion result for Z13 (Singer-cycle) symmetric decompositions referenced in the study as ruling out this symmetry class for ranks below 26, in particular for the rank 22 and rank</td>
+</tr>
+</tbody>
+</table>
+<h2 id="phase7-7-programs">phase7 (7 programs)</h2>
+<table>
+<thead>
+<tr>
+<th>File</th>
+<th>Purpose</th>
+<th>Produced</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>phase7/code/f2_floor_analysis.py</td>
+<td>This script computes, for a scan of rank 23 bilinear schemes reduced mod 2, the orbit-minimum F2 support for each scheme and determines which schemes fall into the same minimal-support GL3(F2) orbit class.</td>
+<td>Part of the phase 7 F2 floor analysis for the rank 23 search, comparing the support 139 classes (Smirnov, Lane A, class 235e, class D) and the inherited support 138 scheme context against the mod 2 mi</td>
+</tr>
+<tr>
+<td>phase7/code/f2_minsup3.py</td>
+<td>This script scans a large collection of F2 (mod 2) bilinear multiplication schemes for 3x3 matrix multiplication and, for each scheme, finds the gauge transform (choice of row/column permutation and transpose-type slot symmetry) that minimizes a support related score.</td>
+<td>Part of the phase7 mod-2 (F2) search track for finding minimal-support bilinear schemes, feeding into the support-cap and flip graph search for a rank 22 or sparse rank 23 scheme as described in the p</td>
+</tr>
+<tr>
+<td>phase7/code/f2_tables.py</td>
+<td>This script precomputes lookup tables used to evaluate, over the field F2, how the nonzero count (support) of a 3x3 matrix changes under the action of the group GL3(F2)^3.</td>
+<td>Produces the f2_popprod.npy, f2_inv_idx.npy, f2_invT_idx.npy lookup tables used by the mod-2 (F2) branch of the mod-p search and gauge reduction pipeline in phase7, supporting the GL3(F2)^3 orbit-mini</td>
+</tr>
+<tr>
+<td>phase7/code/hks_duplicates.py</td>
+<td>This program checks a collection of 17,376 rank-23 bilinear schemes for 3x3 matrix multiplication (referred to as the HKS schemes) for duplicates.</td>
+<td>Produces the duplicate analysis of the 17,376-scheme HKS collection referenced in phase7 of the study, used to determine the true number of distinct equivalence classes among the rank-23 bilinear sche</td>
+</tr>
+<tr>
+<td>phase7/code/kauers_f2_prepare.py</td>
+<td>This script parses Markus Kauers' published collection of 333 rank 23 bilinear decompositions of 3x3 matrix multiplication (the 333x23 archive) and filters them to keep only the entries that are valid exact decompositions over the finite field F2.</td>
+<td>Produces the filtered F2 seed set drawn from Kauers' rank 23 collection that other phase7 scripts use as starting material or comparison data in the search for sparser rank 22 or rank 23 schemes (the</td>
+</tr>
+<tr>
+<td>phase7/code/mm_common.py</td>
+<td>This module is a shared utility library for the 3x3 matrix multiplication tensor search project.</td>
+<td>This module does not itself reproduce a specific table or experiment result. It supplies the common tensor convention, encoding, and validation routine (valid_mod) used across the phase7 search and ve</td>
+</tr>
+<tr>
+<td>phase7/code/smirnov_eps_test.py</td>
+<td>This program checks whether Smirnov's border rank 20 algorithm for 3x3 matrix multiplication can be converted into an exact bilinear algorithm of rank 22.</td>
+<td>This script reproduces the feasibility check used in the project report to test whether Smirnov's border rank 20 approximate algorithm for 3x3 matrix multiplication (Smirnov class referenced in the re</td>
+</tr>
+</tbody>
+</table>
+<h2 id="phase8-10-programs">phase8 (10 programs)</h2>
+<table>
+<thead>
+<tr>
+<th>File</th>
+<th>Purpose</th>
+<th>Produced</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>phase8/code/bfs_driver.py</td>
+<td>This script is a batch driver that runs a compiled BFS search binary over a list of job configurations, one after another, and records a one line JSON summary for each job.</td>
+<td>This is a generic batch runner used across phase8 of the project to execute queued flip graph BFS search jobs (for example sweeps over primes mod-p in F2,F3,F5,F7, different start schemes, or differen</td>
+</tr>
+<tr>
+<td>phase8/code/bfsdy.c</td>
+<td>This program performs an exhaustive breadth first search over the exact rational flip graph component reachable from a given bilinear scheme for 3x3 matrix multiplication.</td>
+<td>Used to verify component-level properties of specific named schemes in the ledger, for example checking whether the inherited rank 23 support 138 scheme (scheme R) has any lower-support neighbor withi</td>
+</tr>
+<tr>
+<td>phase8/code/bfsp.c</td>
+<td>This program performs an exhaustive breadth first search over the flip and reduction graph of a rank r bilinear scheme for 3x3 matrix multiplication, working modulo a small prime p, under a fixed cap on the number of nonzero coefficients (support).</td>
+<td>Used in the mod-p flip and reduction search phase of the project (phase8), applied to starting schemes such as the inherited rank 23 support 138 scheme (scheme R) or other candidate schemes, to search</td>
+</tr>
+<tr>
+<td>phase8/code/exc_driver.py</td>
+<td>This script drives repeated runs of a compiled flip-graph search executable over a list of support-cap and depth-1 excursion settings, starting from an existing rank 23 scheme.</td>
+<td>Part of the phase8 excursion sweep used to probe whether the inherited rank 23 exact support 138 scheme (variant R) can be reduced toward the target support of 137 or below, by exploring a series of i</td>
+</tr>
+<tr>
+<td>phase8/code/f3orbit.py</td>
+<td>This program computes the exact minimum support achievable by applying gauge transformations to a given &lt;3,3,3&gt; bilinear scheme, where the gauge group is GL3(F3)^3 reduced to PGL3(F3)^3 acting on the three factor matrices U, V, W.</td>
+<td>Used in phase8 of the study as a mod 3 gauge-orbit minimum support check (f3orbit, i.e. F3 field orbit search) applied to candidate schemes such as the inherited 138-support scheme R or other rank 22/</td>
+</tr>
+<tr>
+<td>phase8/code/mmlib.py</td>
+<td>This module is a shared library, not a standalone program.</td>
+<td>This module does not itself reproduce a specific tabulated result; it is infrastructure used by the phase8 search and verification scripts (for example the ones that check candidate schemes against th</td>
+</tr>
+<tr>
+<td>phase8/code/pattern_enum.py</td>
+<td>This program enumerates all exact rank-23 bilinear schemes for 3x3 matrix multiplication that share one fixed sparsity pattern (which triples t use which input and output cells) and whose nonzero coefficients are restricted to signed powers of two, plus or minus 2^k with magnitude bound S.</td>
+<td>Used in phase8 of the search campaign to exhaustively enumerate sparsified or alternative power-of-two realisations of a fixed-support rank-23 candidate scheme (for example a 138 or 139 coefficient cl</td>
+</tr>
+<tr>
+<td>phase8/code/pattern_rebuild.py</td>
+<td>This script searches for an exact rank 23 bilinear scheme for 3x3 matrix multiplication whose support is a subset of a given scheme pattern, but with a hybrid rule: products listed in FREE may take any support pattern while all other products keep their original pattern with coefficients restricted to signed dyadic rationals.</td>
+<td>Part of the phase8 pattern rebuild track used in the support reduction campaign searching for rank 23 schemes with support at or below 137, building on the inherited rank 23 support 138 scheme and the</td>
+</tr>
+<tr>
+<td>phase8/code/pattern_sub.py</td>
+<td>This program performs an exact search for a rank 23 bilinear scheme for 3x3 matrix multiplication whose nonzero support pattern is a subset of the support pattern of a given input scheme, with every nonzero coefficient restricted to a signed power of two, and total support at or below a given budget.</td>
+<td>Part of the phase8 sparsification search for a rank 23 scheme with support at or below 137 (the stated target, versus the inherited exact rank 22/23 baselines of support 138 for scheme R and the publi</td>
+</tr>
+<tr>
+<td>phase8/code/relift_walk.py</td>
+<td>This program performs a random walk over exact rank 23 bilinear schemes for 3x3 matrix multiplication that all share the same fixed support pattern (same zero/nonzero layout, support count 138).</td>
+<td>Produces additional rank 23, support 138 schemes in the neighbourhood of a given exact 138-support rank 23 scheme (the project's inherited scheme referred to elsewhere in the study as scheme R), via t</td>
+</tr>
+</tbody>
+</table>
+</article>
+</main>
+</div>
+<footer class="foot">
+<div class="foot-inner">
+<p>Built from commit <a href="https://github.com/sarang-kernel/mm3x3-sparse-schemes/tree/678567e161aca89afc6cfd34ccd9b21a44031e35"><code>678567e161ac</code></a> of <a href="https://github.com/sarang-kernel/mm3x3-sparse-schemes">sarang-kernel/mm3x3-sparse-schemes</a>, committed 16 December 2026, 04:39 UTC. Code is under the MIT licence; data, text and records are under CC BY 4.0. <a href="../../cite.html">How to cite</a>.</p>
+</div>
+</footer>
+</body>
+</html>

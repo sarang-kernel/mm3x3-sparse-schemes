@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Novelty audit (23 October 2026) | Sparse rank-23 schemes</title>
+<meta name="description" content="Record of a computational search for sparse rank-23 schemes for 3x3 matrix multiplication: results, certificates, data and failures.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&family=Schibsted+Grotesk:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="../../../../../assets/site.css">
+<script defer src="../../../../../assets/site.js"></script>
+</head>
+<body data-root="../../../../../">
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+<div class="top-inner">
+<a class="brand" href="../../../../../index.html">Sparse rank-23 schemes<span class="brand-sub"> for 3×3 matrix multiplication</span></a>
+<nav class="nav" aria-label="Site"><a href="../../../../../index.html">Overview</a><a href="../../../../../results.html">Results</a><a href="../../../../../paper.html">Paper</a><a href="../../../../../report/index.html">Report</a><a href="../../../../../phases.html">Phases</a><a href="../../../../../schemes.html">Schemes</a><a href="../../../../../ledger.html">Ledger</a><a href="../../../../../docs/index.html" aria-current="page">Documents</a><a href="../../../../../files/index.html">Files</a><a href="../../../../../figures.html">Figures</a><a href="../../../../../references.html">References</a><a href="../../../../../downloads.html">Downloads</a><a href="../../../../../search.html">Search</a></nav>
+</div>
+</header>
+<div class="frame no-side">
+
+<main id="main" class="main">
+<p class="crumbs"><a href="../../../../index.html">Documents</a> / <a href="../../../../../files/campaign/index.html">campaign</a> / <a href="../../../../../files/campaign/archive_work/index.html">archive_work</a> / <a href="../../../../../files/campaign/archive_work/mm3x3_campaign_archive/index.html">mm3x3_campaign_archive</a> / <a href="../../../../../files/campaign/archive_work/mm3x3_campaign_archive/results/index.html">results</a> / NOVELTY_AUDIT.md</p><p class="meta">3.7 KB. <a href="https://github.com/sarang-kernel/mm3x3-sparse-schemes/blob/678567e161aca89afc6cfd34ccd9b21a44031e35/campaign/archive_work/mm3x3_campaign_archive/results/NOVELTY_AUDIT.md">View on GitHub</a>, <a href="https://raw.githubusercontent.com/sarang-kernel/mm3x3-sparse-schemes/678567e161aca89afc6cfd34ccd9b21a44031e35/campaign/archive_work/mm3x3_campaign_archive/results/NOVELTY_AUDIT.md">raw Markdown</a>.</p><article class="doc"><h1 id="novelty-audit-23-october-2026">Novelty audit (23 October 2026)</h1>
+<p>&lt;!-- phase7-2026-10-23 --&gt;</p>
+<p>For each result of the campaign: the closest prior work we found, and what may be claimed. &quot;Not found&quot; means not found in
+the sources searched (arXiv API and full texts of the cited papers, web search, the Sedoglavic catalogue, the HKS and Kauers
+collections, the Perminov, Wang, Jason Yang and fast-matmul repositories, the hill's campaign tracker); it is not a proof of
+novelty.</p>
+<table>
+<thead>
+<tr>
+<th>result</th>
+<th>closest prior work</th>
+<th>status</th>
+<th>what to claim</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Support-138 rank-23 scheme (±2^k)</td>
+<td>none found (§6 of RESULT_phase7: catalogue, collections, repositories, campaign tracker, web)</td>
+<td>inherited; origin unresolved; not ours to claim</td>
+<td>report as &quot;in hand, provenance unresolved&quot;</td>
+</tr>
+<tr>
+<td>F₂ support floor: every one of the 62,239 published F₂ decompositions has orbit-minimum support ≥ 139, uniquely attained by Smirnov's class; Proposition 7.1</td>
+<td>Kauers–Moosbauer 2023 (components, not support); Tomar 2026 (uses the collection for upper bounds on R(S))</td>
+<td>not found in the literature searched</td>
+<td>new, conditional on the collection; publishable as a short note</td>
+</tr>
+<tr>
+<td>Four inequivalent integer support-139 classes over F₃ (two not in HKS)</td>
+<td>Smirnov 2013 (one class); HKS 2021 (c235e)</td>
+<td>two classes new as integer/F₃ classes; all four are sign lifts of Smirnov's F₂ class</td>
+<td>claim &quot;new integer classes&quot;, not &quot;new schemes over F₂&quot;</td>
+</tr>
+<tr>
+<td>No decomposition of rank &lt; 26 over F₃ has a symmetry of order 13</td>
+<td>Burichenko 2022 (Aut embedding; S₄×S₃), Jason Yang 2024 (F₂, ≤ 21), Ballard et al. 2019, Moosbauer–Poole 2025</td>
+<td>not found</td>
+<td>new (elementary orbit-equation argument + Bläser 19)</td>
+</tr>
+<tr>
+<td>Symmetric rank-22 exclusions over F₃ (Z₃-cyclic families, mirror, A₄, transvections, S₃)</td>
+<td>Jason Yang 2024 (same idea over F₂ for rank ≤ 21); Burichenko (S₄×S₃)</td>
+<td>F₃ versions not found</td>
+<td>new as F₃ instances; method is Jason Yang's</td>
+</tr>
+<tr>
+<td>Rigidity certificates (4/5-product rebuilds mod 3, 5; track R m=5)</td>
+<td>HKS / Kauers–Moosbauer local search (heuristic, not certificates)</td>
+<td>not found</td>
+<td>new certificates; standard SAT method</td>
+</tr>
+<tr>
+<td>Support ≥ 87 for every rank-23 scheme over any field</td>
+<td>no minimum-support study found</td>
+<td>not found</td>
+<td>new, elementary; state as such</td>
+</tr>
+<tr>
+<td>Mod-3 support-capped basin census of 318 schemes; barrier ladder; exact Z[1/2] closure at cap 144</td>
+<td>Kauers–Moosbauer 2023 F₂ census (precedent); Perminov 2026 (Z₃ framework)</td>
+<td>analogue of a published method</td>
+<td>new numbers, credited method</td>
+</tr>
+<tr>
+<td>&quot;Move set incomplete&quot;</td>
+<td>Kauers–Moosbauer 2023 Thm 9 (full flip graph weakly connected)</td>
+<td>true only for capped rank-23 moves</td>
+<td>qualified</td>
+</tr>
+<tr>
+<td>Border-rank obstruction to continuous relaxations</td>
+<td>Bini 1979; de Silva–Lim 2008; Landsberg 2012; Andreini et al. 2026 (similar numerics)</td>
+<td>known</td>
+<td>our measurement only</td>
+</tr>
+<tr>
+<td>Smirnov ε-algorithm error tensor has full flattening rank; no rank-22 by absorbing ≤ 6 products</td>
+<td>Bini et al. (de-degeneration theory); Solomonik–Bläser 2026 (uses the algorithm for counts)</td>
+<td>not found</td>
+<td>new small negative result</td>
+</tr>
+<tr>
+<td>HKS duplicates (i91w197c347f-000 = -001; c367g-000 = classic/smirnov up to signs)</td>
+<td>—</td>
+<td>not reported that we found</td>
+<td>data note for the maintainers</td>
+</tr>
+<tr>
+<td>Cohn–Umans route cannot give rank ≤ 23 for ⟨3,3,3⟩</td>
+<td>Cohn–Umans 2003 framework</td>
+<td>elementary consequence</td>
+<td>do not claim as new</td>
+</tr>
+<tr>
+<td>Kruskal pre-filter and span restriction for rebuild SAT (36× speed-up)</td>
+<td>Kruskal 1977; HKS SAT encodings</td>
+<td>engineering contribution</td>
+<td>methods-paper material</td>
+</tr>
+<tr>
+<td>2-adic reduction lemma (a rational rank-22 must have even denominators)</td>
+<td>immediate from Tomar 2026; Moran–Schwartz–Yuan 2026 on rational forms</td>
+<td>corollary of published work</td>
+<td>state as corollary</td>
+</tr>
+</tbody>
+</table>
+</article>
+</main>
+</div>
+<footer class="foot">
+<div class="foot-inner">
+<p>Built from commit <a href="https://github.com/sarang-kernel/mm3x3-sparse-schemes/tree/678567e161aca89afc6cfd34ccd9b21a44031e35"><code>678567e161ac</code></a> of <a href="https://github.com/sarang-kernel/mm3x3-sparse-schemes">sarang-kernel/mm3x3-sparse-schemes</a>, committed 16 December 2026, 04:39 UTC. Code is under the MIT licence; data, text and records are under CC BY 4.0. <a href="../../../../../cite.html">How to cite</a>.</p>
+</div>
+</footer>
+</body>
+</html>

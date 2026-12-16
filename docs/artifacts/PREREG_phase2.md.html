@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PREREG — Phase 2: &quot;pursue everything&quot; (declared 2026-10-12 22:40, before any phase-2 instance ran) | Sparse rank-23 schemes</title>
+<meta name="description" content="Record of a computational search for sparse rank-23 schemes for 3x3 matrix multiplication: results, certificates, data and failures.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&family=Schibsted+Grotesk:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="../../assets/site.css">
+<script defer src="../../assets/site.js"></script>
+</head>
+<body data-root="../../">
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+<div class="top-inner">
+<a class="brand" href="../../index.html">Sparse rank-23 schemes<span class="brand-sub"> for 3×3 matrix multiplication</span></a>
+<nav class="nav" aria-label="Site"><a href="../../index.html">Overview</a><a href="../../results.html">Results</a><a href="../../paper.html">Paper</a><a href="../../report/index.html">Report</a><a href="../../phases.html">Phases</a><a href="../../schemes.html">Schemes</a><a href="../../ledger.html">Ledger</a><a href="../../docs/index.html" aria-current="page">Documents</a><a href="../../files/index.html">Files</a><a href="../../figures.html">Figures</a><a href="../../references.html">References</a><a href="../../downloads.html">Downloads</a><a href="../../search.html">Search</a></nav>
+</div>
+</header>
+<div class="frame no-side">
+
+<main id="main" class="main">
+<p class="crumbs"><a href="../index.html">Documents</a> / <a href="../../files/artifacts/index.html">artifacts</a> / PREREG_phase2.md</p><p class="meta">5.7 KB. <a href="https://github.com/sarang-kernel/mm3x3-sparse-schemes/blob/678567e161aca89afc6cfd34ccd9b21a44031e35/artifacts/PREREG_phase2.md">View on GitHub</a>, <a href="https://raw.githubusercontent.com/sarang-kernel/mm3x3-sparse-schemes/678567e161aca89afc6cfd34ccd9b21a44031e35/artifacts/PREREG_phase2.md">raw Markdown</a>.</p><article class="doc"><h1 id="prereg--phase-2-pursue-everything-declared-2026-10-12-2240-before-any-phase-2-instance-ran">PREREG — Phase 2: &quot;pursue everything&quot; (declared 2026-10-12 22:40, before any phase-2 instance ran)</h1>
+<p>User instruction: pursue every remaining item; order at my discretion. Hardware unchanged (8 cores, 16 GiB; 6 solver workers saturate throughput). All items run from <code>Documents\mm3x3-sweeps\phase2\</code> through a sequential queue (<code>queue_runner.py</code>, <code>queue.json</code>; <code>QUEUE_STOP</code> halts between jobs). Each job writes its own JSONL log; TIMEOUT/LIMIT are never counted as UNSAT; every job has a calibration gate where a positive control exists.</p>
+<h2 id="amendment-to-prereg_cyclic">Amendment to PREREG_cyclic</h2>
+<p>The chain's remaining levels (addtlone 186 k=3, zfzt 201 k=3) are deferred to the end of the phase-2 queue (<code>STOPALL</code> written 22:35, after 153 k=4 reached 310/330). Reason: supports 186/201 are far above every certificate of interest; the queue's other items have higher value per CPU-hour. They will still be run.</p>
+<h2 id="order-and-budgets">Order and budgets</h2>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>Job</th>
+<th>New code?</th>
+<th>Budget (wall)</th>
+<th>Success / stop criteria</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>01</td>
+<td>Cyclic cleanup: rerun TIMEOUT and unstarted instances of 147 k4 (8), 150 k4 (16 + 16 unstarted), 153 k3 (2), 153 k4 (open at chain stop) at 3 h wall / 1e9 conflicts</td>
+<td><code>symdescent2.py</code> = symdescent with limits from env</td>
+<td>caps 4 + 8 + 2 + 6 = 20 h</td>
+<td>Any SAT below the level's support is verified exactly and restarts the level (as before). Remaining TIMEOUTs are reported open.</td>
+</tr>
+<tr>
+<td>02</td>
+<td><strong>Route 139 → 138</strong>: find a path of valid mod-3 rank-23 schemes from Smirnov's 139 (in the alignment frame that shares 4 products with the 138) to the 138, and record the support profile. Method: bidirectional exact &quot;bridge&quot; search — at each step free the m ≤ 5 products of the current scheme that are not in the target, ask SAT for a rebuild that <em>increases</em> the number of products shared with the target (as rank-one tensors) by ≥ 1 with support ≤ current + slack, slack swept 0, 2, 4, 8, 16. Also: flip-graph walk from 139 with the objective &quot;shared products with the 138&quot; instead of support.</td>
+<td><code>route.py</code>, <code>route_worker.py</code></td>
+<td>24 h</td>
+<td><strong>Positive control</strong>: the same method must connect the 138 to its own one-flip image (distance 1–2) and Smirnov's 139 to a 3-product-rotated copy of itself (planted distance 3) with slack 0. <strong>Outcome A</strong>: a complete path is found; report max support along it and the number of steps. <strong>Outcome B</strong>: no path at any slack within 24 h; report the furthest shared-count reached from each end. Either outcome is informative about the step-size barrier; neither is a certificate.</td>
+</tr>
+<tr>
+<td>03</td>
+<td><strong>Mod-5 5-product rebuild of the 138</strong> at budget 137: all 33,649 subsets, Kruskal filter (k-ranks mod 5) then span-restricted SAT mod 5 for the rest, mirror-orbit representatives</td>
+<td><code>gfplns_span.py</code> (port of the mod-3 span encoder + loss-free symmetry breaking to general p), <code>m5pworker.py</code>, <code>sweep5p.py</code></td>
+<td>36 h (estimate ~150 CPU-h ≈ 25 h at 6 workers)</td>
+<td>Gates: A — 5 random 5-subsets SAT at 138 recovering the 138 (span mode); B — 6 Kruskal-certified subsets UNSAT at 137 by the solver; C — the flip-worsened 138 (support 142, mod 5 image) rebuilt to ≤ 141 with its 5 changed products freed. All three must pass or the sweep does not start. Claim on completion: no 137 within 5 products of the 138 with coefficients that are 5-adic units.</td>
+</tr>
+<tr>
+<td>04</td>
+<td><strong>42 open k=2 p=5 symmetric cases</strong> (self-mirror slots + 2 mirrored pairs, scaled mirror, budget 137), 2 h wall each</td>
+<td>reuse <a class="path" href="https://github.com/sarang-kernel/mm3x3-sparse-schemes/blob/678567e161aca89afc6cfd34ccd9b21a44031e35/artifacts/gfpbbsym.py"><code>gfpbbsym.py</code></a></td>
+<td>16 h</td>
+<td>Gate: the k=1 instance set's first case (known UNSAT) reproduced; a planted gate: the same encoding at budget 138 is SAT (recovers the 138).</td>
+</tr>
+<tr>
+<td>05</td>
+<td><strong>Gauge-free mirror SAT</strong>: k=1 and k=2 symmetric cases at p=5 with the mirror multipliers λ(q) as free variables (any unit mod p per orbit) rather than fixed at (−2)^k; removes the gauge caveat on §6.2</td>
+<td><code>gfpbbsym_free.py</code></td>
+<td>12 h</td>
+<td>Gate: budget 138 SAT recovering a 138. Claim: no mirror-symmetric 137 (any multiplier) in those neighbourhoods mod 5.</td>
+</tr>
+<tr>
+<td>06</td>
+<td><strong>10 structured 6–7-product neighbourhoods at 24 h</strong> (the idea-2 timeouts)</td>
+<td>reuse <code>sweep_nbhd_l2.py</code> with WALL=86400</td>
+<td>48 h (≈ 240 CPU-h / 6)</td>
+<td>Gate C at size 7 re-run first (known: 421 s). TIMEOUTs remain open.</td>
+</tr>
+<tr>
+<td>07</td>
+<td><strong>Pilot of the 115 open symmetric 9-product cases</strong> (3 self-mirror + 3 mirrored pairs, mod 3) with Kruskal filter and span restriction: run the Kruskal filter on all 115, then solve 6 cases with a 4 h wall and measure</td>
+<td><code>sym9_pilot.py</code></td>
+<td>24 h</td>
+<td>Report: number Kruskal-certified; median time of solved cases; projected total. Full run only if projection ≤ 48 h (would be queued as 07b).</td>
+</tr>
+<tr>
+<td>08</td>
+<td><strong>Other involutions</strong>: enumerate conjugacy classes of involutions in the 1,296-element monomial group (and the Z3-cyclic × mirror combinations); for each class with a nonzero fixed-cell count, a symmetric SAT at budget 137 freeing the self-mapped products of the 138 plus one pair (analogue of §6.2). First: archive check of what the earlier lanes did under &quot;other symmetries&quot;.</td>
+<td><code>invol_classes.py</code>, <code>gfpbbsym_gen.py</code></td>
+<td>12 h</td>
+<td>Gate per class: a planted scheme with that symmetry is recovered.</td>
+</tr>
+<tr>
+<td>09</td>
+<td>Deferred cyclic levels: 186 k3, 201 k3 (chain's original parameters)</td>
+<td>none</td>
+<td>24 h</td>
+<td>as PREREG_cyclic</td>
+</tr>
+<tr>
+<td>A1</td>
+<td>Analytic (no queue): ideas 3/4 — Jacobian of the 729 identities at the 138 over Q; nullspace modulo symmetry + rescaling; along any remaining deformation direction, the exact support-minimisation question as a polynomial system</td>
+<td><code>jacobian138.py</code></td>
+<td>—</td>
+<td>Report the deformation dimension (expect 1, matching handover fact 8) and whether any coefficient can vanish along it without another appearing.</td>
+</tr>
+</tbody>
+</table>
+<h2 id="stop-rules">Stop rules</h2>
+<p>A verified scheme with rank 23 and support ≤ 137 (exact over Q, or mod p with a lift check) halts the queue (<code>QUEUE_STOP</code>) and is reported immediately. Otherwise jobs run to their caps. Results are written as <code>RESULT_phase2_&lt;job&gt;.md</code> with per-instance logs.</p>
+</article>
+</main>
+</div>
+<footer class="foot">
+<div class="foot-inner">
+<p>Built from commit <a href="https://github.com/sarang-kernel/mm3x3-sparse-schemes/tree/678567e161aca89afc6cfd34ccd9b21a44031e35"><code>678567e161ac</code></a> of <a href="https://github.com/sarang-kernel/mm3x3-sparse-schemes">sarang-kernel/mm3x3-sparse-schemes</a>, committed 16 December 2026, 04:39 UTC. Code is under the MIT licence; data, text and records are under CC BY 4.0. <a href="../../cite.html">How to cite</a>.</p>
+</div>
+</footer>
+</body>
+</html>

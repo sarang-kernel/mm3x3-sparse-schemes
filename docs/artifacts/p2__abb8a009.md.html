@@ -1,0 +1,457 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>p2__abb8a009.md | Sparse rank-23 schemes</title>
+<meta name="description" content="Record of a computational search for sparse rank-23 schemes for 3x3 matrix multiplication: results, certificates, data and failures.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&family=Schibsted+Grotesk:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="../../assets/site.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+<script defer src="../../assets/site.js"></script>
+</head>
+<body data-root="../../">
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+<div class="top-inner">
+<a class="brand" href="../../index.html">Sparse rank-23 schemes<span class="brand-sub"> for 3×3 matrix multiplication</span></a>
+<nav class="nav" aria-label="Site"><a href="../../index.html">Overview</a><a href="../../results.html">Results</a><a href="../../paper.html">Paper</a><a href="../../report/index.html">Report</a><a href="../../phases.html">Phases</a><a href="../../schemes.html">Schemes</a><a href="../../ledger.html">Ledger</a><a href="../../docs/index.html" aria-current="page">Documents</a><a href="../../files/index.html">Files</a><a href="../../figures.html">Figures</a><a href="../../references.html">References</a><a href="../../downloads.html">Downloads</a><a href="../../search.html">Search</a></nav>
+</div>
+</header>
+<div class="frame no-side">
+
+<main id="main" class="main">
+<p class="crumbs"><a href="../index.html">Documents</a> / <a href="../../files/artifacts/index.html">artifacts</a> / p2__abb8a009.md</p><p class="meta">27.7 KB. <a href="https://github.com/sarang-kernel/mm3x3-sparse-schemes/blob/678567e161aca89afc6cfd34ccd9b21a44031e35/artifacts/p2__abb8a009.md">View on GitHub</a>, <a href="https://raw.githubusercontent.com/sarang-kernel/mm3x3-sparse-schemes/678567e161aca89afc6cfd34ccd9b21a44031e35/artifacts/p2__abb8a009.md">raw Markdown</a>.</p><article class="doc"><h3 id="103-slice-s4-algebra-and-combinatorics">10.3 Slice S4: algebra and combinatorics</h3>
+<p>The evidence for every S4 method is in the slice result file (results/RESULT_phase5_S4.md), which holds a per-method table, a table of all 102 solver runs and the notes on the items that were decided on paper. The slice's own reading is also stored separately (phase5/S4_algebra_combinatorics/RESULT_reading.md). The slice ran for 6.7 h of wall time and logged 11.58 CPU-h of solver time in 112 scoreboard rows, with two single-threaded workers.</p>
+<h4 id="1031-why-algebraic-restrictions-the-engine-and-its-gates">10.3.1 Why algebraic restrictions, the engine and its gates</h4>
+<p>In Phase 4 (Section 8), rank-22 instances over <span class="math-i">\(\mathbb{F}_3\)</span> restricted by a symmetry were either refuted quickly or left undecided; track A excluded 38 symmetry classes at rank 22 over <span class="math-i">\(\mathbb{F}_3\)</span> and <span class="math-i">\(\mathbb{F}_5\)</span> and left 35 open. Slice S4 asked whether other algebraic structure could make the instances decidable: larger and non-monomial symmetry groups, coefficients in extension fields, the forced 2-adic structure of a rational rank-22 scheme, menus of factor supports taken from combinatorial designs, and constructions from group algebras. A satisfiable instance would give a new scheme modulo <span class="math-i">\(p\)</span> that could then be lifted; an UNSAT instance with a passed gate is a theorem about that restricted class.</p>
+<p>All runs used one engine, linsat.py, written for the slice. It builds a one-hot SAT encoding of the Brent equations over <span class="math-i">\(\mathbb{F}_2\)</span>, <span class="math-i">\(\mathbb{F}_3\)</span>, <span class="math-i">\(\mathbb{F}_4\)</span>, <span class="math-i">\(\mathbb{F}_5\)</span>, <span class="math-i">\(\mathbb{F}_7\)</span>, <span class="math-i">\(\mathbb{F}_9\)</span> or <span class="math-i">\(\mathbb{Z}_4\)</span> (each coefficient is a set of Boolean variables, one per field element, exactly one of which is true). It can impose an arbitrary linear symmetry, a menu of allowed factor supports, a budget on the total support and bounds on the weights of factors, and it has a mode for symmetric forms. The solver was CaDiCaL. Most runs had 15 minutes of wall time, extension fields 20 minutes, the Waring instance 25 minutes, and the exhaustive A4 fill-ins 10 minutes; the conflict budget of 2e9 never bound.</p>
+<p>The gates were planted instances. The builder of symmetric instances recovered a planted rank-23 scheme with cyclic <span class="math-i">\(\mathbb{Z}_3\)</span> symmetry (that is, invariant under the rotation of the roles of A, B and C) in 10.2 s with no violated identity. Planted versions of Laderman's scheme were solved over <span class="math-i">\(\mathbb{F}_4\)</span> in 10.4 s and over <span class="math-i">\(\mathbb{F}_9\)</span> in 31.6 s (the <span class="math-i">\(\mathbb{F}_9\)</span> encoding had 317601 variables and 4117560 clauses and took 21.3 s to build). For non-monomial symmetry, a schoolbook scheme conjugated by a random element was planted as 9 orbits of 3 products and recovered in 5.8 s. The gates had a negative control: the same instance with the planted orientation reversed (a &quot;flip test&quot;) had to be UNSAT, and it was. The verifier verify_s4.py was run on Laderman, Smirnov, the two 139s, the schoolbook scheme and one HKS record.</p>
+<p>The gates caught four errors, each of which could have produced a false conclusion. First, candidate symmetries were tested with a check that the map sends the tensor <span class="math-i">\(T\)</span> to itself. Random elements of <span class="math-i">\(\mathrm{GL}_3^3\)</span> are not symmetries in general, but the rotation map and conjugation by a Jordan block are, and the check rejected them too. The lesson recorded was that the action must use the correct convention for how each factor transforms. The routine that computes the cells fixed by a map was rewritten to detect block permutations, and afterwards the rotation had a fixed space of dimension 249 and the Jordan conjugation one of dimension 243. Second, and most serious, a planted Smirnov scheme came back UNSAT at support budget 139, which is impossible since its support is 139. The cause was that repeated cardinality constraints reused the same auxiliary variable numbers. After the fix the planted Smirnov scheme was SAT at budget 139 (about 21.8 s) and correctly UNSAT at budget 137 (about 21.0 s). Without this gate, every support-budget UNSAT of the slice would have been suspect. Third, a planted Laderman scheme was rejected because its rows were not normalised in the way the symmetry-breaking clauses require; the fix normalised planted rows first and guarded the decoding step against UNSAT results. Fourth, planting orbit generators for the non-monomial gate failed with a lookup error until the same canonical form was used both for removing duplicate rows and for the planted values. One run crashed on a file-lock race between the two workers and was re-queued; its rerun is the logged result.</p>
+<h4 id="1032-methods-26-and-92-invariance-under-larger-and-non-monomial-symmetry-groups">10.3.2 Methods 26 and 92: invariance under larger and non-monomial symmetry groups</h4>
+<p>Reason. A symmetry of <span class="math-i">\(T\)</span> is an element of <span class="math-i">\(\mathrm{GL}_3^3\)</span>, possibly combined with the rotation of roles, that maps <span class="math-i">\(T\)</span> to itself. If a scheme is invariant under a group of symmetries, its products fall into orbits, and the search only needs one representative per orbit, so the instance shrinks by roughly the size of the group. Known schemes do have symmetries (the BILR schemes are cyclic). Method 26 (promise 3, the highest score in the slice's table) tried larger groups: <span class="math-i">\(\mathbb{Z}_3 \times \mathbb{Z}_3\)</span>, <span class="math-i">\(\mathbb{Z}_9\)</span>, and the groups A4 and S4. Method 92 (also promise 3) tried stabiliser subgroups that are not monomial. A SAT answer at rank 22 would have been the main prize of the phase.</p>
+<p>Method. We write <span class="math-i">\(J_3\)</span> for the full <span class="math-i">\(3 \times 3\)</span> Jordan block with eigenvalue 1, which has order 3 over <span class="math-i">\(\mathbb{F}_3\)</span>, and <span class="math-i">\(T_2\)</span> for a transvection (Jordan type 2 plus 1), an element of <span class="math-i">\(\mathrm{GL}_3(\mathbb{F}_3)\)</span> that is not conjugate to any monomial matrix. A symmetry can act by simultaneous conjugation of all three matrices, such as <span class="math-i">\((T_2,T_2,T_2)\)</span>, or on one side only, such as <span class="math-i">\((T_2, I, I)\)</span>, which sends <span class="math-i">\(A\)</span> to <span class="math-i">\(T_2 A\)</span> and the third matrix to itself times <span class="math-i">\(T_2^{-1}\)</span>. For a group of order 3, an invariant rank-22 scheme has <span class="math-i">\(f\)</span> fixed products and <span class="math-i">\((22-f)/3\)</span> free orbits, with <span class="math-i">\(f = 1, 4, \ldots, 22\)</span>. For larger groups we enumerated the possible orbit sizes. All runs were over <span class="math-i">\(\mathbb{F}_3\)</span> at rank 22, or at rank 23 with support at most 137.</p>
+<p>Some groups needed care. <span class="math-i">\(\mathrm{GL}_3(\mathbb{F}_3)\)</span> has no element of order 9, so &quot;<span class="math-i">\(\mathbb{Z}_9\)</span>&quot; was realised as the group generated by the rotation composed with the inner map <span class="math-i">\((J_3, I, I)\)</span>. For the Singer cycle (an element of order 13 that acts irreducibly) and an element of order 8, we searched companion matrices and found elements of orders 8, 13 and 26; we used <span class="math-i">\(P_{13}\)</span> = [[0,0,1],[1,0,0],[0,1,2]] and <span class="math-i">\(P_8\)</span> = [[0,0,1],[1,0,0],[0,1,1]]. A4 was represented as the rotation group of the tetrahedron by signed permutation matrices acting by simultaneous conjugation. In an A4-invariant scheme, a product fixed by the whole group must be proportional to <span class="math-i">\(I \otimes I \otimes I\)</span>, because this representation of A4 is absolutely irreducible and A4 has no nontrivial character into <span class="math-i">\(\mathbb{F}_3^*\)</span>; two such products would be proportional, so at most one product can be fully fixed. The A4 search was therefore exhaustive over all orbit-size partitions with at most one fully fixed product: 16 partitions at rank 22 and 13 at rank 23 with support at most 137.</p>
+<p>Check. The transvection encodings were gated by planting an invariant decomposition of a synthetic invariant target for exactly that symmetry (SAT), and the non-monomial machinery by the conjugated schoolbook gate above.</p>
+<p>Result. Method 26 made 64 runs (55 UNSAT, 9 TIMEOUT, 11046 s of solver time) and method 92 made 14 runs (7 UNSAT, 7 TIMEOUT, 7454 s).</p>
+<table>
+<thead>
+<tr>
+<th>symmetry group</th>
+<th>method</th>
+<th>target</th>
+<th>runs</th>
+<th>UNSAT</th>
+<th>TIMEOUT</th>
+<th>wall time per run (s)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>inner <span class="math-i">\(\mathbb{Z}_3\)</span> by <span class="math-i">\((T_2,T_2,T_2)\)</span></td>
+<td>26</td>
+<td>rank 22</td>
+<td>8</td>
+<td>8</td>
+<td>0</td>
+<td>5 to 30</td>
+</tr>
+<tr>
+<td>inner <span class="math-i">\(\mathbb{Z}_3\)</span> by <span class="math-i">\((T_2,I,I)\)</span></td>
+<td>26</td>
+<td>rank 22</td>
+<td>8</td>
+<td>8</td>
+<td>0</td>
+<td>5 to 10</td>
+</tr>
+<tr>
+<td>inner <span class="math-i">\(\mathbb{Z}_3\)</span> by <span class="math-i">\((T_2,T_2,I)\)</span></td>
+<td>26</td>
+<td>rank 22</td>
+<td>8</td>
+<td>8</td>
+<td>0</td>
+<td>5</td>
+</tr>
+<tr>
+<td>A4, simultaneous conjugation</td>
+<td>26</td>
+<td>rank 22</td>
+<td>16</td>
+<td>16</td>
+<td>0</td>
+<td>10 to 271</td>
+</tr>
+<tr>
+<td>A4, simultaneous conjugation</td>
+<td>26</td>
+<td>rank 23, support at most 137</td>
+<td>13</td>
+<td>13</td>
+<td>0</td>
+<td>5 to 416</td>
+</tr>
+<tr>
+<td>inner <span class="math-i">\(\mathbb{Z}_3 \times \mathbb{Z}_3\)</span> by <span class="math-i">\((J_3,I,I)\)</span>, <span class="math-i">\((I,J_3,I)\)</span></td>
+<td>92</td>
+<td>rank 22</td>
+<td>4</td>
+<td>4</td>
+<td>0</td>
+<td>5 to 56</td>
+</tr>
+<tr>
+<td>inner <span class="math-i">\(\mathbb{Z}_3 \times \mathbb{Z}_3\)</span> by <span class="math-i">\((J_3,I,I)\)</span>, <span class="math-i">\((I,J_3,I)\)</span></td>
+<td>92</td>
+<td>rank 23, support at most 137</td>
+<td>3</td>
+<td>3</td>
+<td>0</td>
+<td>20 to 566</td>
+</tr>
+<tr>
+<td><span class="math-i">\(\mathbb{Z}_3 \times \mathbb{Z}_3\)</span> by rotation and conjugation by <span class="math-i">\(T_2\)</span></td>
+<td>26</td>
+<td>rank 22</td>
+<td>1</td>
+<td>1</td>
+<td>0</td>
+<td>65</td>
+</tr>
+<tr>
+<td>&quot;<span class="math-i">\(\mathbb{Z}_9\)</span>&quot; by rotation composed with <span class="math-i">\((J_3,I,I)\)</span></td>
+<td>26</td>
+<td>rank 22</td>
+<td>3</td>
+<td>1</td>
+<td>2</td>
+<td>65 to 904</td>
+</tr>
+<tr>
+<td>inner <span class="math-i">\(\mathbb{Z}_3\)</span> by conjugation with <span class="math-i">\(J_3\)</span></td>
+<td>26</td>
+<td>rank 22</td>
+<td>2</td>
+<td>0</td>
+<td>2</td>
+<td>903 to 904</td>
+</tr>
+<tr>
+<td>inner <span class="math-i">\(\mathbb{Z}_3\)</span> by <span class="math-i">\((J_3,I,I)\)</span></td>
+<td>26</td>
+<td>rank 22</td>
+<td>2</td>
+<td>0</td>
+<td>2</td>
+<td>903 to 904</td>
+</tr>
+<tr>
+<td><span class="math-i">\(\mathbb{Z}_3 \times \mathbb{Z}_3\)</span> by rotation and conjugation by <span class="math-i">\(J_3\)</span></td>
+<td>26</td>
+<td>rank 22</td>
+<td>3</td>
+<td>0</td>
+<td>3</td>
+<td>900 to 903</td>
+</tr>
+<tr>
+<td><span class="math-i">\(\mathbb{Z}_4\)</span>, conjugation by a signed rotation</td>
+<td>92</td>
+<td>rank 22</td>
+<td>2</td>
+<td>0</td>
+<td>2</td>
+<td>902 to 903</td>
+</tr>
+<tr>
+<td><span class="math-i">\(\mathbb{Z}_4\)</span>, conjugation by a signed rotation</td>
+<td>92</td>
+<td>rank 23, support at most 137</td>
+<td>3</td>
+<td>0</td>
+<td>3</td>
+<td>902 to 905</td>
+</tr>
+<tr>
+<td><span class="math-i">\(\mathbb{Z}_{13}\)</span> Singer cycle, conjugation</td>
+<td>92</td>
+<td>rank 22</td>
+<td>1</td>
+<td>0</td>
+<td>1</td>
+<td>901</td>
+</tr>
+<tr>
+<td><span class="math-i">\(\mathbb{Z}_8\)</span>, conjugation</td>
+<td>92</td>
+<td>rank 22</td>
+<td>1</td>
+<td>0</td>
+<td>1</td>
+<td>903</td>
+</tr>
+</tbody>
+</table>
+<p>The table groups the 78 symmetry runs of methods 26 and 92 by group and target, all over <span class="math-i">\(\mathbb{F}_3\)</span>; 62 were refuted and 16 stopped at the time limit.</p>
+<p>A spot check of the transvection symmetries at rank 23, with <span class="math-i">\(f = 2, 5, 8\)</span> fixed products and a conflict budget of 3,000,000, returned UNSAT in all 9 combinations, in under a second for <span class="math-i">\((T_2,T_2,I)\)</span> and <span class="math-i">\((T_2,I,I)\)</span> and in 14 to 21 s for <span class="math-i">\((T_2,T_2,T_2)\)</span>.</p>
+<p>Reading. Three statements are proved over <span class="math-i">\(\mathbb{F}_3\)</span>. First, transvection-type symmetries are incompatible with rank at most 23: every orbit type at rank 22 is UNSAT within 30 s, and the rank-23 spot check is also UNSAT, so the obstruction lies in the symmetry, which forces too much structure, and not in rank 22 as such. Second, A4, and therefore S4, which contains it, admits no invariant decomposition of rank 22 and none of rank 23 with support at most 137. Over <span class="math-i">\(\mathbb{Q}\)</span> these statements apply to schemes whose denominators are prime to 3, since only those can be reduced modulo 3. Third, every orbit type tried for the inner <span class="math-i">\(\mathbb{Z}_3 \times \mathbb{Z}_3\)</span> and for the group generated by the rotation and <span class="math-i">\(T_2\)</span> is UNSAT, in 5 s to 9.5 min; this is not exhaustive over orbit types. The symmetries built from the full Jordan block, the Singer cycle, the elements of orders 8 and 4, two of the three &quot;<span class="math-i">\(\mathbb{Z}_9\)</span>&quot; orbit types, and the group generated by the rotation and conjugation by <span class="math-i">\(J_3\)</span>, stopped at the time limit. For them the question &quot;is there an invariant rank-22 scheme over <span class="math-i">\(\mathbb{F}_3\)</span>?&quot; remains open; their TIMEOUTs decide nothing. No symmetry type gave a SAT answer, so no new rank-23 scheme was found either. Method 92 and the inner <span class="math-i">\(\mathbb{Z}_3 \times \mathbb{Z}_3\)</span>, <span class="math-i">\(\mathbb{Z}_4\)</span>, <span class="math-i">\(\mathbb{Z}_8\)</span>, <span class="math-i">\(\mathbb{Z}_{13}\)</span> and &quot;<span class="math-i">\(\mathbb{Z}_9\)</span>&quot; families were run for a few orbit types only, so &quot;exhaustive&quot; is not claimed for them.</p>
+<h4 id="1033-methods-27-94-95-and-99-with-32-and-28-extension-fields">10.3.3 Methods 27, 94, 95 and 99, with 32 and 28: extension fields</h4>
+<p>Reason. The rank of a tensor can drop when the field is enlarged. If <span class="math-i">\(T\)</span> had rank 22 over a quadratic field such as <span class="math-i">\(\mathbb{Q}(\sqrt{2})\)</span>, <span class="math-i">\(\mathbb{Q}(i)\)</span> or <span class="math-i">\(\mathbb{Q}(\zeta_3)\)</span>, where <span class="math-i">\(\zeta_3\)</span> is a primitive cube root of 1, a rational scheme might follow by Galois descent, and the reduction of such a scheme modulo a suitable prime would be a rank-22 scheme over a finite field that contains the same square or cube roots. Over <span class="math-i">\(\mathbb{F}_3\)</span>, both 2 and <span class="math-i">\(-1\)</span> are non-squares, so <span class="math-i">\(\mathbb{F}_9 = \mathbb{F}_3(\sqrt{2}) = \mathbb{F}_3(i)\)</span> is the shadow of <span class="math-i">\(\mathbb{Q}(\sqrt{2})\)</span> and <span class="math-i">\(\mathbb{Q}(i)\)</span> at <span class="math-i">\(p = 3\)</span>. <span class="math-i">\(\mathbb{F}_4 = \mathbb{F}_2(\zeta_3)\)</span> is the shadow of <span class="math-i">\(\mathbb{Q}(\zeta_3)\)</span> at <span class="math-i">\(p = 2\)</span>; since the rank over <span class="math-i">\(\mathbb{F}_2\)</span> is 23 (Tomar 2026), <span class="math-i">\(\mathbb{F}_4\)</span> is the first place in characteristic 2 where a 22 could appear. <span class="math-i">\(\mathbb{F}_7\)</span> already contains <span class="math-i">\(\sqrt{2}\)</span> and <span class="math-i">\(\zeta_3\)</span>. Methods 27 (quadratic extensions), 94 (Galois-conjugate pairs over <span class="math-i">\(\mathbb{Q}(\sqrt{2})\)</span>), 95 (Eisenstein integers) and 99 (lifting from <span class="math-i">\(\mathbb{F}_9\)</span> and <span class="math-i">\(\mathbb{F}_{25}\)</span>) all reduce to these instances.</p>
+<p>Method and check. The four methods were merged into one family of instances with the cyclic rotation imposed, to make the instances small enough to build. The gates were the planted Laderman solves over <span class="math-i">\(\mathbb{F}_4\)</span> and <span class="math-i">\(\mathbb{F}_9\)</span> described above. The runs were rank 22 over <span class="math-i">\(\mathbb{F}_9\)</span> with 1, 4 or 7 fixed products (methods 94 and 99), over <span class="math-i">\(\mathbb{F}_4\)</span> with 1 or 4 fixed products (method 95) and over <span class="math-i">\(\mathbb{F}_7\)</span> with 1 fixed product (method 27). The <span class="math-i">\(\mathbb{F}_9\)</span> instance with 1 fixed product had 114532 variables and 1432401 clauses.</p>
+<p>Result. All six runs stopped at the 20-minute limit without a decision. <span class="math-i">\(\mathbb{F}_{25}\)</span> was not built, and the instances without the symmetry over <span class="math-i">\(\mathbb{F}_9\)</span> and <span class="math-i">\(\mathbb{F}_4\)</span> were not run.</p>
+<p>Reading. There is no evidence for or against a drop of rank over a quadratic extension. Method 32, Galois descent of an extension-field scheme to <span class="math-i">\(\mathbb{Q}\)</span>, was therefore not runnable: it needs an extension-field rank-22 scheme to descend, and none was found. Method 28 proposed bases built from the discrete Fourier transform on 3-vectors, in the spirit of Winograd. This transform needs <span class="math-i">\(\zeta_3\)</span>, so it lives over <span class="math-i">\(\mathbb{F}_4\)</span> or <span class="math-i">\(\mathbb{F}_7\)</span>, and acting as <span class="math-i">\(A \mapsto F A F^{-1}\)</span> it is an element of <span class="math-i">\(\mathrm{GL}_3^3\)</span>, which preserves rank. Without an extra sparsity condition in the transformed basis it is the plain rank-22 search, which already timed out over <span class="math-i">\(\mathbb{F}_4\)</span> and <span class="math-i">\(\mathbb{F}_7\)</span>. The variant with a support budget on the transformed products was planned but not implemented before the slice stopped launching runs, so method 28 is recorded honestly as not run.</p>
+<h4 id="1034-methods-101-and-31-the-leading-2-adic-level">10.3.4 Methods 101 and 31: the leading 2-adic level</h4>
+<p>Reason. Phase 4 track D (Section 8) showed that a rational rank-22 scheme needs even denominators, because the rank over <span class="math-i">\(\mathbb{F}_2\)</span> is 23. Write such a scheme with its products scaled so that the largest power of 2 in a denominator is <span class="math-i">\(2^m\)</span>, and look at the products that carry that leading denominator. Reducing the scheme modulo 2 at that level shows that the mod-2 patterns of the leading products must sum to zero. Such a zero sum of rank-one tensors over <span class="math-i">\(\mathbb{F}_2\)</span> is a syzygy. Classifying the small syzygies (method 101) tells us what the leading level can look like, and fixing one of them as a &quot;shadow&quot; before solving the rest (method 31) gives a smaller, structured instance.</p>
+<p>Method 101 and its failures. We classified all multisets of <span class="math-i">\(k \le 4\)</span> nonzero rank-one tensors over <span class="math-i">\(\mathbb{F}_2\)</span> that sum to zero. The first version of the script crashed on a negative bit shift inside the <span class="math-i">\(\mathbb{F}_2\)</span> rank routine, apparently triggered by a zero vector, and the follow-up step then failed because the output file had never been written; the lesson was to check the exit status before reading an output file. A second error left zero rows in the row-reduced basis, which would have corrupted the rank; the fix dropped zero rows after each elimination step and checked the routine on small known cases. The corrected run took about 8 s.</p>
+<p>Result of 101. There is 1 class with <span class="math-i">\(k = 2\)</span>, there are 3 with <span class="math-i">\(k = 3\)</span> and 6 with <span class="math-i">\(k = 4\)</span>, so 10 classes in all, and in every class all the rank-one terms share a common factor.</p>
+<p>Method 31. For leading denominator exactly 2 (<span class="math-i">\(m = 1\)</span>), the condition was written exactly: the mod-2 patterns of the <span class="math-i">\(k\)</span> leading products sum to zero, and an equation over <span class="math-i">\(\mathbb{F}_2\)</span> of the form <span class="math-i">\(T\)</span> plus half the sum of the lifts plus derivative terms equals a sum of <span class="math-i">\(22 - k\)</span> rank-one tensors must hold. By the classification, the patterns tried (an identical pair, for four choices of the repeated product, and the 3-term class) cover the structural types, though not all orbits of the pattern vectors under <span class="math-i">\(\mathrm{GL}_3^3\)</span>. The gate planted a split Laderman scheme (rank 24, with one product present twice) and found it SAT in 17.4 s; the same instance with reversed orientation was UNSAT, as it must be.</p>
+<p>Result of 31. All five instances (69066 to 78426 variables each) stopped at the 15-minute limit.</p>
+<p>Reading. The classification is a small exact result: every syzygy of at most 4 terms has a common factor. The five TIMEOUTs decide nothing. The remaining core over <span class="math-i">\(\mathbb{F}_2\)</span> (rank 20 or 19 after removing the leading products) is as hard as the known rank-22 problem over <span class="math-i">\(\mathbb{F}_2\)</span>, which needed a cluster-scale enumeration (Tomar 2026). Larger leading denominators (<span class="math-i">\(m \ge 2\)</span>) were not tried.</p>
+<h4 id="1035-methods-33-35-98-103-105-102-and-106-menus-of-factor-supports-from-designs">10.3.5 Methods 33, 35, 98, 103, 105, 102 and 106: menus of factor supports from designs</h4>
+<p>Reason. Laderman's scheme has visible index patterns: in its factors, 51 of 69 are supported inside a line of the affine plane AG(2,3), whose lines are the rows, columns and Latin-square diagonals of a <span class="math-i">\(3 \times 3\)</span> grid. If good schemes prefer such supports, restricting every factor to a menu of design-based supports shrinks the instance enormously while keeping the schemes we hope to find. Method 33 used Latin-square patterns, method 103 the Steiner system S(2,3,9), which is the same as the lines of AG(2,3), method 98 structured matrices (Toeplitz and Hankel stripes, circulant and anti-circulant diagonals), method 35 the Fano plane PG(2,2), and method 105 low-weight codewords. Methods 102 and 106 restricted the search in other ways: method 102 required every product to cover at least one of the 27 terms <span class="math-i">\(A[x,y]B[y,z]C[x,z]\)</span> of <span class="math-i">\(T\)</span>, and method 106 bounded the factor weights.</p>
+<p>Method and check. Every instance was over <span class="math-i">\(\mathbb{F}_3\)</span>. Method 33 allowed factors supported on subsets of AG(2,3) lines (single cells, pairs in a line, whole lines). Method 103 allowed whole lines only, or lines and single cells. Method 98 allowed Toeplitz or Hankel stripes, circulant or anti-circulant diagonals, and single cells. Method 35 placed the Fano plane on cells 0 to 6, an arbitrary embedding because no canonical one exists, and allowed Fano lines or single cells. Method 105 allowed the supports of codewords of weight at most 4 in the <span class="math-i">\(\mathbb{F}_3\)</span> code spanned by the AG(2,3) lines, which has dimension 6 and 66 such supports. Method 102 was run only as the &quot;useful products&quot; restriction, because the exhaustive enumeration of index patterns is at the scale of Bell numbers and infeasible. Method 106 replaced the enumeration of support profiles by two pointwise bounds: at rank 23 with support at most 137, each product's factor weights had to lie below the sorted profile of Smirnov's 139 or of Lane A's 139, both allowed starts. The engine's gates for menus and budgets are those of Section 10.3.1, including the fixed planted-Smirnov budget test.</p>
+<p>Result. Every rank-22 instance (methods 33, 103 twice, 98, 35, 105 and 102) stopped at the 15-minute limit. At rank 23 with support at most 137, the weight-4 codeword menu of method 105 was UNSAT in 40 s (176729 variables, 776466 clauses), while the Latin-line menu, the structured-matrix menu and both profile bounds stopped at the limit. The profile run with the Lane A bound first crashed on the file-lock race noted above and was rerun.</p>
+<p>Reading. One new exact statement follows: over <span class="math-i">\(\mathbb{F}_3\)</span> there is no rank-23 scheme of support at most 137 whose factors are all supported on codewords of weight at most 4 of the AG(2,3) code. The other menus did not make rank 22 decidable in 15 minutes, so they decide nothing. The choice of menus is a guess based on the appearance of Laderman's scheme, and a TIMEOUT does not show that the guess was wrong.</p>
+<h4 id="1036-method-96-waring-decomposition-of-the-trace-form">10.3.6 Method 96: Waring decomposition of the trace form</h4>
+<p>Reason. The trilinear form <span class="math-i">\(\mathrm{tr}(ABW)\)</span> is another way of writing <span class="math-i">\(T\)</span>. A Waring decomposition writes the cubic polynomial <span class="math-i">\(\mathrm{tr}(ABW)\)</span>, viewed as a cubic in all 27 entries of <span class="math-i">\(A\)</span>, <span class="math-i">\(B\)</span> and <span class="math-i">\(W\)</span> together, as a sum of cubes of linear forms. The part of each cube that is linear in each of <span class="math-i">\(A\)</span>, <span class="math-i">\(B\)</span> and <span class="math-i">\(W\)</span> separately is a product of three linear forms, so a Waring decomposition of length <span class="math-i">\(r\)</span> gives a scheme of rank <span class="math-i">\(r\)</span> when 2 and 3 are invertible. This symmetric problem has a different structure from the original one and could have been easier for the solver.</p>
+<p>Method. The instance asked for a decomposition of length 22 over <span class="math-i">\(\mathbb{F}_5\)</span>; characteristic 3 makes the construction degenerate and characteristic 2 is excluded. It had 3654 identities, 830160 variables and 5964312 clauses and was built in 68 s.</p>
+<p>Result and reading. The run stopped at the 25-minute limit. The instance is several times larger than the symmetric instances of Section 10.3.2, so this formulation did not help the solver, and the TIMEOUT decides nothing.</p>
+<h4 id="1037-method-97-with-method-29-group-algebras">10.3.7 Method 97, with method 29: group algebras</h4>
+<p>Reason. The group-theoretic method of Cohn and Umans embeds matrix multiplication into the multiplication of a group algebra. If a group <span class="math-i">\(G\)</span> has three subsets with the triple product property (TPP) for the format (3,3,3), then <span class="math-i">\(\langle 3,3,3 \rangle\)</span> embeds into <span class="math-i">\(\mathbb{C}[G]\)</span>, and the rank of <span class="math-i">\(T\)</span> is at most <span class="math-i">\(\sum_i R(d_i)\)</span>, where the <span class="math-i">\(d_i\)</span> are the degrees of the irreducible representations of <span class="math-i">\(G\)</span> and <span class="math-i">\(R(d)\)</span> is the best known rank for <span class="math-i">\(d \times d\)</span> matrix multiplication. Method 97 proposed a search over all groups of order at most 60. Before running a search we checked whether any group could give rank at most 23.</p>
+<p>Argument. The TPP for (3,3,3) forces <span class="math-i">\(|G| \ge 3 \cdot 9 - 9 + 1 = 19\)</span>. With <span class="math-i">\(R(1) = 1\)</span>, <span class="math-i">\(R(2) = 7\)</span> and <span class="math-i">\(R(3) = 23\)</span>, abelian groups need <span class="math-i">\(|G| \ge 27\)</span> for the TPP and give a bound of at least 27. Every non-abelian group of order 19 to 23 gives at least 32: D10 and Dic5 give <span class="math-i">\(4 + 4 \cdot 7 = 32\)</span>, F20 gives <span class="math-i">\(4 + 49\)</span>, <span class="math-i">\(\mathbb{Z}_7 \rtimes \mathbb{Z}_3\)</span> gives <span class="math-i">\(3 + 46\)</span> and D11 gives <span class="math-i">\(2 + 35\)</span>. Groups of order at least 24 give a bound of at least <span class="math-i">\(|G| \ge 24 &gt; 23\)</span>, since <span class="math-i">\(R(d) \ge d^2\)</span>. Hence no group of any order yields rank at most 23 through the plain group-theoretic method.</p>
+<p>Reading. Method 97 was decided negatively on paper and scores 0 points by construction. The groups of order 19 to 23 were listed by hand, not by a computer enumeration, which we declare as a deviation. Method 29, the view of <span class="math-i">\(M_3(K) \otimes L\)</span> through algebra isomorphisms, is a reformulation whose only algorithmic instance is the Cohn and Umans embedding, so it falls under the same argument: every embedding into an algebra of dimension at least 19 with a non-abelian part costs rank at least 32.</p>
+<h4 id="1038-items-decided-as-reformulations-or-as-lacking-input-methods-30-34-93-100-and-104">10.3.8 Items decided as reformulations or as lacking input: methods 30, 34, 93, 100 and 104</h4>
+<p>Five more items were examined and found to add no new computation. The quiver or module-theoretic reformulation (method 30) has no search algorithm and is equivalent to the original tensor problem. The polyhedral or zonotope view of support vectors (method 34) turns the problem into a lattice-point problem that is the original problem again. Twisted symmetries (method 93), where a symmetry maps the scheme to a relabelled scheme with a scalar on each product, are exactly the stabiliser-with-scalars encoding already used in Phase 4 and in this slice, in which a product <span class="math-i">\(x\)</span> is mapped to <span class="math-i">\((l_u, l_v, l_w) \cdot x\)</span> with <span class="math-i">\(l_u l_v l_w = 1\)</span>; a strict twist, in which a product is mapped to a non-unit multiple of itself, cannot be a symmetry of a decomposition whose terms are linearly independent. Hensel lifting of approximate solutions over <span class="math-i">\(\mathbb{F}_3\)</span> (method 100) needs an exact solution modulo 3 to start from. No rank-22 solution over <span class="math-i">\(\mathbb{F}_3\)</span> exists to lift, since every such run in Phases 4 and 5 was UNSAT or TIMEOUT, and &quot;pseudo-solutions&quot; that violate identities have no lift; the freedom in denominators (powers of 2) is already part of the existing rational reconstruction. The graph-colouring formulation of the cancellation structure (method 104) adds a colourability condition that the Brent identities, which the SAT runs impose exactly, already imply.</p>
+<h4 id="1039-slice-summary-the-slices-reading-and-its-relation-to-the-literature">10.3.9 Slice summary, the slice's reading, and its relation to the literature</h4>
+<table>
+<thead>
+<tr>
+<th>method</th>
+<th>approach</th>
+<th>promise</th>
+<th>decision</th>
+<th>runs and outcome</th>
+<th>solver s</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>26</td>
+<td>larger symmetry groups (<span class="math-i">\(\mathbb{Z}_3 \times \mathbb{Z}_3\)</span>, <span class="math-i">\(\mathbb{Z}_9\)</span>, A4, S4)</td>
+<td>3</td>
+<td>run</td>
+<td>64: 55 UNSAT, 9 TIMEOUT</td>
+<td>11046</td>
+</tr>
+<tr>
+<td>27</td>
+<td>quadratic extensions</td>
+<td>3</td>
+<td>run</td>
+<td>1: TIMEOUT</td>
+<td>1200</td>
+</tr>
+<tr>
+<td>31</td>
+<td>shadow-first: fixed mod-2 collision pattern</td>
+<td>3</td>
+<td>run</td>
+<td>5: TIMEOUT</td>
+<td>4505</td>
+</tr>
+<tr>
+<td>92</td>
+<td>non-monomial stabiliser subgroups</td>
+<td>3</td>
+<td>run</td>
+<td>14: 7 UNSAT, 7 TIMEOUT</td>
+<td>7454</td>
+</tr>
+<tr>
+<td>28</td>
+<td>cyclotomic / Fourier bases</td>
+<td>2</td>
+<td>not run</td>
+<td>variant not reached in time</td>
+<td>0</td>
+</tr>
+<tr>
+<td>29</td>
+<td>structure tensor, algebra isomorphisms</td>
+<td>2</td>
+<td>not runnable</td>
+<td>reformulation; covered by 97</td>
+<td>0</td>
+</tr>
+<tr>
+<td>33</td>
+<td>Latin-square / design patterns</td>
+<td>2</td>
+<td>run</td>
+<td>2: TIMEOUT</td>
+<td>1807</td>
+</tr>
+<tr>
+<td>93</td>
+<td>twisted symmetries</td>
+<td>2</td>
+<td>not runnable</td>
+<td>already the encoding in use</td>
+<td>0</td>
+</tr>
+<tr>
+<td>94</td>
+<td><span class="math-i">\(\mathbb{Q}(\sqrt{2})\)</span> with conjugate pairs</td>
+<td>2</td>
+<td>run</td>
+<td>2: TIMEOUT</td>
+<td>2405</td>
+</tr>
+<tr>
+<td>95</td>
+<td><span class="math-i">\(\mathbb{Q}(\zeta_3)\)</span>, Eisenstein integers</td>
+<td>2</td>
+<td>run</td>
+<td>2: TIMEOUT</td>
+<td>2401</td>
+</tr>
+<tr>
+<td>96</td>
+<td>Waring decomposition of the trace form</td>
+<td>2</td>
+<td>run</td>
+<td>1: TIMEOUT</td>
+<td>1504</td>
+</tr>
+<tr>
+<td>97</td>
+<td>group algebras (Cohn and Umans)</td>
+<td>2</td>
+<td>decided negative</td>
+<td>no group gives rank at most 23</td>
+<td>0</td>
+</tr>
+<tr>
+<td>99</td>
+<td>modular lifting from <span class="math-i">\(\mathbb{F}_9\)</span>, <span class="math-i">\(\mathbb{F}_{25}\)</span></td>
+<td>2</td>
+<td>run</td>
+<td>1: TIMEOUT</td>
+<td>1202</td>
+</tr>
+<tr>
+<td>100</td>
+<td>Hensel lifting of pseudo-solutions</td>
+<td>2</td>
+<td>not runnable</td>
+<td>no exact mod-3 input</td>
+<td>0</td>
+</tr>
+<tr>
+<td>101</td>
+<td>syzygies of the leading 2-adic level</td>
+<td>2</td>
+<td>run</td>
+<td>classification: 10 classes</td>
+<td>8</td>
+</tr>
+<tr>
+<td>102</td>
+<td>index-pattern designs (useful products)</td>
+<td>2</td>
+<td>run</td>
+<td>1: TIMEOUT</td>
+<td>902</td>
+</tr>
+<tr>
+<td>106</td>
+<td>factor-weight profiles</td>
+<td>2</td>
+<td>run</td>
+<td>2: TIMEOUT</td>
+<td>1807</td>
+</tr>
+<tr>
+<td>30</td>
+<td>quiver / module reformulation</td>
+<td>1</td>
+<td>not runnable</td>
+<td>no algorithm</td>
+<td>0</td>
+</tr>
+<tr>
+<td>32</td>
+<td>Galois descent</td>
+<td>1</td>
+<td>not runnable</td>
+<td>nothing to descend</td>
+<td>0</td>
+</tr>
+<tr>
+<td>34</td>
+<td>polyhedral / zonotope view</td>
+<td>1</td>
+<td>not runnable</td>
+<td>reformulation</td>
+<td>0</td>
+</tr>
+<tr>
+<td>35</td>
+<td>Fano-plane patterns</td>
+<td>1</td>
+<td>run</td>
+<td>1: TIMEOUT</td>
+<td>903</td>
+</tr>
+<tr>
+<td>98</td>
+<td>Toeplitz, Hankel, circulant patterns</td>
+<td>1</td>
+<td>run</td>
+<td>2: TIMEOUT</td>
+<td>1806</td>
+</tr>
+<tr>
+<td>103</td>
+<td>Steiner-system patterns</td>
+<td>1</td>
+<td>run</td>
+<td>2: TIMEOUT</td>
+<td>1809</td>
+</tr>
+<tr>
+<td>104</td>
+<td>graph-colouring formulation</td>
+<td>1</td>
+<td>not runnable</td>
+<td>implied by Brent identities</td>
+<td>0</td>
+</tr>
+<tr>
+<td>105</td>
+<td>low-weight codeword supports</td>
+<td>1</td>
+<td>run</td>
+<td>2: 1 UNSAT, 1 TIMEOUT</td>
+<td>943</td>
+</tr>
+</tbody>
+</table>
+<p>The table lists the 25 methods of slice S4 with the promise score they had in the pool, the decision, the outcome of their runs and the solver time; none earned a point.</p>
+<p>No run produced a rank-22 scheme over any field, and no run produced a rank-23 scheme of support at most 138 over any field, so nothing reached the rational verification stage, and the lifting pipeline, though wired, never had an input. The slice behaved like Phase 4: a symmetry either kills the instance quickly, when it is strong or incompatible, or leaves an instance that CaDiCaL cannot decide in 15 to 20 minutes. Its reusable outputs are the exhaustive negative results (transvection symmetries, and A4 and S4 at rank 22 and at rank 23 with support at most 137), the classification of syzygies with at most 4 terms, and the engine itself. Because one method was not run and several were run in reduced form (the merged extension-field family, method 31 for <span class="math-i">\(m = 1\)</span> and five patterns only, the two profile bounds in method 106, and a few orbit types for several groups), the slice's zero is an incomplete negative, not an exhaustive one.</p>
+<p>The slice's reading (phase5/S4_algebra_combinatorics/RESULT_reading.md) depends on a few published results, which we list so that the reader can separate them from the slice's own computations. The rank over <span class="math-i">\(\mathbb{F}_2\)</span> is 23 (Tomar 2026); this is what makes even denominators necessary (method 31) and makes <span class="math-i">\(\mathbb{F}_4\)</span> the first field of characteristic 2 worth testing (method 95). The bound for the group-theoretic method combines the triple product property of Cohn and Umans with the small ranks <span class="math-i">\(R(2) = 7\)</span> and <span class="math-i">\(R(3) = 23\)</span> (method 97). The border-rank-20 algorithm (Smirnov 2013) was needed by methods 21 and 88 of slice S3 and was not available. The design menus were motivated by the index patterns of Laderman's scheme, and the cyclic symmetry by the BILR cyclic schemes. The proofs listed above (transvections, A4 and S4, the codeword menu, the syzygy classification and the character-degree argument) are computations of this slice.</p>
+</article>
+</main>
+</div>
+<footer class="foot">
+<div class="foot-inner">
+<p>Built from commit <a href="https://github.com/sarang-kernel/mm3x3-sparse-schemes/tree/678567e161aca89afc6cfd34ccd9b21a44031e35"><code>678567e161ac</code></a> of <a href="https://github.com/sarang-kernel/mm3x3-sparse-schemes">sarang-kernel/mm3x3-sparse-schemes</a>, committed 16 December 2026, 04:39 UTC. Code is under the MIT licence; data, text and records are under CC BY 4.0. <a href="../../cite.html">How to cite</a>.</p>
+</div>
+</footer>
+</body>
+</html>

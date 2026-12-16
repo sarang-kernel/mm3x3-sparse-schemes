@@ -1,0 +1,334 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ch13.md | Sparse rank-23 schemes</title>
+<meta name="description" content="Record of a computational search for sparse rank-23 schemes for 3x3 matrix multiplication: results, certificates, data and failures.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&family=Schibsted+Grotesk:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="../../assets/site.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+<script defer src="../../assets/site.js"></script>
+</head>
+<body data-root="../../">
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+<div class="top-inner">
+<a class="brand" href="../../index.html">Sparse rank-23 schemes<span class="brand-sub"> for 3×3 matrix multiplication</span></a>
+<nav class="nav" aria-label="Site"><a href="../../index.html">Overview</a><a href="../../results.html">Results</a><a href="../../paper.html">Paper</a><a href="../../report/index.html">Report</a><a href="../../phases.html">Phases</a><a href="../../schemes.html">Schemes</a><a href="../../ledger.html">Ledger</a><a href="../../docs/index.html" aria-current="page">Documents</a><a href="../../files/index.html">Files</a><a href="../../figures.html">Figures</a><a href="../../references.html">References</a><a href="../../downloads.html">Downloads</a><a href="../../search.html">Search</a></nav>
+</div>
+</header>
+<div class="frame no-side">
+
+<main id="main" class="main">
+<p class="crumbs"><a href="../index.html">Documents</a> / <a href="../../files/artifacts/index.html">artifacts</a> / ch13.md</p><p class="meta">31.5 KB. <a href="https://github.com/sarang-kernel/mm3x3-sparse-schemes/blob/678567e161aca89afc6cfd34ccd9b21a44031e35/artifacts/ch13.md">View on GitHub</a>, <a href="https://raw.githubusercontent.com/sarang-kernel/mm3x3-sparse-schemes/678567e161aca89afc6cfd34ccd9b21a44031e35/artifacts/ch13.md">raw Markdown</a>.</p><article class="doc"><h2 id="14-discussion-and-conclusions">14. Discussion and conclusions</h2>
+<p>This section reads the results of Sections 5 to 12 as one body of evidence and states what they establish together. We do not describe the experiments again. We refer to them by section number, and to Section 13 for the failures and corrections. Every claim below is of one of three kinds. A claim is proven when it rests on a complete computation or on a written argument. A complete computation is an UNSAT answer from a SAT solver (the solver has shown that the constraints have no solution), an INFEASIBLE answer from an integer programming solver, a closed component of a flip graph (the flip graph has schemes as vertices and flips as edges, Kauers and Moosbauer 2023; a component is closed when every scheme that the stated moves can reach from the start has been listed), or a complete enumeration. A claim is observed when it rests on searches that found nothing, or on regularities in the data. A case is not covered when no instrument that passed its calibration has reached it. A timeout belongs to the last kind, because a timeout decides nothing.</p>
+<h3 id="141-what-is-proven">14.1 What is proven</h3>
+<p>Recall from Section 2 that a scheme of rank 23 is a list of 23 products, that its coefficients must satisfy the 729 Brent equations, and that its support is the number of its nonzero coefficients. A <span class="math-i">\(k\)</span>-product rebuild of a scheme keeps <span class="math-i">\(23-k\)</span> of its products fixed and lets the other <span class="math-i">\(k\)</span> products take any values. A mod-<span class="math-i">\(p\)</span> certificate is a proof that no rank-23 scheme valid modulo <span class="math-i">\(p\)</span> with the stated support bound exists in the stated neighbourhood. A rational number is a unit at <span class="math-i">\(p\)</span> when <span class="math-i">\(p\)</span> divides neither its numerator nor its denominator. If every nonzero coefficient of a rational scheme is a unit at <span class="math-i">\(p\)</span>, then reducing the scheme modulo <span class="math-i">\(p\)</span> gives a scheme that is valid modulo <span class="math-i">\(p\)</span> and has exactly the same nonzero positions. We call this the reduction law. By the reduction law, a mod-<span class="math-i">\(p\)</span> certificate also excludes every rational scheme in the same neighbourhood whose coefficients are units at <span class="math-i">\(p\)</span> (reports/REPORT.md). The coefficients of the 138 are <span class="math-i">\(\pm 2^k\)</span> with <span class="math-i">\(k\)</span> from -3 to 3. They are units at every odd prime, so the neighbourhoods of the 138 can be tested modulo 3, 5 or 7. They are not units at 2, so the 138 cannot be seen modulo 2 at all.</p>
+<p>The table below lists the certificates about support. Each row names a known scheme, a neighbourhood of it, the support bound, the modulus and the outcome. The last column gives the section that describes the experiment.</p>
+<table>
+<thead>
+<tr>
+<th>Scheme</th>
+<th>Neighbourhood</th>
+<th>Support bound</th>
+<th>Modulus</th>
+<th>Status</th>
+<th>Section</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>the 138</td>
+<td>every rebuild of at most 4 products</td>
+<td>137</td>
+<td>3 and 5</td>
+<td>proven: all 8,855 subsets, through 4,465 mirror-orbit representatives, at each prime</td>
+<td>5</td>
+</tr>
+<tr>
+<td>the 138</td>
+<td>every rebuild of at most 5 products</td>
+<td>137</td>
+<td>3 and 5</td>
+<td>proven: 33,649 of 33,649 at each prime (mod 5 in Phase 2)</td>
+<td>5, 6</td>
+</tr>
+<tr>
+<td>the 138</td>
+<td>4 structured 6-product neighbourhoods</td>
+<td>137</td>
+<td>3</td>
+<td>proven</td>
+<td>6</td>
+</tr>
+<tr>
+<td>the 138</td>
+<td>self-mirror products plus 1 mirrored pair, symmetric</td>
+<td>137</td>
+<td>5 and 7</td>
+<td>proven: 20 of 20, with the gauge caveat</td>
+<td>5</td>
+</tr>
+<tr>
+<td>Smirnov's 139 and the 138</td>
+<td>any scheme that keeps at least 20 of Smirnov's products and 1 product of the 138</td>
+<td>any</td>
+<td>3</td>
+<td>proven impossible: 21,660 of 21,660</td>
+<td>6</td>
+</tr>
+<tr>
+<td>Smirnov's 139</td>
+<td>every rebuild of at most 5 products</td>
+<td>138</td>
+<td>3 (and 2, inherited)</td>
+<td>proven: 33,649 of 33,649</td>
+<td>5</td>
+</tr>
+<tr>
+<td>the other three 139 classes (Lane A, c235e, class D)</td>
+<td>every rebuild of at most 4 products</td>
+<td>138</td>
+<td>3</td>
+<td>proven: 8,855 of 8,855 for each</td>
+<td>11</td>
+</tr>
+<tr>
+<td>the 144 with a new core (C01) and the two published 142s</td>
+<td>every rebuild of at most 4 products</td>
+<td>own support minus 1</td>
+<td>3</td>
+<td>proven</td>
+<td>5</td>
+</tr>
+<tr>
+<td>cyclic 147</td>
+<td>any 3 generators (9 or more products)</td>
+<td>144</td>
+<td>3</td>
+<td>proven: 84 of 84</td>
+<td>5</td>
+</tr>
+<tr>
+<td>cyclic 150 and cyclic 153</td>
+<td>any 3 generators</td>
+<td>own support minus 3</td>
+<td>3</td>
+<td>84 of 84; 163 of 165 with 2 timeouts, then all 3-generator levels completed in Phase 2</td>
+<td>5, 6</td>
+</tr>
+</tbody>
+</table>
+<p>The table shows that no scheme of support at most 137 that is valid modulo 3, and none that is valid modulo 5, differs from the 138 in 5 or fewer of its 23 products. The same rigidity, at a bound one below each scheme's own support, holds for all four support-139 classes and for the three sparsest non-Smirnov schemes known (144, 142 and 142). For the cyclic schemes the certificates cover any choice of 3 generators, which is 9 or more products, because a generator of a cyclic scheme fixes a group of products.</p>
+<p>The mod-2 certificates around Smirnov's 139 come from the inherited work: all 8,855 four-product rebuilds and all 33,649 five-product rebuilds are impossible at support 138, the proofs are DRAT-certified, and 200 of them were checked with Lean, a program that verifies formal proofs (results/ALL_EFFORTS_SUMMARY.md). A DRAT proof is a record of the solver's deductions that a separate program, drat-trim, checks on its own. Phase 3 applied the same check to this campaign's certificates: of 103 sampled UNSAT certificates, 102 were verified by drat-trim, 1 timed out and none was rejected (Section 7). The certificates therefore do not rest on trust in one solver alone.</p>
+<p>Some proven results are not neighbourhood certificates. They are theorems, closed flip components, complete enumerations and complete scans. Here Z[1/2] is the ring of rational numbers whose denominators are powers of 2; we call such numbers dyadic. A basin is the capped flip component that contains a given scheme. A cap is an upper bound on the support of every scheme visited by a flip search, and an excursion is a short detour of a flip search through rank-24 schemes (Section 11). The second table lists these results.</p>
+<table>
+<thead>
+<tr>
+<th>Statement</th>
+<th>Kind of proof</th>
+<th>Section</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Every rank-23 scheme over any field has support at least 87, with at least 29 nonzero coefficients in each of the three factor slots</td>
+<td>written argument</td>
+<td>7</td>
+</tr>
+<tr>
+<td>Rank 22 is impossible over F2 and over Z (Tomar 2026)</td>
+<td>complete enumeration, checked in Lean, external</td>
+<td>8</td>
+</tr>
+<tr>
+<td>A rational rank-22 scheme must have an even denominator</td>
+<td>reduction lemma</td>
+<td>8</td>
+</tr>
+<tr>
+<td>No rank-22 scheme lies within 3 products (over C) or within 5 products (mod 3) of any of 15 reference schemes</td>
+<td>complete exact searches</td>
+<td>8, 11</td>
+</tr>
+<tr>
+<td>38 symmetry classes of rank-22 schemes are excluded over F3 and F5, among them S3 symmetry with f = 16 and cyclic symmetry with f = 19 or 22 over F3</td>
+<td>UNSAT</td>
+<td>8</td>
+</tr>
+<tr>
+<td>No Z13-invariant decomposition of rank below 26 exists over F3</td>
+<td>orbit-equation theorem</td>
+<td>11</td>
+</tr>
+<tr>
+<td>Smirnov's mod-3 basin, searched with 895,443,394 excursions, is closed at every cap up to 158 and contains nothing of support at most 138</td>
+<td>exhaustive search</td>
+<td>11</td>
+</tr>
+<tr>
+<td>Smirnov's flip component over Z[1/2] is closed at cap 144 and contains no 138</td>
+<td>exhaustive search</td>
+<td>11</td>
+</tr>
+<tr>
+<td>The flip component of the 138 is closed and has a single support-138 state over F3 (cap 158), F5 (cap 158), F7 (cap 156), F11 (cap 148), F13 (cap 146) and Z[1/2] (caps up to 144)</td>
+<td>exhaustive breadth-first search</td>
+<td>12</td>
+</tr>
+<tr>
+<td>Over F3, among all <span class="math-i">\(5616^3\)</span> frames of the gauge orbit of R (a frame is a change of basis; there are about <span class="math-i">\(1.77 \cdot 10^{11}\)</span> of them), support 138 is attained only at the 13,824 monomial frames (signed permutations), and no other frame gives support at most 146</td>
+<td>complete scan</td>
+<td>12</td>
+</tr>
+<tr>
+<td>On the support pattern of R, with coefficients <span class="math-i">\(\pm 2^k\)</span> and <span class="math-i">\(k\)</span> from -8 to 8 after normalisation, there are exactly 3 exact schemes: R, A and B</td>
+<td>complete enumeration (CP-SAT constraint solver)</td>
+<td>12</td>
+</tr>
+<tr>
+<td>No dyadic scheme with <span class="math-i">\(k\)</span> from -4 to 4 inside the pattern of R, A or B has support at most 137, and none inside the pattern of Smirnov, c235e or class D has support at most 138</td>
+<td>INFEASIBLE</td>
+<td>12</td>
+</tr>
+<tr>
+<td>Over all 62,239 published F2 decompositions the orbit-minimum support is at least 139, and only Smirnov's class attains 139</td>
+<td>complete computation over the published data</td>
+<td>12</td>
+</tr>
+<tr>
+<td>The four support-139 classes are pairwise inequivalent under <span class="math-i">\(GL_3(F_3)^3 \rtimes S_3\)</span> and, by the complete test of Section 16.4, over Q and every extension field; modulo 2 all four are Smirnov's F2 class</td>
+<td>exact equivalence classification</td>
+<td>11, 12, 16</td>
+</tr>
+</tbody>
+</table>
+<p>The table shows that the 138 is an isolated minimum in every space that we could enumerate completely: its gauge orbit over F3, its flip components over five finite fields and over Z[1/2], and its own support pattern with dyadic coefficients. The parameter f of the symmetric rank-22 searches is defined in Section 8. The orbit-minimum support of an F2 decomposition is the smallest support over all changes of basis.</p>
+<p>Two exact schemes of support 138 are known up to symmetry: R and the dyadic scheme A. A third file, B, holds a copy of A under a symmetry of the problem. R, A and B have the same support pattern and the same reduction modulo 3, so they are one scheme modulo 3. R and A are inequivalent under the full symmetry group, over the rationals and every extension field (Section 16). Each of R, A and B lies on a real one-parameter family of support-138 schemes, and on this pattern only these three points of the families are dyadic, for every bound on the exponents (Section 16). The 139 patterns behave differently: they carry 1400 (Smirnov), 1624 (Lane A), 1624 (c235e) and 824 (class D) dyadic schemes with <span class="math-i">\(k\)</span> from -3 to 3, up to product scaling and diagonal gauge.</p>
+<p>Every certificate has limits, and the limits set the scope of the proofs. A mod-<span class="math-i">\(p\)</span> certificate excludes only rational schemes whose coefficients are units at <span class="math-i">\(p\)</span>. A neighbourhood certificate says nothing about schemes outside the neighbourhood. A closed flip component lists what capped flips can reach from its start; it says nothing about schemes that such moves cannot reach, and Phase 6 recorded that the capped rank-23 move set is incomplete, with reference to the weak connectivity of the full flip graph (Kauers and Moosbauer 2023; Section 11). The symmetric certificates at <span class="math-i">\(p = 5\)</span> and <span class="math-i">\(p = 7\)</span> carry the gauge caveat explained in Section 5. The F2 census covers the published collections only. The certificates of the first table concern support; the rank-22 statements of the second table concern rank.</p>
+<h3 id="142-what-is-observed-but-not-proven">14.2 What is observed but not proven</h3>
+<p>Every search driven by the objective ended in the core class of Smirnov's scheme (core classes are defined in Sections 3 and 5). This holds for the flip-graph walks modulo 2 and modulo 3, for the capped walks and for the MAP-Elites archive, a quality-diversity search that keeps the best scheme found in each core class. The floor of Smirnov's core class is the 138. Every other core class we saw floors at 142 or more, and we saw 134 classes (reports/REPORT.md). The census of the 17,376 published schemes of Heule, Kauers and Seidl (2019) gives the same picture: the best is 139, the best outside Smirnov's class is 142, found twice, and the collection falls into 28 classes (Section 5). The basin census of Phase 6 ran an exhaustive flip search from each of 318 known schemes and found floors of 139 or more outside the basin of the 138, with at most 1 product shared with the 138 (Section 11). Phase 5 ran or decided 93 of 138 method-lines from the pool of untried methods, under a scoring rule fixed in advance, and scored 0 points (Sections 9 and 10). These searches agree. Agreement among searches is still not a proof. Many of them share one representation, flips and support-capped local moves, and when a whole family of methods agrees the shared representation is a possible cause (results/RETROSPECTIVE.md).</p>
+<p>The one improvement known in this regime, from Smirnov's 139 to the 138, changed 19 of the 23 products once the two schemes are aligned as well as possible (Section 5). The exact local methods available to us reach 5 products around the sparse schemes and 9 to 12 products around the cyclic ones. Two Phase 2 results fit this picture. The first is the route theorem in the first table. The second comes from the flip components between five schemes at cap 150: the 138 is connected to a 139 called flip139, and the c235e scheme is connected to Smirnov's, yet the 138 never shares more than 4 products with any 139 whose coefficients are <span class="math-i">\(\pm 1\)</span> (Section 6). Phase 2 also followed the zero-preserving deformations of the 138 (1 direction) and of Smirnov's 139 (3 directions) and found only asymptotic degeneration, with no 137 at any finite point (Section 6). From one example we cannot infer a law. What we observe is that improving steps in this regime appear to be large. If that holds in general, the next improvement lies out of reach of every exact local method we have.</p>
+<p>No flip walk reduced the rank below 23. In Phase 4, 18,239 walks from 17,390 schemes made 5,331,200,000 moves modulo 3, 5 and 7, the minimum rank was 23 everywhere, and Laderman's scheme is isolated modulo 3 (Section 8). The Phase 1 walks modulo 5, 45 seeds of 10 million steps each, also found no rank 22. That is weak evidence, because the walker failed its calibration from the schoolbook scheme and passed only marginally from rank 23 (Section 5). The continuous solvers of Phase 5 returned only dense solutions of the Brent equations (Section 10).</p>
+<p>A search that finds nothing counts as evidence only if its instrument passed a calibration test in which the answer was known. The table below records the outcome for each instrument (reports/REPORT.md).</p>
+<table>
+<thead>
+<tr>
+<th>Instrument</th>
+<th>Calibration outcome</th>
+<th>Used as evidence</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Exact rebuild SAT (up to 5 products; up to 7 with a known target)</td>
+<td>passed Gates A, B and C</td>
+<td>yes</td>
+</tr>
+<tr>
+<td>Exact rebuild SAT, 8 to 12 products, unconstrained</td>
+<td>failed Gate C</td>
+<td>no</td>
+</tr>
+<tr>
+<td>Scaled-mirror SAT at p = 5 and 7</td>
+<td>passed (recovers the 138)</td>
+<td>yes, with the gauge caveat</td>
+</tr>
+<tr>
+<td>Kruskal pre-filter</td>
+<td>theorem, audited empirically</td>
+<td>yes</td>
+</tr>
+<tr>
+<td>Span restriction</td>
+<td>passed (7 of 7 SAT and 4 of 4 UNSAT agree)</td>
+<td>yes</td>
+</tr>
+<tr>
+<td>Flip-graph walker, mod 3</td>
+<td>validity perfect; cannot reach the 139 or the 138 from a cold start</td>
+<td>weak</td>
+</tr>
+<tr>
+<td>Flip-graph walker, mod 5, rank reduction</td>
+<td>failed from schoolbook; marginal from rank 23</td>
+<td>weak</td>
+</tr>
+<tr>
+<td>Capped planting walker (inherited)</td>
+<td>works only on Smirnov's core</td>
+<td>not for other cores</td>
+</tr>
+<tr>
+<td>Column-generation LP</td>
+<td>pricing passed; relaxation vacuous</td>
+<td>no</td>
+</tr>
+<tr>
+<td>Recombination MIP</td>
+<td>failed its gate (cannot find the known 139)</td>
+<td>no</td>
+</tr>
+<tr>
+<td>Cyclic global solve</td>
+<td>failed its control</td>
+<td>no</td>
+</tr>
+<tr>
+<td>Cyclic partial rebuilds (up to 4 generators)</td>
+<td>passed</td>
+<td>yes</td>
+</tr>
+<tr>
+<td>Core classifier</td>
+<td>passed on 4 reference schemes</td>
+<td>yes</td>
+</tr>
+</tbody>
+</table>
+<p>The table shows that the proofs listed under what is proven come from instruments that passed their gates, while the instruments that failed their gates or turned out vacuous contribute no evidence at all. LP stands for linear program and MIP for mixed integer program. Gates A, B and C are defined in Section 4.</p>
+<h3 id="143-what-was-not-covered">14.3 What was not covered</h3>
+<p>Several classes of schemes lie outside every certificate. First, coefficients that are not units at 3, for example coefficients that involve 3 or 1/3, are covered by the mod-5 certificates up to 5 product changes of the 138 and not beyond. Second, coefficients that are units at neither 3 nor 5, such as 1/15, need a third prime. The only mod-7 neighbourhood certificates we hold are the symmetric ones of Phase 1; the closed flip components over F7 cover only what flips reach. A four-product sweep modulo 7 was not run; a single instance at <span class="math-i">\(p = 7\)</span> ran about 16 times slower than at <span class="math-i">\(p = 5\)</span> (reports/REPORT.md). Third, outside the symmetric and cyclic families, changes of 6 or more products are covered only for the four structured 6-product neighbourhoods proven in Phase 2. The six structured 7-product neighbourhoods were still open after 24 hours, and a cube-and-conquer pass (the problem is split into many smaller subproblems, the cubes, which are solved one by one) ran 74 of 3,066 cubes, with 44 UNSAT and 30 timeouts, and left all six open (Section 7). The 8 to 12 product neighbourhoods were not run as evidence, because the instrument fails Gate C at that size. A support-137 scheme far from every known scheme lies outside every neighbourhood certificate we hold.</p>
+<p>Fourth, the symmetric 9-product cases around the 138 remain open. The earlier lanes proved 5 of 120, the Kruskal filter settled 20 of 120 in Phase 2, a pilot of 6 cases decided none in 4 hours, and the full run was not launched (Section 6). Fifth, of the 42 mirror-symmetric cases with 2 mirrored pairs at <span class="math-i">\(p = 5\)</span> left open in Phase 1, Phase 2 proved 18, plus 10 in a variant without a fixed gauge, and 24 remain open (Section 6). Sixth, the 4-generator levels of the cyclic schemes are only partly done: Phase 1 proved 118 of 126 for the cyclic 147, and after the Phase 2 cleanup 4, 31 and 13 cases remained open at that level (Section 6).</p>
+<p>Seventh, dyadic coefficients off the known patterns are not covered. The complete enumeration of Phase 8 covers the support pattern of R itself. A hybrid dyadic rebuild, in which some products are free and the rest keep the pattern with free dyadic values, was too slow for CP-SAT (UNKNOWN at 120 s even with 1 free product at budget 137) and is not used as evidence. The sub-pattern instance of Lane A was not decided in 400 s (Section 12). Eighth, there is no global result between the analytic bound of 87 and 137. The global, unplanted SAT ladder at <span class="math-i">\(p = 2\)</span> and <span class="math-i">\(p = 3\)</span> had its find-gates time out, returned UNSAT at B = 69, which is below the analytic bound, and left B = 80 open after 16 CPU-h (Section 7).</p>
+<p>For rank 22 the uncovered space is larger. Rank 22 is open over F3, over Q and over C in general. Ten non-monomial symmetric rank-22 instances remain open after timeouts at 4 hours (Section 11), 35 symmetry classes of the Phase 4 search are open (Section 8), and rank 22 over the extension fields Q(<span class="math-i">\(\sqrt{2}\)</span>), Q(<span class="math-i">\(i\)</span>) and Q(<span class="math-i">\(\sqrt{-3}\)</span>) is untried (hpc/docs/OPEN_PROBLEMS.md). Finally, at the end of Phase 1 the last idea of the eight-idea programme, evolving the search programs themselves (operators, cap schedules and the choice of neighbourhood), had not been run, because we judged that it needed far more compute than one desktop (Section 5).</p>
+<h3 id="144-what-the-evidence-implies-about-a-support-137-scheme">14.4 What the evidence implies about a support-137 scheme</h3>
+<p>Suppose that a rational rank-23 scheme of support 137 exists. Either all of its denominators are odd, or at least one is even. We call the scheme 2-integral in the first case.</p>
+<p>If the scheme is 2-integral, it can be reduced modulo 2. Reduction modulo 2 never turns a zero coefficient into a nonzero one, so the reduced F2 scheme is at least as sparse. Phase 7 found that over all 62,239 published F2 decompositions the orbit-minimum support is at least 139, attained only by Smirnov's class. With Proposition 7.1 (Section 12) this gives the conclusion recorded in the archive: any integer scheme sparser than Smirnov's must reduce to an F2 class that appears in no published collection (reports/REPORT.md). The inherited mod-2 certificates add that the reduction is not within 5 products of Smirnov's 139 at support 138 or below.</p>
+<p>If the scheme is not 2-integral, it has an even denominator, as the 138 does, and the argument modulo 2 does not apply. The odd primes then carry the evidence. Modulo 3 and modulo 5, no scheme of support at most 137 lies within 5 products of the 138. Phase 8 showed that the mod-3 image of the 138 is an isolated minimum in its F3 gauge orbit, in its flip graphs over F3, F5, F7, F11 and F13 and over Z[1/2], under rank-24 excursions, and inside its own support pattern (Section 12). The archive draws the combined reading: a support-137 scheme, if it exists, is not a local modification of the known 138s in any of the senses tested, and together with Proposition 7.1 it must either be non-2-integral with a different mod-3 image, or reduce to an F2 class outside every published collection (results/RESULT_phase8.md).</p>
+<p>The observed evidence points the same way. The only known improvement changed 19 of 23 products, every objective-driven search ends in one core class whose floor is the 138, and every basin we enumerated has a floor of 139 or more outside the basin of the 138. The analytic bound of 87 is far below 137 and does not bear on the question.</p>
+<p>The evidence therefore does not show that no support-137 scheme exists. It shows where such a scheme cannot be. It is not within 5 products of the 138 when its coefficients are units at 3 or at 5. Its support does not lie inside the pattern of R, A or B when its coefficients are dyadic with <span class="math-i">\(k\)</span> from -4 to 4. Capped flips over the rings tested, at the caps tested, do not reach it from the 138 or from Smirnov's 139. If it is 2-integral, it does not reduce to any published F2 class. Each of these exclusions is local or tied to published data, and the space that remains is large. For the score of the public benchmark (the hill), which ranks schemes by rank first and support second against Laderman's scheme of rank 23 and support 153, this means that the 138 remains the best scheme in hand, 15 below the baseline, and that a 137 would have to be unlike any known scheme.</p>
+<h3 id="145-what-the-evidence-implies-about-a-rank-22-scheme">14.5 What the evidence implies about a rank-22 scheme</h3>
+<p>Rank is the first criterion of the objective, and the benchmark text calls rank 22 a major result (results/RETROSPECTIVE.md). The inherited work never treated rank as a target; Phase 4 made it one (Section 8).</p>
+<p>The 2026 result over F2 changes what a rank-22 search must look for. Tomar (2026) proved that the rank is 23 over F2 and over Z. The proof enumerates all sets of 22 nonzero first factors in <span class="math-i">\(F_2^{3 \times 3}\)</span> (511 candidates) that satisfy capacity constraints from the substitution method, up to a symmetry group of order 56,448, and then runs a completion search on each leaf; it took about 478,000 vCPU-h and was checked in Lean (hpc/docs/OPEN_PROBLEMS.md). The Phase 4 reduction lemma draws the consequence for rational schemes. A rational rank-22 scheme must have an even denominator, because otherwise its reduction modulo 2 would be an F2 scheme of rank at most 22. Such a scheme still reduces modulo the odd primes that divide none of its denominators, and these reductions are its shadows. This is the logical reason for searching for rank 22 over odd primes and over C rather than over F2 (Section 8).</p>
+<p>Over F3 the exclusions now cover the following. Every order-13 symmetry is excluded (Section 11). The A4 and transvection symmetries are excluded (Sections 9 and 10), and so are cyclic symmetry with f = 19 or 22 and S3 symmetry with f = 16. No rank-22 scheme lies within 5 products of any of the 15 reference schemes (hpc/docs/OPEN_PROBLEMS.md). No flip walk found a reduction in 5,331,200,000 moves. The error-rank test on Smirnov's approximate algorithm of border rank 20 found no rank-22 route that absorbs at most 6 products (Section 12). Here the border rank is the smallest rank of schemes that approximate T arbitrarily well. Phase 6 showed why relaxations cannot help: the semidefinite (SDP) and continuous relaxations see border rank at most 20, so they cannot separate rank 22 from rank 23 (Section 11).</p>
+<p>A complete decision over F3 in the style of Tomar is out of reach. Over F3 the first-factor space has 9,841 projective points instead of 511. Our first scaling model put even the most optimistic pruned case at about <span class="math-i">\(10^{9.5}\)</span> vCPU-h, and the later addendum lowered the optimistic figure to about <span class="math-i">\(10^{7.4}\)</span> CPU-h, conditional on capacity tables over F3 (results/COST_MODEL_F3_addendum.md). The capacity tables that make the F2 enumeration tractable would first have to be recomputed over F3, which is a research project in its own right. Our reading is that such a decision is not a purchase of compute but a new paper.</p>
+<p>Rank 22 is therefore open over F3, Q and C. The evidence says that a rank-22 scheme, if one exists, has an even denominator, is not within 5 products of any of the 15 reference schemes modulo 3, has none of the excluded symmetries, and will not be found through a relaxation. It does not say that none exists.</p>
+<h3 id="146-open-problems-and-the-computations-we-recommend-next">14.6 Open problems and the computations we recommend next</h3>
+<p>On 22 October we wrote the open problems of the campaign as a list of eight questions, each with its status, the code that exists and what is missing; the code was prepared so that it can run on a cluster (Section 12, hpc/docs/OPEN_PROBLEMS.md). The two main questions are whether a rank-22 scheme exists over F3, which would give a candidate over Z[1/2], and whether a rank-23 scheme of support 137 exists. Both are open. The others are narrower. Is the 138 reachable from Smirnov's 139 by flips over Z[1/2]? The answer is no at cap 144, and a cap of 145 or more needs at least 10 GB. Can the ten non-monomial symmetric rank-22 instances be decided? How far does rank rigidity extend beyond 5 products? How many classes under <span class="math-i">\(GL_3(F_3)^3 \rtimes S_3\)</span> does the collection of Heule, Kauers and Seidl contain, and which of the four 139 classes does it meet? Does rank 22 exist over the three extension fields? Can Bläser's lower bound of 19 be raised for structured sub-families?</p>
+<p>Our recommended next computations follow from the gaps described under what was not covered. At the end of Phase 1 we recommended four computations, in this order: the mod-5 five-product sweep of the 138, the structured 6-product and 7-product neighbourhoods with 24-hour limits, a mod-7 four-product sweep, and the 115 open symmetric cases with the Kruskal filter and the span restriction applied (reports/REPORT.md). Phase 2 completed the first, ran the second as described above, and began the fourth. We keep the original order for the items that are still open and add the open problems after them.</p>
+<p>First, the mod-7 four-product sweep of the 138. It is the only way we have to cover rational coefficients that are units at neither 3 nor 5. An UNSAT result would extend the four-product certificate to a third prime, and a SAT result would give a mod-7 candidate to lift to an exact rational scheme. Its cost is set by the factor of about 16 per instance relative to <span class="math-i">\(p = 5\)</span>. Second, the six open 7-product neighbourhoods. The cube-and-conquer instrument passed its gate on them, and only 74 of their 3,066 cubes have been run (Section 7). Third, the symmetric 9-product cases and the 24 open mirror cases at <span class="math-i">\(p = 5\)</span>. These are exact instances with a definite answer, and each finished case is a theorem. Fourth, a disk-backed or parallel breadth-first search over Z[1/2] for caps of 147 and above. At cap 145 the dyadic component from Smirnov's 139 had grown beyond 1.5 million states without a 138 (Section 11). The search would test whether the 19-product step from Smirnov's 139 to the 138 can be made by small exact moves at a higher cap; a closed component without the 138 would extend the negative answer of cap 144. Fifth, rank rigidity beyond 5 products, that is 5 products modulo 5 and modulo 7, and 6 and 7 products; this needs compute only. Sixth, the count of <span class="math-i">\(GL_3(F_3)^3 \rtimes S_3\)</span> classes in the collection of Heule, Kauers and Seidl, which is nearly complete and also needs compute only. Seventh, the rank-22 shadows over the extension fields. This direction is untried, our symmetric and linear solvers already support F4 and F9, and only the instance generation is missing.</p>
+<p>Three further lines use public code found in the Phase 7 audit of citations and novelty (results/CITATION_AUDIT.md). The F2 matrix module of Wang's tensor-rank lower-bound program, released under the MIT license, can be ported to F3 to obtain rank lower bounds over F3. Raising the substitution-method lower bound over F3 from 19 to 20 or 21 would be publishable and is feasible on a desktop for small subspace classes. Perminov's open-source flip-graph framework can be run over Z3, which would give a flip search written independently of ours. Tomar's programs are public (Zenodo 10.5281/zenodo.23236154, Apache-2.0 license); in our judgement only the authors of that method can estimate properly what a complete decision over F3 would cost. The eighth idea of the Phase 1 programme, evolving the search programs themselves, remains the first item for any effort with much more compute.</p>
+<p>Two recommendations concern method and the benchmark. The Kruskal uniqueness filter and the span restriction (Section 5) apply to any exact neighbourhood search over tensor decompositions. The filter settled 72 to 90% of rebuild instances without a solver call, the span restriction gave a further speed-up by a factor of 2 to 15, and together they reduced the five-product sweep from an estimated 208 hours to 5.7 hours (reports/REPORT.md). They should be used by default, and so should positive controls built by flips for every neighbourhood instrument. For the benchmark, Smirnov's 139 is public, citable and validated, and it is 14 below the baseline of 153. We recommend submitting it now, and submitting the 138, which is 15 below the baseline, once its attribution to the report of C. Sharma et al. is settled (results/RETROSPECTIVE.md).</p>
+<h3 id="147-what-the-campaign-shows-about-method">14.7 What the campaign shows about method</h3>
+<p>The habit that did most for the reliability of the results was to calibrate an instrument before trusting its silence. Three instruments failed their positive controls and were not used as evidence. Two inherited tools were valid only modulo 3, so their searches came back empty with no error message when run at other primes (Section 13, MOD7_CORRECTION.md). The rule that follows is to test every inherited tool at a new prime before trusting it.</p>
+<p>The second lesson concerns the allocation of compute. The inherited work spent about 41 hours on 89,640 support-capped walk starts in a single basin, and about 70% of them ended one identity short, at the 138 minus one entry. Over the same period 5 of 120 exact symmetric cases were completed, and each of those is a theorem (results/RETROSPECTIVE.md). The near-miss analysis that explained the walks arrived after the compute. Used as a stopping rule, it would have ended the walks much earlier: when the histogram of best residuals concentrates on one state, that configuration is exhausted. This campaign moved the compute to exact methods and made them cheaper, which is where its certificates come from.</p>
+<p>The third lesson concerns the goal. The inherited work set a binary target, support 137 or nothing, while the benchmark scores support continuously against a baseline of 153, and rank, its first criterion, was fixed at 23 by inheritance rather than by decision (results/RETROSPECTIVE.md). Our retrospective therefore recommended separating the benchmark target from the literature target and making rank an explicit, time-boxed line of work; Phase 4 made rank such a line (Section 8). We also adopted the rule of checking the inherited list of tried methods before every new experiment, after two of our experiments turned out to repeat ideas that the inherited record had already marked as failed (OVERLAP_AUDIT.md). Phases 5 and 6 then tried methods outside the shared flip-and-cap representation (Sections 9 to 11), and they also found nothing below 138.</p>
+<h3 id="148-conclusion">14.8 Conclusion</h3>
+<p>We searched on one 8-core desktop for a rank-23 scheme for 3x3 matrix multiplication with support at most 137, and for a scheme of rank 22. We found neither. The positive results are proofs. No scheme of support at most 137 that is valid modulo 3 or modulo 5 differs from the 138 in 5 or fewer products. Smirnov's 139, the three other support-139 classes and the sparsest non-Smirnov schemes are rigid in the same sense. Every rank-23 scheme over any field has support at least 87. The sparsest schemes we know are two exact 138s up to symmetry, R and A (the file B holds a copy of A), which are one scheme modulo 3, and that scheme is an isolated minimum in every space we could enumerate completely. Combined with Proposition 7.1 and the census of all published F2 decompositions, this means that a support-137 scheme, if it exists, either has an even denominator and a different mod-3 image from the 138, or reduces to an unpublished F2 class. Combined with the 2026 result over F2, a rank-22 scheme, if it exists, has an even denominator, and modulo 3 it lies more than 5 products away from each of the 15 reference schemes. The only known improvement in this regime changed 19 of 23 products, far beyond the 5 to 12 products that exact local methods can reach. Deciding either question needs a new idea about where to look, or compute far beyond one desktop.</p>
+</article>
+</main>
+</div>
+<footer class="foot">
+<div class="foot-inner">
+<p>Built from commit <a href="https://github.com/sarang-kernel/mm3x3-sparse-schemes/tree/678567e161aca89afc6cfd34ccd9b21a44031e35"><code>678567e161ac</code></a> of <a href="https://github.com/sarang-kernel/mm3x3-sparse-schemes">sarang-kernel/mm3x3-sparse-schemes</a>, committed 16 December 2026, 04:39 UTC. Code is under the MIT licence; data, text and records are under CC BY 4.0. <a href="../../cite.html">How to cite</a>.</p>
+</div>
+</footer>
+</body>
+</html>

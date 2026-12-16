@@ -1,0 +1,230 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RESULT (idea 5): MAP-Elites over core classes — 8 h, 17,962 mutations | Sparse rank-23 schemes</title>
+<meta name="description" content="Record of a computational search for sparse rank-23 schemes for 3x3 matrix multiplication: results, certificates, data and failures.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&family=Schibsted+Grotesk:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="../../../../../../../assets/site.css">
+<script defer src="../../../../../../../assets/site.js"></script>
+</head>
+<body data-root="../../../../../../../">
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+<div class="top-inner">
+<a class="brand" href="../../../../../../../index.html">Sparse rank-23 schemes<span class="brand-sub"> for 3×3 matrix multiplication</span></a>
+<nav class="nav" aria-label="Site"><a href="../../../../../../../index.html">Overview</a><a href="../../../../../../../results.html">Results</a><a href="../../../../../../../paper.html">Paper</a><a href="../../../../../../../report/index.html">Report</a><a href="../../../../../../../phases.html">Phases</a><a href="../../../../../../../schemes.html">Schemes</a><a href="../../../../../../../ledger.html">Ledger</a><a href="../../../../../../../docs/index.html" aria-current="page">Documents</a><a href="../../../../../../../files/index.html">Files</a><a href="../../../../../../../figures.html">Figures</a><a href="../../../../../../../references.html">References</a><a href="../../../../../../../downloads.html">Downloads</a><a href="../../../../../../../search.html">Search</a></nav>
+</div>
+</header>
+<div class="frame no-side">
+
+<main id="main" class="main">
+<p class="crumbs"><a href="../../../../../../index.html">Documents</a> / <a href="../../../../../../../files/campaign/index.html">campaign</a> / <a href="../../../../../../../files/campaign/phase5/index.html">phase5</a> / <a href="../../../../../../../files/campaign/phase5/S2_metaheuristics_physics/index.html">S2_metaheuristics_physics</a> / <a href="../../../../../../../files/campaign/phase5/S2_metaheuristics_physics/archive/index.html">archive</a> / <a href="../../../../../../../files/campaign/phase5/S2_metaheuristics_physics/archive/mm3x3_campaign_archive/index.html">mm3x3_campaign_archive</a> / <a href="../../../../../../../files/campaign/phase5/S2_metaheuristics_physics/archive/mm3x3_campaign_archive/results/index.html">results</a> / RESULT_idea5_mapelites.md</p><p class="meta">3.8 KB. <a href="https://github.com/sarang-kernel/mm3x3-sparse-schemes/blob/678567e161aca89afc6cfd34ccd9b21a44031e35/campaign/phase5/S2_metaheuristics_physics/archive/mm3x3_campaign_archive/results/RESULT_idea5_mapelites.md">View on GitHub</a>, <a href="https://raw.githubusercontent.com/sarang-kernel/mm3x3-sparse-schemes/678567e161aca89afc6cfd34ccd9b21a44031e35/campaign/phase5/S2_metaheuristics_physics/archive/mm3x3_campaign_archive/results/RESULT_idea5_mapelites.md">raw Markdown</a>.</p><article class="doc"><h1 id="result-idea-5-map-elites-over-core-classes--8-h-17962-mutations">RESULT (idea 5): MAP-Elites over core classes — 8 h, 17,962 mutations</h1>
+<p><strong>Outcome: diversity yes, improvement over 138/139 no.</strong> No rank-23 scheme ≤ 137 and no rank &lt; 23 appeared.
+The best non-Smirnov scheme stays at <strong>144</strong> (class C01, seeded and never improved). This agrees with the exhaustive
+proof that C01's 144 cannot be improved by rebuilding ≤ 4 products (S10).</p>
+<h2 id="run">Run</h2>
+<ul>
+<li>Seeds: 47 population schemes, the 138 and Smirnov's 139. The initial archive had the 8 perfect classes of S9 (gate a passed).</li>
+<li>Each mutation was one flip-graph walk (300k steps, T 1.0→0.3, basis descent), started from a uniformly chosen cell's elite.
+Both the walk's best and its final state were offered to the archive. No walker BUG (gate b passed).</li>
+<li>17,962 mutations, 307 insertions, 192 within-cell improvements, 6 workers, deadline reached.</li>
+</ul>
+<h2 id="archive-at-the-end">Archive at the end</h2>
+<ul>
+<li><strong>115 cells</strong>: 21 perfect-pairing core classes (8 seeded + <strong>13 new</strong>) and 94 non-perfect cells (best 144, 145, 145, 149).</li>
+<li><strong>19 of the 21 perfect classes are not among Lane B's 565 enumerated mirror-compatible core types.</strong> Only the Smirnov class (cell0000, computed match: A_419.txt) and cell0060 (computed match: A_538.txt) are.</li>
+</ul>
+<table>
+<thead>
+<tr>
+<th>cell</th>
+<th>origin</th>
+<th>first support</th>
+<th>final best</th>
+<th>in Lane B's 565?</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>cell0000</td>
+<td>seed</td>
+<td>143</td>
+<td>138</td>
+<td>yes</td>
+</tr>
+<tr>
+<td>cell0001</td>
+<td>seed</td>
+<td>144</td>
+<td>144</td>
+<td>no</td>
+</tr>
+<tr>
+<td>cell0006</td>
+<td>seed</td>
+<td>156</td>
+<td>147</td>
+<td>no</td>
+</tr>
+<tr>
+<td>cell0017</td>
+<td>found</td>
+<td>154</td>
+<td>148</td>
+<td>no</td>
+</tr>
+<tr>
+<td>cell0003</td>
+<td>seed</td>
+<td>151</td>
+<td>151</td>
+<td>no</td>
+</tr>
+<tr>
+<td>cell0020</td>
+<td>found</td>
+<td>151</td>
+<td>151</td>
+<td>no</td>
+</tr>
+<tr>
+<td>cell0034</td>
+<td>found</td>
+<td>169</td>
+<td>151</td>
+<td>no</td>
+</tr>
+<tr>
+<td>cell0016</td>
+<td>found</td>
+<td>152</td>
+<td>152</td>
+<td>no</td>
+</tr>
+<tr>
+<td>cell0019</td>
+<td>found</td>
+<td>156</td>
+<td>152</td>
+<td>no</td>
+</tr>
+<tr>
+<td>cell0018</td>
+<td>found</td>
+<td>163</td>
+<td>153</td>
+<td>no</td>
+</tr>
+<tr>
+<td>cell0009</td>
+<td>seed</td>
+<td>160</td>
+<td>155</td>
+<td>no</td>
+</tr>
+<tr>
+<td>cell0051</td>
+<td>found</td>
+<td>160</td>
+<td>156</td>
+<td>no</td>
+</tr>
+<tr>
+<td>cell0007</td>
+<td>seed</td>
+<td>157</td>
+<td>157</td>
+<td>no</td>
+</tr>
+<tr>
+<td>cell0027</td>
+<td>found</td>
+<td>163</td>
+<td>157</td>
+<td>no</td>
+</tr>
+<tr>
+<td>cell0011</td>
+<td>seed</td>
+<td>162</td>
+<td>159</td>
+<td>no</td>
+</tr>
+<tr>
+<td>cell0010</td>
+<td>seed</td>
+<td>160</td>
+<td>160</td>
+<td>no</td>
+</tr>
+<tr>
+<td>cell0033</td>
+<td>found</td>
+<td>161</td>
+<td>161</td>
+<td>no</td>
+</tr>
+<tr>
+<td>cell0060</td>
+<td>found</td>
+<td>167</td>
+<td>161</td>
+<td>yes</td>
+</tr>
+<tr>
+<td>cell0041</td>
+<td>found</td>
+<td>178</td>
+<td>163</td>
+<td>no</td>
+</tr>
+<tr>
+<td>cell0089</td>
+<td>found</td>
+<td>164</td>
+<td>163</td>
+<td>no</td>
+</tr>
+<tr>
+<td>cell0082</td>
+<td>found</td>
+<td>176</td>
+<td>176</td>
+<td>no</td>
+</tr>
+</tbody>
+</table>
+<h2 id="what-it-means">What it means</h2>
+<ul>
+<li>Uniform parent selection did keep weaker classes alive and improved them: 156→147, 169→151, 163→153, 178→163, 160→155.
+But it did not give any class a route below 144. The non-Smirnov classes bottom out 6+ above Smirnov's class.</li>
+<li>Combined with S9/S10: under flip-graph moves, every core class other than Smirnov's has a floor of ≥ 144.
+This makes Smirnov's core a strong candidate for the only route to ≤ 139 that this move set can reach.</li>
+<li>Remaining non-local options: idea 6 (exact assembly from a large library; needs the published scheme collection) and idea 7 (evolving the search operators).</li>
+</ul>
+<h2 id="launch-2-archive-merged-with-the-hks-census-8-h">Launch 2: archive merged with the HKS census (8 h)</h2>
+<ul>
+<li>Gate passed: after seeding, both 142s were elites (cell0001 C01-class and cell0002 non-perfect).
+15 cells were improved by published schemes; 3 cells were new.</li>
+<li>17004 mutations; 16 within-cell improvements, 16 new cells. Final archive 134 cells.</li>
+<li>Best improvements: [(151, 147, 'cell0030'), (153, 150, 'cell0027'), (152, 151, 'cell0012'), (159, 154, 'cell0117'), (160, 156, 'cell0095'), (163, 159, 'cell0038')].</li>
+<li><strong>Top of the archive unchanged:</strong> [(138, 'cell0000', 'seed', True), (142, 'cell0001', 'hks_seed', True), (142, 'cell0002', 'hks_seed', False), (144, 'cell0004', 'cell0004', False), (144, 'cell0006', 'hks_seed', True)].
+Nothing ≤ 137; no rank &lt; 23. Neither 142 improved, nor did Smirnov's class (138).</li>
+</ul>
+<h2 id="conclusion-across-both-launches-36k-mutations">Conclusion across both launches (36k mutations)</h2>
+<p>Flip-graph walks with diversity preservation, seeded with every core class we and Heule–Kauers–Seidl have found, leave the floor where it was:
+Smirnov's class 138, the next classes 142/142/144. The floors coincide with schemes that exact search proves are 4-product (138/139: 5-product) optimal.</p>
+</article>
+</main>
+</div>
+<footer class="foot">
+<div class="foot-inner">
+<p>Built from commit <a href="https://github.com/sarang-kernel/mm3x3-sparse-schemes/tree/678567e161aca89afc6cfd34ccd9b21a44031e35"><code>678567e161ac</code></a> of <a href="https://github.com/sarang-kernel/mm3x3-sparse-schemes">sarang-kernel/mm3x3-sparse-schemes</a>, committed 16 December 2026, 04:39 UTC. Code is under the MIT licence; data, text and records are under CC BY 4.0. <a href="../../../../../../../cite.html">How to cite</a>.</p>
+</div>
+</footer>
+</body>
+</html>

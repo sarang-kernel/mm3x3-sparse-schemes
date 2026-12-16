@@ -1,0 +1,205 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>3×3 matmul hill: campaign progress report (Oct 9 2026) | Sparse rank-23 schemes</title>
+<meta name="description" content="Record of a computational search for sparse rank-23 schemes for 3x3 matrix multiplication: results, certificates, data and failures.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&family=Schibsted+Grotesk:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="../../../../../../../assets/site.css">
+<script defer src="../../../../../../../assets/site.js"></script>
+</head>
+<body data-root="../../../../../../../">
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+<div class="top-inner">
+<a class="brand" href="../../../../../../../index.html">Sparse rank-23 schemes<span class="brand-sub"> for 3×3 matrix multiplication</span></a>
+<nav class="nav" aria-label="Site"><a href="../../../../../../../index.html">Overview</a><a href="../../../../../../../results.html">Results</a><a href="../../../../../../../paper.html">Paper</a><a href="../../../../../../../report/index.html">Report</a><a href="../../../../../../../phases.html">Phases</a><a href="../../../../../../../schemes.html">Schemes</a><a href="../../../../../../../ledger.html">Ledger</a><a href="../../../../../../../docs/index.html" aria-current="page">Documents</a><a href="../../../../../../../files/index.html">Files</a><a href="../../../../../../../figures.html">Figures</a><a href="../../../../../../../references.html">References</a><a href="../../../../../../../downloads.html">Downloads</a><a href="../../../../../../../search.html">Search</a></nav>
+</div>
+</header>
+<div class="frame no-side">
+
+<main id="main" class="main">
+<p class="crumbs"><a href="../../../../../../index.html">Documents</a> / <a href="../../../../../../../files/campaign/index.html">campaign</a> / <a href="../../../../../../../files/campaign/phase5/index.html">phase5</a> / <a href="../../../../../../../files/campaign/phase5/S4_algebra_combinatorics/index.html">S4_algebra_combinatorics</a> / <a href="../../../../../../../files/campaign/phase5/S4_algebra_combinatorics/archive/index.html">archive</a> / <a href="../../../../../../../files/campaign/phase5/S4_algebra_combinatorics/archive/mm3x3_campaign_archive/index.html">mm3x3_campaign_archive</a> / <a href="../../../../../../../files/campaign/phase5/S4_algebra_combinatorics/archive/mm3x3_campaign_archive/results/index.html">results</a> / PROGRESS_REPORT.md</p><p class="meta">3.7 KB. <a href="https://github.com/sarang-kernel/mm3x3-sparse-schemes/blob/678567e161aca89afc6cfd34ccd9b21a44031e35/campaign/phase5/S4_algebra_combinatorics/archive/mm3x3_campaign_archive/results/PROGRESS_REPORT.md">View on GitHub</a>, <a href="https://raw.githubusercontent.com/sarang-kernel/mm3x3-sparse-schemes/678567e161aca89afc6cfd34ccd9b21a44031e35/campaign/phase5/S4_algebra_combinatorics/archive/mm3x3_campaign_archive/results/PROGRESS_REPORT.md">raw Markdown</a>.</p><article class="doc"><h1 id="33-matmul-hill-campaign-progress-report-oct-9-2026">3×3 matmul hill: campaign progress report (Oct 9 2026)</h1>
+<h2 id="standing">Standing</h2>
+<table>
+<thead>
+<tr>
+<th>Item</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Hill baseline (Laderman)</td>
+<td>support 153</td>
+</tr>
+<tr>
+<td>Best public, submittable now</td>
+<td>Smirnov 2013, rank 23, support 139 (+14 points)</td>
+</tr>
+<tr>
+<td>Best in hand</td>
+<td>rank 23, support 138 (+15), attribution to C. Sharma et al. unresolved</td>
+</tr>
+<tr>
+<td>Target</td>
+<td>support 137 at rank 23 (or rank 22)</td>
+</tr>
+<tr>
+<td>Found</td>
+<td>nothing below 138</td>
+</tr>
+<tr>
+<td>Running now</td>
+<td>nothing</td>
+</tr>
+</tbody>
+</table>
+<h2 id="everything-done">Everything done</h2>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>What we did</th>
+<th>Method</th>
+<th>Result</th>
+<th>Verdict</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>Verify the handover bundle and the 3 uploaded archives</td>
+<td>Exact check of all 729 identities</td>
+<td>All schemes valid. The 3 archives hold the same byte-identical 138. Laderman = 153 (hill baseline), Smirnov = 139.</td>
+<td>Done</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Review the hill spec; build submission package</td>
+<td>Format and rule check</td>
+<td>Smirnov 139 and the 138 both pass every rule; two ready-to-submit dirs. Nothing submitted yet.</td>
+<td>Ready</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Audit of inherited tools</td>
+<td>Re-derivation mod p</td>
+<td>Mirror symmetry needs scaling λ=(−2)^k; all-ones core planting and unscaled mirror valid only mod 3 (silent empty searches). Mod-7 lead reopened.</td>
+<td>Bugs found</td>
+</tr>
+<tr>
+<td>4</td>
+<td>Mirror-symmetric exact SAT (k=1), budget 137</td>
+<td>SAT at p=5, p=7</td>
+<td>20/20 UNSAT at each prime.</td>
+<td>No 137</td>
+</tr>
+<tr>
+<td>5</td>
+<td>Mirror-symmetric exact SAT (k=2), p=5</td>
+<td>SAT, 7-min cap</td>
+<td>3 UNSAT, 42 timeouts.</td>
+<td>Inconclusive</td>
+</tr>
+<tr>
+<td>6</td>
+<td>Rebuild any 4 products of the 138, mod 3</td>
+<td>Exhaustive SAT</td>
+<td>8855/8855 subsets UNSAT (4465 orbit reps), 23.7 CPU-h.</td>
+<td>No 137</td>
+</tr>
+<tr>
+<td>7</td>
+<td>Rebuild any 4 products of the 138, mod 5</td>
+<td>Exhaustive SAT</td>
+<td>8855/8855 UNSAT, 112 CPU-h.</td>
+<td>No 137</td>
+</tr>
+<tr>
+<td>8</td>
+<td>Flip-graph search from schoolbook (no Smirnov input)</td>
+<td>Mod-3 flips + basis descent</td>
+<td>Rank 23 in 16/28 seeds; best 143. Could not reach 139/138 (calibration fail). The 143's core = Smirnov's core.</td>
+<td>Drifts to Smirnov</td>
+</tr>
+<tr>
+<td>9</td>
+<td>Population of 70 walks → classify cores → plant</td>
+<td>Flip graph + core classifier</td>
+<td>47 rank-23 schemes; 8 core classes. 7 are new (best 144–162) but share Smirnov's block shape; none improved. Planting tool works only on Smirnov's core.</td>
+<td>No gain</td>
+</tr>
+<tr>
+<td>10</td>
+<td>Rebuild any 4 products of C01 (new-core 144), mod 3</td>
+<td>Exhaustive SAT</td>
+<td>8855/8855 UNSAT, 33.4 CPU-h. A non-Smirnov core does not descend locally.</td>
+<td>No gain</td>
+</tr>
+<tr>
+<td>11</td>
+<td>Column generation (from pasted ideas)</td>
+<td>Exact CPU pricing over all ternary products</td>
+<td>Pricing exact and fast (3–6 s). LPs vacuous: rank LP = 1, support LP ≤ 27. Integer step re-finds only Smirnov.</td>
+<td>Vacuous</td>
+</tr>
+<tr>
+<td>12</td>
+<td>Recombination MIP over 1296 symmetric copies</td>
+<td>Integer program, 17,496 columns</td>
+<td>Could not find even the known 139 in 15 min (calibration fail).</td>
+<td>Tool unusable</td>
+</tr>
+<tr>
+<td>13</td>
+<td>Rank-22 search mod 5</td>
+<td>Mod-5 flip walker</td>
+<td>From schoolbook: stuck at 27 (calibration fail). From rank 23: 45 seeds × 10M steps, no rank 22.</td>
+<td>No rank 22</td>
+</tr>
+<tr>
+<td>14</td>
+<td>Speed up the exact sweeps</td>
+<td>Kruskal uniqueness filter + span restriction</td>
+<td>72–90% of instances proven UNSAT without SAT; rest ~2.5× faster. 5-product sweep: ~208 h → 5.7 h.</td>
+<td>~36× faster</td>
+</tr>
+<tr>
+<td>15</td>
+<td>Rebuild any 5 products of the 138, mod 3</td>
+<td>Exhaustive (Kruskal + SAT)</td>
+<td>33649/33649 UNSAT (27538 by Kruskal, 3066 reps by SAT), 5.72 h wall.</td>
+<td>No 137</td>
+</tr>
+<tr>
+<td>16</td>
+<td>Literature check (Oct 2026)</td>
+<td>Search</td>
+<td>Rank ≥ 22 proven for integer schemes (Rudich et al., arXiv 2610.01639). Mod-3 flip-graph frameworks already published.</td>
+<td>Context</td>
+</tr>
+</tbody>
+</table>
+<h2 id="what-is-now-proven-about-the-138-mod-3">What is now proven about the 138 (mod 3)</h2>
+<p>No scheme with support ≤ 137 differs from it in 5 or fewer products. Mod 5 is proven only for 4 or fewer.</p>
+<h2 id="open-options">Open options</h2>
+<ul>
+<li>5-product rebuild mod 5 (covers denominators divisible by 3): est. 1–2 days locally, to be measured.</li>
+<li>6-product rebuild mod 3 (100,947 subsets): not yet estimated.</li>
+<li>Finish the 42 open k=2 symmetric instances at p=5.</li>
+<li>A 137 far from the 138: needs a search method not yet built.</li>
+</ul>
+</article>
+</main>
+</div>
+<footer class="foot">
+<div class="foot-inner">
+<p>Built from commit <a href="https://github.com/sarang-kernel/mm3x3-sparse-schemes/tree/678567e161aca89afc6cfd34ccd9b21a44031e35"><code>678567e161ac</code></a> of <a href="https://github.com/sarang-kernel/mm3x3-sparse-schemes">sarang-kernel/mm3x3-sparse-schemes</a>, committed 16 December 2026, 04:39 UTC. Code is under the MIT licence; data, text and records are under CC BY 4.0. <a href="../../../../../../../cite.html">How to cite</a>.</p>
+</div>
+</footer>
+</body>
+</html>

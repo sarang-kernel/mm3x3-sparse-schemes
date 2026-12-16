@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>p1__313fe7fb.md | Sparse rank-23 schemes</title>
+<meta name="description" content="Record of a computational search for sparse rank-23 schemes for 3x3 matrix multiplication: results, certificates, data and failures.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&family=Schibsted+Grotesk:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="../../assets/site.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+<script defer src="../../assets/site.js"></script>
+</head>
+<body data-root="../../">
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+<div class="top-inner">
+<a class="brand" href="../../index.html">Sparse rank-23 schemes<span class="brand-sub"> for 3×3 matrix multiplication</span></a>
+<nav class="nav" aria-label="Site"><a href="../../index.html">Overview</a><a href="../../results.html">Results</a><a href="../../paper.html">Paper</a><a href="../../report/index.html">Report</a><a href="../../phases.html">Phases</a><a href="../../schemes.html">Schemes</a><a href="../../ledger.html">Ledger</a><a href="../../docs/index.html" aria-current="page">Documents</a><a href="../../files/index.html">Files</a><a href="../../figures.html">Figures</a><a href="../../references.html">References</a><a href="../../downloads.html">Downloads</a><a href="../../search.html">Search</a></nav>
+</div>
+</header>
+<div class="frame no-side">
+
+<main id="main" class="main">
+<p class="crumbs"><a href="../index.html">Documents</a> / <a href="../../files/artifacts/index.html">artifacts</a> / p1__313fe7fb.md</p><p class="meta">14.3 KB. <a href="https://github.com/sarang-kernel/mm3x3-sparse-schemes/blob/678567e161aca89afc6cfd34ccd9b21a44031e35/artifacts/p1__313fe7fb.md">View on GitHub</a>, <a href="https://raw.githubusercontent.com/sarang-kernel/mm3x3-sparse-schemes/678567e161aca89afc6cfd34ccd9b21a44031e35/artifacts/p1__313fe7fb.md">raw Markdown</a>.</p><article class="doc"><h2 id="3-inherited-material-and-earlier-search-lanes">3. Inherited material and earlier search lanes</h2>
+<p>Our campaign did not start from nothing. It started from a written handover, a set of scheme files and programs, three archives of earlier work, and a record of approaches that had already been tried. All of this came from what we call search lanes. A search lane is an independent line of work with its own computer, its own code and its own notes. Several lanes started from the same handover document and exchanged results only by manual relay. Section 3.1 lists what we received at the start. Section 3.2 describes, lane by lane and experiment by experiment, what the earlier lanes did, why each step was a reasonable one, and what it found or failed to find. Section 3.3 explains how we re-verified every inherited scheme file and every checkable claim, and describes two defects in inherited tools that this re-verification exposed. Section 3.4 describes the merge of two further archives on 18 October 2026. Section 3.5 describes the overlap audit, which compared our own first experiments with this record. Section 3.6 summarises what the inherited record proves and what it only failed to find.</p>
+<p>The objects of the study are defined in Section 2. We recall the few terms that this section uses constantly. A scheme of rank 23 is a list of 23 products, each a triple <span class="math-i">\((u, v, w)\)</span> of coefficient vectors of length 9, and its support is the number of nonzero coefficients in all of them together (out of 621 positions). A scheme is correct when the 729 Brent identities hold exactly over the rationals. The tensor T has 27 nonzero cells, which we call the needed cells; each corresponds to one needed product <span class="math-i">\(a_{ij} b_{jk}\)</span> that must reach entry <span class="math-i">\((i,k)\)</span> of C. A product with factors of sizes <span class="math-i">\(|u|\)</span>, <span class="math-i">\(|v|\)</span> and <span class="math-i">\(|w|\)</span> (numbers of nonzeros) hits <span class="math-i">\(|u||v||w|\)</span> cells of the <span class="math-i">\(9 \times 9 \times 9\)</span> identity cube. Every hit cell that is not needed (a garbage cell) must cancel: a pair cancellation is two contributions that sum to zero, a triple cancellation is three (for example <span class="math-i">\(1 + 1 - 2 = 0\)</span>). Mod p means arithmetic in the finite field with p elements, and lifting means turning a mod-p scheme into an exact rational scheme with the same support (Hensel lifting followed by rational reconstruction). A capped walk is a local search over coefficients mod p that repeatedly picks a violated identity and changes one coefficient, under a hard upper bound (the cap) on the support; one run from one random seed is a seed, a seed that ends at a valid scheme within the cap is a hit, and the number of identities still violated at the end of a failed seed is its residual. An exact solver encodes a question as a Boolean satisfiability (SAT) problem; the answer SAT comes with a solution, the answer UNSAT is a proof that no solution exists inside the encoded space, and a timeout decides nothing. Calibration means running a method on a question whose answer is known, usually &quot;can it find the 138 again?&quot;, before trusting what it says about an unknown question. Further terms are defined where they first appear.</p>
+<h3 id="31-what-we-received-at-the-start">3.1 What we received at the start</h3>
+<h4 id="311-the-handover-document">3.1.1 The handover document</h4>
+<p>The central inherited document is a handover written for a lane joining a running hunt (inputs/HANDOVER.md). It was written by the lane that had found the 138 (Lane A) and addressed to a parallel lane (Lane B). Its first section fixes the rules of the hill problem. Product t computes <span class="math-i">\(L_t(A) = \sum_i U[t][i] A[i]\)</span> and <span class="math-i">\(R_t(B) = \sum_j V[t][j] B[j]\)</span>, then <span class="math-i">\(M_t = L_t(A) R_t(B)\)</span> with the order kept, so that schemes work over noncommutative rings, and <span class="math-i">\(C[row][col] = \sum_t W[t][3 \cdot col + row] M_t\)</span>. A and B are stored row-major and W column-major. The handover records that getting this layout wrong produces exactly 36 failing identities, which is the signature of a convention bug. Correctness means that all 729 Brent identities hold exactly over the rationals; validity mod p is not enough. The score is rank first and support second, both lower is better, and the handover notes that the naive number of additions equals support minus 55. A submission is a directory with exactly one file solution.json, with integers as JSON integers and other rationals as [num, den] with den &gt; 0 and |num|, den at most 1,000,000.</p>
+<p>The second section records the state as of 1 October 2026.</p>
+<table>
+<thead>
+<tr>
+<th>Scheme</th>
+<th>Support</th>
+<th>Coefficients</th>
+<th>Status in the handover</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>data/best138_solution.json (the 138)</td>
+<td>138</td>
+<td>±1, ±2, ±4, ±8, ±1/2, ±1/4, ±1/8</td>
+<td>best known; reproduced by Lane A from a report attributed to C. Sharma et al. (30 September 2026); no official hill run</td>
+</tr>
+<tr>
+<td>data/smirnov139_solution.json (Smirnov's 139)</td>
+<td>139</td>
+<td>±1</td>
+<td>best with ±1 coefficients</td>
+</tr>
+<tr>
+<td>best non-Smirnov families</td>
+<td>140</td>
+<td>±1</td>
+<td>from the 17,376-scheme collection</td>
+</tr>
+<tr>
+<td>Laderman 1976</td>
+<td>153</td>
+<td>±1</td>
+<td>hill baseline</td>
+</tr>
+</tbody>
+</table>
+<p>The table states the four reference points that every lane worked against: the 138, Smirnov's 139 (Smirnov 2013), the best families of the published collection of 17,376 schemes (Heule, Kauers and Seidl 2019) at 140, and Laderman's scheme (Laderman 1976) at 153. The coefficient column for the 138 lists +8; our re-verification showed that the 138 has no coefficient +8 (Section 3.3.1). The handover set the goal as support 137 or lower at rank 23 with exact rational coefficients, and called rank 22 a famous open problem not to be expected.</p>
+<p>The third section of the handover lists eight facts, each described as verified. The first is the reduction law: a rational scheme whose coefficients are units mod p (no factor p in any numerator or denominator) reduces mod p to a valid scheme with the same support. Hence schemes with only ±1 coefficients are visible mod 2, schemes with powers of two (<span class="math-i">\(\pm 2^k\)</span>) are visible mod 3 because <span class="math-i">\(2 \equiv -1\)</span>, and schemes with thirds or 3 need p = 5 or 7. The second fact is that the 138's zero pattern is impossible mod 2, so every mod-2 method is blind to it by construction. The third is the planted core: in Smirnov's 139 and in the 138, each of the 27 needed products is computed by exactly one product (19 products compute one needed product each and 4 compute two), and fixing those 81 &quot;core&quot; coefficients to 1 and searching the rest mod 3 under a hard cap on nonzeros is what found the 138. The fourth fact is that the 138 is exactly mirror-symmetric mod 3 under Smirnov's order-2 symmetry, which we call the mirror: a permutation of the 621 coefficient positions (data/mirror_map.txt) that maps product slot t to slot pi[t] (data/pi.txt). Smirnov's 139 is symmetric only in its zero pattern. A search restricted to symmetric schemes finds the 138 in about 30% of starts against about 1/300 without the restriction, and the handover states that every hit is the same 138. The fifth fact is the parity law. The mirror fixes only 9 of the 621 positions, all inside the three self-mirror slots 0, 2 and 22 (the slots that the mirror maps to themselves); the other 20 slots form ten mirrored pairs. For a symmetric scheme the support equals the number of nonzeros on those 9 positions plus twice the number of nonzero mirrored position pairs. The 138 has 4 nonzeros there, so a symmetric 137 needs an odd count there and must change slot 0, 2 or 22. The sixth fact is the counting law: the total number of hits equals 27 plus twice the number of pair cancellations plus three times the number of triple cancellations. Smirnov's 139 has 163 hits, and all 68 garbage cells cancel in pairs; the 138 has 169 hits, 65 pairs and 4 triples, and triples need coefficients such as 2 or 1/2. The seventh fact locates the 138's triples by cell and slot: cell (7,7,8) in slots 3, 8 and 16 with values (-1, -1, 2) and its mirror twin (6,4,4) in slots 5, 10 and 14 with values (-4, -4, 8); cell (7,4,7) in slots 0, 18 and 21 with values (4, -2, -2), anchored on self-mirror slot 0; and cell (6,7,5) in slots 14, 16 and 22 with values (-2, -2, 4), anchored on self-mirror slot 22. Self-mirror slot 2 carries no triple, which the handover offered as an untested lead (a 137 that anchors a third self-mirror triple on slot 2). The eighth fact is rigidity: each factor block (U, V or W) is uniquely determined by the other two, and the 138 has only one genuine zero-preserving deformation direction (Smirnov's 139 has three); pushing any coefficient to zero along it makes others blow up, which is a degeneration and not a scheme.</p>
+<p>The fourth section lists the approaches already tried, summarised from a diary of 48 entries that we did not receive; Section 3.2 takes them one by one. The fifth section describes the toolbox, with a calibration for each tool.</p>
+<table>
+<thead>
+<tr>
+<th>File</th>
+<th>What it does</th>
+<th>Calibration stated in the handover</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>walk3.c</td>
+<td>mod-3 capped walk with planted core</td>
+<td>cap 139, seeds 1 to 10: about 2 hits</td>
+</tr>
+<tr>
+<td>walk4.c</td>
+<td>any prime p, optional start scheme, m freed products; TARGETED=1 always frees slots 0, 2, 22 and mirrored pairs</td>
+<td>start from the 138 mod 3, 14 products freed, cap 138: 20 of 20</td>
+</tr>
+<tr>
+<td>walk5.c</td>
+<td>symmetric walk (every move mirrored)</td>
+<td>cap 138, seeds 11 to 20: about 4 hits, all the same 138</td>
+</tr>
+<tr>
+<td>gf3lns.py</td>
+<td>exact mod-3 SAT: free m products, ask for support at most a budget</td>
+<td>m = 4, budget 138: all SAT; budget 137: UNSAT, about 10 s each</td>
+</tr>
+<tr>
+<td>gf3target.py</td>
+<td>exact check: self-mirror slots plus every choice of k mirrored pairs</td>
+<td>k = 1, budget 138: 10 of 10 SAT</td>
+</tr>
+<tr>
+<td>gfplift.py</td>
+<td>exact lift mod p to rationals, same support</td>
+<td>PRIME=3 on ours138_mod3.txt: exact, support 138</td>
+</tr>
+<tr>
+<td>lift_real.py</td>
+<td>alternative lift: real solve, snapping to <span class="math-i">\(\pm 2^k\)</span>, exact W</td>
+<td>none stated</td>
+</tr>
+<tr>
+<td>crosscheck_mm.py, crosscheck2.py</td>
+<td>independent verification of a solution.json</td>
+<td>on the 138: all pass</td>
+</tr>
+<tr>
+<td>assemble.py</td>
+<td>exact assembly from aligned parts (CP-SAT)</td>
+<td>the 138 alone: 138 optimal</td>
+</tr>
+<tr>
+<td>flip3.c, lns.py, symsat.py, symmap.py, findsym.py</td>
+<td>mod-2 machinery (symmetry scan over 4.7 M basis changes, exact mod-2 SAT, the involution)</td>
+<td>none stated</td>
+</tr>
+</tbody>
+</table>
+<p>The table lists each inherited program with the check that the handover told its reader to run first. The sixth section sets the standard for claiming a result: a candidate counts only when it is valid mod p, has been lifted, satisfies all 729 identities exactly over the rationals, passes both cross-checks (a symbolic noncommutative check, 2,000 exact random tests and tests with 2x2 matrices as entries), has coefficients within 1e6, and has been shown not to be a known scheme in disguise. The handover adds that Lane A had once &quot;beat&quot; a record with Smirnov's own scheme, which is the failure behind that last rule. The seventh section split the work: Lane A kept exact mod-3 SAT around the 138 (gf3target.py with k = 2, then k = 3), the symmetric walk at cap 137 with seeds 1 to 600 and the slot-2 lead; Lane B was to write down its own ideas first, then plant other cores in the symmetric walk, run a mod-7 symmetric walk (mod 7 sees thirds) and search non-perfect-pairing designs, in which a needed product is split across several products. Lane B walks were to use seeds of at least 10,000. The eighth section lists pitfalls that had cost time: pkill -f with a pattern kills one's own shell when the pattern appears in the command line; int(Fraction(1,2)) == 0 silently breaks test programs written for integer schemes; mod-3 values stored as 0, 1, 2 turn -1 into 0 under v % 2; a result that is too good is almost always a bug; a hard-coded % 3 had survived a mod-3 test; background jobs are killed when the workspace idles; and the literature must be checked before any record is claimed. The ninth section gives the handover's own diagnosis of the earlier failures: every one of more than 30 failed experiments shared one hidden assumption, coefficients in {-1, 0, 1}, and the 138 came from changing the question. It recommends listing the assumptions a method cannot see past, suspecting the shared representation when a family of methods agrees, studying the best object structurally, preferring reasoning that produces a target, calibrating every method on a known answer, borrowing from other fields deliberately, and reporting negative results precisely.</p>
+<h4 id="312-scheme-files-data-and-archives">3.1.2 Scheme files, data and archives</h4>
+<p>The handover bundle contained the exact 138 (best138_solution.json) and Smirnov's 139 (smirnov139_solution.json) as exact rational solutions; text versions of the 138 mod 3 (ours138_mod3.txt), of Smirnov's 139 (smirnov.txt), of a further 139 found by Lane A (ours139.txt), of Laderman's scheme (laderman.txt) and of the schoolbook scheme of rank 27 (school.txt); Smirnov's planted core (smirnov_core.txt, 81 entries in the format t s e v); and the mirror data (mirror_map.txt, pi.txt). Scheme text files contain the rank on the first line and then one line of 27 integers (u, v, w) per product; mod-3 files write -1 for 2.</p>
+<p>Three further archives from earlier lanes came with it: laneB_merged_kit.tgz, laneB-sparse-3x3-matmul.zip and mm3x3-rank23-support138-v1.0.0.tgz (results/VERIFICATION_REPORT.md). The second is the repository of the lane we call Lane B1, covering 1 to 4 October (it is the file that Lane B2 later cross-reviewed under that name, external/sparse3x3_docs/EXPERIMENTS.md). The first is a compute kit prepared by the lane we call Lane B2; it runs Lane B1's 338 cores of class (8,8) through B2's shape-capped symmetric engine in three automatic stages and contains 105 symmetric three-pair SAT cases (external/sparse3x3_docs/REPORT.md). Core classes, the shape cap and three-pair instances are explained in Sections 3.2.2 to 3.2.5. The third is a package formatted for public release, with a citation file naming a single author, a licence, a change log and a README; it contains the 138, the data of three large walk campaigns, the logs of an exact symmetric proof attempt and a standalone verifier, and its README lists further earlier work as &quot;not packaged here&quot;.</p>
+<h4 id="313-the-goal-as-it-was-inherited">3.1.3 The goal as it was inherited</h4>
+<p>A later retrospective noted two features of the inherited goal that shaped our campaign (reports/REPORT.md). First, the goal had been set as binary, 137 or nothing, against the literature's 138, and not against the hill's own baseline of 153; under that framing a 15-point improvement over the baseline had been treated as failure. Second, rank had been frozen at 23 by inheritance and not by decision. The benchmark text itself allows from 1 to 40 rows per factor matrix (external/laneB1_docs/REPORT.md), so rank is part of the objective. Both points matter for reading the earlier lanes: nearly all of their experiments ask whether a rank-23 scheme with support 137 exists, and almost none ask about rank 22.</p>
+</article>
+</main>
+</div>
+<footer class="foot">
+<div class="foot-inner">
+<p>Built from commit <a href="https://github.com/sarang-kernel/mm3x3-sparse-schemes/tree/678567e161aca89afc6cfd34ccd9b21a44031e35"><code>678567e161ac</code></a> of <a href="https://github.com/sarang-kernel/mm3x3-sparse-schemes">sarang-kernel/mm3x3-sparse-schemes</a>, committed 16 December 2026, 04:39 UTC. Code is under the MIT licence; data, text and records are under CC BY 4.0. <a href="../../cite.html">How to cite</a>.</p>
+</div>
+</footer>
+</body>
+</html>

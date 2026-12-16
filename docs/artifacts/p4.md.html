@@ -1,0 +1,309 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>p4.md | Sparse rank-23 schemes</title>
+<meta name="description" content="Record of a computational search for sparse rank-23 schemes for 3x3 matrix multiplication: results, certificates, data and failures.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&family=Schibsted+Grotesk:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="../../assets/site.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+<script defer src="../../assets/site.js"></script>
+</head>
+<body data-root="../../">
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+<div class="top-inner">
+<a class="brand" href="../../index.html">Sparse rank-23 schemes<span class="brand-sub"> for 3×3 matrix multiplication</span></a>
+<nav class="nav" aria-label="Site"><a href="../../index.html">Overview</a><a href="../../results.html">Results</a><a href="../../paper.html">Paper</a><a href="../../report/index.html">Report</a><a href="../../phases.html">Phases</a><a href="../../schemes.html">Schemes</a><a href="../../ledger.html">Ledger</a><a href="../../docs/index.html" aria-current="page">Documents</a><a href="../../files/index.html">Files</a><a href="../../figures.html">Figures</a><a href="../../references.html">References</a><a href="../../downloads.html">Downloads</a><a href="../../search.html">Search</a></nav>
+</div>
+</header>
+<div class="frame no-side">
+
+<main id="main" class="main">
+<p class="crumbs"><a href="../index.html">Documents</a> / <a href="../../files/artifacts/index.html">artifacts</a> / p4.md</p><p class="meta">17.3 KB. <a href="https://github.com/sarang-kernel/mm3x3-sparse-schemes/blob/678567e161aca89afc6cfd34ccd9b21a44031e35/artifacts/p4.md">View on GitHub</a>, <a href="https://raw.githubusercontent.com/sarang-kernel/mm3x3-sparse-schemes/678567e161aca89afc6cfd34ccd9b21a44031e35/artifacts/p4.md">raw Markdown</a>.</p><article class="doc"><h4 id="325-lane-b2-2-to-4-october-basis-orbits-belief-propagation-a-method-battery-the-shape-law-and-the-first-large-campaign">3.2.5 Lane B2, 2 to 4 October: basis orbits, belief propagation, a method battery, the shape law and the first large campaign</h4>
+<p>Lane B2 started on 2 October from the same handover, data files and Lane A code; B1 later confirmed with cmp that they were byte-identical to its own (external/laneB1_docs/B_comparison_with_parallel_session.md). B2 worked in a sandbox with one processor core, a limit of 300 s per command and no persistent background jobs, and from 3 October also on an 8-core Linux machine. Its run-by-run ledger numbers every experiment from E001 to E131 (external/sparse3x3_docs/EXPERIMENTS.md), and its chronicle explains them (external/sparse3x3_docs/REPORT.md). Like B1, it first wrote down five ideas of its own (E001): a basis-change orbit search, belief propagation on the mod-3 constraint problem, a shape and hit budget in the spirit of design theory, a lattice method for finding sparse vectors in a subspace during the lift, and a continuous analogue of orbital localisation from chemistry.</p>
+<p>B2's first experiment addressed the gap it saw in the handover: every method had held the coordinate basis fixed, and Lane A's basis scan had been mod 2 only. Finding the basis in which a set of objects is sparsest is the orbital localisation problem of quantum chemistry, which suggested the method. orbit.py runs exact block-coordinate descent over the group of invertible 3x3 matrices mod 3: with Y and Z fixed it evaluates the support for all 11,232 choices of X in one batched computation and takes the minimiser, then does the same for Y and for Z, until a full sweep brings no improvement; restarts draw X, Y and Z at random. For p = 5 and 7 the group is too large to enumerate per block (1.5 M and 33.8 M elements), so orbit_sa.py anneals instead, multiplying one of X, Y, Z by an elementary matrix (a shear with probability 0.6, a row scaling 0.2, a row swap 0.2) under a Metropolis rule with the temperature falling from 2.0 to 0.05. Every transform is followed by a check of the Brent identities. Two sanity checks came first. Applying 2,000 random group elements to the 138 gave a mean support of 321.5 and a minimum of 213 (E002), so the support varies strongly across the orbit and a descent has room to work. Letting X range over all 11,232 elements with Y and Z fixed at the identity gave exactly 48 elements that keep the support at most 138 (E003), the monomial matrices, which form the stabiliser of the pattern. Descent then returned to the starting support in every restart: 139 for Smirnov's scheme in 30 of 30 (E004), 138 for the 138 in 60 of 60 (E005) and 153 for Laderman's in 20 of 20 (E006). The annealer, calibrated against E005 (138 in 6 of 6 restarts, E007), gave 138 in 6 of 6 restarts at p = 5 and at p = 7 for the 138 (E008, E009) and 139 in 6 of 6 at p = 5 and 7 for Smirnov's (E010, E011). These are searches, not proofs: the orbit has about <span class="math-i">\(1.4 \times 10^{12}\)</span> elements mod 3. Together with B1's exhaustive one-sided sweep, they show that basis change does not sparsify either scheme.</p>
+<p>A side computation of this first day became B2's main methodological result. The 138's per-product shapes, sorted, are 3×(1,1,2), 4×(1,2,2), 6×(1,2,3), 3×(1,3,3) and 7×(2,2,3): no factor has more than three nonzeros, whereas Smirnov's 139 has four products of shape (1,2,4) (E012). B2 called this the shape law. B2 also assessed other fields on paper (E013). A Lasserre relaxation of the trilinear system needs about 190,000 monomials, and rigidity leaves no slack for alternating linear programs. Lattice reduction helps only the Hensel lift, which already works. The number of hits per nonzero is 1.17 for Smirnov's scheme and 1.22 for the 138, which can serve as a filter but not as a bound.</p>
+<p>On 3 October B2 tried belief propagation. The handover's observation that walks often end one identity short is the signature of a glassy constraint-satisfaction problem, where message passing sometimes succeeds when local search does not. bp3.py runs loopy belief propagation over the field with three elements on a factor graph with the 621 scheme variables, 16,767 auxiliary variables for the products <span class="math-i">\(u_t[i] v_t[j] w_t[k]\)</span>, and 729 check factors, each evaluated in the Fourier domain over the integers mod 3 as in non-binary error-correcting decoders. A chemical potential <span class="math-i">\(\mu\)</span> penalises nonzeros, core entries are clamped, and decimation repeatedly fixes the most polarised variables. One sweep costs about 60 ms (E018). The first two runs crashed, once on a core file format mismatch and once because a polishing step was given an empty set of free variables (E014, E015). The calibration, a soft bias of +1.5 toward the 138, returned the valid 138 in 77 s, identical entrywise (E021); B2 noted that this calibration passes only with help. Unbiased runs ended at (16 violated identities, support 155) with <span class="math-i">\(\mu = 1.0\)</span> (E016) and at (6, 132) with <span class="math-i">\(\mu = 0.7\)</span> (E019); a bias toward Smirnov's scheme ended at (8, 142) (E022). The (6, 132) state was then tested in two ways. A targeted repair walk of 400,000 steps at cap 160 changed nothing (E020). bpsat.py freed the 4 products most involved in the violated cells (products 2, 3, 7 and 15, leaving a fixed support of 99 and a budget of 46 for the freed products) and used Lane A's exact solver to rebuild them: UNSAT in 5 s (E023). Freeing 6 products did not finish in 240 s (E024), and 8 was not reached (E025). Reinforced belief propagation (bprein.py) replaces hard decimation with a soft self-coupling <span class="math-i">\(\gamma\)</span> that ramps up over 400 sweeps, about 65 s per run.</p>
+<table>
+<thead>
+<tr>
+<th>Run (bprein.py)</th>
+<th>Best (violations, support)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>$\mu<span class="math-i">\( 0.7, \)</span>\gamma$ up to 1.0, seed 1</td>
+<td>(3, 135)</td>
+</tr>
+<tr>
+<td>$\mu<span class="math-i">\( 0.7, \)</span>\gamma$ up to 1.5, seed 2</td>
+<td>(10, 131)</td>
+</tr>
+<tr>
+<td>$\mu<span class="math-i">\( 0.5, \)</span>\gamma$ up to 1.2, seed 3</td>
+<td>(5, 137)</td>
+</tr>
+<tr>
+<td>$\mu<span class="math-i">\( 1.0, \)</span>\gamma$ up to 1.2, seed 4</td>
+<td>(8, 131)</td>
+</tr>
+<tr>
+<td>$\mu$ 0.3 and 0.1, seeds 8 and 9</td>
+<td>(5, 133) in both</td>
+</tr>
+<tr>
+<td>$\mu$ 0.0, seed 10</td>
+<td>(356, 474)</td>
+</tr>
+<tr>
+<td>no core, seed 7</td>
+<td>(22, 136)</td>
+</tr>
+<tr>
+<td>bias toward Smirnov, seed 5</td>
+<td>(9, 133)</td>
+</tr>
+<tr>
+<td>bias toward the 138, seed 6</td>
+<td>(0, 138), the known 138</td>
+</tr>
+</tbody>
+</table>
+<p>The table lists the best state of each reinforced run (E026 to E033). A repair walk at cap 139 left the (3, 135) state unchanged (E034), and freeing 4 products under a budget of 150 was UNSAT for three different choices of products in 4 to 7 s each (E035). Sparsity was driven by the check structure, not by <span class="math-i">\(\mu\)</span>, since 0.1 and 0.3 gave the same numbers. B2 introduced the term pseudo-solution for such states: assignments that satisfy all but a few identities but cannot be completed to a valid scheme by re-solving any small set of products exactly under a generous budget. The finding is that the number of violated identities is a misleading distance to a scheme. B1 later showed that the two states reported as identical at <span class="math-i">\(\mu\)</span> 0.1 and 0.3 are different states that share 4 and 6 products with the 138; only their numbers coincide.</p>
+<p>B2 then built a battery of methods from other fields behind one interface (battery.py), again following the handover's advice to borrow deliberately from other fields, so that many methods could be compared at equal cost. All discrete methods share one energy, the number of violated identities plus 0.5 times the support in excess of 137, the planted core and a time budget of 30 to 100 s on one core. Real-valued methods treat the 621 coefficients as reals and minimise the residual of the tensor equation with the analytic Jacobian.</p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Method</th>
+<th>Result</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>statistical physics</td>
+<td>walk3 (targeted capped moves), cap 139, 3 seeds</td>
+<td>0 hits, seed 1 best residual 2 (too few iterations)</td>
+</tr>
+<tr>
+<td>statistical physics</td>
+<td>simulated annealing, random single-entry moves</td>
+<td>(209, 187)</td>
+</tr>
+<tr>
+<td>statistical physics</td>
+<td>parallel tempering, 8 replicas</td>
+<td>(11, 132), pseudo-solution</td>
+</tr>
+<tr>
+<td>statistical physics</td>
+<td>population annealing, 40 replicas</td>
+<td>(15, 134), pseudo-solution</td>
+</tr>
+<tr>
+<td>statistical physics</td>
+<td>belief propagation with decimation; reinforced</td>
+<td>(6, 132); (3, 135), both shown unrepairable by exact SAT</td>
+</tr>
+<tr>
+<td>chemistry</td>
+<td>orbital localisation (basis orbit search)</td>
+<td>the 138 stays 138 mod 3, 5, 7</td>
+</tr>
+<tr>
+<td>chemistry</td>
+<td>basin hopping on the real problem</td>
+<td>no exact decomposition in 58 hops</td>
+</tr>
+<tr>
+<td>chemistry</td>
+<td>selected-CI pruning</td>
+<td>no exact decomposition in 38 starts</td>
+</tr>
+<tr>
+<td>optimisation</td>
+<td>Levenberg-Marquardt from random starts</td>
+<td>residual plateaus near 1e-2</td>
+</tr>
+<tr>
+<td>optimisation</td>
+<td>IRLS (reweighted L1)</td>
+<td>no exact decomposition in 39 starts</td>
+</tr>
+<tr>
+<td>optimisation</td>
+<td>iterative hard thresholding</td>
+<td>residual 0.091 at support 620</td>
+</tr>
+<tr>
+<td>optimisation</td>
+<td>ADMM with L1 split</td>
+<td>residual 0.114 at support 496</td>
+</tr>
+<tr>
+<td>optimisation</td>
+<td>tabu search</td>
+<td>(40, 152)</td>
+</tr>
+<tr>
+<td>optimisation</td>
+<td>cross-entropy method</td>
+<td>(405, 278)</td>
+</tr>
+<tr>
+<td>optimisation</td>
+<td>exact SAT finish of BP states</td>
+<td>UNSAT for every 4-product repair</td>
+</tr>
+<tr>
+<td>graph theory</td>
+<td>flip walk from the 138</td>
+<td>4,104 valid flips, minimum 138 (supports 138 to 143)</td>
+</tr>
+<tr>
+<td>graph theory</td>
+<td>flip walk from Smirnov's 139</td>
+<td>7,938 flips, minimum 139 (supports 139 to 144)</td>
+</tr>
+<tr>
+<td>graph theory</td>
+<td>flip walk from Laderman's scheme</td>
+<td>0 flips possible mod 3</td>
+</tr>
+<tr>
+<td>graph theory</td>
+<td>shape-capped annealing with random moves</td>
+<td>(244, 165)</td>
+</tr>
+<tr>
+<td>algebra</td>
+<td>walk4 at p = 5, 7, 11, 13 from Smirnov's core, cap 139</td>
+<td>0 hits in 4 to 6 seeds each</td>
+</tr>
+<tr>
+<td>algebra</td>
+<td>Laderman's core planted, mod 3</td>
+<td>0 hits at cap 150 (6 seeds) and 153 (200 seeds)</td>
+</tr>
+<tr>
+<td>algebra</td>
+<td>no core, mod 3, shape cap, cap 145</td>
+<td>0 hits in 500 seeds</td>
+</tr>
+<tr>
+<td>algebra</td>
+<td>Jacobian null space at the 138</td>
+<td>53 directions = 52 gauge + 1 genuine</td>
+</tr>
+<tr>
+<td>biology</td>
+<td>genetic algorithm, product-level crossover</td>
+<td>(18, 106), pseudo-solution</td>
+</tr>
+<tr>
+<td>biology</td>
+<td>ant colony</td>
+<td>(423, 253)</td>
+</tr>
+</tbody>
+</table>
+<p>The table lists the 26 methods of the battery with their best (violated identities, support) or their outcome (E036 to E061, E076, E077). No method produced a new valid scheme. Every discrete method that reached low support reached a pseudo-solution: parallel tempering, population annealing, the genetic algorithm and both belief propagation variants settled at support 106 to 135 with 3 to 18 violated identities. The genetic algorithm drifted to tiny support because the penalty applies only above 137. The real-valued methods stalled: an adaptive Levenberg-Marquardt test from 4 random starts with 300 iterations ended at residuals 1.0e-2, 1.6e-2, 1.1e-2 and 5.3e-3 with numeric support 619 to 621 (E058). The flip walks showed that the 138 and Smirnov's scheme are local minima under flips, and that Laderman's scheme admits no flip at all, since no two of its products share a factor mod 3. The Jacobian null space independently confirmed the handover's rigidity fact: 53 pattern-preserving directions, made of 46 product scalings, 6 diagonal basis changes and 1 genuine deformation; the script's printed gauge count of 55 over-counted and was corrected (E046). Langevin dynamics, a Hadamard reparametrisation and a rank-one best-response method were written but not run.</p>
+<p>Two rows of the table need a caution that B2 could not know. The walk4 runs at p = 5, 7, 11 and 13 (E039, E040, E042, E043) planted Smirnov's core as all ones. Section 3.3.2 shows that at those primes the all-ones planting excludes the 138 and everything near it, so these 0 hits carry no information about schemes of the 138's kind at those primes; their best residuals of 4 at p = 11 and 2 at p = 13 do not change this. The Laderman runs failed for a different reason, which B2 itself found (E038, E092). Laderman's scheme hits 23 needed cells once and 4 needed cells three times each; it has 19 slots carrying one needed cell and 4 slots carrying four, and in each heavy slot one cell enters with coefficient product -1. An all-ones planting of a heavy slot is therefore impossible by gauge, and the planting used, which fixed only the 69 entries of singly-hit cells, left the heavy slots almost free. A planting for non-perfect pairing must use explicit signed values (walk4's given mode). B2 also measured Smirnov's doubles (E091): they sit in slots 14, 18, 11 and 1, in each the two needed cells share no entry of A, B or C, and the shapes are (2,2,2), (3,2,3), (3,3,2) and (2,2,2).</p>
+<p>The shape law then entered the C engines as a one-line patch (walk4s.c, walk5s.c): with MAXSHAPE=3 set, the engine refuses any move that would give a factor a fourth nonzero (E062, E069). B2 gave three reasons to expect a gain. The patch removes the (1,2,4)-type products that create 8 hits for 7 nonzeros, each garbage hit being a cancellation debt; it shrinks the state space of one factor from 19,682 nonzero vectors (<span class="math-i">\(3^9 - 1\)</span>) to 834, a factor of 23.6; and it is consistent with the target, since the 138 satisfies it. The first test segfaulted, in the original walk4 as well, because the output directory had vanished between commands and the program wrote to a null file handle; AddressSanitizer located the fault, and guards on every file open were added (E063). The calibrations then ran on the handover's own tests.</p>
+<table>
+<thead>
+<tr>
+<th>Engine and setting</th>
+<th>Hits</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>walk4s from the 138, 14 products freed, cap 138, seeds 1 to 10 (handover: 20 of 20 without the cap)</td>
+<td>10 of 10</td>
+</tr>
+<tr>
+<td>walk4s, all products free from the 138, cap 139 (trivial check)</td>
+<td>5 of 5</td>
+</tr>
+<tr>
+<td>walk4s, core only, cap 139, seeds 10001 to 10030</td>
+<td>5 of 30, two of them the 138 found unforced (seeds 10011, 10025) and one a new 139 (seed 10022, 171 hits, 4 triples)</td>
+</tr>
+<tr>
+<td>walk4s, core only, cap 137, seeds 20001 to 20060</td>
+<td>0 of 60</td>
+</tr>
+<tr>
+<td>walk5s (symmetric), core only, cap 138, seeds 11 to 25 (handover: about 4 of 10 without the cap)</td>
+<td>14 of 15</td>
+</tr>
+<tr>
+<td>walk5s, core only, cap 137, seeds 30001 to 30033</td>
+<td>0 of 33, best residual 1</td>
+</tr>
+</tbody>
+</table>
+<p>The table shows the shape-capped engines on known answers and at cap 137 (E064 to E073). Together the sandbox runs gave 0 hits in about 105 seeds at cap 137. A class check (E067) found that seeds 10011 and 10025 were the known 138, that seed 10022 was not Smirnov's scheme, and that Smirnov's 139 shares no product with the 138. B1 later found a small gap in walk5s: it checks the cap only on the factor of the moved entry, so in the W block of a self-mirror slot, where the mirrored partner lands in the same factor, the cap could in principle be exceeded by one. None of B2's outputs exceeds 3.</p>
+<p>With an efficient engine, B2 spent its compute at cap 137 on the 8-core machine. The first compute kit shipped without smirnov_core.txt, mirror_map.txt and pi.txt, and every main job segfaulted (E075, E080); kit v2 added the files and an error message on every failed file open, v3 added the driver run_all.sh, and v4 added job selection and a collect mode (E078, E079). The driver builds the engines, checks the inputs, runs a 20-seed sanity test, splits each job into chunks of 250 seeds, runs the chunks on all cores, writes any hit with at most 137 nonzeros to an alert log as soon as a chunk finishes, and packs every scheme file and log. The sanity test gave 12 of 20 at cap 138 in 162 s (E081).</p>
+<table>
+<thead>
+<tr>
+<th>Job</th>
+<th>Engine and setting</th>
+<th>Seeds done</th>
+<th>Hits</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>J1</td>
+<td>walk5s symmetric with shape cap, cap 137, seeds 100001 to 102000</td>
+<td>2,000 (plus 8 partial chunks killed)</td>
+<td>0; best residual 1 to 3</td>
+</tr>
+<tr>
+<td>J2</td>
+<td>walk4s with shape cap, cap 137, seeds 200001 to 204000</td>
+<td>4,000 (plus about 600 in progress)</td>
+<td>0; best residual 1 to 4</td>
+</tr>
+<tr>
+<td>J3</td>
+<td>walk4s with shape cap, cap 139 harvest, seeds 300001 to 301000</td>
+<td>about 800</td>
+<td>97 valid schemes</td>
+</tr>
+<tr>
+<td>J5</td>
+<td>walk4s, Laderman's core, cap 153, seeds 500001 to 500200</td>
+<td>200</td>
+<td>0</td>
+</tr>
+<tr>
+<td>J6</td>
+<td>walk4s with shape cap, no core, cap 145, seeds 600001 to 600500</td>
+<td>500</td>
+<td>0</td>
+</tr>
+</tbody>
+</table>
+<p>The table summarises the campaign of 3 and 4 October (E076 to E090); jobs J3b (cap 138 harvest) and J4 (mod 7 with shape cap) never started. The runs taught three operational lessons. B2's estimate of 35 minutes per chunk had been timed on succeeding seeds, which exit early; failing seeds run the full million iterations, and job J1 took 176 minutes per chunk, 42 s per failing seed under 8-way load against 8 s per succeeding seed in the sanity test. A 20,000-seed job budgeted at 5 to 6 h would have taken about 40 h. Second, the host went to sleep: the elapsed-time stamps in the walker logs jump from 1,954 s to 39,356 s with nothing between, from about 23:54 to 10:15, and about 10 h of wall-clock time were lost. Third, hit rates from 15 to 30 seeds are not stable: the symmetric engine's 14 of 15 became 12 of 20 on the 8-core machine.</p>
+<p>All 111 scheme files returned by the campaign were valid mod 3. Grouping by product set up to scaling (dedupe.py) gave three classes: the known 138 in 64 copies (23 of 23 products shared with it, 169 hits), and two 139 classes, 139a in 25 copies and 139b in 22, each sharing 21 of 23 products with the 138, with 171 hits and 4 triples (E089). A later check under the full symmetry group showed that 139a and 139b are one scheme (E094), and B1 identified it as a single flip of the 138 (Section 3.2.7). B2's statistical reading of the zeros at cap 137 is careful. The same engines reach the 138 in about 6% of seeds (plain, cap 139) to 60 to 93% (symmetric, cap 138). Zero hits in 6,000 seeds bound the per-seed hit rate at cap 137 below 0.05% at 95% confidence (rule of three). That is not a proof that no 137 exists in the basin, but a 137 there would have to be more than 100 times harder to reach than the 138. B2 drew from the harvest that every successful walk from Smirnov's core under the shape cap ended within two products of the 138, so that more seeds from Smirnov's core sample the same basin and the core is the assumption to vary. It also took from its pseudo-solutions the lesson that near misses should be tested with the exact 4-product SAT before anyone polishes them, and recommended applying this to Lane A's one-identity-short states.</p>
+</article>
+</main>
+</div>
+<footer class="foot">
+<div class="foot-inner">
+<p>Built from commit <a href="https://github.com/sarang-kernel/mm3x3-sparse-schemes/tree/678567e161aca89afc6cfd34ccd9b21a44031e35"><code>678567e161ac</code></a> of <a href="https://github.com/sarang-kernel/mm3x3-sparse-schemes">sarang-kernel/mm3x3-sparse-schemes</a>, committed 16 December 2026, 04:39 UTC. Code is under the MIT licence; data, text and records are under CC BY 4.0. <a href="../../cite.html">How to cite</a>.</p>
+</div>
+</footer>
+</body>
+</html>

@@ -1,0 +1,508 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>24. Phase 20: six-product rebuilds of R in strata 37 and 38, and a pilot of checked proofs | Sparse rank-23 schemes</title>
+<meta name="description" content="Record of a computational search for sparse rank-23 schemes for 3x3 matrix multiplication: results, certificates, data and failures.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&family=Schibsted+Grotesk:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="../assets/site.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+<script defer src="../assets/site.js"></script>
+</head>
+<body data-root="../">
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+<div class="top-inner">
+<a class="brand" href="../index.html">Sparse rank-23 schemes<span class="brand-sub"> for 3×3 matrix multiplication</span></a>
+<nav class="nav" aria-label="Site"><a href="../index.html">Overview</a><a href="../results.html">Results</a><a href="../paper.html">Paper</a><a href="../report/index.html" aria-current="page">Report</a><a href="../phases.html">Phases</a><a href="../schemes.html">Schemes</a><a href="../ledger.html">Ledger</a><a href="../docs/index.html">Documents</a><a href="../files/index.html">Files</a><a href="../figures.html">Figures</a><a href="../references.html">References</a><a href="../downloads.html">Downloads</a><a href="../search.html">Search</a></nav>
+</div>
+</header>
+<div class="frame with-side">
+<aside class="side" aria-label="Section navigation"><p class="side-h"><a href="index.html">Campaign report</a></p><ol>
+<li><a href="abstract.html" data-slug="abstract">Abstract</a></li>
+<li><a href="s01.html" data-slug="s01"><span class="num">1</span>Introduction</a></li>
+<li><a href="s02.html" data-slug="s02"><span class="num">2</span>Problem, definitions and prior results</a></li>
+<li><a href="s03.html" data-slug="s03"><span class="num">3</span>Inherited material and earlier search lanes</a></li>
+<li><a href="s04.html" data-slug="s04"><span class="num">4</span>Methods, instruments and conventions</a></li>
+<li><a href="s05.html" data-slug="s05"><span class="num">5</span>Phase 1: exhaustive rebuilds, census and walks</a></li>
+<li><a href="s06.html" data-slug="s06"><span class="num">6</span>Phase 2: deeper neighbourhoods, symmetry and deformation</a></li>
+<li><a href="s07.html" data-slug="s07"><span class="num">7</span>Phase 3: checkable proofs and structurally different attacks</a></li>
+<li><a href="s08.html" data-slug="s08"><span class="num">8</span>Phase 4: the search for rank 22</a></li>
+<li><a href="s09.html" data-slug="s09"><span class="num">9</span>Phase 5, part one: the scored sweep of untried methods (design, exact methods, metaheuristic and physics-inspired methods)</a></li>
+<li><a href="s10.html" data-slug="s10"><span class="num">10</span>Phase 5, part two: continuous and bound methods, algebra and combinatorics, learning and reformulation methods</a></li>
+<li><a href="s11.html" data-slug="s11"><span class="num">11</span>Phase 6: clues from other fields, barriers and the four 139 classes</a></li>
+<li><a href="s12.html" data-slug="s12"><span class="num">12</span>Phases 7 and 8: public data, literature audit, the support-138 schemes and their isolation, computations prepared for a cluster</a></li>
+<li><a href="s13.html" data-slug="s13"><span class="num">13</span>Phase 9: the support-138 schemes on the pattern of R form a one-parameter family</a></li>
+<li><a href="s14.html" data-slug="s14"><span class="num">14</span>Phase 10: more members of the family, and searches that can go below 138</a></li>
+<li><a href="s15.html" data-slug="s15"><span class="num">15</span>Phase 11: fifty algorithms on independent starts, their configurations, and methods that start from R</a></li>
+<li><a href="s16.html" data-slug="s16"><span class="num">16</span>Phase 12: GPU flip-graph walks, lifting, and the CPU work beside them</a></li>
+<li><a href="s17.html" data-slug="s17"><span class="num">17</span>Phase 13: pattern-level rebuilds with every admissible pattern decided, and a rerun of the G02 walk settings</a></li>
+<li><a href="s18.html" data-slug="s18"><span class="num">18</span>Phase 14: certificate cores, the open sets of Phase 13, and rebuilds of a library of 142 patterns</a></li>
+<li><a href="s19.html" data-slug="s19"><span class="num">19</span>Phase 15: support-138 schemes near the library, and five-product rebuilds of the lowest library patterns</a></li>
+<li><a href="s20.html" data-slug="s20"><span class="num">20</span>Phase 16: six-product rebuilds of R in ascending removed support</a></li>
+<li><a href="s21.html" data-slug="s21"><span class="num">21</span>Phase 17: closure of Phase 16&#x27;s time-outs at raised limits</a></li>
+<li><a href="s22.html" data-slug="s22"><span class="num">22</span>Phase 18: reduction modulo p of flip components</a></li>
+<li><a href="s23.html" data-slug="s23"><span class="num">23</span>Phase 19: excursions through rank 24 modulo p</a></li>
+<li><a href="s24.html" data-slug="s24" aria-current="page"><span class="num">24</span>Phase 20: six-product rebuilds of R in strata 37 and 38, and a pilot of checked proofs</a></li>
+<li><a href="s25.html" data-slug="s25"><span class="num">25</span>Phase 21: checked proofs for the closures of strata 39 to 42</a></li>
+<li><a href="s26.html" data-slug="s26"><span class="num">26</span>Failures, errors and corrections</a></li>
+<li><a href="s27.html" data-slug="s27"><span class="num">27</span>Discussion and conclusions</a></li>
+<li><a href="s28.html" data-slug="s28"><span class="num">28</span>Reproducibility</a></li>
+<li><a href="s29.html" data-slug="s29"><span class="num">29</span>Re-verification and corrections</a></li>
+<li><a href="references.html" data-slug="references">References</a></li>
+<li><a href="appendix-a.html" data-slug="appendix-a">Appendix A. Run ledger</a></li>
+<li><a href="appendix-b.html" data-slug="appendix-b">Appendix B. Experiment records</a></li>
+<li><a href="appendix-c.html" data-slug="appendix-c">Appendix C. Failure log</a></li>
+<li><a href="appendix-d.html" data-slug="appendix-d">Appendix D. Experiments not to repeat</a></li>
+<li><a href="appendix-e.html" data-slug="appendix-e">Appendix E. Open items</a></li>
+<li><a href="appendix-f.html" data-slug="appendix-f">Appendix F. Scheme files and programs</a></li>
+</ol></aside>
+<main id="main" class="main">
+<p class="crumbs"><a href="index.html">Campaign report, version 1.4.1</a> / 24. Phase 20: six-product rebuilds of R in strata 37 and 38, and a pilot of checked proofs. Source: <a href="https://github.com/sarang-kernel/mm3x3-sparse-schemes/blob/678567e161aca89afc6cfd34ccd9b21a44031e35/campaign/phase12_gpu/paper/PAPER.md">campaign/phase12_gpu/paper/PAPER.md</a></p><details class="onpage" open><summary>In this section</summary><ol><li><a href="#sec-24-1">24.1 Why this phase</a></li><li><a href="#sec-24-2">24.2 Question, sets and blocks</a></li><li><a href="#sec-24-3">24.3 Instrument, controls and the classes of closures</a></li><li><a href="#sec-24-4">24.4 Driver, processes, cap and gates</a></li><li><a href="#sec-24-5">24.5 The certificate pilot</a></li><li><a href="#sec-24-6">24.6 Registration and review</a></li><li><a href="#sec-24-7">24.7 Tests, rehearsal and pin</a></li><li><a href="#sec-24-8">24.8 The run</a></li><li><a href="#sec-24-9">24.9 Results</a></li><li><a href="#sec-24-10">24.10 What Phase 20 establishes, and what it does not</a></li><li><a href="#sec-24-11">24.11 Failures, errors and limits</a></li><li><a href="#sec-24-12">24.12 How Phase 20 led to Phase 21</a></li></ol></details><h2 id="sec-24">24. Phase 20: six-product rebuilds of R in strata 37 and 38, and a pilot of checked proofs</h2>
+<p>Phase 20 was registered on 2 December 2026 and ran on the shared node from 2 December to 12:16:37 UTC on 8 December 2026. It asked the six-product question on R of Phases 16 and 17 for the strata of removed support 37 and 38, with the raised-limit instrument of Phase 17, and it ran beside the strata an unscored pilot of checked proofs for the formulas whose second-solver re-solve had timed out. The registration is campaign/phase20_strata/PREREG_phase20.md, pinned in ledger entry 633; the pilot's result is entry 634; the results of the strata are entries 639 (P20.controls) and 640 (P20.strata) and RESULT_phase20.md; the review record is process/REVIEW_phase20.md, and the planning data are in planning20.md. Paths in this section are relative to campaign/phase20_strata unless they say otherwise.</p>
+<p>A reader who starts here needs a few terms of Sections <a class="xref" href="s17.html#sec-17">17</a> to <a class="xref" href="s21.html#sec-21">21</a>. R is the 138, the exact scheme of rank 23 and support 138 of Section <a class="xref" href="s01.html#sec-1-3">1.3</a>. The six-product question frees six of R's 23 products, which may take any supports or vanish, keeps the supports of the other 17 exactly, with free values, and asks for a scheme of rank at most 23 and support at most 137, the budget (Section <a class="xref" href="s17.html#sec-17-2">17.2</a>). The 100,947 freed sextuples of R form 50,601 orbits under the automorphism group of R's support pattern, which has order 2, and one representative of each orbit is run. The removed support <span class="math-i">\(s\)</span> of a sextuple is the sum of the supports in R of its six products; it runs from 27 to 42, and the representatives with one value of <span class="math-i">\(s\)</span> form a stratum (Section <a class="xref" href="s20.html#sec-20-2">20.2</a>). For each representative the instrument enumerates the admissible support patterns of the freed products with a SAT solver and refutes each by an integer certificate valid over every field. Since Phase 14 the cells that a certificate uses form its core, and one clause on the core excludes every pattern with the same terms in those cells, while a pattern without such a certificate is kept as a residual pattern and decided on its own; the records call this loop the cegar step (Section <a class="xref" href="s18.html#sec-18-2">18.2</a>). A row is UNSAT if no admissible pattern exists, ALL_REFUTED if every admissible pattern is refuted, SOLVED if a scheme within the budget is found, and UNDECIDED if a time limit is reached; a SOLVED row at budget 137 that passes the exact re-check is a hit, and UNSAT and ALL_REFUTED rows decide their set. A set closed with cores is a closure: its formula, closed with the core clauses, is solved again by a second solver, glucose4, and a time-out there leaves the set undecided (Section <a class="xref" href="s20.html#sec-20-3">20.3</a>). Q3 is Phase 13's run of the same question in random order, with the earlier instrument, which refutes patterns one at a time without cores; a Q3 row that is UNSAT, or ALL_REFUTED with no cap reason, is credited and not rerun. Block T holds the 11,806 representatives related to the known transitions from R to nearby library patterns, all with <span class="math-i">\(s\)</span> at most 37 (Section <a class="xref" href="s20.html#sec-20-3">20.3</a>), and V1 is Phase 17's check of its raised time limits on 11 control sets whose answers Q3 gives (Section <a class="xref" href="s21.html#sec-21-3">21.3</a>). The classes of closures and the tiers of evidence are defined in Sections <a class="xref" href="s24.html#sec-24-3">24.3</a> and <a class="xref" href="s25.html#sec-25-6">25.6</a>.</p>
+<h3 id="sec-24-1">24.1 Why this phase</h3>
+<p>After Phase 17, block T and the strata of removed support 27 to 36 of the six-product question on R were complete with no hit (Section <a class="xref" href="s21.html#sec-21-6">21.6</a>). The strata 37 to 42 held 21,501 representatives, of which 6,537 were decided by credited rows of Phase 13's Q3 or by rows of E16_T, E16_XT and E17_T, and 14,964 were not. Table 24.1 gives them by stratum (PREREG_phase20.md, Section <a class="xref" href="s01.html#sec-1">1</a>).</p>
+<table>
+<thead>
+<tr>
+<th><span class="math-i">\(s\)</span></th>
+<th>representatives</th>
+<th>without a deciding row</th>
+<th>of these, known hard</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>37</td>
+<td>7,962</td>
+<td>5,265</td>
+<td>10</td>
+</tr>
+<tr>
+<td>38</td>
+<td>6,475</td>
+<td>4,623</td>
+<td>11</td>
+</tr>
+<tr>
+<td>39</td>
+<td>4,104</td>
+<td>2,904</td>
+<td>22</td>
+</tr>
+<tr>
+<td>40</td>
+<td>2,094</td>
+<td>1,522</td>
+<td>28</td>
+</tr>
+<tr>
+<td>41</td>
+<td>756</td>
+<td>570</td>
+<td>30</td>
+</tr>
+<tr>
+<td>42</td>
+<td>110</td>
+<td>80</td>
+<td>5</td>
+</tr>
+</tbody>
+</table>
+<p>Table 24.1 shows that the open sets are concentrated in the strata 37 and 38, and that the known-hard sets are concentrated in the strata 39 to 42. A known-hard set is a set without a deciding row that has a row of Q3 that is NOT_EXHAUSTED, UNDECIDED or INTERRUPTED, or a row of C2_Q3 (Section <a class="xref" href="s18.html#sec-18-6">18.6</a>); C2_Q3 reran Q3's 120 open sets and so adds none, and two of Q3's 12 undecided sets at <span class="math-i">\(s\)</span> = 37 had been decided in block T.</p>
+<p>The registration expected the stratum 37 to complete: E17_T had closed all 37 of block T's time-outs at <span class="math-i">\(s\)</span> = 37, the longest within 6.7 h after the cegar step against the limit of 12 h, and Q3's open rows there had stopped at the pattern cap of 1,000 or been interrupted, which the raised pattern cap and the resume pass address. The stratum 38 was uncertain, with about 390 sets to be closed with cores and no closure at 12 h measured there. The strata 39 to 42 were not expected to complete with this instrument, since V1 had decided only 4 of its 11 sets there (Section <a class="xref" href="s21.html#sec-21-6">21.6</a>); after the first review round they enter Phase 20 only as controls, and their route was left to the certificate pilot of Section <a class="xref" href="s24.html#sec-24-5">24.5</a>.</p>
+<p>Each decided set is also a search for a hit. Since the five-product question on R is complete and negative (Section <a class="xref" href="s18.html#sec-18-6">18.6</a>), a scheme of support at most 137 that keeps the supports of 17 of R's products appears in at least one representative, the set of the products it changes. The record before Phase 20 had no hit in 35,637 decided representatives, which gives a 95 percent upper bound of <span class="math-i">\(8.4 \times 10^{-5}\)</span> per set if hits were spread evenly, which they need not be. The registration therefore expected a negative result, read as a statement of rigidity around R's pattern, and named as outcomes that would change this view a hit, and a disagreement between the new instrument and Q3 on a control, which would put the issued statements of Phases 13, 16 and 17 under review.</p>
+<h3 id="sec-24-2">24.2 Question, sets and blocks</h3>
+<p>The question is that of Section <a class="xref" href="s20.html#sec-20-3">20.3</a>: six freed products of R at budget 137, with a pattern cap of 5,000. The program <a class="path" href="https://github.com/sarang-kernel/mm3x3-sparse-schemes/blob/678567e161aca89afc6cfd34ccd9b21a44031e35/campaign/phase20_strata/make_sets20.py"><code>make_sets20.py</code></a> refuses to run unless the inputs of the Phase 17 report and the shard files of Phases 14, 16 and 17 have their recorded digests; it assigns every representative of <span class="math-i">\(s\)</span> = 37 to 42 to the decided sets or to the sets without a deciding row, asserts the counts of Table 24.1, and writes the set files and manifest20.json with the roles of every control set and the digests. It uses seed 220 for every random choice, and each block runs in the seeded order given in Table 24.2.</p>
+<table>
+<thead>
+<tr>
+<th>block</th>
+<th>sets</th>
+<th>content</th>
+<th>budget</th>
+<th>seed</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>E20_TC</td>
+<td>9</td>
+<td>threshold control: one credited Q3 UNSAT representative per stratum 37 to 42, and the images under R's involution of the three of <span class="math-i">\(s\)</span> = 40 to 42</td>
+<td>138</td>
+<td>221</td>
+</tr>
+<tr>
+<td>E20_CAL</td>
+<td>125</td>
+<td>the agreement sample G20 for each stratum 37 to 42, then the known-hard sets of <span class="math-i">\(s\)</span> = 37 and 38 (H37 and H38)</td>
+<td>137</td>
+<td>222</td>
+</tr>
+<tr>
+<td>E20_S37</td>
+<td>5,255</td>
+<td>the other sets of <span class="math-i">\(s\)</span> = 37 without a deciding row</td>
+<td>137</td>
+<td>237</td>
+</tr>
+<tr>
+<td>E20_S38</td>
+<td>4,612</td>
+<td>the other sets of <span class="math-i">\(s\)</span> = 38 without a deciding row</td>
+<td>137</td>
+<td>238</td>
+</tr>
+</tbody>
+</table>
+<p>Table 24.2 shows the four blocks in their run order. The test build of 1 December gave H37 10 sets and H38 11, so that E20_S37 and E20_S38 hold every set of the two strata without a deciding row other than the known-hard ones.</p>
+<p>G20 holds, for each stratum 37 to 42, 10 credited Q3 UNSAT representatives and 7 credited Q3 ALL_REFUTED ones (the 4 with the largest Q3 CPU and 3 at random; at <span class="math-i">\(s\)</span> = 42 every credited ALL_REFUTED set left), drawn outside the sets of E16_G0, of V1 and of the rehearsal, and the images of one G20 UNSAT set per stratum 40 to 42. E20_CAL runs before E20_S37, because a disagreement anywhere means that no Phase 20 row is used, and finishing the controls first protects the compute of the stratum 37. A stratum whose G20 is inconclusive still runs, since its rows search for a hit, but it gets no statement. Rows are reported by their role in the manifest rather than by folder: G20 rows are controls, and the rows of H37 and H38 count for their strata. Each block runs with W = min(64, sets) shards, fixed for the life of the block.</p>
+<p>A stratum is complete when every representative has a deciding row: a credited Q3 row, a deciding row of Phase 16 or 17, or a Phase 20 row of a set without an earlier deciding row. Its statement has the form of Phase 16: no scheme of rank at most 23 (freed products may vanish) and support at most 137 over F keeps exactly the supports of the 17 products of R outside any freed sextuple whose supports in R sum to <span class="math-i">\(s\)</span>, where F is the field class of the ALL_REFUTED rows used. The statement names its sources, the limits and code SHA-256 of the Phase 20 rows, the fact that its UNSAT answers are uncertified answers of one solver, and the flags of any unchecked class of closures (Section <a class="xref" href="s24.html#sec-24-3">24.3</a>).</p>
+<h3 id="sec-24-3">24.3 Instrument, controls and the classes of closures</h3>
+<p>The instrument is campaign/phase20_cores, a byte copy of the Phase 17 instrument written by <a class="path" href="https://github.com/sarang-kernel/mm3x3-sparse-schemes/blob/678567e161aca89afc6cfd34ccd9b21a44031e35/campaign/phase20_strata/make_cores20.sh"><code>make_cores20.sh</code></a> after the Phase 17 pin verifies; <a class="path" href="https://github.com/sarang-kernel/mm3x3-sparse-schemes/blob/678567e161aca89afc6cfd34ccd9b21a44031e35/campaign/phase20_strata/check_cores20.sh"><code>check_cores20.sh</code></a> verifies every file against its pinned digest and allows nothing else at the top level but the library, the control and result folders and Phase 20's question folders. Its code SHA-256 is Phase 17's, beginning d173a4bf, its controls passed before the pin, and its limits are those of Table 21.1 with the other limits of Phase 13, at a pattern cap of 5,000. Each set is run once at these limits, with no closure pass; the only rerun is a resume pass after ERROR or INTERRUPTED rows, and every undecided reason is reported with its count.</p>
+<p>The threshold control TC requires every E20_TC set to be SOLVED with a valid support-138 scheme on R's pattern, re-checked exactly by <a class="path" href="https://github.com/sarang-kernel/mm3x3-sparse-schemes/blob/678567e161aca89afc6cfd34ccd9b21a44031e35/campaign/phase20_strata/summarize20.py"><code>summarize20.py</code></a> with the Phase 13 verifier. A support-138 scheme off R's pattern is alerted first, as a new class, and counts as a failure of TC, as in Phase 16. A failure halts the phase before E20_CAL.</p>
+<p>The agreement control G20 follows the rule of Phase 16's G0 (Section <a class="xref" href="s20.html#sec-20-3">20.3</a>), stratum by stratum. For every G20 set with a deciding Phase 20 row, the final status must equal Q3's, and where Q3's row has no cap reason the Phase 20 row may not have more patterns than Q3's. A stratum's G20 passes if no set disagrees, at least 12 of its sets are decided (all, if there are fewer), and at least 4 of its 7 ALL_REFUTED controls are decided (all, if fewer); otherwise it is inconclusive. A disagreement anywhere halts the phase after E20_CAL, uses no Phase 20 row, and opens a ledger review of the issued statements that rest on Q3 or on this instrument, those of Phases 13, 16 and 17; a SOLVED row of support at most 137 on a set that Q3 credited is a hit and also a failure of Q3, with the same review. An inconclusive G20 at <span class="math-i">\(s\)</span> = 37 or 38 withholds that stratum's statement. G20 is a consistency control: it shares the encoding and the first solver with Q3, so a defect common to both is invisible to it, and 17 sets per stratum cannot detect error rates below a few percent.</p>
+<p>Phase 17 had flagged its closures as of a class that V1 did not check (Section <a class="xref" href="s21.html#sec-21-6">21.6</a>). Phase 20 registered its own rule for the classes, V20, by recorded times (Section <a class="xref" href="s21.html#sec-21-8">21.8</a>): a deciding row is of the second-solver class if its time after the cegar step exceeds 3,600 s, and of the cegar class if its cegar time exceeds 6,000 s, the old limits; both times depend on the load of the node. The evidence for a class is its G20 rows and the four decided rows of V1, which ran on the same code. By this rule all four of V1's rows are of the second-solver class, and two of them, with cegar times of 9,878 and 6,647 s, also of the cegar class. V1's 11 sets are those of the registered list of Phase 17, campaign/phase17_closure/sets17/E17_V1.json (Table 21.2); the planning data of Phase 21 (planning21.md) name {0, 1, 10, 17, 18, 21} as V1's decided set at <span class="math-i">\(s\)</span> = 39, which is a slip, since that set is not in the list; V1's one decided set at <span class="math-i">\(s\)</span> = 39 is {0, 4, 8, 9, 18, 21}. A class is checked if at least 5 of its evidence rows are decided and agree with Q3 and at least 2 of these are G20 rows of Phase 20; the rule was written with V1's four outcomes known. Five agreeing rows bound a rate of disagreement only loosely, below roughly 45 percent at 95 percent confidence. A Phase 20 statement that uses a closure of an unchecked class says so, with the number of such sets. The registration expected the cegar class to stay unchecked, because few G20 sets reach 6,000 s in the cegar step; in that case a closure of the cegar class in the strata 37 or 38 keeps the programme rule from being met.</p>
+<p>A second-solver disagreement, a SOLVED row of support at most 137 that fails the exact re-check, or an unclean folder (inconsistent headers, a missing shard, a conflicting duplicate, a refuted row with cores but without the second solver's UNSAT) halts the phase with the same review. A hit, a SOLVED row of support at most 137 that passes the exact re-check, is reported at once wherever it occurs, and the phase continues.</p>
+<p>Phase 17's 120 distinct closures are used 169 times in the statements of T and of the strata 35 and 36, and the statement of the stratum 37 would also use the 37 closures of E17_T at <span class="math-i">\(s\)</span> = 37. The programme rule reads: if TC passes, G20 passes at <span class="math-i">\(s\)</span> = 37 and 38 with no disagreement anywhere, no hit occurs, and both strata complete with no closure of an unchecked class, the paper states the six-product result for <span class="math-i">\(s\)</span> at most 38 in two tiers, the issued statements of T and of the strata 27 to 36 with Phase 17's flags, followed by Phase 20's statements and the result of V20. Every row of the Phase 17 code that a Phase 20 statement uses, Phase 17's closures included, is classified by the time rule, and the paper's sentence that a class was checked covers only the closures of that class. If both strata complete with a negative answer, the paper is to recommend ending the rebuilds around R unless the route for the strata 39 to 42 is cheap. If only the stratum 37 completes, the paper states <span class="math-i">\(s\)</span> at most 37 and lists the undecided sets of 38; a stratum that completes with closures of an unchecked class is stated with the flag, and the programme rule is not met.</p>
+<h3 id="sec-24-4">24.4 Driver, processes, cap and gates</h3>
+<p>The driver <a class="path" href="https://github.com/sarang-kernel/mm3x3-sparse-schemes/blob/678567e161aca89afc6cfd34ccd9b21a44031e35/campaign/phase20_strata/p20_driver.sh"><code>p20_driver.sh</code></a> runs one block at a time. Before each block it verifies the pins, the copy, the manifest and the set digests, and it waits until our compute processes on the node number at most 96 less the block's W. It logs free memory hourly and alerts below 200 GiB. There is no automatic yield. A STOP written by the monitor of <code>run_q14.sh</code> at a question's CPU cap is final for the block; any other STOP halts the driver, and the block resumes after the operator renames it, with the sets in progress lost. A pass that leaves ERROR or INTERRUPTED rows or unprocessed sets is followed by one resume pass.</p>
+<p>The cap is 8,000 CPU-h over all question folders of Phase 20, the rehearsal and the pilot, whose own cap of 600 CPU-h is part of it; it can be changed only by an amendment file of one line, between 6,000 and 9,000 CPU-h, that names a ledger entry. The monitor of <code>run_q14.sh</code> sums every 10 minutes the CPU of a question's shards, including the sets in progress, and writes a STOP at the question's cap, which kills the sets in progress; a block cut by its cap is final in this phase, and its unrun sets are listed as not run (cap). Before E20_S37 and E20_S38 a gate requires that the CPU used plus 1.2 times the block's projection plus 768 CPU-h fit within the cap, where 768 CPU-h (64 shards times 12 h) is the work that a STOP at the cap can discard. A block that does not fit halts the driver with an alert for a cap amendment, since both strata are committed; an amendment up to 9,000 CPU-h is granted with a ledger entry when the gate fails, and a block that does not fit at 9,000 CPU-h is listed as not run (cap).</p>
+<p>The projection of a block of <span class="math-i">\(n\)</span> sets, <span class="math-i">\(h\)</span> of them known hard, is <span class="math-i">\(hT + (n - h)[(1 - a - u)U\rho_U + aA\rho_A + uT&#x27;]/3600\)</span> CPU-h, where <span class="math-i">\(U\)</span> and <span class="math-i">\(A\)</span> are Q3's mean CPU seconds of its UNSAT and ALL_REFUTED rows in the stratum, <span class="math-i">\(a\)</span> is Q3's ALL_REFUTED share, <span class="math-i">\(T\)</span> is the cost of an undecided set (at least 15 h; <span class="math-i">\(T&#x27;\)</span> in seconds), <span class="math-i">\(u\)</span> is a lower bound on the undecided share (for E20_S37 the larger of Q3's share and that of E16_S36, 0.75 percent; for E20_S38 E20_S37's measured share plus one standard error, if larger), and <span class="math-i">\(\rho_U\)</span> and <span class="math-i">\(\rho_A\)</span> are measured ratios of this instrument's CPU to Q3's, with fallbacks of 1.40 and 5.0. The known-hard sets and the costliest G20 sets never enter <span class="math-i">\(u\)</span> or the ratios. At the pin the projections were 2,287 CPU-h for E20_S37 (2,008 to 3,100 over the registered band), 2,810 for E20_S38 (2,443 to 3,756), about 700 for E20_CAL, about 10 for E20_TC, at most 120 for the rehearsal and at most 600 for the pilot, about 6,530 CPU-h in all (5,880 to 8,290), as registered in Section 4 of PREREG_phase20.md; an older band in the round-3 record of its Section <a class="xref" href="s12.html#sec-12">12</a> is review history. At the central values the gate of E20_S38 read about 3,720 used plus 1.2 times 2,810 plus 768, that is 7,860 of 8,000 CPU-h; at the upper end of the band E20_S38 would not fit even at 9,000.</p>
+<p>Two decision gates were registered. Before E20_S37 the driver logs the number of undecided sets of H37; if it is not 0, the statement of the stratum 37 is already out of reach, and if it is above 5 the driver halts for a decision recorded in the ledger. Before E20_S38, if E20_S37, H37 and H38 together hold more than 25 undecided sets, the driver halts, and E20_S38 starts only after a recorded decision to run it; a skipped block is listed as not run (decision). An undecided count counts every set of the group without a deciding row, including sets with no row and sets whose row is INTERRUPTED or ERROR.</p>
+<h3 id="sec-24-5">24.5 The certificate pilot</h3>
+<p>The pilot asked whether a proof of the core-closed formula, checked independently, can replace the glucose4 re-solve where that re-solve times out. The core-closed formula of a set is the formula that <code>core_nogoods.second_solver</code> passes to glucose4: the pattern encoding without its redundant clauses, the core clauses and the no-goods of the residual patterns. A proof of its unsatisfiability certifies only that formula, and not the enumeration of patterns or the construction of the cores, which rest on the R17 certificates and on the identification of cores of Phase 14 (Section <a class="xref" href="s18.html#sec-18-2">18.2</a>).</p>
+<p>The pilot ran unscored beside the strata, in its own folder and with its own scratch copy of the instrument for the cegar reruns. CaDiCaL 3.1.0, with proof output in the LRAT format, and the checker lrat-check of the drat-trim repository were built from source at pinned commits. The sets were the 7 sets of V1 left undecided at the second-solver limit, 10 closed Phase 17 sets as controls with known answers (5 at random, seed 224, and the 5 with the longest time after the cegar step), and, for 3 of the controls, the formula without its core clauses and residual no-goods, which must be satisfiable. For each set the pilot reran the cegar step, built the formula exactly as <code>second_solver</code> does and wrote it in DIMACS form, required on the controls that its clauses equal by digest those that <code>second_solver</code> passes to its solver, solved it with a CPU limit of 24 h and checked the proof with a limit of 48 h, with at most 4 proofs of at most 300 GB at a time and at most 600 CPU-h in all. Proofs were deleted after their check, with their SHA-256, size and checker log kept.</p>
+<p>The criterion was registered before the run. The route passes if every control is UNSAT with a checked proof, every satisfiable control is SAT, and at least 5 of V1's 7 sets are UNSAT with a checked proof, with at least the first 3 controls and the 3 satisfiable controls completed. It fails if a control is SAT, a satisfiable control is UNSAT, a proof is rejected by the checker on a normal exit, or fewer than 5 of V1's sets can still pass. Any other outcome is inconclusive, and a difference between the DIMACS clauses and those of <code>second_solver</code> stops the pilot as inconclusive. The registered consequence: if the pilot passes, Phase 21 registers the certificate route for the strata 39 to 42 and for Phase 20's undecided sets; if it is inconclusive, Phase 21 registers an extension of the pilot; if it fails, Phase 21 considers a sweep for hits with the Phase 13 instrument, whose rows are evidence of a weaker class.</p>
+<h3 id="sec-24-6">24.6 Registration and review</h3>
+<p>A concept note (concept20.md) was examined on 1 December 2026 by four planning reviews with separate briefs: on the whole programme, on new routes, on the design and on readiness to implement (process/REVIEW_phase20.md). They found that the strata 39 to 42 were unlikely to complete, since V1 had closed only 4 of 11 sets at 12 h, and returned least per CPU-hour; that a negative statement for <span class="math-i">\(s\)</span> at least 39 was out of reach with this instrument; that the estimates missed the cost of the time-out tail; and that validation was absent at <span class="math-i">\(s\)</span> = 38 to 42. One review proposed separating deciding from checking, by a proof of the core-closed formula checked independently in place of the glucose4 re-solve; another asked for a copy of the instrument with its own folders, a report with a regression against Phase 17's, rules for failures after a statement is issued, and fresh seeds. The planning brief, concepts_brief_phase20.md, adopted the calibration slice, one pass of the strata 37 and 38 with a fresh copy of the raised-limit instrument, the unscored pilot of checked proofs, the class check V20 and a memory rehearsal, and rejected three passes, a purely descending order, one large cap without a gate on decidability, and a rerun of three of V1's sets at higher limits. The registration then went through five review rounds by Reviewers A, B and C (entry 633; PREREG_phase20.md, Section <a class="xref" href="s12.html#sec-12">12</a>). Table 24.3 gives the verdicts.</p>
+<table>
+<thead>
+<tr>
+<th>round</th>
+<th>draft</th>
+<th>Reviewer A</th>
+<th>Reviewer B</th>
+<th>Reviewer C</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>1</td>
+<td>CHANGES, 7</td>
+<td>CHANGES, 6.5</td>
+<td>CHANGES, 6.5</td>
+</tr>
+<tr>
+<td>2</td>
+<td>2</td>
+<td>APPROVE with conditions, 8.5</td>
+<td>APPROVE with conditions, 8.5</td>
+<td>APPROVE with conditions, 8</td>
+</tr>
+<tr>
+<td>3</td>
+<td>3</td>
+<td>CHANGES, 8.5</td>
+<td>APPROVE, 9</td>
+<td>APPROVE, 8.5</td>
+</tr>
+<tr>
+<td>4</td>
+<td>4</td>
+<td>APPROVE, 9.5</td>
+<td>APPROVE, 9.5</td>
+<td>APPROVE, 9</td>
+</tr>
+<tr>
+<td>5</td>
+<td>5 and 6</td>
+<td>APPROVE, 9.5</td>
+<td>CHANGES, then APPROVE, 9.5</td>
+<td>APPROVE, 9</td>
+</tr>
+</tbody>
+</table>
+<p>Table 24.3 shows that the registration was approved in round 4, and that round 5 changed one sentence. Reviewer A's CHANGES in round 3 asked for a fix of one line, and Reviewer B's CHANGES in round 5 asked for one sentence of the programme rule; drafts 7 and 8 carry that sentence and the clarifications of the code review.</p>
+<p>The reviews shaped the design. In round 1 all three reviewers found that a gate on the strata 39 to 41 could not show completion; these strata were removed and their route left to the pilot, whose criteria, controls and limits were added at the reviewers' request. Round 1 also led to G20 per stratum, so that the stratum 37 does not wait on validation at high <span class="math-i">\(s\)</span>, to the review after a disagreement or a hit on a credited set, to running the known-hard sets of <span class="math-i">\(s\)</span> = 37 and 38 first, to the class rule on recorded times, and to the statement in two tiers. Round 2 raised the cap from 7,500 to 8,000 CPU-h with the amendment up to 9,000, introduced matched-pair ratios, the rule of 4 of 7 ALL_REFUTED controls, the 2 G20 rows among the 5 that check a class, and the decision gate before E20_S38. Round 3 found that the undecided share had pooled the known-hard sets and that the gate of E20_S37 had no defined failure; round 4 found that the figure for E20_S37 still used an undecided share of 0.52 percent, and the projections were replaced by the output of <a class="path" href="https://github.com/sarang-kernel/mm3x3-sparse-schemes/blob/678567e161aca89afc6cfd34ccd9b21a44031e35/campaign/phase20_strata/summarize20.py"><code>summarize20.py</code></a>.</p>
+<p>One change came from the tests rather than from the reviews. The test of the class rule on real rows of Phase 17 expected E17_T's closures to come out in the second-solver class and V1's class counts to be reproduced; neither holds under the registered rule, because 3 closures of E17_T took less than 3,600 s after the cegar step (2,353, 3,461 and 3,595 s) and 2 of V1's 4 decided rows had cegar times above 6,000 s. The rule was not changed; the measured counts, 82 of the second-solver class only, 1 of both classes and 3 of neither for E17_T, were recorded as regression values and recounted from the raw shard fields, without the project's code, before the pin (entry 633). The recount gave, for V1, 4 rows of the second-solver class, 2 of them also of the cegar class, and for all 120 closures of Phase 17, 115 of the second-solver class only, 1 of both classes and 4 of neither. The rerun was reported too early: our first message of round 5 told the reviewers that the checks on real rows had passed before the corrected test had been rerun; a correction went to all three reviewers, and the rerun passed (process/REVIEW_phase20.md). Round 5 then asked that every row a Phase 20 statement uses, Phase 17's closures included, be classified by the time rule, and that the paper's sentence on a checked class cover only the closures of that class.</p>
+<p>The code reviewer reviewed the programs of Phase 20 in three static rounds and ran no code; every test result in the review record comes from runs on the node. Round 1, on 1 December, returned CHANGES with one blocker, 8 should-level findings and 6 nits (W1 to W15). The blocker, W1, was that a hit beside a disagreement let the driver go on, and that the statements ignored disagreements elsewhere, notes of the second solver, a failed TC and unclean folders. It was fixed in three ways: the check of G20, <code>g20</code>, exits with code 7, which alerts and halts, on a hit beside a disagreement; it exits with code 3 on a disagreement or an invalid SOLVED row; and a veto in <a class="path" href="https://github.com/sarang-kernel/mm3x3-sparse-schemes/blob/678567e161aca89afc6cfd34ccd9b21a44031e35/campaign/phase20_strata/summarize20.py"><code>summarize20.py</code></a> withholds every statement with Phase 20 rows on any G20 or H disagreement, note of the second solver, TC not passed, unclean E20_ folder or invalid SOLVED row. Among the other findings of round 1, SOLVED rows of support at most 137 that failed the re-check were not reported, the checks ran only at the start and not before every block, and the pilot's path at its cap could crash; each was fixed and tested. Round 2 found W1 to W15 resolved and returned CHANGES with 4 should-level findings and 4 nits (W16 to W23): the veto treated the HIT file of a valid hit as an unclean folder, a restart ran another pass after a recorded disagreement, CPU lost in a crash dropped out of the totals, and the controls of the phase copy came from the run shared with the rehearsal copy (Section <a class="xref" href="s24.html#sec-24-7">24.7</a>). Round 3 returned APPROVE, with two nits fixed before the pin (W24 and W25) and one condition, that the phase copy's controls be rerun alone. The code review's clarifications entered draft 8 without a change of rule: every set without a deciding row counts in the undecided counts of the decision gates, the fallback for E20_S38 uses Q3's share at <span class="math-i">\(s\)</span> = 38, the criterion of the pilot names each inconclusive ending, and the controls of the pilot are drawn among closures with core clauses.</p>
+<h3 id="sec-24-7">24.7 Tests, rehearsal and pin</h3>
+<p>The tests passed on the node before the pin: 72 synthetic checks of the report script and 10 checks on real rows, among them the regression that reproduces the Phase 17 report field by field when no Phase 20 row exists; 66 checks of a dry run of the driver; and 17 checks of the pilot's program. The dry run covers the block order, the gates and decision gates, the cap STOP and the hand STOP, the process count, the memory alert, the lock and the amendment.</p>
+<p>The rehearsal ran in a scratch sibling of the copy, campaign/phase20_rehearsal, which neither the report nor the driver's checks read, and used 50.78 CPU-h, which count against the cap and were not credited. The TC set of <span class="math-i">\(s\)</span> = 42 was SOLVED at budget 138 on R's pattern in 33,757 CPU-s; the two costliest credited Q3 sets of <span class="math-i">\(s\)</span> = 42, a credited set with at least 400 patterns in Q3, and the longest closure of E17_T were ALL_REFUTED, the last with E17_T's status; and the set of V1's cegar class was again UNDECIDED at the second-solver limit. The peak resident memory of a worker tree was 0.58 GiB, so the registered memory rule, 1.5 times the peak per worker within a quarter of the node's memory (460 GiB), allowed W = 64. The cost of the TC set suggested that E20_TC might take several times the 10 CPU-h of the projection; it was not gated, and it fitted within the cap.</p>
+<p>The first runs of the controls of the two copies, phase20_cores and phase20_rehearsal, shared the per-second control folder of <a class="path" href="https://github.com/sarang-kernel/mm3x3-sparse-schemes/blob/678567e161aca89afc6cfd34ccd9b21a44031e35/campaign/phase13_patterns/r14x.py"><code>r14x.py</code></a>, and the rehearsal copy failed the controls c1 and c16_stop; both copies' controls were rerun one copy at a time and passed. The phase copy's rerun, in the control folder ctl_20261201T191814Z, ended all_ok at 20:15:23Z on 1 December, which met the condition of the code review, and <a class="path" href="https://github.com/sarang-kernel/mm3x3-sparse-schemes/blob/678567e161aca89afc6cfd34ccd9b21a44031e35/campaign/phase20_strata/pin20.sh"><code>pin20.sh</code></a> now refuses two copies with the same control folder. The project owner approved the cap of 8,000 CPU-h and the building of the pilot's tools from their public source repositories on 1 December 2026. The pin (entry 633) records the SHA-256 of the registration, the scripts, the four test outputs, the copies' controls, the rehearsal's files and summary, and the pilot's plan, self-test and tools; the list pinned20.sha256 holds 59 files and is checked by the driver before every block. The pinned registration still begins with the status line &quot;Not registered&quot;, written before the pin inside the pinned file, as in the registrations of Phases 16 to 18; entry 633 records the registration.</p>
+<h3 id="sec-24-8">24.8 The run</h3>
+<p>The driver started at 09:51:57Z on 2 December, 33 s after the merge of entry 633, with W = 64, a ceiling of 96 of our processes and the cap of 8,000 CPU-h (driver20.log). At this first start it wrote the set files, whose counts are those of Table 24.1, and found the regression of the report against Phase 17's report equal (09:52:04Z). E20_TC's first pass started at 09:52:05Z with W = 9 and ended at 18:39:14Z with return code 0: all 9 sets were SOLVED with valid support-138 schemes on R's pattern (results/tc20_20261202T183914Z.json, SHA-256 a3d3c4cc5f3bf608...), in 22.97 CPU-h (planning21.md). The pilot ran beside E20_TC and ended at 17:48 UTC on 2 December (PREREG_phase21.md, Section <a class="xref" href="s10.html#sec-10">10</a>). E20_CAL started at 18:39:19Z on 2 December with W = 64. From 3 December Phase 21 ran beside Phase 20 under the bound of 32 of our processes outside Phase 20's trees (Section <a class="xref" href="s25.html#sec-25-4">25.4</a>); a planned amendment that would have raised the process limits of both phases was drafted, reviewed and withdrawn before it was installed, and Phase 20 ran on under its pinned limits throughout (Section <a class="xref" href="s25.html#sec-25-9">25.9</a>). At 05:18 UTC on 6 December, an interim record, E20_S37 had ended with 5,255 rows (4,956 UNSAT and 299 ALL_REFUTED, none undecided; 1,456.1 CPU-h), and E20_S38 was running (entry 637).</p>
+<p>E20_CAL ran in one pass from 18:39:19Z on 2 December to 21:36:10Z on 3 December, and G20 was evaluated at its end. The decision gate before E20_S37 logged 0 undecided sets of H37. The gate of E20_S37 projected 2,107.8 CPU-h (1,444 s per set, with about 39.5 sets expected undecided), with 445.32 CPU-h used, the reserve of 768 CPU-h and W = 64, and it fitted the cap of 8,000 CPU-h; E20_S37 ran from 21:36:20Z on 3 December to 05:41:30Z on 5 December. The decision gate before E20_S38 logged 1 undecided set among E20_S37, H37 and H38 together, the set of H38 that finished without a decision, against the limit of 25, so the driver did not halt for a decision. The gate of E20_S38 projected 2,526.5 CPU-h (1,972.1 s per set, with about 27.2 sets expected undecided), with 1,901.44 CPU-h used, and it fitted; E20_S38 ran from 05:41:40Z on 5 December to 12:16:19Z on 8 December. Every block ran in one pass, which ended with return code 0 and no INTERRUPTED or ERROR row, so no resume pass was needed; no block stopped at the cap, and the ledger holds no amendment of Phase 20's cap. The driver logged no alert: the free memory, logged hourly, stayed between 1,650 and 1,769 GiB against the alert level of 200 GiB, and our compute processes numbered at most 89 at the hourly checks. After E20_S38 the driver wrote a report at 12:16:28 UTC and the final report, results/strata20_20261208T121628Z.json (SHA-256 35983c79439aa860...), at 12:16:37 UTC, and its end line in the same second (driver20.log; entry 640). The operator's connection to the node had lapsed at about 04:30 UTC that day and was restored at about 16:10 UTC (entry 641), so Phase 20 ended while the node could not be watched.</p>
+<h3 id="sec-24-9">24.9 Results</h3>
+<p>The pilot passed by its registered criterion (entry 634). All 7 of V1's sets were UNSAT with verified proofs, all 10 controls were UNSAT with verified proofs, and the 3 satisfiable controls were SAT. For every set the clauses of the DIMACS file equalled those that <code>second_solver</code> passes to its solver. The pilot used 29.09 CPU-h of its 600. Table 24.4 gives V1's sets.</p>
+<table>
+<thead>
+<tr>
+<th>freed set</th>
+<th><span class="math-i">\(s\)</span></th>
+<th>CPU-s in all</th>
+<th>cegar rerun, CPU-s</th>
+<th>solve, CPU-s</th>
+<th>check, CPU-s</th>
+<th>proof bytes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>{3, 5, 8, 9, 14, 16}</td>
+<td>39</td>
+<td>9,701</td>
+<td>4,810</td>
+<td>4,699</td>
+<td>181</td>
+<td>11,256,268,215</td>
+</tr>
+<tr>
+<td>{3, 9, 14, 16, 18, 20}</td>
+<td>39</td>
+<td>9,092</td>
+<td>4,387</td>
+<td>4,520</td>
+<td>175</td>
+<td>10,956,669,872</td>
+</tr>
+<tr>
+<td>{6, 8, 16, 18, 20, 22}</td>
+<td>39</td>
+<td>7,043</td>
+<td>3,546</td>
+<td>3,349</td>
+<td>140</td>
+<td>8,483,356,921</td>
+</tr>
+<tr>
+<td>{8, 9, 14, 16, 20, 22}</td>
+<td>39</td>
+<td>11,896</td>
+<td>5,308</td>
+<td>6,338</td>
+<td>236</td>
+<td>14,814,892,641</td>
+</tr>
+<tr>
+<td>{3, 8, 16, 17, 18, 22}</td>
+<td>40</td>
+<td>11,264</td>
+<td>5,330</td>
+<td>5,704</td>
+<td>217</td>
+<td>13,530,397,171</td>
+</tr>
+<tr>
+<td>{3, 8, 9, 18, 19, 20}</td>
+<td>40</td>
+<td>11,840</td>
+<td>5,383</td>
+<td>6,203</td>
+<td>240</td>
+<td>14,887,824,753</td>
+</tr>
+<tr>
+<td>{3, 8, 16, 18, 19, 22}</td>
+<td>40</td>
+<td>12,126</td>
+<td>5,397</td>
+<td>6,473</td>
+<td>241</td>
+<td>14,673,095,887</td>
+</tr>
+</tbody>
+</table>
+<p>Table 24.4 shows that each of the seven sets, on which the glucose4 re-solve of Phase 17 had run out its limit of 43,200 s, was closed with a checked proof in about 2 to 3.4 CPU-h, and that solving the formula took about as long as rerunning the cegar step, while the check took a few percent of the solve. The 10 controls took 1,427 to 5,747 CPU-s each. The formulas were small: about 5,600 variables and 35,000 clauses, with 1 to 16 cores and no residual pattern in any of the 17 sets (planning21.md). V1's sets are controls with credited Q3 rows, so no statement of a stratum changes by the pilot.</p>
+<p>E20_TC passed (Section <a class="xref" href="s24.html#sec-24-8">24.8</a>). E20_CAL ended with 73 UNSAT, 45 ALL_REFUTED and 7 undecided rows of its 125, the 7 at the second solver's time limit, in 342.481 CPU-h. G20 decided 98 of its 104 sets, 17 of 17 at <span class="math-i">\(s\)</span> = 37, 15 of 17 at 38, 16 of 17 at 39, 16 of 18 at 40, 17 of 18 at 41 and 17 of 17 at 42, and of its ALL_REFUTED controls 7 of 7, 5 of 7, 6 of 7, 5 of 7, 6 of 7 and 6 of 6. Every decided set agreed with its credited Q3 row, the other 6 reached the second solver's time limit, and G20 passed at every stratum (entry 639). All 10 sets of H37 were decided, 4 UNSAT and 6 ALL_REFUTED, in 0.27 to 2.1 CPU-h each. Of the 11 sets of H38, 6 were UNSAT and 4 ALL_REFUTED, in 0.1 to 9.75 CPU-h each, and {3, 8, 9, 11, 16, 22} reached the second solver's time limit after 13.66 CPU-h; it is one of the 19 undecided sets of the stratum 38 below (Table 24.5). The 12 known-hard sets with a deciding row of C2_Q3, which is not credited, gave the same status in Phase 20, 10 UNSAT and 2 ALL_REFUTED (entry 639). The class rule V20 found 34 agreeing evidence rows of the second-solver class, 30 of G20 and 4 of V1, so that class is checked; the cegar class had 2 rows, both of V1 and none of G20, and stays unchecked, as the registration had expected. By the time rule, Phase 17's 120 closures are 115 of the second-solver class only, 1 of both classes and 4 of neither, the counts recorded before the pin (entry 639).</p>
+<table>
+<thead>
+<tr>
+<th>role</th>
+<th>freed set</th>
+<th><span class="math-i">\(s\)</span></th>
+<th>status</th>
+<th>CPU-h</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>H37</td>
+<td>{0, 2, 9, 17, 18, 21}</td>
+<td>37</td>
+<td>ALL_REFUTED</td>
+<td>1.73</td>
+</tr>
+<tr>
+<td>H37</td>
+<td>{1, 3, 4, 17, 18, 22}</td>
+<td>37</td>
+<td>UNSAT</td>
+<td>0.3</td>
+</tr>
+<tr>
+<td>H37</td>
+<td>{1, 3, 7, 8, 9, 16}</td>
+<td>37</td>
+<td>ALL_REFUTED</td>
+<td>0.47</td>
+</tr>
+<tr>
+<td>H37</td>
+<td>{1, 3, 8, 11, 16, 22}</td>
+<td>37</td>
+<td>ALL_REFUTED</td>
+<td>2.1</td>
+</tr>
+<tr>
+<td>H37</td>
+<td>{1, 5, 10, 11, 17, 18}</td>
+<td>37</td>
+<td>UNSAT</td>
+<td>0.29</td>
+</tr>
+<tr>
+<td>H37</td>
+<td>{1, 8, 14, 16, 17, 18}</td>
+<td>37</td>
+<td>UNSAT</td>
+<td>0.27</td>
+</tr>
+<tr>
+<td>H37</td>
+<td>{3, 6, 9, 16, 17, 20}</td>
+<td>37</td>
+<td>UNSAT</td>
+<td>0.54</td>
+</tr>
+<tr>
+<td>H37</td>
+<td>{3, 7, 8, 9, 11, 16}</td>
+<td>37</td>
+<td>ALL_REFUTED</td>
+<td>0.94</td>
+</tr>
+<tr>
+<td>H37</td>
+<td>{3, 8, 14, 15, 16, 22}</td>
+<td>37</td>
+<td>ALL_REFUTED</td>
+<td>1.28</td>
+</tr>
+<tr>
+<td>H37</td>
+<td>{3, 8, 9, 15, 16, 22}</td>
+<td>37</td>
+<td>ALL_REFUTED</td>
+<td>1.53</td>
+</tr>
+<tr>
+<td>H38</td>
+<td>{0, 1, 6, 8, 21, 22}</td>
+<td>38</td>
+<td>UNSAT</td>
+<td>0.31</td>
+</tr>
+<tr>
+<td>H38</td>
+<td>{0, 3, 12, 14, 15, 20}</td>
+<td>38</td>
+<td>UNSAT</td>
+<td>0.1</td>
+</tr>
+<tr>
+<td>H38</td>
+<td>{0, 3, 6, 14, 17, 22}</td>
+<td>38</td>
+<td>UNSAT</td>
+<td>0.42</td>
+</tr>
+<tr>
+<td>H38</td>
+<td>{0, 7, 9, 14, 16, 21}</td>
+<td>38</td>
+<td>UNSAT</td>
+<td>0.11</td>
+</tr>
+<tr>
+<td>H38</td>
+<td>{1, 3, 8, 14, 16, 22}</td>
+<td>38</td>
+<td>ALL_REFUTED</td>
+<td>3.19</td>
+</tr>
+<tr>
+<td>H38</td>
+<td>{3, 10, 12, 14, 15, 22}</td>
+<td>38</td>
+<td>ALL_REFUTED</td>
+<td>1.3</td>
+</tr>
+<tr>
+<td>H38</td>
+<td>{3, 5, 8, 9, 13, 20}</td>
+<td>38</td>
+<td>ALL_REFUTED</td>
+<td>9.75</td>
+</tr>
+<tr>
+<td>H38</td>
+<td>{3, 6, 14, 16, 18, 20}</td>
+<td>38</td>
+<td>UNSAT</td>
+<td>0.75</td>
+</tr>
+<tr>
+<td>H38</td>
+<td>{3, 6, 8, 14, 16, 22}</td>
+<td>38</td>
+<td>ALL_REFUTED</td>
+<td>8.96</td>
+</tr>
+<tr>
+<td>H38</td>
+<td>{3, 8, 9, 11, 16, 22}</td>
+<td>38</td>
+<td>UNDECIDED</td>
+<td>13.66</td>
+</tr>
+<tr>
+<td>H38</td>
+<td>{3, 9, 10, 13, 18, 22}</td>
+<td>38</td>
+<td>UNSAT</td>
+<td>0.51</td>
+</tr>
+</tbody>
+</table>
+<p>Table 24.5 shows that the known-hard sets of the strata 37 and 38, which earlier runs had left open, took at most 9.75 CPU-h each at the raised limits, except the one set of H38 that reached the second solver's limit.</p>
+<p>E20_S37 ended with all 5,255 sets decided, 4,956 UNSAT and 299 ALL_REFUTED, in 1,456.124 CPU-h, against 2,287 projected at the pin and 2,107.8 at its gate; none of Phase 20's closures in the stratum 37 is of the cegar class. E20_S38 ended with 4,185 UNSAT, 409 ALL_REFUTED and 18 undecided rows of its 4,612, the 18 at the second solver's time limit, in 2,601.771 CPU-h, against 2,810 projected at the pin and 2,526.5 at its gate; it was not cut by the cap, and no decision gate stopped it. Of Phase 20's closures in the stratum 38, 7 are of the cegar class. No hit was found: no block produced a SOLVED row of support at most 137 (entries 639 and 640).</p>
+<p>The stratum 37 is complete over every field. Its 7,962 representatives rest on 2,310 rows of Q3, 350 of Phase 16, 37 of Phase 17 and 5,265 of Phase 20, with 7,450 UNSAT and 512 ALL_REFUTED, and its statement carries the flag of 1 closure of the cegar class, a Phase 17 closure of one of block T's time-outs, which V20 could not check. The stratum 38 is not complete. Of its 6,475 representatives, 1,852 rest on rows of Q3 and 4,604 on rows of Phase 20, with 5,887 UNSAT and 569 ALL_REFUTED, and 19 have no deciding row: 18 of E20_S38 and 1 of H38, all at the second solver's time limit. As the registration requires, we list them: {3, 5, 8, 13, 16, 20}, {3, 6, 14, 16, 20, 22}, {3, 8, 9, 11, 14, 20}, {3, 8, 9, 11, 14, 22}, {3, 8, 9, 11, 16, 20}, {3, 8, 9, 11, 16, 22}, {3, 8, 9, 13, 18, 20}, {3, 8, 11, 14, 16, 20}, {3, 8, 11, 16, 19, 22}, {3, 8, 13, 16, 18, 20}, {3, 8, 13, 16, 20, 22}, {3, 8, 13, 18, 19, 20}, {3, 9, 11, 16, 18, 20}, {3, 11, 14, 16, 18, 22}, {6, 8, 9, 18, 19, 20}, {6, 8, 14, 16, 20, 22}, {6, 10, 14, 16, 18, 22}, {6, 10, 14, 17, 18, 22} and {8, 13, 16, 18, 20, 22}. Phase 21 then decided all 19 in its block E21_P20, each ALL_REFUTED with a proof that lrat-check verified, so that with the rows of both phases every representative of the stratum 38 is decided (Section <a class="xref" href="s25.html#sec-25-10">25.10</a>). The phase used 4,503.21 CPU-h of its cap of 8,000 CPU-h, against about 6,530 projected at the pin: 22.968 for E20_TC, 342.481 for E20_CAL, 1,456.124 for E20_S37, 2,601.771 for E20_S38, 50.78 for the rehearsal and 29.09 for the pilot. The programme rule was not met, for two reasons: the stratum 38 was not complete within Phase 20, and the strata 37 and 38 use 8 closures of the cegar class, 1 of Phase 17 at <span class="math-i">\(s\)</span> = 37 and 7 of Phase 20 at <span class="math-i">\(s\)</span> = 38, which V20 could not check. Once Phase 21 had decided the stratum 38, the second reason still held, and with 6 of E21_P20's 19 rows also of the cegar class it now concerns 14 rows, 8 of them closures (entries 643 and 644). The checks of earlier closures in Phase 21 (Section <a class="xref" href="s25.html#sec-25-7">25.7</a>) gave checked proofs of the formulas rebuilt from the 8 closures with their core clauses and without a rerun of the cegar step, and the 6 rows have checked proofs of their own, but such proofs do not check the cegar step that produced the cores, so the class remains unchecked and the rule stays not met (Section <a class="xref" href="s25.html#sec-25-11">25.11</a>). Its other conditions held: TC passed, G20 passed at <span class="math-i">\(s\)</span> = 37 and 38, and there was no disagreement, no hit and no veto (entry 640).</p>
+<h3 id="sec-24-10">24.10 What Phase 20 establishes, and what it does not</h3>
+<p>The pilot establishes that, for the seven sets of V1 on which the glucose4 re-solve had timed out, the core-closed formula is unsatisfiable, by proofs that an independent checker accepted. It does not establish the encoding of the pattern formula, the R17 certificates or the construction of the cores; these remain trusted code covered by controls, as in Phases 14 to 17. Since V1's sets are controls with credited Q3 rows, the pilot changes no statement; its value is that a closure of the second-solver class can be replaced by a checked proof, at a cost of a few CPU-hours per set on these formulas.</p>
+<p>The stratum 37 gives the statement recorded in entry 640, which reads: &quot;no scheme of rank at most 23 (freed products may vanish) and support at most 137 over every field keeps exactly the supports of the 17 products of R outside any freed sextuple whose supports in R sum to 37 (uncertified UNSAT answers of one solver with the second-solver checks of PREREG_phase16.md Section <a class="xref" href="s03.html#sec-3">3</a>; 2310 of the representatives rest on Phase 13 Q3's rows and instrument, 350 on Phase 16's rows, 37 on Phase 17's rows and 5265 on Phase 20's rows, the rows of Phases 17 and 20 obtained with the limits of PREREG_phase17.md Section <a class="xref" href="s02.html#sec-2">2</a> (XCORE_TIMEOUT 43200, CEGAR_TIME_LIMIT 42000, CERT_END 43000, CEGAR_TIMEOUT 43200 s; code SHA-256 d173a4bfecc0c979...); closed: 1 sets closed in Phase 17 of the cegar class by recorded times, without an agreement check of that class in V20; list digest of Phase 20's closures 30246dd2da150d31...)&quot;. Within Phase 20 the stratum 38 gives no statement, because 19 of its representatives have no deciding row; with the rows of Phase 21's E21_P20 added, its statement is given in Section <a class="xref" href="s25.html#sec-25-11">25.11</a>. With block T and the strata 27 to 36 (Sections <a class="xref" href="s20.html#sec-20-8">20.8</a> and <a class="xref" href="s21.html#sec-21-7">21.7</a>), Phase 20 brings the six-product statement around R's pattern to every freed sextuple of removed support at most 37, and Phase 21's E21_P20 to at most 38, the strata 37 and 38 with the flag of their 14 rows of the cegar class, 8 of them closures (Section <a class="xref" href="s25.html#sec-25-11">25.11</a>). Any statement issued rests on the same trusted code as those of Phases 16 and 17 (Sections <a class="xref" href="s20.html#sec-20-8">20.8</a> and <a class="xref" href="s21.html#sec-21-7">21.7</a>): uncertified UNSAT answers of one solver, a second solver on the sets closed with cores, the R17 certificates behind the cores, and the identification of the core cells by construction. The control G20 shares the encoding and the first solver with Q3, so its agreement does not detect a false UNSAT answer common to both.</p>
+<p>Phase 20 did not run the strata 39 to 42, except as controls. It did not certify any of its own closures; Phase 21 registered the certificate route for its undecided sets of the second-solver class and for its closures (Section <a class="xref" href="s25.html#sec-25-7">25.7</a>).</p>
+<h3 id="sec-24-11">24.11 Failures, errors and limits</h3>
+<p>The first runs of the two copies' controls shared a control folder and failed in the rehearsal copy; they were rerun alone before the pin (Section <a class="xref" href="s24.html#sec-24-7">24.7</a>). The test of the class rule on real rows had a wrong expectation, found before the pin; the rule was not changed, and the measured counts became regression values (Section <a class="xref" href="s24.html#sec-24-6">24.6</a>). The first code-review round found one blocker, W1, on hits beside disagreements and faults that the statements ignored; it was fixed before the pin by halts and a veto in the report (Section <a class="xref" href="s24.html#sec-24-6">24.6</a>). Our first message of review round 5 reported the checks on real rows as passed before the corrected test had been rerun, and was corrected to all three reviewers. E20_TC used 22.97 CPU-h against a projection of about 10 CPU-h, as the rehearsal had suggested. During the run the final report records no error, veto, invalid SOLVED row, second-solver disagreement or conflict; the driver logged no alert, every block ran in one pass that ended with return code 0 and no INTERRUPTED or ERROR row, and no block stopped at the cap (driver20.log); and the ledger holds no amendment or correction of Phase 20 (entries 639 and 640). The 19 undecided sets of the stratum 38 are a limit of the instrument: the second solver's limit of 43,200 s, raised in Phase 17, did not suffice for them, and Phase 21's checked proofs closed them (Section <a class="xref" href="s25.html#sec-25-10">25.10</a>).</p>
+<p>The stratum 37 is decided only for schemes that keep exactly the supports of 17 of R's products, and its statement is conditional on trusted code in the ways stated above; the second-solver class that V20 checked rests on 34 rows, and the cegar class was not checked.</p>
+<h3 id="sec-24-12">24.12 How Phase 20 led to Phase 21</h3>
+<p>The pilot passed. By the registered rule, Phase 21 therefore registered the certificate route for the strata 39 to 42 and for the sets that Phase 20 leaves undecided at the second-solver limit. The pilot had shown the route on sets of <span class="math-i">\(s\)</span> at most 40 and for one undecided reason only, the second-solver time-out; Phase 21 had to apply it to 5,076 open sets, 85 of them known hard, beside a Phase 20 that still held 64 of our 96 processes. Phase 20 then left 19 sets of the stratum 38 undecided at the second solver's time limit. They became Phase 21's block E21_P20, whose set file was recorded in entry 642 and which started at 17:05:35 UTC on 8 December (Section <a class="xref" href="s25.html#sec-25-7">25.7</a>); Phase 21 decided all 19, each ALL_REFUTED with a checked proof (Section <a class="xref" href="s25.html#sec-25-10">25.10</a>).</p>
+<nav class="pn" aria-label="Previous and next section"><a rel="prev" href="s23.html">Previous: 23. Phase 19: excursions through rank 24 modulo p</a><a rel="next" href="s25.html">Next: 25. Phase 21: checked proofs for the closures of strata 39 to 42</a></nav>
+</main>
+</div>
+<footer class="foot">
+<div class="foot-inner">
+<p>Built from commit <a href="https://github.com/sarang-kernel/mm3x3-sparse-schemes/tree/678567e161aca89afc6cfd34ccd9b21a44031e35"><code>678567e161ac</code></a> of <a href="https://github.com/sarang-kernel/mm3x3-sparse-schemes">sarang-kernel/mm3x3-sparse-schemes</a>, committed 16 December 2026, 04:39 UTC. Code is under the MIT licence; data, text and records are under CC BY 4.0. <a href="../cite.html">How to cite</a>.</p>
+</div>
+</footer>
+</body>
+</html>

@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Searching for sparser rank-23 schemes for 3x3 matrix multiplication | Sparse rank-23 schemes</title>
+<meta name="description" content="Record of a computational search for sparse rank-23 schemes for 3x3 matrix multiplication: results, certificates, data and failures.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&family=Schibsted+Grotesk:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="../../assets/site.css">
+<script defer src="../../assets/site.js"></script>
+</head>
+<body data-root="../../">
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+<div class="top-inner">
+<a class="brand" href="../../index.html">Sparse rank-23 schemes<span class="brand-sub"> for 3×3 matrix multiplication</span></a>
+<nav class="nav" aria-label="Site"><a href="../../index.html">Overview</a><a href="../../results.html">Results</a><a href="../../paper.html">Paper</a><a href="../../report/index.html">Report</a><a href="../../phases.html">Phases</a><a href="../../schemes.html">Schemes</a><a href="../../ledger.html">Ledger</a><a href="../../docs/index.html" aria-current="page">Documents</a><a href="../../files/index.html">Files</a><a href="../../figures.html">Figures</a><a href="../../references.html">References</a><a href="../../downloads.html">Downloads</a><a href="../../search.html">Search</a></nav>
+</div>
+</header>
+<div class="frame no-side">
+
+<main id="main" class="main">
+<p class="crumbs"><a href="../index.html">Documents</a> / <a href="../../files/artifacts/index.html">artifacts</a> / RELEASE_README.md</p><p class="meta">5.2 KB. <a href="https://github.com/sarang-kernel/mm3x3-sparse-schemes/blob/678567e161aca89afc6cfd34ccd9b21a44031e35/artifacts/RELEASE_README.md">View on GitHub</a>, <a href="https://raw.githubusercontent.com/sarang-kernel/mm3x3-sparse-schemes/678567e161aca89afc6cfd34ccd9b21a44031e35/artifacts/RELEASE_README.md">raw Markdown</a>.</p><article class="doc"><h1 id="searching-for-sparser-rank-23-schemes-for-3x3-matrix-multiplication">Searching for sparser rank-23 schemes for 3x3 matrix multiplication</h1>
+<p>This archive is the complete record of a computational study carried out between 4 and 28 October 2026 on one 8-core desktop computer. The study asked whether a bilinear scheme for 3x3 matrix multiplication with rank 23 and support 137 or less exists, or a scheme of rank 22. It found neither. It produced certificates that rule out such schemes in large neighbourhoods of the known ones, structural results about the best scheme in hand (rank 23, support 138), two algorithmic speed-ups for exact rebuild searches, and a documented record of every experiment and every failure. Version 1.2, 3 November 2026; it corrects version 1.0 of 30 October 2026 and version 1.1 of 2 November 2026 as listed in ERRATA.md.</p>
+<h2 id="how-to-read-the-archive">How to read the archive</h2>
+<p>The paper in paper/PAPER.md is the authoritative account. It is written as a research paper in plain language and describes every experiment with the reason it was tried, the way its instrument was checked, its parameters, its result and what the result does and does not show. Section 13 of the paper is devoted to failures, errors and corrections. The appendices in paper/appendices are generated from the record files and list every experiment series, every experiment record, every failure, every experiment that should not be repeated, every open item, every scheme file and every program. The file paper/PAPER_with_appendices.md joins the paper and its appendices in one file. A short account for a general reader is in blog/BLOG.md.</p>
+<p>The directory records holds the same information in machine-readable form: tab-separated tables of experiments, failures, exhausted experiments, open items and the run ledger, the table of scheme files with re-computed rank and support, and the union of all records as JSON lines with their provenance. The file records/README.md explains the fields.</p>
+<p>The directory data/schemes holds every scheme file, including the three support-138 files in the format of the public benchmark (best138_solution.json, s138_variantA_solution.json and s138_variantB_solution.json), which hold two schemes up to symmetry since B is a copy of A, and the support-139 file smirnov139_solution.json, which the inherited handover labelled as Smirnov's scheme but which holds the Lane A scheme; Smirnov's scheme is smirnov.txt (ERRATA.md). The program code/verify.py checks any scheme file against all 729 Brent identities with exact rational arithmetic and needs nothing beyond a standard Python installation.</p>
+<p>The directories code, hpc and the code subdirectories of phase2 to phase8 hold every program used in the study. Each program begins with a documentation header that states its purpose, method, inputs, outputs, usage, dependencies, the experiment it produced and its known limitations. The file code/CODE_INDEX.md lists all programs. The file REPRODUCE.md explains how to set up the software and re-run any experiment.</p>
+<p>The directories results, prereg, reports and the phase directories hold the working notes, pre-registration documents and run logs written during the study. They are kept exactly as they were written, as evidence, and the paper cites them by path. Where a working note and the paper disagree, the paper is the corrected account; the disagreements that were found are listed in Section 13 of the paper. The directories inputs and external hold the material inherited from earlier search lanes, including their own reports.</p>
+<h2 id="main-results-in-one-paragraph">Main results in one paragraph</h2>
+<p>No rank-23 scheme that is correct modulo 3 with support at most 137 agrees with the 138 in 18 or more of its 23 products (all 33,649 five-product subsets checked), and the same holds modulo 5 for 19 or more products (all 8,855 four-product subsets). No scheme of support at most 138 modulo 3 agrees with Smirnov's 139 in 18 or more products. Over the field with three elements, no change of basis makes the 138 sparser; its flip component contains exactly one scheme of support 138 over the fields with 3, 5, 7, 11 and 13 elements and over the dyadic rationals, up to the support caps that were affordable; and exactly three schemes share its zero pattern with coefficients that are signed powers of two, for every bound on the exponents; two of them are the same scheme under a symmetry of the problem, so the pattern carries two schemes up to symmetry, and these are inequivalent under the full symmetry group. A pre-filter based on Kruskal's uniqueness theorem and a span restriction of the SAT encoding reduced the five-product sweep from an estimated 208 hours to 5.7 hours. Nothing has been submitted to the public benchmark or published elsewhere at the time of writing.</p>
+<h2 id="contents-of-the-top-level">Contents of the top level</h2>
+<p>README.md is this file. ERRATA.md lists the corrections of versions 1.1 and 1.2 and where each was made. The directory verification holds the re-verification of 1 to 3 November 2026: the Lean 4 project with its results and the scripts and results of the further checks (verification/README.md). REPRODUCE.md explains the software set-up and the re-running of experiments. MANIFEST.tsv lists every file with its size and the first sixteen hexadecimal digits of its SHA-256 digest. The directories are paper, blog, records, code, data, figures, hpc, prereg, results, reports, logs, inputs, external and phase2 to phase8.</p>
+</article>
+</main>
+</div>
+<footer class="foot">
+<div class="foot-inner">
+<p>Built from commit <a href="https://github.com/sarang-kernel/mm3x3-sparse-schemes/tree/678567e161aca89afc6cfd34ccd9b21a44031e35"><code>678567e161ac</code></a> of <a href="https://github.com/sarang-kernel/mm3x3-sparse-schemes">sarang-kernel/mm3x3-sparse-schemes</a>, committed 16 December 2026, 04:39 UTC. Code is under the MIT licence; data, text and records are under CC BY 4.0. <a href="../../cite.html">How to cite</a>.</p>
+</div>
+</footer>
+</body>
+</html>

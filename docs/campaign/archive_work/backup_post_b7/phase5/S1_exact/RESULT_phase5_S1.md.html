@@ -1,0 +1,347 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RESULT phase 5 - slice S1 (exact search &amp; logic: SAT / SMT / CP / PB / algebraic) | Sparse rank-23 schemes</title>
+<meta name="description" content="Record of a computational search for sparse rank-23 schemes for 3x3 matrix multiplication: results, certificates, data and failures.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&family=Schibsted+Grotesk:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="../../../../../../assets/site.css">
+<script defer src="../../../../../../assets/site.js"></script>
+</head>
+<body data-root="../../../../../../">
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+<div class="top-inner">
+<a class="brand" href="../../../../../../index.html">Sparse rank-23 schemes<span class="brand-sub"> for 3×3 matrix multiplication</span></a>
+<nav class="nav" aria-label="Site"><a href="../../../../../../index.html">Overview</a><a href="../../../../../../results.html">Results</a><a href="../../../../../../paper.html">Paper</a><a href="../../../../../../report/index.html">Report</a><a href="../../../../../../phases.html">Phases</a><a href="../../../../../../schemes.html">Schemes</a><a href="../../../../../../ledger.html">Ledger</a><a href="../../../../../../docs/index.html" aria-current="page">Documents</a><a href="../../../../../../files/index.html">Files</a><a href="../../../../../../figures.html">Figures</a><a href="../../../../../../references.html">References</a><a href="../../../../../../downloads.html">Downloads</a><a href="../../../../../../search.html">Search</a></nav>
+</div>
+</header>
+<div class="frame no-side">
+
+<main id="main" class="main">
+<p class="crumbs"><a href="../../../../../index.html">Documents</a> / <a href="../../../../../../files/campaign/index.html">campaign</a> / <a href="../../../../../../files/campaign/archive_work/index.html">archive_work</a> / <a href="../../../../../../files/campaign/archive_work/backup_post_b7/index.html">backup_post_b7</a> / <a href="../../../../../../files/campaign/archive_work/backup_post_b7/phase5/index.html">phase5</a> / <a href="../../../../../../files/campaign/archive_work/backup_post_b7/phase5/S1_exact/index.html">S1_exact</a> / RESULT_phase5_S1.md</p><p class="meta">15.0 KB. <a href="https://github.com/sarang-kernel/mm3x3-sparse-schemes/blob/678567e161aca89afc6cfd34ccd9b21a44031e35/campaign/archive_work/backup_post_b7/phase5/S1_exact/RESULT_phase5_S1.md">View on GitHub</a>, <a href="https://raw.githubusercontent.com/sarang-kernel/mm3x3-sparse-schemes/678567e161aca89afc6cfd34ccd9b21a44031e35/campaign/archive_work/backup_post_b7/phase5/S1_exact/RESULT_phase5_S1.md">raw Markdown</a>.</p><article class="doc"><h1 id="result-phase-5---slice-s1-exact-search--logic-sat--smt--cp--pb--algebraic">RESULT phase 5 - slice S1 (exact search &amp; logic: SAT / SMT / CP / PB / algebraic)</h1>
+<p>Generated 2026-10-20 17:44.  Scoring protocol: PREREG_phase5.md (point only for an independently verified exact rational scheme with rank 23 and support &lt;= 138, or rank &lt;= 22, reached from an allowed start).</p>
+<p><strong>Total points: 0.  Methods: 22/22 covered.  Solver wall-time logged: 4.9 h (&lt;= 2 processes at a time, i.e. &lt;= 9.8 core-h upper bound; the desktop was shared with four other slices at ~100% CPU, so wall times are inflated).</strong></p>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>method</th>
+<th>decision</th>
+<th>gate</th>
+<th>budget</th>
+<th>best result</th>
+<th>pts</th>
+<th>s</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>SMT Z3 integer theory over Z[1/2]</td>
+<td>RUN</td>
+<td>planted 138 minus m=2 recovered in 15 s, minus m=3 in 61 s (support 138, verified)</td>
+<td>20 min wall, m=3, 300 s/neighbourhood</td>
+<td>139 (12 neighbourhoods from Smirnov 139: 10 exactly UNSAT, 2 timeouts; no SAT)</td>
+<td>0</td>
+<td>1203</td>
+</tr>
+<tr>
+<td>2</td>
+<td>CP-SAT with integer domains {-8..8} and table constraints</td>
+<td>RUN</td>
+<td>FAILED: planted Laderman (integer coefficients) minus m=3 -&gt; UNKNOWN at 356 s; minus m=2 -&gt; UNKNOWN at 345 s (1 worker)</td>
+<td>gate only (2 x 5 min); scored run skipped because a method that cannot re-complete a planted m=2 neighbourhood in 5 min cannot produce a hit in 20 min</td>
+<td>no result (gate failure)</td>
+<td>0</td>
+<td>700</td>
+</tr>
+<tr>
+<td>3</td>
+<td>MaxSAT / weighted support minimisation (LSU)</td>
+<td>RUN</td>
+<td>planted 138 minus m=3 (13 s) and m=4 (33 s) recovered at support 138 after exact Hensel lift, verified</td>
+<td>20 min wall, m=4</td>
+<td>139 (83 neighbourhoods from Smirnov 139; every optimum exceeds the budget; no SAT)</td>
+<td>0</td>
+<td>1209</td>
+</tr>
+<tr>
+<td>4</td>
+<td>Triangular decomposition / regular chains</td>
+<td>NOT-RUNNABLE</td>
+<td>-</td>
+<td>-</td>
+<td>-</td>
+<td>0</td>
+<td>0</td>
+</tr>
+<tr>
+<td>5</td>
+<td>Resultants and elimination on small residual systems</td>
+<td>NOT-RUNNABLE</td>
+<td>-</td>
+<td>-</td>
+<td>-</td>
+<td>0</td>
+<td>0</td>
+</tr>
+<tr>
+<td>6</td>
+<td>Nullstellensatz infeasibility certificates (degree-bounded LP)</td>
+<td>NOT-RUNNABLE</td>
+<td>-</td>
+<td>-</td>
+<td>-</td>
+<td>0</td>
+<td>0</td>
+</tr>
+<tr>
+<td>7</td>
+<td>Positivstellensatz / SOS infeasibility over R</td>
+<td>NOT-RUNNABLE</td>
+<td>-</td>
+<td>-</td>
+<td>-</td>
+<td>0</td>
+<td>0</td>
+</tr>
+<tr>
+<td>8</td>
+<td>BDD/ZDD enumeration of factor patterns</td>
+<td>RUN</td>
+<td>n/a (pattern-level count, no scheme can result)</td>
+<td>&lt;10 min</td>
+<td>count only: 3.09e13 shape multisets (23 shapes up to slot permutation) with support &lt;= 138 and 2.24e13 with support &lt;= 137 survive the two counting conditions (sum abc &gt;= 27, sum min(ab,bc,ca) &gt;= 27)</td>
+<td>0</td>
+<td>267</td>
+</tr>
+<tr>
+<td>9</td>
+<td>Substitution-method bounds over F_3</td>
+<td>NOT-RUNNABLE</td>
+<td>-</td>
+<td>-</td>
+<td>-</td>
+<td>0</td>
+<td>0</td>
+</tr>
+<tr>
+<td>55</td>
+<td>Dyadic CP-SAT finder</td>
+<td>run by lead</td>
+<td>-</td>
+<td>-</td>
+<td>-</td>
+<td>0</td>
+<td>0</td>
+</tr>
+<tr>
+<td>56</td>
+<td>PB solver with exact rational sums</td>
+<td>RUN</td>
+<td>planted 138 minus m=2 (17 s) and m=3 (88 s, 343 s wall) recovered at support 138 by adder-CNF/CaDiCaL; CP-SAT-as-PB variant of the same model: UNKNOWN after 120 s at m=2 (fails gate)</td>
+<td>2 x 20 min wall, m=3, solver cap 300 s/neighbourhood</td>
+<td>139 (no SAT; 17+16 neighbourhoods from Smirnov 139 and Lane A 139 all exactly UNSAT over Z[1/2] at budget 138)</td>
+<td>0</td>
+<td>2580</td>
+</tr>
+<tr>
+<td>57</td>
+<td>Lazy-clause-generation CP (Chuffed/Gecode)</td>
+<td>NOT-RUNNABLE</td>
+<td>-</td>
+<td>-</td>
+<td>-</td>
+<td>0</td>
+<td>0</td>
+</tr>
+<tr>
+<td>58</td>
+<td>Answer-set programming (clingo)</td>
+<td>RUN</td>
+<td>planted 138 minus m=2 recovered in 135 s (verified)</td>
+<td>20 min wall, m=2</td>
+<td>139 (8 neighbourhoods from Smirnov 139 exactly UNSAT over Z[1/2]; no SAT)</td>
+<td>0</td>
+<td>1400</td>
+</tr>
+<tr>
+<td>59</td>
+<td>Mixed-integer trilinear programming (SCIP spatial B&amp;B)</td>
+<td>RUN</td>
+<td>planted 138 minus m=2 recovered in 3.4 s (verified); minus m=3 UNKNOWN at 300 s</td>
+<td>20 min wall, m=2, 300 s/neighbourhood</td>
+<td>139 (4 neighbourhoods from Smirnov 139, all UNKNOWN at the 300 s cap - spatial B&amp;B cannot close UNSAT instances that CaDiCaL decides in seconds)</td>
+<td>0</td>
+<td>1400</td>
+</tr>
+<tr>
+<td>60</td>
+<td>QBF / 2QBF 'no completion exists'</td>
+<td>NOT-RUNNABLE</td>
+<td>-</td>
+<td>-</td>
+<td>-</td>
+<td>0</td>
+<td>0</td>
+</tr>
+<tr>
+<td>61</td>
+<td>Knowledge compilation (d-DNNF)</td>
+<td>NOT-RUNNABLE</td>
+<td>-</td>
+<td>-</td>
+<td>-</td>
+<td>0</td>
+<td>0</td>
+</tr>
+<tr>
+<td>62</td>
+<td>Core-guided MaxSAT (RC2), fixed core</td>
+<td>RUN</td>
+<td>planted 138 minus m=4 recovered in 55 s (support 138, lifted + verified)</td>
+<td>20 min wall, m=4</td>
+<td>139 (44 neighbourhoods from Smirnov 139, all optima above budget; no SAT)</td>
+<td>0</td>
+<td>1200</td>
+</tr>
+<tr>
+<td>63</td>
+<td>Incremental SAT with assumption-based neighbourhood sweeps</td>
+<td>RUN</td>
+<td>planted 138 minus m=4 recovered in 18 s (lifted + verified)</td>
+<td>20 min wall, m=4 (an m=5 attempt did not finish one neighbourhood in 20 min: without lex/scale symmetry breaking the pinned encoding is much harder)</td>
+<td>139 (32 neighbourhoods from Smirnov 139 exactly UNSAT mod 3 =&gt; UNSAT over Z[1/2]; no SAT)</td>
+<td>0</td>
+<td>2400</td>
+</tr>
+<tr>
+<td>64</td>
+<td>Streamliners from the shape law (&lt;=3 nonzeros per factor) as hard constraints, global</td>
+<td>RUN</td>
+<td>n/a (search from nothing; encoder is the same family that passes planted gates in methods 3/62/63)</td>
+<td>20 min wall (killed at 25 min)</td>
+<td>TIMEOUT - no model (23-product mod-3 encoding, 189,315 vars / 662,796 clauses, shape cap 3, support &lt;= 138, lex + scale symmetry breaking, CaDiCaL)</td>
+<td>0</td>
+<td>1500</td>
+</tr>
+<tr>
+<td>65</td>
+<td>Exact cover (DLX) with cancellation columns</td>
+<td>NOT-RUNNABLE</td>
+<td>-</td>
+<td>-</td>
+<td>structural check: the largest rank-1 {0,1}-tensor whose support lies inside supp(T) has 1 cell (computed exhaustively in m08_shapes.py)</td>
+<td>0</td>
+<td>0</td>
+</tr>
+<tr>
+<td>66</td>
+<td>Groebner bases of residual systems mod p then lift</td>
+<td>RUN</td>
+<td>planted 138: m=1 (pattern forced by residual support) and m=2 (pair pattern) re-completed at 138 via GF(3) Groebner + variety enumeration + Hensel lift, verified</td>
+<td>20 min wall (finished early: complete enumeration)</td>
+<td>139: from Smirnov 139 all 23 m=1 systems only recover the removed product (139); all 2596 m=2 systems (every pair x every single deleted nonzero, i.e. every support-138 sub-pattern of a pair) have Groebner basis [1] over GF(3) =&gt; no solution over Z[1/2] either</td>
+<td>0</td>
+<td>245</td>
+</tr>
+<tr>
+<td>67</td>
+<td>Monodromy solving of residual systems over C</td>
+<td>NOT-RUNNABLE</td>
+<td>-</td>
+<td>-</td>
+<td>-</td>
+<td>0</td>
+<td>0</td>
+</tr>
+</tbody>
+</table>
+<h2 id="extra-scored-runs-additional-allowed-starts--descent-mode-all-0-points">Extra scored runs (additional allowed starts / descent mode; all 0 points)</h2>
+<table>
+<thead>
+<tr>
+<th>method</th>
+<th>start / budget</th>
+<th>best result</th>
+<th>pts</th>
+<th>s</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1 SMT Z3 integer theory over Z[1/2] (extra run)</td>
+<td>20 min wall, m=3, Lane A 139 start</td>
+<td>139 (20 neighbourhoods: 18 exactly UNSAT, 2 timeouts)</td>
+<td>0</td>
+<td>1202</td>
+</tr>
+<tr>
+<td>3 MaxSAT LSU (extra run, descent mode)</td>
+<td>20 min wall, m=4, start Laderman 153, budget = current support - 1</td>
+<td>153 (70 neighbourhoods, 70 optima above budget, 0 unknown; no strict descent found)</td>
+<td>0</td>
+<td>1200</td>
+</tr>
+<tr>
+<td>3 MaxSAT LSU (extra run, descent mode)</td>
+<td>20 min wall, m=4, start BILR cyclic addtlthree 147, budget = current support - 1</td>
+<td>147 (76 neighbourhoods, 76 optima above budget, 0 unknown; no strict descent found)</td>
+<td>0</td>
+<td>1200</td>
+</tr>
+</tbody>
+</table>
+<h2 id="notes-per-method">Notes per method</h2>
+<ul>
+<li><strong>1</strong> coefficients x/8 with x in {0,+-2^k, k=0..6}, nonlinear Int sums == 512*rhs; solve times [24.85, 44.7, 46.53, 63.54, 71.21, 78.92, 85.09, 106.11, 106.43, 112.37, 160.36, 302.7]</li>
+<li><strong>2</strong> two-stage AddAllowedAssignments tables (u,v,uv) 289 tuples and (uv,w,p) 1105 tuples per product, 729 linear sums; replicates the lead's finding that CP-SAT over integer coefficient domains is far weaker than one-hot SAT here; note dyadic schemes (the 138) are not even expressible in this integer domain without rescaling</li>
+<li><strong>3</strong> hard = mod-3 one-hot Brent encoding, soft = zero literals, LSU linear search with CaDiCaL; hits lifted to Q by my own Hensel lift; median 15.3s</li>
+<li><strong>4</strong> needs Maple RegularChains (not installable; no free regular-chains implementation on this host); same scale limit as Groebner on 54+ unknowns</li>
+<li><strong>5</strong> for m=1 the pattern is forced by the residual support and the system is decided by the rank-1 test (run inside method 66); for m&gt;=2 sequential resultant elimination over 54 unknowns is doubly exponential and no implementation that handles it is available (sympy resultants blow up beyond ~6 variables); the only runnable version coincides with method 66's Groebner run</li>
+<li><strong>6</strong> the support bound is not polynomial, so a certificate needs one LP per zero pattern; at m=2 a degree-1 certificate alone is a 424k-monomial x 40k-unknown linear system per pattern (C(58,4) monomials) and there are thousands of patterns per neighbourhood; m=1 is trivial (rank-1 test). Not runnable in 20 min on 2 cores; certificate-only output cannot score</li>
+<li><strong>7</strong> cvxpy/SCS not installed and the smallest non-trivial instance (m=2 residual, 54 unknowns) needs a 1540x1540 moment matrix per Lasserre level 2 - beyond 20 min on 2 contended cores; m=1 residuals are decided trivially by the rank-1 projection test; certificate-only, cannot score</li>
+<li><strong>8</strong> layered DP equivalent to a ZDD over the shape alphabet; the pattern class is far too large to exhaust before SAT - the method cannot produce coefficients, hence 0 by construction</li>
+<li><strong>9</strong> lower-bound route only: it can never output a scheme, so it cannot score under the protocol; a faithful F_3 table computation is a formalisation-scale project (recursive enumeration of quotient subspaces), not a 20-minute run</li>
+<li><strong>55</strong> already_run_by_lead=yes (failed gate: 138 minus 4 not re-completed in 600 s)</li>
+<li><strong>56</strong> RoundingSat/Sat4j not installable (no Java/binary); PB-&gt;CNF adder translation, exact mod 2^W arithmetic, k in [-3,3]; median solve 78s, max 140s</li>
+<li><strong>57</strong> no MiniZinc/Chuffed/Gecode binaries on the host; the pip 'minizinc' package needs the MiniZinc installer (not pip); CP-SAT already covers the LCG family (methods 2/56)</li>
+<li><strong>58</strong> exact dyadic one-hot model (125k atoms, ~900k integrity constraints, #sum with weights up to 2^18) ground+solved by clingo 5; per-neighbourhood [102.47, 126.07, 126.36, 139.66, 140.59, 181.88, 184.2, 216.55] s - ~5x slower than the same model via CaDiCaL adders (method 56)</li>
+<li><strong>59</strong> x = 8*coef in [-64,64] integer, trilinear equality constraints, binaries for support; pyscipopt 5/SCIP; [('UNKNOWN', 299.71), ('UNKNOWN', 300.01), ('UNKNOWN', 300.43), ('UNKNOWN', 307.54)]</li>
+<li><strong>60</strong> no QBF solver installable as a wheel on Windows (DepQBF/CAQE are source builds); certificate-only output cannot score</li>
+<li><strong>61</strong> no d-DNNF compiler (c2d/d4/dsharp) installable without building from source; pattern-level compilation yields no coefficient values and cannot score</li>
+<li><strong>62</strong> RC2 (adapt/exhaust/minz) on soft zero-literals over the mod-3 encoding, core = the 19 kept products; median 24.9s max 74s</li>
+<li><strong>63</strong> one CaDiCaL instance, full 23-product mod-3 encoding with hard support&lt;=138, assumptions pin the 19 kept products; median 34.1s max 115s; learned clauses persist but per-neighbourhood time (34s) is ~34x the reference lex-broken encoder</li>
+<li><strong>64</strong> global rank-23 search from scratch is out of reach for CDCL at this budget, as expected; the streamliner alone does not make it tractable</li>
+<li><strong>65</strong> without cancellation every product covers one target cell, so exact cover needs 27 products; with cancellation the problem is a signed sum = T, which is integer programming (method 59), not exact cover - DLX has no faithful formulation</li>
+<li><strong>66</strong> sympy groebner (grevlex, modulus 3), mean 0.09 s / system; the algebraic decision agrees with mod-3 SAT; patterns beyond one-deletion sub-patterns are combinatorially too many for Groebner per pattern (this is why SAT wins)</li>
+<li><strong>67</strong> no numerical algebraic-geometry package installable (HomotopyContinuation.jl needs Julia, Bertini/PHCpack are source builds; no phcpy Windows wheel); solution counting over C cannot output an exact scheme</li>
+</ul>
+<h2 id="honest-reading">Honest reading</h2>
+<p><strong>Score: 0 points from 22 methods.</strong> No run produced a rank-23 scheme of support &lt;= 138 or any rank-22 scheme from an allowed start.  Every scored neighbourhood that a solver closed was closed as UNSAT; the remaining ones were timeouts.  Nothing here is a near-miss: the best support seen from any allowed start is the start's own 139.</p>
+<p><strong>What was actually new in this slice.</strong>  Three engines decide completions <em>exactly over Z[1/2]</em> with no prime shadow, and all three pass the planted-138 gate:</p>
+<ul>
+<li>method 56, a PB-to-CNF adder encoding of the scaled dyadic identities (<code>Σ_t ±2^(E_t+9) = 512·T</code>, decided modulo 2^W with W chosen so no wrap can fake equality), solved by CaDiCaL: m=2 in 17 s, m=3 in 1.5-6 min (wall, on a contended machine);</li>
+<li>method 1, Z3 nonlinear integer arithmetic with coefficients x/8, x ∈ {0, ±2^k}: m=2 in 15 s, m=3 in 61 s - the fastest exact-over-Q engine in the slice and about 3x faster than the adder CNF at m=3;</li>
+<li>method 58, the same one-hot dyadic model in clingo (#sum with weights up to 2^18): m=2 in 135 s.
+The CP-SAT variants (lead's 55 with AddMultiplicationEquality, my 2 with integer domains and table constraints, and the CP-SAT-as-PB backend of 56) and SCIP spatial B&amp;B (59; m=2 in 3 s on a planted SAT instance, but no UNSAT instance closed in 300 s) are all much weaker than CDCL on this problem.</li>
+</ul>
+<p><strong>Why zero was the expected outcome, and what the runs add.</strong>  Reduction mod 3 is a faithful relaxation of the dyadic problem (every nonzero dyadic is a unit mod 3, with the same support), so any neighbourhood that the campaign's mod-3 engines proved UNSAT is UNSAT over Z[1/2]; the exact engines can only remove <em>false positives</em> of the mod-3 shadow, never add solutions.  The campaign's bottleneck was never false positives - the mod-3 hits lifted - but that the 138 sits in a flip component not reached from Smirnov/Lane A/Laderman/HKS starts.  Exact engines are 10-100x slower than the mod-3 one-hot encoder (1 s at m=4), so they explore <em>smaller</em> neighbourhoods (m=2-3 vs 4-5) in the same wall time.  They therefore cannot do what mod-3 LNS could not, and the runs confirm this directly: 17+16 (56), 10+18 (1; a further 2+2 neighbourhoods timed out), 8 (58) exact UNSATs at budget 138 around the two 139s.</p>
+<p><strong>MaxSAT (3, 62) and incremental assumptions (63)</strong> are cheaper reformulations of the same mod-3 neighbourhood question; they pass the planted gate at m=4 in 13-55 s and reproduce the known local optimum (83, 44, 31 neighbourhoods around Smirnov 139, every optimum &gt; 138).  Their value is engineering (one optimisation call returns the neighbourhood optimum instead of a SAT/UNSAT answer at one budget), not reach: the per-neighbourhood cost is comparable to or above the reference encoder, and the lex-free pinned encoding needed by assumption-based sweeps (63) is markedly harder (no m=5 neighbourhood closed in 20 min).</p>
+<p><strong>Algebraic methods (66; 5/6/7/67 not runnable at scale).</strong>  The Groebner decision agrees with SAT where both apply: 2,596 residual systems (every pair of Smirnov products, every support-138 sub-pattern obtained by deleting one nonzero) have Groebner basis [1] over GF(3) in 0.09 s each.  The limitation is structural: the support bound is not polynomial, so algebra needs one computation per zero pattern, and pattern enumeration is exactly what SAT does implicitly.  Nullstellensatz/Positivstellensatz/QBF/d-DNNF/substitution bounds are certificate- or pattern-level methods: even when runnable they produce no scheme and cannot score under this protocol.</p>
+<p><strong>Global search with the shape-law streamliner (64)</strong> - 23 products from nothing, every factor &lt;= 3 nonzeros, support &lt;= 138, 189k variables / 663k clauses - did not return in 25 min; the streamliner alone does not make a from-scratch rank-23 search tractable for CDCL.</p>
+<p><strong>Recommendation.</strong>  If exact-over-Q decision is ever needed (e.g. to certify that a mod-3 hit does not lift, or to search for a rank-22 scheme where even denominators are forced and mod 2 is useless), use the Z3 integer encoding (method 1) or the adder CNF (56) at m &lt;= 3; both are gate-validated and self-contained in <a class="path" href="../../../../../../files/campaign/archive_work/backup_post_b7/phase5/S1_exact/methods/index.html"><code>methods/</code></a>.  For the 137 question itself, nothing in this slice changes the picture: the exact engines agree with the mod-3 engines, and the barrier is the flip-component reachability, not arithmetic.</p>
+</article>
+</main>
+</div>
+<footer class="foot">
+<div class="foot-inner">
+<p>Built from commit <a href="https://github.com/sarang-kernel/mm3x3-sparse-schemes/tree/678567e161aca89afc6cfd34ccd9b21a44031e35"><code>678567e161ac</code></a> of <a href="https://github.com/sarang-kernel/mm3x3-sparse-schemes">sarang-kernel/mm3x3-sparse-schemes</a>, committed 16 December 2026, 04:39 UTC. Code is under the MIT licence; data, text and records are under CC BY 4.0. <a href="../../../../../../cite.html">How to cite</a>.</p>
+</div>
+</footer>
+</body>
+</html>

@@ -1,0 +1,846 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sparse rank-23 schemes for 3×3 matrix multiplication | Sparse rank-23 schemes</title>
+<meta name="description" content="Sparse rank-23 schemes for 3x3 matrix multiplication: the scheme of support 138, certificates that exclude support 137 in stated regions, and the full record of a 21-phase search.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&family=Schibsted+Grotesk:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="assets/site.css">
+<script defer src="assets/site.js"></script>
+</head>
+<body data-root="">
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+<div class="top-inner">
+<a class="brand" href="index.html">Sparse rank-23 schemes<span class="brand-sub"> for 3×3 matrix multiplication</span></a>
+<nav class="nav" aria-label="Site"><a href="index.html" aria-current="page">Overview</a><a href="results.html">Results</a><a href="paper.html">Paper</a><a href="report/index.html">Report</a><a href="phases.html">Phases</a><a href="schemes.html">Schemes</a><a href="ledger.html">Ledger</a><a href="docs/index.html">Documents</a><a href="files/index.html">Files</a><a href="figures.html">Figures</a><a href="references.html">References</a><a href="downloads.html">Downloads</a><a href="search.html">Search</a></nav>
+</div>
+</header>
+<div class="frame no-side">
+
+<main id="main" class="main">
+<section class="hero">
+<h1>Can 3×3 matrices be multiplied with 23 products and only 137 nonzero coefficients?</h1>
+<p class="lede">A rank-23 scheme multiplies two 3×3 matrices with 23 products of linear forms. Its support is the number
+of nonzero coefficients it uses. The sparsest scheme found in this work, R, has support 138: each filled cell below is one of its
+coefficients. A twenty-one-phase search for a scheme with 137 found none, and proved where such a scheme cannot be.</p>
+<figure class="grid-wrap wide hero-grid">
+<svg class="grid-svg" viewBox="0 0 544 440" role="img" aria-labelledby="hero-t" xmlns="http://www.w3.org/2000/svg">
+<title id="hero-t">Coefficient grid: 23 products by 27 coefficient positions; 138 nonzero coefficients</title>
+<text class="gl" x="42.0" y="15" text-anchor="middle">a<tspan class="sub" dy="2">11</tspan></text>
+<text class="gl" x="60.0" y="15" text-anchor="middle">a<tspan class="sub" dy="2">12</tspan></text>
+<text class="gl" x="78.0" y="15" text-anchor="middle">a<tspan class="sub" dy="2">13</tspan></text>
+<text class="gl" x="96.0" y="15" text-anchor="middle">a<tspan class="sub" dy="2">21</tspan></text>
+<text class="gl" x="114.0" y="15" text-anchor="middle">a<tspan class="sub" dy="2">22</tspan></text>
+<text class="gl" x="132.0" y="15" text-anchor="middle">a<tspan class="sub" dy="2">23</tspan></text>
+<text class="gl" x="150.0" y="15" text-anchor="middle">a<tspan class="sub" dy="2">31</tspan></text>
+<text class="gl" x="168.0" y="15" text-anchor="middle">a<tspan class="sub" dy="2">32</tspan></text>
+<text class="gl" x="186.0" y="15" text-anchor="middle">a<tspan class="sub" dy="2">33</tspan></text>
+<text class="gl" x="214.0" y="15" text-anchor="middle">b<tspan class="sub" dy="2">11</tspan></text>
+<text class="gl" x="232.0" y="15" text-anchor="middle">b<tspan class="sub" dy="2">12</tspan></text>
+<text class="gl" x="250.0" y="15" text-anchor="middle">b<tspan class="sub" dy="2">13</tspan></text>
+<text class="gl" x="268.0" y="15" text-anchor="middle">b<tspan class="sub" dy="2">21</tspan></text>
+<text class="gl" x="286.0" y="15" text-anchor="middle">b<tspan class="sub" dy="2">22</tspan></text>
+<text class="gl" x="304.0" y="15" text-anchor="middle">b<tspan class="sub" dy="2">23</tspan></text>
+<text class="gl" x="322.0" y="15" text-anchor="middle">b<tspan class="sub" dy="2">31</tspan></text>
+<text class="gl" x="340.0" y="15" text-anchor="middle">b<tspan class="sub" dy="2">32</tspan></text>
+<text class="gl" x="358.0" y="15" text-anchor="middle">b<tspan class="sub" dy="2">33</tspan></text>
+<text class="gl" x="386.0" y="15" text-anchor="middle">c<tspan class="sub" dy="2">11</tspan></text>
+<text class="gl" x="404.0" y="15" text-anchor="middle">c<tspan class="sub" dy="2">21</tspan></text>
+<text class="gl" x="422.0" y="15" text-anchor="middle">c<tspan class="sub" dy="2">31</tspan></text>
+<text class="gl" x="440.0" y="15" text-anchor="middle">c<tspan class="sub" dy="2">12</tspan></text>
+<text class="gl" x="458.0" y="15" text-anchor="middle">c<tspan class="sub" dy="2">22</tspan></text>
+<text class="gl" x="476.0" y="15" text-anchor="middle">c<tspan class="sub" dy="2">32</tspan></text>
+<text class="gl" x="494.0" y="15" text-anchor="middle">c<tspan class="sub" dy="2">13</tspan></text>
+<text class="gl" x="512.0" y="15" text-anchor="middle">c<tspan class="sub" dy="2">23</tspan></text>
+<text class="gl" x="530.0" y="15" text-anchor="middle">c<tspan class="sub" dy="2">33</tspan></text>
+<g class="prow" data-row="1" tabindex="0" aria-label="Product 1">
+<rect class="rowhit" x="0" y="21" width="544" height="18"/>
+<text class="gn" x="26" y="33.5" text-anchor="end">1</text>
+<rect class="z" x="34" y="22" width="16" height="16"/>
+<rect class="m k0" x="52" y="22" width="16" height="16"><title>product 1, a12: -1</title></rect>
+<rect class="z" x="70" y="22" width="16" height="16"/>
+<rect class="z" x="88" y="22" width="16" height="16"/>
+<rect class="p k0" x="106" y="22" width="16" height="16"><title>product 1, a22: 1</title></rect>
+<rect class="z" x="124" y="22" width="16" height="16"/>
+<rect class="z" x="142" y="22" width="16" height="16"/>
+<rect class="p k2" x="160" y="22" width="16" height="16"><title>product 1, a32: 4</title></rect>
+<rect class="z" x="178" y="22" width="16" height="16"/>
+<rect class="z" x="206" y="22" width="16" height="16"/>
+<rect class="z" x="224" y="22" width="16" height="16"/>
+<rect class="z" x="242" y="22" width="16" height="16"/>
+<rect class="m k2" x="260" y="22" width="16" height="16"><title>product 1, b21: -1/4</title></rect>
+<rect class="inv" x="264.8" y="26.8" width="6.4" height="6.4"/>
+<rect class="p k0" x="278" y="22" width="16" height="16"><title>product 1, b22: 1</title></rect>
+<rect class="p k0" x="296" y="22" width="16" height="16"><title>product 1, b23: 1</title></rect>
+<rect class="z" x="314" y="22" width="16" height="16"/>
+<rect class="z" x="332" y="22" width="16" height="16"/>
+<rect class="z" x="350" y="22" width="16" height="16"/>
+<rect class="z" x="378" y="22" width="16" height="16"/>
+<rect class="z" x="396" y="22" width="16" height="16"/>
+<rect class="z" x="414" y="22" width="16" height="16"/>
+<rect class="z" x="432" y="22" width="16" height="16"/>
+<rect class="z" x="450" y="22" width="16" height="16"/>
+<rect class="z" x="468" y="22" width="16" height="16"/>
+<rect class="z" x="486" y="22" width="16" height="16"/>
+<rect class="p k0" x="504" y="22" width="16" height="16"><title>product 1, c23: 1</title></rect>
+<rect class="z" x="522" y="22" width="16" height="16"/>
+</g>
+<g class="prow" data-row="2" tabindex="0" aria-label="Product 2">
+<rect class="rowhit" x="0" y="39" width="544" height="18"/>
+<text class="gn" x="26" y="51.5" text-anchor="end">2</text>
+<rect class="z" x="34" y="40" width="16" height="16"/>
+<rect class="p k0" x="52" y="40" width="16" height="16"><title>product 2, a12: 1</title></rect>
+<rect class="z" x="70" y="40" width="16" height="16"/>
+<rect class="z" x="88" y="40" width="16" height="16"/>
+<rect class="z" x="106" y="40" width="16" height="16"/>
+<rect class="z" x="124" y="40" width="16" height="16"/>
+<rect class="z" x="142" y="40" width="16" height="16"/>
+<rect class="z" x="160" y="40" width="16" height="16"/>
+<rect class="z" x="178" y="40" width="16" height="16"/>
+<rect class="z" x="206" y="40" width="16" height="16"/>
+<rect class="z" x="224" y="40" width="16" height="16"/>
+<rect class="m k0" x="242" y="40" width="16" height="16"><title>product 2, b13: -1</title></rect>
+<rect class="z" x="260" y="40" width="16" height="16"/>
+<rect class="z" x="278" y="40" width="16" height="16"/>
+<rect class="p k0" x="296" y="40" width="16" height="16"><title>product 2, b23: 1</title></rect>
+<rect class="z" x="314" y="40" width="16" height="16"/>
+<rect class="z" x="332" y="40" width="16" height="16"/>
+<rect class="z" x="350" y="40" width="16" height="16"/>
+<rect class="z" x="378" y="40" width="16" height="16"/>
+<rect class="z" x="396" y="40" width="16" height="16"/>
+<rect class="z" x="414" y="40" width="16" height="16"/>
+<rect class="z" x="432" y="40" width="16" height="16"/>
+<rect class="z" x="450" y="40" width="16" height="16"/>
+<rect class="z" x="468" y="40" width="16" height="16"/>
+<rect class="p k0" x="486" y="40" width="16" height="16"><title>product 2, c13: 1</title></rect>
+<rect class="p k0" x="504" y="40" width="16" height="16"><title>product 2, c23: 1</title></rect>
+<rect class="z" x="522" y="40" width="16" height="16"/>
+</g>
+<g class="prow" data-row="3" tabindex="0" aria-label="Product 3">
+<rect class="rowhit" x="0" y="57" width="544" height="18"/>
+<text class="gn" x="26" y="69.5" text-anchor="end">3</text>
+<rect class="z" x="34" y="58" width="16" height="16"/>
+<rect class="m k3" x="52" y="58" width="16" height="16"><title>product 3, a12: -1/8</title></rect>
+<rect class="inv" x="56.8" y="62.8" width="6.4" height="6.4"/>
+<rect class="z" x="70" y="58" width="16" height="16"/>
+<rect class="z" x="88" y="58" width="16" height="16"/>
+<rect class="z" x="106" y="58" width="16" height="16"/>
+<rect class="z" x="124" y="58" width="16" height="16"/>
+<rect class="z" x="142" y="58" width="16" height="16"/>
+<rect class="z" x="160" y="58" width="16" height="16"/>
+<rect class="z" x="178" y="58" width="16" height="16"/>
+<rect class="z" x="206" y="58" width="16" height="16"/>
+<rect class="z" x="224" y="58" width="16" height="16"/>
+<rect class="z" x="242" y="58" width="16" height="16"/>
+<rect class="p k0" x="260" y="58" width="16" height="16"><title>product 3, b21: 1</title></rect>
+<rect class="z" x="278" y="58" width="16" height="16"/>
+<rect class="z" x="296" y="58" width="16" height="16"/>
+<rect class="z" x="314" y="58" width="16" height="16"/>
+<rect class="z" x="332" y="58" width="16" height="16"/>
+<rect class="z" x="350" y="58" width="16" height="16"/>
+<rect class="m k3" x="378" y="58" width="16" height="16"><title>product 3, c11: -8</title></rect>
+<rect class="z" x="396" y="58" width="16" height="16"/>
+<rect class="z" x="414" y="58" width="16" height="16"/>
+<rect class="z" x="432" y="58" width="16" height="16"/>
+<rect class="z" x="450" y="58" width="16" height="16"/>
+<rect class="z" x="468" y="58" width="16" height="16"/>
+<rect class="z" x="486" y="58" width="16" height="16"/>
+<rect class="p k1" x="504" y="58" width="16" height="16"><title>product 3, c23: 2</title></rect>
+<rect class="z" x="522" y="58" width="16" height="16"/>
+</g>
+<g class="prow" data-row="4" tabindex="0" aria-label="Product 4">
+<rect class="rowhit" x="0" y="75" width="544" height="18"/>
+<text class="gn" x="26" y="87.5" text-anchor="end">4</text>
+<rect class="z" x="34" y="76" width="16" height="16"/>
+<rect class="z" x="52" y="76" width="16" height="16"/>
+<rect class="p k2" x="70" y="76" width="16" height="16"><title>product 4, a13: 1/4</title></rect>
+<rect class="inv" x="74.8" y="80.8" width="6.4" height="6.4"/>
+<rect class="z" x="88" y="76" width="16" height="16"/>
+<rect class="z" x="106" y="76" width="16" height="16"/>
+<rect class="z" x="124" y="76" width="16" height="16"/>
+<rect class="m k1" x="142" y="76" width="16" height="16"><title>product 4, a31: -2</title></rect>
+<rect class="m k0" x="160" y="76" width="16" height="16"><title>product 4, a32: -1</title></rect>
+<rect class="z" x="178" y="76" width="16" height="16"/>
+<rect class="z" x="206" y="76" width="16" height="16"/>
+<rect class="z" x="224" y="76" width="16" height="16"/>
+<rect class="m k1" x="242" y="76" width="16" height="16"><title>product 4, b13: -1/2</title></rect>
+<rect class="inv" x="246.8" y="80.8" width="6.4" height="6.4"/>
+<rect class="z" x="260" y="76" width="16" height="16"/>
+<rect class="z" x="278" y="76" width="16" height="16"/>
+<rect class="z" x="296" y="76" width="16" height="16"/>
+<rect class="z" x="314" y="76" width="16" height="16"/>
+<rect class="p k0" x="332" y="76" width="16" height="16"><title>product 4, b32: 1</title></rect>
+<rect class="z" x="350" y="76" width="16" height="16"/>
+<rect class="z" x="378" y="76" width="16" height="16"/>
+<rect class="z" x="396" y="76" width="16" height="16"/>
+<rect class="z" x="414" y="76" width="16" height="16"/>
+<rect class="p k2" x="432" y="76" width="16" height="16"><title>product 4, c12: 4</title></rect>
+<rect class="z" x="450" y="76" width="16" height="16"/>
+<rect class="z" x="468" y="76" width="16" height="16"/>
+<rect class="z" x="486" y="76" width="16" height="16"/>
+<rect class="z" x="504" y="76" width="16" height="16"/>
+<rect class="p k0" x="522" y="76" width="16" height="16"><title>product 4, c33: 1</title></rect>
+</g>
+<g class="prow" data-row="5" tabindex="0" aria-label="Product 5">
+<rect class="rowhit" x="0" y="93" width="544" height="18"/>
+<text class="gn" x="26" y="105.5" text-anchor="end">5</text>
+<rect class="z" x="34" y="94" width="16" height="16"/>
+<rect class="z" x="52" y="94" width="16" height="16"/>
+<rect class="z" x="70" y="94" width="16" height="16"/>
+<rect class="z" x="88" y="94" width="16" height="16"/>
+<rect class="p k2" x="106" y="94" width="16" height="16"><title>product 5, a22: 1/4</title></rect>
+<rect class="inv" x="110.8" y="98.8" width="6.4" height="6.4"/>
+<rect class="m k2" x="124" y="94" width="16" height="16"><title>product 5, a23: -1/4</title></rect>
+<rect class="inv" x="128.8" y="98.8" width="6.4" height="6.4"/>
+<rect class="z" x="142" y="94" width="16" height="16"/>
+<rect class="z" x="160" y="94" width="16" height="16"/>
+<rect class="z" x="178" y="94" width="16" height="16"/>
+<rect class="z" x="206" y="94" width="16" height="16"/>
+<rect class="z" x="224" y="94" width="16" height="16"/>
+<rect class="z" x="242" y="94" width="16" height="16"/>
+<rect class="p k0" x="260" y="94" width="16" height="16"><title>product 5, b21: 1</title></rect>
+<rect class="z" x="278" y="94" width="16" height="16"/>
+<rect class="z" x="296" y="94" width="16" height="16"/>
+<rect class="z" x="314" y="94" width="16" height="16"/>
+<rect class="z" x="332" y="94" width="16" height="16"/>
+<rect class="z" x="350" y="94" width="16" height="16"/>
+<rect class="z" x="378" y="94" width="16" height="16"/>
+<rect class="p k2" x="396" y="94" width="16" height="16"><title>product 5, c21: 4</title></rect>
+<rect class="z" x="414" y="94" width="16" height="16"/>
+<rect class="z" x="432" y="94" width="16" height="16"/>
+<rect class="z" x="450" y="94" width="16" height="16"/>
+<rect class="z" x="468" y="94" width="16" height="16"/>
+<rect class="z" x="486" y="94" width="16" height="16"/>
+<rect class="p k0" x="504" y="94" width="16" height="16"><title>product 5, c23: 1</title></rect>
+<rect class="z" x="522" y="94" width="16" height="16"/>
+</g>
+<g class="prow" data-row="6" tabindex="0" aria-label="Product 6">
+<rect class="rowhit" x="0" y="111" width="544" height="18"/>
+<text class="gn" x="26" y="123.5" text-anchor="end">6</text>
+<rect class="z" x="34" y="112" width="16" height="16"/>
+<rect class="z" x="52" y="112" width="16" height="16"/>
+<rect class="z" x="70" y="112" width="16" height="16"/>
+<rect class="z" x="88" y="112" width="16" height="16"/>
+<rect class="z" x="106" y="112" width="16" height="16"/>
+<rect class="p k0" x="124" y="112" width="16" height="16"><title>product 6, a23: 1</title></rect>
+<rect class="m k3" x="142" y="112" width="16" height="16"><title>product 6, a31: -8</title></rect>
+<rect class="z" x="160" y="112" width="16" height="16"/>
+<rect class="z" x="178" y="112" width="16" height="16"/>
+<rect class="m k3" x="206" y="112" width="16" height="16"><title>product 6, b11: -1/8</title></rect>
+<rect class="inv" x="210.8" y="116.8" width="6.4" height="6.4"/>
+<rect class="z" x="224" y="112" width="16" height="16"/>
+<rect class="z" x="242" y="112" width="16" height="16"/>
+<rect class="z" x="260" y="112" width="16" height="16"/>
+<rect class="p k1" x="278" y="112" width="16" height="16"><title>product 6, b22: 1/2</title></rect>
+<rect class="inv" x="282.8" y="116.8" width="6.4" height="6.4"/>
+<rect class="z" x="296" y="112" width="16" height="16"/>
+<rect class="z" x="314" y="112" width="16" height="16"/>
+<rect class="p k0" x="332" y="112" width="16" height="16"><title>product 6, b32: 1</title></rect>
+<rect class="z" x="350" y="112" width="16" height="16"/>
+<rect class="z" x="378" y="112" width="16" height="16"/>
+<rect class="z" x="396" y="112" width="16" height="16"/>
+<rect class="p k0" x="414" y="112" width="16" height="16"><title>product 6, c31: 1</title></rect>
+<rect class="z" x="432" y="112" width="16" height="16"/>
+<rect class="p k0" x="450" y="112" width="16" height="16"><title>product 6, c22: 1</title></rect>
+<rect class="z" x="468" y="112" width="16" height="16"/>
+<rect class="z" x="486" y="112" width="16" height="16"/>
+<rect class="z" x="504" y="112" width="16" height="16"/>
+<rect class="z" x="522" y="112" width="16" height="16"/>
+</g>
+<g class="prow" data-row="7" tabindex="0" aria-label="Product 7">
+<rect class="rowhit" x="0" y="129" width="544" height="18"/>
+<text class="gn" x="26" y="141.5" text-anchor="end">7</text>
+<rect class="z" x="34" y="130" width="16" height="16"/>
+<rect class="z" x="52" y="130" width="16" height="16"/>
+<rect class="z" x="70" y="130" width="16" height="16"/>
+<rect class="p k2" x="88" y="130" width="16" height="16"><title>product 7, a21: 1/4</title></rect>
+<rect class="inv" x="92.8" y="134.8" width="6.4" height="6.4"/>
+<rect class="z" x="106" y="130" width="16" height="16"/>
+<rect class="p k3" x="124" y="130" width="16" height="16"><title>product 7, a23: 1/8</title></rect>
+<rect class="inv" x="128.8" y="134.8" width="6.4" height="6.4"/>
+<rect class="z" x="142" y="130" width="16" height="16"/>
+<rect class="z" x="160" y="130" width="16" height="16"/>
+<rect class="z" x="178" y="130" width="16" height="16"/>
+<rect class="p k0" x="206" y="130" width="16" height="16"><title>product 7, b11: 1</title></rect>
+<rect class="z" x="224" y="130" width="16" height="16"/>
+<rect class="z" x="242" y="130" width="16" height="16"/>
+<rect class="z" x="260" y="130" width="16" height="16"/>
+<rect class="z" x="278" y="130" width="16" height="16"/>
+<rect class="z" x="296" y="130" width="16" height="16"/>
+<rect class="z" x="314" y="130" width="16" height="16"/>
+<rect class="z" x="332" y="130" width="16" height="16"/>
+<rect class="z" x="350" y="130" width="16" height="16"/>
+<rect class="z" x="378" y="130" width="16" height="16"/>
+<rect class="p k2" x="396" y="130" width="16" height="16"><title>product 7, c21: 4</title></rect>
+<rect class="z" x="414" y="130" width="16" height="16"/>
+<rect class="z" x="432" y="130" width="16" height="16"/>
+<rect class="p k0" x="450" y="130" width="16" height="16"><title>product 7, c22: 1</title></rect>
+<rect class="z" x="468" y="130" width="16" height="16"/>
+<rect class="z" x="486" y="130" width="16" height="16"/>
+<rect class="z" x="504" y="130" width="16" height="16"/>
+<rect class="z" x="522" y="130" width="16" height="16"/>
+</g>
+<g class="prow" data-row="8" tabindex="0" aria-label="Product 8">
+<rect class="rowhit" x="0" y="147" width="544" height="18"/>
+<text class="gn" x="26" y="159.5" text-anchor="end">8</text>
+<rect class="p k0" x="34" y="148" width="16" height="16"><title>product 8, a11: 1</title></rect>
+<rect class="p k0" x="52" y="148" width="16" height="16"><title>product 8, a12: 1</title></rect>
+<rect class="m k1" x="70" y="148" width="16" height="16"><title>product 8, a13: -1/2</title></rect>
+<rect class="inv" x="74.8" y="152.8" width="6.4" height="6.4"/>
+<rect class="z" x="88" y="148" width="16" height="16"/>
+<rect class="z" x="106" y="148" width="16" height="16"/>
+<rect class="z" x="124" y="148" width="16" height="16"/>
+<rect class="z" x="142" y="148" width="16" height="16"/>
+<rect class="z" x="160" y="148" width="16" height="16"/>
+<rect class="z" x="178" y="148" width="16" height="16"/>
+<rect class="z" x="206" y="148" width="16" height="16"/>
+<rect class="z" x="224" y="148" width="16" height="16"/>
+<rect class="p k0" x="242" y="148" width="16" height="16"><title>product 8, b13: 1</title></rect>
+<rect class="z" x="260" y="148" width="16" height="16"/>
+<rect class="z" x="278" y="148" width="16" height="16"/>
+<rect class="z" x="296" y="148" width="16" height="16"/>
+<rect class="z" x="314" y="148" width="16" height="16"/>
+<rect class="z" x="332" y="148" width="16" height="16"/>
+<rect class="z" x="350" y="148" width="16" height="16"/>
+<rect class="z" x="378" y="148" width="16" height="16"/>
+<rect class="z" x="396" y="148" width="16" height="16"/>
+<rect class="z" x="414" y="148" width="16" height="16"/>
+<rect class="m k0" x="432" y="148" width="16" height="16"><title>product 8, c12: -1</title></rect>
+<rect class="z" x="450" y="148" width="16" height="16"/>
+<rect class="z" x="468" y="148" width="16" height="16"/>
+<rect class="p k0" x="486" y="148" width="16" height="16"><title>product 8, c13: 1</title></rect>
+<rect class="z" x="504" y="148" width="16" height="16"/>
+<rect class="z" x="522" y="148" width="16" height="16"/>
+</g>
+<g class="prow" data-row="9" tabindex="0" aria-label="Product 9">
+<rect class="rowhit" x="0" y="165" width="544" height="18"/>
+<text class="gn" x="26" y="177.5" text-anchor="end">9</text>
+<rect class="z" x="34" y="166" width="16" height="16"/>
+<rect class="z" x="52" y="166" width="16" height="16"/>
+<rect class="m k2" x="70" y="166" width="16" height="16"><title>product 9, a13: -1/4</title></rect>
+<rect class="inv" x="74.8" y="170.8" width="6.4" height="6.4"/>
+<rect class="z" x="88" y="166" width="16" height="16"/>
+<rect class="z" x="106" y="166" width="16" height="16"/>
+<rect class="z" x="124" y="166" width="16" height="16"/>
+<rect class="z" x="142" y="166" width="16" height="16"/>
+<rect class="m k0" x="160" y="166" width="16" height="16"><title>product 9, a32: -1</title></rect>
+<rect class="p k0" x="178" y="166" width="16" height="16"><title>product 9, a33: 1</title></rect>
+<rect class="z" x="206" y="166" width="16" height="16"/>
+<rect class="z" x="224" y="166" width="16" height="16"/>
+<rect class="z" x="242" y="166" width="16" height="16"/>
+<rect class="z" x="260" y="166" width="16" height="16"/>
+<rect class="z" x="278" y="166" width="16" height="16"/>
+<rect class="z" x="296" y="166" width="16" height="16"/>
+<rect class="z" x="314" y="166" width="16" height="16"/>
+<rect class="p k0" x="332" y="166" width="16" height="16"><title>product 9, b32: 1</title></rect>
+<rect class="p k0" x="350" y="166" width="16" height="16"><title>product 9, b33: 1</title></rect>
+<rect class="z" x="378" y="166" width="16" height="16"/>
+<rect class="z" x="396" y="166" width="16" height="16"/>
+<rect class="p k2" x="414" y="166" width="16" height="16"><title>product 9, c31: 4</title></rect>
+<rect class="z" x="432" y="166" width="16" height="16"/>
+<rect class="z" x="450" y="166" width="16" height="16"/>
+<rect class="z" x="468" y="166" width="16" height="16"/>
+<rect class="z" x="486" y="166" width="16" height="16"/>
+<rect class="z" x="504" y="166" width="16" height="16"/>
+<rect class="p k0" x="522" y="166" width="16" height="16"><title>product 9, c33: 1</title></rect>
+</g>
+<g class="prow" data-row="10" tabindex="0" aria-label="Product 10">
+<rect class="rowhit" x="0" y="183" width="544" height="18"/>
+<text class="gn" x="26" y="195.5" text-anchor="end">10</text>
+<rect class="z" x="34" y="184" width="16" height="16"/>
+<rect class="z" x="52" y="184" width="16" height="16"/>
+<rect class="z" x="70" y="184" width="16" height="16"/>
+<rect class="z" x="88" y="184" width="16" height="16"/>
+<rect class="z" x="106" y="184" width="16" height="16"/>
+<rect class="z" x="124" y="184" width="16" height="16"/>
+<rect class="z" x="142" y="184" width="16" height="16"/>
+<rect class="p k0" x="160" y="184" width="16" height="16"><title>product 10, a32: 1</title></rect>
+<rect class="z" x="178" y="184" width="16" height="16"/>
+<rect class="z" x="206" y="184" width="16" height="16"/>
+<rect class="z" x="224" y="184" width="16" height="16"/>
+<rect class="m k1" x="242" y="184" width="16" height="16"><title>product 10, b13: -1/2</title></rect>
+<rect class="inv" x="246.8" y="188.8" width="6.4" height="6.4"/>
+<rect class="z" x="260" y="184" width="16" height="16"/>
+<rect class="z" x="278" y="184" width="16" height="16"/>
+<rect class="p k0" x="296" y="184" width="16" height="16"><title>product 10, b23: 1</title></rect>
+<rect class="z" x="314" y="184" width="16" height="16"/>
+<rect class="z" x="332" y="184" width="16" height="16"/>
+<rect class="p k0" x="350" y="184" width="16" height="16"><title>product 10, b33: 1</title></rect>
+<rect class="z" x="378" y="184" width="16" height="16"/>
+<rect class="z" x="396" y="184" width="16" height="16"/>
+<rect class="z" x="414" y="184" width="16" height="16"/>
+<rect class="z" x="432" y="184" width="16" height="16"/>
+<rect class="z" x="450" y="184" width="16" height="16"/>
+<rect class="z" x="468" y="184" width="16" height="16"/>
+<rect class="z" x="486" y="184" width="16" height="16"/>
+<rect class="m k2" x="504" y="184" width="16" height="16"><title>product 10, c23: -4</title></rect>
+<rect class="p k0" x="522" y="184" width="16" height="16"><title>product 10, c33: 1</title></rect>
+</g>
+<g class="prow" data-row="11" tabindex="0" aria-label="Product 11">
+<rect class="rowhit" x="0" y="201" width="544" height="18"/>
+<text class="gn" x="26" y="213.5" text-anchor="end">11</text>
+<rect class="z" x="34" y="202" width="16" height="16"/>
+<rect class="z" x="52" y="202" width="16" height="16"/>
+<rect class="z" x="70" y="202" width="16" height="16"/>
+<rect class="m k1" x="88" y="202" width="16" height="16"><title>product 11, a21: -1/2</title></rect>
+<rect class="inv" x="92.8" y="206.8" width="6.4" height="6.4"/>
+<rect class="z" x="106" y="202" width="16" height="16"/>
+<rect class="z" x="124" y="202" width="16" height="16"/>
+<rect class="m k1" x="142" y="202" width="16" height="16"><title>product 11, a31: -2</title></rect>
+<rect class="z" x="160" y="202" width="16" height="16"/>
+<rect class="z" x="178" y="202" width="16" height="16"/>
+<rect class="p k1" x="206" y="202" width="16" height="16"><title>product 11, b11: 1/2</title></rect>
+<rect class="inv" x="210.8" y="206.8" width="6.4" height="6.4"/>
+<rect class="m k1" x="224" y="202" width="16" height="16"><title>product 11, b12: -2</title></rect>
+<rect class="z" x="242" y="202" width="16" height="16"/>
+<rect class="z" x="260" y="202" width="16" height="16"/>
+<rect class="p k1" x="278" y="202" width="16" height="16"><title>product 11, b22: 2</title></rect>
+<rect class="z" x="296" y="202" width="16" height="16"/>
+<rect class="z" x="314" y="202" width="16" height="16"/>
+<rect class="z" x="332" y="202" width="16" height="16"/>
+<rect class="z" x="350" y="202" width="16" height="16"/>
+<rect class="z" x="378" y="202" width="16" height="16"/>
+<rect class="z" x="396" y="202" width="16" height="16"/>
+<rect class="z" x="414" y="202" width="16" height="16"/>
+<rect class="p k0" x="432" y="202" width="16" height="16"><title>product 11, c12: 1</title></rect>
+<rect class="p k0" x="450" y="202" width="16" height="16"><title>product 11, c22: 1</title></rect>
+<rect class="z" x="468" y="202" width="16" height="16"/>
+<rect class="z" x="486" y="202" width="16" height="16"/>
+<rect class="z" x="504" y="202" width="16" height="16"/>
+<rect class="z" x="522" y="202" width="16" height="16"/>
+</g>
+<g class="prow" data-row="12" tabindex="0" aria-label="Product 12">
+<rect class="rowhit" x="0" y="219" width="544" height="18"/>
+<text class="gn" x="26" y="231.5" text-anchor="end">12</text>
+<rect class="z" x="34" y="220" width="16" height="16"/>
+<rect class="z" x="52" y="220" width="16" height="16"/>
+<rect class="p k2" x="70" y="220" width="16" height="16"><title>product 12, a13: 1/4</title></rect>
+<rect class="inv" x="74.8" y="224.8" width="6.4" height="6.4"/>
+<rect class="z" x="88" y="220" width="16" height="16"/>
+<rect class="z" x="106" y="220" width="16" height="16"/>
+<rect class="z" x="124" y="220" width="16" height="16"/>
+<rect class="z" x="142" y="220" width="16" height="16"/>
+<rect class="z" x="160" y="220" width="16" height="16"/>
+<rect class="z" x="178" y="220" width="16" height="16"/>
+<rect class="z" x="206" y="220" width="16" height="16"/>
+<rect class="z" x="224" y="220" width="16" height="16"/>
+<rect class="p k1" x="242" y="220" width="16" height="16"><title>product 12, b13: 1/2</title></rect>
+<rect class="inv" x="246.8" y="224.8" width="6.4" height="6.4"/>
+<rect class="z" x="260" y="220" width="16" height="16"/>
+<rect class="z" x="278" y="220" width="16" height="16"/>
+<rect class="z" x="296" y="220" width="16" height="16"/>
+<rect class="z" x="314" y="220" width="16" height="16"/>
+<rect class="z" x="332" y="220" width="16" height="16"/>
+<rect class="p k0" x="350" y="220" width="16" height="16"><title>product 12, b33: 1</title></rect>
+<rect class="z" x="378" y="220" width="16" height="16"/>
+<rect class="z" x="396" y="220" width="16" height="16"/>
+<rect class="z" x="414" y="220" width="16" height="16"/>
+<rect class="z" x="432" y="220" width="16" height="16"/>
+<rect class="z" x="450" y="220" width="16" height="16"/>
+<rect class="z" x="468" y="220" width="16" height="16"/>
+<rect class="p k2" x="486" y="220" width="16" height="16"><title>product 12, c13: 4</title></rect>
+<rect class="z" x="504" y="220" width="16" height="16"/>
+<rect class="p k0" x="522" y="220" width="16" height="16"><title>product 12, c33: 1</title></rect>
+</g>
+<g class="prow" data-row="13" tabindex="0" aria-label="Product 13">
+<rect class="rowhit" x="0" y="237" width="544" height="18"/>
+<text class="gn" x="26" y="249.5" text-anchor="end">13</text>
+<rect class="p k0" x="34" y="238" width="16" height="16"><title>product 13, a11: 1</title></rect>
+<rect class="z" x="52" y="238" width="16" height="16"/>
+<rect class="z" x="70" y="238" width="16" height="16"/>
+<rect class="m k0" x="88" y="238" width="16" height="16"><title>product 13, a21: -1</title></rect>
+<rect class="z" x="106" y="238" width="16" height="16"/>
+<rect class="z" x="124" y="238" width="16" height="16"/>
+<rect class="m k2" x="142" y="238" width="16" height="16"><title>product 13, a31: -4</title></rect>
+<rect class="z" x="160" y="238" width="16" height="16"/>
+<rect class="z" x="178" y="238" width="16" height="16"/>
+<rect class="m k2" x="206" y="238" width="16" height="16"><title>product 13, b11: -1/4</title></rect>
+<rect class="inv" x="210.8" y="242.8" width="6.4" height="6.4"/>
+<rect class="p k0" x="224" y="238" width="16" height="16"><title>product 13, b12: 1</title></rect>
+<rect class="p k0" x="242" y="238" width="16" height="16"><title>product 13, b13: 1</title></rect>
+<rect class="z" x="260" y="238" width="16" height="16"/>
+<rect class="z" x="278" y="238" width="16" height="16"/>
+<rect class="z" x="296" y="238" width="16" height="16"/>
+<rect class="z" x="314" y="238" width="16" height="16"/>
+<rect class="z" x="332" y="238" width="16" height="16"/>
+<rect class="z" x="350" y="238" width="16" height="16"/>
+<rect class="z" x="378" y="238" width="16" height="16"/>
+<rect class="z" x="396" y="238" width="16" height="16"/>
+<rect class="z" x="414" y="238" width="16" height="16"/>
+<rect class="p k0" x="432" y="238" width="16" height="16"><title>product 13, c12: 1</title></rect>
+<rect class="z" x="450" y="238" width="16" height="16"/>
+<rect class="z" x="468" y="238" width="16" height="16"/>
+<rect class="z" x="486" y="238" width="16" height="16"/>
+<rect class="z" x="504" y="238" width="16" height="16"/>
+<rect class="z" x="522" y="238" width="16" height="16"/>
+</g>
+<g class="prow" data-row="14" tabindex="0" aria-label="Product 14">
+<rect class="rowhit" x="0" y="255" width="544" height="18"/>
+<text class="gn" x="26" y="267.5" text-anchor="end">14</text>
+<rect class="z" x="34" y="256" width="16" height="16"/>
+<rect class="z" x="52" y="256" width="16" height="16"/>
+<rect class="p k2" x="70" y="256" width="16" height="16"><title>product 14, a13: 1/4</title></rect>
+<rect class="inv" x="74.8" y="260.8" width="6.4" height="6.4"/>
+<rect class="z" x="88" y="256" width="16" height="16"/>
+<rect class="z" x="106" y="256" width="16" height="16"/>
+<rect class="z" x="124" y="256" width="16" height="16"/>
+<rect class="z" x="142" y="256" width="16" height="16"/>
+<rect class="z" x="160" y="256" width="16" height="16"/>
+<rect class="z" x="178" y="256" width="16" height="16"/>
+<rect class="z" x="206" y="256" width="16" height="16"/>
+<rect class="z" x="224" y="256" width="16" height="16"/>
+<rect class="z" x="242" y="256" width="16" height="16"/>
+<rect class="z" x="260" y="256" width="16" height="16"/>
+<rect class="z" x="278" y="256" width="16" height="16"/>
+<rect class="z" x="296" y="256" width="16" height="16"/>
+<rect class="p k0" x="314" y="256" width="16" height="16"><title>product 14, b31: 1</title></rect>
+<rect class="z" x="332" y="256" width="16" height="16"/>
+<rect class="z" x="350" y="256" width="16" height="16"/>
+<rect class="p k2" x="378" y="256" width="16" height="16"><title>product 14, c11: 4</title></rect>
+<rect class="z" x="396" y="256" width="16" height="16"/>
+<rect class="p k0" x="414" y="256" width="16" height="16"><title>product 14, c31: 1</title></rect>
+<rect class="z" x="432" y="256" width="16" height="16"/>
+<rect class="z" x="450" y="256" width="16" height="16"/>
+<rect class="z" x="468" y="256" width="16" height="16"/>
+<rect class="z" x="486" y="256" width="16" height="16"/>
+<rect class="z" x="504" y="256" width="16" height="16"/>
+<rect class="z" x="522" y="256" width="16" height="16"/>
+</g>
+<g class="prow" data-row="15" tabindex="0" aria-label="Product 15">
+<rect class="rowhit" x="0" y="273" width="544" height="18"/>
+<text class="gn" x="26" y="285.5" text-anchor="end">15</text>
+<rect class="z" x="34" y="274" width="16" height="16"/>
+<rect class="z" x="52" y="274" width="16" height="16"/>
+<rect class="z" x="70" y="274" width="16" height="16"/>
+<rect class="z" x="88" y="274" width="16" height="16"/>
+<rect class="z" x="106" y="274" width="16" height="16"/>
+<rect class="z" x="124" y="274" width="16" height="16"/>
+<rect class="m k1" x="142" y="274" width="16" height="16"><title>product 15, a31: -2</title></rect>
+<rect class="z" x="160" y="274" width="16" height="16"/>
+<rect class="z" x="178" y="274" width="16" height="16"/>
+<rect class="z" x="206" y="274" width="16" height="16"/>
+<rect class="m k1" x="224" y="274" width="16" height="16"><title>product 15, b12: -1/2</title></rect>
+<rect class="inv" x="228.8" y="278.8" width="6.4" height="6.4"/>
+<rect class="z" x="242" y="274" width="16" height="16"/>
+<rect class="z" x="260" y="274" width="16" height="16"/>
+<rect class="p k0" x="278" y="274" width="16" height="16"><title>product 15, b22: 1</title></rect>
+<rect class="z" x="296" y="274" width="16" height="16"/>
+<rect class="z" x="314" y="274" width="16" height="16"/>
+<rect class="p k0" x="332" y="274" width="16" height="16"><title>product 15, b32: 1</title></rect>
+<rect class="z" x="350" y="274" width="16" height="16"/>
+<rect class="z" x="378" y="274" width="16" height="16"/>
+<rect class="z" x="396" y="274" width="16" height="16"/>
+<rect class="z" x="414" y="274" width="16" height="16"/>
+<rect class="z" x="432" y="274" width="16" height="16"/>
+<rect class="m k2" x="450" y="274" width="16" height="16"><title>product 15, c22: -4</title></rect>
+<rect class="p k0" x="468" y="274" width="16" height="16"><title>product 15, c32: 1</title></rect>
+<rect class="z" x="486" y="274" width="16" height="16"/>
+<rect class="z" x="504" y="274" width="16" height="16"/>
+<rect class="z" x="522" y="274" width="16" height="16"/>
+</g>
+<g class="prow" data-row="16" tabindex="0" aria-label="Product 16">
+<rect class="rowhit" x="0" y="291" width="544" height="18"/>
+<text class="gn" x="26" y="303.5" text-anchor="end">16</text>
+<rect class="p k2" x="34" y="292" width="16" height="16"><title>product 16, a11: 1/4</title></rect>
+<rect class="inv" x="38.8" y="296.8" width="6.4" height="6.4"/>
+<rect class="z" x="52" y="292" width="16" height="16"/>
+<rect class="z" x="70" y="292" width="16" height="16"/>
+<rect class="z" x="88" y="292" width="16" height="16"/>
+<rect class="z" x="106" y="292" width="16" height="16"/>
+<rect class="z" x="124" y="292" width="16" height="16"/>
+<rect class="z" x="142" y="292" width="16" height="16"/>
+<rect class="z" x="160" y="292" width="16" height="16"/>
+<rect class="z" x="178" y="292" width="16" height="16"/>
+<rect class="p k0" x="206" y="292" width="16" height="16"><title>product 16, b11: 1</title></rect>
+<rect class="z" x="224" y="292" width="16" height="16"/>
+<rect class="z" x="242" y="292" width="16" height="16"/>
+<rect class="z" x="260" y="292" width="16" height="16"/>
+<rect class="z" x="278" y="292" width="16" height="16"/>
+<rect class="z" x="296" y="292" width="16" height="16"/>
+<rect class="z" x="314" y="292" width="16" height="16"/>
+<rect class="z" x="332" y="292" width="16" height="16"/>
+<rect class="z" x="350" y="292" width="16" height="16"/>
+<rect class="p k2" x="378" y="292" width="16" height="16"><title>product 16, c11: 4</title></rect>
+<rect class="z" x="396" y="292" width="16" height="16"/>
+<rect class="z" x="414" y="292" width="16" height="16"/>
+<rect class="p k0" x="432" y="292" width="16" height="16"><title>product 16, c12: 1</title></rect>
+<rect class="z" x="450" y="292" width="16" height="16"/>
+<rect class="z" x="468" y="292" width="16" height="16"/>
+<rect class="z" x="486" y="292" width="16" height="16"/>
+<rect class="z" x="504" y="292" width="16" height="16"/>
+<rect class="z" x="522" y="292" width="16" height="16"/>
+</g>
+<g class="prow" data-row="17" tabindex="0" aria-label="Product 17">
+<rect class="rowhit" x="0" y="309" width="544" height="18"/>
+<text class="gn" x="26" y="321.5" text-anchor="end">17</text>
+<rect class="z" x="34" y="310" width="16" height="16"/>
+<rect class="z" x="52" y="310" width="16" height="16"/>
+<rect class="z" x="70" y="310" width="16" height="16"/>
+<rect class="z" x="88" y="310" width="16" height="16"/>
+<rect class="z" x="106" y="310" width="16" height="16"/>
+<rect class="z" x="124" y="310" width="16" height="16"/>
+<rect class="p k0" x="142" y="310" width="16" height="16"><title>product 17, a31: 1</title></rect>
+<rect class="p k0" x="160" y="310" width="16" height="16"><title>product 17, a32: 1</title></rect>
+<rect class="m k1" x="178" y="310" width="16" height="16"><title>product 17, a33: -1/2</title></rect>
+<rect class="inv" x="182.8" y="314.8" width="6.4" height="6.4"/>
+<rect class="z" x="206" y="310" width="16" height="16"/>
+<rect class="z" x="224" y="310" width="16" height="16"/>
+<rect class="z" x="242" y="310" width="16" height="16"/>
+<rect class="z" x="260" y="310" width="16" height="16"/>
+<rect class="z" x="278" y="310" width="16" height="16"/>
+<rect class="z" x="296" y="310" width="16" height="16"/>
+<rect class="z" x="314" y="310" width="16" height="16"/>
+<rect class="p k0" x="332" y="310" width="16" height="16"><title>product 17, b32: 1</title></rect>
+<rect class="z" x="350" y="310" width="16" height="16"/>
+<rect class="z" x="378" y="310" width="16" height="16"/>
+<rect class="z" x="396" y="310" width="16" height="16"/>
+<rect class="z" x="414" y="310" width="16" height="16"/>
+<rect class="z" x="432" y="310" width="16" height="16"/>
+<rect class="z" x="450" y="310" width="16" height="16"/>
+<rect class="m k1" x="468" y="310" width="16" height="16"><title>product 17, c32: -2</title></rect>
+<rect class="z" x="486" y="310" width="16" height="16"/>
+<rect class="z" x="504" y="310" width="16" height="16"/>
+<rect class="p k1" x="522" y="310" width="16" height="16"><title>product 17, c33: 2</title></rect>
+</g>
+<g class="prow" data-row="18" tabindex="0" aria-label="Product 18">
+<rect class="rowhit" x="0" y="327" width="544" height="18"/>
+<text class="gn" x="26" y="339.5" text-anchor="end">18</text>
+<rect class="z" x="34" y="328" width="16" height="16"/>
+<rect class="z" x="52" y="328" width="16" height="16"/>
+<rect class="z" x="70" y="328" width="16" height="16"/>
+<rect class="m k1" x="88" y="328" width="16" height="16"><title>product 18, a21: -1/2</title></rect>
+<rect class="inv" x="92.8" y="332.8" width="6.4" height="6.4"/>
+<rect class="m k1" x="106" y="328" width="16" height="16"><title>product 18, a22: -1/2</title></rect>
+<rect class="inv" x="110.8" y="332.8" width="6.4" height="6.4"/>
+<rect class="p k2" x="124" y="328" width="16" height="16"><title>product 18, a23: 1/4</title></rect>
+<rect class="inv" x="128.8" y="332.8" width="6.4" height="6.4"/>
+<rect class="z" x="142" y="328" width="16" height="16"/>
+<rect class="z" x="160" y="328" width="16" height="16"/>
+<rect class="z" x="178" y="328" width="16" height="16"/>
+<rect class="z" x="206" y="328" width="16" height="16"/>
+<rect class="z" x="224" y="328" width="16" height="16"/>
+<rect class="z" x="242" y="328" width="16" height="16"/>
+<rect class="z" x="260" y="328" width="16" height="16"/>
+<rect class="p k0" x="278" y="328" width="16" height="16"><title>product 18, b22: 1</title></rect>
+<rect class="z" x="296" y="328" width="16" height="16"/>
+<rect class="z" x="314" y="328" width="16" height="16"/>
+<rect class="z" x="332" y="328" width="16" height="16"/>
+<rect class="z" x="350" y="328" width="16" height="16"/>
+<rect class="z" x="378" y="328" width="16" height="16"/>
+<rect class="z" x="396" y="328" width="16" height="16"/>
+<rect class="z" x="414" y="328" width="16" height="16"/>
+<rect class="z" x="432" y="328" width="16" height="16"/>
+<rect class="m k1" x="450" y="328" width="16" height="16"><title>product 18, c22: -2</title></rect>
+<rect class="z" x="468" y="328" width="16" height="16"/>
+<rect class="z" x="486" y="328" width="16" height="16"/>
+<rect class="p k1" x="504" y="328" width="16" height="16"><title>product 18, c23: 2</title></rect>
+<rect class="z" x="522" y="328" width="16" height="16"/>
+</g>
+<g class="prow" data-row="19" tabindex="0" aria-label="Product 19">
+<rect class="rowhit" x="0" y="345" width="544" height="18"/>
+<text class="gn" x="26" y="357.5" text-anchor="end">19</text>
+<rect class="z" x="34" y="346" width="16" height="16"/>
+<rect class="z" x="52" y="346" width="16" height="16"/>
+<rect class="z" x="70" y="346" width="16" height="16"/>
+<rect class="z" x="88" y="346" width="16" height="16"/>
+<rect class="z" x="106" y="346" width="16" height="16"/>
+<rect class="p k0" x="124" y="346" width="16" height="16"><title>product 19, a23: 1</title></rect>
+<rect class="z" x="142" y="346" width="16" height="16"/>
+<rect class="p k2" x="160" y="346" width="16" height="16"><title>product 19, a32: 4</title></rect>
+<rect class="z" x="178" y="346" width="16" height="16"/>
+<rect class="z" x="206" y="346" width="16" height="16"/>
+<rect class="z" x="224" y="346" width="16" height="16"/>
+<rect class="z" x="242" y="346" width="16" height="16"/>
+<rect class="p k2" x="260" y="346" width="16" height="16"><title>product 19, b21: 1/4</title></rect>
+<rect class="inv" x="264.8" y="350.8" width="6.4" height="6.4"/>
+<rect class="m k1" x="278" y="346" width="16" height="16"><title>product 19, b22: -1/2</title></rect>
+<rect class="inv" x="282.8" y="350.8" width="6.4" height="6.4"/>
+<rect class="z" x="296" y="346" width="16" height="16"/>
+<rect class="z" x="314" y="346" width="16" height="16"/>
+<rect class="z" x="332" y="346" width="16" height="16"/>
+<rect class="p k0" x="350" y="346" width="16" height="16"><title>product 19, b33: 1</title></rect>
+<rect class="z" x="378" y="346" width="16" height="16"/>
+<rect class="z" x="396" y="346" width="16" height="16"/>
+<rect class="p k0" x="414" y="346" width="16" height="16"><title>product 19, c31: 1</title></rect>
+<rect class="z" x="432" y="346" width="16" height="16"/>
+<rect class="z" x="450" y="346" width="16" height="16"/>
+<rect class="z" x="468" y="346" width="16" height="16"/>
+<rect class="z" x="486" y="346" width="16" height="16"/>
+<rect class="p k0" x="504" y="346" width="16" height="16"><title>product 19, c23: 1</title></rect>
+<rect class="z" x="522" y="346" width="16" height="16"/>
+</g>
+<g class="prow" data-row="20" tabindex="0" aria-label="Product 20">
+<rect class="rowhit" x="0" y="363" width="544" height="18"/>
+<text class="gn" x="26" y="375.5" text-anchor="end">20</text>
+<rect class="z" x="34" y="364" width="16" height="16"/>
+<rect class="z" x="52" y="364" width="16" height="16"/>
+<rect class="z" x="70" y="364" width="16" height="16"/>
+<rect class="z" x="88" y="364" width="16" height="16"/>
+<rect class="z" x="106" y="364" width="16" height="16"/>
+<rect class="m k3" x="124" y="364" width="16" height="16"><title>product 20, a23: -1/8</title></rect>
+<rect class="inv" x="128.8" y="368.8" width="6.4" height="6.4"/>
+<rect class="z" x="142" y="364" width="16" height="16"/>
+<rect class="z" x="160" y="364" width="16" height="16"/>
+<rect class="z" x="178" y="364" width="16" height="16"/>
+<rect class="m k1" x="206" y="364" width="16" height="16"><title>product 20, b11: -1/2</title></rect>
+<rect class="inv" x="210.8" y="368.8" width="6.4" height="6.4"/>
+<rect class="z" x="224" y="364" width="16" height="16"/>
+<rect class="z" x="242" y="364" width="16" height="16"/>
+<rect class="p k0" x="260" y="364" width="16" height="16"><title>product 20, b21: 1</title></rect>
+<rect class="z" x="278" y="364" width="16" height="16"/>
+<rect class="z" x="296" y="364" width="16" height="16"/>
+<rect class="p k0" x="314" y="364" width="16" height="16"><title>product 20, b31: 1</title></rect>
+<rect class="z" x="332" y="364" width="16" height="16"/>
+<rect class="z" x="350" y="364" width="16" height="16"/>
+<rect class="z" x="378" y="364" width="16" height="16"/>
+<rect class="m k3" x="396" y="364" width="16" height="16"><title>product 20, c21: -8</title></rect>
+<rect class="p k1" x="414" y="364" width="16" height="16"><title>product 20, c31: 2</title></rect>
+<rect class="z" x="432" y="364" width="16" height="16"/>
+<rect class="z" x="450" y="364" width="16" height="16"/>
+<rect class="z" x="468" y="364" width="16" height="16"/>
+<rect class="z" x="486" y="364" width="16" height="16"/>
+<rect class="z" x="504" y="364" width="16" height="16"/>
+<rect class="z" x="522" y="364" width="16" height="16"/>
+</g>
+<g class="prow" data-row="21" tabindex="0" aria-label="Product 21">
+<rect class="rowhit" x="0" y="381" width="544" height="18"/>
+<text class="gn" x="26" y="393.5" text-anchor="end">21</text>
+<rect class="z" x="34" y="382" width="16" height="16"/>
+<rect class="z" x="52" y="382" width="16" height="16"/>
+<rect class="p k1" x="70" y="382" width="16" height="16"><title>product 21, a13: 1/2</title></rect>
+<rect class="inv" x="74.8" y="386.8" width="6.4" height="6.4"/>
+<rect class="z" x="88" y="382" width="16" height="16"/>
+<rect class="z" x="106" y="382" width="16" height="16"/>
+<rect class="m k1" x="124" y="382" width="16" height="16"><title>product 21, a23: -1/2</title></rect>
+<rect class="inv" x="128.8" y="386.8" width="6.4" height="6.4"/>
+<rect class="z" x="142" y="382" width="16" height="16"/>
+<rect class="z" x="160" y="382" width="16" height="16"/>
+<rect class="m k1" x="178" y="382" width="16" height="16"><title>product 21, a33: -2</title></rect>
+<rect class="z" x="206" y="382" width="16" height="16"/>
+<rect class="z" x="224" y="382" width="16" height="16"/>
+<rect class="z" x="242" y="382" width="16" height="16"/>
+<rect class="z" x="260" y="382" width="16" height="16"/>
+<rect class="z" x="278" y="382" width="16" height="16"/>
+<rect class="z" x="296" y="382" width="16" height="16"/>
+<rect class="m k1" x="314" y="382" width="16" height="16"><title>product 21, b31: -1/2</title></rect>
+<rect class="inv" x="318.8" y="386.8" width="6.4" height="6.4"/>
+<rect class="p k1" x="332" y="382" width="16" height="16"><title>product 21, b32: 2</title></rect>
+<rect class="p k1" x="350" y="382" width="16" height="16"><title>product 21, b33: 2</title></rect>
+<rect class="z" x="378" y="382" width="16" height="16"/>
+<rect class="z" x="396" y="382" width="16" height="16"/>
+<rect class="p k0" x="414" y="382" width="16" height="16"><title>product 21, c31: 1</title></rect>
+<rect class="z" x="432" y="382" width="16" height="16"/>
+<rect class="z" x="450" y="382" width="16" height="16"/>
+<rect class="z" x="468" y="382" width="16" height="16"/>
+<rect class="z" x="486" y="382" width="16" height="16"/>
+<rect class="z" x="504" y="382" width="16" height="16"/>
+<rect class="z" x="522" y="382" width="16" height="16"/>
+</g>
+<g class="prow" data-row="22" tabindex="0" aria-label="Product 22">
+<rect class="rowhit" x="0" y="399" width="544" height="18"/>
+<text class="gn" x="26" y="411.5" text-anchor="end">22</text>
+<rect class="z" x="34" y="400" width="16" height="16"/>
+<rect class="p k0" x="52" y="400" width="16" height="16"><title>product 22, a12: 1</title></rect>
+<rect class="z" x="70" y="400" width="16" height="16"/>
+<rect class="p k0" x="88" y="400" width="16" height="16"><title>product 22, a21: 1</title></rect>
+<rect class="z" x="106" y="400" width="16" height="16"/>
+<rect class="z" x="124" y="400" width="16" height="16"/>
+<rect class="z" x="142" y="400" width="16" height="16"/>
+<rect class="m k1" x="160" y="400" width="16" height="16"><title>product 22, a32: -2</title></rect>
+<rect class="z" x="178" y="400" width="16" height="16"/>
+<rect class="z" x="206" y="400" width="16" height="16"/>
+<rect class="z" x="224" y="400" width="16" height="16"/>
+<rect class="p k0" x="242" y="400" width="16" height="16"><title>product 22, b13: 1</title></rect>
+<rect class="z" x="260" y="400" width="16" height="16"/>
+<rect class="p k0" x="278" y="400" width="16" height="16"><title>product 22, b22: 1</title></rect>
+<rect class="z" x="296" y="400" width="16" height="16"/>
+<rect class="z" x="314" y="400" width="16" height="16"/>
+<rect class="z" x="332" y="400" width="16" height="16"/>
+<rect class="z" x="350" y="400" width="16" height="16"/>
+<rect class="z" x="378" y="400" width="16" height="16"/>
+<rect class="z" x="396" y="400" width="16" height="16"/>
+<rect class="z" x="414" y="400" width="16" height="16"/>
+<rect class="p k0" x="432" y="400" width="16" height="16"><title>product 22, c12: 1</title></rect>
+<rect class="z" x="450" y="400" width="16" height="16"/>
+<rect class="z" x="468" y="400" width="16" height="16"/>
+<rect class="z" x="486" y="400" width="16" height="16"/>
+<rect class="p k0" x="504" y="400" width="16" height="16"><title>product 22, c23: 1</title></rect>
+<rect class="z" x="522" y="400" width="16" height="16"/>
+</g>
+<g class="prow" data-row="23" tabindex="0" aria-label="Product 23">
+<rect class="rowhit" x="0" y="417" width="544" height="18"/>
+<text class="gn" x="26" y="429.5" text-anchor="end">23</text>
+<rect class="z" x="34" y="418" width="16" height="16"/>
+<rect class="z" x="52" y="418" width="16" height="16"/>
+<rect class="z" x="70" y="418" width="16" height="16"/>
+<rect class="z" x="88" y="418" width="16" height="16"/>
+<rect class="z" x="106" y="418" width="16" height="16"/>
+<rect class="z" x="124" y="418" width="16" height="16"/>
+<rect class="p k1" x="142" y="418" width="16" height="16"><title>product 23, a31: 2</title></rect>
+<rect class="p k0" x="160" y="418" width="16" height="16"><title>product 23, a32: 1</title></rect>
+<rect class="z" x="178" y="418" width="16" height="16"/>
+<rect class="z" x="206" y="418" width="16" height="16"/>
+<rect class="z" x="224" y="418" width="16" height="16"/>
+<rect class="z" x="242" y="418" width="16" height="16"/>
+<rect class="z" x="260" y="418" width="16" height="16"/>
+<rect class="p k0" x="278" y="418" width="16" height="16"><title>product 23, b22: 1</title></rect>
+<rect class="z" x="296" y="418" width="16" height="16"/>
+<rect class="z" x="314" y="418" width="16" height="16"/>
+<rect class="p k1" x="332" y="418" width="16" height="16"><title>product 23, b32: 2</title></rect>
+<rect class="z" x="350" y="418" width="16" height="16"/>
+<rect class="z" x="378" y="418" width="16" height="16"/>
+<rect class="z" x="396" y="418" width="16" height="16"/>
+<rect class="p k1" x="414" y="418" width="16" height="16"><title>product 23, c31: 2</title></rect>
+<rect class="p k1" x="432" y="418" width="16" height="16"><title>product 23, c12: 2</title></rect>
+<rect class="z" x="450" y="418" width="16" height="16"/>
+<rect class="p k0" x="468" y="418" width="16" height="16"><title>product 23, c32: 1</title></rect>
+<rect class="z" x="486" y="418" width="16" height="16"/>
+<rect class="z" x="504" y="418" width="16" height="16"/>
+<rect class="z" x="522" y="418" width="16" height="16"/>
+</g>
+</svg>
+<figcaption>Scheme R, one row per product. Columns: the nine entries of A, of B, and of C = AB. Teal is a positive coefficient,
+red a negative one; lighter cells are larger powers of two (2, 4, 8), and a hollow centre marks a reciprocal (1/2, 1/4, 1/8).
+Select a row to read its product.</figcaption>
+<p class="readout" id="readout" aria-live="polite">Select a row of the grid to read the product it encodes.</p>
+</figure>
+<script type="application/json" id="hero-data">{"1": "<span class=\"ro-n\">Product 1</span> (\u2212a<sub>12</sub> + a<sub>22</sub> + 4\u2009a<sub>32</sub>)\u2009\u00d7\u2009(\u22121/4\u2009b<sub>21</sub> + b<sub>22</sub> + b<sub>23</sub>), added to c<sub>23</sub>. 7 nonzero coefficients.", "2": "<span class=\"ro-n\">Product 2</span> (a<sub>12</sub>)\u2009\u00d7\u2009(\u2212b<sub>13</sub> + b<sub>23</sub>), added to c<sub>13</sub> and c<sub>23</sub>. 5 nonzero coefficients.", "3": "<span class=\"ro-n\">Product 3</span> (\u22121/8\u2009a<sub>12</sub>)\u2009\u00d7\u2009(b<sub>21</sub>), added to c<sub>11</sub> and c<sub>23</sub>, with weights \u22128 and 2. 4 nonzero coefficients.", "4": "<span class=\"ro-n\">Product 4</span> (1/4\u2009a<sub>13</sub> \u2212 2\u2009a<sub>31</sub> \u2212 a<sub>32</sub>)\u2009\u00d7\u2009(\u22121/2\u2009b<sub>13</sub> + b<sub>32</sub>), added to c<sub>12</sub> and c<sub>33</sub>, with weights 4 and 1. 7 nonzero coefficients.", "5": "<span class=\"ro-n\">Product 5</span> (1/4\u2009a<sub>22</sub> \u2212 1/4\u2009a<sub>23</sub>)\u2009\u00d7\u2009(b<sub>21</sub>), added to c<sub>21</sub> and c<sub>23</sub>, with weights 4 and 1. 5 nonzero coefficients.", "6": "<span class=\"ro-n\">Product 6</span> (a<sub>23</sub> \u2212 8\u2009a<sub>31</sub>)\u2009\u00d7\u2009(\u22121/8\u2009b<sub>11</sub> + 1/2\u2009b<sub>22</sub> + b<sub>32</sub>), added to c<sub>31</sub> and c<sub>22</sub>. 7 nonzero coefficients.", "7": "<span class=\"ro-n\">Product 7</span> (1/4\u2009a<sub>21</sub> + 1/8\u2009a<sub>23</sub>)\u2009\u00d7\u2009(b<sub>11</sub>), added to c<sub>21</sub> and c<sub>22</sub>, with weights 4 and 1. 5 nonzero coefficients.", "8": "<span class=\"ro-n\">Product 8</span> (a<sub>11</sub> + a<sub>12</sub> \u2212 1/2\u2009a<sub>13</sub>)\u2009\u00d7\u2009(b<sub>13</sub>), added to c<sub>12</sub> and c<sub>13</sub>, with weights \u22121 and 1. 6 nonzero coefficients.", "9": "<span class=\"ro-n\">Product 9</span> (\u22121/4\u2009a<sub>13</sub> \u2212 a<sub>32</sub> + a<sub>33</sub>)\u2009\u00d7\u2009(b<sub>32</sub> + b<sub>33</sub>), added to c<sub>31</sub> and c<sub>33</sub>, with weights 4 and 1. 7 nonzero coefficients.", "10": "<span class=\"ro-n\">Product 10</span> (a<sub>32</sub>)\u2009\u00d7\u2009(\u22121/2\u2009b<sub>13</sub> + b<sub>23</sub> + b<sub>33</sub>), added to c<sub>23</sub> and c<sub>33</sub>, with weights \u22124 and 1. 6 nonzero coefficients.", "11": "<span class=\"ro-n\">Product 11</span> (\u22121/2\u2009a<sub>21</sub> \u2212 2\u2009a<sub>31</sub>)\u2009\u00d7\u2009(1/2\u2009b<sub>11</sub> \u2212 2\u2009b<sub>12</sub> + 2\u2009b<sub>22</sub>), added to c<sub>12</sub> and c<sub>22</sub>. 7 nonzero coefficients.", "12": "<span class=\"ro-n\">Product 12</span> (1/4\u2009a<sub>13</sub>)\u2009\u00d7\u2009(1/2\u2009b<sub>13</sub> + b<sub>33</sub>), added to c<sub>13</sub> and c<sub>33</sub>, with weights 4 and 1. 5 nonzero coefficients.", "13": "<span class=\"ro-n\">Product 13</span> (a<sub>11</sub> \u2212 a<sub>21</sub> \u2212 4\u2009a<sub>31</sub>)\u2009\u00d7\u2009(\u22121/4\u2009b<sub>11</sub> + b<sub>12</sub> + b<sub>13</sub>), added to c<sub>12</sub>. 7 nonzero coefficients.", "14": "<span class=\"ro-n\">Product 14</span> (1/4\u2009a<sub>13</sub>)\u2009\u00d7\u2009(b<sub>31</sub>), added to c<sub>11</sub> and c<sub>31</sub>, with weights 4 and 1. 4 nonzero coefficients.", "15": "<span class=\"ro-n\">Product 15</span> (\u22122\u2009a<sub>31</sub>)\u2009\u00d7\u2009(\u22121/2\u2009b<sub>12</sub> + b<sub>22</sub> + b<sub>32</sub>), added to c<sub>22</sub> and c<sub>32</sub>, with weights \u22124 and 1. 6 nonzero coefficients.", "16": "<span class=\"ro-n\">Product 16</span> (1/4\u2009a<sub>11</sub>)\u2009\u00d7\u2009(b<sub>11</sub>), added to c<sub>11</sub> and c<sub>12</sub>, with weights 4 and 1. 4 nonzero coefficients.", "17": "<span class=\"ro-n\">Product 17</span> (a<sub>31</sub> + a<sub>32</sub> \u2212 1/2\u2009a<sub>33</sub>)\u2009\u00d7\u2009(b<sub>32</sub>), added to c<sub>32</sub> and c<sub>33</sub>, with weights \u22122 and 2. 6 nonzero coefficients.", "18": "<span class=\"ro-n\">Product 18</span> (\u22121/2\u2009a<sub>21</sub> \u2212 1/2\u2009a<sub>22</sub> + 1/4\u2009a<sub>23</sub>)\u2009\u00d7\u2009(b<sub>22</sub>), added to c<sub>22</sub> and c<sub>23</sub>, with weights \u22122 and 2. 6 nonzero coefficients.", "19": "<span class=\"ro-n\">Product 19</span> (a<sub>23</sub> + 4\u2009a<sub>32</sub>)\u2009\u00d7\u2009(1/4\u2009b<sub>21</sub> \u2212 1/2\u2009b<sub>22</sub> + b<sub>33</sub>), added to c<sub>31</sub> and c<sub>23</sub>. 7 nonzero coefficients.", "20": "<span class=\"ro-n\">Product 20</span> (\u22121/8\u2009a<sub>23</sub>)\u2009\u00d7\u2009(\u22121/2\u2009b<sub>11</sub> + b<sub>21</sub> + b<sub>31</sub>), added to c<sub>21</sub> and c<sub>31</sub>, with weights \u22128 and 2. 6 nonzero coefficients.", "21": "<span class=\"ro-n\">Product 21</span> (1/2\u2009a<sub>13</sub> \u2212 1/2\u2009a<sub>23</sub> \u2212 2\u2009a<sub>33</sub>)\u2009\u00d7\u2009(\u22121/2\u2009b<sub>31</sub> + 2\u2009b<sub>32</sub> + 2\u2009b<sub>33</sub>), added to c<sub>31</sub>. 7 nonzero coefficients.", "22": "<span class=\"ro-n\">Product 22</span> (a<sub>12</sub> + a<sub>21</sub> \u2212 2\u2009a<sub>32</sub>)\u2009\u00d7\u2009(b<sub>13</sub> + b<sub>22</sub>), added to c<sub>12</sub> and c<sub>23</sub>. 7 nonzero coefficients.", "23": "<span class=\"ro-n\">Product 23</span> (2\u2009a<sub>31</sub> + a<sub>32</sub>)\u2009\u00d7\u2009(b<sub>22</sub> + 2\u2009b<sub>32</sub>), added to c<sub>31</sub>, c<sub>12</sub> and c<sub>32</sub>, with weights 2, 2 and 1. 7 nonzero coefficients."}</script>
+</section>
+<section class="intro-cols">
+<div>
+<h2>What was found</h2>
+<p>No rank-23 scheme with support 137 or less, and no scheme of rank 22. Rank 22 is impossible for schemes with integer
+coefficients, because the rank over the two-element field is 23 (Tomar 2026). The campaign's positive results are certificates:
+no scheme of support 137 that is valid modulo 3 or modulo 5 differs from R in five or fewer products; over every field, none keeps
+the supports of 18 of R's products; and no flip path through 3-primitive schemes takes R below 138.
+<a href="results.html">All results with their conditions</a>.</p>
+</div>
+<div>
+<h2>Where to read</h2>
+<p>The <a href="paper.html">paper</a> states the results in 14 pages. The <a href="report/index.html">campaign report</a> describes
+every experiment, its controls and its failures. The <a href="phases.html">phases</a> page follows the work in order, the
+<a href="ledger.html">ledger</a> records every registered run, and the <a href="files/index.html">file index</a> reaches every
+program, log and data file.</p>
+</div>
+</section>
+<h2>At a glance</h2>
+<div class="tbl-scroll"><table class="data glance"><tbody><tr><th scope="row">Phases</th><td>21, from 4 October to 12 December 2026</td></tr><tr><th scope="row">Report</th><td>256,152 words in 29 sections, with six appendices</td></tr><tr><th scope="row">Run ledger</th><td>644 hash-chained entries, chain verified when this site was built</td></tr><tr><th scope="row">Repository</th><td>42,017 files in 3,471 folders, 5.4 GB</td></tr><tr><th scope="row">Documents</th><td>1,430 Markdown documents, 130 tables and 137 figures</td></tr><tr><th scope="row">References</th><td>81 works, each checked against its record</td></tr></tbody></table></div>
+<h2>Using the data</h2>
+<p>Every scheme file is exact over the rationals and can be checked against the 729 Brent equations with any computer algebra
+system; the <a href="schemes.html">schemes</a> page shows the reference schemes, verified when this site was built. The
+<a href="downloads.html">downloads</a> page links the release archive, the paper and its sources. Code is under the MIT licence;
+data, text and records are under CC BY 4.0 (<a href="cite.html">how to cite</a>).</p>
+
+</main>
+</div>
+<footer class="foot">
+<div class="foot-inner">
+<p>Built from commit <a href="https://github.com/sarang-kernel/mm3x3-sparse-schemes/tree/678567e161aca89afc6cfd34ccd9b21a44031e35"><code>678567e161ac</code></a> of <a href="https://github.com/sarang-kernel/mm3x3-sparse-schemes">sarang-kernel/mm3x3-sparse-schemes</a>, committed 16 December 2026, 04:39 UTC. Code is under the MIT licence; data, text and records are under CC BY 4.0. <a href="cite.html">How to cite</a>.</p>
+</div>
+</footer>
+</body>
+</html>

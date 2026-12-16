@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Result: no support-137 scheme within 4 products of the 138 (mod 3) — exhaustive | Sparse rank-23 schemes</title>
+<meta name="description" content="Record of a computational search for sparse rank-23 schemes for 3x3 matrix multiplication: results, certificates, data and failures.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&family=Schibsted+Grotesk:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="../../../../../../../assets/site.css">
+<script defer src="../../../../../../../assets/site.js"></script>
+</head>
+<body data-root="../../../../../../../">
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+<div class="top-inner">
+<a class="brand" href="../../../../../../../index.html">Sparse rank-23 schemes<span class="brand-sub"> for 3×3 matrix multiplication</span></a>
+<nav class="nav" aria-label="Site"><a href="../../../../../../../index.html">Overview</a><a href="../../../../../../../results.html">Results</a><a href="../../../../../../../paper.html">Paper</a><a href="../../../../../../../report/index.html">Report</a><a href="../../../../../../../phases.html">Phases</a><a href="../../../../../../../schemes.html">Schemes</a><a href="../../../../../../../ledger.html">Ledger</a><a href="../../../../../../../docs/index.html" aria-current="page">Documents</a><a href="../../../../../../../files/index.html">Files</a><a href="../../../../../../../figures.html">Figures</a><a href="../../../../../../../references.html">References</a><a href="../../../../../../../downloads.html">Downloads</a><a href="../../../../../../../search.html">Search</a></nav>
+</div>
+</header>
+<div class="frame no-side">
+
+<main id="main" class="main">
+<p class="crumbs"><a href="../../../../../../index.html">Documents</a> / <a href="../../../../../../../files/campaign/index.html">campaign</a> / <a href="../../../../../../../files/campaign/phase3/index.html">phase3</a> / <a href="../../../../../../../files/campaign/phase3/trackP/index.html">trackP</a> / <a href="../../../../../../../files/campaign/phase3/trackP/archive/index.html">archive</a> / <a href="../../../../../../../files/campaign/phase3/trackP/archive/mm3x3_campaign_archive/index.html">mm3x3_campaign_archive</a> / <a href="../../../../../../../files/campaign/phase3/trackP/archive/mm3x3_campaign_archive/results/index.html">results</a> / RESULT_m4_exhaustive.md</p><p class="meta">3.4 KB. <a href="https://github.com/sarang-kernel/mm3x3-sparse-schemes/blob/678567e161aca89afc6cfd34ccd9b21a44031e35/campaign/phase3/trackP/archive/mm3x3_campaign_archive/results/RESULT_m4_exhaustive.md">View on GitHub</a>, <a href="https://raw.githubusercontent.com/sarang-kernel/mm3x3-sparse-schemes/678567e161aca89afc6cfd34ccd9b21a44031e35/campaign/phase3/trackP/archive/mm3x3_campaign_archive/results/RESULT_m4_exhaustive.md">raw Markdown</a>.</p><article class="doc"><h1 id="result-no-support-137-scheme-within-4-products-of-the-138-mod-3--exhaustive">Result: no support-137 scheme within 4 products of the 138 (mod 3) — exhaustive</h1>
+<p>Pre-registration: <code>PREREG_m4_sweep.md</code> (saved before launch). All stop rules held; the sweep ended on
+&quot;completed&quot;. Log: <code>m4_log.jsonl</code> (one JSON line per instance).</p>
+<h2 id="statement">Statement</h2>
+<p><strong>Proven mod 3:</strong> there is no scheme of rank 23, valid mod 3, with support &lt;= 137, that shares at least 19 of
+its 23 rank-one terms with the 138 (mod 3). No mirror symmetry is imposed on the rebuilt products.</p>
+<p>Consequence over Q: no rational rank-23 scheme with support &lt;= 137 whose coefficients are all 3-adic units
+(no factor 3 in any numerator or denominator -- this includes every +/-2^k scheme) and which agrees with the 138
+on 19 rank-one terms modulo 3.</p>
+<h2 id="evidence">Evidence</h2>
+<table>
+<thead>
+<tr>
+<th>item</th>
+<th>value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>four-sets of products</td>
+<td>all C(23,4) = 8,855</td>
+</tr>
+<tr>
+<td>instances solved</td>
+<td>4,465 mirror-orbit representatives (mirror verified to be a tensor symmetry fixing the 138 mod 3)</td>
+</tr>
+<tr>
+<td>independent coverage check</td>
+<td>8,855 / 8,855 four-sets covered by a logged instance or its mirror image; 0 missing</td>
+</tr>
+<tr>
+<td>result</td>
+<td>4,465 / 4,465 UNSAT at budget 137; 0 SAT, 0 timeout, 0 limit, 0 error</td>
+</tr>
+<tr>
+<td>solve time per instance</td>
+<td>min 8.4 s, median 18.3 s, max 46.4 s (limit 300 s)</td>
+</tr>
+<tr>
+<td>compute</td>
+<td>23.7 CPU-hours, ~3.5 h wall on 7 workers</td>
+</tr>
+<tr>
+<td>calibration gate (run at each launch)</td>
+<td>5/5 random four-sets SAT at budget 138, support 138</td>
+</tr>
+<tr>
+<td>solver calibration</td>
+<td>6/6 SAT at 138 and 16/16 UNSAT at 137 before the sweep</td>
+</tr>
+</tbody>
+</table>
+<p>Phase 1 (the 780 representatives containing slot 2, the near-miss slot) completed first: 780/780 UNSAT.</p>
+<h2 id="scope-and-what-this-does-not-exclude">Scope and what this does not exclude</h2>
+<ul>
+<li><strong>Mod 3 only.</strong> A 137 with a coefficient involving 1/3 does not reduce mod 3 and is not covered.</li>
+<li><strong>Neighbourhood in the 138's own basis.</strong> &quot;Shares 19 rank-one terms&quot; is not up to basis change; a 137 lying
+near a gauge-transformed copy of the 138 is not excluded.</li>
+<li><strong>Solver trust.</strong> UNSAT comes from CaDiCaL 1.5.3 via pysat using <code>gf3lns.py</code>'s encoding unchanged. Proof
+certificates (DRAT) were not exported, the same standard as the existing mod-3 claims in the corpus.</li>
+</ul>
+<h2 id="where-it-sits">Where it sits</h2>
+<p>The analogous statement for the previous record already existed: all 8,855 four-product (and 33,649
+five-product) rebuilds of Smirnov's 139 were certified impossible at 138, mod 2. This is the same statement for
+the current record at the next support level, mod 3, which is the prime that can see its +/-2^k coefficients.
+Together with the earlier symmetric exclusions, both the symmetric and the non-symmetric small neighbourhoods
+of the 138 are now closed mod 3.</p>
+<h2 id="incident">Incident</h2>
+<p>The driver crashed once at 2,446 instances: on Windows <code>os.replace</code> raises PermissionError when another
+process holds the target file open, and the monitor was reading the status file at that moment. The append-only
+log was intact (2,446 parseable lines, no duplicates) and no workers were orphaned; status writes now retry, and
+the run resumed from the log within the pre-registered time budget.</p>
+<h2 id="next-in-order-of-cost">Next, in order of cost</h2>
+<ol>
+<li><strong>m = 5, mod 3</strong> (33,649 five-sets, ~16.9k orbits): the direct extension. Instances will be slower; expect on
+the order of 100+ CPU-hours, which calls for remote compute.</li>
+<li><strong>m = 4, mod 5</strong> (the thirds world, with the general-p encoding): roughly 8x the clauses per product, so
+order 10x this sweep's cost.</li>
+<li>A gauge-aware neighbourhood (rebuild after a basis change), which neither this sweep nor any earlier one covers.</li>
+</ol>
+</article>
+</main>
+</div>
+<footer class="foot">
+<div class="foot-inner">
+<p>Built from commit <a href="https://github.com/sarang-kernel/mm3x3-sparse-schemes/tree/678567e161aca89afc6cfd34ccd9b21a44031e35"><code>678567e161ac</code></a> of <a href="https://github.com/sarang-kernel/mm3x3-sparse-schemes">sarang-kernel/mm3x3-sparse-schemes</a>, committed 16 December 2026, 04:39 UTC. Code is under the MIT licence; data, text and records are under CC BY 4.0. <a href="../../../../../../../cite.html">How to cite</a>.</p>
+</div>
+</footer>
+</body>
+</html>

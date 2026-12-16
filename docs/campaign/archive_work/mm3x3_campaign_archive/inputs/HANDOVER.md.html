@@ -1,0 +1,302 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Handover: sparsest 3×3 matrix multiplication with 23 products (target: support 137) | Sparse rank-23 schemes</title>
+<meta name="description" content="Record of a computational search for sparse rank-23 schemes for 3x3 matrix multiplication: results, certificates, data and failures.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&family=Schibsted+Grotesk:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="../../../../../assets/site.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+<script defer src="../../../../../assets/site.js"></script>
+</head>
+<body data-root="../../../../../">
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+<div class="top-inner">
+<a class="brand" href="../../../../../index.html">Sparse rank-23 schemes<span class="brand-sub"> for 3×3 matrix multiplication</span></a>
+<nav class="nav" aria-label="Site"><a href="../../../../../index.html">Overview</a><a href="../../../../../results.html">Results</a><a href="../../../../../paper.html">Paper</a><a href="../../../../../report/index.html">Report</a><a href="../../../../../phases.html">Phases</a><a href="../../../../../schemes.html">Schemes</a><a href="../../../../../ledger.html">Ledger</a><a href="../../../../../docs/index.html" aria-current="page">Documents</a><a href="../../../../../files/index.html">Files</a><a href="../../../../../figures.html">Figures</a><a href="../../../../../references.html">References</a><a href="../../../../../downloads.html">Downloads</a><a href="../../../../../search.html">Search</a></nav>
+</div>
+</header>
+<div class="frame no-side">
+
+<main id="main" class="main">
+<p class="crumbs"><a href="../../../../index.html">Documents</a> / <a href="../../../../../files/campaign/index.html">campaign</a> / <a href="../../../../../files/campaign/archive_work/index.html">archive_work</a> / <a href="../../../../../files/campaign/archive_work/mm3x3_campaign_archive/index.html">mm3x3_campaign_archive</a> / <a href="../../../../../files/campaign/archive_work/mm3x3_campaign_archive/inputs/index.html">inputs</a> / HANDOVER.md</p><p class="meta">12.5 KB. <a href="https://github.com/sarang-kernel/mm3x3-sparse-schemes/blob/678567e161aca89afc6cfd34ccd9b21a44031e35/campaign/archive_work/mm3x3_campaign_archive/inputs/HANDOVER.md">View on GitHub</a>, <a href="https://raw.githubusercontent.com/sarang-kernel/mm3x3-sparse-schemes/678567e161aca89afc6cfd34ccd9b21a44031e35/campaign/archive_work/mm3x3_campaign_archive/inputs/HANDOVER.md">raw Markdown</a>.</p><article class="doc"><h1 id="handover-sparsest-33-matrix-multiplication-with-23-products-target-support-137">Handover: sparsest 3×3 matrix multiplication with 23 products (target: support 137)</h1>
+<p>You are joining a running hunt as a <strong>parallel worker</strong>. Another session (Lane A) keeps working in its
+own environment; you own <strong>Lane B</strong> (section 7). Nothing is shared automatically between you: the human relays
+results. Read sections 1–3, then <strong>write down five ideas of your own before you read section 4</strong> (section 9
+explains why).</p>
+<hr />
+<h2 id="1-the-problem-and-the-rules-hill-alejandrozumatrix-multiplication-tensor-3x3">1. The problem and the rules (hill <code>alejandrozu/matrix-multiplication-tensor-3x3</code>)</h2>
+<ul>
+<li>A scheme is 23 products. Product t computes <code>L_t(A) = Σ_i U[t][i]·A[i]</code>, <code>R_t(B) = Σ_j V[t][j]·B[j]</code>,
+<code>M_t = L_t(A)·R_t(B)</code> (order kept, so schemes work over noncommutative rings), and
+<code>C[row][col] = Σ_t W[t][3·col + row] · M_t</code>.</li>
+<li>A and B are <strong>row-major</strong> (index 3·row + col). <strong>W is column-major</strong> (index 3·col + row). Getting this wrong
+produces exactly 36 failing identities: that is the signature of a convention bug.</li>
+<li>Correctness = all <strong>729 Brent identities hold exactly over the rationals</strong>. Mod-p validity is not enough.</li>
+<li>Score: rank first (fewer products), then <strong>support</strong> = number of nonzero coefficients in U, V, W. Lower is
+better. Naive additions = support − 55.</li>
+<li>Submission: a directory with exactly one file <code>solution.json</code>:
+<code>{&quot;u&quot;: [[...9...] ×23], &quot;v&quot;: [...], &quot;w&quot;: [...]}</code>; integers as JSON ints, other rationals as <code>[num, den]</code>
+with den &gt; 0; |num|, den ≤ 1,000,000.</li>
+</ul>
+<h2 id="2-where-things-stand-as-of-2026-10-01">2. Where things stand (as of 2026-10-01)</h2>
+<table>
+<thead>
+<tr>
+<th>Scheme</th>
+<th>Support</th>
+<th>Coefficients</th>
+<th>Status</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Best known: <code>data/best138_solution.json</code></strong></td>
+<td><strong>138</strong></td>
+<td>±1, ±2, ±4, ±8, ±½, ±¼, ±⅛</td>
+<td>Reproduced independently by Lane A from a friend's report (C. Sharma et al., Sep 30 2026). Passes all checks below. Official hill run not done by us.</td>
+</tr>
+<tr>
+<td>Smirnov 2013 (<code>data/smirnov139_solution.json</code>)</td>
+<td>139</td>
+<td>±1</td>
+<td>Best with ±1 coefficients; floor of the ±1 world as far as anyone knows</td>
+</tr>
+<tr>
+<td>Best non-Smirnov families</td>
+<td>140</td>
+<td>±1</td>
+<td>From the 17,376-scheme Heule–Kauers–Seidl collection</td>
+</tr>
+<tr>
+<td>Laderman 1976 (hill baseline)</td>
+<td>153</td>
+<td>±1</td>
+<td>—</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Goal: support 137 (or lower), rank 23, exact rationals.</strong> Rank 22 is a famous open problem; don't expect it.</p>
+<h2 id="3-verified-facts-you-can-build-on">3. Verified facts you can build on</h2>
+<ol>
+<li><strong>Reduction law.</strong> A rational scheme whose coefficients are units mod p (no p in numerators or
+denominators) reduces mod p to a valid scheme <strong>with the same support</strong>. So: ±1-only schemes ↔ mod 2;
+powers of two (±2^k) ↔ visible mod 3 (2 ≡ −1); thirds and 3 ↔ visible mod 5 or 7.</li>
+<li><strong>The 138's zero pattern is impossible mod 2.</strong> Every mod-2 method is blind to it by construction. This is
+why weeks of ±1 work (including ours) never found it.</li>
+<li><strong>Planted core.</strong> In Smirnov's 139 (and the 138) each of the 27 needed products a_ij·b_jk·c_ki is computed
+by exactly one product (19 products compute one each, 4 compute two). Fixing those 81 &quot;core&quot; entries to 1
+and searching the rest mod 3 with a hard cap on nonzeros is what found the 138 (<code>walk3.c</code>).</li>
+<li><strong>The 138 is exactly mirror-symmetric mod 3</strong> under Smirnov's order-2 symmetry (a transpose-type map; a
+permutation of the 621 coefficient positions, <code>data/mirror_map.txt</code>; it maps product slot t to <code>pi[t]</code>,
+<code>data/pi.txt</code>). Smirnov's 139 is symmetric only in its zero pattern. Searching only symmetric schemes finds
+the 138 in ~30% of starts vs ~1/300 unrestricted, and every hit is the <strong>same</strong> 138.</li>
+<li><strong>Parity law.</strong> The mirror fixes only 9 of 621 positions, inside the 3 self-mirror products (slots 0, 2,
+22). For a symmetric scheme: support = (nonzeros on those 9) + 2 × (mirrored pairs). The 138 has 4 there,
+so <strong>a symmetric 137 needs an odd count there</strong>, i.e. it must change slots 0, 2 or 22.</li>
+<li><strong>Counting law (cancellation spectrum).</strong> Each product spreads into |u|·|v|·|w| cells of the 9×9×9
+identity cube; the 27 needed cells must total 1, all others 0. Smirnov's 139: 163 cell-hits, all 68 unwanted
+cells cancel in <strong>pairs</strong>. The 138: 169 hits, 65 pairs + <strong>4 three-way cancellations</strong> (e.g. 1 + 1 − 2 = 0),
+which need coefficients like 2 or ½. Hits = 27 + 2·pairs + 3·triples.</li>
+<li><strong>Where the 138's triples sit</strong> (slot:value):
+<ul>
+<li>cell (7,7,8): slots 3, 8, 16 (−1, −1, 2) ↔ mirror twin cell (6,4,4): slots 5, 10, 14 (−4, −4, 8)</li>
+<li>cell (7,4,7): slots 0, 18, 21 (4, −2, −2): self-mirror, anchored on self-mirror slot 0</li>
+<li>cell (6,7,5): slots 14, 16, 22 (−2, −2, 4): self-mirror, anchored on self-mirror slot 22</li>
+<li><strong>Self-mirror slot 2 carries no triple.</strong> Untested lead: a 137 that anchors a third self-mirror triple on slot 2.</li>
+</ul>
+</li>
+<li><strong>Rigidity.</strong> Each factor block (U, V or W) is uniquely determined by the other two. The 138 has only 1
+genuine zero-preserving deformation direction (Smirnov's 139 had 3); pushing any coefficient to 0 along it
+makes others blow up (a degeneration, not a scheme).</li>
+</ol>
+<h2 id="4-already-tried-do-not-repeat-without-a-new-twist-details-the-edisons-diary-doc-48-entries">4. Already tried: do not repeat without a new twist (details: the &quot;Edison's Diary&quot; doc, 48 entries)</h2>
+<table>
+<thead>
+<tr>
+<th>Approach</th>
+<th>Outcome</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Mod-2 flip-graph walks, symmetry-aware annealing, parallel tempering, penalties on known families, seeds from all 17,376 published schemes</td>
+<td>Everything converges to Smirnov's 139; best other families 140/141</td>
+</tr>
+<tr>
+<td>Exact SAT (mod 2) around Smirnov's 139</td>
+<td>All 8,855 4-product rebuilds certified impossible at 138 (drat-trim + cake_lpr, 200 in Lean); all 33,649 5-product rebuilds impossible</td>
+</tr>
+<tr>
+<td>Mod 3, unconstrained walks</td>
+<td>Floor 139 near Smirnov; the 138 needs the planted core + cap</td>
+</tr>
+<tr>
+<td><strong>Mod-3 capped walk around the 138 at cap 137</strong> (wipe 9–21 products, full restarts)</td>
+<td>0 of 2,400; often 1 violated identity short</td>
+</tr>
+<tr>
+<td>Same with one needed product unplanted (27 variants)</td>
+<td>0 of 540 at cap 137</td>
+</tr>
+<tr>
+<td>Smirnov's core in 9 other bases</td>
+<td>0 hits at 138 or 137 (540 runs each)</td>
+</tr>
+<tr>
+<td>Mod 5 capped walk</td>
+<td>Too weak from scratch (can't even find the 138); around the 138: 0 of 800 at cap 137</td>
+</tr>
+<tr>
+<td><strong>Exact mod-3 SAT</strong> (<code>gf3lns.py</code>)</td>
+<td>No 137 from 5 random 4-product sets; <strong>none from the 3 self-mirror products + any one mirrored pair (all 10 cases, proven)</strong>; &quot;+ any two pairs&quot; (45 cases) running in Lane A, ~&gt;10 min per case</td>
+</tr>
+<tr>
+<td>Symmetric capped walk at cap 137</td>
+<td>0 of 180+ so far (Lane A, still running)</td>
+</tr>
+<tr>
+<td>Exact assembly from aligned parts (<code>assemble.py</code>)</td>
+<td>Optimum 138 over a 95-part library (proven); library too uniform</td>
+</tr>
+<tr>
+<td>Continuous deformation, real-valued random starts + pruning, cyclic/transpose/swap symmetry classes, CP-SAT, crossover of unaligned families, plain global SAT</td>
+<td>All failed (see diary)</td>
+</tr>
+</tbody>
+</table>
+<h2 id="5-toolbox-code-data-in-data">5. Toolbox (<code>code/</code>, data in <code>data/</code>)</h2>
+<p>Setup: <code>pip install python-sat pycryptosat ortools sympy numpy scipy</code>; put <code>code/*</code> and <code>data/*</code> in one
+working directory; <code>gcc -O3 -march=native -o walk3 walk3.c -lm</code> (same for <code>walk4</code>, <code>walk5</code>, <code>flip3</code>).</p>
+<table>
+<thead>
+<tr>
+<th>File</th>
+<th>What it does</th>
+<th>Calibration (run this first; expected result)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>walk3.c</code></td>
+<td>Mod-3 capped walk, planted core. <code>./walk3 smirnov_core.txt ones CAP SEED_FROM SEED_TO 400000 600000 1.5 OUTDIR</code></td>
+<td>cap 139, seeds 1–10 → ~2 hits</td>
+</tr>
+<tr>
+<td><code>walk4.c</code></td>
+<td>Generalised: any prime p, start scheme, free m random products. `./walk4 P core</td>
+<td>none ones</td>
+</tr>
+<tr>
+<td><code>walk5.c</code></td>
+<td>Symmetric walk (every move mirrored; needs <code>mirror_map.txt</code>). Same args as walk3</td>
+<td>cap 138, seeds 11–20 → ~4 hits, all the same 138</td>
+</tr>
+<tr>
+<td><code>gf3lns.py</code></td>
+<td><strong>Exact mod-3 SAT</strong>: free m products of a scheme, ask for support ≤ budget. <code>python3 gf3lns.py ours138_mod3.txt M TRIALS BUDGET SEED</code></td>
+<td>m=4, budget 138 → all SAT; budget 137 → UNSAT (~10 s each)</td>
+</tr>
+<tr>
+<td><code>gf3target.py</code></td>
+<td>Exact check: self-mirror slots + every choice of k mirrored pairs</td>
+<td>k=1, budget 138 → 10/10 SAT</td>
+</tr>
+<tr>
+<td><code>gfplift.py</code></td>
+<td>Exact lift mod p → rationals (Hensel + rational reconstruction), same support. <code>PRIME=3 python3 gfplift.py scheme.txt out.json</code></td>
+<td><code>PRIME=3</code> on <code>ours138_mod3.txt</code> → exact, support 138</td>
+</tr>
+<tr>
+<td><code>lift_real.py</code></td>
+<td>Alternative lift: real solve + snapping to ±2^k + exact W</td>
+<td>—</td>
+</tr>
+<tr>
+<td><code>crosscheck_mm.py</code>, <code>crosscheck2.py</code></td>
+<td>Independent verification of <code>mm3x3-submission/solution.json</code>: format, symbolic noncommutative proof, random exact tests, corruption detection</td>
+<td>On the 138: all pass</td>
+</tr>
+<tr>
+<td><code>assemble.py</code></td>
+<td>Exact assembly from aligned parts (CP-SAT)</td>
+<td>138 alone → 138 optimal</td>
+</tr>
+<tr>
+<td><code>flip3.c</code>, <code>lns.py</code>, <code>symsat.py</code>, <code>symmap.py</code>, <code>findsym.py</code></td>
+<td>Mod-2 machinery (symmetry scan over 4.7 M basis changes, exact mod-2 SAT, the involution)</td>
+<td>—</td>
+</tr>
+</tbody>
+</table>
+<p>Scheme text format (<code>*.txt</code>): first line <code>23</code>, then 23 lines of 27 integers (u, v, w); mod-3 files use −1 for 2.</p>
+<h2 id="6-standard-for-claiming-a-result">6. Standard for claiming a result</h2>
+<p>A candidate counts only when: valid mod p → lifted (<code>gfplift.py</code>) → <strong>all 729 identities exact over Q</strong> →
+<code>crosscheck_mm.py</code> + <code>crosscheck2.py</code> pass (symbolic noncommutative check, 2,000 exact random tests,
+2×2-matrix-entry tests) → coefficients within 1e6. Then check it is not a known scheme in disguise
+(Lane A once &quot;beat&quot; a record with Smirnov's own scheme). Report: support, coefficient set, how found, seed,
+file.</p>
+<h2 id="7-parallel-lanes-avoid-overlap">7. Parallel lanes (avoid overlap)</h2>
+<p><strong>Lane A (other session) owns:</strong> exact mod-3 SAT around the 138 (<code>gf3target.py</code> k=2, then k=3), the
+symmetric walk at cap 137 with seeds 1–600, and the <strong>slot-2 triple</strong> lead (fact 7).</p>
+<p><strong>Lane B (you) owns, in suggested order:</strong></p>
+<ol>
+<li><strong>Your own ideas first</strong> (section 9). Spend real effort here before touching our methods.</li>
+<li><strong>Other cores in the symmetric walk.</strong> Every success so far used Smirnov's core. Enumerate other ways to
+assign the 27 needed products to 23 slots that are compatible with <em>some</em> order-2 tensor symmetry, plant
+them, and run <code>walk5</code>-style symmetric searches at cap 138 first (calibration: does any non-Smirnov core
+give ≤ 138?), then 137.</li>
+<li><strong>Mod 7 symmetric walk.</strong> Mod 7 sees thirds; restricting to symmetric schemes may make it tractable where
+plain mod 5 was not.</li>
+<li><strong>Non-perfect-pairing designs.</strong> Every known sparse scheme computes each needed product exactly once. A
+137 may need a needed product split across terms (½ + ½) <em>and</em> more triples. Search those explicitly.
+Use seeds ≥ 10,000 for any walk so results are distinct from Lane A's.</li>
+</ol>
+<h2 id="8-pitfalls-that-cost-us-time">8. Pitfalls that cost us time</h2>
+<ul>
+<li><code>pkill -f PATTERN</code> kills your own shell when PATTERN appears in the command line. Use
+<code>ps -eo pid,args | awk '/pat/ &amp;&amp; !/awk/{print $1}' | xargs -r kill</code>.</li>
+<li><code>int(Fraction(1,2)) == 0</code>: test harnesses written for integer schemes silently break on ½.</li>
+<li>Mod-3 values stored as 0/1/2: <code>v % 2</code> turns −1 (=2) into 0. Derive patterns with <code>v != 0</code>.</li>
+<li>A &quot;too good&quot; result (rank drops, impossible gains) is almost always a bug; unit-test each move type.</li>
+<li>Generalised code must be tested on the <em>new</em> case: a hard-coded <code>% 3</code> survived a mod-3 test.</li>
+<li>Background jobs can be killed when the workspace idles; log to files, design jobs to resume.</li>
+<li>Check literature and known collections before claiming any record.</li>
+</ul>
+<h2 id="9-how-to-not-be-boxed-in-read-before-section-4-in-spirit">9. How to not be boxed in (read before section 4 in spirit)</h2>
+<p>Every one of our 30+ failed experiments shared one hidden assumption: coefficients in {−1, 0, 1}. More compute,
+better solvers and cleverer moves inside that box all ended at 139. The 138 came from <strong>changing the question</strong>.
+Practices that would have found it sooner:</p>
+<ol>
+<li><strong>List the assumptions your method can't see past</strong> before running it: coefficient class, field, rank,
+symmetry, &quot;each needed product made once&quot;, the basis you're working in. For each, ask what an object
+violating it would look like and whether your search could even represent it.</li>
+<li><strong>When a whole family of methods agrees, suspect the shared representation, not the answer.</strong> Agreement
+among similar tools is weak evidence.</li>
+<li><strong>Study the best object you have, structurally</strong> (its symmetry, its cancellation spectrum, which slots are
+special), and turn each regularity into a law (facts 4–7). Laws point at where the next improvement must be.</li>
+<li><strong>Prefer reasoning that produces a target</strong> (&quot;a symmetric 137 must change slots 0, 2, 22 and add a triple&quot;)
+over open-ended search.</li>
+<li><strong>Calibrate every new method on a known answer</strong> before trusting its silence.</li>
+<li><strong>Borrow from other fields deliberately</strong>: coding theory (supports as codewords), design theory (cancellation
+as a block design), graph theory (needed products are triangles in K_{3,3,3}: product a_ij·b_jk·c_ki uses edges
+ij, jk, ki), information theory (bits per cell-hit), tropical geometry (where coefficients go to 0 or ∞).
+Write each as a concrete, testable hypothesis.</li>
+<li><strong>Report negative results precisely</strong> (what was proven, what was only not found) so nobody repeats them.</li>
+</ol>
+</article>
+</main>
+</div>
+<footer class="foot">
+<div class="foot-inner">
+<p>Built from commit <a href="https://github.com/sarang-kernel/mm3x3-sparse-schemes/tree/678567e161aca89afc6cfd34ccd9b21a44031e35"><code>678567e161ac</code></a> of <a href="https://github.com/sarang-kernel/mm3x3-sparse-schemes">sarang-kernel/mm3x3-sparse-schemes</a>, committed 16 December 2026, 04:39 UTC. Code is under the MIT licence; data, text and records are under CC BY 4.0. <a href="../../../../../cite.html">How to cite</a>.</p>
+</div>
+</footer>
+</body>
+</html>

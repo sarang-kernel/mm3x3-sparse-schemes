@@ -1,0 +1,955 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ch08.md | Sparse rank-23 schemes</title>
+<meta name="description" content="Record of a computational search for sparse rank-23 schemes for 3x3 matrix multiplication: results, certificates, data and failures.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&family=Schibsted+Grotesk:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="../../assets/site.css">
+<script defer src="../../assets/site.js"></script>
+</head>
+<body data-root="../../">
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+<div class="top-inner">
+<a class="brand" href="../../index.html">Sparse rank-23 schemes<span class="brand-sub"> for 3×3 matrix multiplication</span></a>
+<nav class="nav" aria-label="Site"><a href="../../index.html">Overview</a><a href="../../results.html">Results</a><a href="../../paper.html">Paper</a><a href="../../report/index.html">Report</a><a href="../../phases.html">Phases</a><a href="../../schemes.html">Schemes</a><a href="../../ledger.html">Ledger</a><a href="../../docs/index.html" aria-current="page">Documents</a><a href="../../files/index.html">Files</a><a href="../../figures.html">Figures</a><a href="../../references.html">References</a><a href="../../downloads.html">Downloads</a><a href="../../search.html">Search</a></nav>
+</div>
+</header>
+<div class="frame no-side">
+
+<main id="main" class="main">
+<p class="crumbs"><a href="../index.html">Documents</a> / <a href="../../files/artifacts/index.html">artifacts</a> / ch08.md</p><p class="meta">93.0 KB. <a href="https://github.com/sarang-kernel/mm3x3-sparse-schemes/blob/678567e161aca89afc6cfd34ccd9b21a44031e35/artifacts/ch08.md">View on GitHub</a>, <a href="https://raw.githubusercontent.com/sarang-kernel/mm3x3-sparse-schemes/678567e161aca89afc6cfd34ccd9b21a44031e35/artifacts/ch08.md">raw Markdown</a>.</p><article class="doc"><h2 id="9-phase-5-part-one-the-scored-sweep-of-untried-methods-design-exact-methods-metaheuristic-and-physics-inspired-methods">9. Phase 5, part one: the scored sweep of untried methods (design, exact methods, metaheuristic and physics-inspired methods)</h2>
+<p>Phase 5 ran on 19 and 20 October 2026. Phases 1 to 4 had each followed one line of attack, chosen from the results of the phase before. Phase 5 was built differently. We listed every method we could name that had not yet been run on this problem, gave each one a calibration test and a fixed budget, and scored all of them under one rule that was written down before the first scored run. This section covers the design of that sweep and the first two of its five slices. Section 9.1 gives the reasons for the sweep, Section 9.2 explains how the pool of 122 methods was assembled and filtered, Section 9.3 states the scoring rule and its pre-registration, and Section 9.4 describes how the runs were executed and counted. Section 9.5 treats the seven methods that were run outside the slices, Section 9.6 slice S1 (exact methods) and Section 9.7 slice S2 (metaheuristic and physics-inspired methods). Section 9.8 gives a table of every method of this part, and Section 9.9 states what part one shows and what it does not show. Slices S3 to S5 are the subject of Section 10.</p>
+<h3 id="91-why-a-scored-sweep-of-untried-methods">9.1 Why a scored sweep of untried methods</h3>
+<p>At the end of Phase 4 the position was this. The best exact rank-23 scheme we held was still the inherited scheme R of support 138 (the 138). The next best were the support-139 schemes, among them Smirnov's 139 (Smirnov 2013). The public baseline was Laderman's scheme of support 153 (Laderman 1976). Phase 4 (Section 8) had searched for rank 22 and found none. Its flip-graph walks modulo 3, 5 and 7 started from 17,390 schemes, made 18,239 walks and 5,331,200,000 moves, and never went below rank 23. Its rank-rigidity certificates showed that no rank-22 scheme lies within 3 products over C, or within 4 products mod 3, of 15 known schemes. Its 2-adic analysis showed that a rational rank-22 scheme would need even denominators, because the rank over F2 and over the integers is 23 (Tomar 2026).</p>
+<p>Two observations made the next step a broad sweep rather than another long run of one method. The first concerned the kind of evidence we had. When we drew up a catalogue of approaches (Section 9.2), we saw that every certificate of the campaign so far had come from exact SAT solving over a finite field, that is, from solvers that decide whether a set of Boolean clauses encoding the Brent equations mod p has a solution. Continuous methods had produced pseudo-solutions, that is, coefficient sets that satisfy most but not all of the 729 Brent equations. Heuristic searches had produced negatives that prove nothing. A certificate over F_p is a theorem only about schemes whose denominators avoid p. Tomar's theorem fixed the ring in which a rank-22 scheme could live: the dyadic rationals Z[1/2] (fractions whose denominators are powers of 2) or a wider ring. The 138 itself lives in Z[1/2], since its coefficients are plus or minus 2^k with k from -3 to 3. Methods that work in Z[1/2] directly, with no prime shadow and no lifting step, had never been run (results/100_WAYS.md).</p>
+<p>The second observation concerned the 138. In the whole campaign no finder had reached support 138 from a start outside the 138's own flip component, the set of schemes that can be reached from it by flips (Section 2). The inherited parallel lanes reported a single 138 in a 6,000-seed campaign of shape-capped flip engines, and reported that belief propagation, parallel tempering, population annealing and genetic algorithms had all converged to pseudo-solutions (phase5/PREREG_phase5.md). So the 138 had been found once. We wanted to know whether this was a property of the methods tried or of the problem. A sweep answers that question in either direction. If any untried method, with a passing calibration test, found a 138 or better from an independent start, it would become the natural instrument for the search for support 137. If all of them failed while passing their calibration tests, the obstacle would not lie in the choice of method, and each failure would come with the test that makes it believable. Scoring was the device that kept the sweep honest: a point is a verified scheme, not a judgement.</p>
+<h3 id="92-the-catalogue-of-approaches-and-the-pool-of-122-untried-methods">9.2 The catalogue of approaches and the pool of 122 untried methods</h3>
+<p>The pool was built in two steps. First we compiled a catalogue, dated 20 October 2026, of 119 approaches to rank 22 or support 137, drawn from every field we could name (results/100_WAYS.md). Each row gives a field, the approach, its mechanism in one line, a status, a feasibility grade for one 8-core desktop (H, M or L for high, medium or low), and a promise score from 0 to 5. The status is TRIED-HERE if the approach had been run in this campaign, LITERATURE if others had done it or we could assess it from published work, and UNTRIED if, as far as we knew, nobody had run it. The promise score is our judgement of the chance that the approach changes the answer, not of how interesting it is. Table 9.1 gives the counts by field.</p>
+<table>
+<thead>
+<tr>
+<th>field</th>
+<th>approaches</th>
+<th>tried here</th>
+<th>literature</th>
+<th>untried</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A. Exact search and logic</td>
+<td>18</td>
+<td>6</td>
+<td>3</td>
+<td>9</td>
+</tr>
+<tr>
+<td>B. Local search and metaheuristics</td>
+<td>15</td>
+<td>6</td>
+<td>0</td>
+<td>9</td>
+</tr>
+<tr>
+<td>C. Continuous optimisation and numerical algebraic geometry</td>
+<td>15</td>
+<td>3</td>
+<td>3</td>
+<td>9</td>
+</tr>
+<tr>
+<td>D. Algebra, representation theory and number theory</td>
+<td>19</td>
+<td>6</td>
+<td>6</td>
+<td>7</td>
+</tr>
+<tr>
+<td>E. Combinatorics, designs and coding</td>
+<td>8</td>
+<td>4</td>
+<td>1</td>
+<td>3</td>
+</tr>
+<tr>
+<td>F. Physics-inspired</td>
+<td>10</td>
+<td>3</td>
+<td>4</td>
+<td>3</td>
+</tr>
+<tr>
+<td>G. Machine learning</td>
+<td>8</td>
+<td>0</td>
+<td>2</td>
+<td>6</td>
+</tr>
+<tr>
+<td>H. Lower bounds and impossibility</td>
+<td>9</td>
+<td>3</td>
+<td>4</td>
+<td>2</td>
+</tr>
+<tr>
+<td>I. Reformulations and external structure</td>
+<td>10</td>
+<td>1</td>
+<td>5</td>
+<td>4</td>
+</tr>
+<tr>
+<td>J. Process, people and compute</td>
+<td>7</td>
+<td>3</td>
+<td>0</td>
+<td>4</td>
+</tr>
+<tr>
+<td>total</td>
+<td>119</td>
+<td>35</td>
+<td>28</td>
+<td>56</td>
+</tr>
+</tbody>
+</table>
+<p>Table 9.1 shows that 56 of the 119 catalogued approaches had, to our knowledge, never been run by anyone, and that machine learning was the field with the largest share of untried items.</p>
+<p>Promise scores above 3 were rare on purpose. Only four approaches scored 4: flip graphs computed directly over Z[1/2], SMT solving with integer theory over Z[1/2], a Tomar-style first-factor enumeration over F3, and cluster compute for that enumeration. The catalogue ranks a shortlist of 12 approaches by promise and then by feasibility. We meant the shortlist to be the set of experiments whose failure would be new information, for example an exclusion over Z[1/2] rather than over F3, and whose success, however unlikely, would be exact and verifiable. The phase report describes the catalogue as holding 131 methods (reports/REPORT.md); that figure is the number of method lines later logged by the five slices, and the catalogue file itself has 119 rows.</p>
+<p>Second, we extracted the pool of untried methods that the sweep would score (results/UNTRIED_methods.md). The pool admits only methods that had not been run in this campaign and were not reported in the literature or in the archives of the parallel lanes. This filter removed two of the 56 untried catalogue items: parallel tempering and genetic algorithms, because the archives of the inherited lanes laneB1 and laneB2 (Section 3) report that both converged to invalid pseudo-solutions. Rows 1 to 54 of the pool are the remaining untried catalogue items. Rows 55 to 122 add further untried methods. Many of them are finer variants of a catalogue entry, for example tabu search with aspiration (row 68) beside plain tabu search (row 12), or core-guided MaxSAT (row 62) beside MaxSAT (row 3). They also include the two batch-1 methods that had already been designed in detail, the dyadic CP-SAT finder (row 55) and Levenberg-Marquardt descent with lattice rounding (row 81). Each row carries a mechanism, a feasibility grade, a promise score and a note. Table 9.2 gives the pool by field.</p>
+<table>
+<thead>
+<tr>
+<th>field</th>
+<th>untried methods</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A. Exact search and logic</td>
+<td>22</td>
+</tr>
+<tr>
+<td>B. Local search and metaheuristics</td>
+<td>20</td>
+</tr>
+<tr>
+<td>C. Continuous optimisation and numerical algebraic geometry</td>
+<td>20</td>
+</tr>
+<tr>
+<td>D. Algebra, representation theory and number theory</td>
+<td>17</td>
+</tr>
+<tr>
+<td>E. Combinatorics, designs and coding</td>
+<td>8</td>
+</tr>
+<tr>
+<td>F. Physics-inspired</td>
+<td>8</td>
+</tr>
+<tr>
+<td>G. Machine learning</td>
+<td>10</td>
+</tr>
+<tr>
+<td>H. Lower bounds and impossibility</td>
+<td>4</td>
+</tr>
+<tr>
+<td>I. Reformulations and external structure</td>
+<td>7</td>
+</tr>
+<tr>
+<td>J. Process, people and compute</td>
+<td>6</td>
+</tr>
+<tr>
+<td>total</td>
+<td>122</td>
+</tr>
+</tbody>
+</table>
+<p>Table 9.2 shows that exact search, local search and continuous optimisation together supply 62 of the 122 pool methods, so the pool leans towards methods that can be run and checked on a desktop.</p>
+<p>The pool was divided into five disjoint slices, each run as a separate work stream with 1 to 2 cores (reports/REPORT.md). Slice S1 took exact search and logic (pool rows 1 to 9 and 55 to 67). Slice S2 took metaheuristics and physics-inspired search (rows 10 to 16, 36 to 38, 68 to 80 and 107 to 111). Slice S3 took continuous methods and bounds, S4 algebra and combinatorics, and S5 machine learning, reformulations and process. This section covers S1 and S2; Section 10 covers S3 to S5.</p>
+<h3 id="93-the-scoring-rule-and-its-pre-registration">9.3 The scoring rule and its pre-registration</h3>
+<p>The scoring rule was declared on 20 October 2026 at 09:52, before the scored runs (phase5/PREREG_phase5.md). A run of a method scores if it outputs a scheme S that meets three conditions. First, S is exact over Q, written with integers or fractions [num, den], has rank at most 23, and passes the independent verifier. The verifier is separate from every encoder. It recomputes all 729 Brent identities from the definition of the matrix product, and it also multiplies 200 random integer matrix pairs with the scheme and compares the results. Second, the support of S is at most 138, or its rank is at most 22 at any support. Third, the run is independent: the method was not seeded with, and did not read, any scheme of support at most 139 that lies in the 138's flip component, meaning the 138, its one-flip 139s and their monomial images. The allowed starts were no scheme at all, the schoolbook scheme, random states, Laderman's scheme, any scheme of the collection of Heule, Kauers and Seidl (the HKS schemes; Heule, Kauers and Seidl 2019), Smirnov's 139, Lane A's 139 and the BILR schemes, a family of rank-23 schemes with the cyclic symmetry (u, v, w) to (v, w, u) inherited from earlier work (Section 3).</p>
+<p>The independence rule has a reason. A method started inside the 138's component can return to the 138 by local moves, as every re-completion gate and walker gate of this phase does; a &quot;find&quot; from there would show only that. The rule therefore forces every point to come from a start from which the 138 had never been reached.</p>
+<p>Points were weighted by what a find would mean. A scheme in the signed-monomial orbit of the 138 (its images under gauge changes by signed permutation matrices) scores 1, because it shows only that the method can find; a support-138 scheme inequivalent to every known 138 under GL3^3, the group of gauge changes (Section 2), scores 2; a 137 scores 10; and a rank-22 scheme scores 100. Each method got one scored run, with a declared budget (wall time, cores, seeds) written to a scoreboard file before launch. A larger budget was allowed only as a new, separately declared line. A timeout or a run without a hit scored 0 and was recorded. The rules also state two principles that we keep throughout this section: a TIMEOUT (a solver stopped at its time limit) is never read as UNSAT (a solver's proof that no solution exists), and the phase as designed proves nothing; it only scores finds. Where a run did produce an exact exclusion, such as an UNSAT answer or a closed enumeration, we report it as such and separately from the score.</p>
+<p>Every method had a gate: a planted or known instance that it had to recover before its scored run could be read, in the spirit of the calibration rules of Section 4. The gates of S1 and S2 were of three kinds. Re-completion gates took the 138, which may be used for calibration because a gate scores nothing, deleted m of its products, and required the solver to re-complete them at support 138 with a result that passes the verifier. Walker gates started a walk at a planted state inside the 138's component and required it to return to the 138; the planted state was either a mod-3 state of support 140 or an exact state of support 142, made from the 138 by one exact rational flip that raises the support (rank 23, support 142, denominators 1, 2, 4 and 8). Methods that cannot output a scheme, such as pattern counts or lower bounds, had no gate and could not score.</p>
+<p>The verifier was itself checked before the new runs. It accepted Laderman's scheme (rank 23, support 153), Smirnov's 139, Lane A's 139, the 138 and the schoolbook scheme (rank 27, support 81). Run over the whole scheme archive, it rejected the files that hold mod-p reductions of the 138 and of its controls, with messages such as &quot;Brent identity fails at (6,4,4): got -3&quot;. These files are residues, not exact schemes, so the rejections are correct; the rule we drew from them is that a file labelled as a mod-p reduction must be checked in the matching mod mode, and a file name is never taken as evidence of validity.</p>
+<p>The declared baseline expectation was 0 to 1 points from the first batch. We also recorded in advance why the nominal target of 100 points could not be guaranteed by effort: a point for a 137 or a rank-22 scheme exists only if such a scheme exists, and a point for a 138 requires the independent rediscovery of a scheme that had been found once in fifty years of work on the problem.</p>
+<h3 id="94-execution-machine-load-and-bookkeeping">9.4 Execution, machine load and bookkeeping</h3>
+<p>The pre-registration named a first batch of four methods (M1 to M4), each with about 1 h of wall time and at most 6 cores in total. Three further methods (M5 to M7) were also run centrally, and the slices marked all seven as already run. The slices ran in parallel, each with 1 to 2 cores, on one Windows desktop with 8 cores and 15.8 GB of RAM. The machine ran 7 to 8 busy cores throughout; one load check before a launch reported 8.1 busy cores and no free core, and slice S2 started with 0.2 free cores. The declared 20-minute budgets therefore bought only a fraction of an idle core's work. One S1 run used 521 s of wall time for 72 s of CPU time. The S2 walkers made 5 to 10 thousand steps per second instead of about 77 thousand on an idle core, so a 20-minute budget bought about 10^7 moves, the work of 2 to 3 minutes of an idle core. All budgets were kept at their declared values, and every slice report states the load. On this host the interrupt call of the SAT library did not work, so every wall-clock limit was enforced by running solvers as detached processes and killing them at the limit; conflict budgets were capped at 2e9.</p>
+<p>Table 9.3 is the master scoreboard (results/RESULT_phase5.md). A method line is one logged method or one separately declared extra run; &quot;not runnable&quot; means that the method was decided without a run, with the reason logged; &quot;same as M1 to M7&quot; counts slice methods that were identical to one of M1 to M7 and were not repeated.</p>
+<table>
+<thead>
+<tr>
+<th>slice</th>
+<th>methods logged</th>
+<th>run</th>
+<th>not runnable</th>
+<th>same as M1 to M7</th>
+<th>points</th>
+<th>CPU-h</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>S1</td>
+<td>24</td>
+<td>13</td>
+<td>10</td>
+<td>1</td>
+<td>0</td>
+<td>9.8</td>
+</tr>
+<tr>
+<td>S2</td>
+<td>28</td>
+<td>21</td>
+<td>2</td>
+<td>5</td>
+<td>0</td>
+<td>9.0</td>
+</tr>
+<tr>
+<td>S3</td>
+<td>24</td>
+<td>17</td>
+<td>6</td>
+<td>1</td>
+<td>0</td>
+<td>10.2</td>
+</tr>
+<tr>
+<td>S4</td>
+<td>25</td>
+<td>17</td>
+<td>8</td>
+<td>0</td>
+<td>0</td>
+<td>11.6</td>
+</tr>
+<tr>
+<td>S5</td>
+<td>30</td>
+<td>19</td>
+<td>10</td>
+<td>1</td>
+<td>0</td>
+<td>6.65</td>
+</tr>
+<tr>
+<td>M1 to M7</td>
+<td>7</td>
+<td>6</td>
+<td>0 (1 gate failure)</td>
+<td>not applicable</td>
+<td>0</td>
+<td>about 4</td>
+</tr>
+<tr>
+<td>total</td>
+<td>138</td>
+<td>93</td>
+<td>36</td>
+<td>8</td>
+<td>0</td>
+<td>about 51</td>
+</tr>
+</tbody>
+</table>
+<p>Table 9.3 shows that 138 method lines were logged, 93 were run, 36 were decided without a run, 8 duplicated a method of M1 to M7, about 51 CPU hours were spent, and no line scored a point. The reasons logged for the 36 lines not run were that the method had been closed by Tomar's theorem, that it needed data or software not available offline, or that an exact result had already decided it.</p>
+<p>The first version of this table was wrong, and the way it was wrong is instructive. The script that built it classified a method as run if the string &quot;RUN&quot; occurred in its decision field. The string &quot;NOT-RUNNABLE&quot; contains &quot;RUN&quot;, so every method that was not runnable was also counted as run. The per-slice run counts came out as 23, 23, 23, 25 and 29, which with the 6 runs of M1 to M7 sum to 129, while the total row said 93; for S1 the table claimed 23 run, 10 not runnable and 1 already run as M1, 34 in all, against 24 logged. The inconsistency between rows and total exposed the error. We rewrote the classifier so that the category for methods already run as M1 to M7 is tested first, then the negative category, then &quot;run&quot;, and recomputed the counts from the master scoreboard file: 13, 21, 17, 17 and 19 run, 87 in the slices and 93 with M1 to M7, and 10, 2, 6, 8 and 10 not runnable, 36 in all. The rule we adopted is to test specific and negative categories before general ones, or to use exact matches, whenever status strings are classified.</p>
+<p>The counts of Table 9.3 refer to method lines. For S1 they differ from the slice's own table in Section 9.6, which lists 22 methods; the extra scored runs of S1 were logged as separate lines, as the pre-registration requires.</p>
+<h3 id="95-methods-run-outside-the-slices">9.5 Methods run outside the slices</h3>
+<p>Seven methods, M1 to M7, were run centrally, outside the slices (reports/REPORT.md). Six of them are pool methods that also sat in a slice and were therefore marked there as already run: M1 is pool method 55, M3 is 78, M4 is 71, M5 is 10, M6 is 68 and M7 is 75. M2 is pool method 81, which belongs to slice S3. We also describe here two documents produced outside the scored runs, the cost model for an enumeration over F3 (pool method 122) and a note to other research groups.</p>
+<h4 id="951-m1-pool-method-55-a-dyadic-cp-sat-finder">9.5.1 M1 (pool method 55): a dyadic CP-SAT finder</h4>
+<p>The catalogue ranked exact solving over Z[1/2] among the most promising untried items, because Tomar's theorem leaves exactly this ring open and an exact solver needs neither a prime shadow nor a lifting step. CP-SAT, the constraint solver of the OR-Tools library, handles integer variables and products of variables directly, and a support bound is a plain sum of Boolean variables. If it could re-complete neighbourhoods of the 139s at support 138 over Z[1/2], it would decide in one step questions that the mod-3 pipeline of Sections 5 to 8 decides in two (solve mod 3, then lift). Each coefficient was represented as an integer equal to 8c, with c in {0, ±1/8, …, ±4}; the cubic terms of the Brent equations used the AddMultiplicationEquality constraint, and the support was a sum of Booleans bounded by the budget. The declared scored runs were Lane A's 139 and the HKS scheme c235e with m = 6 products freed, budget 138 and 45 minutes each, and Laderman's scheme with m = 8 products freed, budget 138 and 45 minutes. The gate was the 138 with 4 products removed, to be re-completed at support 138 and verified within 10 minutes on 2 workers. The gate failed: the status was UNKNOWN after 600.1 s. The one-hot F3 encoder of earlier phases, in which each coefficient is a set of Boolean variables, one per field value, and each Brent identity is a counting constraint mod 3 (Section 4), re-completes the same instance in about 1 s. The scored runs were therefore never launched, and M1 scored 0 (phase5/PREREG_phase5.md). The result shows that this CP-SAT formulation is far weaker than one-hot SAT on Brent systems. It says nothing about the neighbourhoods themselves. Slice S1 later found the same weakness in two other CP-SAT formulations (methods 2 and 56, Section 9.6).</p>
+<h4 id="952-m2-pool-method-81-levenberg-marquardt-descent-with-dyadic-rounding">9.5.2 M2 (pool method 81): Levenberg-Marquardt descent with dyadic rounding</h4>
+<p>Smirnov found his schemes by damped least-squares descent on the Brent residuals (Smirnov 2013), and the catalogue called the rounding of numerical near-solutions to small dyadic numbers &quot;the missing step after every numerical run so far&quot;. If a converged point had coordinates that round to dyadics and the rounded scheme passed exact verification at support 138 or less, it would score. We ran Levenberg-Marquardt descent on the 729 Brent residuals in 621 real unknowns (27 per product), with the gauge fixed, from random starts and from random sparse starts. Converged solutions were to be rounded by continued fractions to dyadics with denominator at most 8 and verified exactly. The declared budget was 300 restarts in 30 minutes; the working log records that the run made 24 restarts. The archive records no separate gate for M2; the lifting gates of the closely related S3 methods are described in Section 10. Every converged run gave a dense generic real solution, and none had a rational lift, so M2 scored 0 (results/RESULT_phase5.md). Slice S3 later explained why: all 47 verified rank-23 schemes it examined lie on positive-dimensional families, with a support-preserving tangent dimension of 6 to 13 beyond the gauge and 30 to 48 in full, so a converged descent lands on a dense irrational point of such a family rather than on a sparse exact one (Section 10).</p>
+<h4 id="953-m3-m4-and-m6-pool-methods-78-71-and-68-novelty-late-acceptance-and-tabu-walks-mod-3">9.5.3 M3, M4 and M6 (pool methods 78, 71 and 68): novelty, late acceptance and tabu walks mod 3</h4>
+<p>Phase 4 (Section 8) had found that flip walks from the 139s stay inside small components. Three standard rules for escaping plateaus had not been tried. Novelty search with a visited-state exclusion never returns to a state it has seen and rewards unseen states; late-acceptance hill climbing accepts a move if the new support is no worse than the support L steps earlier; tabu search forbids recently undone flips. If the stall were caused by the dynamics of the walk, one of these rules should move below 139. All three ran in the mod-3 flip engine flipgf3, with flips and reductions as moves and no plus transitions, as the variants flipgf3_nov, flipgf3_la and flipgf3_tabu. A flip (the move of Kauers and Moosbauer; Section 2) changes two products that share a factor up to a scalar without changing their sum, so the rank stays 23; a reduction merges two products whose factors agree in two slots up to scalars and lowers the rank; a plus transition splits a product and raises the rank to 24 (Section 2). M3 used a visited-state hash exclusion and a novelty bonus, with 6 seeds of 20 minutes from Smirnov-class and HKS starts, and any state of support 138 or less was to be lifted to Q by Hensel lifting and dyadic reconstruction (Section 4) and then verified. M4 used the same engine with the late-acceptance rule and 6 seeds of 20 minutes. The archive records no separate gate result for these three runs. The best supports per seed were 139, 139, 139, 139, 139 and 153 for M3, the same for M4, and 139 and 139 for M6; the 139s came from Smirnov's scheme and the 153s from Laderman's (results/RESULT_phase5.md). The 153 was expected, since Phase 4 had found Laderman's scheme isolated under flips mod 3. The 139s were later shown to be forced. Method 111 (Section 9.7.6) enumerated Smirnov's mod-3 flip component completely and found no state of support below 139 in it; because these walkers used only flips and reductions, that theorem covers them whatever their schedule or budget. The runs do not tell us what these rules would do in a larger or exact flip graph.</p>
+<h4 id="954-m5-pool-method-10-an-exact-dyadic-flip-walker-over-z12">9.5.4 M5 (pool method 10): an exact dyadic flip walker over Z[1/2]</h4>
+<p>The catalogue ranked this walker first: &quot;the 138 lives here; reductions need exact proportionality&quot;. A mod-3 walker sees only the shadow of a scheme. Two products may be proportional mod 3 without being proportional over Q, so a mod-3 move need not exist over Q, and a walk that stays in Z[1/2] needs no lifting at all. We wrote the walker flipdy.c, which performs flips and reductions in exact dyadic arithmetic. A short timing run from Smirnov's scheme with 2e5 proposed steps took 11 s of wall time and 1.8 s of CPU time on the loaded machine, with 37,404 accepted flips and 162,596 failed proposals. The gate passed 6 out of 6: from planted starts of support 149 to 156 inside the 138's component, the walker returned to the 138. The scored seeds ended at 139 in 8 cases and at 153 in 2 cases, the supports of Smirnov's scheme and of Laderman's scheme, and M5 scored 0 (reports/REPORT.md). The result shows that the exact walker finds the 138 from inside its component and not from the allowed starts. Because the exact flip graph around Smirnov's scheme is much larger than the mod-3 one (method 111, Section 9.7.6), this is a statement about the seeds that were run, not a proof.</p>
+<h4 id="955-m7-pool-method-75-a-restart-portfolio-over-48-hks-classes">9.5.5 M7 (pool method 75): a restart portfolio over 48 HKS classes</h4>
+<p>If the floor a walk reaches depends on its starting class, then many short runs from many classes can do better than long runs from one start. The HKS collection offers 17,376 schemes, and pool row 75 proposed to &quot;seed from each HKS class, short runs, keep the best classes&quot;. If some class had a floor below 139 that walks from Smirnov's scheme could not reach, such a portfolio would find it. We ran short mod-3 walks from 48 HKS classes. Table 9.4 gives the best support of each run.</p>
+<table>
+<thead>
+<tr>
+<th>best support</th>
+<th>runs</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>139</td>
+<td>3</td>
+</tr>
+<tr>
+<td>141</td>
+<td>2</td>
+</tr>
+<tr>
+<td>142</td>
+<td>2</td>
+</tr>
+<tr>
+<td>143</td>
+<td>7</td>
+</tr>
+<tr>
+<td>144</td>
+<td>7</td>
+</tr>
+<tr>
+<td>145</td>
+<td>1</td>
+</tr>
+<tr>
+<td>146</td>
+<td>4</td>
+</tr>
+<tr>
+<td>147</td>
+<td>3</td>
+</tr>
+<tr>
+<td>148</td>
+<td>6</td>
+</tr>
+<tr>
+<td>149</td>
+<td>5</td>
+</tr>
+<tr>
+<td>152</td>
+<td>3</td>
+</tr>
+<tr>
+<td>154</td>
+<td>2</td>
+</tr>
+<tr>
+<td>155</td>
+<td>1</td>
+</tr>
+<tr>
+<td>156</td>
+<td>2</td>
+</tr>
+</tbody>
+</table>
+<p>Table 9.4 shows that no class of the 48 led below 139, and that most classes stopped between 143 and 149 (results/RESULT_phase5.md). The phase report attributes the best value, 139, to Smirnov's class. M7 scored 0. The portfolio sampled 48 classes with short runs; the complete enumeration of the flip basins of 318 starting schemes in Phase 6 (Section 11) later settled the same question for those starts.</p>
+<h4 id="956-pool-method-122-and-the-note-to-other-groups">9.5.6 Pool method 122 and the note to other groups</h4>
+<p>Tomar-style enumeration is the only method that has ever closed a case of this problem, and pool row 52 proposed to scale it to F3 on a cluster. The pool's own guess of the cost was 10^5 to 10^6 CPU hours, and its note for row 122 was to estimate CPU hours &quot;before anyone pays for them&quot;. The cost model (results/COST_MODEL_F3_enumeration.md) estimated an exhaustive rank-22 enumeration over F3 at 10^9 vCPU hours or more, from two facts: the computation over F2 took about 478,000 vCPU hours, and F3 has 3/2 raised to the number of free coordinates more schemes per class. That made the enumeration a research project, not an experiment, and it moved row 52 from a costly run to one beyond the reach of this campaign. In Phase 7 the estimate was recomputed from Tomar's published node counts and per-node times (results/COST_MODEL_F3_addendum.md); the optimistic projection fell to about 10^7.4 CPU hours, conditional on F3 capacity tables that do not yet exist (Section 12). Several pool methods also needed data that we did not have, for example a border-rank-20 algorithm. We therefore drafted a note to the authors of the border-rank-20 and F2 results (results/OUTREACH_note.md) that lists the exact questions whose answers would change the campaign: the 2-adic structure of their constructions and the equivalence of the three known 139s. These two items score nothing under the protocol and were not meant to.</p>
+<h3 id="96-slice-s1-exact-search-and-logic">9.6 Slice S1: exact search and logic</h3>
+<p>Slice S1 took the 22 pool methods of exact search and logic, rows 1 to 9 and 55 to 67 (results/RESULT_phase5_S1.md). Each method had a budget of 20 minutes of wall time, and at most two solver processes ran at a time. The slice logged 4.9 h of solver wall time, so at most 9.8 core hours; because the desktop was shared with four other slices at about 100 % CPU, wall times are inflated. The total score was 0 points. Of the 22 methods, 11 were run, 10 were judged not runnable with a reason, and 1 (method 55) had already been run as M1.</p>
+<p>Most runs of this slice share one design, a neighbourhood search. Take an allowed start, usually Smirnov's 139 or Lane A's 139. Keep 23 minus m of its products fixed, free the other m, and let a solver search for m new products such that the whole scheme equals T and its support is at most a budget, here 138. An answer SAT gives a new scheme; an answer UNSAT is a proof that no scheme with these fixed products and this support exists, over the ring and coefficient set of the encoding; a TIMEOUT or UNKNOWN decides nothing. Because the starts have support 139, a SAT at budget 138 would be a one-step improvement and a point. Some engines work exactly over Z[1/2]. Others work over F3 with the one-hot encoding (Section 9.5.1) and must lift a hit to Q by Hensel lifting (Section 4). The SAT solver behind most engines is CaDiCaL, a conflict-driven clause-learning (CDCL) solver.</p>
+<p>One fact frames the whole slice, and we state it before the methods because it fixes what each run could and could not show. Reduction mod 3 is a faithful relaxation of the dyadic problem: every nonzero dyadic number is a unit mod 3, so a scheme over Z[1/2] reduces to a scheme over F3 with the same support. Hence any neighbourhood that a mod-3 engine proves UNSAT is UNSAT over Z[1/2] as well, and an exact engine can only remove false positives of the mod-3 shadow; it cannot add solutions. The campaign's bottleneck had never been false positives, since its mod-3 hits had lifted. What the exact engines offer is a direct certificate over Z[1/2] without a lifting step, and an instrument for rank 22, where even denominators are forced and mod 2 is useless. For comparison, the archive holds a logged mod-3 rebuild sweep around Smirnov's 139 at budget 138 with 9,376 entries: 1,242 rebuilds of 4 products and 8,133 rebuilds of 5 products were UNSAT, and one timed out.</p>
+<h4 id="961-method-1-smt-with-integer-arithmetic-over-z12-z3">9.6.1 Method 1: SMT with integer arithmetic over Z[1/2] (Z3)</h4>
+<p>The catalogue gave this method promise 4 because it &quot;directly attacks the ring Tomar leaves open&quot;. An SMT solver (satisfiability modulo theories) such as Z3 decides formulas over integer arithmetic exactly. If it re-completed a neighbourhood of a 139 at budget 138, the result would be an exact dyadic scheme with no lifting step. We wrote each coefficient as x/8 with x in {0, ±2^k}, k from 0 to 6, and each Brent identity as a nonlinear integer sum equal to 512 times its right-hand side, since a product of three coefficients carries the factor 1/512. The gate re-completed the planted 138 with m = 2 products removed in 15 s and with m = 3 removed in 61 s, both at support 138 and verified. The scored run used 20 minutes of wall time, m = 3 and 300 s per neighbourhood from Smirnov's 139. It tried 12 neighbourhoods: 10 were UNSAT and 2 timed out, and none was SAT; the solve times ranged from 24.85 s to 302.7 s. An extra run from Lane A's 139 with the same settings tried 20 neighbourhoods, of which 18 were UNSAT and 2 timed out. Method 1 scored 0 (results/RESULT_phase5_S1.md). The 28 UNSAT answers are exact proofs over Z[1/2] for those neighbourhoods and for the coefficient set {0, ±1/8, …, ±8}; the 4 timeouts decide nothing. Z3 was the fastest exact engine over Q in the slice, about 3 times faster than the adder encoding of method 56 at m = 3.</p>
+<h4 id="962-method-2-cp-sat-with-integer-domains-and-table-constraints">9.6.2 Method 2: CP-SAT with integer domains and table constraints</h4>
+<p>The catalogue gave CP-SAT with integer domains {-8, …, 8} promise 3 and noted that it is &quot;good at support minimisation&quot;, with the bilinear terms written as table constraints. This differs from M1, which used multiplication constraints, so the failure of M1 did not settle this formulation. Each product used two stages of allowed-assignment tables, one over (u, v, uv) with 289 tuples and one over (uv, w, p) with 1105 tuples, and the 729 identities became linear sums; the solver ran with 1 worker. Because the 138 has dyadic coefficients that this integer domain cannot express without rescaling, the gate used Laderman's scheme, which has integer coefficients. With m = 3 products removed the status was UNKNOWN at 356 s, and with m = 2 it was UNKNOWN at 345 s. The gate failed. We skipped the scored run by a rule stated in the log: a method that cannot re-complete a planted m = 2 neighbourhood in 5 minutes cannot produce a hit in 20 minutes. The method used 700 s in all and scored 0 (results/RESULT_phase5_S1.md). The run confirms that CP-SAT over integer coefficient domains is far weaker than one-hot SAT on this problem.</p>
+<h4 id="963-method-3-maxsat-minimisation-of-support-linear-search">9.6.3 Method 3: MaxSAT minimisation of support (linear search)</h4>
+<p>The catalogue noted that MaxSAT &quot;turns the support race into one optimisation call per neighbourhood&quot;. A MaxSAT solver satisfies all hard clauses and as many soft clauses as possible. Here the hard clauses were the mod-3 one-hot Brent encoding and the soft clauses said &quot;this coefficient is zero&quot;, so the optimum is the least support in the neighbourhood, and one call returns that optimum instead of a SAT or UNSAT answer at one budget. We used linear SAT-UNSAT search (LSU), which tightens the bound until the problem becomes UNSAT, with CaDiCaL, and lifted hits to Q by Hensel lifting. The gate recovered the planted 138 with m = 3 removed in 13 s and with m = 4 removed in 33 s, both at support 138 after an exact Hensel lift, and verified. The scored run used 20 minutes, m = 4 and Smirnov's 139. It solved 83 neighbourhoods, with median 15.3 s; every optimum exceeded the budget 138, and there was no SAT. Two extra runs used a descent mode, in which the budget is the current support minus 1, for 20 minutes with m = 4. From Laderman's 153, all 70 neighbourhoods tried had optima above the budget, with 0 unknown. From the cyclic BILR scheme addtlthree of support 147, all 76 neighbourhoods tried had optima above the budget, with 0 unknown. Neither run found a strict descent, and method 3 scored 0 (results/RESULT_phase5_S1.md). Each answer is a proof mod 3, and therefore over Z[1/2], that its neighbourhood holds nothing below the budget; the neighbourhoods were a sample of all m = 4 neighbourhoods, not all of them.</p>
+<h4 id="964-method-8-enumeration-of-shape-patterns-by-decision-diagrams">9.6.4 Method 8: enumeration of shape patterns by decision diagrams</h4>
+<p>The catalogue suggested decision diagrams over nonzero patterns as a way of &quot;exhausting pattern classes before SAT&quot;. The shape of a product is the triple (a, b, c) of nonzero counts in u, v and w. If few multisets of 23 shapes were compatible with support 138, one could enumerate them and decide each by SAT. We counted shape multisets with a layered dynamic programme, which is equivalent to a zero-suppressed decision diagram over the alphabet of shapes, under two counting conditions: the sum of abc and the sum of min(ab, bc, ca) over the 23 products must each be at least 27. The method cannot output coefficients, so it has no gate and scores 0 by construction. The count was 30,883,251,167,517 shape multisets with support at most 138 and 22,404,871,496,279 with support at most 137, in 266.6 s (results/RESULT_phase5_S1.md). A second logged run of the same script took 431.39 s and printed 26,402,335,973,283 and 18,959,538,313,283; the archive does not record which version of the conditions produced the different totals, so we report the figures of the slice report and note the discrepancy. Either way the pattern class is far too large to exhaust before SAT. The same script found by exhaustive search that the largest rank-one {0, 1} tensor whose support lies inside the support of T has a single cell, a fact used for method 65.</p>
+<h4 id="965-method-56-a-pseudo-boolean-model-with-exact-dyadic-sums">9.6.5 Method 56: a pseudo-Boolean model with exact dyadic sums</h4>
+<p>The pool proposed a pseudo-Boolean (PB) solver, which handles linear constraints with integer weights over Boolean variables. With one-hot coefficient choices from {0, ±2^k}, k from -3 to 3, each Brent identity becomes such a constraint, exactly over Z[1/2]. The PB solvers named in the pool, RoundingSat and Sat4j, could not be installed (no Java runtime and no binary), so we translated the PB model into clauses with adder circuits. After scaling, each identity reads sum over t of ±2^(E_t+9) = 512 T, and it was decided modulo 2^W with W large enough that no wrap-around can fake an equality; CaDiCaL solved the clauses. The gate re-completed the planted 138 at support 138, verified, in every case. With m = 2 the model had 125,002 variables and 894,907 clauses and was built in 17.8 s and solved in 17.5 s. With m = 3, two instances with 203,358 and 203,598 variables and 1,444,810 and 1,445,280 clauses solved in 88.4 s and 342.9 s, so solve time grows sharply with m. A variant that handed the same model to CP-SAT as its PB back end returned UNKNOWN after 120 s at m = 2 and failed the gate. The scored runs used 2 times 20 minutes, m = 3 and a cap of 300 s per neighbourhood, from Smirnov's 139 and from Lane A's 139. All 17 neighbourhoods from Smirnov's scheme and all 16 from Lane A's were exactly UNSAT over Z[1/2] at budget 138, with median solve time 78 s and maximum 140 s, and there was no SAT. Method 56 scored 0 (results/RESULT_phase5_S1.md). These 33 UNSAT answers are exact proofs over Z[1/2] for their neighbourhoods. The adder encoding passed its gate and is one of the two exact engines that we would use again; method 1 is the other.</p>
+<h4 id="966-method-58-answer-set-programming-clingo">9.6.6 Method 58: answer-set programming (clingo)</h4>
+<p>Answer-set programming searches for stable models of a logic program and supports weighted sums and symmetry-breaking rules; the pool listed it as untried. It gives a third exact engine over Z[1/2] whose solving method differs from CDCL on clauses, and so a cross-check. The model was the exact dyadic one-hot model, ground by clingo 5 into about 125 thousand atoms and about 900 thousand integrity constraints, with #sum weights up to 2^18. The first gate run crashed after 7.7 s, because the clingo programming interface does not accept a &quot;time-limit&quot; option; we fixed it by solving asynchronously with a timed wait and a cancel. The gate then re-completed the planted 138 with m = 2 removed in 135.1 s, verified. The scored run used 20 minutes, m = 2 and Smirnov's 139. All 8 neighbourhoods tried were exactly UNSAT over Z[1/2], with solve times from 102.47 s to 216.55 s, about 5 times slower than the adder encoding of method 56. Method 58 scored 0 (results/RESULT_phase5_S1.md). The 8 UNSAT answers are proofs for their neighbourhoods and agree with the other exact engines.</p>
+<h4 id="967-method-59-mixed-integer-programming-with-spatial-branch-and-bound-scip">9.6.7 Method 59: mixed-integer programming with spatial branch and bound (SCIP)</h4>
+<p>The pool listed mixed-integer programming with spatial branch and bound, restricted to free solvers. Such a solver proves infeasibility by bounding rather than by clause learning, so it offers a different kind of proof. We set x = 8 times each coefficient as an integer in [-64, 64], wrote the Brent identities as trilinear equality constraints, and added binary variables for the support; the solver was SCIP through pyscipopt 5. The gate re-completed the planted 138 with m = 2 removed in 3.4 s, verified, but with m = 3 removed it returned UNKNOWN at 309.3 s, so it failed at m = 3. The scored run used 20 minutes, m = 2, 300 s per neighbourhood and Smirnov's 139. All 4 neighbourhoods tried returned UNKNOWN, at 299.71 s, 300.01 s, 300.43 s and 307.54 s, and the run ended after 1207.7 s. Method 59 scored 0 (results/RESULT_phase5_S1.md). The four unknowns decide nothing. SCIP finds solutions of easy planted instances quickly but cannot close UNSAT instances that CaDiCaL decides in seconds, and the rule we drew is not to use spatial branch and bound to close neighbourhoods of Brent systems.</p>
+<h4 id="968-method-62-core-guided-maxsat-rc2-with-a-fixed-core">9.6.8 Method 62: core-guided MaxSAT (RC2) with a fixed core</h4>
+<p>Core-guided MaxSAT reaches the optimum by finding and relaxing unsatisfiable cores, a different algorithm from the linear search of method 3, which made it a second check of the same neighbourhood question. We ran RC2 with its adapt, exhaust and minz options on soft zero literals over the mod-3 encoding, with the 19 kept products as the fixed core. The gate recovered the planted 138 with m = 4 removed in 54.7 s at support 138, lifted and verified. The scored run used 20 minutes, m = 4 and Smirnov's 139. It solved 44 neighbourhoods, with median 24.9 s and maximum 74 s; every optimum lay above the budget 138, and there was no SAT. Method 62 scored 0 (results/RESULT_phase5_S1.md). The answers are proofs mod 3, and so over Z[1/2], for those neighbourhoods; they reproduce the local optimum of 139 around Smirnov's scheme.</p>
+<h4 id="969-method-63-incremental-sat-with-assumption-based-sweeps">9.6.9 Method 63: incremental SAT with assumption-based sweeps</h4>
+<p>The pool described this method as an engineering speed-up of the certificates. One solver instance holds the full 23-product encoding, assumptions select which products are freed, and learned clauses persist from one neighbourhood to the next. We used one CaDiCaL instance with the full mod-3 encoding, a hard support bound of 138, and assumptions that pin the 19 kept products. The gate recovered the planted 138 with m = 4 removed in 18.3 s, lifted and verified. The planned scored run at m = 5 failed: it did not finish a single neighbourhood in 20 minutes and was killed. The reason is that the pinned encoding cannot use the ordering (lexicographic) and scaling symmetry breaking of the reference encoder, and without it the encoding at m = 5 is much harder. We fell back to m = 4. That run decided 32 neighbourhoods of Smirnov's 139 as UNSAT mod 3, and so UNSAT over Z[1/2] (the slice's summary paragraph gives 31), with median 34.1 s and maximum 115 s, and found no SAT; the method used 2400 s in all, including the failed attempt at m = 5 (results/RESULT_phase5_S1.md). Method 63 scored 0. Its time per neighbourhood was about 34 times that of the reference encoder with symmetry breaking, which needs about 1 s at m = 4, so the hoped-for speed-up did not appear in this form.</p>
+<h4 id="9610-method-64-a-global-search-with-the-shape-law-constraint">9.6.10 Method 64: a global search with the shape-law constraint</h4>
+<p>The shape law of the inherited B2 archive (Section 3) says that no factor of the 138 has more than 3 nonzeros. Imposing the law as a hard constraint shrinks the search space a great deal, and if a 137 obeyed it, a global search from nothing might reach it. Whether a 137 would obey the law is unknown, so a failure could not exclude a 137. We built a 23-product mod-3 encoding with at most 3 nonzeros per factor, support at most 138, and lexicographic and scaling symmetry breaking, with 189,315 variables and 662,796 clauses, and gave it to CaDiCaL with no start. There was no gate of its own, since the search starts from nothing; the encoder belongs to the same family that passes the planted gates of methods 3, 62 and 63. The budget was 20 minutes, and the run was killed at 25 minutes with no model, a TIMEOUT (results/RESULT_phase5_S1.md). Method 64 scored 0. The timeout decides nothing about the existence of a 137; it shows only that the shape-law constraint alone does not make a rank-23 search from scratch tractable for CDCL.</p>
+<h4 id="9611-method-66-gröbner-bases-of-residual-systems-mod-3-then-lifting">9.6.11 Method 66: Gröbner bases of residual systems mod 3, then lifting</h4>
+<p>The pool proposed to decide small residual systems algebraically, as an alternative to SAT. Fix a zero pattern for the freed products; the Brent equations in the remaining unknown coefficients then form a polynomial system, and a Gröbner basis equal to [1] proves that the system has no solution. We used sympy's Gröbner routine (graded reverse lexicographic order, modulus 3), enumeration of the variety, and Hensel lifting of solutions. The first smoke test crashed with a coercion error, because the 138's coefficients such as 1/8 cannot be passed to the modular routine as they are; we fixed it by mapping each fraction to its residue with a modular inverse. The gate then re-completed the planted 138 at support 138, verified, for m = 1 (where the residual support forces the pattern) and for m = 2 (with the pattern of the removed pair). From Smirnov's 139, all 23 systems with m = 1 recovered only the removed product, that is, support 139 again. All 2,596 systems with m = 2, one for every pair of products and every single deleted nonzero of that pair, which is every support-138 sub-pattern of a pair, have Gröbner basis [1] over GF(3), so they have no solution over Z[1/2] either. The mean time was 0.09 s per system, and the run finished early, in 245 s, because the enumeration was complete. Method 66 scored 0 (results/RESULT_phase5_S1.md). This is a complete enumeration of a stated family and therefore a proof for that family, and it agrees with mod-3 SAT. The limitation is structural: the support bound is not polynomial, so algebra needs one computation per zero pattern, and patterns beyond one-deletion sub-patterns are far too many; SAT does this enumeration implicitly.</p>
+<h4 id="9612-methods-that-could-not-be-run">9.6.12 Methods that could not be run</h4>
+<p>Method 4, triangular decomposition by regular chains, was in the pool as a way to case-split the polynomial system into triangular sets. It needs Maple's RegularChains package, which could not be installed, and no free implementation was available on the host; it also has the same scale limit as Gröbner bases on 54 or more unknowns (results/RESULT_phase5_S1.md).</p>
+<p>Method 5, resultants and elimination on small residual systems, was proposed as a second decision procedure over Q for the survivors of Phase 4's track R. For m = 1 the pattern is forced by the residual support and the system is decided by a rank-one test, which ran inside method 66. For m of 2 or more, sequential elimination over 54 unknowns is doubly exponential, sympy's resultants blow up beyond about 6 variables, and the only version we could run coincides with method 66 (results/RESULT_phase5_S1.md).</p>
+<p>Method 6, Nullstellensatz certificates by degree-bounded linear programming, would give UNSAT certificates valid over every field of characteristic 0, which no SAT run over F3 can give. The support bound is not polynomial, so a certificate needs one linear programme per zero pattern. At m = 2 a degree-1 certificate alone is a linear system of about 424 thousand monomials in 40 thousand unknowns per pattern, with C(58,4) monomials, and a neighbourhood has thousands of patterns; m = 1 is trivial by the rank-one test. This was not runnable in 20 minutes on 2 cores, and a certificate cannot score (results/RESULT_phase5_S1.md). Slice S3 later obtained certificates valid in characteristic 0 for the 18 survivors of track R by a different route, slice-pencil tests (Section 10).</p>
+<p>Method 7, Positivstellensatz or sum-of-squares infeasibility over R, was in the pool for real infeasibility proofs on small residuals. The convex solvers cvxpy and SCS were not installed, and the smallest non-trivial instance, an m = 2 residual with 54 unknowns, needs a 1540 by 1540 moment matrix at the second level of the Lasserre moment hierarchy, which is beyond 20 minutes on 2 contended cores. Residuals with m = 1 are decided by the rank-one test, and certificates cannot score (results/RESULT_phase5_S1.md).</p>
+<p>Method 9, substitution-method lower bounds over F3, is the lower-bound route that Tomar used over F2. It can never output a scheme, so it cannot score, and a faithful F3 table computation, a recursive enumeration of quotient subspaces, is a project at the scale of a formalisation, not a 20-minute run (results/RESULT_phase5_S1.md).</p>
+<p>Method 57, lazy-clause-generation constraint programming (Chuffed or Gecode), was proposed for branching on nonzero patterns. No MiniZinc, Chuffed or Gecode binaries were available on the host, and the pip package for MiniZinc needs the separate MiniZinc installer. CP-SAT already covers this family of solvers (methods 2 and 56) (results/RESULT_phase5_S1.md).</p>
+<p>Method 60, a formulation of &quot;no completion exists&quot; as a quantified Boolean formula (QBF), needs a QBF solver, and none (DepQBF, CAQE) was installable as a Windows package without building from source. Its output would have been a certificate only (results/RESULT_phase5_S1.md).</p>
+<p>Method 61, compiling the pattern constraints once into a d-DNNF (deterministic decomposable negation normal form, a circuit form that answers many queries quickly) and querying many budgets, needs a d-DNNF compiler (c2d, d4 or dsharp); none was installable without building from source, and pattern-level compilation yields no coefficients (results/RESULT_phase5_S1.md).</p>
+<p>Method 65, exact cover with Knuth's dancing links (DLX), would treat products as rows covering the 27 needed monomials of T. The exhaustive check of method 8 showed that a rank-one {0, 1} tensor inside the support of T covers a single cell, so exact cover without cancellation needs 27 products, the schoolbook count. With cancellation the problem becomes a signed sum equal to T, which is integer programming (method 59), not exact cover. DLX has no faithful formulation here, so the method was decided on structural grounds without a run (results/RESULT_phase5_S1.md).</p>
+<p>Method 67, monodromy solving of residual systems over C, was proposed to decide the m = 4 survivors over C. No numerical algebraic-geometry package could be installed: HomotopyContinuation.jl needs Julia, Bertini and PHCpack are source builds, and phcpy has no Windows package. Counting solutions over C would not have output an exact scheme in any case (results/RESULT_phase5_S1.md).</p>
+<p>Method 55, the dyadic CP-SAT finder, was M1 (Section 9.5.1), and its failed gate stands for the slice.</p>
+<h4 id="9613-the-neighbourhoods-decided-in-s1">9.6.13 The neighbourhoods decided in S1</h4>
+<p>Table 9.5 collects the scored neighbourhood runs of S1. The column &quot;closed, no solution&quot; counts neighbourhoods proved to contain no scheme at the budget (138, or the start's support minus 1 in the descent runs).</p>
+<table>
+<thead>
+<tr>
+<th>method</th>
+<th>ring</th>
+<th>start</th>
+<th>m</th>
+<th>tried</th>
+<th>closed, no solution</th>
+<th>timeout or unknown</th>
+<th>SAT</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>Z[1/2]</td>
+<td>Smirnov 139</td>
+<td>3</td>
+<td>12</td>
+<td>10</td>
+<td>2</td>
+<td>0</td>
+</tr>
+<tr>
+<td>1 (extra)</td>
+<td>Z[1/2]</td>
+<td>Lane A 139</td>
+<td>3</td>
+<td>20</td>
+<td>18</td>
+<td>2</td>
+<td>0</td>
+</tr>
+<tr>
+<td>3</td>
+<td>F3</td>
+<td>Smirnov 139</td>
+<td>4</td>
+<td>83</td>
+<td>83</td>
+<td>0</td>
+<td>0</td>
+</tr>
+<tr>
+<td>3 (extra, descent)</td>
+<td>F3</td>
+<td>Laderman 153</td>
+<td>4</td>
+<td>70</td>
+<td>70</td>
+<td>0</td>
+<td>0</td>
+</tr>
+<tr>
+<td>3 (extra, descent)</td>
+<td>F3</td>
+<td>BILR addtlthree 147</td>
+<td>4</td>
+<td>76</td>
+<td>76</td>
+<td>0</td>
+<td>0</td>
+</tr>
+<tr>
+<td>56</td>
+<td>Z[1/2]</td>
+<td>Smirnov 139</td>
+<td>3</td>
+<td>17</td>
+<td>17</td>
+<td>0</td>
+<td>0</td>
+</tr>
+<tr>
+<td>56</td>
+<td>Z[1/2]</td>
+<td>Lane A 139</td>
+<td>3</td>
+<td>16</td>
+<td>16</td>
+<td>0</td>
+<td>0</td>
+</tr>
+<tr>
+<td>58</td>
+<td>Z[1/2]</td>
+<td>Smirnov 139</td>
+<td>2</td>
+<td>8</td>
+<td>8</td>
+<td>0</td>
+<td>0</td>
+</tr>
+<tr>
+<td>59</td>
+<td>Z[1/2]</td>
+<td>Smirnov 139</td>
+<td>2</td>
+<td>4</td>
+<td>0</td>
+<td>4</td>
+<td>0</td>
+</tr>
+<tr>
+<td>62</td>
+<td>F3</td>
+<td>Smirnov 139</td>
+<td>4</td>
+<td>44</td>
+<td>44</td>
+<td>0</td>
+<td>0</td>
+</tr>
+<tr>
+<td>63</td>
+<td>F3</td>
+<td>Smirnov 139</td>
+<td>4</td>
+<td>32</td>
+<td>32</td>
+<td>0</td>
+<td>0</td>
+</tr>
+<tr>
+<td>66</td>
+<td>GF(3), Gröbner</td>
+<td>Smirnov 139</td>
+<td>2</td>
+<td>2,596 systems</td>
+<td>2,596</td>
+<td>0</td>
+<td>0</td>
+</tr>
+</tbody>
+</table>
+<p>Table 9.5 shows that every neighbourhood a solver closed was closed without a solution, that the only undecided cases were the 4 timeouts of method 1 and the 4 unknowns of method 59, and that no run from an allowed start found a scheme better than its start.</p>
+<h4 id="9614-errors-found-and-corrected-in-s1">9.6.14 Errors found and corrected in S1</h4>
+<p>Three errors in the slice's reporting were found by cross-checking the written summaries against the raw solver output, and each led to a rule. First, the slice's reading at first gave &quot;12+20&quot; exact UNSAT answers for method 1. The raw status records were 12 tried with 10 UNSAT and 2 unknown from Smirnov's 139, and 20 tried with 18 UNSAT and 2 unknown from Lane A's 139; the number of neighbourhoods tried had been written as the number proved UNSAT, which overstated the decided cases by 4. The text was corrected to &quot;10+18 (1; a further 2+2 neighbourhoods timed out)&quot;. Second, a summary note of the slice said that all exact scored neighbourhoods around the two 139s at budget 138 were UNSAT, dropping the qualifier about timeouts. It was corrected to say that every neighbourhood a solver closed was UNSAT (method 56: 33 of 33; method 1: 28 of 32, with 4 timeouts; method 58: 8 of 8) and that SCIP closed none (4 unknown). The rule from both cases is to report SAT, UNSAT and unknown counts separately and never to merge a total into a count of proofs. Third, the archive of the slice's code and logs was annotated as containing no schemes of support 139 or less from the 138's component, but it held 8 scheme files of rank 23 and support 138. These were the outputs of the re-completion gates, which start from the 138 by design. We repackaged the archive without scheme files, leaving 117 files. The rule is to list the contents of an archive and check them against its description before writing the description. The two crashes of the slice, the clingo option and the coercion of fractions in the Gröbner routine, are described with methods 58 and 66.</p>
+<h4 id="9615-what-slice-s1-shows">9.6.15 What slice S1 shows</h4>
+<p>The score of S1 is 0 points from 22 methods. No run produced a rank-23 scheme of support 138 or less, or any rank-22 scheme, from an allowed start, and the best support reached from every allowed start was the start's own (139, 153 or 147). Nothing here is a near miss.</p>
+<p>The new instruments of the slice are three engines that decide completions exactly over Z[1/2] with no prime shadow, all of which passed the planted-138 gate: the adder encoding of method 56 (m = 2 in 17.5 s, m = 3 in 88.4 s to 342.9 s on a contended machine), the Z3 encoding of method 1 (m = 2 in 15 s, m = 3 in 61 s), and the clingo model of method 58 (m = 2 in 135.1 s). Every CP-SAT formulation (M1, method 2 and the PB back end of method 56) and SCIP's spatial branch and bound (method 59) were much weaker than CDCL on this problem.</p>
+<p>Zero was the expected outcome, for the reason given at the start of Section 9.6. The exact engines are 10 to 100 times slower than the mod-3 one-hot encoder, which needs about 1 s at m = 4, so in the same wall time they explore smaller neighbourhoods (m = 2 to 3 instead of 4 to 5). Since an UNSAT answer mod 3 is an UNSAT answer over Z[1/2], they could not do what the mod-3 neighbourhood searches of earlier phases had failed to do, and their 33 (method 56), 28 (method 1) and 8 (method 58) exact UNSAT answers at budget 138 around the two 139s confirm this directly. The MaxSAT runs (methods 3 and 62) and the incremental sweep (method 63) are cheaper reformulations of the same mod-3 question; their value is engineering, not reach. The algebraic run (method 66) agrees with SAT where both apply and is limited by the need for one computation per zero pattern. The certificate and pattern methods (5, 6, 7, 9, 60 and 61) produce no scheme even when runnable and cannot score. The barrier around the 139s is the reachability of the 138's flip component, not arithmetic. If an exact decision over Q is needed later, for example to certify that a mod-3 hit does not lift or to search for rank 22 where even denominators are forced, the Z3 encoding (method 1) and the adder encoding (method 56) at m of 3 or less are gate-validated and kept with the code of the slice.</p>
+<h3 id="97-slice-s2-metaheuristic-and-physics-inspired-methods">9.7 Slice S2: metaheuristic and physics-inspired methods</h3>
+<p>Slice S2 took the 28 pool methods of local search, metaheuristics and physics-inspired search, rows 10 to 16, 36 to 38, 68 to 80 and 107 to 111 (results/RESULT_phase5_S2.md). Of these, 21 were run, 2 were judged not runnable, and 5 (rows 10, 68, 71, 75 and 78) had been run as M5, M6, M4, M7 and M3 and were not repeated. Each scored run had 1200 s of wall time on 1 core. Two cores were in use at any time, except for about 3 minutes when four processes overlapped. The CPU time of the runs logged in the scoreboard was 7.6 h; gate runs, smoke tests and the enumeration and spectral analyses add about 1.5 h, so the slice used about 9 CPU hours. The slice started with 0.2 free cores, so its walkers made 5 to 10 thousand steps per second instead of about 77 thousand (Section 9.4). The score was 0 points.</p>
+<h4 id="971-walkers-rings-and-gates">9.7.1 Walkers, rings and gates</h4>
+<p>Most methods of S2 are walkers. A walker holds one rank-23 scheme and changes it by local moves: flips, reductions and, in some variants, plus transitions (Section 9.5.3). It scores each state by an energy, usually the support, and an acceptance rule decides whether a proposed move is taken. Mod-3 walkers work on the reduction of a scheme mod 3, so a hit would have to be lifted to Q; a Hensel lifting script was prepared for this, but no mod-3 state reached support 138 or less, so no lift was ever attempted. Exact walkers work on a grid of fractions with a fixed common denominator and a cap on the numerators; a move that leaves the grid or the cap is rejected and counted as a grid reject. The 2-adic depth of a dyadic state measures how large the powers of 2 in its denominators are, and depth 0 means integer coefficients. A support cap is an upper bound on the support of every state that a walk or an enumeration may visit, and the capped component of a scheme is the set of states reachable from it by moves that never exceed the cap. Most scored runs started from Smirnov's 139. Metropolis acceptance, used by several walkers, takes every move that lowers the energy and takes a move that raises it with a probability that falls with the size of the increase and rises with a temperature parameter. The basin of a state is the set of states from which descent leads to it.</p>
+<p>Walkers had the two gates of Section 9.3. Mod-3 walkers had to return from a planted state of support 140 to the 138; exact walkers had to return from the exact control of support 142 to an exact 138, verified over Q. Before the scored runs, the exact walker was also swept over its energy modes (support only, support plus a denominator penalty, tabu, Pareto, and support only with denominators 24 and 27) on the exact control. Several modes returned to the 138 and one stalled at 142. The sweep script then crashed after 509 s, because one configuration printed no output and the parser took the last line of an empty list; the lesson recorded was to guard against empty output before parsing.</p>
+<h4 id="972-exact-ring-walkers-methods-10-11-12-76-77-79-and-109">9.7.2 Exact-ring walkers: methods 10, 11, 12, 76, 77, 79 and 109</h4>
+<p>Method 10, the exact dyadic flip walker, was run as M5 (Section 9.5.4).</p>
+<p>Method 11 (results/RESULT_phase5_S2.md) extended the walker to Z[1/6], where denominators 2 and 3 are allowed; the pool called it a wider ring with the same walker. If the 138's component over Z[1/2] is cut off from Smirnov's scheme, extra denominators might add moves that join the two. We ran the exact walker on the grid with denominator 24 and numerator cap 192 from Smirnov's 139, with 10^6 steps per seed, 1200 s and 1 core. The gate returned from the exact 142 control to an exact 138 in 3 of 3 seeds over Z[1/6], each valid over Q. In the scored run all 8 seeds ended at an exact 139 of depth 0, never lower, and each seed had about 1.5 million grid rejects. Method 11 scored 0. The run shows that from Smirnov's scheme the walker stayed on integer states; it does not show that Z[1/6] adds no useful moves elsewhere.</p>
+<p>Method 12 (results/RESULT_phase5_S2.md) was tabu search over flips in exact arithmetic. Tabu search forbids a return to recently visited states, which forces a walk off a plateau deterministically; the pool called it a cheap variant of the walker. We added a tabu list of 4096 state hashes to the exact dyadic walker (denominator 8) and ran 9 seeds of 10^6 steps from Smirnov's 139 in 1200 s on 1 core. The gate returned from the exact 142 control to an exact 138 in 2 of 2 seeds, verified over Q. All 9 seeds ended at an exact 139; one seed checked late in the run had made 995,693 flips with 4,307 failures and 821,552 grid rejects and was still at 139 with depth 0. Method 12 scored 0. The tabu list never pushed the walk below its start.</p>
+<p>Method 76 (results/RESULT_phase5_S2.md) was the walk over Z[1/2] with a denominator-aware energy, which the pool gave promise 3. Its note proposed to &quot;penalise 2-adic poles as well as support&quot;, so that an exact walk could enter the fractional states where the 138 lives while preferring shallow denominators. A walk that reached a 138 or less from Smirnov's scheme would score; a walk that entered fractional states and still stalled would tell us that the fractional region near Smirnov's scheme is also poor. The first round used the energy support plus 0.5 times the 2-adic depth, with 8 seeds of 10^6 steps in 1200 s from Smirnov's 139; all 8 seeds ended at 139 with depth 0. The second round used exact dyadic basin hopping, which alternates capped random-walk kicks with greedy descent, with a support cap of 152, 11 seeds of 2e6 steps and 1223 s of wall time. Its gate returned from the exact 142 control to the 138 in 2 of 2 seeds, both verified, in 203 s of wall time and 3.3 s of CPU time. All 11 seeds ended at an exact 139. Method 76 scored 0. The denominator term never had anything to penalise: the walks stayed in the integer part of Z[1/2], so the best state was the start. The lesson recorded was to check early that a move set actually proposes non-integer states, since otherwise the denominator term is inert. Because the exact dyadic flip graph is far larger than the mod-3 one (Section 9.7.6), the second round is a sampling statement and not an exhaustive one.</p>
+<p>Method 77 (results/RESULT_phase5_S2.md) walked over two other rings, Z[1/3] and Z[1/5]. These rings contain Smirnov's integer scheme but not the 138, whose denominators are powers of 2. The question was whether denominators 3 or 5 open moves out of Smirnov's component towards some other low-support scheme. The control for this method was an exact state of support 145, from which the walker had to reach a 139; it did so in 1 of 2 seeds, which is a weak gate. We ran the exact walker over Z[1/5] (denominator 25) with 19 seeds and over Z[1/3] (denominator 27) with 7 seeds, 10^6 steps per seed, from Smirnov's 139, in 1200 s on 1 core. All seeds ended at the start's exact 139: 19 of 19 over Z[1/5] and 7 of 7 over Z[1/3]. The walks stayed integer-valued (depth 0), with 0.6 to 0.9 million grid rejects per seed. Method 77 scored 0. From an integer start these walkers never accepted a fractional move, so the method did not test what the wider rings could offer.</p>
+<p>Method 79 (results/RESULT_phase5_S2.md) was a multi-objective Pareto search. It keeps an archive of states that no other state beats in every objective, here support, 2-adic depth and shape, and mutates random members of the archive. The pool proposed it so that a walk could trade support for depth and pass through fractional states on its way to a sparser scheme. We ran it in exact Z[1/2] arithmetic from Smirnov's 139, with 10 seeds of 10^6 mutations, 1200 s on 1 core, and room for 96 non-dominated states. The gate returned from the exact 142 control to the 138 in 2 of 2 seeds. Every seed ended at an exact 139, and the corrected histogram counts 11 of 11 seeds. The archive never grew beyond the start itself (support 139, depth 0, shape 8): from an integer start every non-dominated mutation was dominated by the start, so the search degenerated to a scan of the flip neighbourhood. Two seeds logged zero failed moves and zero grid rejects over 10^6 flips. Such counters mean that the mutation and acceptance logic did not explore in those runs, so we flagged them rather than trusting their final values. Method 79 scored 0, and the run does not test the Pareto idea from a fractional start.</p>
+<p>Method 109 (results/RESULT_phase5_S2.md), replica exchange over primes, was proposed as walks mod 3, 5 and 7 that exchange lifted states, in the hope that a state hard to reach in one shadow is easy to reach in another. As stated, the method is ill-defined, because a mod-5 state has no canonical lift to a mod-3 state. We realised it instead as exchange between exact walkers over Z[1/2], Z[1/3] and Z[1/5], with 3 replicas and 34 generations of 150 thousand steps each, in 1200 s on 1 core. Each per-ring walker had passed its own exact control. The best state was the start's exact 139, and no exchange fired in 34 generations: as soon as a walk left the start basin, at supports 141 to 153, fractions of its own ring appeared, so no state was ever compatible with another ring. Method 109 scored 0. The run says nothing about the mod-p version, which could not be defined.</p>
+<h4 id="973-mod-3-walkers-methods-15-16-68-69-71-72-73-74-75-78-and-80">9.7.3 Mod-3 walkers: methods 15, 16, 68, 69, 71, 72, 73, 74, 75, 78 and 80</h4>
+<p>Methods 68, 71, 75 and 78 were run as M6, M4, M7 and M3 (Sections 9.5.3 and 9.5.5).</p>
+<p>Method 15 (results/RESULT_phase5_S2.md) was Monte-Carlo tree search over flips, the search scheme of AlphaTensor without its neural network (Fawzi et al. 2022). Lookahead along sequences of moves can find descents that need several uphill moves first; the pool noted that it is compute-heavy compared with a plain walker. We ran nested Monte-Carlo search over mod-3 flips from Smirnov's 139, choosing among 6 candidate moves by rollouts of 300 steps, with 21 declared seeds in 1200 s on 1 core. The gate returned from the planted 140 to the 138 in 3 of 3 seeds. The corrected histogram counts 22 seeds, all at 139. Method 15 scored 0. Rollout-greedy selection never found a basin below 139, and method 111 shows that no flip-only search from Smirnov's scheme mod 3 could.</p>
+<p>Method 16 (results/RESULT_phase5_S2.md) was novelty search, which rewards states or products not seen before instead of low support; the pool proposed it because it &quot;addresses the small-component problem found in track B&quot;. We used a product-level novelty reward, the energy support minus 0.5 times the number of unseen products, from Smirnov's 139, with 16 seeds of 10^6 steps in 1200 s on 1 core. The gate returned from the planted 140 to the 138 in 3 of 3 seeds. All seeds ended at 139, 17 of 17 by the corrected count. Over 16 million steps the walk saw only 139 distinct products: at temperatures up to 1 it was confined to a vocabulary of about 139 rank-one products around Smirnov's scheme, so the novelty reward had almost nothing to reward. Method 16 scored 0. Passing the planted control did not mean the walker could reach a 138 from Smirnov's scheme, and this result motivated the basin-hopping second round of method 69.</p>
+<p>Method 69 (results/RESULT_phase5_S2.md) was iterated local search, which alternates a perturbation, a kick, with a descent. The pool proposed plus transitions as kicks: a kick to rank 24 leaves the flip component, and the descent back to rank 23 may land in a different basin. The first round kicked by a plus transition after 20 thousand stagnant steps, with L = 30, 12 seeds of 10^6 steps and 1200 s from Smirnov's 139; all 12 seeds returned to 139. The second round used basin hopping, with capped random-walk kicks and greedy descent, at support caps 150 and 156, with 14 seeds of 2e6 steps each, in 2 runs of 1200 s (2457 s in total). The gate returned from the planted 140 to the 138 in 2 of 2 seeds. All 28 of 28 seeds ended at 139. Method 69 scored 0. The second round used no plus transitions, so method 111 covers it. The first round did leave the component through rank-24 excursions and still found nothing below 139 in its budget, which is a sampling result.</p>
+<p>Method 72 (results/RESULT_phase5_S2.md) was great-deluge or threshold accepting, which accepts any move whose energy lies below a water level that falls over time and so needs no temperature. We ran it mod 3 from Smirnov's 139 with a water level falling from 143 to 134 and &quot;rain&quot; applied on stagnation, with 13 seeds of 10^6 steps in 1200 s on 1 core. The gate returned from the planted 140 to the 138 in 3 of 3 seeds. All 13 seeds ended at 139, and the walks never left the band of supports 139 and 140; for example, one seed reached a best of 139 and a final state of 140 after 960 s. Method 72 scored 0. It is a flip-only walker, so method 111 covers it.</p>
+<p>Method 73 (results/RESULT_phase5_S2.md) was a hyper-heuristic, which chooses online among several move operators. If one operator type were the key to descent, a bandit rule would discover it during the run. We used the UCB1 bandit rule, which balances trying each operator against using the best one so far, over four operators: a flip, the best of 8 flips, a plus-kick and a gauge descent. It ran mod 3 from Smirnov's 139 with 11 declared seeds of 10^6 step equivalents in 1200 s on 1 core. The gate returned from the planted 140 to the 138 in 3 of 3 seeds. All seeds ended at 139, 12 of 12 by the corrected count. The bandit converged on the plus-kick: the four operators were used 1449, 68080, 340333 and 531 times, with mean rewards 0.116, 0.222, 0.344 and 0.085. Walks drifted to supports 158 to 173, and in every seed the best value, 139, was that of the start basin. Method 73 scored 0. The plus-kicks took walks out of the component, but in this budget they found no better basin.</p>
+<p>Method 74 (results/RESULT_phase5_S2.md) was path relinking between elite schemes, which walks from one good scheme towards another and looks for good states on the way. The pool noted that the components analysis made this hard between the 138 and Smirnov's scheme, and the independence rule forbids the 138 as a target in any case, so we relinked between allowed elites. The energy was the support minus 3 times the number of products shared with the target. We ran 8 seeds from Smirnov's 139 towards Lane A's 139 and 10 seeds from Lane A's 139 towards the HKS scheme c235e, in 2 runs of 600 s on 1 core. The walker core was gated on the planted 140. All 18 of 18 seeds ended at 139, and along every path the walk never shared a single product with its target, in 10^6 steps per seed. The targets were used in their published frames, without aligning them by the monomial group, which is a deviation from the plan; in Phase 2, a frame-aligned walk from Smirnov's scheme towards the 138 had never shared more than 4 products. Method 74 scored 0. Relinking between inequivalent elites is blocked by validity, which agrees with the components analysis of method 111.</p>
+<p>Method 80 (results/RESULT_phase5_S2.md) walked in the three cyclic roles at once. A symmetric triple flip applies the same move to all three cyclic images of a product, so the scheme keeps its symmetry under (u, v, w) to (v, w, u); the BILR schemes have this symmetry, and a symmetric scheme has fewer degrees of freedom to search. The energy was the support, with Metropolis acceptance. We ran it from the BILR scheme addtlthree (support 147, 14 seeds) and the BILR scheme twofix (support 150, 11 or more seeds), with 300 thousand symmetric moves per seed, in 2 runs of 600 s on 1 core. The gate started from a randomised symmetric state of support 180 and recovered 147 in 2 of 2 seeds. Every seed ended at its start's support: 147 in 14 of 14 seeds from addtlthree and 150 in 12 of 12 from twofix. Only about 50 to 120 symmetric moves were accepted per 300 thousand attempts, and the runs made no symmetry breaks and no reductions. Method 80 scored 0. The symmetric flip neighbourhood is tiny, and the result agrees with earlier exact SAT results on cyclic schemes at this support level.</p>
+<h4 id="974-construction-and-repair-methods-13-14-70-and-108">9.7.4 Construction and repair: methods 13, 14, 70 and 108</h4>
+<p>Method 13 (results/RESULT_phase5_S2.md) was a cross-entropy or estimation-of-distribution method. It learns a distribution over products from good schemes and samples new partial schemes from it, here with an exact SAT completion of the rest. If good schemes share building blocks, sampling from that distribution could assemble a new 138. The run spent 300 s collecting elite schemes by walking, then sampled 19 products and completed 4 by SAT at budget 138, in 1200 s on 1 core. The planted gate of the SAT completion passed. All 68 samples were UNSAT, and none was SAT. The method degenerated: the 29 elite endpoints of support 141 or less were all Smirnov's 139 itself, with 23 distinct products in the elite set, so the learned distribution was Smirnov's product set, and the method reduced to random 4-subsets of the Smirnov rebuild sweep already decided at m = 4 (Section 9.6). Method 13 scored 0. No genuinely new elite material exists below support 142 in this component, so the method could not be tested in its intended form from these starts.</p>
+<p>Method 14 (results/RESULT_phase5_S2.md) was beam search over partial schemes. It grows a scheme product by product, keeps the best few partial schemes at each depth, and prefers products that lower the rank of the residual, T minus the chosen products; the pool named the residual-rank oracle as the bottleneck. We used a beam of width 6 over a pool of 872 candidate products taken from known schemes (Smirnov's, Lane A's 139, c235e, Laderman's, HKS schemes of support 142, the scheme C01 of support 144 and the cyclic BILR schemes). The oracle was a flattening bound, a lower bound on the rank of the residual tensor computed from the ranks of its matrix flattenings. The oracle and the completion step passed their gates. The beam reached depth 23 with a flattening bound of 19 for the residual, so the residual was still far from zero and no completion was ever attempted. The bound stayed at 27 for about the first 8 products, so the beam was in effect greedy on support; at depth 13 the best partial scheme had bound 24 and support 57. Method 14 scored 0. The oracle is too flat in the early stages to guide a beam, and a sharper early-stage measure would be needed.</p>
+<p>Method 70 (results/RESULT_phase5_S2.md) was variable-neighbourhood search over rebuilds of m products, which alternates rebuild sizes around an incumbent. The neighbourhood of Lane A's 139 had not been swept before, so we used it as the incumbent, with budget 138 and m chosen adaptively from 3 to 7, rebuilding random m-subsets by mod-3 SAT, in 1200 s on 1 core. The gates were planted re-completions: the 138 with 4 products removed re-completed at 138, and Smirnov's scheme with 4 removed re-completed at 139. Of 18 instances, 6 with m = 3 and 6 with m = 4 were UNSAT, and 4 with m = 5 and 2 with m = 6 timed out at 180 or 300 s. Method 70 scored 0. The 12 UNSAT answers are proofs for those subsets, mod 3 and hence over Z[1/2]; the 6 timeouts decide nothing.</p>
+<p>Method 108 (results/RESULT_phase5_S2.md) was population annealing with exact repair. The laneB1 archive reports that population annealing without repair converged to invalid pseudo-solutions, so we kept every member valid by repairing it with an exact SAT rebuild of 4 products at its support plus a slack. The population of 6 was seeded from Smirnov's scheme and ran for 23 generations with 134 repairs in 1200 s on 1 core. The planted re-completion gates passed. Of the repairs, 106 were SAT (101 at support 139, 2 at 140 and 3 at 141) and 28 were UNSAT; every UNSAT repair was one whose target was budget 138, a slack of minus 1. The population had collapsed to copies of 139 by generation 12 to 14. Method 108 scored 0. Small local rebuilds around members of Smirnov's component never reach 138.</p>
+<h4 id="975-physics-inspired-methods-36-37-38-and-107">9.7.5 Physics-inspired methods: 36, 37, 38 and 107</h4>
+<p>Method 36 (results/RESULT_phase5_S2.md), optimisation of the 9 by 9 by 9 tensor with tensor networks (matrix product states, projected entangled pair states or the density-matrix renormalisation group), was in the pool with promise 1 and the note that bond dimension is not CP rank. It was judged not runnable: a variational tensor-network minimum yields neither rank-one terms nor exact rational coefficients, and turning it into a verifiable rank-23 scheme would need a separate decomposition step that is the original problem.</p>
+<p>Method 37 (results/RESULT_phase5_S2.md) was proposed as a qudit QUBO over F3 on a simulator, that is, a quadratic unconstrained optimisation problem in variables with three values, run on a simulated quantum device whose units (qutrits) have three levels. The laneB1 annealing had worked over the reals, and an exact ternary energy might avoid the real-valued near-solutions. No qudit simulator exists at 621 qutrits, so we ran its classical limit, a ternary Metropolis walk on the Brent energy, the number of violated identities. The first smoke test crashed while logging, because numpy integers are not JSON serialisable; after a cast, a 60 s gate rerun from Smirnov's scheme with 6 corrupted entries reached energy 18 at support 142 after 72,062 iterations. The gate required the walk to repair the 6 corrupted entries within 60 s, and it failed. The scored run, from a random start with support cap 138, made 9.29 million single-site moves in 1200 s on 1 core; its best state had energy 21, that is 21 violated identities, at support 138, a pseudo-solution, and it produced no valid scheme. Method 37 scored 0. The ternary energy has the same plateau of near-solutions with about 20 violations as the real-valued energy of laneB1, so the exact ternary version does not help.</p>
+<p>Method 38 (results/RESULT_phase5_S2.md), a variational quantum eigensolver on a Brent Hamiltonian, was judged not runnable. It needs a quantum simulator for 621 ternary variables, about 984 qubits; a classical state-vector simulation would need 2^984 amplitudes, no hardware was available, and its classical limit is method 37, which failed its gate.</p>
+<p>Method 107 (results/RESULT_phase5_S2.md) was belief propagation with decimation on the Brent constraint problem mod 3. Belief propagation passes messages between variables and constraints to estimate the marginal distribution of each variable, and decimation fixes the most polarised variables and repeats. The laneB1 archive had run belief propagation over the reals and obtained pseudo-solutions; decimation mod 3 was untried. We used a prior probability P0 = 0.5 that a coefficient is zero, 15 message iterations per decimation step of 20 variables, and 19 restarts, in 1200 s on 1 core. The gate partly failed: with 19 of Smirnov's products clamped and 4 left free, the method stopped at 9 violated identities at support 139. A smoke test without clamping, with P0 = 0.75, ended with 495 violations at support 381. The best scored state had 24 violations at support 9, and most restarts decimated to the all-zero assignment, with 27 violations. Method 107 scored 0. Under the sparsity prior the marginals polarise to zero, and without it (P0 = 1/3) the messages stay uniform; decimation never produced a valid scheme, which agrees with laneB1's result over the reals.</p>
+<h4 id="976-methods-110-and-111-the-structure-of-the-flip-graph">9.7.6 Methods 110 and 111: the structure of the flip graph</h4>
+<p>Method 111 (results/RESULT_phase5_S2.md) was a percolation analysis of the low-support flip graph, proposed in the pool to find where components connect as the support cap rises. Every flip walker from Smirnov's 139, in this slice and in M3, M4 and M6, ended at 139. Two explanations were possible: the walks were too short or badly tuned, or the component of Smirnov's scheme contains nothing better. A complete enumeration decides between them. If Smirnov's component is finite and contains nothing below 139, no walker restricted to its moves can succeed, whatever its schedule or budget. We used breadth-first search (BFS), which visits every state reachable by flips and reductions, mod 3 and without plus transitions, at a series of support caps, in about 20 runs of at most 40 s each, and added two exact dyadic BFS runs. A run is closed when no unvisited state remains below the cap, and a closed run is a complete enumeration. As a gate, the BFS reproduced the known small component of the 138, closed at 972 states. A separate test on the 138's mod-3 file at cap 145 closed at 147 states and 1,108 edges, with support counts 138: 1, 139: 2, 140: 4, 141: 7, 142: 17, 143: 30, 144: 34 and 145: 52.</p>
+<p>The result is a theorem by complete enumeration. Mod 3 and under flips and reductions, Smirnov's 139 lies in a finite component of exactly 26,244 states and 489,888 edges. It contains exactly one state of support 139, Smirnov's own, and none below. The support counts rise from 139: 1, 140: 4, 141: 12, 142: 22 and 143: 42 to a peak of 2,016 states at support 158 and end with 4 states at support 175. With cap 150 the component has 2,563 states and 28,700 edges. The logged maximum number of products shared with the 138 by any state was 0. The 138's own mod-3 component closes at 972 states and 12,960 edges, with one state of support 138 and two of support 139, and it is disjoint from Smirnov's. Lane A's 139 and the HKS scheme c235e have components with the same size, edge count and support histogram (26,244 states and 489,888 edges). At the time we read this as strong evidence that the three 139s are one scheme up to a change of basis. That reading was wrong. The exact test under GL3(F3)^3 ⋊ S3 in Phase 6 (Section 11) showed that the three 139s are pairwise inequivalent and lie in three disjoint components of identical shape, and the slice report and the phase result now carry an erratum dated 21 October 2026. The lesson is that equal statistics of components are not evidence of equivalence; only a direct test is.</p>
+<p>Over Z[1/2] the flip graph is much larger. Exact BFS from Smirnov's 139, with coefficients of absolute value at most 8 and flip multipliers L in {±1, ±2, ±1/2, ±4, ±1/4}, closed at cap 141 with 249 states and 2,224 edges in 1 s, and at cap 143 with 30,387 states and 483,398 edges in 148 s. In both runs the reported minimum support was 140, and the 138 was not reached. The reported minimum refers to the states reached from the start, not to the start itself, as the mod-3 runs show: at cap 141 the mod-3 component closed at 17 states with support counts 139: 1, 140: 4 and 141: 12 and was also reported with minimum 140. The run at cap 145 was not closed: after 393,216 visited and 531,967 frontier states it hit its wall limit of 1,680 s and was killed before writing its summary, so its figures come from progress lines; its minimum stayed at 140. The 138's own exact component at cap 145 exceeds 200,000 states and was not closed either.</p>
+<p>Method 110 (results/RESULT_phase5_S2.md) treated the flip graph as a Markov chain and measured the spectral gap of each component, with the pool's aim of targeting poorly mixed components. If walkers stalled because they mix slowly, longer or better-tuned runs would help; if the components mix fast, the stall must be due to what they contain. A lazy random walk stays put with a fixed probability at each step and otherwise moves to a random neighbour; its spectral gap is the distance between the largest eigenvalue of its transition matrix, 1, and the next one, and a small gap means slow mixing. We computed the gap with a sparse eigenvalue solver for 10 closed capped components of Smirnov's 139, in 90 s; the enumerator was the gated one of method 111. Table 9.6 combines the two methods.</p>
+<table>
+<thead>
+<tr>
+<th>support cap</th>
+<th>states in the closed component of Smirnov's 139</th>
+<th>lazy spectral gap</th>
+<th>estimated mixing time (steps)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>139</td>
+<td>1</td>
+<td>single state</td>
+<td>single state</td>
+</tr>
+<tr>
+<td>141</td>
+<td>17</td>
+<td>0.184</td>
+<td>15</td>
+</tr>
+<tr>
+<td>143</td>
+<td>81</td>
+<td>0.099</td>
+<td>44</td>
+</tr>
+<tr>
+<td>145</td>
+<td>282</td>
+<td>0.078</td>
+<td>72</td>
+</tr>
+<tr>
+<td>147</td>
+<td>769</td>
+<td>0.062</td>
+<td>107</td>
+</tr>
+<tr>
+<td>150</td>
+<td>2563</td>
+<td>0.055</td>
+<td>143</td>
+</tr>
+<tr>
+<td>153</td>
+<td>6231</td>
+<td>0.047</td>
+<td>185</td>
+</tr>
+<tr>
+<td>156</td>
+<td>11697</td>
+<td>0.042</td>
+<td>223</td>
+</tr>
+<tr>
+<td>160</td>
+<td>19292</td>
+<td>0.037</td>
+<td>264</td>
+</tr>
+<tr>
+<td>165</td>
+<td>24813</td>
+<td>0.036</td>
+<td>284</td>
+</tr>
+<tr>
+<td>170</td>
+<td>26124</td>
+<td>0.035</td>
+<td>287</td>
+</tr>
+<tr>
+<td>none</td>
+<td>26,244</td>
+<td>not computed</td>
+<td>not computed</td>
+</tr>
+</tbody>
+</table>
+<p>Table 9.6 shows that Smirnov's mod-3 component is finite and small at every cap, and that it mixes in 15 to 287 steps, far fewer than any walk of this slice made. Poor mixing is therefore not why the walkers stall; the components simply contain no state below 139, and the &quot;poorly mixed components&quot; that method 110 meant to target do not exist. Methods 110 and 111 score 0 because they output no scheme.</p>
+<p>The consequences of method 111 are exact. Every flip-only mod-3 walker started from Smirnov's 139, in this slice (methods 15, 16, 72 and 74, and the second round of 69) and outside it (M3, M4 and M6, which ran flipgf3 variants without plus transitions), was provably unable to reach a 138, whatever its schedule or budget; their 139 results are structural, not statistical. The same holds for walks from Lane A's 139 and c235e, whose components were also enumerated. Methods 69 (first round) and 73 used plus-kicks, did leave the component, and found nothing below 139 within their budgets; that is a sampling result. Over Z[1/2], Smirnov's exact component below cap 143 contains no 138, and at least 925 thousand states below cap 145 were enumerated without reaching it; beyond that the dyadic picture is open.</p>
+<h4 id="977-errors-deviations-and-corrections-in-s2">9.7.7 Errors, deviations and corrections in S2</h4>
+<p>Five problems arose in the slice's own work. First, the completion records of methods 11, 15, 16, 73, 77, 79 and 80 had wrong or incomplete seed counts, probably because their summary text had been written before all seeds finished, or because seeds had been miscounted. The mismatch with the histogram lines in the logs exposed it, and we patched the records by recomputing the counts from the histograms; this is why the declared and the counted seeds differ for some methods, for example 21 and 22 for method 15. The rule is to recompute counts from the raw logs when a run is finalised. Second, the ternary annealer of method 37 crashed on its first smoke test because numpy integers cannot be written as JSON; a cast fixed it. Third, basin hopping was added to the mod-3 walker and to the exact walker by chained string replacements in the C sources, and in both cases one replacement did not apply: the sanity assertions found 3 copies of the new mode marker where at least 4 were expected in the mod-3 walker, and 1 where 2 were expected in the exact walker. Both were caught by the assertions, the anchors were diagnosed and the patches redone; the rule is to verify each replacement on its own rather than only a combined total. Fourth, the last exact BFS of method 111 was killed at its wall limit before writing a summary, and we used its progress lines instead. Fifth, method 79 logged zero failure counters in two seeds, which we flagged as a sign of degenerate logic. The reading of the identical component statistics of the three 139s, corrected in Phase 6, is described with method 111.</p>
+<p>Four methods were run in a form different from the plan, and the slice report lists them as deviations: method 74 used the elite schemes in their published frames without alignment by the monomial group; method 109 exchanged states between exact rings instead of mod-p shadows, because the mod-p version is ill-defined; method 37 ran as classical ternary Metropolis, because no qudit simulator exists at 621 qutrits; and the elite set of method 13 degenerated to Smirnov's own products. Methods 36 and 38 were judged not runnable, and methods 10, 68, 71, 75 and 78 were not repeated because they had been run as M5, M6, M4, M7 and M3.</p>
+<h4 id="978-what-slice-s2-shows">9.7.8 What slice S2 shows</h4>
+<p>The score of S2 is 0 points. No method produced a rank-23 scheme of support 138 or less, or any rank-22 scheme, from an allowed start. Every walker from Smirnov's 139 ended at 139; the variable-neighbourhood search, population annealing and estimation of distribution around the allowed 139s decided only UNSAT instances; and the physics-inspired methods, ternary annealing and belief propagation, produced pseudo-solutions with about 20 violated identities, the failure mode that laneB1 had reported over the reals.</p>
+<p>The negative is structural, not a matter of budget. Method 111 shows that, mod 3 and with the flip and reduction moves used by every flip walker in this campaign, Smirnov's 139 sits in a finite component of 26,244 states whose only support-139 state is Smirnov's own scheme, with nothing below 139, and that the 138's component of 972 states is disjoint from it. Leaving the component requires plus transitions or a different ring, and the plus-kick variants did leave it without finding anything below 139 in their budgets. Over Z[1/2] the picture is open but unpromising: the exact flip graph is far larger, Smirnov's exact component below support 143 contains no 138, and all 20-minute dyadic walks stayed integer-valued. Mixing is not the obstacle (method 110).</p>
+<p>Three computations would change this reading, and the slice report names them. The first is an exhaustive BFS of the plus-augmented graph (with rank-24 excursions) from Smirnov's scheme under a support cap; the mod-3 BFS tool handles about 1 million states per gigabyte of RAM, so caps up to about 150 are feasible on this desktop. The second is an exact Z[1/2] BFS from Smirnov's scheme at caps 145 to 150 on a larger machine, at about 2.6 KB per state. The third was a GL3(F3)^3 equivalence test of the three 139s, whose outcome the identical component statistics seemed to predict; Phase 6 ran it and found the three schemes pairwise inequivalent (Section 11).</p>
+<h3 id="98-all-methods-of-part-one">9.8 All methods of part one</h3>
+<p>Table 9.7 lists every method of this part by its pool number, with its outcome. Methods M1 to M7 appear under their pool numbers; pool method 81 (M2) belongs to slice S3 and pool method 122 to slice S5, and both are included because they were run outside the slices. No method scored a point.</p>
+<table>
+<thead>
+<tr>
+<th>number</th>
+<th>method</th>
+<th>outcome</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>SMT (Z3) over Z[1/2]</td>
+<td>gate passed; 28 of 32 neighbourhoods UNSAT, 4 timeouts; best 139</td>
+</tr>
+<tr>
+<td>2</td>
+<td>CP-SAT with integer domains and table constraints</td>
+<td>gate failed (UNKNOWN at 345 s and 356 s); scored run skipped</td>
+</tr>
+<tr>
+<td>3</td>
+<td>MaxSAT by linear search</td>
+<td>gate passed; 83 neighbourhoods from Smirnov's 139 and 70 and 76 in descent runs, all optima above the budget</td>
+</tr>
+<tr>
+<td>4</td>
+<td>Triangular decomposition (regular chains)</td>
+<td>not runnable: no RegularChains implementation</td>
+</tr>
+<tr>
+<td>5</td>
+<td>Resultants and elimination</td>
+<td>not runnable beyond m = 1, which coincides with method 66</td>
+</tr>
+<tr>
+<td>6</td>
+<td>Nullstellensatz certificates</td>
+<td>not runnable at this size; certificate only</td>
+</tr>
+<tr>
+<td>7</td>
+<td>Positivstellensatz or sum of squares</td>
+<td>not runnable: no solver, 1540 by 1540 moment matrix</td>
+</tr>
+<tr>
+<td>8</td>
+<td>Decision-diagram count of shape patterns</td>
+<td>count only, 30,883,251,167,517 multisets at support 138 or less</td>
+</tr>
+<tr>
+<td>9</td>
+<td>Substitution bounds over F3</td>
+<td>not runnable; lower bound only</td>
+</tr>
+<tr>
+<td>10</td>
+<td>Exact dyadic flip walker (M5)</td>
+<td>gate 6 of 6; seeds at 139 (8) and 153 (2)</td>
+</tr>
+<tr>
+<td>11</td>
+<td>Flip walker over Z[1/6]</td>
+<td>gate 3 of 3; 139 in 8 of 8 seeds</td>
+</tr>
+<tr>
+<td>12</td>
+<td>Tabu search over flips, exact</td>
+<td>gate 2 of 2; 139 in 9 of 9 seeds</td>
+</tr>
+<tr>
+<td>13</td>
+<td>Cross-entropy with SAT completion</td>
+<td>elite set degenerate; 68 of 68 samples UNSAT</td>
+</tr>
+<tr>
+<td>14</td>
+<td>Beam search over partial schemes</td>
+<td>depth 23 with flattening bound 19; no completion</td>
+</tr>
+<tr>
+<td>15</td>
+<td>Monte-Carlo tree search over flips</td>
+<td>gate 3 of 3; 139 in 22 of 22 seeds</td>
+</tr>
+<tr>
+<td>16</td>
+<td>Novelty search</td>
+<td>gate 3 of 3; 139 in 17 of 17 seeds</td>
+</tr>
+<tr>
+<td>36</td>
+<td>Tensor-network optimisation</td>
+<td>not runnable: bond dimension is not CP rank</td>
+</tr>
+<tr>
+<td>37</td>
+<td>Ternary Metropolis on the Brent energy</td>
+<td>gate failed; best 21 violated identities</td>
+</tr>
+<tr>
+<td>38</td>
+<td>Variational quantum eigensolver</td>
+<td>not runnable: about 984 qubits</td>
+</tr>
+<tr>
+<td>55</td>
+<td>Dyadic CP-SAT finder (M1)</td>
+<td>gate failed (UNKNOWN after 600.1 s)</td>
+</tr>
+<tr>
+<td>56</td>
+<td>Pseudo-Boolean model with adder encoding</td>
+<td>gate passed; 33 of 33 neighbourhoods UNSAT over Z[1/2]</td>
+</tr>
+<tr>
+<td>57</td>
+<td>Lazy-clause-generation CP</td>
+<td>not runnable: no binaries</td>
+</tr>
+<tr>
+<td>58</td>
+<td>Answer-set programming (clingo)</td>
+<td>gate passed after a fix; 8 of 8 neighbourhoods UNSAT</td>
+</tr>
+<tr>
+<td>59</td>
+<td>Spatial branch and bound (SCIP)</td>
+<td>gate passed at m = 2, failed at m = 3; 4 of 4 UNKNOWN</td>
+</tr>
+<tr>
+<td>60</td>
+<td>QBF formulation</td>
+<td>not runnable: no solver</td>
+</tr>
+<tr>
+<td>61</td>
+<td>d-DNNF compilation</td>
+<td>not runnable: no compiler</td>
+</tr>
+<tr>
+<td>62</td>
+<td>Core-guided MaxSAT (RC2)</td>
+<td>gate passed; 44 neighbourhoods, all optima above the budget</td>
+</tr>
+<tr>
+<td>63</td>
+<td>Incremental SAT with assumptions</td>
+<td>gate passed; m = 5 failed; 32 neighbourhoods UNSAT at m = 4</td>
+</tr>
+<tr>
+<td>64</td>
+<td>Global search with the shape-law constraint</td>
+<td>TIMEOUT at 25 minutes</td>
+</tr>
+<tr>
+<td>65</td>
+<td>Exact cover (DLX)</td>
+<td>decided on structural grounds: no faithful formulation</td>
+</tr>
+<tr>
+<td>66</td>
+<td>Gröbner bases mod 3</td>
+<td>gate passed; 2,596 of 2,596 systems with basis [1]</td>
+</tr>
+<tr>
+<td>67</td>
+<td>Monodromy solving over C</td>
+<td>not runnable: no package</td>
+</tr>
+<tr>
+<td>68</td>
+<td>Tabu search with aspiration (M6)</td>
+<td>139 in 2 of 2 seeds</td>
+</tr>
+<tr>
+<td>69</td>
+<td>Iterated local search and basin hopping</td>
+<td>gate 2 of 2; 139 in 12 of 12 and 28 of 28 seeds</td>
+</tr>
+<tr>
+<td>70</td>
+<td>Variable-neighbourhood search over rebuilds</td>
+<td>12 instances UNSAT, 6 timeouts</td>
+</tr>
+<tr>
+<td>71</td>
+<td>Late-acceptance hill climbing (M4)</td>
+<td>five seeds at 139, one at 153</td>
+</tr>
+<tr>
+<td>72</td>
+<td>Great deluge</td>
+<td>gate 3 of 3; 139 in 13 of 13 seeds</td>
+</tr>
+<tr>
+<td>73</td>
+<td>Hyper-heuristic (UCB1)</td>
+<td>gate 3 of 3; 139 in 12 of 12 seeds</td>
+</tr>
+<tr>
+<td>74</td>
+<td>Path relinking</td>
+<td>139 in 18 of 18 seeds; no product ever shared with the target</td>
+</tr>
+<tr>
+<td>75</td>
+<td>Restart portfolio over 48 HKS classes (M7)</td>
+<td>best 139; other classes 141 to 156</td>
+</tr>
+<tr>
+<td>76</td>
+<td>Z[1/2] walk with denominator-aware energy</td>
+<td>gate 2 of 2; 139 at depth 0 in 8 of 8 and 11 of 11 seeds</td>
+</tr>
+<tr>
+<td>77</td>
+<td>Walks over Z[1/3] and Z[1/5]</td>
+<td>gate 1 of 2; 139 in 19 of 19 and 7 of 7 seeds</td>
+</tr>
+<tr>
+<td>78</td>
+<td>Self-avoiding novelty walk (M3)</td>
+<td>five seeds at 139, one at 153</td>
+</tr>
+<tr>
+<td>79</td>
+<td>Pareto search, exact</td>
+<td>gate 2 of 2; 139 in 11 of 11 seeds; archive of size 1</td>
+</tr>
+<tr>
+<td>80</td>
+<td>Walks with symmetric triple flips</td>
+<td>gate 2 of 2; every seed returned to its start (147 or 150)</td>
+</tr>
+<tr>
+<td>81</td>
+<td>Levenberg-Marquardt with dyadic rounding (M2)</td>
+<td>dense generic solutions only; no rational lift</td>
+</tr>
+<tr>
+<td>107</td>
+<td>Belief propagation with decimation mod 3</td>
+<td>gate partly failed (9 violations); best 24 violations</td>
+</tr>
+<tr>
+<td>108</td>
+<td>Population annealing with SAT repair</td>
+<td>all 28 repairs at budget 138 UNSAT; collapse to 139</td>
+</tr>
+<tr>
+<td>109</td>
+<td>Replica exchange over rings</td>
+<td>no exchange in 34 generations; 139</td>
+</tr>
+<tr>
+<td>110</td>
+<td>Spectral gap per component</td>
+<td>mixing in 15 to 287 steps; analysis only</td>
+</tr>
+<tr>
+<td>111</td>
+<td>Exhaustive BFS of the flip graph</td>
+<td>Smirnov's mod-3 component closed at 26,244 states, minimum 139; analysis only</td>
+</tr>
+<tr>
+<td>122</td>
+<td>Cost model for an F3 enumeration</td>
+<td>at least 10^9 vCPU hours (about 10^7.4 after the Phase 7 revision); no run</td>
+</tr>
+</tbody>
+</table>
+<p>Table 9.7 shows that, of the 52 methods of this part, none reached support 138 or less from an allowed start, and that the outcomes fall into four groups: exact proofs about neighbourhoods or components, searches that returned to their start, instruments that failed their gates, and methods that could not be run on this host or could not output a scheme.</p>
+<h3 id="99-what-part-one-shows">9.9 What part one shows</h3>
+<p>Part one of Phase 5 ran or decided 52 pool methods, 50 of them in slices S1 and S2 and two outside the slices, and scored 0 points. The same is true of the whole sweep, as Table 9.3 shows. We separate what was proved from what was merely not found.</p>
+<p>The proofs are these. Mod 3 and under flips and reductions, the components of Smirnov's 139, of Lane A's 139 and of c235e are finite, each with 26,244 states and the same support histogram, with no state of support below 139; the 138's own component has 972 states and is disjoint from it (method 111). Over Z[1/2], Smirnov's capped components at caps 141 and 143 are closed and contain no 138. Every neighbourhood that an exact or mod-3 solver closed in S1 and S2 was closed without a solution; these are proofs for the stated neighbourhoods only. The 2,596 Gröbner systems of method 66 are a complete enumeration of their family.</p>
+<p>The searches that simply found nothing are the walkers of S2 and of M3 to M7, the repair and construction methods, and the physics-inspired methods. For the flip-only mod-3 walkers from Smirnov's scheme, the enumeration of method 111 turns their failure into a consequence of a theorem. For the exact walkers, the plus-kick walkers and the walkers from other starts, the failures are sampling statements. The timeouts of methods 1, 59, 63, 64 and 70 decide nothing.</p>
+<p>Two findings bind. First, the known schemes sit in small closed flip components whose floors are their own supports, and mixing inside them is fast, so the earlier negatives of flip walkers were not bad luck. Second, the only instruments that can produce a 138, an exact SAT rebuild of 6 or more products or an exact dyadic walk, do so only when started inside the 138's own component (reports/REPORT.md), which the independence rule forbids. What part one does not show is equally clear. It says nothing about the existence of a 137 or of a rational rank-22 scheme, nothing about plus-augmented flip graphs beyond the sampled kick runs, and nothing about the exact dyadic flip graph above cap 143. Section 10 reports the continuous, algebraic and learning methods of slices S3 to S5, which also scored 0 points (Table 9.3).</p>
+</article>
+</main>
+</div>
+<footer class="foot">
+<div class="foot-inner">
+<p>Built from commit <a href="https://github.com/sarang-kernel/mm3x3-sparse-schemes/tree/678567e161aca89afc6cfd34ccd9b21a44031e35"><code>678567e161ac</code></a> of <a href="https://github.com/sarang-kernel/mm3x3-sparse-schemes">sarang-kernel/mm3x3-sparse-schemes</a>, committed 16 December 2026, 04:39 UTC. Code is under the MIT licence; data, text and records are under CC BY 4.0. <a href="../../cite.html">How to cite</a>.</p>
+</div>
+</footer>
+</body>
+</html>

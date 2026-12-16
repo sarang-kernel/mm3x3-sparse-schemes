@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RESULT (phase 2, job 08 reframed): symmetry census of the published rank-23 schemes (mod 3, signed monomial group) | Sparse rank-23 schemes</title>
+<meta name="description" content="Record of a computational search for sparse rank-23 schemes for 3x3 matrix multiplication: results, certificates, data and failures.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&family=Schibsted+Grotesk:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="../../../../../assets/site.css">
+<script defer src="../../../../../assets/site.js"></script>
+</head>
+<body data-root="../../../../../">
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+<div class="top-inner">
+<a class="brand" href="../../../../../index.html">Sparse rank-23 schemes<span class="brand-sub"> for 3×3 matrix multiplication</span></a>
+<nav class="nav" aria-label="Site"><a href="../../../../../index.html">Overview</a><a href="../../../../../results.html">Results</a><a href="../../../../../paper.html">Paper</a><a href="../../../../../report/index.html">Report</a><a href="../../../../../phases.html">Phases</a><a href="../../../../../schemes.html">Schemes</a><a href="../../../../../ledger.html">Ledger</a><a href="../../../../../docs/index.html" aria-current="page">Documents</a><a href="../../../../../files/index.html">Files</a><a href="../../../../../figures.html">Figures</a><a href="../../../../../references.html">References</a><a href="../../../../../downloads.html">Downloads</a><a href="../../../../../search.html">Search</a></nav>
+</div>
+</header>
+<div class="frame no-side">
+
+<main id="main" class="main">
+<p class="crumbs"><a href="../../../../index.html">Documents</a> / <a href="../../../../../files/campaign/index.html">campaign</a> / <a href="../../../../../files/campaign/archive_work/index.html">archive_work</a> / <a href="../../../../../files/campaign/archive_work/mm3x3_campaign_archive/index.html">mm3x3_campaign_archive</a> / <a href="../../../../../files/campaign/archive_work/mm3x3_campaign_archive/results/index.html">results</a> / RESULT_phase2_symcensus.md</p><p class="meta">3.6 KB. <a href="https://github.com/sarang-kernel/mm3x3-sparse-schemes/blob/678567e161aca89afc6cfd34ccd9b21a44031e35/campaign/archive_work/mm3x3_campaign_archive/results/RESULT_phase2_symcensus.md">View on GitHub</a>, <a href="https://raw.githubusercontent.com/sarang-kernel/mm3x3-sparse-schemes/678567e161aca89afc6cfd34ccd9b21a44031e35/campaign/archive_work/mm3x3_campaign_archive/results/RESULT_phase2_symcensus.md">raw Markdown</a>.</p><article class="doc"><h1 id="result-phase-2-job-08-reframed-symmetry-census-of-the-published-rank-23-schemes-mod-3-signed-monomial-group">RESULT (phase 2, job 08 reframed): symmetry census of the published rank-23 schemes (mod 3, signed monomial group)</h1>
+<p>Run folder: <code>Documents\mm3x3-sweeps\phase2\symcensus\</code> (<code>symcensus.py</code>, <a class="path" href="https://github.com/sarang-kernel/mm3x3-sparse-schemes/blob/678567e161aca89afc6cfd34ccd9b21a44031e35/campaign/phase2/symcensus/symcensus.jsonl"><code>symcensus.jsonl</code></a>, 17380 records: the 17,376 Heule–Kauers–Seidl schemes as published, plus the 138, Smirnov's 139, the C01 144 and the flip-graph 143).</p>
+<h2 id="why-reframed">Why reframed</h2>
+<p>The pre-registered job 08 (&quot;other involutions: symmetric SAT around the 138 for every involution class&quot;) presupposes a scheme invariant under the involution to search around.  The 138 is invariant only under its mirror (checked below: stabiliser of order 2), and the earlier lane's other-class experiments (16 configurations × 20 capped-walk seeds from planted equivariant cores, cap 139, 0 hits; <a class="path" href="LANE_B_REPORT.md.html"><code>LANE_B_REPORT.md</code></a>) had no symmetric starting schemes either.  The missing datum was therefore: <strong>which known schemes have any symmetry at all?</strong>  That is what this job measures.</p>
+<h2 id="method">Method</h2>
+<p>For each scheme S (mod 3), the stabiliser in the signed monomial group G = (signed permutation matrices)^3 ⋊ S3 of order 663,552, acting on products up to per-product rescaling.  Implementation: the 1,296 unsigned elements (P,Q,R permutations × 6 role maps, each verified to preserve validity: all 1,296 elements map both Smirnov's 139 and the 138 to valid mod-3 schemes, 0 failures; the precomputed coordinate-permutation table agrees with the direct transform for all 1,296 elements on the 138. An earlier draft of this document quoted the exhaustive figure when only a 1-in-5 sample had been run; the full check was run afterwards and is the figure reported here) act as coordinate permutations (precomputed); candidates are filtered by the support-pattern multiset, then the 256 distinct sign actions (diagonal torus mod 3) are tried for an exact match of normalised rank-one codes.  Positive control: the 138's mirror is found (stabiliser order 2, element (role 4, P=1, Q=5, R=1), no sign twist).</p>
+<h2 id="results">Results</h2>
+<table>
+<thead>
+<tr>
+<th>stabiliser order</th>
+<th>schemes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>17376</td>
+</tr>
+<tr>
+<td>2</td>
+<td>2</td>
+</tr>
+<tr>
+<td>3</td>
+<td>2</td>
+</tr>
+</tbody>
+</table>
+<p>The schemes with a non-trivial stabiliser:</p>
+<table>
+<thead>
+<tr>
+<th>scheme</th>
+<th>support</th>
+<th>stabiliser</th>
+<th>type</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>ours138_mod3</code></td>
+<td>138</td>
+<td>2</td>
+<td>mirror (transpose-type)</td>
+</tr>
+<tr>
+<td><code>13a2b2d2j4n/i15w207c35eh-000</code></td>
+<td>150</td>
+<td>3</td>
+<td>Z3 cyclic (roles u→v→w)</td>
+</tr>
+<tr>
+<td><code>classic/laderman</code></td>
+<td>153</td>
+<td>2</td>
+<td>index permutation, roles fixed</td>
+</tr>
+<tr>
+<td><code>13a2b2d2j4n/i15w213c27fg-000</code></td>
+<td>153</td>
+<td>3</td>
+<td>Z3 cyclic (roles u→v→w)</td>
+</tr>
+</tbody>
+</table>
+<p>Smirnov's 139 as published, the C01 144 and the flip-graph 143 have trivial stabilisers in this group.  The two cyclic HKS schemes (supports 150 and 153) are the BILR <code>twofix</code> and <code>lad</code> decompositions (§6.14 of the report), i.e. the collection contains no cyclic scheme beyond those already analysed; Laderman's scheme has an order-2 index symmetry.</p>
+<h2 id="interpretation-and-limits">Interpretation and limits</h2>
+<ul>
+<li>Within their published coordinate frames, essentially none of the 17,376 schemes is monomially symmetric; symmetry under a general change of basis (GL3(F3)^3-conjugate involutions) is <strong>not</strong> detected by this census — Smirnov's 139 is known to be mirror-symmetric in the frame in which the 138 was built, yet has trivial stabiliser as published, which shows the gap.  A conjugation-invariant census would need canonical forms under a group of order ≈ 10^12 and was not attempted.</li>
+<li>Consequence for job 08: there is no symmetric scheme of support &lt; 150 in the collection, outside Smirnov's mirror class, to seed a symmetric neighbourhood search from.  The symmetric exact searches of this campaign (mirror: §6.2, jobs 04/05/07; cyclic: §6.14, job 01/09) therefore already cover every symmetry class for which a low-support symmetric scheme is known.</li>
+</ul>
+</article>
+</main>
+</div>
+<footer class="foot">
+<div class="foot-inner">
+<p>Built from commit <a href="https://github.com/sarang-kernel/mm3x3-sparse-schemes/tree/678567e161aca89afc6cfd34ccd9b21a44031e35"><code>678567e161ac</code></a> of <a href="https://github.com/sarang-kernel/mm3x3-sparse-schemes">sarang-kernel/mm3x3-sparse-schemes</a>, committed 16 December 2026, 04:39 UTC. Code is under the MIT licence; data, text and records are under CC BY 4.0. <a href="../../../../../cite.html">How to cite</a>.</p>
+</div>
+</footer>
+</body>
+</html>

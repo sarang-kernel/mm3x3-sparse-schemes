@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PREREG: MAP-Elites over core classes (idea 5) | Sparse rank-23 schemes</title>
+<meta name="description" content="Record of a computational search for sparse rank-23 schemes for 3x3 matrix multiplication: results, certificates, data and failures.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&family=Schibsted+Grotesk:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="../../../../../../../assets/site.css">
+<script defer src="../../../../../../../assets/site.js"></script>
+</head>
+<body data-root="../../../../../../../">
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+<div class="top-inner">
+<a class="brand" href="../../../../../../../index.html">Sparse rank-23 schemes<span class="brand-sub"> for 3×3 matrix multiplication</span></a>
+<nav class="nav" aria-label="Site"><a href="../../../../../../../index.html">Overview</a><a href="../../../../../../../results.html">Results</a><a href="../../../../../../../paper.html">Paper</a><a href="../../../../../../../report/index.html">Report</a><a href="../../../../../../../phases.html">Phases</a><a href="../../../../../../../schemes.html">Schemes</a><a href="../../../../../../../ledger.html">Ledger</a><a href="../../../../../../../docs/index.html" aria-current="page">Documents</a><a href="../../../../../../../files/index.html">Files</a><a href="../../../../../../../figures.html">Figures</a><a href="../../../../../../../references.html">References</a><a href="../../../../../../../downloads.html">Downloads</a><a href="../../../../../../../search.html">Search</a></nav>
+</div>
+</header>
+<div class="frame no-side">
+
+<main id="main" class="main">
+<p class="crumbs"><a href="../../../../../../index.html">Documents</a> / <a href="../../../../../../../files/campaign/index.html">campaign</a> / <a href="../../../../../../../files/campaign/phase3/index.html">phase3</a> / <a href="../../../../../../../files/campaign/phase3/trackG/index.html">trackG</a> / <a href="../../../../../../../files/campaign/phase3/trackG/archive/index.html">archive</a> / <a href="../../../../../../../files/campaign/phase3/trackG/archive/mm3x3_campaign_archive/index.html">mm3x3_campaign_archive</a> / <a href="../../../../../../../files/campaign/phase3/trackG/archive/mm3x3_campaign_archive/prereg/index.html">prereg</a> / PREREG_mapelites.md</p><p class="meta">2.2 KB. <a href="https://github.com/sarang-kernel/mm3x3-sparse-schemes/blob/678567e161aca89afc6cfd34ccd9b21a44031e35/campaign/phase3/trackG/archive/mm3x3_campaign_archive/prereg/PREREG_mapelites.md">View on GitHub</a>, <a href="https://raw.githubusercontent.com/sarang-kernel/mm3x3-sparse-schemes/678567e161aca89afc6cfd34ccd9b21a44031e35/campaign/phase3/trackG/archive/mm3x3_campaign_archive/prereg/PREREG_mapelites.md">raw Markdown</a>.</p><article class="doc"><h1 id="prereg-map-elites-over-core-classes-idea-5">PREREG: MAP-Elites over core classes (idea 5)</h1>
+<p>Overlap check: S9 (population snapshot of core classes) and P15 (Lane B core screening) were one-off.
+No earlier effort maintained a continuously improved archive across core classes.</p>
+<ul>
+<li>Archive cell:
+<ul>
+<li>perfect-pairing schemes: core class, canonical under the 1296 group (classify_cores.py, calibrated in S9);</li>
+<li>non-perfect schemes: their cell-multiplicity profile.
+The elite is the lowest-support valid rank-23 mod-3 scheme in the cell.</li>
+</ul>
+</li>
+<li>Seeds: the 47 rank-23 population schemes (S9), the 138 (mod 3) and Smirnov's 139.</li>
+<li>Loop:
+<ol>
+<li>Pick a cell <strong>uniformly</strong> (not by support).</li>
+<li>Mutate its elite with one flip-graph walk (flipgf3: 300k annealing steps, T 1.0→0.3, plus-prob 0.003, L 30,
+basis descent every 20k steps).</li>
+<li>Offer both the walk's best state and its final state to the archive.</li>
+<li>Insert if a cell is new, or if support improves within an existing cell.
+The walker verifies validity of every saved state; any BUG stops the run.</li>
+</ol>
+</li>
+<li>Gates (checked at 15 min):
+<ul>
+<li>(a) the initial archive has the 8 perfect classes of S9, with the Smirnov-class elite = the 138;</li>
+<li>(b) at least 20 mutations, no walker BUG.</li>
+</ul>
+</li>
+<li>Stop rules: any rank-23 support ≤ 137; any rank &lt; 23; STOP file; 8 h deadline.</li>
+<li>Outcome measures:
+<ul>
+<li>number of cells;</li>
+<li>best support per non-Smirnov class versus the start (C01 144, C02 151, ...);</li>
+<li>whether any non-Smirnov class gets to ≤ 143, matching Smirnov's class in the population run.</li>
+</ul>
+</li>
+<li>Workers: 6.</li>
+</ul>
+<h2 id="launch-2-declared-archive-merged-with-the-hks-census">LAUNCH 2 (declared): archive merged with the HKS census</h2>
+<ul>
+<li>Seeds2: the best mod-3-basis scheme of each of the 28 census cells (RESULT_hks_census.md). They are offered to the existing
+115-cell archive with the same key function, which was checked identical to the census cell keys. They enter only where they beat the archive.</li>
+<li>Gate: after seeding, the archive must contain both 142s: cell0002 (non-perfect) and cell0001 (C01) at 142.</li>
+<li>Same mutation operator, uniform cell selection, stop rules (≤ 137, rank &lt; 23, STOP), 8 h deadline, 6 workers.</li>
+<li>Question: do diversity-preserving, non-local flip walks get below 142 outside Smirnov's class, or below 138 inside it?</li>
+</ul>
+</article>
+</main>
+</div>
+<footer class="foot">
+<div class="foot-inner">
+<p>Built from commit <a href="https://github.com/sarang-kernel/mm3x3-sparse-schemes/tree/678567e161aca89afc6cfd34ccd9b21a44031e35"><code>678567e161ac</code></a> of <a href="https://github.com/sarang-kernel/mm3x3-sparse-schemes">sarang-kernel/mm3x3-sparse-schemes</a>, committed 16 December 2026, 04:39 UTC. Code is under the MIT licence; data, text and records are under CC BY 4.0. <a href="../../../../../../../cite.html">How to cite</a>.</p>
+</div>
+</footer>
+</body>
+</html>

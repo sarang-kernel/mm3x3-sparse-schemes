@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>References | Sparse rank-23 schemes</title>
+<meta name="description" content="Record of a computational search for sparse rank-23 schemes for 3x3 matrix multiplication: results, certificates, data and failures.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&family=Schibsted+Grotesk:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="../assets/site.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+<script defer src="../assets/site.js"></script>
+</head>
+<body data-root="../">
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+<div class="top-inner">
+<a class="brand" href="../index.html">Sparse rank-23 schemes<span class="brand-sub"> for 3×3 matrix multiplication</span></a>
+<nav class="nav" aria-label="Site"><a href="../index.html">Overview</a><a href="../results.html">Results</a><a href="../paper.html">Paper</a><a href="../report/index.html" aria-current="page">Report</a><a href="../phases.html">Phases</a><a href="../schemes.html">Schemes</a><a href="../ledger.html">Ledger</a><a href="../docs/index.html">Documents</a><a href="../files/index.html">Files</a><a href="../figures.html">Figures</a><a href="../references.html">References</a><a href="../downloads.html">Downloads</a><a href="../search.html">Search</a></nav>
+</div>
+</header>
+<div class="frame with-side">
+<aside class="side" aria-label="Section navigation"><p class="side-h"><a href="index.html">Campaign report</a></p><ol>
+<li><a href="abstract.html" data-slug="abstract">Abstract</a></li>
+<li><a href="s01.html" data-slug="s01"><span class="num">1</span>Introduction</a></li>
+<li><a href="s02.html" data-slug="s02"><span class="num">2</span>Problem, definitions and prior results</a></li>
+<li><a href="s03.html" data-slug="s03"><span class="num">3</span>Inherited material and earlier search lanes</a></li>
+<li><a href="s04.html" data-slug="s04"><span class="num">4</span>Methods, instruments and conventions</a></li>
+<li><a href="s05.html" data-slug="s05"><span class="num">5</span>Phase 1: exhaustive rebuilds, census and walks</a></li>
+<li><a href="s06.html" data-slug="s06"><span class="num">6</span>Phase 2: deeper neighbourhoods, symmetry and deformation</a></li>
+<li><a href="s07.html" data-slug="s07"><span class="num">7</span>Phase 3: checkable proofs and structurally different attacks</a></li>
+<li><a href="s08.html" data-slug="s08"><span class="num">8</span>Phase 4: the search for rank 22</a></li>
+<li><a href="s09.html" data-slug="s09"><span class="num">9</span>Phase 5, part one: the scored sweep of untried methods (design, exact methods, metaheuristic and physics-inspired methods)</a></li>
+<li><a href="s10.html" data-slug="s10"><span class="num">10</span>Phase 5, part two: continuous and bound methods, algebra and combinatorics, learning and reformulation methods</a></li>
+<li><a href="s11.html" data-slug="s11"><span class="num">11</span>Phase 6: clues from other fields, barriers and the four 139 classes</a></li>
+<li><a href="s12.html" data-slug="s12"><span class="num">12</span>Phases 7 and 8: public data, literature audit, the support-138 schemes and their isolation, computations prepared for a cluster</a></li>
+<li><a href="s13.html" data-slug="s13"><span class="num">13</span>Phase 9: the support-138 schemes on the pattern of R form a one-parameter family</a></li>
+<li><a href="s14.html" data-slug="s14"><span class="num">14</span>Phase 10: more members of the family, and searches that can go below 138</a></li>
+<li><a href="s15.html" data-slug="s15"><span class="num">15</span>Phase 11: fifty algorithms on independent starts, their configurations, and methods that start from R</a></li>
+<li><a href="s16.html" data-slug="s16"><span class="num">16</span>Phase 12: GPU flip-graph walks, lifting, and the CPU work beside them</a></li>
+<li><a href="s17.html" data-slug="s17"><span class="num">17</span>Phase 13: pattern-level rebuilds with every admissible pattern decided, and a rerun of the G02 walk settings</a></li>
+<li><a href="s18.html" data-slug="s18"><span class="num">18</span>Phase 14: certificate cores, the open sets of Phase 13, and rebuilds of a library of 142 patterns</a></li>
+<li><a href="s19.html" data-slug="s19"><span class="num">19</span>Phase 15: support-138 schemes near the library, and five-product rebuilds of the lowest library patterns</a></li>
+<li><a href="s20.html" data-slug="s20"><span class="num">20</span>Phase 16: six-product rebuilds of R in ascending removed support</a></li>
+<li><a href="s21.html" data-slug="s21"><span class="num">21</span>Phase 17: closure of Phase 16&#x27;s time-outs at raised limits</a></li>
+<li><a href="s22.html" data-slug="s22"><span class="num">22</span>Phase 18: reduction modulo p of flip components</a></li>
+<li><a href="s23.html" data-slug="s23"><span class="num">23</span>Phase 19: excursions through rank 24 modulo p</a></li>
+<li><a href="s24.html" data-slug="s24"><span class="num">24</span>Phase 20: six-product rebuilds of R in strata 37 and 38, and a pilot of checked proofs</a></li>
+<li><a href="s25.html" data-slug="s25"><span class="num">25</span>Phase 21: checked proofs for the closures of strata 39 to 42</a></li>
+<li><a href="s26.html" data-slug="s26"><span class="num">26</span>Failures, errors and corrections</a></li>
+<li><a href="s27.html" data-slug="s27"><span class="num">27</span>Discussion and conclusions</a></li>
+<li><a href="s28.html" data-slug="s28"><span class="num">28</span>Reproducibility</a></li>
+<li><a href="s29.html" data-slug="s29"><span class="num">29</span>Re-verification and corrections</a></li>
+<li><a href="references.html" data-slug="references" aria-current="page">References</a></li>
+<li><a href="appendix-a.html" data-slug="appendix-a">Appendix A. Run ledger</a></li>
+<li><a href="appendix-b.html" data-slug="appendix-b">Appendix B. Experiment records</a></li>
+<li><a href="appendix-c.html" data-slug="appendix-c">Appendix C. Failure log</a></li>
+<li><a href="appendix-d.html" data-slug="appendix-d">Appendix D. Experiments not to repeat</a></li>
+<li><a href="appendix-e.html" data-slug="appendix-e">Appendix E. Open items</a></li>
+<li><a href="appendix-f.html" data-slug="appendix-f">Appendix F. Scheme files and programs</a></li>
+</ol></aside>
+<main id="main" class="main">
+<p class="crumbs"><a href="index.html">Campaign report, version 1.4.1</a> / References. Source: <a href="https://github.com/sarang-kernel/mm3x3-sparse-schemes/blob/678567e161aca89afc6cfd34ccd9b21a44031e35/campaign/phase12_gpu/paper/PAPER.md">campaign/phase12_gpu/paper/PAPER.md</a></p><details class="onpage" open><summary>In this section</summary><ol><li><a href="#classical-results-and-theory">Classical results and theory</a></li><li><a href="#lower-bounds-2026">Lower bounds (2026)</a></li><li><a href="#symmetry-and-structure">Symmetry and structure</a></li><li><a href="#search-methods-collections-and-catalogues">Search methods, collections and catalogues</a></li><li><a href="#low-addition-rank-23-schemes-2025-to-26">Low-addition rank-23 schemes (2025 to 26)</a></li><li><a href="#software-used">Software used</a></li><li><a href="#analogies-cited-in-the-imagination-catalogue">Analogies cited in the imagination catalogue</a></li><li><a href="#other-works-cited">Other works cited</a></li></ol></details><h2 id="references">References</h2>
+<p>The list below gives every work cited or consulted during the study, grouped by topic as in the working bibliography (results/REFERENCES.md). Each entry begins with the label used for it in the text. Titles are those of the version of record and are copied exactly, with mathematical symbols written in plain text. Each entry ends with a status letter: C means the record was checked against the Crossref record of its DOI, A against the arXiv API, Z against Zenodo, G against GitHub, W against the publisher or journal web page, and S means standard bibliographic data not re-fetched. The list was last checked on 12 December 2026.</p>
+<h3 id="classical-results-and-theory">Classical results and theory</h3>
+<p>[Strassen 1969] V. Strassen, Gaussian elimination is not optimal, Numer. Math. 13(4) (1969) 354 to 356, doi:10.1007/BF02165411. Status C.</p>
+<p>[Hopcroft and Kerr 1971] J. E. Hopcroft, L. R. Kerr, On Minimizing the Number of Multiplications Necessary for Matrix Multiplication, SIAM J. Appl. Math. 20(1) (1971) 30 to 36, doi:10.1137/0120004. Status C.</p>
+<p>[Winograd 1971] S. Winograd, On multiplication of 2 × 2 matrices, Linear Algebra Appl. 4(4) (1971) 381 to 388, doi:10.1016/0024-3795(71)90009-7. Status C.</p>
+<p>[Brent 1970] R. P. Brent, Algorithms for Matrix Multiplication, Tech. Rep. STAN-CS-70-157, Computer Science Department, Stanford University (1970), doi:10.21236/AD0705509. Status C.</p>
+<p>[Laderman 1976] J. D. Laderman, A noncommutative algorithm for multiplying 3×3 matrices using 23 multiplications, Bull. Amer. Math. Soc. 82(1) (1976) 126 to 128, doi:10.1090/S0002-9904-1976-13988-2. Status C.</p>
+<p>[Kruskal 1977] J. B. Kruskal, Three-way arrays: rank and uniqueness of trilinear decompositions, with application to arithmetic complexity and statistics, Linear Algebra Appl. 18(2) (1977) 95 to 138, doi:10.1016/0024-3795(77)90069-6. Status C.</p>
+<p>[Bini et al. 1979] D. Bini, M. Capovani, F. Romani, G. Lotti, O(n^2.7799) complexity for n × n approximate matrix multiplication, Inform. Process. Lett. 8(5) (1979) 234 to 235, doi:10.1016/0020-0190(79)90113-3. Status C.</p>
+<p>[Schönhage 1981] A. Schönhage, Partial and Total Matrix Multiplication, SIAM J. Comput. 10(3) (1981) 434 to 455, doi:10.1137/0210032. Status C.</p>
+<p>[Bläser 2003] M. Bläser, On the complexity of the multiplication of matrices of small formats, J. Complexity 19(1) (2003) 43 to 60, doi:10.1016/S0885-064X(02)00007-9. Status C.</p>
+<p>[Smirnov 2013] A. V. Smirnov, The bilinear complexity and practical algorithms for matrix multiplication, Comput. Math. Math. Phys. 53(12) (2013) 1781 to 1795, doi:10.1134/S0965542513120129. Status C.</p>
+<p>[Courtois, Bard and Hulme 2011] Nicolas T. Courtois, Gregory V. Bard, Daniel Hulme, A New General-Purpose Method to Multiply 3x3 Matrices Using Only 23 Multiplications, arXiv 1108.2830 (2011-08-14). Status A.</p>
+<p>[Cohn and Umans 2003] H. Cohn, C. Umans, A group-theoretic approach to fast matrix multiplication, Proc. 44th Annual IEEE Symposium on Foundations of Computer Science (FOCS 2003) (2003) 438 to 449, doi:10.1109/SFCS.2003.1238217, arXiv math/0307321. Status C.</p>
+<p>[de Silva and Lim 2008] V. de Silva, L.-H. Lim, Tensor Rank and the Ill-Posedness of the Best Low-Rank Approximation Problem, SIAM J. Matrix Anal. Appl. 30(3) (2008) 1084 to 1127, doi:10.1137/06066518X, arXiv math/0607647. Status C.</p>
+<p>[Dür, Vidal and Cirac 2000] W. Dür, G. Vidal, J. I. Cirac, Three qubits can be entangled in two inequivalent ways, Phys. Rev. A 62 (2000) 062314, doi:10.1103/PhysRevA.62.062314, arXiv quant-ph/0005115. Status C.</p>
+<p>[Landsberg 2012] J. M. Landsberg, Tensors: Geometry and Applications, Graduate Studies in Mathematics 128, American Mathematical Society (2012), doi:10.1090/gsm/128. Status C.</p>
+<h3 id="lower-bounds-2026">Lower bounds (2026)</h3>
+<p>[Wang 2026a] Chengu Wang, Automated Lower Bounds for Bilinear Complexity over Finite Fields, arXiv 2603.07280 (2026-03-07). Status A.</p>
+<p>[Wang 2026b] Chengu Wang, A Lower Bound of 21 for 3×3 Matrix Multiplication over F₂, arXiv 2609.06725 (2026-09-06). Status A.</p>
+<p>[Yang et al. 2026] Shuxing Yang, Rui Zhao, Junyao Wu et al., A Structural Proof of the Lower Bound 21 for 3×3 Matrix Multiplication over F₂, arXiv 2609.18722 (2026-09-16). Status A.</p>
+<p>[Rudich and Rousseau 2026] Isaac Rudich, Louis-Martin Rousseau, Lower Bound of 22 for 3x3 Matrix Multiplication over the Integers, arXiv 2610.01639 (2026-10-01). Status A.</p>
+<p>[Tomar 2026] Tejasvi Singh Tomar, The rank of 3x3 matrix multiplication over F2 is 23, arXiv 2610.11823 (2026-10-08, revised 2026-10-19), Zenodo records: &quot;The rank of 3×3 matrix multiplication over F2 is 23&quot; (v6), doi:10.5281/zenodo.23484413; &quot;Programs, data and Lean formalization for the rank of 3×3 matrix multiplication over F2&quot; (v1.0, 2026-10-08), doi:10.5281/zenodo.23236154; &quot;Kernel-only Lean proof that the rank of 3×3 matrix multiplication over F2 is 23&quot; (2026-10-11), doi:10.5281/zenodo.23304899. Status A.</p>
+<p>[Beuchert 2026] S. Beuchert, Independent Verification of the Wang F₂-Certificate for R(⟨3,3,3⟩) ≥ 20, Zenodo (2026-06-18), doi:10.5281/zenodo.20752782. Status Z.</p>
+<p>[D'Ambrosio 2026] I. D'Ambrosio, The Exact F2-Rank of 2x3 by 3x4 Matrix Multiplication, Zenodo (2026-08-11), doi:10.5281/zenodo.21895176. Status Z.</p>
+<h3 id="symmetry-and-structure">Symmetry and structure</h3>
+<p>[de Groote 1978] H. F. de Groote, On varieties of optimal algorithms for the computation of bilinear mappings II. optimal algorithms for 2 × 2-matrix multiplication, Theoret. Comput. Sci. 7(2) (1978) 127 to 148, doi:10.1016/0304-3975(78)90045-2. Status C.</p>
+<p>[Burichenko 2014] Vladimir P. Burichenko, On symmetries of the Strassen algorithm, arXiv 1408.6273 (2014-08-26). Status A.</p>
+<p>[Burichenko 2015] V. P. Burichenko, Symmetries of matrix multiplication algorithms. I, arXiv 1508.01110 (2015-08-05). Status A.</p>
+<p>[Burichenko 2016] V. P. Burichenko, The isotropy group of the matrix multiplication tensor, Trudy Inst. Mat. (Proc. Inst. Math. NAS Belarus) 24(2) (2016) 106 to 118, arXiv 2210.16565. Status A.</p>
+<p>[Burichenko 2022] V. P. Burichenko, Non-existence of a short algorithm for multiplication of 3×3 matrices with group S₄×S₃, Trudy Inst. Mat. (Proc. Inst. Math. NAS Belarus) 30(1 and 2) (2022) 99 to 116, arXiv 2211.03404. Status W.</p>
+<p>[Burichenko 2023] V. P. Burichenko, Non-existence of a short algorithm for multiplication of 3×3 matrices whose group is S₄×S₃, II, Trudy Inst. Mat. (Proc. Inst. Math. NAS Belarus) 31(1) (2023) 101 to 111, arXiv 2211.04032, the arXiv version is titled &quot;Non-existence of a short algorithm for multiplication of 3×3 matrices with group S₄×S₃, II&quot;. Status W.</p>
+<p>[Burichenko 2026] V. P. Burichenko, On the Automorphism Group of a Possible Short Algorithm for Multiplying 3×3 Matrices, Math. Notes 119(1 and 2) (2026) 203 to 213, doi:10.1134/S0001434626600390, arXiv 2211.06485, Russian original in Mat. Zametki 119 (2026) 168 to 180, doi:10.4213/mzm14586; the arXiv version is titled &quot;On automorphism group of a possible short algorithm for multiplication of 3×3 matrices&quot;. Status C.</p>
+<p>[Ballard, Ikenmeyer, Landsberg and Ryder 2019] Grey Ballard, Christian Ikenmeyer, J. M. Landsberg, Nick Ryder, The geometry of rank decompositions of matrix multiplication II: 3 × 3 matrices, J. Pure Appl. Algebra 223(8) (2019) 3205 to 3224, doi:10.1016/j.jpaa.2018.10.014, arXiv 1801.00843. Status C.</p>
+<p>[Chiantini, Ikenmeyer, Landsberg and Ottaviani 2019] Luca Chiantini, Christian Ikenmeyer, J. M. Landsberg, Giorgio Ottaviani, The Geometry of Rank Decompositions of Matrix Multiplication I: 2 × 2 Matrices, Exp. Math. 28(3) (2019) 322 to 327, doi:10.1080/10586458.2017.1403981, arXiv 1610.08364. Status C.</p>
+<p>[Chiantini et al. 2018] Luca Chiantini, Jonathan D. Hauenstein, Christian Ikenmeyer, J. M. Landsberg, Giorgio Ottaviani, Polynomials and the exponent of matrix multiplication, Bull. Lond. Math. Soc. 50(3) (2018) 369 to 389, doi:10.1112/blms.12147, arXiv 1706.05074. Status C.</p>
+<p>[Grochow and Moore 2016] Joshua A. Grochow, Cristopher Moore, Matrix multiplication algorithms from group orbits, arXiv 1612.01527 (2016-12-05). Status A.</p>
+<p>[Conner, Harper and Landsberg 2023] Austin Conner, Alicia Harper, J. M. Landsberg, New lower bounds for matrix multiplication and det₃, Forum Math. Pi 11 (2023) e17, doi:10.1017/fmp.2023.14, arXiv 1911.07981, the arXiv version is titled &quot;New lower bounds for matrix multiplication and the 3x3 determinant&quot;. Status C.</p>
+<p>[Jason Yang 2024] Jason Yang, Ruling Out Low-rank Matrix Multiplication Tensor Decompositions with Symmetries via SAT, arXiv 2402.01011 (2024-02-01), code github.com/coolcomputery/Matrix-Multiplication-Tensor-Decomposition. Status A.</p>
+<p>[Moosbauer and Poole 2025] Jakob Moosbauer, Michael Poole, Flip Graphs with Symmetry and New Matrix Multiplication Schemes, Proc. 2025 International Symposium on Symbolic and Algebraic Computation (ISSAC 2025) (2025) 233 to 239, doi:10.1145/3747199.3747566, arXiv 2502.04514. Status C.</p>
+<p>[Moran, Schwartz and Yuan 2026] Yoav Moran, Oded Schwartz, Shuncheng Yuan, Complex to Rational Fast Matrix Multiplication, Proc. 2026 International Symposium on Symbolic and Algebraic Computation (ISSAC 2026) (2026) 297 to 304, doi:10.1145/3815436.3815461, arXiv 2602.13171. Status C.</p>
+<h3 id="search-methods-collections-and-catalogues">Search methods, collections and catalogues</h3>
+<p>[Heule, Kauers and Seidl 2019] Marijn J. H. Heule, Manuel Kauers, Martina Seidl, Local Search for Fast Matrix Multiplication, Theory and Applications of Satisfiability Testing (SAT 2019), LNCS 11628, Springer (2019) 155 to 163, doi:10.1007/978-3-030-24258-9_10, arXiv 1903.11391. Status C.</p>
+<p>[Heule, Kauers and Seidl 2021] Marijn J. H. Heule, Manuel Kauers, Martina Seidl, New ways to multiply 3 × 3-matrices, J. Symbolic Comput. 104 (2021) 899 to 916, doi:10.1016/j.jsc.2020.10.003, arXiv 1905.10192, collection www.algebra.uni-linz.ac.at/research/matrix-multiplication. Status C.</p>
+<p>[Kauers and Moosbauer 2022] M. Kauers, J. Moosbauer, A Normal Form for Matrix Multiplication Schemes, Algebraic Informatics (CAI 2022), LNCS 13706, Springer (2022) 149 to 160, doi:10.1007/978-3-031-19685-0_11. Status C.</p>
+<p>[Kauers and Moosbauer 2023] Manuel Kauers, Jakob Moosbauer, Flip Graphs for Matrix Multiplication, Proc. 2023 International Symposium on Symbolic and Algebraic Computation (ISSAC 2023) (2023) 381 to 388, doi:10.1145/3597066.3597120, arXiv 2212.01175. Status C.</p>
+<p>[Kauers collection] M. Kauers, collection of ⟨3,3,3;23⟩ schemes over F₂, http://www.algebra.uni-linz.ac.at/people/mkauers/333x23.tgz (SHA-256 bfe79080…ca1923; 64,159 files, 62,239 F₂ decompositions). Status W.</p>
+<p>[Arai, Ichikawa and Hukushima 2024] Y. Arai, Y. Ichikawa, K. Hukushima, Adaptive Flip Graph Algorithm for Matrix Multiplication, Proc. 2024 International Symposium on Symbolic and Algebraic Computation (ISSAC 2024) (2024) 292 to 298, doi:10.1145/3666000.3669701. Status C.</p>
+<p>[Kauers and Wood 2025a] Manuel Kauers, Isaac Wood, Consequences of the Moosbauer-Poole Algorithms, ACM Commun. Comput. Algebra 59(4) (2025) 74 to 76, doi:10.1145/3832046.3832048, arXiv 2505.05896. Status C.</p>
+<p>[Kauers and Wood 2025b] Manuel Kauers, Isaac Wood, Exploring the Meta Flip Graph for Matrix Multiplication, arXiv 2510.19787 (2025-10-22). Status A.</p>
+<p>[Perminov 2025b] A. I. Perminov, Fast Matrix Multiplication via Ternary Meta Flip Graphs, arXiv 2511.20317 (2025-11-25). Status A.</p>
+<p>[Perminov 2026a] A. I. Perminov, Fast Matrix Multiplication in Small Formats: Discovering New Schemes with an Open-Source Flip Graph Framework, arXiv 2603.02398 (2026-03-02), code github.com/dronperminov/FastMatrixMultiplication. Status A.</p>
+<p>[Perminov 2026b] A. I. Perminov, Meta Flip Graph meets Serendipitous Product: new Fast Matrix Multiplication results, arXiv 2606.02480 (2026-06-01). Status A.</p>
+<p>[Fawzi et al. 2022] A. Fawzi et al., Discovering faster matrix multiplication algorithms with reinforcement learning, Nature 610 (2022) 47 to 53, doi:10.1038/s41586-022-05172-4. Status C.</p>
+<p>[Novikov et al. 2025] Alexander Novikov, Ngân Vũ, Marvin Eisenberger et al., AlphaEvolve: A coding agent for scientific and algorithmic discovery, arXiv 2506.13131 (2025-06-16). Status A.</p>
+<p>[Andreini et al. 2026] Paolo Andreini, Alessandra Bernardi, Monica Bianchini et al., Neural Learning of Fast Matrix Multiplication Algorithms: a Geometric Perspective, arXiv 2602.21797 (2026-02-25), current arXiv title; version 1 was titled &quot;Neural Learning of Fast Matrix Multiplication Algorithms: A StrassenNet Approach&quot;. Status A.</p>
+<p>[Benson and Ballard 2015] Austin R. Benson, Grey Ballard, A Framework for Practical Parallel Fast Matrix Multiplication, Proc. 20th ACM SIGPLAN Symposium on Principles and Practice of Parallel Programming (PPoPP 2015) (2015) 42 to 53, doi:10.1145/2688500.2688513, arXiv 1409.2908, code github.com/arbenson/fast-matmul (BSD-2-Clause). Status C.</p>
+<p>[Solomonik and Bläser 2026] Edgar Solomonik, Markus Bläser, Simultaneous Matrix Multiplication by Tensor Contraction Aggregation, arXiv 2610.26563 (2026-10-19). Status A.</p>
+<p>[Sedoglavic catalogue] A. Sedoglavic, Yet another catalogue of fast matrix multiplication algorithms, https://fmm.univ-lille.fr (⟨3×3×3:23⟩ page consulted 2026-10-23). Status W.</p>
+<p>[Wang repository] C. Wang, tensor-rank-lower-bound, MIT licence, https://github.com/wcgbg/tensor-rank-lower-bound (matrix module F₂-specific: problems/matrix/f2_matrix.h). Status G.</p>
+<h3 id="low-addition-rank-23-schemes-2025-to-26">Low-addition rank-23 schemes (2025 to 26)</h3>
+<p>[Stapleton 2025] Joshua Stapleton, A 60-Addition, Rank-23 Scheme for Exact 3x3 Matrix Multiplication, arXiv 2508.03857 (2025-08-05). Status A.</p>
+<p>[Mårtensson, Stankovski Wagner and Stapleton 2025] Erik Mårtensson, Paul Stankovski Wagner, Joshua Stapleton, A Rank 23 Algorithm for Multiplying 3 x 3 Matrices with an Arithmetic Complexity of 59, arXiv 2601.05272 (2025-12-18). Status A.</p>
+<p>[Perminov 2025a] A. I. Perminov, A 58-Addition, Rank-23 Scheme for General 3x3 Matrix Multiplication, arXiv 2512.21980 (2025-12-26). Status A.</p>
+<p>[Sun 2026] Yinqi Sun, An Exact 56-Addition, Rank-23 Scheme for General 3*3 Matrix Multiplication, arXiv 2604.27645 (2026-04-30). Status A.</p>
+<p>[Karunaratne and Idamekorala 2026] Samurdhi Karunaratne, Anushka Idamekorala, 55 Additions Suffice for 3x3 Matrix Multiplication at Rank 23, arXiv 2607.28676 (2026-07-28). Status A.</p>
+<p>[Nielsen 2026] Hugo Nielsen, A 52-Addition, Rank-23 Scheme for Exact 3 x 3 Matrix Multiplication, arXiv 2609.06588 (2026-09-06), also SSRN, doi:10.2139/ssrn.7553180. Status A.</p>
+<p>[Karstadt and Schwartz 2020] E. Karstadt, O. Schwartz, Matrix Multiplication, a Little Faster, J. ACM 67(1) (2020) 1:1 to 1:31, doi:10.1145/3364504, conference version SPAA 2017. Status C.</p>
+<h3 id="software-used">Software used</h3>
+<p>[Ignatiev, Morgado and Marques-Silva 2018] A. Ignatiev, A. Morgado, J. Marques-Silva, PySAT: A Python Toolkit for Prototyping with SAT Oracles, Theory and Applications of Satisfiability Testing (SAT 2018), LNCS 10929, Springer (2018) 428 to 437, doi:10.1007/978-3-319-94144-8_26. Status C.</p>
+<p>[Biere et al. 2020] A. Biere, K. Fazekas, M. Fleury, M. Heisinger, CaDiCaL, Kissat, Paracooba, Plingeling and Treengeling Entering the SAT Competition 2020, Proc. of SAT Competition 2020: Solver and Benchmark Descriptions, Department of Computer Science Report Series B B-2020-1, University of Helsinki (2020). Status W.</p>
+<p>[Audemard and Simon 2009] G. Audemard, L. Simon, Predicting Learnt Clauses Quality in Modern SAT Solvers, Proc. 21st International Joint Conference on Artificial Intelligence (IJCAI 2009) (2009) 399 to 404. Status S.</p>
+<p>[Wetzler, Heule and Hunt 2014] N. Wetzler, M. J. H. Heule, W. A. Hunt Jr., DRAT-trim: Efficient Checking and Trimming Using Expressive Clausal Proofs, Theory and Applications of Satisfiability Testing (SAT 2014), LNCS 8561, Springer (2014) 422 to 429, doi:10.1007/978-3-319-09284-3_31, patched build used. Status C.</p>
+<p>[Heule, Kullmann, Wieringa and Biere 2011] M. J. H. Heule, O. Kullmann, S. Wieringa, A. Biere, Cube and Conquer: Guiding CDCL SAT Solvers by Lookaheads, Hardware and Software: Verification and Testing (HVC 2011), LNCS 7261, Springer (2012) 50 to 65, doi:10.1007/978-3-642-34188-5_8, march_cu. Status C.</p>
+<p>[Perron and Didier 2026] L. Perron, F. Didier, CP-SAT, Google OR-Tools v9.15 (release of 12 January 2026), https://developers.google.com/optimization/cp/cp_solver/. Status W.</p>
+<p>[Maher et al. 2016] S. Maher, M. Miltenberger, J. P. Pedroso, D. Rehfeldt, R. Schwarz, F. Serrano, PySCIPOpt: Mathematical Programming in Python with the SCIP Optimization Suite, Mathematical Software (ICMS 2016), LNCS 9725, Springer (2016) 301 to 307, doi:10.1007/978-3-319-42432-3_37, SCIP Optimization Suite, https://scipopt.org. Status C.</p>
+<p>[de Moura and Bjørner 2008] L. de Moura, N. Bjørner, Z3: An Efficient SMT Solver, Tools and Algorithms for the Construction and Analysis of Systems (TACAS 2008), LNCS 4963, Springer (2008) 337 to 340, doi:10.1007/978-3-540-78800-3_24. Status C.</p>
+<p>[Gebser et al. 2019] M. Gebser, R. Kaminski, B. Kaufmann, T. Schaub, Multi-shot ASP solving with clingo, Theory Pract. Log. Program. 19(1) (2019) 27 to 82, doi:10.1017/S1471068418000054. Status C.</p>
+<p>[Harris et al. 2020] C. R. Harris et al., Array programming with NumPy, Nature 585 (2020) 357 to 362, doi:10.1038/s41586-020-2649-2. Status C.</p>
+<p>[Virtanen et al. 2020] P. Virtanen et al., SciPy 1.0: fundamental algorithms for scientific computing in Python, Nature Methods 17(3) (2020) 261 to 272, doi:10.1038/s41592-019-0686-2. Status C.</p>
+<p>[Meurer et al. 2017] A. Meurer et al., SymPy: symbolic computing in Python, PeerJ Comput. Sci. 3 (2017) e103, doi:10.7717/peerj-cs.103. Status C.</p>
+<p>[Hunter 2007] J. D. Hunter, Matplotlib: A 2D Graphics Environment, Comput. Sci. Eng. 9(3) (2007) 90 to 95, doi:10.1109/MCSE.2007.55. Status C.</p>
+<h3 id="analogies-cited-in-the-imagination-catalogue">Analogies cited in the imagination catalogue</h3>
+<p>[Appel and Haken 1977] K. Appel, W. Haken, Every planar map is four colorable. Part I: Discharging, Illinois J. Math. 21(3) (1977) 429 to 490, doi:10.1215/ijm/1256049011. Status C.</p>
+<p>[Appel, Haken and Koch 1977] K. Appel, W. Haken, J. Koch, Every planar map is four colorable. Part II: Reducibility, Illinois J. Math. 21(3) (1977) 491 to 567, doi:10.1215/ijm/1256049012. Status C.</p>
+<p>[Gonthier 2008] G. Gonthier, Formal Proof—The Four-Color Theorem, Notices Amer. Math. Soc. 55(11) (2008) 1382 to 1393. Status W.</p>
+<p>[Bayer and Diaconis 1992] D. Bayer, P. Diaconis, Trailing the Dovetail Shuffle to its Lair, Ann. Appl. Probab. 2(2) (1992) 294 to 313, doi:10.1214/aoap/1177005705. Status C.</p>
+<p>[Reidemeister 1927] K. Reidemeister, Elementare Begründung der Knotentheorie, Abh. Math. Sem. Univ. Hamburg 5 (1927) 24 to 32, doi:10.1007/BF02952507. Status C.</p>
+<h3 id="other-works-cited">Other works cited</h3>
+<p>[OpenAI 2026] OpenAI, On the Navier-Stokes Millennium Prize Problem, web page, https://openai.com/index/navier-stokes-solution/ (8 September 2026). Status S.</p>
+<nav class="pn" aria-label="Previous and next section"><a rel="prev" href="s29.html">Previous: 29. Re-verification and corrections</a><a rel="next" href="appendix-a.html">Next: Appendix A. Run ledger</a></nav>
+</main>
+</div>
+<footer class="foot">
+<div class="foot-inner">
+<p>Built from commit <a href="https://github.com/sarang-kernel/mm3x3-sparse-schemes/tree/678567e161aca89afc6cfd34ccd9b21a44031e35"><code>678567e161ac</code></a> of <a href="https://github.com/sarang-kernel/mm3x3-sparse-schemes">sarang-kernel/mm3x3-sparse-schemes</a>, committed 16 December 2026, 04:39 UTC. Code is under the MIT licence; data, text and records are under CC BY 4.0. <a href="../cite.html">How to cite</a>.</p>
+</div>
+</footer>
+</body>
+</html>

@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Phase 11, track 2 (R-allowed ways R07 to R13), 4 November 2026 | Sparse rank-23 schemes</title>
+<meta name="description" content="Record of a computational search for sparse rank-23 schemes for 3x3 matrix multiplication: results, certificates, data and failures.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&family=Schibsted+Grotesk:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="../../../../assets/site.css">
+<script defer src="../../../../assets/site.js"></script>
+</head>
+<body data-root="../../../../">
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+<div class="top-inner">
+<a class="brand" href="../../../../index.html">Sparse rank-23 schemes<span class="brand-sub"> for 3×3 matrix multiplication</span></a>
+<nav class="nav" aria-label="Site"><a href="../../../../index.html">Overview</a><a href="../../../../results.html">Results</a><a href="../../../../paper.html">Paper</a><a href="../../../../report/index.html">Report</a><a href="../../../../phases.html">Phases</a><a href="../../../../schemes.html">Schemes</a><a href="../../../../ledger.html">Ledger</a><a href="../../../../docs/index.html" aria-current="page">Documents</a><a href="../../../../files/index.html">Files</a><a href="../../../../figures.html">Figures</a><a href="../../../../references.html">References</a><a href="../../../../downloads.html">Downloads</a><a href="../../../../search.html">Search</a></nav>
+</div>
+</header>
+<div class="frame no-side">
+
+<main id="main" class="main">
+<p class="crumbs"><a href="../../../index.html">Documents</a> / <a href="../../../../files/campaign/index.html">campaign</a> / <a href="../../../../files/campaign/phase11_methods/index.html">phase11_methods</a> / <a href="../../../../files/campaign/phase11_methods/track2/index.html">track2</a> / README_track2.md</p><p class="meta">7.6 KB. <a href="https://github.com/sarang-kernel/mm3x3-sparse-schemes/blob/678567e161aca89afc6cfd34ccd9b21a44031e35/campaign/phase11_methods/track2/README_track2.md">View on GitHub</a>, <a href="https://raw.githubusercontent.com/sarang-kernel/mm3x3-sparse-schemes/678567e161aca89afc6cfd34ccd9b21a44031e35/campaign/phase11_methods/track2/README_track2.md">raw Markdown</a>.</p><article class="doc"><h1 id="phase-11-track-2-r-allowed-ways-r07-to-r13-4-november-2026">Phase 11, track 2 (R-allowed ways R07 to R13), 4 November 2026</h1>
+<p>Fragment: <a class="path" href="https://github.com/sarang-kernel/mm3x3-sparse-schemes/blob/678567e161aca89afc6cfd34ccd9b21a44031e35/campaign/phase11_methods/fragments/track2.jsonl"><code>phase11_methods/fragments/track2.jsonl</code></a> (registration line before every run, result line after; corrections are
+new lines). Schemes: <code>phase11_methods/schemes/R07_*.json</code> ... <code>R13_*.json</code>, each checked with <a class="path" href="https://github.com/sarang-kernel/mm3x3-sparse-schemes/blob/678567e161aca89afc6cfd34ccd9b21a44031e35/campaign/phase11_methods/verify.py"><code>phase11_methods/verify.py</code></a>
+(all <code>&quot;valid&quot;: true</code>, rank 23, support 138). Logs of every run: <code>track2/logs/</code>.</p>
+<p>Every rational scheme on R's support pattern is a member S(v) of the Phase 9 family, so a &quot;new class&quot; here is a new value
+of the invariant j = v^2/(2v-1), computed independently of the parametrisation from the length-2 traces (<code>t2core.j_from_traces</code>,
+checked on all 62 known classes: 62 of 62 correct). All 19 new j values satisfy j^2 - j = rational square, i.e. they come from a
+rational v, as the classification requires. What is new in each way is the derivation route, not the pattern.</p>
+<table>
+<thead>
+<tr>
+<th>way</th>
+<th>route</th>
+<th>control</th>
+<th>results</th>
+<th>new classes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>R07</td>
+<td>p-adic Hensel lifting of random F_p points (p = 11..29) with 53 coordinates fixed to integer residues, rational reconstruction</td>
+<td>R from mod 11 and mod 13, S(2) from mod 17: exact</td>
+<td>12 valid 138</td>
+<td>8</td>
+</tr>
+<tr>
+<td>R08</td>
+<td>rebuild of R with 3 / 4 freed products: CP-SAT admissibility (field-independent) + exact pattern solver</td>
+<td>139-state of R's component back to 138 (5 valid), R at 137 infeasible</td>
+<td>0 schemes; k=3 budget 137: 901/901 orbit reps infeasible (proof over every field); k=3 budget 138: 120 sampled reps admit only R-equivalent patterns; k=4 budget 137: 48 of 400 registered samples (44 infeasible, 4 unknown)</td>
+<td>0</td>
+</tr>
+<tr>
+<td>R09</td>
+<td>real Gauss-Newton / trust region on R's pattern, rounding of a QR transcendence basis to denominator 4, 120-digit Newton, continued fractions</td>
+<td>perturbed R recovered exactly</td>
+<td>configuration 1: 0 of 48 starts converged; c2 (log-magnitudes, R's signs): 6 valid 138 from 14 starts</td>
+<td>6</td>
+</tr>
+<tr>
+<td>R10</td>
+<td>CP-SAT over small integer numerators with a common denominator on R's pattern, random objectives</td>
+<td>R_rescaled_height2 re-completed with 5 products freed</td>
+<td>10 valid 138 (j = -1/8 x9, j = 1 x1)</td>
+<td>0</td>
+</tr>
+<tr>
+<td>R11</td>
+<td>Q-flip BFS (multipliers with 5, 7, 11; height &lt;= 121) from S(5/2), S(7/2), S(11/2) at cap 140 + exact toric degeneration</td>
+<td>139-state back to R</td>
+<td>913 to 1446 states each (wall limit, not closed), no other 138, 0 valid degenerations</td>
+<td>0</td>
+</tr>
+<tr>
+<td>R12</td>
+<td>numerical continuation from R (52 coordinates frozen at R's values, one moved), exact landing</td>
+<td>lands exactly on S(2)</td>
+<td>6 valid 138 (v = (r+1)/2 on the chosen slice)</td>
+<td>0</td>
+</tr>
+<tr>
+<td>R13</td>
+<td>multimodular: discrete-log solution of the binomial torus mod q via Smith normal form, root selection, CRT, rational reconstruction</td>
+<td>R reconstructed from 3 primes</td>
+<td>6 valid 138</td>
+<td>5</td>
+</tr>
+</tbody>
+</table>
+<p>New j values: {&quot;R07&quot;: [&quot;-1/360&quot;, &quot;-1225/144&quot;, &quot;-10491121/12960&quot;, &quot;144/119&quot;, &quot;3025/624&quot;, &quot;-1/8300160&quot;, &quot;-4826809/199755&quot;, &quot;-625/8993376&quot;], &quot;R09&quot;: [&quot;104329/103488&quot;, &quot;818589321/808786160&quot;, &quot;1611139321/1606161960&quot;, &quot;68960335609/66694290000&quot;, &quot;27008809/26389440&quot;, &quot;6561/6272&quot;], &quot;R10&quot;: [], &quot;R12&quot;: [], &quot;R13&quot;: [&quot;421201/2592&quot;, &quot;-2209/192&quot;, &quot;-49/576&quot;, &quot;-10201/13824&quot;, &quot;3025/216&quot;]}</p>
+<p>Nothing of support &lt;= 137 and nothing of rank 22 was found. The main negative result is R08's: no scheme over any field with
+support &lt;= 137 keeps the supports of any 20 of R's 23 products.</p>
+<h2 id="files">Files</h2>
+<p><a class="path" href="https://github.com/sarang-kernel/mm3x3-sparse-schemes/blob/678567e161aca89afc6cfd34ccd9b21a44031e35/campaign/phase11_methods/track2/t2core.py"><code>t2core.py</code></a> (I/O, exact check, trace invariant, known-class registry), <a class="path" href="https://github.com/sarang-kernel/mm3x3-sparse-schemes/blob/678567e161aca89afc6cfd34ccd9b21a44031e35/campaign/phase11_methods/track2/rsys.py"><code>rsys.py</code></a> (pattern equations), <a class="path" href="https://github.com/sarang-kernel/mm3x3-sparse-schemes/blob/678567e161aca89afc6cfd34ccd9b21a44031e35/campaign/phase11_methods/track2/hensel.py"><code>hensel.py</code></a> (R07),
+<a class="path" href="https://github.com/sarang-kernel/mm3x3-sparse-schemes/blob/678567e161aca89afc6cfd34ccd9b21a44031e35/campaign/phase11_methods/track2/cpsat_rebuild.py"><code>cpsat_rebuild.py</code></a> + <a class="path" href="https://github.com/sarang-kernel/mm3x3-sparse-schemes/blob/678567e161aca89afc6cfd34ccd9b21a44031e35/campaign/phase11_methods/track2/run_R08.py"><code>run_R08.py</code></a> (R08), <a class="path" href="https://github.com/sarang-kernel/mm3x3-sparse-schemes/blob/678567e161aca89afc6cfd34ccd9b21a44031e35/campaign/phase11_methods/track2/newton_real.py"><code>newton_real.py</code></a> (R09, <code>run2</code> = configuration c2), <a class="path" href="https://github.com/sarang-kernel/mm3x3-sparse-schemes/blob/678567e161aca89afc6cfd34ccd9b21a44031e35/campaign/phase11_methods/track2/cpsat_int.py"><code>cpsat_int.py</code></a> (R10),
+<a class="path" href="https://github.com/sarang-kernel/mm3x3-sparse-schemes/blob/678567e161aca89afc6cfd34ccd9b21a44031e35/campaign/phase11_methods/track2/flipbfs_rings.py"><code>flipbfs_rings.py</code></a> (R11), <a class="path" href="https://github.com/sarang-kernel/mm3x3-sparse-schemes/blob/678567e161aca89afc6cfd34ccd9b21a44031e35/campaign/phase11_methods/track2/newton_cont.py"><code>newton_cont.py</code></a> (R12), <a class="path" href="https://github.com/sarang-kernel/mm3x3-sparse-schemes/blob/678567e161aca89afc6cfd34ccd9b21a44031e35/campaign/phase11_methods/track2/multimodular.py"><code>multimodular.py</code></a> (R13). <a class="path" href="https://github.com/sarang-kernel/mm3x3-sparse-schemes/blob/678567e161aca89afc6cfd34ccd9b21a44031e35/campaign/phase11_methods/track2/control_j.py"><code>control_j.py</code></a>, <a class="path" href="https://github.com/sarang-kernel/mm3x3-sparse-schemes/blob/678567e161aca89afc6cfd34ccd9b21a44031e35/campaign/phase11_methods/track2/ctrl_check.py"><code>ctrl_check.py</code></a>, <a class="path" href="https://github.com/sarang-kernel/mm3x3-sparse-schemes/blob/678567e161aca89afc6cfd34ccd9b21a44031e35/campaign/phase11_methods/track2/test_prop.py"><code>test_prop.py</code></a>,
+<code>t_*.py</code> are the tests and controls run while building the ways. Paths: the scripts resolve the Phase 9/10 tools either from a
+working copy (<code>../src/phase10_search</code>) or from the campaign layout (<a class="path" href="../../../../files/campaign/phase10_search/index.html"><code>campaign/phase10_search</code></a>, <a class="path" href="../../../../files/campaign/phase9_more138/index.html"><code>campaign/phase9_more138</code></a>); in the
+campaign layout outputs go to <code>track2/out/</code>. <code>family138</code> needs <a class="path" href="https://github.com/sarang-kernel/mm3x3-sparse-schemes/blob/678567e161aca89afc6cfd34ccd9b21a44031e35/reverification/gl_equivalence/gl_full_test.py"><code>reverification/gl_equivalence/gl_full_test.py</code></a> on its path.
+Run with the <code>python</code> conda env; when launching that interpreter without activation, put the env's <code>Library\bin</code> (and
+<code>Library\mingw-w64\bin</code>, <code>Library\usr\bin</code>) on PATH, otherwise numpy.linalg aborts with 0xc06d007f.</p>
+<h2 id="caveats">Caveats</h2>
+<p>The sandboxed shells did not start for the first part of the session, so the runs were driven from the control-plane kernel in a
+private working copy and the fragment was kept there (same append-only discipline, timestamps in every line) and copied to
+<a class="path" href="https://github.com/sarang-kernel/mm3x3-sparse-schemes/blob/678567e161aca89afc6cfd34ccd9b21a44031e35/campaign/phase11_methods/fragments/track2.jsonl"><code>fragments/track2.jsonl</code></a> when the shells became available; the order of registration and result lines is the order of the runs.
+R08 ran in the background while the other ways ran, so two single-threaded processes were active at a time for most of the session.</p>
+<h2 id="round-2-ways-r14-to-r16-4-november-2026-1545-to-1930">Round 2 (ways R14 to R16), 4 November 2026, 15:45 to 19:30</h2>
+<table>
+<thead>
+<tr>
+<th>way</th>
+<th>route</th>
+<th>control</th>
+<th>results</th>
+<th>new classes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>R14</td>
+<td>admissibility of rebuilds of R decided by CDCL SAT (CaDiCaL, totalizer budget, lex symmetry breaking between freed products)</td>
+<td>139-state back to R's pattern at 138, UNSAT at 137; CP-SAT unknowns of R08 decided</td>
+<td>k=3 budget 138 new patterns: 901/901 UNSAT (complete: keeping any 20 of R's product supports, R's own pattern is the only admissible one at &lt;= 138); k=3 budget 137: 901/901 UNSAT; k=4 budget 137: 2936 of 4465 representatives decided, 2933 UNSAT, 3 SAT with rank-21 patterns of support 137, 137, 135 that the exact solver leaves undecided (2^15 to 2^17 sign patterns) and complex LM (30 starts each) does not solve</td>
+<td>0</td>
+</tr>
+<tr>
+<td>R15</td>
+<td>exact rational interpolation of the family from 7 members on the R12 slice (all coordinates Moebius in r), evaluated at new r</td>
+<td>node r = 3 removed and rebuilt exactly</td>
+<td>12 valid 138</td>
+<td>3</td>
+</tr>
+<tr>
+<td>R16</td>
+<td>invariant prescribed first from the conic j^2 - j = s^2 (j = 1/(1 - m^2)), imposed as a trace equation, continuation + 120-digit Newton + recognition</td>
+<td>m = 1/3 gives j = 9/8</td>
+<td>6 valid 138, recomputed j equal to the prescribed one in 6 of 6</td>
+<td>5</td>
+</tr>
+</tbody>
+</table>
+<p>New j values in round 2: 169/144, 49/45, 225/176 (R15); 64/55, 81/77, 100/91, 121/105, 64/63 (R16). All satisfy j^2 - j = rational square and are
+outside the 62 known, the 19 of round 1 and the audit rows. R16 also produced j = 49/45 again (counted once, under R15).</p>
+<p>Files: <a class="path" href="https://github.com/sarang-kernel/mm3x3-sparse-schemes/blob/678567e161aca89afc6cfd34ccd9b21a44031e35/campaign/phase11_methods/track2/sat_rebuild.py"><code>sat_rebuild.py</code></a> (R14), <a class="path" href="https://github.com/sarang-kernel/mm3x3-sparse-schemes/blob/678567e161aca89afc6cfd34ccd9b21a44031e35/campaign/phase11_methods/track2/solve_k4_sat.py"><code>solve_k4_sat.py</code></a> and <a class="path" href="https://github.com/sarang-kernel/mm3x3-sparse-schemes/blob/678567e161aca89afc6cfd34ccd9b21a44031e35/campaign/phase11_methods/track2/probe_k4_sat.py"><code>probe_k4_sat.py</code></a> (exact and numerical checks of the three admissible k=4 patterns),
+<a class="path" href="https://github.com/sarang-kernel/mm3x3-sparse-schemes/blob/678567e161aca89afc6cfd34ccd9b21a44031e35/campaign/phase11_methods/track2/interp_family.py"><code>interp_family.py</code></a> (R15), <a class="path" href="https://github.com/sarang-kernel/mm3x3-sparse-schemes/blob/678567e161aca89afc6cfd34ccd9b21a44031e35/campaign/phase11_methods/track2/newton_inv.py"><code>newton_inv.py</code></a> (R16); logs <code>R14_*</code>, <code>R15_*</code>, <code>R16_*</code> in <a class="path" href="../../../../files/campaign/phase11_methods/track2/logs/index.html"><code>logs/</code></a>. An incremental assumption-based SAT variant of R14 was tried
+on 30 subsets and was 8 times slower; it was not used.</p>
+<h2 id="round-3-r17-and-the-r14-continuation-4-november-2026-1940-to-2105">Round 3 (R17 and the R14 continuation), 4 November 2026, 19:40 to 21:05</h2>
+<p>R17 (<a class="path" href="https://github.com/sarang-kernel/mm3x3-sparse-schemes/blob/678567e161aca89afc6cfd34ccd9b21a44031e35/campaign/phase11_methods/track2/r17_decide.py"><code>r17_decide.py</code></a>, adapted from track3a/t09c4.py): the admissible rank-21 patterns found by R14 at k = 4, budget 137 are infeasible over
+every field. For freed {3,8,11,16}, {3,8,16,20}, {3,8,16,22} and (continuation) {8,16,20,22}, 20/24, 21/25, 24/26 and 23/27 of the multi-term
+cells reduce, through integer combinations of the binomial cells, to +-1 = 0 or +-1 * monomial = 0 (all D = +-1). For the first three the binomial
+lattices are saturated and a Groebner basis over QQ with a Rabinowitsch variable is {1} already on two constant cells. Certificates:
+<code>logs/R17_&lt;n&gt;_certificate.json</code>; summary <a class="path" href="https://github.com/sarang-kernel/mm3x3-sparse-schemes/blob/678567e161aca89afc6cfd34ccd9b21a44031e35/campaign/phase11_methods/track2/logs/R17_results.json"><code>logs/R17_results.json</code></a>. Control: R's pattern gives no certificate and a basis different from {1}; R's pattern
+minus one coefficient gives a certificate.</p>
+<p>R14 continuation (<a class="path" href="https://github.com/sarang-kernel/mm3x3-sparse-schemes/blob/678567e161aca89afc6cfd34ccd9b21a44031e35/campaign/phase11_methods/track2/r14_continue.py"><code>r14_continue.py</code></a>): representatives 2936..4464 decided (1528 UNSAT, 1 SAT, decided by R17). All 4465 representatives of the
+four-subsets are now decided: no scheme over any field with support &lt;= 137 keeps the supports of any 19 of R's 23 products (freed products may vanish).</p>
+</article>
+</main>
+</div>
+<footer class="foot">
+<div class="foot-inner">
+<p>Built from commit <a href="https://github.com/sarang-kernel/mm3x3-sparse-schemes/tree/678567e161aca89afc6cfd34ccd9b21a44031e35"><code>678567e161ac</code></a> of <a href="https://github.com/sarang-kernel/mm3x3-sparse-schemes">sarang-kernel/mm3x3-sparse-schemes</a>, committed 16 December 2026, 04:39 UTC. Code is under the MIT licence; data, text and records are under CC BY 4.0. <a href="../../../../cite.html">How to cite</a>.</p>
+</div>
+</footer>
+</body>
+</html>

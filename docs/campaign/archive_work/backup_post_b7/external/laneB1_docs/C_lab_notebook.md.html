@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lane B notes (started 2026-10-01) | Sparse rank-23 schemes</title>
+<meta name="description" content="Record of a computational search for sparse rank-23 schemes for 3x3 matrix multiplication: results, certificates, data and failures.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&family=Schibsted+Grotesk:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="../../../../../../assets/site.css">
+<script defer src="../../../../../../assets/site.js"></script>
+</head>
+<body data-root="../../../../../../">
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+<div class="top-inner">
+<a class="brand" href="../../../../../../index.html">Sparse rank-23 schemes<span class="brand-sub"> for 3×3 matrix multiplication</span></a>
+<nav class="nav" aria-label="Site"><a href="../../../../../../index.html">Overview</a><a href="../../../../../../results.html">Results</a><a href="../../../../../../paper.html">Paper</a><a href="../../../../../../report/index.html">Report</a><a href="../../../../../../phases.html">Phases</a><a href="../../../../../../schemes.html">Schemes</a><a href="../../../../../../ledger.html">Ledger</a><a href="../../../../../../docs/index.html" aria-current="page">Documents</a><a href="../../../../../../files/index.html">Files</a><a href="../../../../../../figures.html">Figures</a><a href="../../../../../../references.html">References</a><a href="../../../../../../downloads.html">Downloads</a><a href="../../../../../../search.html">Search</a></nav>
+</div>
+</header>
+<div class="frame no-side">
+
+<main id="main" class="main">
+<p class="crumbs"><a href="../../../../../index.html">Documents</a> / <a href="../../../../../../files/campaign/index.html">campaign</a> / <a href="../../../../../../files/campaign/archive_work/index.html">archive_work</a> / <a href="../../../../../../files/campaign/archive_work/backup_post_b7/index.html">backup_post_b7</a> / <a href="../../../../../../files/campaign/archive_work/backup_post_b7/external/index.html">external</a> / <a href="../../../../../../files/campaign/archive_work/backup_post_b7/external/laneB1_docs/index.html">laneB1_docs</a> / C_lab_notebook.md</p><p class="meta">12.1 KB. <a href="https://github.com/sarang-kernel/mm3x3-sparse-schemes/blob/678567e161aca89afc6cfd34ccd9b21a44031e35/campaign/archive_work/backup_post_b7/external/laneB1_docs/C_lab_notebook.md">View on GitHub</a>, <a href="https://raw.githubusercontent.com/sarang-kernel/mm3x3-sparse-schemes/678567e161aca89afc6cfd34ccd9b21a44031e35/campaign/archive_work/backup_post_b7/external/laneB1_docs/C_lab_notebook.md">raw Markdown</a>.</p><article class="doc"><h1 id="lane-b-notes-started-2026-10-01">Lane B notes (started 2026-10-01)</h1>
+<h2 id="0-calibration-done">0. Calibration (done)</h2>
+<ul>
+<li><code>gfplift.py</code> PRIME=3 on <code>ours138_mod3.txt</code> -&gt; Hensel + rational reconstruction, exact support 138, coefficients ±2^k, k=-3..3. OK.</li>
+<li><code>walk5</code> smirnov_core cap 138 seeds 11-20 -&gt; 4 hits (13,15,18,19), all nz 138. Matches handover (~4). ~10 s/seed on 1 core.</li>
+<li>Environment: 1 CPU. All walks here are 10-30x slower than Lane A's; favour exact/cheap computations.</li>
+</ul>
+<h2 id="1-my-own-five-ideas-written-before-using-the-inherited-methods-i-had-already-read-sec-4-noted-honestly">1. My own five ideas (written before using the inherited methods; I had already read sec. 4, noted honestly)</h2>
+<p><strong>B1. Sparsify over the sandwich orbit (basis change), exactly.</strong>
+Support is not invariant under the GL3^3 symmetry of &lt;3,3,3&gt; (A-&gt;PAQ^-1, B-&gt;QBR^-1, C-&gt;P^-T... ). The 138 was found in a
+fixed basis; its orbit is 24-dimensional and may contain a sparser point. Hidden assumption of every method so far:
+&quot;the basis is the standard one&quot;. Concrete test: (a) mod 3, apply every single-sided g in GL3(F3) (11232) to each of the
+three slots of the 138 (and of Smirnov's 139), record min support; (b) hill-climb over elementary transforms (I + c E_ab,
+c in {±1,±2,±1/2}) applied to the exact rational 138 with support as the objective (annealing, tensor identity preserved
+exactly by construction). Cheap, exact, and a different question from everything in sec. 4 except findsym (mod 2, 139).</p>
+<p><strong>B2. Shape-histogram targets from the counting law.</strong>
+support = Σ(|u_t|+|v_t|+|w_t|); hits = Σ|u_t||v_t||w_t| = 27 + 2·pairs + 3·triples (+4·quads...). Tabulate the 138's and
+139's shape histograms; enumerate which 23-tuples of shapes with total 137 are consistent with (i) each slot covering the
+needed cells it must, (ii) the hit count parity law. This turns &quot;137&quot; into a short list of concrete shape targets
+(e.g. &quot;one (2,2,1) product must become (2,1,1)&quot;), which a planted/capped walk can be pointed at.</p>
+<p><strong>B3. Cyclic (order-3) symmetry mod 3 instead of order-2 mirror.</strong>
+&lt;3,3,3&gt; is Z3-invariant under (U,V,W)-&gt;(V,W,U) with transposes. 23 = 2 + 3·7: two fixed products, seven orbits.
+For a cyclic-symmetric scheme support = fixed + 3·orbit-count, so support ≡ (nonzeros in 2 fixed products) mod 3.
+A 137 ≡ 2 mod 3 cyclic scheme is a different target from the mirror world. Sec. 4 lists cyclic classes as failed, but
+(I believe) in the ±1 / mod-2 box; cyclic + mod 3 + planted core is new.</p>
+<p><strong>B4. Two-block search with exact third block (use rigidity as a solver, not a fact).</strong>
+Given U,V the 729 identities are linear in W (207 unknowns) and W is unique when it exists. A walk over (U,V) only, scoring
+by &quot;min violated identities over all W&quot; (a least-residual linear solve mod 3) halves the nonlinear degrees of freedom and
+makes the W-support an exact function of (U,V). Also gives an exact test &quot;does ANY W exist for this (U,V)&quot;.</p>
+<p><strong>B5. Non-perfect pairing / fractional cores.</strong>
+Allow a needed product to be computed as ½+½ (or 1+1−1) across slots, i.e. plant cores with coefficient 2 (= -1 mod 3)
+and with some needed cells covered by 2 or 3 slots. Overlaps with handover item 7.4; the new twist is to derive which
+splits are compatible with the mirror (a split cell must be mirrored to a split cell) before searching.</p>
+<p>Order of attack given 1 CPU: B1(a) (minutes, exact) -&gt; B2 (minutes) -&gt; handover 7.2 (other mirror-compatible cores)
+-&gt; B3 -&gt; 7.3 mod 7 -&gt; B5/7.4.</p>
+<h2 id="2-log">2. Log</h2>
+<ul>
+<li><strong>B1(a) NEGATIVE (proven, mod 3):</strong> single-sided GL3(F3) sweep (all 11,232 matrices on each of P, Q, R) over the
+138 and Smirnov's 139. Only the 48 monomial matrices preserve support; every other transform raises it by &gt;=15 (138:
+next-lowest 153/154/153 on P/Q/R) and &gt;=4 (139: 148/148/143). Both are steep local minima of support within their
+sandwich orbits. Multi-sided search deprioritized (first step costs &gt;=15). Script: <code>b1_sweep.py</code>.</li>
+<li><strong>B2 (shape analysis, <code>b2_shapes.py</code>):</strong> 138: sum-of-sizes histogram {4:3, 5:4, 6:6, 7:10}; block supports |U|+|V| = 94,
+|W| = 44 (19 slots have |w| = 2). 139: {4:2,5:6,6:6,7:7,8:2}. <strong>Laderman already uses non-perfect pairing</strong>: 4 needed
+cells are covered by 3 slots each (1+1-1), so &quot;each needed product once&quot; is a habit of the sparse schemes, not a law.</li>
+<li><strong>Mirror-compatible cores (<code>cores.py</code>, <code>cores2.py</code>):</strong> needed cells = triples (i,j,k) in {0,1,2}^3 via cell = (3i+j, 3j+k, 3k+i).
+Mirror fixes 3 triples, pairs 24. Symmetry group of &lt;3,3,3&gt; acting on triples has order 1296; centraliser of the mirror
+has order 24. Structure A (3 fixed singles, 8 single slot-pairs, 2 double slot-pairs): 5,940 cores -&gt; <strong>565 orbits</strong>
+(double planting cost (4,4): 33, (4,8): 194, (8,8): 338). Smirnov's core = <code>cores/A_419.txt</code>; <code>walk5</code> on it at cap 138 -&gt;
+3/10 hits (pipeline calibrated). Core files: <code>cores/A_*.txt</code>, index <code>cores/index.txt</code>.</li>
+<li><strong>B3 cyclic symmetry:</strong> the Z3 symmetry of &lt;3,3,3&gt; is (U,V,W) -&gt; (V,W,U) with NO index remapping (checked algebraically).
+A cyclic-symmetric 23-scheme has 2 fixed slots (u=v=w) + 7 slot-orbits, hence <strong>support ≡ 0 (mod 3)</strong>: 138 or 135, never 137.
+Fixed triples (0,0,0),(1,1,1),(2,2,2); 8 cell-orbits; centraliser order 18; 252 cores -&gt; 44 orbits (<code>cores/C_*.txt</code>, <code>cyc_map.txt</code>).</li>
+<li><strong>Tooling:</strong> <code>walk6.c</code> = walk5 generalised to any prime p and any orbit map (file of 621 ints, arbitrary cycle structure);
+moves evaluated exactly (apply orbit, revert). Calibrated: p=3 + mirror_map, Smirnov core, cap 138 -&gt; 2/6 hits, lift exactly.</li>
+<li><strong>Environment pitfalls hit:</strong> (1) plain <code>nohup &amp;</code> jobs die when the tool call ends; <code>(setsid nohup cmd &amp;)</code> survives.
+(2) <code>pkill -f</code> killed my own shell exactly as warned. Single CPU: everything is queued sequentially via <code>queue*.sh</code>.</li>
+<li><strong>7.3 mod-7 symmetric walk — NEGATIVE:</strong> <code>walk6 7 smirnov_core.txt ones mirror_map.txt 138</code>, 12 seeds x 1M iterations:
+0 hits (mod 3 same settings: ~30%). The walk cannot even find the 138 (which is valid mod 7 with full support), so
+the method is too weak over GF(7), as it was over GF(5). Not pursued further.</li>
+<li><strong>Compute reality:</strong> detached jobs die when the human's turn ends (workspace idles). Compute happens only while I poll.</li>
+<li><strong>Residual scan (<code>resid_scan.sh</code>, <code>resid_scan.log</code>):</strong> one capped seed's best residual is a cheap graded score. Smirnov's
+core: 2. Of 101 scanned cores: {4:3, 5:1, 6:3, 7:1, 8:~60, 9-12: rest}. Deep dive (10 seeds, cap 139) on A_053, A_059,
+A_151, A_271: 0 hits.</li>
+<li><strong>OBSTRUCTION (empirical, deterministic): cost-4 doubles are dead under the mirror.</strong> For A_053 the SAME four identities
+are violated in the best state of every seed: the two garbage cells of its cost-4 double (u={a00}, v={b00,b01},
+w={c00,c01}: a00 b01 -&gt; C00 and a00 b00 -&gt; C01) plus their mirror images. Hence floor 8 for every (4,4) core (2 doubles x 4)
+and floor 4 for every (4,8) core. This rules out all 227 cores containing a cost-4 double (33 + 194) in one stroke.
+(8,8) cores: floors 5-12, failing cells vary by seed (ordinary hardness), though A_271 also keeps stuck garbage
+cells (a01 b00 -&gt; C00/C01) of its first double. Only the (8,8) class (338 cores) can host another Smirnov-strength core.</li>
+<li><strong>Obstruction is algebraic:</strong> A_053's four stuck identities persist at caps 160 and 200 (cap-independent). Exact symmetric
+SAT with no budget (<code>symsat3.py cores/A_053.txt 621</code>) was launched to make it a theorem but was killed by the idle reset
+after ~25 min without answering; worth a longer run on a machine that stays up.</li>
+<li><strong>Matching-garbage rule (empirical):</strong> a double {(i,j,k),(i',j',k')} with j = j' produces &quot;matching&quot; garbage a_ij b_jk'
+routed to a wrong C entry; every core whose two doubles both do this floors at exactly 8, mixed ones at &gt;=4 (A_528: stuck
+cells a00 b01 -&gt; C10 and a10 b00 -&gt; C01). Smirnov's doubles produce only non-matching garbage. The rule is necessary,
+not sufficient: many non-matching (8,8) cores still floor at 8-12, and A_545 has a different deterministic floor (its
+second double's own needed cells + mirrors are always double-covered). 203 of the 338 (8,8) cores are non-matching;
+<code>cores/order_nm.txt</code> lists the ~100 not yet scanned.</li>
+<li><strong>Verdict so far on 7.2:</strong> 173/565 cores scanned; Smirnov's core is the unique one at residual 2 and the only core that
+has ever produced a 138 here. Deterministic floors (not bad luck) explain most of the rest.</li>
+<li>NOTE: between turns (16:06) an extra 32-core batch (cores/orderAll3.txt) was run by someone else with my unchanged tools; kept as data. 207/565 scanned at that point.</li>
+</ul>
+<h2 id="3-broader-angles-requested-2026-10-03-assessment--what-was-actually-done">3. Broader angles (requested 2026-10-03): assessment + what was actually done</h2>
+<p><strong>Physics — frozen backbone (DONE, actionable).</strong> Treating the capped walk as a CSP near its SAT/UNSAT threshold: at cap 137
+around Smirnov's core the best states violate the SAME identities in 4/5 seeds: backbone A = {(7,4,7) self-mirror, (6,1,3),
+(8,7,2)} = self-mirror slot 0 + pairs (18,21),(8,10),(12,20); backbone B (1/5) = {(6,7,5),(3,0,3),(2,8,2)} = slot 22 +
+pairs (14,16),(8,10),(12,20). The two are NOT equivalent under the mirror's centraliser. In the 138 these cells are cancelled
+by a 4-2-2 pattern (self-mirror slot contributes 4, a mirror pair -2 each): the 1/2+1/2 motif lives in the garbage
+cancellation. Self-mirror cell (7,4,7) sits on W-position 7, one of the three self-mirror W positions the parity law says must
+change. =&gt; the exact k=3 gf3target instances to run FIRST are pairs {(18,21),(8,10),(12,20)} and {(14,16),(8,10),(12,20)}
+(<code>gf3bb.py</code>, logs gf3bb_A/B.log). General recipe for Lane A: dump stuck cells at 137 (DUMP=1 in walk6), free exactly the
+slots they touch, solve exactly.</p>
+<p><strong>SDP / sums of squares.</strong> The constraint set is 729 cubic equations in 621 unknowns; full Lasserre is hopeless. Where SOS could
+matter: certifying infeasibility over the REALS of a small freed neighbourhood (the real analogue of gf3lns), which the mod-3
+SAT cannot do for schemes with 3 in denominators. Not attempted here (Lane A's <code>patsolve.py</code>/<code>homotopy.py</code> are the real-valued
+tools). L1/LP relaxations give nothing: W is uniquely determined by (U,V), so there is no convex subproblem with freedom, and
+the pure covering LP bound is 27 (one all-ones product covers every needed cell) because cancellation, not coverage, is the cost.</p>
+<p><strong>Graph theory.</strong> Needed cells = the 27 triangles of K_{3,3,3}; a product = a box S_u x S_v x S_w of edges; support = sum of box
+side-sizes; garbage = non-triangle cells in boxes, which must be hit an even/cancelling number of times. This is a clean
+&quot;box cover with cancellation&quot; problem. Counting bounds (AM-GM on sizes, hits = 27 + 2P + 3Q) are far from 138 and will not
+separate 137 from 138. Useful as a language: the dead cost-4 doubles are boxes that contain a triangle's edge pair a_ij b_jk
+pointed at the wrong third edge, and that garbage is never cancelled under the mirror (empirical, deterministic).</p>
+<p><strong>Information theory.</strong> No lever found. The counting law (hits mod 2) is the only entropy-like invariant and it is already used.</p>
+<p><strong>Lattices.</strong> Hensel + rational reconstruction (already used) IS the 2-D lattice trick. LLL would help to find a small-integer
+vector in a linear solution space; here the only linear spaces with freedom are tangent spaces at known schemes, and Lane A's
+homotopy already followed the single genuine deformation direction (one coefficient -&gt; 0 while others blow up). No new lever.</p>
+<p><strong>Coefficient class blind spot (worth a real experiment).</strong> Every exact result so far is mod 3, which only covers schemes with
+no factor 3 in any denominator. A 137 &quot;with thirds&quot; is invisible to all of them. The mod-5/7 walks are too weak, but an exact
+GF(5) neighbourhood solver (gf3lns generalised to 5 values) around the mod-5 reduction of the 138 (<code>ours138_mod7.txt</code> exists;
+mod-5 analogue trivial) would test that class exactly. Not yet built.</p>
+<p><strong>Belief propagation / cavity method.</strong> Plausible better-than-WalkSAT solver for the mod-3 CSP; a project, not a quick win.</p>
+<ul>
+<li><strong>Symmetric exact neighbourhood solver <code>gf3bbsym.py</code></strong> (mod 3, mirror imposed on freed products; calibrated k=1: 138 SAT 1s,
+137 UNSAT 3s). Budget 137, self-mirror slots + pairs: {(18,21),(8,10)} UNSAT 186s; {(18,21),(12,20)} UNSAT 178s;
+{(8,10),(12,20)} UNSAT 215s (and 203s rerun); {(14,16),(8,10)} UNSAT 141s; {(14,16),(12,20)} UNSAT 218s.
+=&gt; no mirror-symmetric 137 differs from the 138 only on the self-mirror products plus any two backbone pairs.
+Unrestricted versions: 7-product &gt;20 min, 9-product &gt;35 min undecided (need a machine that stays up).</li>
+</ul>
+</article>
+</main>
+</div>
+<footer class="foot">
+<div class="foot-inner">
+<p>Built from commit <a href="https://github.com/sarang-kernel/mm3x3-sparse-schemes/tree/678567e161aca89afc6cfd34ccd9b21a44031e35"><code>678567e161ac</code></a> of <a href="https://github.com/sarang-kernel/mm3x3-sparse-schemes">sarang-kernel/mm3x3-sparse-schemes</a>, committed 16 December 2026, 04:39 UTC. Code is under the MIT licence; data, text and records are under CC BY 4.0. <a href="../../../../../../cite.html">How to cite</a>.</p>
+</div>
+</footer>
+</body>
+</html>

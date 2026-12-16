@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Part 13 — Phase 8: three 138s, one island | Sparse rank-23 schemes</title>
+<meta name="description" content="Record of a computational search for sparse rank-23 schemes for 3x3 matrix multiplication: results, certificates, data and failures.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&family=Schibsted+Grotesk:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="../../assets/site.css">
+<script defer src="../../assets/site.js"></script>
+</head>
+<body data-root="../../">
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+<div class="top-inner">
+<a class="brand" href="../../index.html">Sparse rank-23 schemes<span class="brand-sub"> for 3×3 matrix multiplication</span></a>
+<nav class="nav" aria-label="Site"><a href="../../index.html">Overview</a><a href="../../results.html">Results</a><a href="../../paper.html">Paper</a><a href="../../report/index.html">Report</a><a href="../../phases.html">Phases</a><a href="../../schemes.html">Schemes</a><a href="../../ledger.html">Ledger</a><a href="../../docs/index.html" aria-current="page">Documents</a><a href="../../files/index.html">Files</a><a href="../../figures.html">Figures</a><a href="../../references.html">References</a><a href="../../downloads.html">Downloads</a><a href="../../search.html">Search</a></nav>
+</div>
+</header>
+<div class="frame no-side">
+
+<main id="main" class="main">
+<p class="crumbs"><a href="../index.html">Documents</a> / <a href="../../files/artifacts/index.html">artifacts</a> / 14_phase8.md</p><p class="meta">2.1 KB. <a href="https://github.com/sarang-kernel/mm3x3-sparse-schemes/blob/678567e161aca89afc6cfd34ccd9b21a44031e35/artifacts/14_phase8.md">View on GitHub</a>, <a href="https://raw.githubusercontent.com/sarang-kernel/mm3x3-sparse-schemes/678567e161aca89afc6cfd34ccd9b21a44031e35/artifacts/14_phase8.md">raw Markdown</a>.</p><article class="doc"><h1 id="part-13--phase-8-three-138s-one-island">Part 13 — Phase 8: three 138s, one island</h1>
+<p>&lt;!-- phase8-2026-10-28 --&gt;</p>
+<p>We started this phase by counting what we already had.  Every support-138 file on disk reduces to three exact schemes.  One is the inherited 138.  The other two came out of our own phase-5 re-completion tests and had been filed as copies.  They are not copies: no signed permutation or rescaling of the bases, and no change of basis that keeps their common mod-3 pairing of products, turns one into another (a change of basis that pairs the products differently has not been ruled out).  But all three have the same zero pattern, and reduced mod 3 they are the same scheme.  We then listed every scheme on that pattern whose coefficients are signed powers of two up to 2⁸.  The list has exactly these three entries.</p>
+<blockquote>
+<p>Correction (1 and 2 November 2026). A and B are not two schemes: a symmetry of the problem that pairs their products differently from their common mod-3 image, and so lies outside these tests (a slot permutation followed by permutation and diagonal changes of basis), carries A onto B product for product (kernel-checked, theorem Mm3x3.Equivalence.A_equiv_B in campaign/lean/mm3x3_lean_verification). The 138s in hand are two schemes up to symmetry, R and A, and R and A are inequivalent under the full symmetry group over the rationals and every extension field (reverification/gl_equivalence). On R's support pattern the dyadic schemes are exactly R, A and B for every bound on the exponents (reverification/dyadic). See ERRATA.md. &lt;!-- correction blog-p8 --&gt;</p>
+</blockquote>
+<p>The rest of the phase measured how isolated the 138 is.  We tried all 177 billion changes of basis over F₃, and none makes it sparser.  We explored its flip graph exhaustively over five finite fields and over the dyadic rationals, and each component contains exactly one 138.  Detours through rank 24 lead back to it, and nothing supported inside its own pattern is sparser.  In every place we could search completely, the 138 sits alone.</p>
+<p><img src="%7B%7Bartifact:art_94027a89-e7ea-4a08-a06b-4586c6da7626%7D%7D" alt="The 138 is alone in every flip component" /></p>
+</article>
+</main>
+</div>
+<footer class="foot">
+<div class="foot-inner">
+<p>Built from commit <a href="https://github.com/sarang-kernel/mm3x3-sparse-schemes/tree/678567e161aca89afc6cfd34ccd9b21a44031e35"><code>678567e161ac</code></a> of <a href="https://github.com/sarang-kernel/mm3x3-sparse-schemes">sarang-kernel/mm3x3-sparse-schemes</a>, committed 16 December 2026, 04:39 UTC. Code is under the MIT licence; data, text and records are under CC BY 4.0. <a href="../../cite.html">How to cite</a>.</p>
+</div>
+</footer>
+</body>
+</html>

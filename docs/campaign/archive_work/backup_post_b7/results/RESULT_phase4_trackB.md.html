@@ -1,0 +1,1006 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RESULT — Phase 4, Track B: flip-graph rank-reduction search over F3 (and F5, F7) from every known rank-23 scheme | Sparse rank-23 schemes</title>
+<meta name="description" content="Record of a computational search for sparse rank-23 schemes for 3x3 matrix multiplication: results, certificates, data and failures.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&family=Schibsted+Grotesk:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="../../../../../assets/site.css">
+<script defer src="../../../../../assets/site.js"></script>
+</head>
+<body data-root="../../../../../">
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+<div class="top-inner">
+<a class="brand" href="../../../../../index.html">Sparse rank-23 schemes<span class="brand-sub"> for 3×3 matrix multiplication</span></a>
+<nav class="nav" aria-label="Site"><a href="../../../../../index.html">Overview</a><a href="../../../../../results.html">Results</a><a href="../../../../../paper.html">Paper</a><a href="../../../../../report/index.html">Report</a><a href="../../../../../phases.html">Phases</a><a href="../../../../../schemes.html">Schemes</a><a href="../../../../../ledger.html">Ledger</a><a href="../../../../../docs/index.html" aria-current="page">Documents</a><a href="../../../../../files/index.html">Files</a><a href="../../../../../figures.html">Figures</a><a href="../../../../../references.html">References</a><a href="../../../../../downloads.html">Downloads</a><a href="../../../../../search.html">Search</a></nav>
+</div>
+</header>
+<div class="frame no-side">
+
+<main id="main" class="main">
+<p class="crumbs"><a href="../../../../index.html">Documents</a> / <a href="../../../../../files/campaign/index.html">campaign</a> / <a href="../../../../../files/campaign/archive_work/index.html">archive_work</a> / <a href="../../../../../files/campaign/archive_work/backup_post_b7/index.html">backup_post_b7</a> / <a href="../../../../../files/campaign/archive_work/backup_post_b7/results/index.html">results</a> / RESULT_phase4_trackB.md</p><p class="meta">24.6 KB. <a href="https://github.com/sarang-kernel/mm3x3-sparse-schemes/blob/678567e161aca89afc6cfd34ccd9b21a44031e35/campaign/archive_work/backup_post_b7/results/RESULT_phase4_trackB.md">View on GitHub</a>, <a href="https://raw.githubusercontent.com/sarang-kernel/mm3x3-sparse-schemes/678567e161aca89afc6cfd34ccd9b21a44031e35/campaign/archive_work/backup_post_b7/results/RESULT_phase4_trackB.md">raw Markdown</a>.</p><article class="doc"><h1 id="result--phase-4-track-b-flip-graph-rank-reduction-search-over-f_3-and-f_5-f_7-from-every-known-rank-23-scheme">RESULT — Phase 4, Track B: flip-graph rank-reduction search over F_3 (and F_5, F_7) from every known rank-23 scheme</h1>
+<p>Generated 2026-10-20 05:46:05 from the logs in <a class="path" href="../../../../../files/campaign/phase4/trackB/runs/index.html"><code>phase4/trackB/runs/</code></a>; track started 2026-10-19 20:38:06; main run launched 2026-10-19 21:04:36. Every number below is computed from the JSONL logs by <code>code/make_result.py</code>.</p>
+<h2 id="1-verdict">1. Verdict</h2>
+<p><strong>NO rank-22 state was reached.</strong> 17,796 walks from 17,390 distinct starts (17,376 HKS schemes mod 3 plus 14 other schemes mod 3, 5 and 7), 3,559,200,000 flip-graph moves in total (18.2 CPU-h), with a reduction attempted after every move: the minimum rank over all walks is 23; min-rank histogram {23: 17796}. All 17,796 recorded end states were re-verified by independent code (0 failures). HKS coverage: 17,376/17,376 schemes walked.</p>
+<p>Declared depth launches (sections 10a/10b): launch 2 = 140 walks × 4,000,000 moves from the 14 non-HKS starts mod 3 (560,000,000 moves, 2.41 CPU-h) and launch 3 = 303 walks × 4,000,000 moves, one per HKS class, mod 3 (1,212,000,000 moves, 4.58 CPU-h): min rank 23 in every walk, all 443 end states independently verified. Grand total: 18,239 walks, 5,331,200,000 moves, 25.2 CPU-h, no state of rank below 23.</p>
+<p>Calibrated negative (mod 3): <strong>17,376 HKS starts × 200,000 moves plus 140 walks from the 14 non-HKS starts never left rank 23</strong>; the same holds mod 5 and mod 7 for the non-HKS starts (140 + 140 walks). Flip-graph reachability within a step budget is not exhaustiveness: this says nothing about rank-22 schemes outside the explored flip components (section 8).</p>
+<h2 id="2-method">2. Method</h2>
+<p>Walker <a class="path" href="https://github.com/sarang-kernel/mm3x3-sparse-schemes/blob/678567e161aca89afc6cfd34ccd9b21a44031e35/campaign/phase4/trackB/code/flipgfp2.c"><code>code/flipgfp2.c</code></a> (extension of the phase-1 <code>flipgfp.c</code>; MinGW gcc -O3), state = list of rank-one terms u⊗v⊗w over F_p whose sum is the 3×3 matmul tensor mod p (hill convention: u index 3·row+col of A, v of B, w index 3·col+row of C). Moves: Kauers–Moosbauer <strong>flip</strong> on a uniformly chosen ordered pair of products sharing a factor up to scalar (random scalar L ∈ F_p^*; a product whose factor becomes 0 is deleted); <strong>reduction</strong> when two products share two factors up to scalars (merged; attempted after every move, incremental over the modified products so the no-reducible-pair invariant holds at every recorded step); <strong>plus</strong> transition (Arai–Ichikawa–Hukushima adaptive flip graph) a⊗b⊗c + a'⊗b'⊗c' → (a−a')⊗b⊗c + a'⊗(b−b')⊗c + a'⊗b'⊗(c+c') used only at the home rank when the walk has made <code>plateau</code> = 1,000 moves without a reduction or when no flip exists (isolated vertex). Excursions are bounded: rank may rise to home+1 only (24 for rank-23 starts); if the walk does not return to ≤ home within <code>exc</code> = 10,000 moves the state is reverted to the last home-rank snapshot (a <em>failed excursion</em>). Target rank 22: any state of rank ≤ 22 is re-checked internally (729 identities), written to <code>hits/</code>, and the worker stops all workers.</p>
+<p>Per-walk bookkeeping (JSONL record): min/end rank, moves, flips, reductions, plus moves, excursions (returned / failed), isolated-vertex events, moves at home vs above, <strong>near-reductions</strong> — a pair of products with one slot proportional and another slot at Hamming distance 1 after optimal rescaling (one coordinate away from a reduction) — counted per state (<code>near_total</code>, <code>near_steps</code>, <code>near_max</code>, and <code>near_states</code> = distinct visited states having ≥ 1 such pair), <strong>distinct schemes visited</strong> (<code>distinct_home</code> = distinct rank-23 states, <code>distinct_all</code> = all ranks) via a multiset hash of per-product-normalised terms (u, v scaled to leading coefficient 1, scalars pushed into w) in an open-addressing table of 4·S slots, internal validity check every 100,000 moves and at the end of every walk, and the full end state (27·rank digits) for independent re-verification.</p>
+<p>Config (declared in <a class="path" href="https://github.com/sarang-kernel/mm3x3-sparse-schemes/blob/678567e161aca89afc6cfd34ccd9b21a44031e35/campaign/phase4/trackB/runs/main/config.json"><code>runs/main/config.json</code></a> before launch, identical for every start): p = 3 primary; <strong>S = 200,000 moves per start</strong>, plateau 1,000, exc 10,000, one seed per HKS start, seeds 0–9 per non-HKS start; secondary p = 5 and p = 7 for the non-HKS starts (the 138 in its mod-5 / mod-7 versions). S was fixed from the measured throughput (≈65–75 k moves/s per unloaded worker, ≈3 s per start) so that all 17,376 HKS starts fit in ≈6 h on 3 workers; measured per-walk wall on the shared, fully loaded machine: median 3.39 s, max 6.79 s. Starts: the 17,376 HKS <code>.exp</code> schemes parsed from <code>data/hks_3x3_rank23_collection.tgz</code> (every one re-verified exactly over Z before use: 17,376 valid, 0 rejected) and the 14 non-HKS starts ['ours138', 'smirnov139', 'laderman', 'laneA_139', 'hks_c235e_139', 'hks142_C01class', 'hks142_nonperfect', 'C01_144', 'bilr_addtlone', 'bilr_addtlthree', 'bilr_addtltwo', 'bilr_lad', 'bilr_twofix', 'bilr_zfzt'] from <code>data/schemes/</code> and <code>data/cyclic_bilr_*.txt</code> (each verified mod the prime used). Infrastructure: three detached worker processes (<a class="path" href="https://github.com/sarang-kernel/mm3x3-sparse-schemes/blob/678567e161aca89afc6cfd34ccd9b21a44031e35/campaign/phase4/trackB/code/bworker.py"><code>code/bworker.py</code></a>) pulling jobs (100 HKS starts per job) from a file queue with exclusive-lock claims; a STOP file halts between starts.</p>
+<h2 id="3-gates-pre-registered-all-logged-in-runsgates">3. Gates (pre-registered; all logged in <code>runs/gates/</code>)</h2>
+<table>
+<thead>
+<tr>
+<th>gate</th>
+<th>requirement</th>
+<th>result</th>
+<th>verdict</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>(a) schoolbook → 23</td>
+<td>from the rank-27 schoolbook scheme mod 3 the walker must reach rank 23 within the budget</td>
+<td>main-run move policy (plateau 1,000, exc 10,000), 10 seeds × 4,000,000 moves: <strong>7/10 seeds reached rank 23</strong>, at moves 399,451, 842,287, 1,068,100, 1,363,201, 1,764,789, 1,916,518, 2,327,852; the other seeds ended at rank [24]. Pure-flip policy (no forced plus) for comparison: 6/10 seeds, at moves 318,785, 393,351, 938,961, 939,783, 1,832,447, 3,191,509. At the per-start budget S = 200,000 no seed descends below rank 25 (10 seeds: min-rank {26: 4, 27: 2, 25: 4}).</td>
+<td><strong>PASS</strong> (reaches 23; the 27→23 descent needs 0.4–3.2 M moves, i.e. 2–16× the per-start budget S — see caveats)</td>
+</tr>
+<tr>
+<td>(b) planted reducible instance</td>
+<td>a rank-23 scheme with one product split u⊗v⊗w → u⊗v⊗w1 + u⊗v⊗w2 (rank 24) must return to 23 within 10^4 moves</td>
+<td>10 planted instances (5 base schemes × 2 random splits) × 5 seeds, target 23: scramble 0 flips: 50/50 recovered (all at move 0, by the reduction step); after 10 / 100 / 1,000 reduction-free random flips: 50/50, 50/50, 50/50 recovered, latest at move 9 (flips themselves delete products whose factor becomes zero, so most scrambled states were already back at 23: rank-24 after scrambling in 9/0/0 cases).</td>
+<td><strong>PASS</strong></td>
+</tr>
+<tr>
+<td>(b′) harder recovery control (not pre-registered; context)</td>
+<td>plus move on a rank-23 start, then 100 / 1,000 / 10,000 reduction-free flips, 14 starts × 5 seeds, 10^4 moves to return</td>
+<td>recovered 63/70, 62/70, 63/70; but of the walks that were <em>genuinely</em> at rank 24 after scrambling (19, 8, 7) only 12, 0, 0 returned within 10^4 moves</td>
+<td>informative: a <em>generic</em> rank-24 state is not reduced back to 23 in 10^4 moves; returns from excursions in the main run are quick returns near the plus move (section 6)</td>
+</tr>
+<tr>
+<td>(c) independent validity</td>
+<td>every state the walker outputs must pass an independent Brent check mod p (729 identities recomputed from the definition A·B via elementary matrices, plus random-matrix products)</td>
+<td>gates: 453 output states (all gate walks' end states + 13 schoolbook rank-23 hit files, 13 valid) → 0 failures; main run: 17,796 end states → 0 failures; internal 100k-move checks: 0 BUG records</td>
+<td><strong>PASS</strong></td>
+</tr>
+</tbody>
+</table>
+<h2 id="4-totals">4. Totals</h2>
+<table>
+<thead>
+<tr>
+<th>family</th>
+<th>p</th>
+<th>walks</th>
+<th>starts</th>
+<th>moves</th>
+<th>CPU-h</th>
+<th>min-rank histogram</th>
+<th>end states verified</th>
+<th>reductions (24→23)</th>
+<th>excursions (returned / failed)</th>
+<th>isolated-vertex walks</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>HKS</td>
+<td>3</td>
+<td>17,376</td>
+<td>17,376</td>
+<td>3,475,200,000</td>
+<td>17.78</td>
+<td>{23: 17376}</td>
+<td>17,376</td>
+<td>1,585,117</td>
+<td>1,763,946 (1,606,435 / 149,076)</td>
+<td>1</td>
+</tr>
+<tr>
+<td>nonHKS</td>
+<td>3</td>
+<td>140</td>
+<td>14</td>
+<td>28,000,000</td>
+<td>0.13</td>
+<td>{23: 140}</td>
+<td>140</td>
+<td>19,225</td>
+<td>20,806 (19,350 / 1,377)</td>
+<td>30</td>
+</tr>
+<tr>
+<td>nonHKS</td>
+<td>5</td>
+<td>140</td>
+<td>14</td>
+<td>28,000,000</td>
+<td>0.13</td>
+<td>{23: 140}</td>
+<td>140</td>
+<td>11,651</td>
+<td>13,496 (11,750 / 1,652)</td>
+<td>30</td>
+</tr>
+<tr>
+<td>nonHKS</td>
+<td>7</td>
+<td>140</td>
+<td>14</td>
+<td>28,000,000</td>
+<td>0.13</td>
+<td>{23: 140}</td>
+<td>140</td>
+<td>8,396</td>
+<td>10,336 (8,477 / 1,756)</td>
+<td>30</td>
+</tr>
+<tr>
+<td><strong>all</strong></td>
+<td></td>
+<td><strong>17,796</strong></td>
+<td><strong>17,390</strong></td>
+<td><strong>3,559,200,000</strong></td>
+<td><strong>18.17</strong></td>
+<td>{23: 17796}</td>
+<td>17,796</td>
+<td>1,624,389</td>
+<td>1,808,584 (1,646,012 / 153,861)</td>
+<td>91</td>
+</tr>
+</tbody>
+</table>
+<p>Jobs: 177 done (return codes {0: 177}), 177 claimed/in progress, 0 still queued at writing time. Wall per walk (all): quantiles 0/50/95/100 % = 3, 3, 5, 7 s.</p>
+<h2 id="5-histogram-of-minimum-rank">5. Histogram of minimum rank</h2>
+<p>Every walk: min rank {23: 17796}. No walk ever produced a state of rank &lt; 23 (<code>hits/</code> is empty: 0 files). The reduction machinery itself fired 1,624,389 times (all 24→23 returns from excursions), so the absence of 23→22 reductions is not an absence of reductions.</p>
+<p><img src="%7B%7Bartifact:art_eb677a18-007d-4fe7-bf9d-a621f6cf9b93%7D%7D" alt="distributions" /></p>
+<h2 id="6-distinct-rank-23-schemes-visited-and-excursion-behaviour-hks-p--3">6. Distinct rank-23 schemes visited and excursion behaviour (HKS, p = 3)</h2>
+<p>Distinct rank-23 states per start (<code>distinct_home</code>, S = 200,000 moves, about half of them at rank 23): quantiles 0/5/25/50/75/95/100 % = 2, 10,366, 46,674, 71,016, 87,851, 106,613, 140,489; total over all HKS walks 1,151,010,127 (sum of per-walk counts; states shared between walks are not de-duplicated across walks). Distribution of per-start counts: {'0-1': 0, '2-100': 11, '101-1000': 77, '1001-10000': 579, '10001-50000': 4030, '50001-max': 12679}. Fraction of moves spent at rank 23: 0.51. Excursions to rank 24: 1,763,946, of which 1,606,435 returned to 23 within 10,000 moves and 149,076 were reverted; walks that hit an isolated vertex (no flip available at rank 23): 1.</p>
+<p><strong>Reading.</strong> The per-start counts fall into clearly separated regimes: starts whose rank-23 flip component (mod 3) is tiny — down to a single scheme (Laderman's scheme has no two products sharing a factor mod 3, so it is an isolated vertex; the walk can only leave it by a plus move and, as the counts show, the excursions return to the same scheme) — and starts in large components where the walk visits a new scheme on most rank-23 moves. For the small-component starts the per-seed counts repeat the same values or exact small multiples of them (e.g. 216 / 432, 3,375 / 6,750 in section 7; 162 / 486 / 1,620 in section 8), which is what one expects when the walk saturates a component and an excursion only occasionally lands in a second component of the same structure: with ~1,000 excursions per walk and at most a handful of component changes, the plus/reduce excursions as implemented return to the component they left in the overwhelming majority of cases (for Laderman's isolated vertex: ~1,000 returns per walk, 1–2 distinct rank-23 states). They therefore provide very little inter-component mobility. This is the main structural caveat on the negative result.</p>
+<p><img src="%7B%7Bartifact:art_98bb07f6-18e2-47e0-b767-4aa950a8ab64%7D%7D" alt="excursions" /></p>
+<h2 id="7-non-hks-starts-10-seeds-each-p--3--5--7">7. Non-HKS starts (10 seeds each, p = 3 / 5 / 7)</h2>
+<table>
+<thead>
+<tr>
+<th>start</th>
+<th>p</th>
+<th>walks</th>
+<th>min rank</th>
+<th>distinct rank-23 states (min / median / max over seeds)</th>
+<th>isolated-vertex walks</th>
+<th>excursions (returned)</th>
+<th>near-reduction states (median)</th>
+<th>near pairs per state</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>C01_144</td>
+<td>3</td>
+<td>10</td>
+<td>23</td>
+<td>42,323 / 81,484 / 107,638</td>
+<td>0</td>
+<td>1,056 (969)</td>
+<td>168,417</td>
+<td>2.37</td>
+</tr>
+<tr>
+<td>C01_144</td>
+<td>5</td>
+<td>10</td>
+<td>23</td>
+<td>62,497 / 79,416 / 102,526</td>
+<td>0</td>
+<td>812 (705)</td>
+<td>190,572</td>
+<td>2.52</td>
+</tr>
+<tr>
+<td>C01_144</td>
+<td>7</td>
+<td>10</td>
+<td>23</td>
+<td>46,931 / 64,032 / 93,035</td>
+<td>0</td>
+<td>658 (546)</td>
+<td>192,953</td>
+<td>2.45</td>
+</tr>
+<tr>
+<td>bilr_addtlone</td>
+<td>3</td>
+<td>10</td>
+<td>23</td>
+<td>216 / 216 / 432</td>
+<td>0</td>
+<td>943 (838)</td>
+<td>94,337</td>
+<td>2.18</td>
+</tr>
+<tr>
+<td>bilr_addtlone</td>
+<td>5</td>
+<td>10</td>
+<td>23</td>
+<td>3,375 / 3,375 / 6,733</td>
+<td>0</td>
+<td>830 (716)</td>
+<td>115,686</td>
+<td>2.55</td>
+</tr>
+<tr>
+<td>bilr_addtlone</td>
+<td>7</td>
+<td>10</td>
+<td>23</td>
+<td>20,368 / 21,038 / 28,715</td>
+<td>0</td>
+<td>738 (625)</td>
+<td>144,598</td>
+<td>2.68</td>
+</tr>
+<tr>
+<td>bilr_addtlthree</td>
+<td>3</td>
+<td>10</td>
+<td>23</td>
+<td>14,182 / 69,791 / 84,645</td>
+<td>0</td>
+<td>1,024 (933)</td>
+<td>161,734</td>
+<td>2.51</td>
+</tr>
+<tr>
+<td>bilr_addtlthree</td>
+<td>5</td>
+<td>10</td>
+<td>23</td>
+<td>41,096 / 77,707 / 95,773</td>
+<td>0</td>
+<td>814 (704)</td>
+<td>186,672</td>
+<td>2.53</td>
+</tr>
+<tr>
+<td>bilr_addtlthree</td>
+<td>7</td>
+<td>10</td>
+<td>23</td>
+<td>52,352 / 64,560 / 91,243</td>
+<td>0</td>
+<td>693 (582)</td>
+<td>188,048</td>
+<td>2.39</td>
+</tr>
+<tr>
+<td>bilr_addtltwo</td>
+<td>3</td>
+<td>10</td>
+<td>23</td>
+<td>216 / 216 / 432</td>
+<td>0</td>
+<td>917 (808)</td>
+<td>110,391</td>
+<td>3.37</td>
+</tr>
+<tr>
+<td>bilr_addtltwo</td>
+<td>5</td>
+<td>10</td>
+<td>23</td>
+<td>3,375 / 3,375 / 6,750</td>
+<td>0</td>
+<td>731 (607)</td>
+<td>127,643</td>
+<td>3.61</td>
+</tr>
+<tr>
+<td>bilr_addtltwo</td>
+<td>7</td>
+<td>10</td>
+<td>23</td>
+<td>19,923 / 20,684 / 21,426</td>
+<td>0</td>
+<td>663 (540)</td>
+<td>153,308</td>
+<td>3.65</td>
+</tr>
+<tr>
+<td>bilr_lad</td>
+<td>3</td>
+<td>10</td>
+<td>23</td>
+<td>1 / 1 / 2</td>
+<td>10</td>
+<td>1,108 (908)</td>
+<td>190,190</td>
+<td>3.79</td>
+</tr>
+<tr>
+<td>bilr_lad</td>
+<td>5</td>
+<td>10</td>
+<td>23</td>
+<td>1 / 1 / 2</td>
+<td>10</td>
+<td>1,139 (939)</td>
+<td>193,048</td>
+<td>3.50</td>
+</tr>
+<tr>
+<td>bilr_lad</td>
+<td>7</td>
+<td>10</td>
+<td>23</td>
+<td>1 / 1 / 2</td>
+<td>10</td>
+<td>865 (665)</td>
+<td>193,638</td>
+<td>3.07</td>
+</tr>
+<tr>
+<td>bilr_twofix</td>
+<td>3</td>
+<td>10</td>
+<td>23</td>
+<td>30,760 / 84,287 / 108,943</td>
+<td>0</td>
+<td>1,047 (962)</td>
+<td>163,705</td>
+<td>2.32</td>
+</tr>
+<tr>
+<td>bilr_twofix</td>
+<td>5</td>
+<td>10</td>
+<td>23</td>
+<td>65,401 / 76,398 / 97,386</td>
+<td>0</td>
+<td>812 (707)</td>
+<td>179,832</td>
+<td>2.07</td>
+</tr>
+<tr>
+<td>bilr_twofix</td>
+<td>7</td>
+<td>10</td>
+<td>23</td>
+<td>57,544 / 67,353 / 94,074</td>
+<td>0</td>
+<td>710 (598)</td>
+<td>176,956</td>
+<td>1.87</td>
+</tr>
+<tr>
+<td>bilr_zfzt</td>
+<td>3</td>
+<td>10</td>
+<td>23</td>
+<td>11 / 21 / 33</td>
+<td>10</td>
+<td>6,868 (6,775)</td>
+<td>123,432</td>
+<td>1.30</td>
+</tr>
+<tr>
+<td>bilr_zfzt</td>
+<td>5</td>
+<td>10</td>
+<td>23</td>
+<td>3 / 5 / 8</td>
+<td>10</td>
+<td>2,166 (2,011)</td>
+<td>112,398</td>
+<td>0.93</td>
+</tr>
+<tr>
+<td>bilr_zfzt</td>
+<td>7</td>
+<td>10</td>
+<td>23</td>
+<td>1 / 2 / 4</td>
+<td>10</td>
+<td>1,181 (1,006)</td>
+<td>111,457</td>
+<td>0.96</td>
+</tr>
+<tr>
+<td>hks142_C01class</td>
+<td>3</td>
+<td>10</td>
+<td>23</td>
+<td>43,760 / 66,436 / 76,869</td>
+<td>0</td>
+<td>968 (872)</td>
+<td>154,768</td>
+<td>2.25</td>
+</tr>
+<tr>
+<td>hks142_C01class</td>
+<td>5</td>
+<td>10</td>
+<td>23</td>
+<td>58,029 / 75,804 / 106,096</td>
+<td>0</td>
+<td>788 (675)</td>
+<td>190,267</td>
+<td>2.37</td>
+</tr>
+<tr>
+<td>hks142_C01class</td>
+<td>7</td>
+<td>10</td>
+<td>23</td>
+<td>52,870 / 63,124 / 80,711</td>
+<td>0</td>
+<td>656 (541)</td>
+<td>193,342</td>
+<td>2.45</td>
+</tr>
+<tr>
+<td>hks142_nonperfect</td>
+<td>3</td>
+<td>10</td>
+<td>23</td>
+<td>162 / 681 / 90,236</td>
+<td>0</td>
+<td>1,048 (959)</td>
+<td>94,378</td>
+<td>2.32</td>
+</tr>
+<tr>
+<td>hks142_nonperfect</td>
+<td>5</td>
+<td>10</td>
+<td>23</td>
+<td>1,447 / 1,875 / 3,750</td>
+<td>0</td>
+<td>949 (849)</td>
+<td>104,334</td>
+<td>2.42</td>
+</tr>
+<tr>
+<td>hks142_nonperfect</td>
+<td>7</td>
+<td>10</td>
+<td>23</td>
+<td>9,565 / 9,594 / 18,560</td>
+<td>0</td>
+<td>714 (595)</td>
+<td>133,668</td>
+<td>2.55</td>
+</tr>
+<tr>
+<td>hks_c235e_139</td>
+<td>3</td>
+<td>10</td>
+<td>23</td>
+<td>21,135 / 34,746 / 68,669</td>
+<td>0</td>
+<td>1,084 (1,003)</td>
+<td>115,642</td>
+<td>1.87</td>
+</tr>
+<tr>
+<td>hks_c235e_139</td>
+<td>5</td>
+<td>10</td>
+<td>23</td>
+<td>63,103 / 76,387 / 90,157</td>
+<td>0</td>
+<td>796 (685)</td>
+<td>187,036</td>
+<td>2.21</td>
+</tr>
+<tr>
+<td>hks_c235e_139</td>
+<td>7</td>
+<td>10</td>
+<td>23</td>
+<td>48,836 / 63,000 / 73,497</td>
+<td>0</td>
+<td>632 (515)</td>
+<td>190,598</td>
+<td>2.19</td>
+</tr>
+<tr>
+<td>laderman</td>
+<td>3</td>
+<td>10</td>
+<td>23</td>
+<td>1 / 1 / 2</td>
+<td>10</td>
+<td>1,257 (1,057)</td>
+<td>190,108</td>
+<td>3.80</td>
+</tr>
+<tr>
+<td>laderman</td>
+<td>5</td>
+<td>10</td>
+<td>23</td>
+<td>1 / 1 / 1</td>
+<td>10</td>
+<td>1,010 (810)</td>
+<td>193,481</td>
+<td>3.49</td>
+</tr>
+<tr>
+<td>laderman</td>
+<td>7</td>
+<td>10</td>
+<td>23</td>
+<td>1 / 1 / 1</td>
+<td>10</td>
+<td>860 (660)</td>
+<td>193,814</td>
+<td>3.13</td>
+</tr>
+<tr>
+<td>laneA_139</td>
+<td>3</td>
+<td>10</td>
+<td>23</td>
+<td>16,531 / 34,325 / 77,950</td>
+<td>0</td>
+<td>1,004 (912)</td>
+<td>120,926</td>
+<td>2.03</td>
+</tr>
+<tr>
+<td>laneA_139</td>
+<td>5</td>
+<td>10</td>
+<td>23</td>
+<td>61,507 / 83,945 / 103,698</td>
+<td>0</td>
+<td>869 (764)</td>
+<td>186,549</td>
+<td>2.20</td>
+</tr>
+<tr>
+<td>laneA_139</td>
+<td>7</td>
+<td>10</td>
+<td>23</td>
+<td>43,977 / 51,698 / 73,267</td>
+<td>0</td>
+<td>564 (435)</td>
+<td>190,948</td>
+<td>2.28</td>
+</tr>
+<tr>
+<td>ours138</td>
+<td>3</td>
+<td>10</td>
+<td>23</td>
+<td>972 / 1,134 / 1,224</td>
+<td>0</td>
+<td>1,364 (1,317)</td>
+<td>55,847</td>
+<td>1.77</td>
+</tr>
+<tr>
+<td>ours138</td>
+<td>5</td>
+<td>10</td>
+<td>23</td>
+<td>14,747 / 26,538 / 29,592</td>
+<td>0</td>
+<td>928 (833)</td>
+<td>122,476</td>
+<td>2.20</td>
+</tr>
+<tr>
+<td>ours138</td>
+<td>7</td>
+<td>10</td>
+<td>23</td>
+<td>35,189 / 60,410 / 76,184</td>
+<td>0</td>
+<td>779 (668)</td>
+<td>179,426</td>
+<td>2.37</td>
+</tr>
+<tr>
+<td>smirnov139</td>
+<td>3</td>
+<td>10</td>
+<td>23</td>
+<td>19,343 / 36,560 / 99,802</td>
+<td>0</td>
+<td>1,118 (1,037)</td>
+<td>111,105</td>
+<td>1.87</td>
+</tr>
+<tr>
+<td>smirnov139</td>
+<td>5</td>
+<td>10</td>
+<td>23</td>
+<td>61,217 / 84,630 / 92,687</td>
+<td>0</td>
+<td>852 (745)</td>
+<td>185,832</td>
+<td>2.15</td>
+</tr>
+<tr>
+<td>smirnov139</td>
+<td>7</td>
+<td>10</td>
+<td>23</td>
+<td>43,008 / 62,526 / 75,200</td>
+<td>0</td>
+<td>623 (501)</td>
+<td>191,207</td>
+<td>2.26</td>
+</tr>
+</tbody>
+</table>
+<h2 id="8-hks-classes">8. HKS classes</h2>
+<p>The 17,376 schemes fall into 303 HKS classes (name prefix). Per-class table: <code>trackB_hks_class_table.csv</code>; per-start records: <code>trackB_hks_per_start.csv</code>. Classes with the smallest median component counts (likely tiny rank-23 flip components mod 3):</p>
+<table>
+<thead>
+<tr>
+<th>class</th>
+<th>schemes</th>
+<th>min rank</th>
+<th>distinct rank-23 states median (min–max)</th>
+<th>isolated-vertex walks</th>
+<th>excursion return fraction</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>11a2b2dj3k3nw</td>
+<td>1</td>
+<td>23</td>
+<td>36 (36–36)</td>
+<td>0</td>
+<td>0.92</td>
+</tr>
+<tr>
+<td>12a2b2d3k3nw</td>
+<td>1</td>
+<td>23</td>
+<td>36 (36–36)</td>
+<td>0</td>
+<td>0.96</td>
+</tr>
+<tr>
+<td>14a2bd2m4n</td>
+<td>3</td>
+<td>23</td>
+<td>72 (36–384)</td>
+<td>0</td>
+<td>0.88</td>
+</tr>
+<tr>
+<td>8a4b4d4k3n</td>
+<td>3</td>
+<td>23</td>
+<td>72 (63–13,677)</td>
+<td>0</td>
+<td>0.91</td>
+</tr>
+<tr>
+<td>9a4b3d4m3n</td>
+<td>3</td>
+<td>23</td>
+<td>144 (72–88,942)</td>
+<td>0</td>
+<td>0.92</td>
+</tr>
+<tr>
+<td>11a2b2dej3k3n</td>
+<td>3</td>
+<td>23</td>
+<td>162 (162–486)</td>
+<td>0</td>
+<td>0.90</td>
+</tr>
+<tr>
+<td>13a3bdjm4n</td>
+<td>17</td>
+<td>23</td>
+<td>216 (216–70,493)</td>
+<td>0</td>
+<td>0.91</td>
+</tr>
+<tr>
+<td>14a2bdjm4n</td>
+<td>5</td>
+<td>23</td>
+<td>252 (216–23,177)</td>
+<td>0</td>
+<td>0.91</td>
+</tr>
+<tr>
+<td>11a3bdhj2m3np</td>
+<td>2</td>
+<td>23</td>
+<td>297 (234–360)</td>
+<td>0</td>
+<td>0.94</td>
+</tr>
+<tr>
+<td>10a2bc2dej3k3n</td>
+<td>3</td>
+<td>23</td>
+<td>486 (162–1,620)</td>
+<td>0</td>
+<td>0.88</td>
+</tr>
+<tr>
+<td>9a3bcd2ejm4ns</td>
+<td>1</td>
+<td>23</td>
+<td>729 (729–729)</td>
+<td>0</td>
+<td>0.91</td>
+</tr>
+<tr>
+<td>10a2bc2dj2k4ns</td>
+<td>1</td>
+<td>23</td>
+<td>768 (768–768)</td>
+<td>0</td>
+<td>0.87</td>
+</tr>
+</tbody>
+</table>
+<p>Classes with the largest median counts:</p>
+<table>
+<thead>
+<tr>
+<th>class</th>
+<th>schemes</th>
+<th>min rank</th>
+<th>distinct rank-23 states median (min–max)</th>
+<th>isolated-vertex walks</th>
+<th>excursion return fraction</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>10a2bcdegjk4ns</td>
+<td>1</td>
+<td>23</td>
+<td>104,388 (104,388–104,388)</td>
+<td>0</td>
+<td>0.96</td>
+</tr>
+<tr>
+<td>10a2bcdegm4n2s</td>
+<td>1</td>
+<td>23</td>
+<td>101,332 (101,332–101,332)</td>
+<td>0</td>
+<td>0.95</td>
+</tr>
+<tr>
+<td>10a2bc2degj4ns</td>
+<td>9</td>
+<td>23</td>
+<td>99,313 (79,226–125,081)</td>
+<td>0</td>
+<td>0.94</td>
+</tr>
+<tr>
+<td>8a2b2c2dgjkm4ns</td>
+<td>2</td>
+<td>23</td>
+<td>98,131 (93,879–102,383)</td>
+<td>0</td>
+<td>0.94</td>
+</tr>
+<tr>
+<td>8a3bc2degj4n2s</td>
+<td>3</td>
+<td>23</td>
+<td>98,051 (79,315–105,755)</td>
+<td>0</td>
+<td>0.93</td>
+</tr>
+<tr>
+<td>9a2bc2degj4n2s</td>
+<td>2</td>
+<td>23</td>
+<td>98,016 (96,865–99,166)</td>
+<td>0</td>
+<td>0.93</td>
+</tr>
+<tr>
+<td>13abcdeg4ns</td>
+<td>16</td>
+<td>23</td>
+<td>97,794 (54,843–117,141)</td>
+<td>0</td>
+<td>0.93</td>
+</tr>
+<tr>
+<td>8a3bc2dg2jm4ns</td>
+<td>34</td>
+<td>23</td>
+<td>96,289 (17,686–123,962)</td>
+<td>0</td>
+<td>0.93</td>
+</tr>
+</tbody>
+</table>
+<h2 id="9-near-reductions">9. Near-reductions</h2>
+<p>Definition used: a pair of products (i, j) with one slot proportional (so a flip exists) and another slot at Hamming distance exactly 1 after the best rescaling — one coordinate change away from a reduction. Per state (HKS, p = 3) the mean number of such pairs is 2.42 (quantiles 5/50/95 % of per-walk means 2, 2, 3); distinct states with ≥ 1 near pair per walk: quantiles 0/25/50/75/100 % = 46,492, 137,647, 161,742, 177,621, 189,203; maximum number of near pairs in one state: 12. Near pairs are therefore ubiquitous at rank 23 (≈ 2–3 per state) and far from rare events; a reduction requires the <em>third</em> slot to become exactly proportional as well; the 8,415,987,445 near-pair observations (states at rank 23 and 24, counted with multiplicity) produced 1,585,117 reductions, every one of them a 24→23 return and none a 23→22 step. The statistic is not a useful predictor of reducibility; it is recorded because it was pre-registered.</p>
+<h2 id="10a-declared-launch2-same-code-and-move-policy-config-in-runslaunch2configjson-declared-before-it-ran">10a. Declared launch2 (same code and move policy; config in <a class="path" href="https://github.com/sarang-kernel/mm3x3-sparse-schemes/blob/678567e161aca89afc6cfd34ccd9b21a44031e35/campaign/phase4/trackB/runs/launch2/config.json"><code>runs/launch2/config.json</code></a>, declared before it ran)</h2>
+<p>Launch 2 (declared 22:40, before the HKS pass finished, to run only after it): depth complement to the breadth-first main run — same walker, same move policy, S = 4,000,000 moves per walk (20x the main-run S, matching the 27-&gt;23 descent lengths seen in gate (a)), p = 3, 10 seeds per start. Runs on the same 3 workers once the HKS queue is empty; stops at the wall deadline (unfinished walks are not counted). Result: 140 walks from 14 starts, S = 4,000,000, p = 3; 560,000,000 moves, 2.41 CPU-h; <strong>min-rank histogram {23: 140}</strong>; 140 end states independently verified, 0 failures; distinct rank-23 states per walk quantiles 0/25/50/75/100 % = 2, 1,512, 358,908, 804,979, 1,668,299.</p>
+<table>
+<thead>
+<tr>
+<th>start</th>
+<th>walks</th>
+<th>min rank</th>
+<th>distinct rank-23 states median</th>
+<th>max</th>
+<th>excursions (returned)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>C01_144</td>
+<td>10</td>
+<td>23</td>
+<td>1,060,716</td>
+<td>1,362,145</td>
+<td>20,509 (18,749)</td>
+</tr>
+<tr>
+<td>bilr_addtlone</td>
+<td>10</td>
+<td>23</td>
+<td>1,728</td>
+<td>2,376</td>
+<td>18,031 (15,889)</td>
+</tr>
+<tr>
+<td>bilr_addtlthree</td>
+<td>10</td>
+<td>23</td>
+<td>527,208</td>
+<td>1,078,618</td>
+<td>20,533 (18,782)</td>
+</tr>
+<tr>
+<td>bilr_addtltwo</td>
+<td>10</td>
+<td>23</td>
+<td>1,512</td>
+<td>2,160</td>
+<td>18,116 (15,984)</td>
+</tr>
+<tr>
+<td>bilr_lad</td>
+<td>10</td>
+<td>23</td>
+<td>6</td>
+<td>12</td>
+<td>23,886 (19,896)</td>
+</tr>
+<tr>
+<td>bilr_twofix</td>
+<td>10</td>
+<td>23</td>
+<td>897,696</td>
+<td>1,668,299</td>
+<td>20,362 (18,575)</td>
+</tr>
+<tr>
+<td>bilr_zfzt</td>
+<td>10</td>
+<td>23</td>
+<td>254</td>
+<td>148,760</td>
+<td>112,880 (111,282)</td>
+</tr>
+<tr>
+<td>hks142_C01class</td>
+<td>10</td>
+<td>23</td>
+<td>492,726</td>
+<td>804,779</td>
+<td>20,300 (18,532)</td>
+</tr>
+<tr>
+<td>hks142_nonperfect</td>
+<td>10</td>
+<td>23</td>
+<td>687,291</td>
+<td>1,523,736</td>
+<td>21,219 (19,564)</td>
+</tr>
+<tr>
+<td>hks_c235e_139</td>
+<td>10</td>
+<td>23</td>
+<td>792,844</td>
+<td>1,633,255</td>
+<td>20,566 (18,835)</td>
+</tr>
+<tr>
+<td>laderman</td>
+<td>10</td>
+<td>23</td>
+<td>5</td>
+<td>7</td>
+<td>24,010 (20,020)</td>
+</tr>
+<tr>
+<td>laneA_139</td>
+<td>10</td>
+<td>23</td>
+<td>820,532</td>
+<td>1,172,805</td>
+<td>20,616 (18,891)</td>
+</tr>
+<tr>
+<td>ours138</td>
+<td>10</td>
+<td>23</td>
+<td>5,198</td>
+<td>362,239</td>
+<td>25,463 (24,137)</td>
+</tr>
+<tr>
+<td>smirnov139</td>
+<td>10</td>
+<td>23</td>
+<td>824,610</td>
+<td>1,575,093</td>
+<td>20,388 (18,641)</td>
+</tr>
+</tbody>
+</table>
+<h2 id="10b-declared-launch3-same-code-and-move-policy-config-in-runslaunch3configjson-declared-before-it-ran">10b. Declared launch3 (same code and move policy; config in <a class="path" href="https://github.com/sarang-kernel/mm3x3-sparse-schemes/blob/678567e161aca89afc6cfd34ccd9b21a44031e35/campaign/phase4/trackB/runs/launch3/config.json"><code>runs/launch3/config.json</code></a>, declared before it ran)</h2>
+<p>Launch 3 (declared before running, after launch 2 finished): depth complement across all HKS classes - S = 4,000,000 moves, p = 3, one seed per class representative; walks not finished by the wall deadline (STOP file) are not counted. Result: 303 walks from 303 starts, S = 4,000,000, p = 3; 1,212,000,000 moves, 4.58 CPU-h; <strong>min-rank histogram {23: 303}</strong>; 303 end states independently verified, 0 failures; distinct rank-23 states per walk quantiles 0/25/50/75/100 % = 42, 485,241, 767,278, 1,070,374, 1,734,582.</p>
+<p>Classes covered: 303 of 303 (per-walk table <code>trackB_launch3_per_walk.csv</code>); classes with the fewest distinct rank-23 states at 4 M moves: 11a2b2dj3k3nw (42); 12a3bdejk4n (25,552); 12a4bdgj4n (58,292); 10a2b2d2ef2jk3n (59,372); 13a2bcdm4ns (65,799); 11a3bc2d2j4n (80,140); 10a3b3d3j4n (103,426); 12a3bdh3m3n (111,578).</p>
+<h2 id="11-literature-context-context-only-none-of-it-re-run-here">11. Literature context (context only; none of it re-run here)</h2>
+<ul>
+<li>Kauers &amp; Moosbauer (ISSAC 2023) introduced flip graphs and found their new schemes mostly over F_2, with reductions as the rank-lowering event and plus transitions (Arai, Ichikawa &amp; Hukushima, ISSAC 2024, &quot;adaptive flip graph&quot;) to escape plateaus; Moosbauer &amp; Poole (ISSAC 2025) added symmetry. For 3×3 these searches rediscover rank 23 and never produced 22; after Tomar (arXiv 2610.11823, Oct 2026) R_{F_2}(⟨3,3,3⟩) = 23 is a theorem, so mod-2 flip graphs cannot contain a rank-22 vertex at all, and R_Z = 23 follows.</li>
+<li>Perminov's open-source framework (arXiv 2603.02398, Mar 2026; follow-up arXiv 2606.02480) runs flip graphs over Z_2, Z_3 and the integer ternary set Z_T with meta-dimensional operators, improving 79 formats, none of them 3×3×3 (where the best remains 23). Its Z_3 runs are the published analogue of this track's primary modulus; our walk differs in that it starts from every published rank-23 scheme rather than from the standard algorithm and in bounding excursions to rank 24.</li>
+<li>Consequence used in the pre-registration: a rank-22 scheme over Q must have an even denominator, so it can only be seen mod odd primes; a rank-22 F_3 scheme would be a Hensel-lift candidate to Z[1/2]. None was found.</li>
+</ul>
+<h2 id="12-honest-reading-and-caveats">12. Honest reading and caveats</h2>
+<ol>
+<li><strong>Negative, calibrated, not exhaustive.</strong> 17,376 + 420 walks × 200,000 moves, reductions attempted at every move, never left rank 23 at p = 3, 5, 7. This covers the flip components (mod p) reachable from the published schemes within S moves and with rank-24 excursions of ≤ 10,000 moves. It is not a proof: rank-22 schemes, if any exist over F_3, may lie in flip components not containing any published scheme, or farther than S moves away.</li>
+<li><strong>Budget vs. descent length.</strong> Gate (a) shows a 27→23 descent needs 0.4–3.2 M moves; S = 200,000 is 2–16× smaller, chosen so that every HKS start could be covered. A 23→22 reduction, if reachable by flips at all, may need comparable path lengths; the breadth-first design (every start, short walks) trades depth for coverage.</li>
+<li><strong>Component trapping.</strong> Many starts (Laderman and other classes with tiny <code>distinct_home</code>) live in very small rank-23 flip components mod 3, and the plus/reduce excursion mechanism as implemented returns to the same component almost always (section 6, gate b′). For such starts the walk effectively tests only that component. A stronger escape mechanism (deeper excursions, random restarts from basis-changed copies, or Perminov-style meta operators) would be needed to extend reach.</li>
+<li><strong>Mod 5 and mod 7</strong> are secondary (non-HKS starts only); reductions require exact proportionality, which is rarer over larger fields, and the per-walk reduction counts fall accordingly (section 4).</li>
+<li><strong>No ternary / ±1 restriction</strong> was imposed (pointless for rank 22 after Tomar); coefficients range over all of F_p.</li>
+<li>Shared machine: the other two tracks kept all 8 cores busy, so wall times per walk were ≈ 25 % above the calibration; this affected only the schedule, not S.</li>
+</ol>
+<h2 id="13-deviations-from-the-pre-registration--task-text">13. Deviations from the pre-registration / task text</h2>
+<ul>
+<li>The non-HKS start set has 14 schemes (the task's enumeration: 138, Smirnov, Laderman, Lane A 139, HKS c235e, both 142s, C01 144, six BILR) rather than the pre-registration's '10 non-HKS starts'.</li>
+<li>Gate (b′) (plus-then-scramble recovery) is an extra control, not pre-registered; it is reported for context and does not change the gate verdicts.</li>
+<li>The first launch (21:00) was stopped after 4 minutes because two workers claimed the same job; the partial logs were discarded and the run relaunched at 2026-10-19 21:04:36 with exclusive-lock claiming. No records from the first launch are counted.</li>
+<li>The near-reduction statistic was implemented as 'one slot proportional and another slot at Hamming distance 1 after rescaling' (the task text's 'u, v or w differ in ≤ 1 coordinate' is ambiguous about the scaling and about which slots); the exact definition is in the source.</li>
+</ul>
+<h2 id="14-files">14. Files</h2>
+<ul>
+<li><a class="path" href="https://github.com/sarang-kernel/mm3x3-sparse-schemes/blob/678567e161aca89afc6cfd34ccd9b21a44031e35/campaign/phase4/trackB/code/flipgfp2.c"><code>code/flipgfp2.c</code></a> — walker (this document's section 2); <a class="path" href="https://github.com/sarang-kernel/mm3x3-sparse-schemes/blob/678567e161aca89afc6cfd34ccd9b21a44031e35/campaign/phase4/trackB/code/bworker.py"><code>code/bworker.py</code></a> — queue worker; <a class="path" href="https://github.com/sarang-kernel/mm3x3-sparse-schemes/blob/678567e161aca89afc6cfd34ccd9b21a44031e35/campaign/phase4/trackB/code/tbcommon.py"><code>code/tbcommon.py</code></a> — independent verifier (<code>brent_residual</code> from elementary matrices, <code>brent_fast</code>, random-matrix check), HKS parser; <a class="path" href="https://github.com/sarang-kernel/mm3x3-sparse-schemes/blob/678567e161aca89afc6cfd34ccd9b21a44031e35/campaign/phase4/trackB/code/analyze.py"><code>code/analyze.py</code></a>, <code>code/make_result.py</code> — this report.</li>
+<li><a class="path" href="LAUNCHES.md.html"><code>LAUNCHES.md</code></a> (all three launches); <code>runs/launch2/</code>, <code>runs/launch3/</code> (config, logs); <a class="path" href="https://github.com/sarang-kernel/mm3x3-sparse-schemes/blob/678567e161aca89afc6cfd34ccd9b21a44031e35/campaign/phase4/trackB/runs/main/config.json"><code>runs/main/config.json</code></a>, <code>LAUNCH.json</code>, <code>logs/*.jsonl</code> (one record per walk incl. end state), <code>done/*.json</code>; <code>runs/gates/</code> — gate logs and <a class="path" href="https://github.com/sarang-kernel/mm3x3-sparse-schemes/blob/678567e161aca89afc6cfd34ccd9b21a44031e35/campaign/phase4/trackB/runs/gates/gate_c_verification.json"><code>gate_c_verification.json</code></a>; <code>runs/starts/</code> — start lists (HKS parsed to the hill convention).</li>
+<li>Tables: <code>trackB_nonhks_table.csv</code>, <code>trackB_hks_class_table.csv</code>, <code>trackB_hks_per_start.csv</code>, <code>trackB_nonhks_per_walk.csv</code>; figures <code>fig_trackB_distributions.png</code>, <code>fig_trackB_excursions.png</code>.</li>
+</ul>
+</article>
+</main>
+</div>
+<footer class="foot">
+<div class="foot-inner">
+<p>Built from commit <a href="https://github.com/sarang-kernel/mm3x3-sparse-schemes/tree/678567e161aca89afc6cfd34ccd9b21a44031e35"><code>678567e161ac</code></a> of <a href="https://github.com/sarang-kernel/mm3x3-sparse-schemes">sarang-kernel/mm3x3-sparse-schemes</a>, committed 16 December 2026, 04:39 UTC. Code is under the MIT licence; data, text and records are under CC BY 4.0. <a href="../../../../../cite.html">How to cite</a>.</p>
+</div>
+</footer>
+</body>
+</html>

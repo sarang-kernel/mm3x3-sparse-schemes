@@ -1,0 +1,337 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Review record of Phase 15 (council: reviewers A, B and C) | Sparse rank-23 schemes</title>
+<meta name="description" content="Record of a computational search for sparse rank-23 schemes for 3x3 matrix multiplication: results, certificates, data and failures.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&family=Schibsted+Grotesk:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="../../assets/site.css">
+<script defer src="../../assets/site.js"></script>
+</head>
+<body data-root="../../">
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+<div class="top-inner">
+<a class="brand" href="../../index.html">Sparse rank-23 schemes<span class="brand-sub"> for 3×3 matrix multiplication</span></a>
+<nav class="nav" aria-label="Site"><a href="../../index.html">Overview</a><a href="../../results.html">Results</a><a href="../../paper.html">Paper</a><a href="../../report/index.html">Report</a><a href="../../phases.html">Phases</a><a href="../../schemes.html">Schemes</a><a href="../../ledger.html">Ledger</a><a href="../../docs/index.html" aria-current="page">Documents</a><a href="../../files/index.html">Files</a><a href="../../figures.html">Figures</a><a href="../../references.html">References</a><a href="../../downloads.html">Downloads</a><a href="../../search.html">Search</a></nav>
+</div>
+</header>
+<div class="frame no-side">
+
+<main id="main" class="main">
+<p class="crumbs"><a href="../index.html">Documents</a> / <a href="../../files/process/index.html">process</a> / REVIEW_phase15.md</p><p class="meta">8.7 KB. <a href="https://github.com/sarang-kernel/mm3x3-sparse-schemes/blob/678567e161aca89afc6cfd34ccd9b21a44031e35/process/REVIEW_phase15.md">View on GitHub</a>, <a href="https://raw.githubusercontent.com/sarang-kernel/mm3x3-sparse-schemes/678567e161aca89afc6cfd34ccd9b21a44031e35/process/REVIEW_phase15.md">raw Markdown</a>.</p><article class="doc"><h1 id="review-record-of-phase-15-council-reviewers-a-b-and-c">Review record of Phase 15 (council: reviewers A, B and C)</h1>
+<p>Material under review: campaign/phase15_lib/PREREG_phase15.md, p15_driver.sh and summarize15.py, with the pinned Phase
+14 and frozen Phase 13 instrument files for reference. Scores out of 10; blocker = the intended case is wrong; should = a
+real bug or gap readers or callers will hit within the intent; nit = the rest.</p>
+<h2 id="round-1-22-november-2026">Round 1 (22 November 2026)</h2>
+<p>All three reviews were static: the reviewers' sandboxes could not start a shell, and their structured reports could not
+be filed, so each sent its findings in prose; nothing was executed and the context bundle was not opened.</p>
+<table>
+<thead>
+<tr>
+<th>reviewer</th>
+<th>verdict</th>
+<th>score</th>
+<th>blockers</th>
+<th>should</th>
+<th>nits</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A</td>
+<td>CHANGES</td>
+<td>7</td>
+<td>0</td>
+<td>4</td>
+<td>8</td>
+</tr>
+<tr>
+<td>B</td>
+<td>CHANGES</td>
+<td>6</td>
+<td>0</td>
+<td>5</td>
+<td>7</td>
+</tr>
+<tr>
+<td>C</td>
+<td>CHANGES</td>
+<td>7</td>
+<td>0</td>
+<td>3</td>
+<td>4</td>
+</tr>
+</tbody>
+</table>
+<table>
+<thead>
+<tr>
+<th>topic</th>
+<th>findings</th>
+<th>disposition</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>a SOLVED row whose enumeration stopped at a cap counted 'R only'</td>
+<td>A S1, B F1, C F1</td>
+<td>fixed: 'R only' needs cap_reason None and no contradiction in the row; capped rows counted and open; Section 5 and docstring</td>
+</tr>
+<tr>
+<td>worker bound at the hand-over to Phase 14; detection of Phase 14's driver untested; restarts by hand</td>
+<td>A S2, A S3, B F2, B F3, C F2</td>
+<td>fixed: watcher every 5 s, writes a yield STOP only if none exists, also when more than 96 shard processes run; Phase 14's driver detected by any command line with p14_driver.sh, observed at 06:58:16Z (<code>bash p14_driver.sh</code>, pid 381188); start-up log line; remaining window stated; trap on EXIT, TERM, INT, HUP</td>
+</tr>
+<tr>
+<td>a support-137 scheme in B had no alert or verification rule; alert latency</td>
+<td>A S4, C F4, B N3</td>
+<td>fixed: per-pattern <code>summarize15.py check</code> halts with ALERT_B_&lt;stamp&gt;; L5 HIT files found by the watcher within a minute, ALERT_L5_&lt;stamp&gt; written once; 'cannot appear' reworded</td>
+</tr>
+<tr>
+<td>B4 without a pilot, L5 estimate not a lower bound, sum caps tight</td>
+<td>B F4, C F3, A N4</td>
+<td>fixed: bases stated (L4 413.5 CPU-h; B3 pilot 0.92 s per set against L3's 1.03 s; SOLVED sets 3.5 s, UNSAT 0.92 s in the pilot); L5 called a lower bound; caps raised to 3,000 (L5) and 900 (B4) CPU-h</td>
+</tr>
+<tr>
+<td>second-solver coverage of sets closed without cores</td>
+<td>B F5, A N3</td>
+<td>fixed (text)</td>
+</tr>
+<tr>
+<td>start-up guards, symlinked trees, gate wording</td>
+<td>C F6, B N1, B N7, A N7</td>
+<td>fixed: halts on a missing or stale controls.json, a running controls process, a library other than 142/27, the Phase 13 or 14 tree (readlink -f both sides, pwd -P); controls rerun in the tree, all_ok</td>
+</tr>
+<tr>
+<td>incomplete halt list; what follows a contradiction</td>
+<td>A N6, B N2</td>
+<td>fixed (text and driver header)</td>
+</tr>
+<tr>
+<td>statement text, header parameters, budget of a row, products_nonzero</td>
+<td>A N5, C F7</td>
+<td>fixed in summarize15.py</td>
+</tr>
+<tr>
+<td>result-bearing branches without a control</td>
+<td>B N4</td>
+<td>fixed: t15_synth.py, SYNTH_OK (results/dev/hits_t15_synth.json)</td>
+</tr>
+<tr>
+<td>pilot folder names; 'R's pattern' wording; citation of close_set_c</td>
+<td>A N8, B N5, A N2, B N6</td>
+<td>fixed (text)</td>
+</tr>
+<tr>
+<td>STOP overwrite races; CPU of interrupted sets</td>
+<td>A N1, C F5</td>
+<td>fixed: yield STOP only if no STOP exists; trap; Section 4 states the CPU accounting</td>
+</tr>
+<tr>
+<td>re-solve every SOLVED row with the second solver; rehearse a yield on the node</td>
+<td>B F5 (option), C F2 (option)</td>
+<td>re-solve not done (follow-up); the rehearsal was done before round 3 (see round 2)</td>
+</tr>
+</tbody>
+</table>
+<h2 id="round-2-22-november-2026-static-review-of-the-round-1-fixes-replies-in-prose">Round 2 (22 November 2026, static review of the round-1 fixes; replies in prose)</h2>
+<table>
+<thead>
+<tr>
+<th>reviewer</th>
+<th>verdict</th>
+<th>score</th>
+<th>blockers</th>
+<th>should</th>
+<th>nits</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A</td>
+<td>CHANGES</td>
+<td>8</td>
+<td>0</td>
+<td>1</td>
+<td>3</td>
+</tr>
+<tr>
+<td>B</td>
+<td>CHANGES</td>
+<td>8</td>
+<td>0</td>
+<td>1</td>
+<td>5</td>
+</tr>
+<tr>
+<td>C</td>
+<td>APPROVE</td>
+<td>9</td>
+<td>0</td>
+<td>0</td>
+<td>5</td>
+</tr>
+</tbody>
+</table>
+<table>
+<thead>
+<tr>
+<th>topic</th>
+<th>findings</th>
+<th>disposition</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>the bound watchdog's threshold equals the normal load (32 + 64); command-line counting may include a child a shard has just forked, so a yield that is not needed could be written</td>
+<td>A R2-S1, B R2-F1</td>
+<td>fixed: workers() counts shard processes whose parent is not itself a shard (ps pid, ppid and args, awk); the watchdog needs the excess at three checks in a row (15 s); measured: 90 samples with Phase 13 alone, all 32; 100 samples at 0.2 s during a W = 8 pass gave 40 with the filter and with a plain pgrep alike</td>
+</tr>
+<tr>
+<td>detection of Phase 14's driver matches any command line holding p14_driver.sh</td>
+<td>A R2-N3, B R2-N3, C G1</td>
+<td>fixed: a bash process whose command line is 'bash' followed by a path ending in p14_driver.sh (anchored regex); observed after the change: p14_seen=yes</td>
+</tr>
+<tr>
+<td>rename-and-resume after a yield not rehearsed</td>
+<td>C G4, B R2-N4</td>
+<td>done: rehearse15.sh on pattern L141 at budget 138, W = 8 (07:28:19 to 07:31:52Z): yield STOP by hand after 41 s, shards ended 10 s later with 352 sets done; after renaming STOP the second pass completed the question: 1,771 UNSAT, summarize13 complete, no missing set, no conflicting duplicate, 0.427 CPU-h (results/dev/rehearse15.out, rehearse15_counts.txt)</td>
+</tr>
+<tr>
+<td>no control with a genuine off-R support-138 scheme</td>
+<td>A R2-N2, C G3</td>
+<td>fixed: t15_synth.py part 2 runs on an unchanged pilot copy with a dummy key in place of R's: 21 new hits, no contradiction, not B-complete, per-pattern check exit 4 (SYNTH_OK; results/dev/t15_synth_run2.out)</td>
+</tr>
+<tr>
+<td>a new support-138 hit in B raised no alert</td>
+<td>C G5</td>
+<td>fixed: <code>summarize15.py check</code> exits 4 for a valid support-138 HIT off R's pattern; the driver writes results/ALERT_B_NEW_&lt;stamp&gt; and continues</td>
+</tr>
+<tr>
+<td>support &lt;= 137 in B had no verification rule of its own</td>
+<td>A R2-N1</td>
+<td>fixed: B takes L5's verify-and-report rule (Section 5)</td>
+</tr>
+<tr>
+<td>ALERT_L5 written once in all</td>
+<td>B R2-N1</td>
+<td>fixed: a new stamped file each time the list of HIT files grows</td>
+</tr>
+<tr>
+<td>traps during a pass; clean stop</td>
+<td>B R2-N2, C G2</td>
+<td>fixed (text): the clean stop is a STOP file in the running question; driver header and Section 4</td>
+</tr>
+<tr>
+<td>pilot set counts and statement wording</td>
+<td>B R2-N5</td>
+<td>fixed: the 22 and 3,520 sets are named as those of the L000 and L003 pilot folders; the generated statement reads 'over every field' or '(field class: ...)'</td>
+</tr>
+</tbody>
+</table>
+<h2 id="round-3-22-november-2026-static-review-of-the-round-2-fixes-replies-in-prose">Round 3 (22 November 2026, static review of the round-2 fixes; replies in prose)</h2>
+<table>
+<thead>
+<tr>
+<th>reviewer</th>
+<th>verdict</th>
+<th>score</th>
+<th>blockers</th>
+<th>should</th>
+<th>nits</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A</td>
+<td>APPROVE</td>
+<td>9</td>
+<td>0</td>
+<td>0</td>
+<td>3</td>
+</tr>
+<tr>
+<td>B</td>
+<td>APPROVE</td>
+<td>9</td>
+<td>0</td>
+<td>0</td>
+<td>3</td>
+</tr>
+<tr>
+<td>C</td>
+<td>APPROVE</td>
+<td>9</td>
+<td>0</td>
+<td>0</td>
+<td>5</td>
+</tr>
+</tbody>
+</table>
+<p>Round-2 ids: A and B mark all resolved; C marks G1, G2 and G5 resolved and G3 and G4 mostly resolved (see H1 and H2).
+The nits were fixed before the pin; none asked for another round.</p>
+<table>
+<thead>
+<tr>
+<th>topic</th>
+<th>findings</th>
+<th>disposition</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>shard count reads <code>ps</code> command lines, which a COLUMNS value could cut short</td>
+<td>A R3-N1, C H4</td>
+<td>fixed: <code>ps -ww</code>; the driver's start line logs the count</td>
+</tr>
+<tr>
+<td>driver header comment stale on Phase 14 detection, the watchdog rule and ALERT_B_NEW; rehearse15.sh header gave 20 s for the STOP</td>
+<td>A R3-N2, B R3-N1, C H5, B R3-N2</td>
+<td>fixed: header of p15_driver.sh rewritten to match Section 4; rehearse15.sh header corrected after the run, commands unchanged (as-run SHA-256 d55dde3e7b5246707ff8681a91a5e461cdb16335751a166fdbfc21336c557240)</td>
+</tr>
+<tr>
+<td>rehearsal figures loosely stated in Section 1 (100 samples; time of the shards' end)</td>
+<td>B R3-N2</td>
+<td>fixed from rehearse15_counts.txt and the run log: of 100 samples, 3 (before the shards started) gave 32 and 97 gave 40; the shards ended 1 s after the STOP and run_q14.sh 10 s after it</td>
+</tr>
+<tr>
+<td>pin list missing evidence files</td>
+<td>B R3-N3</td>
+<td>fixed: rehearse15.sh and its outputs, t15_synth_run2.out, t15_yield.sh and its output, t15_branches.out added</td>
+</tr>
+<tr>
+<td>rehearsal and driver may use different interpreters</td>
+<td>A R3-N3</td>
+<td>checked: with env.sh sourced, <code>python</code> is /ephemeral/sarang/envs/qc/bin/python, whose real path /usr/bin/python3.12 is the one recorded in controls.json; run_q14.sh refuses to start otherwise (the rehearsal and pilot run logs show this interpreter)</td>
+</tr>
+<tr>
+<td>the driver's own yield code unrun (the rehearsal did STOP, rename and second pass by hand)</td>
+<td>C H2</td>
+<td>done: t15_yield.sh runs the driver's functions q, watch_yield, wait_slots and alert_l5 (text taken unchanged from p15_driver.sh, SHA-256 41a717db...) with stubs for the detectors, the instrument and the summary; 12 checks over six scenarios passed (yield, rename and second pass; short excess without STOP and lasting excess with STOP after three checks; CPU-cap STOP; STOP of another kind, exit 5; one resume pass; ALERT_L5 only on growth), YIELD_OK (results/dev/t15_yield.out)</td>
+</tr>
+<tr>
+<td>B statement branches and check exit 0 not run with the final files; 'library scheme' is a 0/1 pattern file</td>
+<td>C H1</td>
+<td>done: <code>summarize15.py hits</code> on the complete planning folders gave the 'R only' statement (pilot15_B3_L000, L003) and the 'no scheme' statement (L030, L100, rehearse15_B3_L141), over every field; <code>check</code> exit 0 on pilot15_B3_L000 and rehearse15_B3_L141 (results/dev/t15_branches.out); wording fixed</td>
+</tr>
+<tr>
+<td>overlap window called 'a few seconds'</td>
+<td>C H3</td>
+<td>fixed: up to 5 s until the watcher sees the yield (15 s on the watchdog path) plus the time for each shard to reach its next check (1 s in the rehearsal; L5 sets take 6 to 9 s on average)</td>
+</tr>
+</tbody>
+</table>
+</article>
+</main>
+</div>
+<footer class="foot">
+<div class="foot-inner">
+<p>Built from commit <a href="https://github.com/sarang-kernel/mm3x3-sparse-schemes/tree/678567e161aca89afc6cfd34ccd9b21a44031e35"><code>678567e161ac</code></a> of <a href="https://github.com/sarang-kernel/mm3x3-sparse-schemes">sarang-kernel/mm3x3-sparse-schemes</a>, committed 16 December 2026, 04:39 UTC. Code is under the MIT licence; data, text and records are under CC BY 4.0. <a href="../../cite.html">How to cite</a>.</p>
+</div>
+</footer>
+</body>
+</html>

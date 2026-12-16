@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RESULT (phase 3, track T): a lower bound on the support of any rank-23 scheme | Sparse rank-23 schemes</title>
+<meta name="description" content="Record of a computational search for sparse rank-23 schemes for 3x3 matrix multiplication: results, certificates, data and failures.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&family=Schibsted+Grotesk:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="../../assets/site.css">
+<script defer src="../../assets/site.js"></script>
+</head>
+<body data-root="../../">
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+<div class="top-inner">
+<a class="brand" href="../../index.html">Sparse rank-23 schemes<span class="brand-sub"> for 3×3 matrix multiplication</span></a>
+<nav class="nav" aria-label="Site"><a href="../../index.html">Overview</a><a href="../../results.html">Results</a><a href="../../paper.html">Paper</a><a href="../../report/index.html">Report</a><a href="../../phases.html">Phases</a><a href="../../schemes.html">Schemes</a><a href="../../ledger.html">Ledger</a><a href="../../docs/index.html" aria-current="page">Documents</a><a href="../../files/index.html">Files</a><a href="../../figures.html">Figures</a><a href="../../references.html">References</a><a href="../../downloads.html">Downloads</a><a href="../../search.html">Search</a></nav>
+</div>
+</header>
+<div class="frame no-side">
+
+<main id="main" class="main">
+<p class="crumbs"><a href="../index.html">Documents</a> / <a href="../../files/artifacts/index.html">artifacts</a> / RESULT_phase3_trackT.md</p><p class="meta">3.7 KB. <a href="https://github.com/sarang-kernel/mm3x3-sparse-schemes/blob/678567e161aca89afc6cfd34ccd9b21a44031e35/artifacts/RESULT_phase3_trackT.md">View on GitHub</a>, <a href="https://raw.githubusercontent.com/sarang-kernel/mm3x3-sparse-schemes/678567e161aca89afc6cfd34ccd9b21a44031e35/artifacts/RESULT_phase3_trackT.md">raw Markdown</a>.</p><article class="doc"><h1 id="result-phase-3-track-t-a-lower-bound-on-the-support-of-any-rank-23-scheme">RESULT (phase 3, track T): a lower bound on the support of any rank-23 scheme</h1>
+<p>Analytic; checks in the session kernel (0 violations of the structural step in all known schemes).  Companion to the computational lower bounds of track G.</p>
+<h2 id="setting">Setting</h2>
+<p>A scheme is Σ_{r=1}^{23} u_r ⊗ v_r ⊗ w_r = T over a field F, with u_r ∈ F^9 indexed by A-entries (x,y), v_r by B-entries (y,z), w_r by C-entries (x,z).  Support = Σ_r (|u_r| + |v_r| + |w_r|) where |·| counts nonzeros.  For an A-coordinate i = (x,y) let n_i = #{r : u_r[i] ≠ 0} and let M_i = Σ_r u_r[i] v_r ⊗ w_r be the slice of T at i: M_i = Σ_z e_{(y,z)} ⊗ e_{(x,z)}, a 9×9 matrix of rank 3 whose column space is span{e_{(y,z)}}<em>z (row y of B) and whose row space is span{e</em>{(x,z)}}_z (row x of C).</p>
+<h2 id="lemma-1-slice-rank--n_i--3-for-every-i-hence-u--σ_r-u_r--σ_i-n_i--27-same-for-v-and-w--any-rank-any-field--this-is-tight-for-the-schoolbook-scheme-rank-27">Lemma 1 (slice rank).  n_i ≥ 3 for every i, hence |U| := Σ_r |u_r| = Σ_i n_i ≥ 27; same for V and W.  (Any rank, any field.)  This is tight for the schoolbook scheme (rank 27).</h2>
+<h2 id="lemma-2-structure-at-n_i--3--if-n_i--3-for-i--xy-then-each-of-the-three-products-r-with-u_ri--0-has-v_r-supported-in-row-y-of-b-and-w_r-supported-in-row-x-of-c">Lemma 2 (structure at n_i = 3).  If n_i = 3 for i = (x,y), then each of the three products r with u_r[i] ≠ 0 has v_r supported in row y of B and w_r supported in row x of C.</h2>
+<p>Proof: three rank-one terms summing to a rank-3 matrix must have v_r spanning the column space and w_r spanning the row space, so each v_r ∈ span{e_{(y,z)}} and each w_r ∈ span{e_{(x,z)}}.  ∎
+Corollary: if n_i = n_{i'} = 3 with i ≠ i', no product has both u_r[i] ≠ 0 and u_r[i'] ≠ 0 (its v_r would lie in two different rows of B or its w_r in two different rows of C).</p>
+<h2 id="theorem--for-any-rank-r-scheme-over-any-field-u-v-w--36--r3-hence-support--108--3r3--for-r--23-u-v-w--29-and-support--87">Theorem.  For any rank-r scheme over any field, |U|, |V|, |W| ≥ 36 − ⌊r/3⌋, hence support ≥ 108 − 3⌊r/3⌋.  For r = 23: <strong>|U|, |V|, |W| ≥ 29 and support ≥ 87</strong>.</h2>
+<p>Proof: let Z = {i : n_i = 3}, z = |Z|.  By the corollary the 3z products touching Z are pairwise distinct, so 3z ≤ r and z ≤ ⌊r/3⌋.  Then |U| = Σ_i n_i ≥ 3z + 4(9 − z) = 36 − z ≥ 36 − ⌊r/3⌋.  Apply the same to V (slices at B-coordinates) and W.  ∎</p>
+<h2 id="how-the-known-schemes-compare">How the known schemes compare</h2>
+<table>
+<thead>
+<tr>
+<th>scheme</th>
+<th>abs U</th>
+<th>abs V</th>
+<th>abs W</th>
+<th>support</th>
+<th>coordinates with n_i = 3 (U/V/W)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>138</td>
+<td>47</td>
+<td>47</td>
+<td>44</td>
+<td>138</td>
+<td>3/3/4</td>
+</tr>
+<tr>
+<td>smirnov139</td>
+<td>49</td>
+<td>45</td>
+<td>45</td>
+<td>139</td>
+<td>2/2/2</td>
+</tr>
+<tr>
+<td>laneA139</td>
+<td>45</td>
+<td>45</td>
+<td>49</td>
+<td>139</td>
+<td>2/2/2</td>
+</tr>
+<tr>
+<td>hks139_c235e</td>
+<td>45</td>
+<td>45</td>
+<td>49</td>
+<td>139</td>
+<td>2/2/2</td>
+</tr>
+<tr>
+<td>flip139</td>
+<td>47</td>
+<td>48</td>
+<td>44</td>
+<td>139</td>
+<td>3/3/3</td>
+</tr>
+<tr>
+<td>laderman</td>
+<td>51</td>
+<td>51</td>
+<td>51</td>
+<td>153</td>
+<td>1/1/1</td>
+</tr>
+</tbody>
+</table>
+<p>Every known rank-23 scheme has per-slot support 44–51, far above the bound of 29, and only 2–4 coordinates per slot at the minimum n_i = 3 (the theorem allows up to 7).  The structural step of Lemma 2 holds in every one of them (checked: 0 violations).</p>
+<h2 id="honest-assessment">Honest assessment</h2>
+<ul>
+<li>87 is the first non-trivial support lower bound in the project's record (the trivial one is 69, three nonzeros per product; Lemma 1 alone gives 81 for every rank), but it is 50 below the target.  It says nothing about 137.</li>
+<li>The slack is in the cancellation structure: the known schemes touch 163–219 tensor cells to produce 27, i.e. most of the support is spent cancelling zero cells.  A bound that reaches the 130s would have to count forced cancellations, which the slice argument ignores entirely.  The substitution method that gives rank lower bounds (Bläser's 19 for ⟨3,3,3⟩) controls dimension, not sparsity, and does not obviously transfer.</li>
+<li>The computational counterpart is track G: an UNSAT verdict for &quot;rank 23, support ≤ B&quot; mod 2 or mod 3 at some B &gt; 87 would improve this bound for that coefficient class (mod 2 covers every rational scheme with odd denominators).</li>
+<li>Lemma 2 is also a cheap filter for searches from below: any product attached to a coordinate with n_i = 3 has shape (·, ≤3, ≤3) with v and w confined to one row each.  Track G may use it as a sound streamliner only when n_i = 3 is itself imposed.</li>
+</ul>
+</article>
+</main>
+</div>
+<footer class="foot">
+<div class="foot-inner">
+<p>Built from commit <a href="https://github.com/sarang-kernel/mm3x3-sparse-schemes/tree/678567e161aca89afc6cfd34ccd9b21a44031e35"><code>678567e161ac</code></a> of <a href="https://github.com/sarang-kernel/mm3x3-sparse-schemes">sarang-kernel/mm3x3-sparse-schemes</a>, committed 16 December 2026, 04:39 UTC. Code is under the MIT licence; data, text and records are under CC BY 4.0. <a href="../../cite.html">How to cite</a>.</p>
+</div>
+</footer>
+</body>
+</html>

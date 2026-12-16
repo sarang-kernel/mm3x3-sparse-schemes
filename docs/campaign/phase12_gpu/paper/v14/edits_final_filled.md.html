@@ -1,0 +1,347 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Final-build edits for version 1.4 of the paper, after Phase 21 | Sparse rank-23 schemes</title>
+<meta name="description" content="Record of a computational search for sparse rank-23 schemes for 3x3 matrix multiplication: results, certificates, data and failures.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&family=Schibsted+Grotesk:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="../../../../../assets/site.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+<script defer src="../../../../../assets/site.js"></script>
+</head>
+<body data-root="../../../../../">
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+<div class="top-inner">
+<a class="brand" href="../../../../../index.html">Sparse rank-23 schemes<span class="brand-sub"> for 3×3 matrix multiplication</span></a>
+<nav class="nav" aria-label="Site"><a href="../../../../../index.html">Overview</a><a href="../../../../../results.html">Results</a><a href="../../../../../paper.html">Paper</a><a href="../../../../../report/index.html">Report</a><a href="../../../../../phases.html">Phases</a><a href="../../../../../schemes.html">Schemes</a><a href="../../../../../ledger.html">Ledger</a><a href="../../../../../docs/index.html" aria-current="page">Documents</a><a href="../../../../../files/index.html">Files</a><a href="../../../../../figures.html">Figures</a><a href="../../../../../references.html">References</a><a href="../../../../../downloads.html">Downloads</a><a href="../../../../../search.html">Search</a></nav>
+</div>
+</header>
+<div class="frame no-side">
+
+<main id="main" class="main">
+<p class="crumbs"><a href="../../../../index.html">Documents</a> / <a href="../../../../../files/campaign/index.html">campaign</a> / <a href="../../../../../files/campaign/phase12_gpu/index.html">phase12_gpu</a> / <a href="../../../../../files/campaign/phase12_gpu/paper/index.html">paper</a> / <a href="../../../../../files/campaign/phase12_gpu/paper/v14/index.html">v14</a> / edits_final_filled.md</p><p class="meta">13.0 KB. <a href="https://github.com/sarang-kernel/mm3x3-sparse-schemes/blob/678567e161aca89afc6cfd34ccd9b21a44031e35/campaign/phase12_gpu/paper/v14/edits_final_filled.md">View on GitHub</a>, <a href="https://raw.githubusercontent.com/sarang-kernel/mm3x3-sparse-schemes/678567e161aca89afc6cfd34ccd9b21a44031e35/campaign/phase12_gpu/paper/v14/edits_final_filled.md">raw Markdown</a>.</p><article class="doc"><h1 id="final-build-edits-for-version-14-of-the-paper-after-phase-21">Final-build edits for version 1.4 of the paper, after Phase 21</h1>
+<p>These edits are applied by build_paper_v10.py with the option --extra after the edits of edits_v2.md, to the assembled paper, so that their current texts are those of the assembled version (numbering 26 to 29 for the former Sections 17 to 20). Each edit names its scope (the beginning of a heading line, or 'title' for the text before the Contents) and a variant: 'all' edits are always applied, 'complete' edits only with --variant complete (the strata 27 to 42 all complete, no hit; the combined six-product statement holds), and 'incomplete' edits only with --variant incomplete; this filled copy for the final build keeps only the 'all' and 'complete' edits. fill_r21.py reports which variant the final records call for. The new texts hold R21 placeholders, each opening with an identifier in square brackets, that fill_r21.py fills from Phase 21's records before the build. Both variants assume that Phase 21 found no hit; a hit needs these texts rewritten.</p>
+<p><strong>Edit F1.</strong> Version line: Phases 13 to 21.
+Scope: title
+Variant: all</p>
+<p>Current:</p>
+<blockquote>
+<p>it extends version 1.3 of 24 November 2026 by Phases 13 to 19 (Sections 17 to 23);</p>
+</blockquote>
+<p>New:</p>
+<blockquote>
+<p>it extends version 1.3 of 24 November 2026 by Phases 13 to 21 (Sections 17 to 25);</p>
+</blockquote>
+<p><strong>Edit F2.</strong> Version line: the period of Phases 13 to 21.
+Scope: title
+Variant: all</p>
+<p>Current:</p>
+<blockquote>
+<p>and Phases 13 to 19, from 20 to 28 November 2026, on the shared node of Phase 12.</p>
+</blockquote>
+<p>New:</p>
+<blockquote>
+<p>and Phases 13 to 21, from 20 November to 12 December 2026, on the shared node of Phase 12.</p>
+</blockquote>
+<p><strong>Edit F3.</strong> Version line: Phases 20 and 21 ended.
+Scope: title
+Variant: all</p>
+<p>Current:</p>
+<blockquote>
+<p>Phases 20 and 21 were registered on 2 and 3 December 2026 and were running when this version was written (Sections 24 and 25).</p>
+</blockquote>
+<p>New:</p>
+<blockquote>
+<p>Phases 20 and 21 were registered on 2 and 3 December 2026; Phase 20 ended on 8 December 2026 and Phase 21 on 12 December 2026 (Sections 24 and 25).</p>
+</blockquote>
+<p><strong>Edit F4.</strong> Abstract: the count of phases.
+Scope: ## Abstract
+Variant: all</p>
+<p>Current:</p>
+<blockquote>
+<p>in any of the nineteen phases reported here</p>
+</blockquote>
+<p>New:</p>
+<blockquote>
+<p>in any of the twenty-one phases reported here</p>
+</blockquote>
+<p><strong>Edit F5.</strong> Abstract: Phases 20 and 21 in the paragraph on Phases 13 to 19.
+Scope: ## Abstract
+Variant: all</p>
+<p>Current:</p>
+<blockquote>
+<p>Phases 13 to 19 (20 to 28 November 2026) ran on the shared node.</p>
+</blockquote>
+<p>New:</p>
+<blockquote>
+<p>Phases 13 to 19 (20 to 28 November 2026) ran on the shared node, and Phases 20 and 21 (2 to 12 December 2026) ran the six-product rebuilds of the 138 at removed support 37 to 42 on the same node, Phase 21 with proofs that an independent checker verified for every set that it closed with cores.</p>
+</blockquote>
+<p><strong>Edit F6.</strong> Abstract: the six-product statement, all strata complete.
+Scope: ## Abstract
+Variant: complete</p>
+<p>Current:</p>
+<blockquote>
+<p>and with six freed products of the 138, none keeps exactly the supports of the other 17 when the freed products have total support at most 36 in the 138 (for the strata 35 and 36 partly through closures that the registered validation could not check).</p>
+</blockquote>
+<p>New:</p>
+<blockquote>
+<p>and with six freed products of the 138, none keeps exactly the supports of the other 17, whichever six products are freed (for the strata of removed support 35 to 38 partly through flagged rows, 14 of them in the strata 37 and 38 of a class that no validation checked, and from the stratum 38 on partly through checked proofs, some of whose cores come from steps of that same unchecked class).</p>
+</blockquote>
+<p><strong>Edit F7.</strong> Section 1.4: the count of phases.
+Scope: ### 1.4
+Variant: all</p>
+<p>Current:</p>
+<blockquote>
+<p>The work ran in nineteen phases, and two more were running when this version was written.</p>
+</blockquote>
+<p>New:</p>
+<blockquote>
+<p>The work ran in twenty-one phases.</p>
+</blockquote>
+<p><strong>Edit F8.</strong> Section 1.4: the dates of Phases 20 and 21.
+Scope: ### 1.4
+Variant: all</p>
+<p>Current:</p>
+<blockquote>
+<p>Phase 12 from 14 to 21 November 2026, and Phases 13 to 19 from 20 to 28 November 2026 (Sections 13 to 23).</p>
+</blockquote>
+<p>New:</p>
+<blockquote>
+<p>Phase 12 from 14 to 21 November 2026, Phases 13 to 19 from 20 to 28 November 2026, and Phases 20 and 21 from 2 to 12 December 2026 (Sections 13 to 25).</p>
+</blockquote>
+<p><strong>Edit F9.</strong> Section 1.4: what Phases 20 and 21 did, all strata complete.
+Scope: ### 1.4
+Variant: complete</p>
+<p>Current:</p>
+<blockquote>
+<p>Phases 20 and 21 (Sections 24 and 25) continue the six-product rebuilds of the 138 at higher removed support and with checked proofs.</p>
+</blockquote>
+<p>New:</p>
+<blockquote>
+<p>Phase 20 (2 to 8 December) decided the stratum 37 of the six-product rebuilds of the 138 and all but 19 sets of the stratum 38, and Phase 21 (3 to 12 December 2026) decided those 19 sets and the strata 39 to 42, with a proof checked by an independent checker for every set closed with cores (Sections 24 and 25).</p>
+</blockquote>
+<p><strong>Edit F10.</strong> Section 1.5: the six-product strata, all complete.
+Scope: ### 1.5
+Variant: complete</p>
+<p>Current:</p>
+<blockquote>
+<p>and for six freed products of the 138 in every stratum of removed support 27 to 36;</p>
+</blockquote>
+<p>New:</p>
+<blockquote>
+<p>and for six freed products of the 138 in every stratum of removed support 27 to 42, that is, for every freed sextuple (Sections 20, 21, 24 and 25);</p>
+</blockquote>
+<p><strong>Edit F11.</strong> Section 1.5: the closures of the strata 37 to 42.
+Scope: ### 1.5
+Variant: all</p>
+<p>Current:</p>
+<blockquote>
+<p>the answer rests in part on 120 closures at raised time limits whose class the registered validation could not check (Section 21.6).</p>
+</blockquote>
+<p>New:</p>
+<blockquote>
+<p>the answer rests in part on 120 closures at raised time limits whose class the registered validation could not check (Section 21.6), of which the 116 that belong to the second-solver class by recorded times lie in a class that Phase 20's validation later checked (1 of them also belongs to the unchecked cegar class, and 4 belong to neither class). Of the rows used in the strata 37 and 38, 14 are of the cegar class, 1 of Phase 17's closures at <span class="math-i">\(s\)</span> = 37, 7 of Phase 20's closures and 6 of Phase 21's rows at <span class="math-i">\(s\)</span> = 38, and no registered validation checked that class; the 8 closures have checked proofs of their rebuilt formulas and the 6 rows of Phase 21 checked proofs of their own, but these proofs do not check the cegar step that produced the cores, so the flags stand and Phase 20's programme rule is not met. In the strata 39 to 42, and for the last 19 sets of the stratum 38, every ALL_REFUTED row of Phase 21 has a proof of its core-closed formula that an independent checker verified (1,214 of the 1,606 ALL_REFUTED representatives of the strata 39 to 42; the other 392 are credited rows of Q3, with one-solver exhaustion and no proof), while the UNSAT rows and the ALL_REFUTED rows credited from Q3 rest on one solver's exhaustion, and of the UNSAT rows only a sample of about 2 percent of Phase 21's own, 69 rows, was audited, with no discrepancy. By Phase 20's time rule, applied to Phase 21's rows of the strata 39 to 42 as a read-only tally (entry 644), 269 of their ALL_REFUTED rows are of the cegar class and rest on that step as the flagged closures do, with their final step proved; 97 UNSAT rows also have a cegar time above 6,000 s but use no cores, so their answers are one-solver UNSAT answers, which the statements already name; and the 13 UNSAT rows with more than 3,600 s after the cegar step fall in the second-solver class, which V20 checked. The registered statements of the strata 39 to 42 stand as issued (Sections 24.9, 25.10 and 25.11).</p>
+</blockquote>
+<p><strong>Edit F12.</strong> Section 1.5, Table 2: the phases of the pattern-level statements.
+Scope: ### 1.5
+Variant: all</p>
+<p>Current:</p>
+<blockquote>
+<p>| pattern-level rebuild statements over every field (Phases 13 to 17) |</p>
+</blockquote>
+<p>New:</p>
+<blockquote>
+<p>| pattern-level rebuild statements over every field (Phases 13 to 17, 20 and 21) |</p>
+</blockquote>
+<p><strong>Edit F13.</strong> Section 16.5: the project owner.
+Scope: ### 16.5
+Variant: all</p>
+<p>Current:</p>
+<blockquote>
+<p>with the user's approval, which was given</p>
+</blockquote>
+<p>New:</p>
+<blockquote>
+<p>with the project owner's approval, which was given</p>
+</blockquote>
+<p><strong>Edit F14.</strong> Section 16.5: the project owner.
+Scope: ### 16.5
+Variant: all</p>
+<p>Current:</p>
+<blockquote>
+<p>which lies outside the condition of the approval; the user was informed.</p>
+</blockquote>
+<p>New:</p>
+<blockquote>
+<p>which lies outside the condition of the approval; the project owner was informed.</p>
+</blockquote>
+<p><strong>Edit F15.</strong> Section 23.10: Phases 20 and 21 in the past tense.
+Scope: ### 23.10
+Variant: all</p>
+<p>Current:</p>
+<blockquote>
+<p>The two phases that were running when this text was written, Phase 20 (Section 24) and Phase 21 (Section 25), continue the rebuild side instead:</p>
+</blockquote>
+<p>New:</p>
+<blockquote>
+<p>The next two phases, Phase 20 (Section 24) and Phase 21 (Section 25), continued the rebuild side instead:</p>
+</blockquote>
+<p><strong>Edit F16.</strong> Section 26.11: the project owner.
+Scope: ### 26.11
+Variant: all</p>
+<p>Current:</p>
+<blockquote>
+<p>The duty and the choice of GPU were changed with the user's approval,</p>
+</blockquote>
+<p>New:</p>
+<blockquote>
+<p>The duty and the choice of GPU were changed with the project owner's approval,</p>
+</blockquote>
+<p><strong>Edit F17.</strong> Section 27.1: the six-product row, all strata complete.
+Scope: ### 27.1
+Variant: complete</p>
+<p>Current:</p>
+<blockquote>
+<p>keeps exactly the supports of the other 17 products when the freed products have total support at most 36 in R, or when they form a freed set of block T | the same instrument, with raised time limits in Phase 17 and the same conditions; for block T and the strata 35 and 36 partly through 120 closures whose class the registered validation could not check | 20.8, 21.7 |</p>
+</blockquote>
+<p>New:</p>
+<blockquote>
+<p>keeps exactly the supports of the other 17 products, whichever six products of R are freed | the same instrument, with raised time limits from Phase 17 and the same conditions; for block T and the strata 35 and 36 partly through 120 closures whose class the registered validation could not check, of which the 116 that belong to the second-solver class by recorded times lie in a class that Phase 20's validation later checked (1 of them also belongs to the unchecked cegar class, and 4 belong to neither class), for the strata 37 and 38 partly through 14 flagged rows of the unchecked cegar class, 8 of them closures, and for the last 19 sets of the stratum 38 and Phase 21's ALL_REFUTED rows in the strata 39 to 42 through proofs of the core-closed formulas checked by an independent checker; UNSAT rows, and ALL_REFUTED rows closed without cores such as Q3's credited rows, rest on one solver's exhaustion in every stratum, and only a 2 percent sample of Phase 21's UNSAT rows was audited | 20.8, 21.7, 24.10, 25.11 |</p>
+</blockquote>
+<p><strong>Edit F18.</strong> Section 27.3: the strata 37 to 42, all complete.
+Scope: ### 27.3
+Variant: complete</p>
+<p>Current:</p>
+<blockquote>
+<p>Not covered are the strata 37 to 42 of the six-product rebuilds of the 138, which Phases 20 and 21 run (Sections 24 and 25); the six-product rebuilds of the support-139 pattern</p>
+</blockquote>
+<p>New:</p>
+<blockquote>
+<p>Not covered are the six-product rebuilds of the support-139 pattern</p>
+</blockquote>
+<p><strong>Edit F19.</strong> Section 27.6: the strata 37 to 42, all complete.
+Scope: ### 27.6
+Variant: complete</p>
+<p>Current:</p>
+<blockquote>
+<p>the strata 37 to 42 of the six-product rebuilds of the 138, which Phases 20 and 21 run (Sections 24 and 25); the open rows of Q4,</p>
+</blockquote>
+<p>New:</p>
+<blockquote>
+<p>the open rows of Q4,</p>
+</blockquote>
+<p><strong>Edit F20.</strong> Section 27.8: the count of phases.
+Scope: ### 27.8
+Variant: all</p>
+<p>Current:</p>
+<blockquote>
+<p>We searched in nineteen phases, on one 8-core desktop in Phases 1 to 11 and on a shared node in Phases 12 to 19,</p>
+</blockquote>
+<p>New:</p>
+<blockquote>
+<p>We searched in twenty-one phases, on one 8-core desktop in Phases 1 to 11 and on a shared node in Phases 12 to 21,</p>
+</blockquote>
+<p><strong>Edit F21.</strong> Section 27.8: the outcome of Phases 20 and 21, all strata complete.
+Scope: ### 27.8
+Variant: complete</p>
+<p>Current:</p>
+<blockquote>
+<p>; Phases 20 and 21 were running when this version was written (Sections 24 and 25).</p>
+</blockquote>
+<p>New:</p>
+<blockquote>
+<p>; Phases 20 and 21 completed the six-product rebuilds of the 138 for every removed support, with no hit, Phase 21's ALL_REFUTED rows with checked proofs and one-solver UNSAT rows, Q3's credited ALL_REFUTED rows without proofs, and 14 rows of the strata 37 and 38, 8 of them closures, flagged as of an unchecked class (Sections 24 and 25).</p>
+</blockquote>
+<p><strong>Edit F22.</strong> Section 28.1: the ledger entries of Phases 20 and 21.
+Scope: ### 28.1
+Variant: all</p>
+<p>Current:</p>
+<blockquote>
+<p>entries 633 to 637 for Phases 20 and 21;</p>
+</blockquote>
+<p>New:</p>
+<blockquote>
+<p>entries 633 to 637 and 639 to 644 for Phases 20 and 21;</p>
+</blockquote>
+<p><strong>Edit F23.</strong> Abstract: the second solver in Phases 14 to 20 only.
+Scope: ## Abstract
+Variant: all</p>
+<p>Current:</p>
+<blockquote>
+<p>and re-solved every set closed with certificate cores,</p>
+</blockquote>
+<p>New:</p>
+<blockquote>
+<p>and, in Phases 14 to 20, re-solved every set closed with certificate cores (in Phase 21 a proof verified by an independent checker takes its place),</p>
+</blockquote>
+<p><strong>Edit F24.</strong> Section 1.5: the phases of the pattern-level questions.
+Scope: ### 1.5
+Variant: all</p>
+<p>Current:</p>
+<blockquote>
+<p>Phases 13 to 17 (Sections 17 to 21) asked,</p>
+</blockquote>
+<p>New:</p>
+<blockquote>
+<p>Phases 13 to 17, 20 and 21 (Sections 17 to 21, 24 and 25) asked,</p>
+</blockquote>
+<p><strong>Edit F25.</strong> Section 1.5: the second solver in Phases 14 to 20 only.
+Scope: ### 1.5
+Variant: all</p>
+<p>Current:</p>
+<blockquote>
+<p>and re-solved every set closed with cores, while credited rows</p>
+</blockquote>
+<p>New:</p>
+<blockquote>
+<p>and, in Phases 14 to 20, re-solved every set closed with cores (in Phase 21 a checked proof takes its place), while credited rows</p>
+</blockquote>
+<p><strong>Edit F26.</strong> Section 27.4: Phases 13 to 21.
+Scope: ### 27.4
+Variant: all</p>
+<p>Current:</p>
+<blockquote>
+<p>Phases 13 to 19 narrow the space further.</p>
+</blockquote>
+<p>New:</p>
+<blockquote>
+<p>Phases 13 to 21 narrow the space further.</p>
+</blockquote>
+<p><strong>Edit F27.</strong> Section 27.4: the six-product result.
+Scope: ### 27.4
+Variant: all</p>
+<p>Current:</p>
+<blockquote>
+<p>(Sections 17.8, 18.8 and 19.8)</p>
+</blockquote>
+<p>New:</p>
+<blockquote>
+<p>(Sections 17.8, 18.8 and 19.8), nor, in the tiered form and with the flags of Section 25.11, exactly the supports of 17 of the products of the 138 (Sections 20.8, 21.7, 24.10 and 25.11)</p>
+</blockquote>
+<p><strong>Edit F28.</strong> Section 10.4.3: the generator.
+Scope: #### 10.4.3
+Variant: all</p>
+<p>Current:</p>
+<blockquote>
+<p>the model's responses</p>
+</blockquote>
+<p>New:</p>
+<blockquote>
+<p>the generator's responses</p>
+</blockquote>
+</article>
+</main>
+</div>
+<footer class="foot">
+<div class="foot-inner">
+<p>Built from commit <a href="https://github.com/sarang-kernel/mm3x3-sparse-schemes/tree/678567e161aca89afc6cfd34ccd9b21a44031e35"><code>678567e161ac</code></a> of <a href="https://github.com/sarang-kernel/mm3x3-sparse-schemes">sarang-kernel/mm3x3-sparse-schemes</a>, committed 16 December 2026, 04:39 UTC. Code is under the MIT licence; data, text and records are under CC BY 4.0. <a href="../../../../../cite.html">How to cite</a>.</p>
+</div>
+</footer>
+</body>
+</html>

@@ -1,0 +1,896 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>15. Phase 11: fifty algorithms on independent starts, their configurations, and methods that start from R | Sparse rank-23 schemes</title>
+<meta name="description" content="Record of a computational search for sparse rank-23 schemes for 3x3 matrix multiplication: results, certificates, data and failures.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&family=Schibsted+Grotesk:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="../assets/site.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+<script defer src="../assets/site.js"></script>
+</head>
+<body data-root="../">
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+<div class="top-inner">
+<a class="brand" href="../index.html">Sparse rank-23 schemes<span class="brand-sub"> for 3×3 matrix multiplication</span></a>
+<nav class="nav" aria-label="Site"><a href="../index.html">Overview</a><a href="../results.html">Results</a><a href="../paper.html">Paper</a><a href="../report/index.html" aria-current="page">Report</a><a href="../phases.html">Phases</a><a href="../schemes.html">Schemes</a><a href="../ledger.html">Ledger</a><a href="../docs/index.html">Documents</a><a href="../files/index.html">Files</a><a href="../figures.html">Figures</a><a href="../references.html">References</a><a href="../downloads.html">Downloads</a><a href="../search.html">Search</a></nav>
+</div>
+</header>
+<div class="frame with-side">
+<aside class="side" aria-label="Section navigation"><p class="side-h"><a href="index.html">Campaign report</a></p><ol>
+<li><a href="abstract.html" data-slug="abstract">Abstract</a></li>
+<li><a href="s01.html" data-slug="s01"><span class="num">1</span>Introduction</a></li>
+<li><a href="s02.html" data-slug="s02"><span class="num">2</span>Problem, definitions and prior results</a></li>
+<li><a href="s03.html" data-slug="s03"><span class="num">3</span>Inherited material and earlier search lanes</a></li>
+<li><a href="s04.html" data-slug="s04"><span class="num">4</span>Methods, instruments and conventions</a></li>
+<li><a href="s05.html" data-slug="s05"><span class="num">5</span>Phase 1: exhaustive rebuilds, census and walks</a></li>
+<li><a href="s06.html" data-slug="s06"><span class="num">6</span>Phase 2: deeper neighbourhoods, symmetry and deformation</a></li>
+<li><a href="s07.html" data-slug="s07"><span class="num">7</span>Phase 3: checkable proofs and structurally different attacks</a></li>
+<li><a href="s08.html" data-slug="s08"><span class="num">8</span>Phase 4: the search for rank 22</a></li>
+<li><a href="s09.html" data-slug="s09"><span class="num">9</span>Phase 5, part one: the scored sweep of untried methods (design, exact methods, metaheuristic and physics-inspired methods)</a></li>
+<li><a href="s10.html" data-slug="s10"><span class="num">10</span>Phase 5, part two: continuous and bound methods, algebra and combinatorics, learning and reformulation methods</a></li>
+<li><a href="s11.html" data-slug="s11"><span class="num">11</span>Phase 6: clues from other fields, barriers and the four 139 classes</a></li>
+<li><a href="s12.html" data-slug="s12"><span class="num">12</span>Phases 7 and 8: public data, literature audit, the support-138 schemes and their isolation, computations prepared for a cluster</a></li>
+<li><a href="s13.html" data-slug="s13"><span class="num">13</span>Phase 9: the support-138 schemes on the pattern of R form a one-parameter family</a></li>
+<li><a href="s14.html" data-slug="s14"><span class="num">14</span>Phase 10: more members of the family, and searches that can go below 138</a></li>
+<li><a href="s15.html" data-slug="s15" aria-current="page"><span class="num">15</span>Phase 11: fifty algorithms on independent starts, their configurations, and methods that start from R</a></li>
+<li><a href="s16.html" data-slug="s16"><span class="num">16</span>Phase 12: GPU flip-graph walks, lifting, and the CPU work beside them</a></li>
+<li><a href="s17.html" data-slug="s17"><span class="num">17</span>Phase 13: pattern-level rebuilds with every admissible pattern decided, and a rerun of the G02 walk settings</a></li>
+<li><a href="s18.html" data-slug="s18"><span class="num">18</span>Phase 14: certificate cores, the open sets of Phase 13, and rebuilds of a library of 142 patterns</a></li>
+<li><a href="s19.html" data-slug="s19"><span class="num">19</span>Phase 15: support-138 schemes near the library, and five-product rebuilds of the lowest library patterns</a></li>
+<li><a href="s20.html" data-slug="s20"><span class="num">20</span>Phase 16: six-product rebuilds of R in ascending removed support</a></li>
+<li><a href="s21.html" data-slug="s21"><span class="num">21</span>Phase 17: closure of Phase 16&#x27;s time-outs at raised limits</a></li>
+<li><a href="s22.html" data-slug="s22"><span class="num">22</span>Phase 18: reduction modulo p of flip components</a></li>
+<li><a href="s23.html" data-slug="s23"><span class="num">23</span>Phase 19: excursions through rank 24 modulo p</a></li>
+<li><a href="s24.html" data-slug="s24"><span class="num">24</span>Phase 20: six-product rebuilds of R in strata 37 and 38, and a pilot of checked proofs</a></li>
+<li><a href="s25.html" data-slug="s25"><span class="num">25</span>Phase 21: checked proofs for the closures of strata 39 to 42</a></li>
+<li><a href="s26.html" data-slug="s26"><span class="num">26</span>Failures, errors and corrections</a></li>
+<li><a href="s27.html" data-slug="s27"><span class="num">27</span>Discussion and conclusions</a></li>
+<li><a href="s28.html" data-slug="s28"><span class="num">28</span>Reproducibility</a></li>
+<li><a href="s29.html" data-slug="s29"><span class="num">29</span>Re-verification and corrections</a></li>
+<li><a href="references.html" data-slug="references">References</a></li>
+<li><a href="appendix-a.html" data-slug="appendix-a">Appendix A. Run ledger</a></li>
+<li><a href="appendix-b.html" data-slug="appendix-b">Appendix B. Experiment records</a></li>
+<li><a href="appendix-c.html" data-slug="appendix-c">Appendix C. Failure log</a></li>
+<li><a href="appendix-d.html" data-slug="appendix-d">Appendix D. Experiments not to repeat</a></li>
+<li><a href="appendix-e.html" data-slug="appendix-e">Appendix E. Open items</a></li>
+<li><a href="appendix-f.html" data-slug="appendix-f">Appendix F. Scheme files and programs</a></li>
+</ol></aside>
+<main id="main" class="main">
+<p class="crumbs"><a href="index.html">Campaign report, version 1.4.1</a> / 15. Phase 11: fifty algorithms on independent starts, their configurations, and methods that start from R. Source: <a href="https://github.com/sarang-kernel/mm3x3-sparse-schemes/blob/678567e161aca89afc6cfd34ccd9b21a44031e35/campaign/phase12_gpu/paper/PAPER.md">campaign/phase12_gpu/paper/PAPER.md</a></p><details class="onpage" open><summary>In this section</summary><ol><li><a href="#sec-15-1">15.1 Design: tracks, registration and the ledger</a></li><li><a href="#sec-15-2">15.2 The strict track</a></li><li><a href="#sec-15-3">15.3 The sub-method track</a></li><li><a href="#sec-15-4">15.4 Exact statements of the strict and sub-method tracks</a></li><li><a href="#sec-15-5">15.5 Rank 22 and rank 21 candidates</a></li><li><a href="#sec-15-6">15.6 Heuristic, continuous and learning methods, and the strength of their controls</a></li><li><a href="#sec-15-7">15.7 The R-allowed track and 27 new classes</a></li><li><a href="#sec-15-8">15.8 Support-139 schemes from the strict and sub-method tracks</a></li><li><a href="#sec-15-9">15.9 Limits, deviations and independence</a></li><li><a href="#sec-15-10">15.10 Points, and what Phase 11 changes</a></li></ol></details><h2 id="sec-15">15. Phase 11: fifty algorithms on independent starts, their configurations, and methods that start from R</h2>
+<p>Phase 11 (4 November 2026) asked two questions (phase11_methods/RESULT_phase11_methods.md, generated by make_report11.py from the ledger, from the structured outputs of the workers in agent_results/ and from the audit files in audit/). The first was whether any of a large set of algorithms not yet run in the campaign reaches support 138 or less, or rank 22, from starts that do not derive from R. The second was what further support-138 schemes can be reached from R by routes other than the parametrisation of Section <a class="xref" href="s13.html#sec-13">13</a>. The phase ran on three tracks. The strict track ran 50 different algorithms, T01 to T50, from starts outside the flip component of R. The sub-method track ran 90 configurations of these 50 algorithms. The R-allowed track ran 11 ways, R07 to R17, that may use R, its family <span class="math-i">\(S(v)\)</span> and the instruments of Phases 9 and 10. No support-137 scheme and no rank-22 scheme was found on any track. The lowest support on the strict and sub-method tracks is 139, and the R-allowed track produced 27 classes of support 138 not known before, so that 89 pairwise inequivalent support-138 classes were known at the end of the phase, all on the support pattern of R (RESULT_phase11_methods.md, Section <a class="xref" href="s01.html#sec-1">1</a>).</p>
+<h3 id="sec-15-1">15.1 Design: tracks, registration and the ledger</h3>
+<p>Each method was registered in a fragment file before it ran, with its algorithm, principle, start, budget and positive control, and its result line was appended afterwards. No line was edited; corrections were appended as new lines. A coordinating process merged the fragments into the hash-chained ledger phase11_methods/ledger.jsonl and verified the chain after every merge. A strict method could use only the allowed starts and nothing derived from R. The allowed starts are the files in starts/ (the four support-139 classes, two support-142 schemes of the collection, Laderman's scheme and the six cyclic schemes of Ballard, Ikenmeyer, Landsberg and Ryder, called the BILR schemes below; ledger entry 320), the integer collection of 17,376 schemes, random states and the schoolbook scheme. A different prime, seed or parameter is a configuration of an algorithm, not a new algorithm, and was run on the sub-method track. Every scheme saved on any track was re-checked with classify_hits.py: the 729 identities exactly, rank, support, the canonical support pattern, the trace fingerprint and, on the pattern of R, the class invariant <span class="math-i">\(j\)</span> (RESULT_phase11_methods.md, Section <a class="xref" href="s02.html#sec-2">2</a>). A points scale was fixed in advance: one point for a known 138, two for a new 138, ten for a 137 and one hundred for rank 22, from independent starts only.</p>
+<p>The work was divided among several workers. The records call their parts slices 1 to 4 (the strict methods T11 to T20, T21 to T30, T31 to T40 and T41 to T50), configuration rounds (the sub-methods, in blocks of ten parents) and R-allowed rounds 1 to 3. The methods T01 to T10 are the Phase 10 methods of Section <a class="xref" href="s14.html#sec-14">14</a>, recorded on the strict track with the Phase 10 report as their control.</p>
+<p>The report was generated from 545 ledger entries, with the chain verified and the head hash beginning 37ca5a690559279b. Entries 1 to 138 transcribe the scored sweep of Phase 5, entries 139 and 140 the Phase 8 schemes A and B, and entries 141 to 215 Phases 9 and 10; all of them carry the time of 2026-11-04 11:18:27, when the ledger was opened. Entries 216 to 545 are the registrations, results, amendments and corrections of Phase 11. The ledger file now holds 614 entries. Entries 546 to 614 were appended from 14 November onwards for Phase 12 and, from entry 579 on, also for Phases 13 to 16, and the hash in the prev field of entry 546 begins with the same 16 characters as the head named in the report, so the chain links them to the 545 entries of Phase 11.</p>
+<h3 id="sec-15-2">15.2 The strict track</h3>
+<p>Table 15.1 lists the 50 algorithms with the outcome code of the ledger, the best support reached and the ledger entry of the final result line. The algorithm names are shortened from the registered texts, which are in the ledger and in agent_results/.</p>
+<table>
+<thead>
+<tr>
+<th>id</th>
+<th>algorithm</th>
+<th>control</th>
+<th>outcome</th>
+<th>best support</th>
+<th>ledger result line</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>T01</td>
+<td>admissible sub-pattern integer program and exact rational pattern solver (Phase 10)</td>
+<td>Phase 10 report</td>
+<td>infeasible</td>
+<td></td>
+<td>201</td>
+</tr>
+<tr>
+<td>T02</td>
+<td>toric degeneration with exact limits (Phase 10)</td>
+<td>Phase 10 report</td>
+<td>best_support_139</td>
+<td>139</td>
+<td>202</td>
+</tr>
+<tr>
+<td>T03</td>
+<td>special points of solution tori and the flips opened there (Phase 10)</td>
+<td>Phase 10 report</td>
+<td>best_support_none_le138</td>
+<td></td>
+<td>203</td>
+</tr>
+<tr>
+<td>T04</td>
+<td>pattern rebuild over Q, budget 138 (Phase 10)</td>
+<td>Phase 10 report</td>
+<td>infeasible</td>
+<td></td>
+<td>204</td>
+</tr>
+<tr>
+<td>T05</td>
+<td>iterated toric descent with exact steps (Phase 10)</td>
+<td>Phase 10 report</td>
+<td>best_support_139</td>
+<td>139</td>
+<td>205</td>
+</tr>
+<tr>
+<td>T06</td>
+<td>descent alternating toric steps and special-point flips (Phase 10)</td>
+<td>Phase 10 report</td>
+<td>best_support_141</td>
+<td></td>
+<td>206</td>
+</tr>
+<tr>
+<td>T07</td>
+<td>rank 22: merge of two products at special points (Phase 10)</td>
+<td>Phase 10 report</td>
+<td>none</td>
+<td></td>
+<td>207</td>
+</tr>
+<tr>
+<td>T08</td>
+<td>rank 22: product-vanishing degeneration (Phase 10)</td>
+<td>Phase 10 report</td>
+<td>none</td>
+<td></td>
+<td>208</td>
+</tr>
+<tr>
+<td>T09</td>
+<td>rank 22: pattern rebuild with one freed product vanishing (Phase 10)</td>
+<td>Phase 10 report</td>
+<td>infeasible</td>
+<td></td>
+<td>209</td>
+</tr>
+<tr>
+<td>T10</td>
+<td>local rank-reduction test with exact core decision, K at most 3 (Phase 10)</td>
+<td>Phase 10 report</td>
+<td>none</td>
+<td></td>
+<td>210</td>
+</tr>
+<tr>
+<td>T11</td>
+<td>binomial-pattern XOR-SAT, global CNF (CaDiCaL 1.5.3)</td>
+<td>passed</td>
+<td>timeout</td>
+<td></td>
+<td>229</td>
+</tr>
+<tr>
+<td>T12</td>
+<td>logic-based Benders decomposition over support patterns</td>
+<td>passed</td>
+<td>timeout</td>
+<td></td>
+<td>230</td>
+</tr>
+<tr>
+<td>T13</td>
+<td>library-assembly integer program</td>
+<td>failed</td>
+<td>control_failed</td>
+<td></td>
+<td>231</td>
+</tr>
+<tr>
+<td>T14</td>
+<td>pattern crossover: admissible sub-patterns of the union of two schemes</td>
+<td>passed</td>
+<td>infeasible</td>
+<td></td>
+<td>232</td>
+</tr>
+<tr>
+<td>T15</td>
+<td>Z3-cyclic-invariant global pattern search</td>
+<td>failed</td>
+<td>control_failed</td>
+<td></td>
+<td>233</td>
+</tr>
+<tr>
+<td>T16</td>
+<td>cube-and-conquer SAT with lookahead cubing, 6-product rebuilds mod 3</td>
+<td>failed</td>
+<td>control_failed</td>
+<td></td>
+<td>234</td>
+</tr>
+<tr>
+<td>T17</td>
+<td>XL / Macaulay-matrix linearisation mod 3 of pattern-rebuild systems</td>
+<td>passed</td>
+<td>infeasible</td>
+<td></td>
+<td>235</td>
+</tr>
+<tr>
+<td>T18</td>
+<td>SMT over nonlinear real arithmetic (z3 nlsat) on candidate patterns</td>
+<td>failed</td>
+<td>control_failed</td>
+<td></td>
+<td>236</td>
+</tr>
+<tr>
+<td>T19</td>
+<td>bounded model checking of k-step flip paths mod 3 (SAT)</td>
+<td>passed</td>
+<td>infeasible</td>
+<td></td>
+<td>237</td>
+</tr>
+<tr>
+<td>T20</td>
+<td>integer gauge sparsification over GL3(Z)^3 and exact toric degeneration</td>
+<td>passed</td>
+<td>best_support_139</td>
+<td>139</td>
+<td>238</td>
+</tr>
+<tr>
+<td>T21</td>
+<td>iterative hard thresholding ALS</td>
+<td>passed</td>
+<td>timeout</td>
+<td></td>
+<td>313</td>
+</tr>
+<tr>
+<td>T22</td>
+<td>ADMM on the l1-penalised Brent least-squares problem</td>
+<td>passed</td>
+<td>timeout</td>
+<td></td>
+<td>315</td>
+</tr>
+<tr>
+<td>T23</td>
+<td>group-lasso FISTA on whole products (rank-22 attempt)</td>
+<td>passed</td>
+<td>timeout</td>
+<td></td>
+<td>326</td>
+</tr>
+<tr>
+<td>T24</td>
+<td>CMA-ES over GL3(R)^3 gauge parameters</td>
+<td>passed</td>
+<td>timeout</td>
+<td></td>
+<td>329, corrected 337 and 341</td>
+</tr>
+<tr>
+<td>T25</td>
+<td>random-pattern Levenberg-Marquardt on 137-coefficient patterns</td>
+<td>failed</td>
+<td>control_failed</td>
+<td></td>
+<td>331</td>
+</tr>
+<tr>
+<td>T26</td>
+<td>path tracking on pattern varieties towards coordinate vanishing</td>
+<td>passed</td>
+<td>timeout</td>
+<td></td>
+<td>333</td>
+</tr>
+<tr>
+<td>T27</td>
+<td>augmented Lagrangian on a complementarity (MPCC) formulation</td>
+<td>failed</td>
+<td>control_failed</td>
+<td></td>
+<td>334</td>
+</tr>
+<tr>
+<td>T28</td>
+<td>difference-of-convex programming with the top-k norm</td>
+<td>passed</td>
+<td>timeout</td>
+<td></td>
+<td>335</td>
+</tr>
+<tr>
+<td>T29</td>
+<td>log-barrier interior-point method on reweighted l1</td>
+<td>failed</td>
+<td>control_failed</td>
+<td></td>
+<td>336</td>
+</tr>
+<tr>
+<td>T30</td>
+<td>fully corrective Frank-Wolfe over sparse ternary rank-one atoms</td>
+<td>passed</td>
+<td>best_support_139</td>
+<td>139</td>
+<td>339</td>
+</tr>
+<tr>
+<td>T31</td>
+<td>nested Monte Carlo search, level 2, over flip sequences</td>
+<td>passed</td>
+<td>best_support_139</td>
+<td>139</td>
+<td>299</td>
+</tr>
+<tr>
+<td>T32</td>
+<td>variable-depth search (Kernighan-Lin, ejection chains) over flips</td>
+<td>passed</td>
+<td>best_support_139</td>
+<td>139</td>
+<td>300</td>
+</tr>
+<tr>
+<td>T33</td>
+<td>GRASP over flips</td>
+<td>passed</td>
+<td>best_support_139</td>
+<td>139</td>
+<td>301</td>
+</tr>
+<tr>
+<td>T34</td>
+<td>MAX-MIN ant system over flip moves</td>
+<td>passed</td>
+<td>best_support_139</td>
+<td>139</td>
+<td>302</td>
+</tr>
+<tr>
+<td>T35</td>
+<td>Wang-Landau flat-histogram walk over the flip graph</td>
+<td>passed</td>
+<td>best_support_139</td>
+<td>139</td>
+<td>303</td>
+</tr>
+<tr>
+<td>T36</td>
+<td>tau-extremal optimisation over flips</td>
+<td>passed</td>
+<td>best_support_139</td>
+<td>139</td>
+<td>304</td>
+</tr>
+<tr>
+<td>T37</td>
+<td>annealed bounded demon algorithm over flips</td>
+<td>passed</td>
+<td>best_support_142</td>
+<td>142</td>
+<td>305</td>
+</tr>
+<tr>
+<td>T38</td>
+<td>stochastic tunnelling over flips</td>
+<td>failed</td>
+<td>control_failed</td>
+<td>139</td>
+<td>306</td>
+</tr>
+<tr>
+<td>T39</td>
+<td>guided local search with factor-vector feature penalties</td>
+<td>passed</td>
+<td>best_support_139</td>
+<td>139</td>
+<td>307</td>
+</tr>
+<tr>
+<td>T40</td>
+<td>Go With the Winners over the flip graph</td>
+<td>passed</td>
+<td>best_support_139</td>
+<td>139</td>
+<td>308</td>
+</tr>
+<tr>
+<td>T41</td>
+<td>REINFORCE policy gradient for flip selection</td>
+<td>passed</td>
+<td>best_support_139</td>
+<td>139</td>
+<td>270</td>
+</tr>
+<tr>
+<td>T42</td>
+<td>generational GA with product-level crossover and exact SAT re-completion</td>
+<td>passed</td>
+<td>best_support_139</td>
+<td>139</td>
+<td>271</td>
+</tr>
+<tr>
+<td>T43</td>
+<td>memetic algorithm with exact block-exchange crossover</td>
+<td>passed</td>
+<td>best_support_139</td>
+<td>139</td>
+<td>272</td>
+</tr>
+<tr>
+<td>T44</td>
+<td>fresh schemes from the schoolbook by exact integer flip and reduction walks</td>
+<td>failed</td>
+<td>control_failed</td>
+<td>158</td>
+<td>277</td>
+</tr>
+<tr>
+<td>T45</td>
+<td>approximate Q-learning of a flip-move value function</td>
+<td>passed</td>
+<td>best_support_139</td>
+<td>139</td>
+<td>278</td>
+</tr>
+<tr>
+<td>T46</td>
+<td>simulated annealing over support patterns with an exact sign oracle</td>
+<td>failed</td>
+<td>control_failed</td>
+<td></td>
+<td>279, 284</td>
+</tr>
+<tr>
+<td>T47</td>
+<td>pattern DPLL over sub-patterns with parity-law propagation</td>
+<td>passed</td>
+<td>infeasible</td>
+<td></td>
+<td>280, 285</td>
+</tr>
+<tr>
+<td>T48</td>
+<td>(3, 8) evolution strategy on flip-walk hyper-parameters</td>
+<td>passed</td>
+<td>best_support_139</td>
+<td>139</td>
+<td>281</td>
+</tr>
+<tr>
+<td>T49</td>
+<td>clonal selection algorithm (CLONALG)</td>
+<td>passed</td>
+<td>best_support_139</td>
+<td>139</td>
+<td>282</td>
+</tr>
+<tr>
+<td>T50</td>
+<td>PBIL estimation of distribution over the 621 pattern bits</td>
+<td>failed</td>
+<td>control_failed</td>
+<td></td>
+<td>283, 286</td>
+</tr>
+</tbody>
+</table>
+<p>Table 15.1 shows that no strict method produced a scheme of support at most 138 or of rank 22. The lowest support on this track is 139, reached by 19 of the 50 methods (the 18 with the outcome best_support_139 and T38, whose control failed). Seven methods ended infeasible, eight in a timeout, three with no result of the kind sought (none), one with no state of support at most 138 (T03), one at 141 (T06) and one at 142 (T37). Positive controls failed for 11 methods (T13, T15, T16, T18, T25, T27, T29, T38, T44, T46 and T50), and their negative results say nothing about their power (RESULT_phase11_methods.md, Sections <a class="xref" href="s01.html#sec-1">1</a> and <a class="xref" href="s03.html#sec-3">3</a>). The ledger holds more result lines than the table has rows, because some methods were run twice (T46, T47 and T50) and the T24 result line first stated a failed control and was corrected by appended lines; Section <a class="xref" href="s15.html#sec-15-9">15.9</a> lists the corrections.</p>
+<p>The reasons for the failed controls are recorded in the result lines. The control of the assembly program T13 failed twice, and its scored run, with a library of 14,653 distinct products, returned UNKNOWN at 1,200 s from a single-worker solver (entry 231). Four control attempts of the symmetric pattern search T15 failed, one of them because outdated code was launched, and in its scored run the proposed patterns were degenerate, with up to 25 of 27 positions in some products, so that the exact solver left all of them undecided (entry 233). The cube-and-conquer run T16 timed out in its controls, and its scored run completed no instance in 1,230 s (entry 234). The continuous methods T25, T27 and T29 reached a numerical residual of 0 in their controls but their exact landing failed (Section <a class="xref" href="s15.html#sec-15-9">15.9</a>). In stochastic tunnelling (T38) the rule that adapts the inverse temperature had the wrong sign and drove it to its floor of 0.05, so the walk was in effect an unbiased random walk above the record (entry 306); the corrected rule was run as T38.c1 to T38.c3. T44 built a new exact rank-23 integer scheme from the schoolbook scheme in its scored run but lowered it only to support 158 (entry 277).</p>
+<h3 id="sec-15-3">15.3 The sub-method track</h3>
+<p>The 90 configurations ended as follows: 19 at best support 139, 4 at 141, 3 at 142, 1 each at 143, 145 and 148, 6 with a failed control, 15 infeasible, 2 not runnable and 38 in a timeout. Nothing went below 139 (RESULT_phase11_methods.md, Section <a class="xref" href="s04.html#sec-4">4</a>). The configurations that ended infeasible are statements of the kind described in Section <a class="xref" href="s15.html#sec-15-4">15.4</a>, each limited to the inputs it processed. The six configurations whose controls failed are T27.c2, T42.c1, T43.c1, T44.c2, T49.c1 and T49.c2. The two that could not run are T04.c4, because no quadruple of pairwise-interacting products exists in the 139 classes (it was replaced by T04.c5, which uses connected quadruples), and T20.c3, which was registered but not run within the 6-hour budget.</p>
+<p>Many configurations changed the inputs rather than the algorithm: the 8,554 collection schemes not screened in Phase 10, the flip components of the four 139 classes over Z[1/3] and Z[1/24] at cap 142, the flip components of the BILR schemes and Laderman's scheme over Z[1/2], and the denser part of the collection. Others changed depths, penalties, step sizes or move sets. The configurations of the flip-based methods with the best supports were T31.c1, T32.c1, T39.c1 and T40.c1 at 141, and T33.c1, T34.c1, T35.c2, T36.c2, T37.c1, T38.c1, T38.c2, T41.c1, T41.c2, T44.c1 and T45.c1 at 139. Of the continuous methods with the exact landing of Section <a class="xref" href="s15.html#sec-15-6">15.6</a>, T22.c1, T24.c1, T27.c1 and T29.c1 reached 139. The degeneration configurations T02.c2, T05.c1, T05.c2 and T06.c2 reached 139, and T02.c1 reached 142 on the 667 of the 8,554 unscreened schemes that it processed. The gauge searches over the dense part of the collection reached 143 (T20.c1) and 148 (T20.c2).</p>
+<h3 id="sec-15-4">15.4 Exact statements of the strict and sub-method tracks</h3>
+<p>Several strict methods and configurations ended with a statement that holds over every field, or over a stated ring, for the inputs they processed. Table 15.2 collects them with their scope. A statement is complete when its configuration processed every instance in its declared input, and sampled otherwise; a sampled statement is provisional for the unsampled space.</p>
+<table>
+<thead>
+<tr>
+<th>id</th>
+<th>statement</th>
+<th>scope</th>
+<th>ledger</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>T01.c3</td>
+<td>no admissible sub-pattern at budget 138 in the flip components over Z[1/2] of the six BILR schemes and Laderman's scheme</td>
+<td>complete for 6,575 states with 54 distinct patterns; the components of two BILR schemes were truncated at 3,000 states</td>
+<td>379</td>
+</tr>
+<tr>
+<td>T03.c2</td>
+<td>no non-generic special point on any state of the flip components of the 139 classes over Z[1/3] and Z[1/24] at cap 142</td>
+<td>complete, 12,592 states</td>
+<td>384</td>
+</tr>
+<tr>
+<td>T07.c1</td>
+<td>no merge candidate: none of the 8,554 unscreened collection schemes has a pair of products with equal supports in two slots</td>
+<td>complete</td>
+<td>395</td>
+</tr>
+<tr>
+<td>T12, T12.c1, T12.c2</td>
+<td>no pattern within Hamming distance 6 meets the necessary cell conditions at support at most 137, for class D and for the collection centres at support-order indices 3 to 39 (37 schemes)</td>
+<td>complete for these centres; Smirnov's 139, Lane A, c235e, hks3, hks1783 and hks1784 undecided</td>
+<td>230, 453, 490, 492</td>
+</tr>
+<tr>
+<td>T14</td>
+<td>for 33 of 34 unions of two schemes, no sub-pattern with at most 23 products and support at most 137 meets the necessary cell conditions</td>
+<td>1 union undecided (laneA139 with hks4658)</td>
+<td>232</td>
+</tr>
+<tr>
+<td>T17.c1</td>
+<td>the instance space of T17 (freed products restricted to the original support minus a deletion set) is empty for every subset of freed products, at every budget up to 138 for the 139 schemes and up to 141 for the 142 schemes</td>
+<td>complete for nine starts</td>
+<td>462</td>
+</tr>
+<tr>
+<td>T18.c1</td>
+<td>51 candidate patterns of support 120 to 135 are infeasible over the reals, for all sign classes</td>
+<td>complete for these 51 patterns</td>
+<td>481</td>
+</tr>
+<tr>
+<td>T19, T19.c1 to T19.c3</td>
+<td>no sequence of at most 5 flips mod 3 (single flips, multiplier 1 or 2) leads from any of the four 139 classes to support at most 137 or to a product with a zero slot; for Smirnov's 139, none of at most 6</td>
+<td>depth 5 for the four classes, depth 6 for Smirnov's 139 only</td>
+<td>237, 457, 465, 484</td>
+</tr>
+<tr>
+<td>T47</td>
+<td>no support of a collection scheme contains a sub-pattern of size at most 137 that can carry a scheme of rank at most 23 with values <span class="math-i">\(\pm 1\)</span></td>
+<td>complete for 17,376 supports; <span class="math-i">\(\pm 1\)</span> values only</td>
+<td>285</td>
+</tr>
+<tr>
+<td>T47.c1</td>
+<td>no scheme of rank at most 23 and support at most 138 with entries in Z<span class="math-i">\(_{(2)}\)</span> (integers and rationals with odd denominators) has its support inside any of 17,451 supports</td>
+<td>complete for 13 start files, 62 strict 139 schemes and 17,376 collection supports; even denominators not covered</td>
+<td>434</td>
+</tr>
+<tr>
+<td>T11.c2</td>
+<td>no valid <span class="math-i">\(\pm 1\)</span> binomial scheme agreeing with a 139 class on 17 products has support at most 137</td>
+<td>sampled: 13 of 4 x 100,947 six-subsets</td>
+<td>493</td>
+</tr>
+<tr>
+<td>T16.c1, T16.c2</td>
+<td>no mod-3 scheme agreeing with a 139 class on the other 19 (or 18) products has support at most 137</td>
+<td>sampled: 111 of 35,420 four-subsets; 5 of 4 x 33,649 five-subsets</td>
+<td>466, 482</td>
+</tr>
+<tr>
+<td>T13.c1, T13.c2</td>
+<td>no exact assembly of at most 23 products with scalars in <span class="math-i">\(\{-2, -1, 1, 2\}\)</span> and support at most 137 inside a library</td>
+<td>sampled: 169 consecutive and 70 random libraries of 16 collection schemes with the products of the four 139 classes</td>
+<td>472, 491</td>
+</tr>
+<tr>
+<td>T17</td>
+<td>no support-137 sub-pattern in the sampled rebuild spaces</td>
+<td>sampled: 691 of 4 x 100,947 six-subsets</td>
+<td>235</td>
+</tr>
+</tbody>
+</table>
+<p>Table 15.2 shows that the complete statements concern sub-patterns, merges, special points, short flip paths and Hamming neighbourhoods of patterns, and that every statement about value rebuilds of the 139 classes on this track is a sample.</p>
+<p>The sub-pattern statements agree with the earlier ones. The four 139 classes are all-binomial: they have 27 one-term target cells and 68 two-term zero cells, so removing a coefficient always leaves a cell with one term or none unless a partner coefficient is removed as well. T17.c1 found, for each of its nine starts, no admissible deletion set of any size (entries 235 and 462). This agrees with the sub-pattern certificate of Section <a class="xref" href="s29.html#sec-29-4">29.4</a> and with the screens of Section <a class="xref" href="s14.html#sec-14-3">14.3</a>. T47.c1 widens the coefficient ring of such statements from <span class="math-i">\(\pm 1\)</span> to Z<span class="math-i">\(_{(2)}\)</span> by reduction modulo 2: the odd entries of such a scheme form an F2 scheme, so a parity-admissible sub-pattern is necessary.</p>
+<p>The flip-path statement of T19 differs from the closed components of Sections <a class="xref" href="s11.html#sec-11">11</a> and <a class="xref" href="s12.html#sec-12-3-2">12.3.2</a>. Its intermediate states may have any support, so no cap is imposed; on the other hand the depth is bounded by 5 or 6 flips, and plus transitions and reductions are not moves (entries 237 and 457).</p>
+<h3 id="sec-15-5">15.5 Rank 22 and rank 21 candidates</h3>
+<p>The rank-22 rebuilds of the sub-method track left 8 admissible rank-22 patterns undecided: T09.c1, with three freed products of Smirnov's 139 one of which vanishes, gave patterns of supports 143, 143, 143, 144, 144 and 144, and T09.c2, with two freed products of the BILR scheme addtlone, gave two patterns of support 183 for the pair of products 1 and 2 (entries 401, 402 and 409). The pattern solver had left them undecided only because it stops before it builds the equations when a pattern has more than 4,096 sign patterns. Configuration T09.c4 decided all 8. On each pattern some cells (15, 15, 15, 17, 17, 17, 28 and 28 of them) reduce, by integer combinations of the binomial cell equations, to <span class="math-i">\(D \cdot m = 0\)</span> or <span class="math-i">\(D = 0\)</span> with <span class="math-i">\(D = \pm 1\)</span> and <span class="math-i">\(m\)</span> a monomial, which is a contradiction in every characteristic. Independently, F2 parity, CP-SAT over F3 and F5 and Groebner bases over Q with a Rabinowitsch variable, equal to <span class="math-i">\(\{1\}\)</span>, gave the same answer. The binomial lattices are saturated, so one torus covers all complex solutions. The coordinating audit checked all 8 separately over F2 and F3 and found each infeasible over both fields (entry 411; RESULT_phase11_methods.md, Section <a class="xref" href="s07.html#sec-7">7</a>). The 8 patterns had not been stored by T09.c1 and T09.c2 and were regenerated by re-running the same integer programs; their sizes match the recorded ones, but their identity with the originals rests on the determinism of the integer program (RESULT_phase11_methods.md, Section <a class="xref" href="s09.html#sec-9">9</a>).</p>
+<p>The R-allowed track asked the corresponding question for R at the level of patterns. A rebuild frees <span class="math-i">\(k\)</span> products of R, which may take any supports or vanish, keeps the supports of the other products and asks for an admissible pattern within a budget; the subsets are taken up to an automorphism of R's pattern of order 2 given as a product permutation in entry 258, which leaves 901 representatives of the 1,771 triples and 4,465 of the 8,855 quadruples. Way R08 decided all 901 triples at budget 137, all infeasible: no scheme over any field with support at most 137 and rank at most 23 keeps the supports of any 20 products of R (entry 258). R08 covered the triples at budget 138 only for a sample of 120 of 901 representatives. Way R14, a SAT encoding of the same admissibility question, decided all 901 triples at budget 138 with R's own freed supports excluded: with 20 products of R kept, the only admissible pattern of support at most 138 over any field is R's own (entry 417). The report records the R08 sample and does not mention this R14 result.</p>
+<p>For four freed products at budget 137, R14 first stopped at its wall budget after 2,936 of the 4,465 representatives, with 2,933 UNSAT and 3 SAT (entries 417 and 418). Its continuation decided the remaining 1,529, with 1,528 UNSAT and 1 SAT (entry 449). The 4 SAT cases are admissible patterns in which only 2 of the 4 freed products are present, so they have rank 21, with supports 137, 137, 135 and 137. The pattern solver could not decide the first three, which have more sign patterns than its cap; a complex Levenberg-Marquardt search from 30 random starts each found no solution, which is evidence only. Way R17 refuted all four over every field by integer certificates with <span class="math-i">\(D = \pm 1\)</span> (20 of 24, 21 of 25, 24 of 26 and 23 of 27 multi-term cells give a contradiction), and for the first three also by a Groebner basis <span class="math-i">\(\{1\}\)</span> over Q with a Rabinowitsch variable (entries 448 and 450). The audit's F2 and F3 check, which alone would not decide them over Q, also finds infeasibility over both fields for each of the 4. With all 4,465 representatives decided, no scheme over any field with support at most 137 keeps the supports of any 19 of the 23 products of R (RESULT_phase11_methods.md, Section <a class="xref" href="s07.html#sec-7">7</a>; entry 449).</p>
+<p>The limits paragraph of the report for R-allowed round 2 states that the four-product statement remained partial at representative 2,936. That paragraph describes the state before the continuation; Section 7 of the report and ledger entry 449 give the completed statement. The statement was complete only from Phase 13 on. The continuation decided only the first admissible pattern of each freed set that was SAT at the level of the admissibility conditions, and freed set {3, 8, 16, 22} has 16 admissible patterns, so the statement rested on 1 of them. Phase 13 enumerated the 19 admissible patterns of the four such freed sets ({3, 8, 11, 16}, {3, 8, 16, 20}, {3, 8, 16, 22} and {8, 16, 20, 22}; each pattern of rank 21) and refuted all of them with integer certificates with <span class="math-i">\(D = \pm 1\)</span>, which hold over every field (ledger entries 580 and 581; Section <a class="xref" href="s17.html#sec-17-6">17.6</a>). The statement therefore stands as written; the 4,461 UNSAT freed sets and the completeness of the enumeration rest on uncertified UNSAT answers of one solver.</p>
+<p>This statement and the rebuild certificates of Table 1 cover different neighbourhoods. Table 1 keeps 19 products of the 138 with their values and frees 4, modulo 3 or modulo 5, for schemes whose coefficients are units at that prime. R14 and R17 keep only the supports of the 19 products, let every value change, and hold over every field, but they do not cover schemes in which one of the 19 kept products gains a position.</p>
+<h3 id="sec-15-6">15.6 Heuristic, continuous and learning methods, and the strength of their controls</h3>
+<p>Most of the strict methods are heuristics, and their negative results show what their moves reach in the budget given, not what exists.</p>
+<p>The flip-based methods T31 to T45, T48 and T49 and their configurations used exact integer flips, in some configurations over Z[1/2] or over F5 with lifting, and some added plus transitions, that is excursions to rank 24 and back. They all ended at support 139 or above. In slice 3 all search used exact integer flips with coefficients of absolute value at most 2 and multipliers <span class="math-i">\(\pm 1\)</span> only, so its results show what this move set reaches and not what richer rings or moves could reach. The Wang-Landau configuration T35.c2 made 3241 plus-transition attempts over Z[1/2], 2705 of which returned from rank 24 to rank 23, with no rank 22 and no energy below 139 (entry 543). The fresh-scheme method T44.c1 built four new rank-23 integer schemes from the schoolbook scheme and lowered them to 139, 142, 145 and 149; the support-139 scheme is equal to class D under the cyclic slot map applied twice, so a walk from the schoolbook alone reached a known 139 class (entry 435).</p>
+<p>The positive controls of these methods were weak, and the report says so. In slice 3 the control was to recover support 139 or less from a 139 class perturbed by 200 random flips; a plain greedy baseline also passed it in 8 s, and with 30-flip perturbations all methods passed within 12 s. In slice 4 support-raised copies of a 139 fell back to 139 within a few hundred steps. The configurations of T31 to T40 used a fallback control on four collection schemes with targets 141 and 142, which the greedy baseline also reaches, because no collection scheme of support 144 to 157 reachable to 139 was found (entries 540 to 545). For the configurations of T41 to T50 a calibration run fixed a yardstick: plain Metropolis walks from 30 collection schemes of support 150 to 160 reached support 139 after 27.5 s, and the configurations that failed this control (T42.c1, T43.c1, T49.c1 and T49.c2) are slower than the yardstick (entry 445). Passing these controls confirms that an implementation works. It does not show that a method can cross the barrier below 139 (RESULT_phase11_methods.md, Section <a class="xref" href="s09.html#sec-9">9</a>).</p>
+<p>The continuous methods T21 to T30 minimised the residual of the Brent equations together with a sparsity penalty or constraint, from allowed starts perturbed by noise and from random states, and then tried to land on an exact scheme. The exact landing passed the support pattern of the numerical solution to the Phase 10 pattern solver, then to a library of rounding, factor-solving and zero-snapping steps, and finally to a walk that snaps one coordinate to zero at a time with the pattern solver after each zero. The landing library changed during slice 2: T21 to T23, and the first tries of T24 to T26, used an earlier version without the factor-solve and zero-snap stages. Frank-Wolfe (T30) made 8 exact landings with supports 139, 141, 141, 145, 146, 146, 146 and 149. Its support-139 landing came from Smirnov's 139 with 7 products removed, and a correction line records that the re-completion returned exactly the removed products, so it is a re-find of the start (entries 339 and 340). Gauge sparsification over GL3(Z)<span class="math-i">\(^3\)</span> (T20) processed 5,863 schemes; 1,010 of them have a gauge image sparser than the stored one, mostly by 1 to 3, and no image is below 139 (entry 238).</p>
+<h3 id="sec-15-7">15.7 The R-allowed track and 27 new classes</h3>
+<p>The R-allowed track is not independent of R and is not scored. Its eleven ways are listed in Table 15.3, with the number of verified support-138 schemes each produced and the number of new classes among them (RESULT_phase11_methods.md, Section <a class="xref" href="s05.html#sec-5">5</a>).</p>
+<table>
+<thead>
+<tr>
+<th>way</th>
+<th>algorithm</th>
+<th>results</th>
+<th>new classes</th>
+<th>best support</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>R07</td>
+<td>p-adic Hensel lifting of random F<span class="math-i">\(_p\)</span> points of R's pattern variety (<span class="math-i">\(p\)</span> = 11, 13, 17, 19, 23, 29) with rational reconstruction</td>
+<td>12</td>
+<td>8</td>
+<td>138</td>
+</tr>
+<tr>
+<td>R08</td>
+<td>pattern rebuild of R with 3 and 4 freed products (CP-SAT admissibility model and the Phase 10 pattern solver)</td>
+<td>0</td>
+<td>0</td>
+<td></td>
+</tr>
+<tr>
+<td>R09</td>
+<td>real Gauss-Newton and trust-region least squares on R's pattern, rounding and 120-digit recognition</td>
+<td>6</td>
+<td>6</td>
+<td>138</td>
+</tr>
+<tr>
+<td>R10</td>
+<td>CP-SAT over small integer numerators with a common denominator on R's pattern</td>
+<td>10</td>
+<td>0</td>
+<td>138</td>
+</tr>
+<tr>
+<td>R11</td>
+<td>rational flip-component BFS of <span class="math-i">\(S(5/2)\)</span>, <span class="math-i">\(S(7/2)\)</span> and <span class="math-i">\(S(11/2)\)</span> with multipliers involving 5, 7 and 11, cap 140, and exact toric degeneration</td>
+<td>0</td>
+<td>0</td>
+<td>138</td>
+</tr>
+<tr>
+<td>R12</td>
+<td>numerical continuation from R along its pattern variety, 120-digit landing and rational recognition</td>
+<td>6</td>
+<td>0</td>
+<td>138</td>
+</tr>
+<tr>
+<td>R13</td>
+<td>multimodular reconstruction: discrete-log solution of the binomial torus modulo primes near 2000 to 4500, CRT and rational reconstruction</td>
+<td>6</td>
+<td>5</td>
+<td>138</td>
+</tr>
+<tr>
+<td>R14</td>
+<td>complete admissibility decisions for rebuilds of R by CDCL SAT</td>
+<td>0</td>
+<td>0</td>
+<td></td>
+</tr>
+<tr>
+<td>R15</td>
+<td>exact rational interpolation of the family along one slice of R's pattern variety</td>
+<td>12</td>
+<td>3</td>
+<td>138</td>
+</tr>
+<tr>
+<td>R16</td>
+<td>prescribed class invariant from a rational parametrisation of the conic <span class="math-i">\(j^2 - j = s^2\)</span>, imposed as a trace equation</td>
+<td>6</td>
+<td>5</td>
+<td>138</td>
+</tr>
+<tr>
+<td>R17</td>
+<td>exact decision of the admissible rank-21 patterns of R14 by integer certificates and Groebner bases</td>
+<td>0</td>
+<td>0</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<p>Table 15.3 shows that seven ways produced 58 verified support-138 schemes, 27 of them in classes not known before, and that every scheme lies on R's pattern. R14 is one way with two result lines, the registered run and its continuation. Every rational point of R's pattern is a member <span class="math-i">\(S(v)\)</span>, so the novelty of these schemes is the route that produced them and their values of <span class="math-i">\(j\)</span>, not their pattern (entry 241). The ways differ in which values of <span class="math-i">\(j\)</span> they reach. CP-SAT over small numerators with a common denominator (R10) reached only <span class="math-i">\(j = -1/8\)</span> and <span class="math-i">\(j = 1\)</span>, that is A and R (entries 248 and 249). Real Gauss-Newton started in R's sign orthant (R09) reached values of <span class="math-i">\(j\)</span> near 1 (entry 246). Hensel lifting (R07) reached heights up to <span class="math-i">\(1.9 \cdot 10^9\)</span>, because its free coordinates are arbitrary residues (entry 241). R16 prescribed <span class="math-i">\(j = 1/(1 - m^2)\)</span> through the trace <span class="math-i">\(\mathrm{tr}(A_3 B_{10} C_{10} A_{10} B_3 C_3)\)</span>, whose value on R is 1/2, and in every case the recomputed <span class="math-i">\(j\)</span> equals the prescribed one (entry 416). The rational BFS of R11 stopped at its 300 s limit for each start (1446, 1275 and 913 states at cap 140), so its components are not closed; it reached no state of support at most 138 other than the start (entry 251).</p>
+<p>Table 15.4 lists the 27 new classes. For each, <span class="math-i">\(v\)</span> and <span class="math-i">\(v/(2v - 1)\)</span> are the two family parameters with that <span class="math-i">\(j\)</span>; both are rational because <span class="math-i">\(j^2 - j\)</span> is a rational square in every case. The coordinating audit computed <span class="math-i">\(j\)</span> from the traces of each saved file, and the value 49/45, which two ways reached, is counted once (RESULT_phase11_methods.md, Section <a class="xref" href="s06.html#sec-6">6</a>).</p>
+<table>
+<thead>
+<tr>
+<th>j</th>
+<th>v</th>
+<th>v/(2v - 1)</th>
+<th>files</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>-10491121/12960</td>
+<td>3239/6480</td>
+<td>-3239/2</td>
+<td>R07_6.json</td>
+</tr>
+<tr>
+<td>-4826809/199755</td>
+<td>2197/4439</td>
+<td>-2197/45</td>
+<td>R07_11.json</td>
+</tr>
+<tr>
+<td>-1225/144</td>
+<td>35/72</td>
+<td>-35/2</td>
+<td>R07_4.json</td>
+</tr>
+<tr>
+<td>-1/360</td>
+<td>1/20</td>
+<td>-1/18</td>
+<td>R07_2.json</td>
+</tr>
+<tr>
+<td>-625/8993376</td>
+<td>25/3024</td>
+<td>-25/2974</td>
+<td>R07_12.json</td>
+</tr>
+<tr>
+<td>-1/8300160</td>
+<td>1/2882</td>
+<td>-1/2880</td>
+<td>R07_10.json</td>
+</tr>
+<tr>
+<td>144/119</td>
+<td>12/7</td>
+<td>12/17</td>
+<td>R07_8.json</td>
+</tr>
+<tr>
+<td>3025/624</td>
+<td>55/6</td>
+<td>55/104</td>
+<td>R07_9.json</td>
+</tr>
+<tr>
+<td>1611139321/1606161960</td>
+<td>40139/37908</td>
+<td>40139/42370</td>
+<td>R09_3.json</td>
+</tr>
+<tr>
+<td>104329/103488</td>
+<td>323/294</td>
+<td>323/352</td>
+<td>R09_1.json</td>
+</tr>
+<tr>
+<td>818589321/808786160</td>
+<td>28611/25480</td>
+<td>28611/31742</td>
+<td>R09_2.json</td>
+</tr>
+<tr>
+<td>27008809/26389440</td>
+<td>5197/4410</td>
+<td>5197/5984</td>
+<td>R09_5.json</td>
+</tr>
+<tr>
+<td>68960335609/66694290000</td>
+<td>262603/215000</td>
+<td>262603/310206</td>
+<td>R09_4.json</td>
+</tr>
+<tr>
+<td>6561/6272</td>
+<td>81/64</td>
+<td>81/98</td>
+<td>R09_6.json</td>
+</tr>
+<tr>
+<td>-2209/192</td>
+<td>47/96</td>
+<td>-47/2</td>
+<td>R13_3.json</td>
+</tr>
+<tr>
+<td>-10201/13824</td>
+<td>101/256</td>
+<td>-101/54</td>
+<td>R13_5.json</td>
+</tr>
+<tr>
+<td>-49/576</td>
+<td>7/32</td>
+<td>-7/18</td>
+<td>R13_4.json</td>
+</tr>
+<tr>
+<td>3025/216</td>
+<td>55/2</td>
+<td>55/108</td>
+<td>R13_6.json</td>
+</tr>
+<tr>
+<td>421201/2592</td>
+<td>649/2</td>
+<td>649/1296</td>
+<td>R13_2.json</td>
+</tr>
+<tr>
+<td>49/45</td>
+<td>7/5</td>
+<td>7/9</td>
+<td>R15_11.json, R16_1.json</td>
+</tr>
+<tr>
+<td>169/144</td>
+<td>13/8</td>
+<td>13/18</td>
+<td>R15_4.json</td>
+</tr>
+<tr>
+<td>225/176</td>
+<td>15/8</td>
+<td>15/22</td>
+<td>R15_12.json</td>
+</tr>
+<tr>
+<td>64/63</td>
+<td>8/7</td>
+<td>8/9</td>
+<td>R16_6.json</td>
+</tr>
+<tr>
+<td>81/77</td>
+<td>9/7</td>
+<td>9/11</td>
+<td>R16_3.json</td>
+</tr>
+<tr>
+<td>100/91</td>
+<td>10/7</td>
+<td>10/13</td>
+<td>R16_4.json</td>
+</tr>
+<tr>
+<td>121/105</td>
+<td>11/7</td>
+<td>11/15</td>
+<td>R16_5.json</td>
+</tr>
+<tr>
+<td>64/55</td>
+<td>8/5</td>
+<td>8/11</td>
+<td>R16_2.json</td>
+</tr>
+</tbody>
+</table>
+<p>Table 15.4 shows 27 new values of <span class="math-i">\(j\)</span>, of which 8 come from R07, 6 from R09, 5 from R13, 3 from R15 and 5 from R16. Together with the 62 classes of Phase 10 they make 89 pairwise inequivalent classes of support 138, all on the support pattern of R. Novelty was checked against the 62 known classes and against the classes of the track itself, not against the other fragments of Phase 11 (RESULT_phase11_methods.md, Section <a class="xref" href="s09.html#sec-9">9</a>); in round 2 the check used the 62 classes, the 19 of round 1 and the 122 rows of audit/audit_rows.jsonl as of 15:50.</p>
+<h3 id="sec-15-8">15.8 Support-139 schemes from the strict and sub-method tracks</h3>
+<p>The workers saved 198 valid support-139 schemes. All 198 lie on the support pattern shared by the four known support-139 classes and have the trace fingerprint that those four share, so none is shown to be new. The fingerprint does not separate the four known classes, and the pairwise equivalence test, at about five minutes per pair, was not run on them in Phase 11 (RESULT_phase11_methods.md, Section <a class="xref" href="s08.html#sec-8">8</a>). Further support-139 states were reached but not saved: in slice 3 at most 5 support-139 states were saved per scored run, while T33 visited 78 distinct support-139 states, T40 15, T32 7 and T38 6, and the rest are archived in slice3/out without one-by-one re-verification. In slice 4 the candidate recorder of T41 and T45 had a cap of 25 files, so 15 and 24 further distinct support-139 states were counted but never written.</p>
+<p>A later run, recorded in the ledger on 14 November 2026 as part of the Phase 12 work (entry 551), tested the 198 files for equivalence under GL3(F3)<span class="math-i">\(^3\)</span> and the slot permutations against the four known classes. It found 87 distinct schemes, up to product order and scalars, of which 17 are in the class of Lane A, 27 in class D, 21 in c235e and 22 in Smirnov's class, and no scheme outside the four known classes. That test works modulo 3, and equivalence modulo 3 does not imply equivalence over Q: R and A are one scheme modulo 3 but are inequivalent over Q (Section <a class="xref" href="s29.html#sec-29-3">29.3</a>).</p>
+<h3 id="sec-15-9">15.9 Limits, deviations and independence</h3>
+<p>The report lists the exceptions to the rules that the workers declared, by slice and round (RESULT_phase11_methods.md, Section <a class="xref" href="s09.html#sec-9">9</a>, with the output files named there). They fall into five groups.</p>
+<p>Coverage and budgets. The machine was fully loaded for much of the day, at about 8.4 busy cores, so one-core runs received 25 to 60% of a core. In the configurations of T01 to T10, 27 of 31 had partial coverage and hit their wall caps; for example T01.c1 covered 2,372 of the 8,554 unscreened schemes, T02.c1 667, T08.c1 189, T05.c1 66 of 2,000, T06.c1 22 of 193, T10.c1 97 of 4,000 and T10.c2 499 of 13,376. All negatives from these configurations are provisional and limited to the inputs processed. Wall caps were lowered below the registered values for 14 configurations, by 1 to 6 minutes each, and T10.c3 ran 708 s, above its registered 8 minutes, because the deadline check could not interrupt its exact core decisions at <span class="math-i">\(K = 6\)</span>. Scored budgets were 12 to 13 minutes in the configurations of T21 to T30, 15 minutes in slice 2, 12 minutes in slices 3 and 4, and 9 to 15 minutes in the configurations of T41 to T50, below the 20-minute maximum. For T31 to T40 only 12 of the 21 prepared configurations were registered and run, and their scored budgets were cut from 7 or 8 minutes to 3 or 4, because waiting for run approvals took about 1 h 10 min; the total time was about 6 h 40 min, over the budget of 6 h. T20 and its configurations reached the collection only up to support-order index 15,008, leaving 2,367 schemes of support 166 to 186 unprocessed, and the integer collection was sampled, not covered, by the continuous methods. Many configurations reached only part of their declared start schedule. The R-allowed way R08 covered 48 of its 400 registered four-product samples, and R11's BFS stopped at its wall limit for each start. Only three new ways (R14 to R16) were run in round 2 of the R-allowed track; lattice-reduction recognition, p-adic Newton from other residue fields, special fibres of degenerations and the four-product search for new patterns at budget 138 were not attempted for lack of time.</p>
+<p>Substituted inputs and platform faults. The sandboxed tools could not start for about the first 3 hours of the R-allowed track, whose runs were therefore driven from the control-plane kernel on a private working copy. Sandboxed kernels could not open the project folder for about the first 3.5 hours of slice 4 and in the configurations of T01 to T10, and slice 1 worked from a mirror of the folder. Starts were therefore rebuilt and verified from archive copies or copied by hand (one Laderman row was mistyped and then fixed), and in slice 4 the integer collection was regenerated from the public expression file (17,376 valid schemes) instead of being read from hks_all.npy (10.8 MB, kept in the project repository and not in the archive); slice 1 confirmed that the copy it rebuilt is byte-identical to the host file. The R-allowed track took R from phase10_search/rebuild/R.txt and the Phase 9 and 10 tools from their archives. The first launch of T10.c2 was killed by the session outage at 16:20 and was relaunched unchanged, T20's first scored attempt crashed on a missing library path, Maple could not be used because its licence was refused in the sandbox (the Groebner computations used sympy), and the R16 run was held once by the platform's safety check and repeated unchanged. About 50 minutes of slice 2 were lost to start-up failures and an idle gap.</p>
+<p>Registration and records. T38.c1, T38.c2 and T38.c3 were registered after their scored runs had executed and are flagged as late registrations; their controls ran afterwards, and T38.c3's scored run was cut to 143 s of 240 s by a stop file. A calibration run was launched at 17:30 without approval after a blocked launch; it was disclosed and used only for the design of controls. In the R-allowed track the fragment was kept on a private working copy and copied to the project file only at about 14:20 and at the end, so its registration lines did not reach the project file before each run in real time. Controls were changed after failures and re-run, each change recorded by an amendment line, and in slice 2 the parameters of T27 and T29 were changed during development before their recorded controls. Positive controls of T01 to T10 ran once per parent and were reused by every configuration, and several configurations of T12 to T20 reused a parent's or a sibling's control. Correction lines were appended for wrong notes in the result lines of T09.c2 and T04.c5 (entries 409 and 408) and of R10 and R12 (entries 249 and 255), for the registration line of R09.c2 (entry 259), the outcome code of the first R14 line (entry 418), the last sentence of T12.c2 (entry 492), the T24 line that wrongly stated a failed control and the T23 control text and T25 pattern count (entries 332, 337, 338 and 341), and registration lines of T22, T27, T28 and T29 that stated a control noise of 0.3 where 0.2 was used, because of a default-argument bug (entries 342 to 345). A correction line for T41 records that all 25 written candidates were later copied and verified, while the other 15 support-139 states of that run were never written (entry 288).</p>
+<p>Substitute instruments. In slice 4, T42 used SAT re-completion over Z with entries in <span class="math-i">\(\{-1, 0, 1\}\)</span> instead of the Phase 10 rational pattern solver, which needs Phase 9 modules, and T46, T47 and T50 decide patterns for values <span class="math-i">\(\pm 1\)</span> only; the statement of T47 therefore covers <span class="math-i">\(\pm 1\)</span> schemes, and T47.c1 widens it to Z<span class="math-i">\(_{(2)}\)</span>. T44 went through three versions, and T46 and T50 were re-run as second versions after an energy defect in the first. In slice 1 the 11 patterns forwarded from T15 to T18 were evaluated on a sample of 128 sign classes each, which is not a decision; T18.c1 later decided them. Novelty of support-139 landings in the configurations of T21 to T30 was judged with a cheap symmetry invariant, so their status is provisional.</p>
+<p>Independence. The background review of the workers' transcripts raised one medium finding and three low ones. The medium one concerns slice 1, whose worker extracted the Python files of the phase10_search archive into its workspace and read the source of family_more.py, a file on the strict track's forbidden list. The worker disclosed this: the file was scanned for import names and never run, and no R data was loaded (ledger entry 239). Slice 1 produced nothing below support 139, so no Phase 11 result depends on that file, but the independence of T11 to T20 holds with this qualification. The low findings are stale docstrings in code that was run as written (slice1/common.py, slice4/s4lib.py and track3b/t12c.py); the code is kept as run and the report corrects its documentation. In the configurations of T21 to T30 the exact landing imported helper functions of family138 and classify138 through the Phase 10 pattern solver; nothing was called on R and no support-138 file was opened.</p>
+<h3 id="sec-15-10">15.10 Points, and what Phase 11 changes</h3>
+<p>Under the pre-registered scale the strict track and the sub-method track score 0, because their lowest support is 139. The R-allowed track is not independent of R and is not scored; its 27 new classes are recorded as results of that track (RESULT_phase11_methods.md, Section <a class="xref" href="s10.html#sec-10">10</a>).</p>
+<p>Phase 11 changed four things. First, 89 pairwise inequivalent classes of support 138 are known, all on the support pattern of R and all derived from R. Second, 50 algorithms and 90 configurations run from starts that do not derive from R reached support 139 at best, within the coverage stated in Section <a class="xref" href="s15.html#sec-15-9">15.9</a>. Two walks of Phase 12 later reached support 138 from such starts (Sections <a class="xref" href="s16.html#sec-16-2-1">16.2.1</a> and <a class="xref" href="s16.html#sec-16-3">16.3</a>). In Phase 13 one more GPU walk with plus transitions, from a third collection scheme (hks15966), reached 138 on the pattern of the 138, and its state lifts to an exact scheme of a known class (Section <a class="xref" href="s17.html#sec-17-7">17.7</a>). Third, several statements now hold over every field: no scheme of support at most 137 keeps the supports of any 19 of the 23 products of R (complete only since Phase 13, Section <a class="xref" href="s15.html#sec-15-5">15.5</a>); with 20 products kept, R's own pattern is the only admissible pattern of support at most 138; the 8 rank-22 and 4 rank-21 candidate patterns met by the rebuilds have no solution; and the complete statements of Table 15.2 hold for their inputs; later phases added the five-product statements of Section <a class="xref" href="s18.html#sec-18-6">18.6</a> and the library statements of Sections <a class="xref" href="s18.html#sec-18-7">18.7</a> and <a class="xref" href="s19.html#sec-19-5">19.5</a> to <a class="xref" href="s19.html#sec-19-7">19.7</a>. Fourth, the support-139 schemes reached by the independent methods all lie on the common pattern of the four known classes. The hill score did not change.</p>
+<nav class="pn" aria-label="Previous and next section"><a rel="prev" href="s14.html">Previous: 14. Phase 10: more members of the family, and searches that can go below 138</a><a rel="next" href="s16.html">Next: 16. Phase 12: GPU flip-graph walks, lifting, and the CPU work beside them</a></nav>
+</main>
+</div>
+<footer class="foot">
+<div class="foot-inner">
+<p>Built from commit <a href="https://github.com/sarang-kernel/mm3x3-sparse-schemes/tree/678567e161aca89afc6cfd34ccd9b21a44031e35"><code>678567e161ac</code></a> of <a href="https://github.com/sarang-kernel/mm3x3-sparse-schemes">sarang-kernel/mm3x3-sparse-schemes</a>, committed 16 December 2026, 04:39 UTC. Code is under the MIT licence; data, text and records are under CC BY 4.0. <a href="../cite.html">How to cite</a>.</p>
+</div>
+</footer>
+</body>
+</html>

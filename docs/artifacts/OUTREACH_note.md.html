@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Outreach note (draft for the user to send; adapt the greeting per recipient) | Sparse rank-23 schemes</title>
+<meta name="description" content="Record of a computational search for sparse rank-23 schemes for 3x3 matrix multiplication: results, certificates, data and failures.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&family=Schibsted+Grotesk:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="../../assets/site.css">
+<script defer src="../../assets/site.js"></script>
+</head>
+<body data-root="../../">
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+<div class="top-inner">
+<a class="brand" href="../../index.html">Sparse rank-23 schemes<span class="brand-sub"> for 3×3 matrix multiplication</span></a>
+<nav class="nav" aria-label="Site"><a href="../../index.html">Overview</a><a href="../../results.html">Results</a><a href="../../paper.html">Paper</a><a href="../../report/index.html">Report</a><a href="../../phases.html">Phases</a><a href="../../schemes.html">Schemes</a><a href="../../ledger.html">Ledger</a><a href="../../docs/index.html" aria-current="page">Documents</a><a href="../../files/index.html">Files</a><a href="../../figures.html">Figures</a><a href="../../references.html">References</a><a href="../../downloads.html">Downloads</a><a href="../../search.html">Search</a></nav>
+</div>
+</header>
+<div class="frame no-side">
+
+<main id="main" class="main">
+<p class="crumbs"><a href="../index.html">Documents</a> / <a href="../../files/artifacts/index.html">artifacts</a> / OUTREACH_note.md</p><p class="meta">4.4 KB. <a href="https://github.com/sarang-kernel/mm3x3-sparse-schemes/blob/678567e161aca89afc6cfd34ccd9b21a44031e35/artifacts/OUTREACH_note.md">View on GitHub</a>, <a href="https://raw.githubusercontent.com/sarang-kernel/mm3x3-sparse-schemes/678567e161aca89afc6cfd34ccd9b21a44031e35/artifacts/OUTREACH_note.md">raw Markdown</a>.</p><article class="doc"><h1 id="outreach-note-draft-for-the-user-to-send-adapt-the-greeting-per-recipient">Outreach note (draft for the user to send; adapt the greeting per recipient)</h1>
+<p>Subject: 3×3 matrix multiplication at rank 23 — data request and an open question about rank 22 over F_3 / Z[1/2]</p>
+<p>Dear [Dr Smirnov / Prof. Kauers / Prof. Heule / Mr Tomar / Mr Perminov],</p>
+<p>I am running an independent, fully documented search campaign on the 3×3 matrix-multiplication tensor (rank 23; support, i.e. number of nonzero coefficients, as the secondary objective).  The archive — code, pre-registrations, logs, exact certificates and DRAT proofs — is public [link], and I would like to ask for specific data or advice, with full attribution in anything that results.</p>
+<p>What we have:</p>
+<ul>
+<li>An exact rank-23 scheme of support 138 with coefficients ±2^k (k ∈ [−3, 3]), one below Smirnov's 139; its attribution is unresolved and we would value any pointer to a prior source.</li>
+<li>Exact certificates (mod 3 and mod 5, with sampled drat-trim-checked proofs) that no support-137 scheme lies within 5 products of it, and that no support-138 scheme lies within 5 products of the published 139.</li>
+<li>After arXiv 2610.11823 (rank over F_2 is 23): exact exclusions of rank 22 over F_3 for Z3-cyclic (f = 19, 22) and all S3-symmetric schemes with 16 fixed products; and a proof that no rank-22 decomposition over C shares ≥ 20 of its 23 terms with any known rank-23 scheme (≥ 19 over F_3).</li>
+<li>5.3 × 10^9 flip-graph moves mod 3/5/7 from all 17,376 published schemes with no rank reduction; and the observation that mod 3 Laderman's scheme is an isolated flip-graph vertex while Smirnov's family lies in a component with &gt; 10^6 states.</li>
+</ul>
+<p>Requests:</p>
+<ol>
+<li>[Smirnov] Could you share the explicit border-rank-20 approximate algorithm for ⟨3,3,3⟩ (the ε-polynomial factor matrices)?  We want to test whether its error tensor has small exact rank at ε a power of 2 — a route to a rank-22 scheme over Z[1/2], which is the only ring left open by the F_2 result.</li>
+<li>[Kauers] Do your flip-graph collections include runs over Z_3 (not Z_2) for 3×3, and were any rank-22 states ever observed before verification?  Also: is a list of the flip-component structure of the HKS schemes mod 2 available?</li>
+<li>[Heule] Would the matrix-challenges benchmark accept a set of rank-22 mod-3 symmetric instances (cyclic f ∈ {1,…,16}, mirror classes) that timed out for us at 30 min?  They are small (≈ 30 k variables) and open.</li>
+<li>[Tomar] From your enumeration statistics (nodes, leaves, time per leaf), could you estimate what a complete decision over F_3 would cost, and whether the capacity tables generalise?  Our crude scaling model gives ≥ 10^9 vCPU-h, which we suspect is too pessimistic.</li>
+<li>[Perminov] Have your Z_3 runs on 3×3 recorded the minimum rank reached and the number of distinct schemes visited?  We would like to compare component statistics.</li>
+</ol>
+<p>I am happy to share any of our data in return and to acknowledge any help explicitly.</p>
+<p>With thanks and best regards,
+[name, affiliation, link to archive]</p>
+<h2 id="addendum-22-oct-2026--items-to-add-to-the-note-after-phase-6">Addendum (22 Oct 2026) — items to add to the note after phase 6</h2>
+<p>What we have, continued:</p>
+<ul>
+<li>Four pairwise inequivalent exact (±1) rank-23 schemes of support 139 over F_3 under GL3(F3)^3 ⋊ S3 (Smirnov's, the HKS scheme 11a3b3d2j4n/i41w163c235e-000, and two that match nothing in the HKS collection under a pencil-rank invariant that separates 17,366 of its 17,376 schemes); all four are 4-product rigid at support 138 mod 3 (8,855/8,855 UNSAT each).  [Heule / Kauers] Are the two unmatched 139s known to you?  Files attached (<code>laneA_139.txt</code>, <a class="path" href="https://github.com/sarang-kernel/mm3x3-sparse-schemes/blob/678567e161aca89afc6cfd34ccd9b21a44031e35/artifacts/new139_classD_flip_of_hks_10a4b4dj4n.txt"><code>new139_classD_flip_of_hks_10a4b4dj4n.txt</code></a>).</li>
+<li>A theorem over F_3: no decomposition of rank &lt; 26 is invariant under simultaneous conjugation by a Singer cycle of order 13 (orbit-equation argument, 2-minute exact computation, controls included), closing an instance CaDiCaL could not decide in 4 h.  [Kauers / Moosbauer] Is this known, and does the orbit-equation reduction appear in your symmetric-scheme work?</li>
+<li>Exhaustive mod-3 flip-graph census of all 318 known schemes (floors ≥ 139 except the 138's own basin) and a barrier measurement: rank-24 excursions from Smirnov's basin return to it at every support cap up to 158 (319 M excursions).  [Perminov] This is the component statistic we would most like to compare with your Z_3 data.</li>
+<li>The exact Z[1/2] flip component of Smirnov's 139 under support cap 145 exceeds 1.5 M states on our machine; [anyone with a 64 GB machine] closing it (and the 138's) is a 10-GB, few-hour job with our <code>flipbfs_dy.c</code>.</li>
+</ul>
+</article>
+</main>
+</div>
+<footer class="foot">
+<div class="foot-inner">
+<p>Built from commit <a href="https://github.com/sarang-kernel/mm3x3-sparse-schemes/tree/678567e161aca89afc6cfd34ccd9b21a44031e35"><code>678567e161ac</code></a> of <a href="https://github.com/sarang-kernel/mm3x3-sparse-schemes">sarang-kernel/mm3x3-sparse-schemes</a>, committed 16 December 2026, 04:39 UTC. Code is under the MIT licence; data, text and records are under CC BY 4.0. <a href="../../cite.html">How to cite</a>.</p>
+</div>
+</footer>
+</body>
+</html>

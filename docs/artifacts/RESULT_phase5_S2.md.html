@@ -1,0 +1,434 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RESULTphase5S2 — metaheuristics &amp; physics-inspired slice (phase 5) | Sparse rank-23 schemes</title>
+<meta name="description" content="Record of a computational search for sparse rank-23 schemes for 3x3 matrix multiplication: results, certificates, data and failures.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&family=Schibsted+Grotesk:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="../../assets/site.css">
+<script defer src="../../assets/site.js"></script>
+</head>
+<body data-root="../../">
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+<div class="top-inner">
+<a class="brand" href="../../index.html">Sparse rank-23 schemes<span class="brand-sub"> for 3×3 matrix multiplication</span></a>
+<nav class="nav" aria-label="Site"><a href="../../index.html">Overview</a><a href="../../results.html">Results</a><a href="../../paper.html">Paper</a><a href="../../report/index.html">Report</a><a href="../../phases.html">Phases</a><a href="../../schemes.html">Schemes</a><a href="../../ledger.html">Ledger</a><a href="../../docs/index.html" aria-current="page">Documents</a><a href="../../files/index.html">Files</a><a href="../../figures.html">Figures</a><a href="../../references.html">References</a><a href="../../downloads.html">Downloads</a><a href="../../search.html">Search</a></nav>
+</div>
+</header>
+<div class="frame no-side">
+
+<main id="main" class="main">
+<p class="crumbs"><a href="../index.html">Documents</a> / <a href="../../files/artifacts/index.html">artifacts</a> / RESULT_phase5_S2.md</p><p class="meta">19.4 KB. <a href="https://github.com/sarang-kernel/mm3x3-sparse-schemes/blob/678567e161aca89afc6cfd34ccd9b21a44031e35/artifacts/RESULT_phase5_S2.md">View on GitHub</a>, <a href="https://raw.githubusercontent.com/sarang-kernel/mm3x3-sparse-schemes/678567e161aca89afc6cfd34ccd9b21a44031e35/artifacts/RESULT_phase5_S2.md">raw Markdown</a>.</p><article class="doc"><h1 id="result_phase5_s2--metaheuristics--physics-inspired-slice-phase-5">RESULT_phase5_S2 — metaheuristics &amp; physics-inspired slice (phase 5)</h1>
+<p>Generated 2026-10-20 19:04 from <a class="path" href="https://github.com/sarang-kernel/mm3x3-sparse-schemes/blob/678567e161aca89afc6cfd34ccd9b21a44031e35/artifacts/scoreboard_S2.jsonl"><code>scoreboard_S2.jsonl</code></a> (one JSONL line per method event; the last DONE / NOT-RUNNABLE / run-by-lead
+record per method is reported).  Scoring follows PREREG_phase5.md: a point requires an exact rational rank-23 scheme of support &lt;= 138
+(or any rank &lt;= 22) that passes the independent verifier <code>src/verify.py</code> (729 Brent identities recomputed from the matrix-product
+definition + 200 random integer matrix products) and was reached without seeding from the 138's flip component.</p>
+<p><strong>Total points: 0.  Methods in slice: 28; run here: 21; not runnable: 2; already run by lead: 5.  CPU-hours (scored + gate runs logged in the scoreboard): 7.6.</strong></p>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>approach</th>
+<th>promise</th>
+<th>decision</th>
+<th>gate</th>
+<th>budget</th>
+<th>best result</th>
+<th>points</th>
+<th>CPU-h</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>10</td>
+<td>Flip graphs directly over Z[1/2] (exact rationals, denominator cap 2^k)</td>
+<td>4</td>
+<td>run by lead</td>
+<td>-</td>
+<td>-</td>
+<td>-</td>
+<td>0</td>
+<td>0.00</td>
+</tr>
+<tr>
+<td>11</td>
+<td>Flip graphs over Z[1/6] or Z[1/2,1/3]</td>
+<td>2</td>
+<td>RUN</td>
+<td>exact 142 control -&gt; exact 138 recovered 3/3 over Z[1/6] (CAPN=192)</td>
+<td>1200 s wall, 1 core, Smirnov 139 start, stepsB 1e6/seed</td>
+<td>139 exact in 8/8 seeds (Z[1/6]); histogram 139:8 [note of 3 November 2026: this row was first written while seed 7 was running; the completed run (runs/m11_Z16/stdout.log) ended all 8 seeds at support 139 after 1,204 s] &lt;!-- correction e630f09a-m11 --&gt;</td>
+<td>0</td>
+<td>0.33</td>
+</tr>
+<tr>
+<td>12</td>
+<td>Tabu search over flips</td>
+<td>2</td>
+<td>RUN</td>
+<td>exact 142 control -&gt; exact 138 recovered 2/2</td>
+<td>1200 s wall, 1 core, Smirnov start, 9 seeds x 1e6 steps, 4096-state tabu</td>
+<td>139 exact in 9/9 seeds</td>
+<td>0</td>
+<td>0.33</td>
+</tr>
+<tr>
+<td>13</td>
+<td>Cross-entropy / estimation-of-distribution methods</td>
+<td>2</td>
+<td>RUN</td>
+<td>SAT completion planted gate passed</td>
+<td>1200 s, 1 core: 300 s elite collection then sample 19 + complete 4 at budget 138</td>
+<td>no scheme; 68 samples, 68 UNSAT, 0 SAT</td>
+<td>0</td>
+<td>0.34</td>
+</tr>
+<tr>
+<td>14</td>
+<td>Beam search over partial schemes (product by product)</td>
+<td>2</td>
+<td>RUN</td>
+<td>oracle + completion gates passed</td>
+<td>1200 s, beam 6, pool 872 products</td>
+<td>depth 23 reached, residual flattening bound 19 (nonzero residual); 0 completion attempts; no scheme</td>
+<td>0</td>
+<td>0.27</td>
+</tr>
+<tr>
+<td>15</td>
+<td>Monte-Carlo tree search over flips (AlphaTensor-style without the net)</td>
+<td>2</td>
+<td>RUN</td>
+<td>planted 140-&gt;138 recovered 3/3</td>
+<td>1200 s, 1 core, Smirnov start, 21 seeds, 6 candidates x 300-step rollouts</td>
+<td>139 (mod 3) in 22/22 seeds; histogram 139:22</td>
+<td>0</td>
+<td>0.35</td>
+</tr>
+<tr>
+<td>16</td>
+<td>Novelty search</td>
+<td>2</td>
+<td>RUN</td>
+<td>planted 140-&gt;138 recovered 3/3</td>
+<td>1200 s, 1 core, Smirnov start, 16 seeds x 1e6 steps</td>
+<td>139 (mod 3) in 17/17 seeds; histogram 139:17</td>
+<td>0</td>
+<td>0.35</td>
+</tr>
+<tr>
+<td>36</td>
+<td>Tensor-network (MPS/PEPS/DMRG) optimisation of the 9×9×9 tensor</td>
+<td>1</td>
+<td>NOT-RUNNABLE</td>
+<td>-</td>
+<td>-</td>
+<td>-</td>
+<td>0</td>
+<td>0.00</td>
+</tr>
+<tr>
+<td>37</td>
+<td>Qudit QUBO over F_3 on simulators</td>
+<td>1</td>
+<td>RUN</td>
+<td>FAILED: 6 corrupted Smirnov entries not repaired in 60 s</td>
+<td>1200 s, 1 core, random start, 9.29M single-site moves, support cap 138</td>
+<td>best energy 21 = 21 violated identities at support 138 (pseudo-solution); 0 valid schemes</td>
+<td>0</td>
+<td>0.33</td>
+</tr>
+<tr>
+<td>38</td>
+<td>Variational quantum eigensolver on a Brent Hamiltonian</td>
+<td>0</td>
+<td>NOT-RUNNABLE</td>
+<td>-</td>
+<td>-</td>
+<td>-</td>
+<td>0</td>
+<td>0.00</td>
+</tr>
+<tr>
+<td>68</td>
+<td>Tabu search over flips with aspiration</td>
+<td>2</td>
+<td>run by lead</td>
+<td>-</td>
+<td>-</td>
+<td>-</td>
+<td>0</td>
+<td>0.00</td>
+</tr>
+<tr>
+<td>69</td>
+<td>Iterated local search with kick moves (plus-transitions as kicks)</td>
+<td>2</td>
+<td>RUN</td>
+<td>planted 140-&gt;138 recovered 2/2</td>
+<td>2 x 1200 s, Smirnov start, caps 150 and 156, 14 seeds each x 2e6 steps</td>
+<td>139 (mod 3) in 28/28 seeds</td>
+<td>0</td>
+<td>0.68</td>
+</tr>
+<tr>
+<td>70</td>
+<td>Variable-neighbourhood search over m-product rebuilds</td>
+<td>2</td>
+<td>RUN</td>
+<td>planted re-completions SAT (138 minus 4 at 138; Smirnov minus 4 at 139)</td>
+<td>1200 s wall, 1 core, incumbent Lane A 139, budget 138, m adaptive 3..7</td>
+<td>139 (no improvement); 18 instances: m=3 UNSAT x6, m=4 UNSAT x6, m=5 TIMEOUT x4, m=6 TIMEOUT x2</td>
+<td>0</td>
+<td>0.41</td>
+</tr>
+<tr>
+<td>71</td>
+<td>Late-acceptance hill climbing on support</td>
+<td>2</td>
+<td>run by lead</td>
+<td>-</td>
+<td>-</td>
+<td>-</td>
+<td>0</td>
+<td>0.00</td>
+</tr>
+<tr>
+<td>72</td>
+<td>Great-deluge / threshold accepting</td>
+<td>2</td>
+<td>RUN</td>
+<td>planted 140-&gt;138 recovered 3/3</td>
+<td>1200 s wall, 1 core, Smirnov 139 start, 13 seeds x 1e6 steps</td>
+<td>139 (mod 3) in 13/13 seeds</td>
+<td>0</td>
+<td>0.34</td>
+</tr>
+<tr>
+<td>73</td>
+<td>Hyper-heuristic selecting among move types online</td>
+<td>2</td>
+<td>RUN</td>
+<td>planted 140-&gt;138 recovered 3/3</td>
+<td>1200 s, 1 core, Smirnov start, 11 seeds x 1e6 step-equivalents</td>
+<td>139 (mod 3) in 12/12 seeds; histogram 139:12</td>
+<td>0</td>
+<td>0.36</td>
+</tr>
+<tr>
+<td>74</td>
+<td>Scatter search / path relinking between elite schemes</td>
+<td>2</td>
+<td>RUN</td>
+<td>walker core gated (planted 140-&gt;138); PR energy = support - 3*shared(target)</td>
+<td>2 x 600 s, 1 core: Smirnov-&gt;Lane A 139 (8 seeds) and Lane A 139-&gt;HKS c235e 139 (10 seeds)</td>
+<td>139 (mod 3) in 18/18 seeds; max products shared with the target along any path: 0</td>
+<td>0</td>
+<td>0.36</td>
+</tr>
+<tr>
+<td>75</td>
+<td>Restart portfolio with learned seed classes</td>
+<td>2</td>
+<td>run by lead</td>
+<td>-</td>
+<td>-</td>
+<td>-</td>
+<td>0</td>
+<td>0.00</td>
+</tr>
+<tr>
+<td>76</td>
+<td>Walks over Z[1/2] with denominator-aware energy</td>
+<td>3</td>
+<td>RUN</td>
+<td>exact 142 control -&gt; exact 138 recovered 2/2</td>
+<td>1200 s, Smirnov start, 11 seeds x 2e6 steps</td>
+<td>139 exact in 11/11 seeds</td>
+<td>0</td>
+<td>0.34</td>
+</tr>
+<tr>
+<td>77</td>
+<td>Walks over Z[1/3], Z[1/5] rings</td>
+<td>2</td>
+<td>RUN</td>
+<td>exact 145 control -&gt; 139 recovered 1/2</td>
+<td>1200 s, 1 core, Smirnov start, 19 seeds x 1e6 steps</td>
+<td>139 exact in 19/19 seeds (Z[1/5]) and 7/7 seeds (Z[1/3])</td>
+<td>0</td>
+<td>0.36</td>
+</tr>
+<tr>
+<td>78</td>
+<td>Self-avoiding walks with a visited-hash exclusion</td>
+<td>2</td>
+<td>run by lead</td>
+<td>-</td>
+<td>-</td>
+<td>-</td>
+<td>0</td>
+<td>0.00</td>
+</tr>
+<tr>
+<td>79</td>
+<td>Multi-objective (support, 2-adic depth, shape) Pareto search</td>
+<td>2</td>
+<td>RUN</td>
+<td>exact 142 control -&gt; exact 138 recovered 2/2</td>
+<td>1200 s, 1 core, Smirnov start, 10 seeds x 1e6 mutations</td>
+<td>139 exact in 11/11 seeds; histogram 139:11</td>
+<td>0</td>
+<td>0.36</td>
+</tr>
+<tr>
+<td>80</td>
+<td>Walks in the dual (transpose/cyclic) roles simultaneously</td>
+<td>2</td>
+<td>RUN</td>
+<td>randomised symmetric 180 -&gt; 147 recovered 2/2</td>
+<td>2 x 600 s, 1 core, BILR addtlthree (147, 14 seeds) and twofix (150, 11+ seeds) starts, 300k symmetric moves/seed</td>
+<td>147 (mod 3) in 14/14 seeds from addtlthree and 150 in 12/12 from twofix = the starts</td>
+<td>0</td>
+<td>0.36</td>
+</tr>
+<tr>
+<td>107</td>
+<td>Belief propagation / survey propagation on the Brent CSP mod 3</td>
+<td>1</td>
+<td>RUN</td>
+<td>PARTIAL FAIL: 4 clamped-free products of Smirnov -&gt; 9 violations</td>
+<td>1200 s, 1 core, 19 restarts, P0=0.5, 15 iterations x 20-variable decimation</td>
+<td>best 24 violations (support 9); most restarts decimate to the all-zero assignment (27 violations)</td>
+<td>0</td>
+<td>0.34</td>
+</tr>
+<tr>
+<td>108</td>
+<td>Population annealing with exact repair</td>
+<td>2</td>
+<td>RUN</td>
+<td>planted re-completions SAT</td>
+<td>1200 s, 1 core, population 6 from Smirnov, 23 generations, 134 repairs (4-product SAT rebuild at support+slack)</td>
+<td>139 (mod 3); repairs: 106 SAT (101 at 139, 2 at 140, 3 at 141), 28 UNSAT (all slack -1 i.e. budget 138)</td>
+<td>0</td>
+<td>0.34</td>
+</tr>
+<tr>
+<td>109</td>
+<td>Replica-exchange over primes (p=3,5,7 shadows exchanged)</td>
+<td>1</td>
+<td>RUN</td>
+<td>per-ring walkers gated (exact controls recovered)</td>
+<td>1200 s, 1 core, 3 replicas x 34 generations x 150k steps</td>
+<td>139 exact (= start); 0 exchanges in 34 generations</td>
+<td>0</td>
+<td>0.34</td>
+</tr>
+<tr>
+<td>110</td>
+<td>Dynamical-systems view: flip graph as Markov chain, spectral gap per component</td>
+<td>1</td>
+<td>RUN</td>
+<td>enumerator gated (see 111)</td>
+<td>90 s, eigsh on 10 closed components</td>
+<td>analysis only (0 points): cap 141: n=17, lazy gap=0.184, mixing~15 steps; cap 143: n=81, lazy gap=0.099, mixing~44 steps; cap 145: n=282, lazy gap=0.078, mixing~72 steps; cap 147: n=769, lazy gap=0.062, mixing~107 steps; cap 150: n=2563, lazy gap=0.055, mixing~143 steps; cap 153: n=6231, lazy gap=0.047, mixing~185 steps; cap 156: n=11697, lazy gap=0.042, mixing~223 steps; cap 160: n=19292, lazy gap=0.037, mixing~264 steps; cap 165: n=24813, lazy gap=0.036, mixing~284 steps; cap 170: n=26124, lazy gap=0.035, mixing~287 steps</td>
+<td>0</td>
+<td>0.03</td>
+</tr>
+<tr>
+<td>111</td>
+<td>Percolation analysis of the low-support flip graph</td>
+<td>2</td>
+<td>RUN</td>
+<td>BFS reproduces the known small 138 component (closed, 972 states total)</td>
+<td>~20 BFS runs, &lt;= 40 s each (mod 3); 2 exact dyadic BFS runs &lt;= 1500 s</td>
+<td>THEOREM-BY-ENUMERATION (mod 3, flip+reduce moves only, no plus transitions): Smirnov's 139 lies in a FINITE flip component of exactly 26,244 states / 489,888 edges, containing exactly one support-139 scheme and none below 139 (full support histogram 139:1 140:4 141:12 142:22 143:42 144:72 145:129 146:194 147:293 148:424 149:602 150:768 151:988 152:1236 153:1444 154:1640 155:1862 156:1964 157:1974 158:2016 159:1913 160:1692 161:1556 162:1342 163:1058 164:872 165:693 166:474 167:345 168:256 169:148 170:88 171:64 172:32 173:12 174:8 175:4); closed component sizes by cap: 139:1, 141:17, 143:81, 145:282, 147:769, 150:2563, 153:6231, 156:11697, 160:19292, 165:24813, 170:26124. The 138 mod 3 lies in a closed component of 972 states (138:1, 139:2, min 138). Lane A's 139 and HKS c235e give components with identical size/edge/support statistics (26,244 / 489,888 / same histogram) -&gt; strong evidence all three 139s are one scheme up to a basis change. The two components never touch (max shared products 0 / 17 in published frames). Over Z[1/2] the exact flip graph is much larger (138's cap-145 component &gt;200,000 states, truncated). Exact Z[1/2] BFS from Smirnov (/coeff/&lt;=8, L in {+-1,+-2,+-1/2,+-4,+-1/4}): cap 141 closed at 249 states, cap 143 closed at 30,387 states, both min support 140, the 138 not reached; cap 145 truncated after 393216 visited / 531967 frontier states (wall), min support 140.</td>
+<td>0</td>
+<td>0.68</td>
+</tr>
+</tbody>
+</table>
+<h2 id="notes-per-method">Notes per method</h2>
+<ul>
+<li><strong>10 Flip graphs over Z[1/2] (dyadic walker flipdy.c)</strong> — already_run_by_lead=yes in slice CSV</li>
+<li><strong>11 Flip graphs over Z[1/6]</strong> — DEN=24 ring; ~1.5M grid rejects per seed (moves leaving the ring/cap); never below 139</li>
+<li><strong>12 Tabu search over flips (exact dyadic walker)</strong> — tabu list never pushed the walk below the start support</li>
+<li><strong>13 Cross-entropy / EDA over products with SAT completion</strong> — DEGENERATE: the 29 elite endpoints (support &lt;= 141) are all Smirnov's 139 itself (23 distinct products in the elite set), so the learned distribution is Smirnov's product set and the method reduces to random 4-subsets of the already-exhausted m=4 Smirnov sweep; no genuinely new elite material exists below 142 in this component</li>
+<li><strong>14 Beam search over partial schemes</strong> — flattening-rank oracle is flat (27) for the first ~8 products so the beam is support-greedy; bound never fell to &lt;= m_left, no exact completion possible</li>
+<li><strong>15 Monte-Carlo tree search over flips (nested rollouts)</strong> — rollout-greedy selection never finds a basin below 139 from Smirnov</li>
+<li><strong>16 Novelty search (product-level novelty reward)</strong> — 'distinct products seen 139' over 16M steps: the T&lt;=1 walk is confined to a vocabulary of ~139 rank-one products around Smirnov's 139 — the novelty reward has almost nothing to reward; motivates the basin-hopping second round</li>
+<li><strong>36 Tensor-network (MPS/PEPS/DMRG) optimisation of the 9x9x9 tensor</strong> — reformulation without an algorithm for the scored object: bond dimension of an MPS/PEPS is not CP rank and a variational MPS minimum does not yield rank-one terms or exact rational coefficients; no path from a tensor-network optimum to a verifiable rank-23 scheme exists on this machine (would need a separate CP-extraction step that is the original problem)</li>
+<li><strong>37 Qudit QUBO over F_3 (classical ternary Metropolis on the Brent Hamiltonian)</strong> — same failure mode as laneB1's real-valued annealing: the Brent energy landscape at rank 23 has many near-solutions with ~20 violations; the ternary exact version does not help</li>
+<li><strong>38 Variational quantum eigensolver on a Brent Hamiltonian</strong> — needs a quantum simulator for 621 ternary variables (~984 qubits); no classical state-vector simulation possible (2^984 amplitudes); no hardware; the classical limit is method 37 which failed its gate</li>
+<li><strong>68 Tabu search over flips with aspiration</strong> — already_run_by_lead=yes in slice CSV</li>
+<li><strong>69 ILS second round: basin hopping (capped random-walk kicks + greedy descent), mod 3</strong> — explained exactly by the BFS result (method 111): Smirnov's whole flip component mod 3 contains a single support-139 state and nothing lower</li>
+<li><strong>70 Variable-neighbourhood search over m-product SAT rebuilds</strong> — random m-subsets of Lane A's 139 at budget 138: all decided instances UNSAT, m&gt;=5 time out at 180/300 s; this neighbourhood of Lane A's 139 had not been swept before</li>
+<li><strong>71 Late-acceptance hill climbing</strong> — already_run_by_lead=yes in slice CSV</li>
+<li><strong>72 Great-deluge / threshold accepting (GD)</strong> — water level 143-&gt;134 with rain on stagnation; never left 139/140 band</li>
+<li><strong>73 Hyper-heuristic (UCB1 over flip / best-of-8 flip / plus-kick / gauge descent)</strong> — bandit converged on the plus-kick operator (arms n: 1449 68080 340333 531  mean reward: 0.116 0.222 0.344 0.085); walks drift to support 158-173 and only the start basin reaches 139</li>
+<li><strong>74 Scatter search / path relinking between elite schemes</strong> — targets used in their published frames (0 shared products at the start, no monomial-group alignment); the attraction term never gained a single shared product in 1e6 steps per seed; phase 2's frame-aligned routewalk (Smirnov-&gt;138) also never exceeded 4 shared, so relinking between inequivalent elites is blocked by validity, consistent with the components analysis</li>
+<li><strong>75 Restart portfolio with learned seed classes</strong> — already_run_by_lead=yes in slice CSV</li>
+<li><strong>76 Z[1/2] second round: exact dyadic basin hopping (cap 152)</strong> — the exact dyadic flip graph is far larger than the mod-3 one (&gt;200k states below cap 145 around the 138 alone), so this is a sampling statement, not an exhaustive one</li>
+<li><strong>77 Walks over Z[1/3] and Z[1/5] (second ring, DEN=25)</strong> — both singular rings: walks remain integer-valued (depth 0); ~0.6-0.9M grid rejects per seed; best = start</li>
+<li><strong>78 Self-avoiding walks with visited-hash exclusion</strong> — already_run_by_lead=yes in slice CSV</li>
+<li><strong>79 Multi-objective Pareto archive (support, 2-adic depth, shape), exact Z[1/2]</strong> — from an integer start every mutation that is nondominated is dominated by the start itself (support 139, depth 0, shape 8): the Pareto archive never grows beyond the start, degenerating to a flip neighbourhood scan</li>
+<li><strong>80 Walks in the three cyclic roles simultaneously (symmetric triple flips)</strong> — the Z3-symmetric flip neighbourhood is tiny (~50-120 accepted symmetric moves per 300k attempts); no symmetric improvement; consistent with the exact cyclic SAT levels (147 k=3/4 UNSAT)</li>
+<li><strong>107 Belief propagation + decimation on the Brent CSP mod 3</strong> — BP marginals polarise to zero under the sparsity prior; without it (P0=1/3) the messages stay uniform; decimation never produces a valid rank-23 scheme — consistent with laneB1's BP pseudo-solutions over the reals</li>
+<li><strong>108 Population annealing with exact SAT repair</strong> — every repair asking for 138 around a 139-population member is UNSAT; repairs at &gt;=139 only re-create 139-141 states; population collapses to 139 copies</li>
+<li><strong>109 Replica exchange over rings Z[1/2], Z[1/3], Z[1/5] (exact)</strong> — every replica's end state carried denominators of its own ring (fractions appear once the walk leaves the start basin at support 141-153), so no state was ever compatible with another ring: exchange never fires; mod-p shadow replicas were not run because a mod-5 state has no canonical lift to mod 3 (method as stated is ill-defined)</li>
+<li><strong>110 Flip graph as Markov chain: spectral gap per closed capped component</strong> — the capped components of Smirnov's 139 are small and mix in O(100) steps — poor mixing is NOT why walkers stall; the components simply contain no state below 139 (cf. 111). Target 'poorly mixed components' does not exist to be targeted.</li>
+<li><strong>111 Percolation analysis of the low-support flip graph (exhaustive BFS per cap)</strong> — consequence: every flip-only (pplus=0, no plus-kick) mod-3 walker from Smirnov in this slice (TA/GD #72, NOV #16, NMCS #15, PR #74, BH second round of #69) was provably unable to reach 138 — their 139 results are structural, not statistical; ILS #69 and HH #73 used plus-kicks (rank-24 excursions) and did leave the component but found nothing below 139; the lead's tabu/late-acceptance/novelty runs (flipgf3 variants with pplus=0) fall under the same theorem</li>
+</ul>
+<h2 id="first-round-results-superseded-in-the-table-by-second-rounds">First-round results superseded in the table by second rounds</h2>
+<ul>
+<li>69 first round (ILS with plus-kicks, 1200 s, 12 seeds x 1e6 steps, kick after 20k stagnant steps, L=30): 139 in 12/12 seeds.</li>
+<li>76 first round (exact Z[1/2], E = support + 0.5 x 2-adic depth, 1200 s, 8 seeds x 1e6 steps): 139 (depth 0) in 8/8 seeds.</li>
+</ul>
+<h2 id="honest-reading">Honest reading</h2>
+<ol>
+<li><strong>Zero points.</strong> No method in this slice produced a rank-23 scheme of support &lt;= 138 or any rank-22 scheme from an allowed start.  Every walker from
+Smirnov's 139 ended at 139; VNS/PA/EDA around the allowed 139s decided only UNSAT instances; the physics-inspired methods (ternary annealing, BP)
+produced pseudo-solutions with ~20 violated identities, the same failure mode laneB1 reported over the reals.</li>
+<li><strong>The negative is structural, not a matter of budget.</strong>  Method 111's exhaustive BFS shows that, mod 3 and with the flip/reduce move set used by every
+flip walker in this campaign, Smirnov's 139 sits in a finite component of 26,244 states whose only support-139 state is Smirnov's own scheme; nothing in
+the component is below 139.  Lane A's 139 and HKS c235e have components with identical statistics (very likely the same scheme up to a basis change), and
+the 138's component (972 states) is disjoint from it.  So any flip-only annealer / tabu / late-acceptance / novelty / threshold / deluge / rollout scheme,
+with any schedule and any budget, cannot find a 138 from Smirnov mod 3.  Leaving the component requires plus transitions (rank-24 excursions) or a
+different ring — and the plus-kick variants (ILS, HH) did leave it without finding anything below 139 in their budgets.</li>
+<li><strong>Over Z[1/2] the picture is open but unpromising.</strong>  The exact dyadic flip graph is far larger (Smirnov's cap-143 component already has 30,387 states;
+the 138's cap-145 component exceeds 200k).  Exhaustively, Smirnov's exact Z[1/2] component below support 143 contains no 138; below 145 at least 925k states
+were enumerated (truncated) without reaching 138.  All 20-minute dyadic walks stayed integer-valued.</li>
+<li><strong>Mixing is not the obstacle</strong> (method 110): the capped components mix in O(100) steps; they simply have no better states.</li>
+<li><strong>What would change the outcome:</strong> (a) exhaustive BFS of the plus-augmented graph (rank-24 excursions) from Smirnov under a support cap — the mod-3 BFS
+tool handles ~1M states/GB, so caps up to ~150 are feasible on this desktop; (b) exact Z[1/2] BFS from Smirnov at caps 145-150 on a bigger machine
+(~2.6 KB/state); (c) a GL3(F3)^3 equivalence test of the three 139s, which the identical component statistics now make very likely.</li>
+</ol>
+<h2 id="deviations-from-the-brief">Deviations from the brief</h2>
+<ul>
+<li>The machine was saturated by the other four slices (0.2 free cores at launch): walkers ran at 5-10k steps/s instead of ~77k, so each 20-minute budget
+bought ~1e7 moves (about 2-3 minutes of an idle core).  All budgets were kept at the declared 20 minutes rather than extended.</li>
+<li>Two cores were used at any time, except for ~3 minutes when the queue runner started while two earlier runs were finishing (4 processes), and the last
+dyadic BFS which was killed at its wall (1,680 s) before writing a summary (progress lines used instead).</li>
+<li>Method 74 (path relinking) used the elite schemes in their published frames without monomial-group alignment; method 109 was realised as exchange over
+exact rings instead of mod-p shadows (the mod-p version is ill-defined: no canonical lift between primes); method 37 was run as classical ternary
+Metropolis (no qudit simulator exists at 621 qutrits); method 13's elite set degenerated to Smirnov's own products.</li>
+<li>Methods 36 and 38 were judged NOT-RUNNABLE (reasons in the table); methods 10, 68, 71, 75, 78 were logged as run by the lead and not repeated.</li>
+<li>CPU-hours in the table sum the scoreboard's logged run durations (7.6 h); gate runs, smoke tests and the BFS/spectral analyses add roughly 1.5 h, so
+the slice used about 9 CPU-hours in total.</li>
+<li>Mod-3 outputs would have needed a Hensel lift to Q to score (hensel.py staged); none reached &lt;= 138 so no lift was attempted.</li>
+</ul>
+</article>
+</main>
+</div>
+<footer class="foot">
+<div class="foot-inner">
+<p>Built from commit <a href="https://github.com/sarang-kernel/mm3x3-sparse-schemes/tree/678567e161aca89afc6cfd34ccd9b21a44031e35"><code>678567e161ac</code></a> of <a href="https://github.com/sarang-kernel/mm3x3-sparse-schemes">sarang-kernel/mm3x3-sparse-schemes</a>, committed 16 December 2026, 04:39 UTC. Code is under the MIT licence; data, text and records are under CC BY 4.0. <a href="../../cite.html">How to cite</a>.</p>
+</div>
+</footer>
+</body>
+</html>

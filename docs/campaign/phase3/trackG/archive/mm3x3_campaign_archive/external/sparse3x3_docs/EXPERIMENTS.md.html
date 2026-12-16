@@ -1,0 +1,1165 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Experiment ledger (Lane B, Oct 2–4, 2026; E001–E131) | Sparse rank-23 schemes</title>
+<meta name="description" content="Record of a computational search for sparse rank-23 schemes for 3x3 matrix multiplication: results, certificates, data and failures.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&family=Schibsted+Grotesk:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="../../../../../../../../assets/site.css">
+<script defer src="../../../../../../../../assets/site.js"></script>
+</head>
+<body data-root="../../../../../../../../">
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+<div class="top-inner">
+<a class="brand" href="../../../../../../../../index.html">Sparse rank-23 schemes<span class="brand-sub"> for 3×3 matrix multiplication</span></a>
+<nav class="nav" aria-label="Site"><a href="../../../../../../../../index.html">Overview</a><a href="../../../../../../../../results.html">Results</a><a href="../../../../../../../../paper.html">Paper</a><a href="../../../../../../../../report/index.html">Report</a><a href="../../../../../../../../phases.html">Phases</a><a href="../../../../../../../../schemes.html">Schemes</a><a href="../../../../../../../../ledger.html">Ledger</a><a href="../../../../../../../../docs/index.html" aria-current="page">Documents</a><a href="../../../../../../../../files/index.html">Files</a><a href="../../../../../../../../figures.html">Figures</a><a href="../../../../../../../../references.html">References</a><a href="../../../../../../../../downloads.html">Downloads</a><a href="../../../../../../../../search.html">Search</a></nav>
+</div>
+</header>
+<div class="frame no-side">
+
+<main id="main" class="main">
+<p class="crumbs"><a href="../../../../../../../index.html">Documents</a> / <a href="../../../../../../../../files/campaign/index.html">campaign</a> / <a href="../../../../../../../../files/campaign/phase3/index.html">phase3</a> / <a href="../../../../../../../../files/campaign/phase3/trackG/index.html">trackG</a> / <a href="../../../../../../../../files/campaign/phase3/trackG/archive/index.html">archive</a> / <a href="../../../../../../../../files/campaign/phase3/trackG/archive/mm3x3_campaign_archive/index.html">mm3x3_campaign_archive</a> / <a href="../../../../../../../../files/campaign/phase3/trackG/archive/mm3x3_campaign_archive/external/index.html">external</a> / <a href="../../../../../../../../files/campaign/phase3/trackG/archive/mm3x3_campaign_archive/external/sparse3x3_docs/index.html">sparse3x3_docs</a> / EXPERIMENTS.md</p><p class="meta">30.7 KB. <a href="https://github.com/sarang-kernel/mm3x3-sparse-schemes/blob/678567e161aca89afc6cfd34ccd9b21a44031e35/campaign/phase3/trackG/archive/mm3x3_campaign_archive/external/sparse3x3_docs/EXPERIMENTS.md">View on GitHub</a>, <a href="https://raw.githubusercontent.com/sarang-kernel/mm3x3-sparse-schemes/678567e161aca89afc6cfd34ccd9b21a44031e35/campaign/phase3/trackG/archive/mm3x3_campaign_archive/external/sparse3x3_docs/EXPERIMENTS.md">raw Markdown</a>.</p><article class="doc"><h1 id="experiment-ledger-lane-b-oct-24-2026-e001e131">Experiment ledger (Lane B, Oct 2–4, 2026; E001–E131)</h1>
+<p>Every run, in order, whether or not it bore on the final result. One row per experiment. &quot;Sandbox&quot; = Lane B's
+environment (1 CPU, 300 s per command, no persistent background jobs). &quot;User machine&quot; = the 8-core Linux host.
+Commands are given exactly as run, from a directory holding code and data side by side (<code>work/</code> after <code>make setup</code>).
+Raw files that survived are in <code>raw_sandbox/</code> (Lane B) and <code>../results/campaign_2026-10-03/</code> (user machine);
+rows marked &quot;not retained&quot; produced files that were lost when the sandbox working directory was reset.</p>
+<p>Result columns: for discrete mod-3 states &quot;(v, s)&quot; = (violated identities, support); for walks &quot;hits a/b&quot; = hits
+in b seeds; &quot;residual&quot; in walk logs = violated identities at the end of a failing seed.</p>
+<h2 id="day-1--oct-2-2026-sandbox">Day 1 — Oct 2, 2026 (sandbox)</h2>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Tool / command</th>
+<th>Parameters</th>
+<th>Result</th>
+<th>Notes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>E001</td>
+<td>Read handover; extracted <code>handover_bundle.tgz</code></td>
+<td>—</td>
+<td>—</td>
+<td>Wrote five own ideas before section 4 as instructed: basis-change orbit search, BP on the mod-3 CSP, shape/hit budget (design theory), sparse-vector-in-subspace via lattices for the lift, continuous orbital-localization analogue</td>
+</tr>
+<tr>
+<td>E002</td>
+<td><code>orbit.py</code> sanity</td>
+<td>p=3, 2,000 random group elements applied to the 138</td>
+<td>random orbit points: mean support 321.5, min 213</td>
+<td>Established that support varies strongly across the orbit</td>
+</tr>
+<tr>
+<td>E003</td>
+<td><code>orbit.py</code> count</td>
+<td>X ranging over all 11,232 elements of GL₃(F₃), Y=Z=I, on the 138</td>
+<td>48 elements keep support ≤138</td>
+<td>Exactly the monomial matrices (6 permutations × 8 sign/scale patterns): the pattern's stabiliser</td>
+</tr>
+<tr>
+<td>E004</td>
+<td><code>python3 orbit.py smirnov.txt 3 30 1 smir3</code></td>
+<td>exact block-coordinate descent, 30 random restarts</td>
+<td>floor 139 in 30/30 restarts</td>
+<td></td>
+</tr>
+<tr>
+<td>E005</td>
+<td><code>python3 orbit.py ours138_mod3.txt 3 60 7 o138</code></td>
+<td>60 restarts</td>
+<td>floor 138 in 60/60</td>
+<td></td>
+</tr>
+<tr>
+<td>E006</td>
+<td><code>python3 orbit.py laderman.txt 3 20 3 lad3</code></td>
+<td>20 restarts</td>
+<td>floor 153 in 20/20</td>
+<td></td>
+</tr>
+<tr>
+<td>E007</td>
+<td><code>python3 orbit_sa.py ours138_mod3.txt 3 20000 6 11</code></td>
+<td>annealing, elementary-matrix moves, T0=2.0</td>
+<td>138 in 6/6 restarts</td>
+<td>calibration of the annealer against E005</td>
+</tr>
+<tr>
+<td>E008</td>
+<td><code>python3 orbit_sa.py best138_solution.json 5 30000 6 12</code></td>
+<td>p=5 (exact rationals reduced mod 5)</td>
+<td>138 in 6/6</td>
+<td></td>
+</tr>
+<tr>
+<td>E009</td>
+<td><code>python3 orbit_sa.py best138_solution.json 7 30000 6 13</code></td>
+<td>p=7</td>
+<td>138 in 6/6</td>
+<td></td>
+</tr>
+<tr>
+<td>E010</td>
+<td><code>python3 orbit_sa.py smirnov.txt 5 30000 6 21</code></td>
+<td>p=5</td>
+<td>139 in 6/6</td>
+<td></td>
+</tr>
+<tr>
+<td>E011</td>
+<td><code>python3 orbit_sa.py smirnov.txt 7 30000 6 22</code></td>
+<td>p=7</td>
+<td>139 in 6/6</td>
+<td></td>
+</tr>
+<tr>
+<td>E012</td>
+<td>shape/hit profile script (inline python)</td>
+<td>Smirnov 139 and the 138</td>
+<td>Smirnov: support 139, hits 163, contains four products of shape (1,2,4). The 138: support 138, hits 169, shapes 3×(1,1,2), 4×(1,2,2), 6×(1,2,3), 3×(1,3,3), 7×(2,2,3); max part 3</td>
+<td>Source of the &quot;shape law&quot; (E058 onward). Smirnov's full shape multiset was printed but not retained</td>
+</tr>
+<tr>
+<td>E013</td>
+<td>Assessment (no run)</td>
+<td>SDP, lattices, information theory, graph theory, chemistry</td>
+<td>SDP: rigidity leaves no slack for alternating LPs; Lasserre too large. Lattices: lift only. Info theory: hits/nonzero 1.17 vs 1.22. Graph: shape law. Chemistry: localisation = E004–E011</td>
+<td>Written up in chat; no code</td>
+</tr>
+</tbody>
+</table>
+<h2 id="day-2--oct-3-2026-sandbox-belief-propagation">Day 2 — Oct 3, 2026 (sandbox): belief propagation</h2>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Tool / command</th>
+<th>Parameters</th>
+<th>Result</th>
+<th>Notes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>E014</td>
+<td><code>bp3.py</code> first run</td>
+<td>core file format mismatch</td>
+<td>crash (<code>ValueError</code> broadcasting (23,9) vs (80,4))</td>
+<td>Core file is <code>t s e v</code> rows, not a scheme; loader fixed</td>
+</tr>
+<tr>
+<td>E015</td>
+<td><code>bp3.py</code> second run</td>
+<td>polish called with all variables fixed</td>
+<td>crash (<code>randrange</code> empty)</td>
+<td>polish given the core mask instead of the decimation mask; fixed</td>
+</tr>
+<tr>
+<td>E016</td>
+<td><code>python3 bp3.py 1.0 1 smirnov_core.txt none 0.08 40</code></td>
+<td>μ=1.0, decimate 8%/round, 40 BP iters/round</td>
+<td>decimated (16, 155) after 64 rounds, 129 s; polish no change</td>
+<td>first complete BP run</td>
+</tr>
+<tr>
+<td>E017</td>
+<td><code>python3 bp3.py 0.7 2 smirnov_core.txt none 0.03 80</code></td>
+<td>finer decimation</td>
+<td>exceeded 300 s, no output captured</td>
+<td>sandbox limit; three background variants (seeds 2, 3, 4) were launched with nohup and killed when the command ended</td>
+</tr>
+<tr>
+<td>E018</td>
+<td>profile of one BP iteration</td>
+<td>—</td>
+<td>60 ms per sweep; einsum not the bottleneck</td>
+<td>run-time is rounds × iters</td>
+</tr>
+<tr>
+<td>E019</td>
+<td><code>python3 bp3.py 0.7 2 smirnov_core.txt none 0.05 45</code></td>
+<td>μ=0.7, 5%, 45 iters</td>
+<td>decimated (6, 132) after 95 rounds, 208 s; polish (cap +3) no change</td>
+<td>file <code>raw_sandbox/bpdec_mu0.7_s2_132_v6.txt</code></td>
+</tr>
+<tr>
+<td>E020</td>
+<td><code>python3 repair.py bpdec_mu0.7_s2_132_v6.txt 160 1 400000</code></td>
+<td>targeted repair walk, cap 160</td>
+<td>unchanged (6, 132)</td>
+<td>first sign these states are frozen</td>
+</tr>
+<tr>
+<td>E021</td>
+<td><code>python3 bp3.py 0.7 4 smirnov_core.txt ours138_mod3.txt 0.05 45</code></td>
+<td>soft bias +1.5 toward the 138</td>
+<td>valid (0, 138) in 77 s</td>
+<td>calibration; identical to the known 138 mod 3 (checked entrywise)</td>
+</tr>
+<tr>
+<td>E022</td>
+<td><code>python3 bp3.py 0.7 5 smirnov_core.txt smirnov.txt 0.05 45</code></td>
+<td>bias toward Smirnov</td>
+<td>(8, 142)</td>
+<td>file <code>raw_sandbox/bpdec_mu0.7_s5_142_v8.txt</code></td>
+</tr>
+<tr>
+<td>E023</td>
+<td><code>python3 bpsat.py bpdec_mu0.7_s2_132_v6.txt 4 145 1 1</code></td>
+<td>free 4 most-involved products {2,3,7,15}; fixed support 99; budget 46 for the freed</td>
+<td>UNSAT in 5 s</td>
+<td>product involvement scores: 7:5, 3:4, 2:4, 15:4, 13:4, 19:4, 18:4, 4:3, 14:3, 12:3</td>
+</tr>
+<tr>
+<td>E024</td>
+<td><code>python3 bpsat.py bpdec_mu0.7_s2_132_v6.txt 6 150 1 1</code></td>
+<td>free 6</td>
+<td>did not finish in 240 s</td>
+<td>log <code>raw_sandbox/bpsat6.log</code></td>
+</tr>
+<tr>
+<td>E025</td>
+<td><code>python3 bpsat.py ... 8 150 1 1</code></td>
+<td>free 8</td>
+<td>not reached (command timed out)</td>
+<td></td>
+</tr>
+<tr>
+<td>E026</td>
+<td><code>python3 bprein.py 0.7 1 400 1.0 smirnov_core.txt none</code></td>
+<td>reinforced BP, γ→1.0</td>
+<td>best (3, 135); end state oscillates (3,141)/(4,139); 66 s</td>
+<td>file <code>raw_sandbox/reinbest_mu0.7_s1_135_v3.txt</code> (re-run E033)</td>
+</tr>
+<tr>
+<td>E027</td>
+<td><code>python3 bprein.py 0.7 2 400 1.5 smirnov_core.txt none</code></td>
+<td>γ→1.5</td>
+<td>(10, 131)</td>
+<td></td>
+</tr>
+<tr>
+<td>E028</td>
+<td><code>python3 bprein.py 0.5 3 400 1.2 smirnov_core.txt none</code></td>
+<td>μ=0.5</td>
+<td>(5, 137)</td>
+<td></td>
+</tr>
+<tr>
+<td>E029</td>
+<td><code>python3 bprein.py 1.0 4 400 1.2 smirnov_core.txt none</code></td>
+<td>μ=1.0</td>
+<td>(8, 131)</td>
+<td></td>
+</tr>
+<tr>
+<td>E030</td>
+<td><code>python3 bprein.py 0.7 5 400 1.0 smirnov_core.txt smirnov.txt</code></td>
+<td>bias toward Smirnov</td>
+<td>(9, 133)</td>
+<td></td>
+</tr>
+<tr>
+<td>E031</td>
+<td><code>python3 bprein.py 0.7 6 400 1.0 smirnov_core.txt ours138_mod3.txt</code></td>
+<td>bias toward the 138</td>
+<td>valid (0, 138)</td>
+<td>file <code>raw_sandbox/rein_mu0.7_s6_138.txt</code></td>
+</tr>
+<tr>
+<td>E032</td>
+<td><code>python3 bprein.py 0.7 7 400 1.0 none none</code></td>
+<td>no core</td>
+<td>(22, 136)</td>
+<td></td>
+</tr>
+<tr>
+<td>E033</td>
+<td><code>python3 bprein.py 0.3 8 400 1.0</code>, <code>0.1 9</code>, <code>0.0 10</code></td>
+<td>μ sweep</td>
+<td>(5, 133), (5, 133), (356, 474)</td>
+<td>sparsity independent of μ for μ ≥ 0.1; files in <code>raw_sandbox/</code></td>
+</tr>
+<tr>
+<td>E034</td>
+<td><code>python3 repair.py reinbest_mu0.7_s1_135_v3.txt 139 1 300000</code></td>
+<td>cap 139</td>
+<td>unchanged (3, 135)</td>
+<td></td>
+</tr>
+<tr>
+<td>E035</td>
+<td><code>python3 bpsat.py reinbest_mu0.7_s1_135_v3.txt 4 150 1 3</code></td>
+<td>3 tries</td>
+<td>try 0 free {5,6,14,17} (fixed 110, budget 40) UNSAT 6 s; try 1 {3,6,14,19} (111, 39) UNSAT 4 s; try 2 {3,5,10,17} (109, 41) UNSAT 7 s</td>
+<td>pseudo-solution confirmed</td>
+</tr>
+</tbody>
+</table>
+<h2 id="day-3--oct-3-2026-sandbox-battery-engines-shape-constraint">Day 3 — Oct 3, 2026 (sandbox): battery, engines, shape constraint</h2>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Tool / command</th>
+<th>Parameters</th>
+<th>Result</th>
+<th>Notes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>E036</td>
+<td><code>gcc -O3 -march=native</code> on <code>walk3.c</code>, <code>walk4.c</code>, <code>walk5.c</code></td>
+<td>—</td>
+<td>compiled</td>
+<td></td>
+</tr>
+<tr>
+<td>E037</td>
+<td><code>./walk3 smirnov_core.txt ones 139 1 3 400000 600000 1.5 out</code></td>
+<td>cap 139, 3 seeds</td>
+<td>0/3; seed 1 best residual 2; 10 s total</td>
+<td>speed ~3 s per failing seed</td>
+</tr>
+<tr>
+<td>E038</td>
+<td>Laderman analysis (inline python)</td>
+<td>hits per needed cell</td>
+<td>Laderman {1:23, 3:4}; Smirnov {1:27}; the 138 {1:27}; Laderman core = 69 plantable entries</td>
+<td>Laderman is non-perfect-pairing; wrote <code>laderman_core.txt</code></td>
+</tr>
+<tr>
+<td>E039</td>
+<td><code>./walk4 5 smirnov_core.txt ones none 23 139 10001 10006 300000 300000 1.5 out</code></td>
+<td>mod 5</td>
+<td>0/6</td>
+<td></td>
+</tr>
+<tr>
+<td>E040</td>
+<td><code>./walk4 7 ... 139 10001 10006 ...</code></td>
+<td>mod 7</td>
+<td>0/6</td>
+<td></td>
+</tr>
+<tr>
+<td>E041</td>
+<td><code>./walk4 3 laderman_core.txt ones none 23 150 10001 10006 ...</code></td>
+<td>Laderman core, cap 150</td>
+<td>0/6</td>
+<td></td>
+</tr>
+<tr>
+<td>E042</td>
+<td><code>./walk4 11 smirnov_core.txt ones none 23 139 10001 10004 ...</code></td>
+<td>mod 11</td>
+<td>0/4; best residual 4</td>
+<td></td>
+</tr>
+<tr>
+<td>E043</td>
+<td><code>./walk4 13 ... 139 10001 10004</code></td>
+<td>mod 13</td>
+<td>0/4; best residual 2</td>
+<td></td>
+</tr>
+<tr>
+<td>E044</td>
+<td><code>./walk4 3 none ones none 23 145 10001 10004</code></td>
+<td>no core, cap 145</td>
+<td>0/4; best residual 18</td>
+<td></td>
+</tr>
+<tr>
+<td>E045</td>
+<td><code>./walk4 3 laderman_core.txt ones none 23 153 10001 10004</code></td>
+<td>Laderman core, cap 153</td>
+<td>0/4; best residual 13</td>
+<td></td>
+</tr>
+<tr>
+<td>E046</td>
+<td><code>python3 battery.py 35 jackernel</code></td>
+<td>Jacobian at the exact 138 restricted to its support</td>
+<td>53 null directions (46 product scalings + 6 diagonal sandwichings = 52 gauge, 1 genuine)</td>
+<td>confirms handover fact 8; the script's printed gauge count (55) over-counted and is corrected here</td>
+</tr>
+<tr>
+<td>E047</td>
+<td><code>battery.py 35 flip</code> from <code>ours138_mod3.txt</code></td>
+<td>rank-preserving flips, T=1.5</td>
+<td>4,104 flips; min support 138; supports seen 138–143</td>
+<td></td>
+</tr>
+<tr>
+<td>E048</td>
+<td><code>battery.py 35 sa</code></td>
+<td>λ=0.5, random moves</td>
+<td>(209, 187), 658,524 moves</td>
+<td>weak baseline</td>
+</tr>
+<tr>
+<td>E049</td>
+<td><code>battery.py 35 pt</code></td>
+<td>8 replicas, T∈[0.2,3.0]</td>
+<td>(11, 132), 1,589 swaps</td>
+<td>pseudo-solution</td>
+</tr>
+<tr>
+<td>E050</td>
+<td><code>battery.py 35 tabu</code></td>
+<td>tenure 40</td>
+<td>(40, 152), 21,224 steps</td>
+<td></td>
+</tr>
+<tr>
+<td>E051</td>
+<td><code>battery.py 35 shapewalk</code></td>
+<td>SA + ≤3 per factor</td>
+<td>(244, 165)</td>
+<td>random moves too weak; constraint later moved into the C engines</td>
+</tr>
+<tr>
+<td>E052</td>
+<td><code>battery.py 35 popanneal</code></td>
+<td>40 replicas</td>
+<td>(15, 134)</td>
+<td></td>
+</tr>
+<tr>
+<td>E053</td>
+<td><code>battery.py 30 lm_random</code></td>
+<td>LM, 40 iters, μ fixed</td>
+<td>40 starts, no exact decomposition</td>
+<td></td>
+</tr>
+<tr>
+<td>E054</td>
+<td><code>battery.py 30 irls</code></td>
+<td>reweighted L1</td>
+<td>39 starts, none exact</td>
+<td></td>
+</tr>
+<tr>
+<td>E055</td>
+<td><code>battery.py 30 iht</code></td>
+<td>threshold to 137</td>
+<td>residual 0.091 at support 620; 14 starts</td>
+<td></td>
+</tr>
+<tr>
+<td>E056</td>
+<td><code>battery.py 30 admm</code></td>
+<td>ρ=1, λ=0.02</td>
+<td>residual 0.114 at support 496; 16 starts</td>
+<td></td>
+</tr>
+<tr>
+<td>E057</td>
+<td><code>battery.py 30 selci</code>, <code>basinhop</code></td>
+<td>—</td>
+<td>38 starts none exact; 58 hops none exact</td>
+<td></td>
+</tr>
+<tr>
+<td>E058</td>
+<td>adaptive LM test (inline)</td>
+<td>4 random starts, 300 iterations, adaptive damping</td>
+<td>residuals 1.0e-2, 1.6e-2, 1.1e-2, 5.3e-3; numeric support 619–621; 20 s</td>
+<td>real methods stall in the swamp</td>
+</tr>
+<tr>
+<td>E059</td>
+<td><code>battery.m_flip(60, 'smirnov.txt')</code></td>
+<td>—</td>
+<td>7,938 flips; min 139; supports 139–144</td>
+<td></td>
+</tr>
+<tr>
+<td>E060</td>
+<td><code>battery.m_flip(60, 'laderman.txt')</code></td>
+<td>—</td>
+<td>0 flips available</td>
+<td>no two products share a factor mod 3</td>
+</tr>
+<tr>
+<td>E061</td>
+<td><code>battery.m_ce(40)</code>, <code>m_aco(40)</code>, <code>m_ga(40)</code></td>
+<td>—</td>
+<td>(405, 278) 42 gen; (423, 253) 82 gen; (18, 106) 11,252 gen</td>
+<td>GA drifts to tiny support because penalty applies only above 137</td>
+</tr>
+<tr>
+<td>E062</td>
+<td>patch <code>walk4.c</code> → <code>walk4s.c</code> (<code>MAXSHAPE</code>)</td>
+<td>—</td>
+<td>compiled</td>
+<td></td>
+</tr>
+<tr>
+<td>E063</td>
+<td><code>MAXSHAPE=3 ./walk4s 3 smirnov_core.txt ones ours138_mod3.txt 14 138 1 10 200000 200000 1.5 out</code></td>
+<td>first run</td>
+<td>segfault</td>
+<td>also in the original <code>walk4</code>: <code>out/</code> had vanished; <code>fopen</code> returned NULL; found with AddressSanitizer (<code>fprintf</code> to NULL)</td>
+</tr>
+<tr>
+<td>E064</td>
+<td>same, after <code>mkdir -p out</code></td>
+<td>shape cap 3</td>
+<td>10/10</td>
+<td>matches handover calibration (20/20 unconstrained)</td>
+</tr>
+<tr>
+<td>E065</td>
+<td><code>MAXSHAPE=3 ./walk4s 3 smirnov_core.txt ones ours138_mod3.txt 23 139 1 5 300000 300000 1.5 out</code></td>
+<td>all products free, start from the 138</td>
+<td>5/5</td>
+<td>trivial check</td>
+</tr>
+<tr>
+<td>E066</td>
+<td><code>MAXSHAPE=3 ./walk4s 3 smirnov_core.txt ones none 23 139 10001 10030 400000 600000 1.5 out</code></td>
+<td>core only, cap 139</td>
+<td>5/30: seed 10002 nz139; 10011 nz138 (iter 35,290, 30 s); 10022 nz139 (iter 282,709); 10025 nz138 (iter 313,384); one more nz139</td>
+<td>files not retained (sandbox reset)</td>
+</tr>
+<tr>
+<td>E067</td>
+<td>class check (inline) on E066 hits</td>
+<td>canonical products up to scalar</td>
+<td>10011 and 10025 = the known 138 (same 23 products); 10022: hits 171, 4 triples, not Smirnov; Smirnov shares 0/23 products with the 138</td>
+<td></td>
+</tr>
+<tr>
+<td>E068</td>
+<td><code>MAXSHAPE=3 ./walk4s 3 smirnov_core.txt ones none 23 137 20001 20060 400000 600000 1.5 out</code></td>
+<td>cap 137</td>
+<td>0/60</td>
+<td>~4 min</td>
+</tr>
+<tr>
+<td>E069</td>
+<td>patch <code>walk5.c</code> → <code>walk5s.c</code></td>
+<td>—</td>
+<td>compiled</td>
+<td></td>
+</tr>
+<tr>
+<td>E070</td>
+<td><code>MAXSHAPE=3 ./walk5s smirnov_core.txt ones 138 11 25 400000 600000 1.5 out</code></td>
+<td>symmetric + shape cap</td>
+<td>14/15 (e.g. seed 23 iter 208,356; 24 iter 186,754; 25 iter 469,674)</td>
+<td>handover: ~4/10 unconstrained</td>
+</tr>
+<tr>
+<td>E071</td>
+<td><code>MAXSHAPE=3 ./walk5s smirnov_core.txt ones 137 30001 30070 ...</code></td>
+<td>cap 137</td>
+<td>output lost (timeout before summary)</td>
+<td></td>
+</tr>
+<tr>
+<td>E072</td>
+<td><code>MAXSHAPE=3 ./walk5s smirnov_core.txt ones 137 30001 30040 ... &gt; w5s137.log</code></td>
+<td>cap 137</td>
+<td>ran seeds 30001–30021 in 250 s (~12 s/seed), best residual 1</td>
+<td>log <code>raw_sandbox/w5s137.log</code></td>
+</tr>
+<tr>
+<td>E073</td>
+<td><code>MAXSHAPE=3 ./walk5s smirnov_core.txt ones 137 30001 30012 ...</code></td>
+<td>cap 137</td>
+<td>0/12, best residual 1</td>
+<td>total E068+E072+E073: 0 hits in ~105 seeds at cap 137</td>
+</tr>
+<tr>
+<td>E074</td>
+<td><code>dedupe.py</code> on all sandbox outputs</td>
+<td>—</td>
+<td>138 class ×33; Smirnov ×1; new-139 class (hits 171, triples 4) ×2</td>
+<td></td>
+</tr>
+<tr>
+<td>E075</td>
+<td>compute kit v1 (<code>laneB_compute_kit.tgz</code>)</td>
+<td>walk4s.c, walk5s.c, dedupe.py, README, laderman_core.txt, orbit.py</td>
+<td>shipped <strong>without</strong> <code>smirnov_core.txt</code>, <code>mirror_map.txt</code>, <code>pi.txt</code></td>
+<td>caused E080</td>
+</tr>
+</tbody>
+</table>
+<h2 id="day-34--oct-34-2026-user-machine-compute-campaign">Day 3–4 — Oct 3–4, 2026 (user machine): compute campaign</h2>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Tool / command</th>
+<th>Parameters</th>
+<th>Result</th>
+<th>Notes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>E076</td>
+<td><code>./walk4s 3 laderman_core.txt ones none 23 153 500001 500200 400000 600000 1.5 out</code></td>
+<td>Job 5, Laderman core, cap 153, serial</td>
+<td>0/200; residuals at seeds 500001/051/101/151: 12, 9, 13, 12; 642 s for 150 seeds (4.3 s/seed)</td>
+<td>engine cannot recover Laderman's class</td>
+</tr>
+<tr>
+<td>E077</td>
+<td><code>MAXSHAPE=3 ./walk4s 3 none ones none 23 145 600001 600500 ...</code></td>
+<td>Job 6, no core, cap 145, serial</td>
+<td>0/500; residuals 15,15,12,14,14,14,16,14,16,15 every 50 seeds; 2,022 s at 450 seeds</td>
+<td>core essential</td>
+</tr>
+<tr>
+<td>E078</td>
+<td>kit v2</td>
+<td>added the three data files and <code>cannot open</code> guards on every <code>fopen</code></td>
+<td>—</td>
+<td></td>
+</tr>
+<tr>
+<td>E079</td>
+<td>kit v3 (<code>run_all.sh</code>), v4 (<code>ONLY</code>, <code>NJ1..4</code>, <code>SKIP_SANITY</code>, <code>SCALE</code>, <code>JOBS</code>, <code>collect</code>)</td>
+<td>tested in sandbox with <code>quick</code> mode</td>
+<td>pipeline works end to end (sandbox quick: sanity 3/6 at 60k iterations)</td>
+<td></td>
+</tr>
+<tr>
+<td>E080</td>
+<td>user runs kit v1 jobs 1–4</td>
+<td>—</td>
+<td>all segfault</td>
+<td>missing input files (E075)</td>
+</tr>
+<tr>
+<td>E081</td>
+<td><code>./run_all.sh</code> (full) started 16:42:26</td>
+<td>parallel 8; sanity 20 seeds cap 138</td>
+<td>sanity 12/20 at 16:45:09 (seeds 90001, 90004, 90006, 90007, 90008, 90009, 90010, 90012, 90015, 90017, 90019, 90020; e.g. 90009 solved at iteration 27,429, 90020 at 795,969); 162 s</td>
+<td></td>
+</tr>
+<tr>
+<td>E082</td>
+<td>Job 1 round 1: <code>MAXSHAPE=3 ./walk5s smirnov_core.txt ones 137 &lt;s&gt; &lt;s+249&gt; 400000 600000 1.5 out</code> for s = 100001…101751</td>
+<td>8 chunks × 250 seeds</td>
+<td>0/2,000; done 19:40:13–19:41:46 (176 min per chunk, 42 s/seed); per-seed residuals 1, 2 or 3</td>
+<td>logs <code>J1_sym137_100001.log</code> … <code>101751.log</code></td>
+</tr>
+<tr>
+<td>E083</td>
+<td>Job 1 round 2 (seeds 102001–104000)</td>
+<td>8 chunks</td>
+<td>killed at 21:44 after ~7,000 s each (seeds up to ~1036xx reached); residuals 1–3; no hits</td>
+<td>partial logs <code>J1_sym137_102001.log</code> … <code>103751.log</code></td>
+</tr>
+<tr>
+<td>E084</td>
+<td><code>ONLY=&quot;J2 J3 J4&quot; SKIP_SANITY=1 NJ2=5000 ./run_all.sh</code> started 21:44:46</td>
+<td>32 chunks queued</td>
+<td>—</td>
+<td></td>
+</tr>
+<tr>
+<td>E085</td>
+<td>Job 2 rounds 1–2: <code>MAXSHAPE=3 ./walk4s 3 smirnov_core.txt ones none 23 137 &lt;s&gt; &lt;s+249&gt; ...</code> for s = 200001…203751</td>
+<td>16 chunks</td>
+<td>0/4,000; done 22:32:44–22:33:18 and 23:20:42–23:21:33 (48 min per chunk, 11.6 s/seed); residuals 1–4</td>
+<td>logs <code>J2_asym137_200001.log</code> … <code>203751.log</code></td>
+</tr>
+<tr>
+<td>E086</td>
+<td>Job 2 round 3 (seeds 204001–205000) + Job 3 harvest cap 139 (seeds 300001–301000)</td>
+<td>8 chunks, started 23:21</td>
+<td>still running at 10:19 Oct 4; walker clocks jump 1,954 s → 39,356 s (host asleep ~23:54–10:15)</td>
+<td></td>
+</tr>
+<tr>
+<td>E087</td>
+<td>Job 3 harvest at cap 139 (partial, ~800 seeds)</td>
+<td><code>MAXSHAPE=3 ./walk4s 3 smirnov_core.txt ones none 23 139 ...</code></td>
+<td>97 hits: 138s and 139s (e.g. 300026 nz139 iter 107,418; 300845 nz138 iter 117,303; 300187 nz138 iter 324,590)</td>
+<td>all SOLVED lines in <code>SUMMARY.txt</code></td>
+</tr>
+<tr>
+<td>E088</td>
+<td><code>./run_all.sh collect</code> at 10:19:39 Oct 4</td>
+<td>—</td>
+<td><code>results_20261004_101939.zip</code></td>
+<td>the interim results in <code>../results/campaign_2026-10-03/</code></td>
+</tr>
+<tr>
+<td>E089</td>
+<td><code>dedupe.py</code> + product-overlap check on all 111 files (sandbox)</td>
+<td>—</td>
+<td>all valid; 3 classes: the 138 ×64 (23/23 products shared), 139a ×25 (21/23), 139b ×22 (21/23); hits 169/171/171, triples 4/4/4; 139a and 139b later shown to be one scheme (E094)</td>
+<td>no new family</td>
+</tr>
+<tr>
+<td>E090</td>
+<td>Jobs J3b (cap 138 harvest), J4 (mod 7, caps 139/138)</td>
+<td>queued</td>
+<td>not started as of collection</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<h2 id="measurements-and-incidental-facts-recorded-along-the-way">Measurements and incidental facts recorded along the way</h2>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Fact</th>
+<th>Where it came from</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>M01</td>
+<td>Random sandwiching-orbit points of the 138 have mean support 321.5 (2,000 samples, min 213)</td>
+<td>E002</td>
+</tr>
+<tr>
+<td>M02</td>
+<td>The 138's zero pattern is stabilised exactly by the 48 monomial matrices acting on X alone</td>
+<td>E003</td>
+</tr>
+<tr>
+<td>M03</td>
+<td>Per-product shapes of the 138: 3×(1,1,2), 4×(1,2,2), 6×(1,2,3), 3×(1,3,3), 7×(2,2,3)</td>
+<td>E012</td>
+</tr>
+<tr>
+<td>M04</td>
+<td>Unwanted-cell cancellation multiplicities: Smirnov {2:68}; the 138 and its copies {2:65, 3:4}; the new 139s {2:66, 3:4}</td>
+<td>E067, E089</td>
+</tr>
+<tr>
+<td>M05</td>
+<td>Laderman's 153: 23 needed cells hit once, 4 hit three times; 69 plantable core entries</td>
+<td>E038</td>
+</tr>
+<tr>
+<td>M06</td>
+<td>Pattern-preserving tangent space of the 138 has dimension 53</td>
+<td>E046</td>
+</tr>
+<tr>
+<td>M07</td>
+<td>BP sweep cost 60 ms; <code>walk3</code> ~3 s per failing seed serial; <code>walk4s</code> 4.3 s serial / 11.6 s under 8-way load; <code>walk5s</code> ~8 s succeeding / 12 s failing serial / 42 s failing under load</td>
+<td>E018, E037, E076, E082, E085</td>
+</tr>
+<tr>
+<td>M08</td>
+<td>Smirnov's 139 and the 138 share no product (up to scalar)</td>
+<td>E067</td>
+</tr>
+<tr>
+<td>M09</td>
+<td>BP pseudo-solution sparsity is independent of μ for μ ∈ [0.1, 0.7]</td>
+<td>E033</td>
+</tr>
+<tr>
+<td>M10</td>
+<td>Rule-of-three bound from 6,000 failing seeds: per-seed hit rate at cap 137 &lt; 0.05% (95%)</td>
+<td>E082, E085</td>
+</tr>
+</tbody>
+</table>
+<h2 id="addendum-oct-4-two-measurements-made-while-writing-the-report">Addendum, Oct 4 (two measurements made while writing the report)</h2>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Tool / command</th>
+<th>Result</th>
+<th>Notes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>E091</td>
+<td>inline analysis of <code>smirnov.txt</code> (hits per slot)</td>
+<td>Smirnov's 4 double slots are 14, 18, 11, 1; in each the two needed cells share no A, B or C entry; product shapes (2,2,2), (3,2,3), (3,3,2), (2,2,2)</td>
+<td>basis for the core-enumeration filter</td>
+</tr>
+<tr>
+<td>E092</td>
+<td>inline analysis of <code>laderman.txt</code> (slot structure and signs)</td>
+<td>19 slots carry 1 needed cell, 4 slots carry 4 each; in each heavy slot one cell has coefficient product −1, so an all-ones planting of a heavy slot is impossible by gauge</td>
+<td>explains the failed Laderman calibration; non-perfect pairing needs <code>given</code> mode with signs</td>
+</tr>
+</tbody>
+</table>
+<h2 id="addendum-oct-4-cross-review-against-the-parallel-lane-b-repository">Addendum, Oct 4 (cross-review against the parallel Lane B repository)</h2>
+<p>The user supplied a second, independently produced Lane B repository (<code>laneB-sparse-3x3-matmul.zip</code>, Oct 1–4, one CPU
+core). These checks were run on its tools and on ours. Its symmetry checker <code>verify_hits.py</code> tests equality up to the
+tensor's full permutation group (order 1,296) × diagonal sign changes.</p>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Tool / command</th>
+<th>Result</th>
+<th>Notes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>E093</td>
+<td><code>python3 verify_hits.py ours139.txt c139a.txt c139b.txt</code> (their checker; c139a = seed 300026, c139b = seed 300030)</td>
+<td>orbit of Lane A's 139: 82,944 canonical forms; neither of our 139s is in it</td>
+<td>our 139 is not Lane A's 139</td>
+</tr>
+<tr>
+<td>E094</td>
+<td><code>python3 verify_hits.py c139a.txt c139b.txt</code></td>
+<td>c139b is in the symmetry orbit of c139a</td>
+<td><strong>correction</strong>: our two 139 classes are one scheme</td>
+</tr>
+<tr>
+<td>E095</td>
+<td><code>python3 verify_hits.py ours138_mod3.txt c138.txt c139a.txt</code> (c138 = seed 300016)</td>
+<td>138 orbit: 41,472 forms; c138 identical to the known 138; c139a not in the 138's orbit</td>
+<td>confirms the harvest 138s and that the 139 is not the 138</td>
+</tr>
+<tr>
+<td>E096</td>
+<td><code>walk5.c</code> instrumented to apply both the move and its mirror after every evaluation and compare violation counts (<code>w5chk</code>), Smirnov core, cap 138, seeds 11–13, 100k+100k iterations</td>
+<td>41,416,830 evaluated moves, 0 mismatches</td>
+<td>refutes the other repository's statement that <code>walk5</code> scores mirrored moves approximately; our J1 results stand</td>
+</tr>
+<tr>
+<td>E097</td>
+<td><code>MAXSHAPE=3 ./walk5s cores/A_419.txt ones 138 11 20 400000 600000 1.5 out</code> (their core file for Smirnov's core, relabelled)</td>
+<td>7/10</td>
+<td>their unconstrained <code>walk5</code> on the same core and seeds: 3/10</td>
+</tr>
+<tr>
+<td>E098</td>
+<td><code>MAXSHAPE=3 ./walk5s cores/A_545.txt</code> and <code>cores/A_528.txt</code>, cap 140, seeds 50001–50005</td>
+<td>0/5 each; best residual 6 and 8</td>
+<td>their two best non-Smirnov cores (residual 4) are not rescued by the shape cap in 5 seeds</td>
+</tr>
+<tr>
+<td>E099</td>
+<td>shape multiset of <code>smirnov.txt</code> recomputed</td>
+<td>(1,1,2)×2, (1,2,2)×6, (1,2,3)×4, (1,2,4)×4, (1,3,3)×3, (2,2,2)×2, (2,3,3)×2</td>
+<td>confirms E012's four (1,2,4) products; agrees with the other repository's sum-of-sizes histogram {4:2, 5:6, 6:6, 7:7, 8:2}</td>
+</tr>
+</tbody>
+</table>
+<h2 id="addendum-oct-4-probes-run-while-preparing-the-briefing-for-the-parallel-lane-b">Addendum, Oct 4 (probes run while preparing the briefing for the parallel Lane B)</h2>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Tool / command</th>
+<th>Result</th>
+<th>Notes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>E100</td>
+<td><code>MAXSHAPE=3 ./walk6s 3 smirnov_core.txt ones mirror_map.txt 138 11 16 400000 600000 1.5 out</code> (their <code>walk6</code> + shape cap)</td>
+<td>2/6</td>
+<td>same as their unconstrained <code>walk6</code> on these seeds</td>
+</tr>
+<tr>
+<td>E101</td>
+<td>same, <code>p = 7</code>, seeds 10000–10002</td>
+<td>0/3; best residual 5 (seed 10000)</td>
+<td>the shape cap does not rescue mod-7 walks (theirs: 0/12 unconstrained)</td>
+</tr>
+<tr>
+<td>E102</td>
+<td><code>./walk4s 3 laderman_core_signed.txt given none 23 153 1 8 400000 600000 1.5 out</code> (93 signed core entries, including the 1+1−1 cells)</td>
+<td><strong>7/8</strong>, all support 153</td>
+<td>first calibrated engine for non-perfect pairing; the all-ones planting gave 0/200 (E076)</td>
+</tr>
+<tr>
+<td>E103</td>
+<td>same core, cap 150 seeds 1–8; cap 145 seeds 1–8</td>
+<td>0/8; 0/8 (best residual 3)</td>
+<td></td>
+</tr>
+<tr>
+<td>E104</td>
+<td>same core, caps 152 and 151, seeds 101–108</td>
+<td>0/8 each</td>
+<td>Laderman's own core floors at 153</td>
+</tr>
+<tr>
+<td>E105</td>
+<td><code>python3 gf3lns.py new139.txt 4 8 137 7</code></td>
+<td>8 trials, 0 SAT, 21 s</td>
+<td>8 random 4-product neighbourhoods of the new 139 contain no 137 mod 3</td>
+</tr>
+<tr>
+<td>E106</td>
+<td>Smirnov core with one needed cell split 2+2 across two slots, 6 hand-built choices (rng seed 3), <code>MAXSHAPE=3 walk4s ... given ... cap 141</code>, seeds 201–204</td>
+<td>0 hits; best residuals 8, 6, 7, 6, 9 for the 5 consistent cores</td>
+<td>the sixth (slots 9+8, residual 4) was <strong>inconsistent</strong> (needed cell (8,8,8) no longer received 1 from the planted entries) and is discarded</td>
+</tr>
+<tr>
+<td>E107</td>
+<td><code>make_split_cores.py half</code>; <code>make_split_cores.py three 300 1</code>; <code>screen_splits.sh</code> smoke test (3 cores, 1 seed, 30k+30k)</td>
+<td>363 consistent 2+2 cores of 594 candidates; 300 sampled 1+1+2 cores; smoke residuals 6, 5, 8</td>
+<td>generator rejects inconsistent cores; pipeline test only</td>
+</tr>
+</tbody>
+</table>
+<h2 id="addendum-oct-4-relax-and-tighten-tests-after-reviewing-the-published-navierstokes-methodology">Addendum, Oct 4 (relax-and-tighten tests, after reviewing the published Navier–Stokes methodology)</h2>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Tool / command</th>
+<th>Result</th>
+<th>Notes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>E108</td>
+<td><code>walk4s24.c</code> (= <code>walk4s.c</code> with 24 products); <code>MAXSHAPE=3 ./walk4s24 3 smirnov_core.txt ones none 24 137 1 10 400000 600000 1.5 out24</code></td>
+<td>2/10 at support 136 (seeds 2, 4); other seeds residual 1–2</td>
+<td>the relaxed problem (one extra product) is easy; files <code>results/rank24/</code></td>
+</tr>
+<tr>
+<td>E109</td>
+<td><code>gf3lns.solve</code> on the two (24, 136) schemes: free 4 products (two smallest plus two random, or four random), rebuild as 3 under total budget 137</td>
+<td>383 attempts, all UNSAT, each under 1.1 s</td>
+<td>the extra product cannot be absorbed by a local exact jump; the schemes share only 3 and 2 products with the 138</td>
+</tr>
+<tr>
+<td>E110</td>
+<td><code>fliprank.py</code> (flips, reductions, plus splits, per-rank support caps): from the 138 (60 s, T 1.0, caps 140/150/160) and (T 2.0, caps 145/155/165); from (24, 136) seed 2 (T 1.0); from Smirnov (50 s, T 1.5)</td>
+<td>12,512 / 43,794 flips: best 138; 32,439 flips at rank 24: <strong>best support 123</strong>; 24,429 flips: best 139; 0 reductions in all runs; plus moves never triggered</td>
+<td>rank-24 schemes reach 14 below the 137 target; unguided flips never create a reducible pair</td>
+</tr>
+</tbody>
+</table>
+<h2 id="addendum-oct-4-guided-relax-and-tighten-walker-relaxc">Addendum, Oct 4 (guided relax-and-tighten walker <code>relax.c</code>)</h2>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Tool / command</th>
+<th>Result</th>
+<th>Notes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>E111</td>
+<td><code>relax school 60 1</code> with caps 999, KAPPA 0: T 1; T 1000; T 8</td>
+<td>T 1: 2,770,503 flips, 0 merges (stays at 27 products); T 1000: 4 merges, reaches 23 products, best support 273; T 8: best 189 at 23 products</td>
+<td>the move set is complete: it descends 27 → 23</td>
+</tr>
+<tr>
+<td>E112</td>
+<td>from Smirnov (seed 1) and the 138 (seed 2), 70 s, T 1, KAPPA 2, caps 145/155/165</td>
+<td>Smirnov: 17 splits, 16 merges, ends at 24 products, best 123 there, nothing new at ≤ 139; the 138: 1,104 splits, 1,103 merges, 3 distinct 23-product schemes ≤ 139</td>
+<td>nearly all merges undo the preceding split</td>
+</tr>
+<tr>
+<td>E113</td>
+<td>KAPPA 6 and 12, COOL 3000 and 20000 (Smirnov seeds 1, 3; the 138 seed 2), 52 s</td>
+<td>merges ≈ splits; nothing new ≤ 139</td>
+<td>stronger guidance rewards re-merging the split pair itself</td>
+</tr>
+<tr>
+<td>E114</td>
+<td>twin tracking (halves of a split never re-merged; excluded from guidance)</td>
+<td>Smirnov: 1 and 7 genuine merges; the 138: 26 genuine merges in 52 s; nothing new ≤ 139</td>
+<td></td>
+</tr>
+<tr>
+<td>E115</td>
+<td>staged descent from schoolbook (seed 7), then annealed caps (seed 11, DECAY 1,500,000, SLACK 6)</td>
+<td>bug: a walk above its cap could not move (fixed: above the cap, non-increasing moves allowed); then trapped at 24 products, support 199 (pure descent); with annealed caps: 24 products from 181 down to 123 within 60 s, 0 merges</td>
+<td></td>
+</tr>
+<tr>
+<td>E116</td>
+<td>FLOOR knob (below FLOOR, support earns nothing at &gt; 23 products): the 138 seed 22 (FLOOR 140, KAPPA 4); Smirnov seed 21; schoolbook-derived 24-product scheme seed 23 (FLOOR 142, KAPPA 6)</td>
+<td>the 138: 136 genuine merges in 48 s (5× E114); Smirnov: 0; schoolbook-derived: 4 merges, best 125 at 24 products</td>
+<td></td>
+</tr>
+<tr>
+<td>E117</td>
+<td><code>run_relax.sh quick</code> (8 configurations × 1 seed × 20 s)</td>
+<td>C1 9 merges, 3 distinct ≤ 139 (best 138); C2 94; C3 (Smirnov) 3 merges, only itself; <strong>C4 (new 139) 41 merges, reached the 138</strong>; C5, C6 (24-product starts) 0 merges, best 127; C7 (schoolbook) at 25–26 products, best 128; C8 (T 2) 245 merges, 3 distinct</td>
+<td>pipeline works end to end; no hits</td>
+</tr>
+</tbody>
+</table>
+<p>Measurement: 24-product schemes bottom out at support 123 from three independent starts (E110, E112, E115).</p>
+<h2 id="addendum-oct-4-easier-siblings-exact-minimum-support-in-smaller-formats-minsupppy">Addendum, Oct 4 (easier siblings: exact minimum support in smaller formats, <code>minsupp.py</code>)</h2>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Tool / command</th>
+<th>Result</th>
+<th>Notes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>E118</td>
+<td><code>minsupp.py</code> encoding test: Strassen's 2×2 rank-7 scheme forced by assumptions, GF(2), GF(3), GF(5)</td>
+<td>accepted in all three fields</td>
+<td>the SAT encoding is correct</td>
+</tr>
+<tr>
+<td>E119</td>
+<td><code>minsupp.py 2 2 2 7 q</code>: Glucose 4 with 30 s per call (q = 2, 3, 5); then CaDiCaL (q = 2, 140 s)</td>
+<td>Glucose: no scheme found from scratch in any field; CaDiCaL: support 42 → 40 → 36 within 1 s, &quot;support ≤ 35&quot; undecided after ~138 s</td>
+<td>finding is fast, proving minimality is slow even at 2×2; CaDiCaL's binding has no interrupt (outer timeout used)</td>
+</tr>
+<tr>
+<td>E120</td>
+<td><code>minsupp.py 2 2 3 11 q</code>, CaDiCaL, 85 s each, q = 2, 3, 5</td>
+<td>GF(2): 69 → 68 → 48 within ~12 s, &quot;≤ 47&quot; undecided; GF(3), GF(5): no scheme found in 85 s</td>
+<td>48 = Strassen's 36 + 12 for the extra column (naive composition); the one-hot encoding is too slow over larger fields, so an equal-time comparison is biased toward GF(2) and not yet informative</td>
+</tr>
+</tbody>
+</table>
+<h2 id="addendum-oct-4-relax-campaign-at-sandbox-scale-and-identification-of-its-139s">Addendum, Oct 4 (relax campaign at sandbox scale, and identification of its 139s)</h2>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Tool / command</th>
+<th>Result</th>
+<th>Notes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>E121</td>
+<td><code>JOBS=1 JOBSECS=120 SEEDS=2 CONFIGS=&quot;C1 C4 C8 C2 C3 C5&quot; ./run_relax.sh</code> (12 jobs, about 0.4 CPU-hours, under 1% of the planned campaign)</td>
+<td>no alerts (nothing ≤ 137, nothing below 23 products); 34 saved 23-product schemes at ≤ 139: all 10 at 138 are the known 138 under the full symmetry group; 24 files at 139 in 9 labellings; C3 (Smirnov start) reached 3 distinct 139s in seed 1002 (first time the walker left Smirnov); C5 (24-product start) never returned to 23 products (best 125)</td>
+<td>files in <code>results/relax_sandbox_2026-10-04/</code></td>
+</tr>
+<tr>
+<td>E122</td>
+<td><code>ident.py</code> (symmetry invariants, then full orbit tests) and two follow-up orbit tests after a sandbox restart killed the background run</td>
+<td>6 labellings = our new 139; C3 seed 1001 file = Smirnov's 139; C3 seed 1002 file 2 = Lane A's 139; <strong>C3 seed 1002 file 1 = none of the four known schemes</strong>: a ±1 scheme (exact over the integers, valid mod 2), support 139, hits 163 with 68 two-way cancellations, Smirnov's exact shape profile, 17 of 23 products identical to Smirnov's</td>
+<td>saved as <code>data/new139_b_smirnov_neighbour.txt</code>; a six-product rewrite of Smirnov's scheme; not checked against the 17,376-scheme published collection or under non-monomial basis changes; <code>ident.py</code>'s printed &quot;hits&quot; are distinct cells hit (boolean einsum), which does not affect the grouping</td>
+</tr>
+</tbody>
+</table>
+<h2 id="addendum-oct-4-ideas-from-ancient-mathematics-diophantus-sunzi-egyptian-fractions-babylonian-regular-numbers">Addendum, Oct 4 (ideas from ancient mathematics: Diophantus, Sunzi, Egyptian fractions, Babylonian regular numbers)</h2>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Tool / command</th>
+<th>Result</th>
+<th>Notes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>E123</td>
+<td><code>ancient.py ours138_mod3.txt 3 calib</code> (exact SAT restricted to the 138's zero pattern)</td>
+<td>SAT, support 138, instant</td>
+<td>calibration: 100,278 variables, 447,588 clauses</td>
+</tr>
+<tr>
+<td>E124</td>
+<td><code>ancient.py ours138_mod3.txt 3 del1</code> (each of the 138 nonzeros forced to zero in turn)</td>
+<td>138 instances, <strong>0 SAT</strong>, 1 s</td>
+<td>over GF(3) no scheme has its nonzeros inside the 138's pattern with fewer than 138</td>
+</tr>
+<tr>
+<td>E125</td>
+<td>same over GF(5) and GF(7) (calibrations SAT)</td>
+<td>138 instances each, <strong>0 SAT</strong> (2 s, 3 s)</td>
+<td>covers coefficients built from 2, 3 and 5 (the Babylonian regular numbers) on that pattern</td>
+</tr>
+<tr>
+<td>E126</td>
+<td><code>ancient.py &lt;scheme&gt; 3 del2</code> on Smirnov's 139, the new 139, Lane A's 139, the new 139b (every pair of nonzeros forced to zero)</td>
+<td>9,591 instances each, <strong>0 SAT</strong> (77–88 s each; 38,364 in total)</td>
+<td>no 137 lies inside the pattern of any known 139 over GF(3)</td>
+</tr>
+<tr>
+<td>E127</td>
+<td>mod-5 calibration <code>MAXSHAPE=3 walk4s 5 smirnov_core.txt ones none 23 140 70001 70008</code>; 10 Egyptian-fraction cores (one needed cell as 1/2 + 1/3 + 1/6 = 3 + 2 + 1 mod 5; 10 consistent of 11 tries) screened at cap 142, 2 seeds each</td>
+<td>calibration 0/8; screen 0 hits, best residuals 7–15</td>
+<td><strong>uninformative</strong>: the mod-5 engine cannot find known schemes, so its silence says nothing; cores in <code>results/egyptian_cores/</code></td>
+</tr>
+</tbody>
+</table>
+<h2 id="addendum-oct-4-rank-22-three-routes">Addendum, Oct 4 (rank 22: three routes)</h2>
+<p>Note: the sandbox was reset before these runs; the working directory was restored from <code>sparse3x3_research_archive.zip</code> v2.1 and the SAT library reinstalled.</p>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Tool / command</th>
+<th>Result</th>
+<th>Notes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>E128</td>
+<td><code>relax.c</code> with new <code>BASE</code> knob; <code>BASE=22 T=2 KAPPA=6 CAP23=400 CAP24=420 CAP25=440 RTOP=25 HOLD23=200000 ./relax &lt;start&gt; 45 31</code> from schoolbook (RTOP 27), the 138, Smirnov, Laderman, new 139b</td>
+<td>no scheme with 22 products; time at 23 products: the 138 61%, Smirnov 7%, Laderman 0%, new 139b 1%; schoolbook stayed at 24–27 products</td>
+<td>from Smirnov, 24-product schemes reached support <strong>121</strong> (previous low 123)</td>
+</tr>
+<tr>
+<td>E129</td>
+<td><code>gf3lns.solve(fixed, 3, 81)</code>: rewrite 4 products as 3 with no support limit; 36 groups per scheme (up to 20 containing a factor-sharing pair, the rest random) on the 138, Smirnov, Laderman, new 139, new 139b, Lane A's 139</td>
+<td>216 instances, <strong>0 SAT</strong>, about 0.5 s each</td>
+<td>no tested group of 4 products in any known scheme can be rewritten as 3 modulo 3</td>
+</tr>
+<tr>
+<td>E130</td>
+<td>22-slot cores: two of Smirnov's single-cell slots merged into one (disjoint cells only), consistency-checked; <code>walk4s22.c</code> (= <code>walk4s.c</code> with 22 products)</td>
+<td>131 consistent cores of 171 pairs; at cap 400 about one seed per core reached, residuals 8–15; core22_9 at cap 170: residuals 7–10</td>
+<td><strong>calibration failed at loose caps</strong>: with Smirnov's 23-slot core the engine found nothing at cap 170 or 400 (residuals 2–5), so these runs are uninformative</td>
+</tr>
+<tr>
+<td>E131</td>
+<td>working regime: <code>MAXSHAPE=3</code>, cap 145. 23 slots, Smirnov core, seeds 1–6; 22 slots, core22_9, core22_2, core22_5, seeds 1–5 each</td>
+<td>23 slots: 1/6 (a 139). 22 slots: 0/15; core22_5 stops at exactly 8 in all 5 seeds, core22_2 at exactly 9, core22_9 at 9–11</td>
+<td>identical floors across seeds: the frozen signature; not a proof</td>
+</tr>
+</tbody>
+</table>
+<h2 id="things-referenced-but-not-included">Things referenced but not included</h2>
+<ul>
+<li>Lane A's &quot;Edison's Diary&quot; (48 entries) and Lane A's own logs: not in Lane B's possession.</li>
+<li>The 17,376-scheme Heule–Kauers–Seidl collection: not in the bundle; obtainable from its authors' repository.</li>
+<li>Compute kit versions v1–v3: superseded by the code in <code>code/</code>; differences listed in <code>../CHANGELOG.md</code>.</li>
+<li>Sandbox hit files from E066 and E070: overwritten when the working directory was reset; the same schemes (the known 138 and the two 139 classes) are present in <code>../results/campaign_2026-10-03/out/</code>.</li>
+</ul>
+</article>
+</main>
+</div>
+<footer class="foot">
+<div class="foot-inner">
+<p>Built from commit <a href="https://github.com/sarang-kernel/mm3x3-sparse-schemes/tree/678567e161aca89afc6cfd34ccd9b21a44031e35"><code>678567e161ac</code></a> of <a href="https://github.com/sarang-kernel/mm3x3-sparse-schemes">sarang-kernel/mm3x3-sparse-schemes</a>, committed 16 December 2026, 04:39 UTC. Code is under the MIT licence; data, text and records are under CC BY 4.0. <a href="../../../../../../../../cite.html">How to cite</a>.</p>
+</div>
+</footer>
+</body>
+</html>

@@ -1,0 +1,305 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ch01.md | Sparse rank-23 schemes</title>
+<meta name="description" content="Record of a computational search for sparse rank-23 schemes for 3x3 matrix multiplication: results, certificates, data and failures.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&family=Schibsted+Grotesk:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="../../assets/site.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+<script defer src="../../assets/site.js"></script>
+</head>
+<body data-root="../../">
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+<div class="top-inner">
+<a class="brand" href="../../index.html">Sparse rank-23 schemes<span class="brand-sub"> for 3×3 matrix multiplication</span></a>
+<nav class="nav" aria-label="Site"><a href="../../index.html">Overview</a><a href="../../results.html">Results</a><a href="../../paper.html">Paper</a><a href="../../report/index.html">Report</a><a href="../../phases.html">Phases</a><a href="../../schemes.html">Schemes</a><a href="../../ledger.html">Ledger</a><a href="../../docs/index.html" aria-current="page">Documents</a><a href="../../files/index.html">Files</a><a href="../../figures.html">Figures</a><a href="../../references.html">References</a><a href="../../downloads.html">Downloads</a><a href="../../search.html">Search</a></nav>
+</div>
+</header>
+<div class="frame no-side">
+
+<main id="main" class="main">
+<p class="crumbs"><a href="../index.html">Documents</a> / <a href="../../files/artifacts/index.html">artifacts</a> / ch01.md</p><p class="meta">46.0 KB. <a href="https://github.com/sarang-kernel/mm3x3-sparse-schemes/blob/678567e161aca89afc6cfd34ccd9b21a44031e35/artifacts/ch01.md">View on GitHub</a>, <a href="https://raw.githubusercontent.com/sarang-kernel/mm3x3-sparse-schemes/678567e161aca89afc6cfd34ccd9b21a44031e35/artifacts/ch01.md">raw Markdown</a>.</p><article class="doc"><h2 id="1-introduction">1. Introduction</h2>
+<h3 id="11-the-problem">1.1 The problem</h3>
+<p>The product <span class="math-i">\(C = AB\)</span> of two 3x3 matrices has nine entries. Each entry is a sum of three products of an entry of A with an entry of B, so the schoolbook method uses 27 multiplications. Laderman showed that 23 multiplications suffice (Laderman 1976). His method, like every method in this paper, is a bilinear scheme. Each multiplication in a bilinear scheme multiplies a linear combination of the entries of A by a linear combination of the entries of B, and each entry of C is then obtained as a linear combination of these products. The number of products is the rank of the scheme. Section 2 gives the precise definitions.</p>
+<p>Rank 23 has not been improved in fifty years. In 2026 a series of lower bounds settled the question over the field with two elements, F2: the rank of 3x3 matrix multiplication over F2 is 23, and as a consequence no scheme of rank 22 with integer coefficients exists (Tomar 2026; Section 2.8). Rank 22 is still open over F3, over the rational numbers Q and over the complex numbers C. For schemes with integer coefficients the rank therefore cannot be improved, and the remaining questions about a rank-23 scheme concern its other costs. This paper is about one of them, the support. The support of a scheme is the total number of nonzero coefficients it uses.</p>
+<p>Our question is whether a rank-23 scheme with support at most 137 exists. The best published scheme has support 139 (Smirnov 2013). A scheme with support 138 was in hand when this study began, so 137 is one below the best scheme we had and two below the best published one. We searched for such a scheme with exact satisfiability (SAT) solving over finite fields, local search in the flip graph of schemes, quality-diversity search, linear and integer programming, exact search restricted by symmetry, and a survey of every published rank-23 scheme we could obtain. All computations ran on one 8-core desktop. We found no scheme of support 137 or less, and no scheme of rank 22. The main positive results are certificates, that is, proofs that certain regions around the best known schemes contain no sparser scheme. They come with measurements that explain why local methods are unlikely to reach a sparser scheme, and with a record of the instruments that failed and of how each failure was found (reports/REPORT.md).</p>
+<h3 id="12-why-the-support-matters">1.2 Why the support matters</h3>
+<p>There are two reasons to care about the support of a scheme. The first is the cost of the additions. A scheme is carried out in three stages. For each product we form a linear combination of entries of A and a linear combination of entries of B; we multiply the two results; and finally we form each entry of C as a linear combination of the products. A linear combination with <span class="math-i">\(n\)</span> nonzero coefficients can be formed with <span class="math-i">\(n - 1\)</span> additions or subtractions, plus one multiplication by a constant for each coefficient other than <span class="math-i">\(\pm 1\)</span>. Adding this up over the <span class="math-i">\(r\)</span> products and the nine entries of C shows that a scheme of rank <span class="math-i">\(r\)</span> and support <span class="math-i">\(s\)</span> can be carried out with at most <span class="math-i">\(s - 2r - 9\)</span> additions, provided that every product uses at least one entry of A and one entry of B and every entry of C uses at least one product. At fixed rank, each coefficient removed from a scheme lowers this bound by one. The bound counts additions without any sharing of common subexpressions. Schemes designed for a small number of additions do share subexpressions, and they can need far fewer additions than the bound even when their support is large (Section 2.6). Support and the number of additions after sharing are therefore different measures, and this paper is about the first.</p>
+<p>The second reason is the public benchmark that motivated this work. The benchmark is called a hill, and its name is alejandrozu/matrix-multiplication-tensor-3x3. It scores a submitted scheme lexicographically: by rank first, lower being better, and then by support, lower being better. Support is therefore the second score key. The hill names Laderman's scheme as its baseline, with rank 23 and support 153, and it accepts only schemes that are exact over the rationals (Section 2.2). Rank 22 is impossible with integer coefficients and open with rational ones, so in practice the contest on this benchmark is about the support at rank 23 (blog/01_problem.md).</p>
+<h3 id="13-starting-point">1.3 Starting point</h3>
+<p>Three support values framed the start of the study. Laderman's scheme, with support 153, is the hill's baseline. Smirnov published a rank-23 scheme with support 139 whose coefficients are all <span class="math-i">\(\pm 1\)</span> (Smirnov 2013); it is the sparsest published scheme. The collection of Heule, Kauers and Seidl holds 17,376 rank-23 schemes with coefficients in <span class="math-i">\(\{-1, 0, 1\}\)</span>, and none of them has support below 139 as published (Heule, Kauers and Seidl 2021). The third value is 138. A scheme with support 138 and coefficients <span class="math-i">\(\pm 1/8\)</span>, <span class="math-i">\(\pm 1/4\)</span>, <span class="math-i">\(\pm 1/2\)</span>, <span class="math-i">\(\pm 1\)</span>, <span class="math-i">\(\pm 2\)</span>, <span class="math-i">\(\pm 4\)</span> and <span class="math-i">\(-8\)</span> was in hand when the study began. Its coefficients have the form <span class="math-i">\(\pm 2^k\)</span> with <span class="math-i">\(k\)</span> from -3 to 3. We call it the 138, or scheme R. The notes we inherited attribute it to a report by C. Sharma and coauthors dated 30 September 2026, reproduced by an earlier search lane. We could not resolve this provenance. We found no trace of the scheme in the catalogue, collections, repositories and web sources we searched, so it is not ours to claim, and it has not been submitted to the hill (results/NOVELTY_AUDIT.md).</p>
+<p>A simple fact about primes explains why the 138 had not been seen before. If no coefficient of a rational scheme has the prime <span class="math-i">\(p\)</span> as a factor of its numerator or of its denominator, then reducing every coefficient modulo <span class="math-i">\(p\)</span> gives a valid scheme over the finite field with <span class="math-i">\(p\)</span> elements, with the same support (Section 2.4). The 138 uses halves, quarters and eighths, so it cannot be reduced modulo 2. It does reduce modulo 3, where <span class="math-i">\(2 \equiv -1\)</span>. Smirnov's scheme and the schemes of Heule, Kauers and Seidl have coefficients <span class="math-i">\(\pm 1\)</span> and are visible modulo 2. Years of searching over coefficients <span class="math-i">\(\pm 1\)</span>, which is in effect searching modulo 2, could not meet the 138. By the same fact, a hypothetical scheme of support 137 that used thirds would be invisible modulo 3. For this reason every proof in this paper states its modulus.</p>
+<p>We also inherited the record of two earlier search lanes, which had left a handover note and three archives (Section 3). Because all later work would rest on that record, we first re-verified every scheme and every checkable claim from scratch. All of them held. Flip-graph searches modulo 2, seeded from all 17,376 published schemes, had converged to Smirnov's 139. Exact SAT solving modulo 2 had proved that no change of 4 or 5 products improves the 139 to 138. Being a result modulo 2, this proof says nothing about schemes such as the 138 that cannot be reduced modulo 2. About 90,000 local-search starts around the 138, with the support capped at 137, had found nothing, and about 70% of them ended exactly one coefficient short, in a state that is provably the 138 minus one entry. The local search thus led into the 138 and nowhere else.</p>
+<p>Two inherited tools had a hidden defect: both silently assumed that they worked modulo 3. The first planted the 81 entries of what its code called the core of Smirnov's scheme with the value 1. This holds modulo 3 but fails at every other prime, where only 49 of the 81 entries have that value. The second enforced a mirror symmetry as an exact equality of values. The true symmetry multiplies by <span class="math-i">\((-2)^k\)</span>, which equals 1 only when <span class="math-i">\(-2 \equiv 1\)</span>, that is, modulo 3. Run modulo 7, both tools searched a space that provably did not contain the 138. They returned no hits and raised no error, and a recorded negative result for a walk modulo 7 rested on this. We fixed both tools. The fixed tool repaired the 138 modulo 7 in 20 of 20 trials, where the old one managed 0 of 20. We then adopted a rule for the rest of the study: test every inherited tool on a known answer at each new prime before believing an empty result (blog/01_problem.md; Section 13).</p>
+<p>Finally, the earlier work had framed success as &quot;137 or nothing&quot;. Against the hill's own baseline of 153, the 139 and the 138 are already improvements by 14 and 15. We therefore separated two goals: a better hill score from schemes already in hand, and the research question of support 137, which is the subject of this paper.</p>
+<h3 id="14-questions-and-course-of-the-study">1.4 Questions and course of the study</h3>
+<p>We set four research questions. First, does a rank-23 scheme with support at most 137 exist, and can it be found with the compute of one desktop? Second, if none is found, what can be proved about the neighbourhood of the best known schemes? Third, which search instruments are informative on this problem, and how can that be established? Fourth, as a secondary question, can any of the same instruments reach a scheme of rank 22?</p>
+<p>The fact about primes in Section 1.3 shaped the choice of instruments. A proof modulo 3 that no sparser scheme exists in some region covers every rational scheme in that region whose coefficients have no factor 3. It therefore covers every scheme with coefficients <span class="math-i">\(\pm 2^k\)</span>, like the 138. A proof modulo 5 also covers schemes with thirds. Over a finite field each coefficient takes finitely many values, so the polynomial equations that define a scheme (the Brent equations of Section 2.2) can be written as a Boolean formula and given to a SAT solver. A solver that reports UNSAT, meaning that the formula has no solution, has proved that no scheme of the required form exists, and a solver can emit a record of this proof that an independent program checks. A solver that runs out of time decides nothing. These properties made exact solving over F3 and F5 our main instrument for the second question. Since the inherited local searches all led into the 138, the natural regions to examine first were the schemes that share most of their products with the 138 or with Smirnov's 139. We call the computation that keeps all but <span class="math-i">\(k\)</span> products of a scheme fixed and searches for <span class="math-i">\(k\)</span> new products a rebuild of <span class="math-i">\(k\)</span> products (Section 2.5). Every instrument was first tested on known answers, called positive controls, and an instrument that failed its control was not used as evidence.</p>
+<p>The work ran in eight phases between 4 and 28 October 2026. Phase 1 (4 to 12 October) consisted of exhaustive rebuilds, a census and walks. Phase 2 (13 to 18 October) went to deeper neighbourhoods and added symmetry and deformation methods. Phase 3 (18 to 19 October) produced independently checkable proofs and tried structurally different attacks. Phase 4 (19 to 20 October) addressed the fourth question, the search for rank 22. Phase 5 (19 to 20 October) was a scored sweep of methods that had not yet been tried on this problem, which served the third question. Phase 6 (20 to 21 October) looked for clues in other fields, studied the barriers that the searches had met, and classified the schemes of support 139. Phase 7 (23 October) answered open questions from public data and audited every citation. Phase 8 (23 to 28 October) counted the schemes of support 138 and tested their isolation, and Phases 7 and 8 together prepared computations for a cluster. We call the work done before Phase 1 by the earlier search lanes inherited work.</p>
+<h3 id="15-what-we-found">1.5 What we found</h3>
+<p>The central certificates are local. They state that no sparser scheme can be reached from the best known schemes by changing a few products. Table 1 lists those for the 138 and for Smirnov's 139.</p>
+<table>
+<thead>
+<tr>
+<th>reference scheme</th>
+<th>support</th>
+<th>field</th>
+<th>products changed</th>
+<th>instances</th>
+<th>result</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>the 138 (scheme R)</td>
+<td>138</td>
+<td>F3</td>
+<td>at most 5 of 23</td>
+<td>all 33,649 five-subsets</td>
+<td>no scheme of support at most 137</td>
+</tr>
+<tr>
+<td>the 138 (scheme R)</td>
+<td>138</td>
+<td>F5</td>
+<td>at most 4 of 23</td>
+<td>all 8,855 four-subsets</td>
+<td>no scheme of support at most 137</td>
+</tr>
+<tr>
+<td>Smirnov's 139</td>
+<td>139</td>
+<td>F3</td>
+<td>at most 5 of 23</td>
+<td>all subsets of at most 5 products</td>
+<td>no scheme of support at most 138</td>
+</tr>
+</tbody>
+</table>
+<p>Each row of Table 1 is a proof for the stated field. The first row says that no rank-23 scheme valid modulo 3 with support at most 137 differs from the 138 in at most 5 of its 23 products. By the fact about primes, it excludes every rational scheme of that kind whose coefficients have no factor 3, and nothing more. The same 4-product rigidity holds for the three best schemes we know outside Smirnov's class, with supports 142, 142 and 144; for each of the two 142s all 8,855 four-product rebuilds are UNSAT. Phases 2 and 3 added a five-product certificate modulo 5 and a route theorem about the neighbourhood of Smirnov's 139 (Sections 6 and 7).</p>
+<p>These certificates are local, so we also measured how far a real improvement travels. The only known improvement in this regime, from the 139 to the 138, changes 19 of the 23 products once the two schemes are optimally aligned. A step of that size is far outside the reach of every exact local method available to us. The certificates therefore show that the best known schemes are locally rigid. They do not show that no sparser scheme exists.</p>
+<p>Two algorithmic contributions made the certificates affordable. The first is a pre-filter based on Kruskal's theorem on the uniqueness of decompositions of three-way arrays (Kruskal 1977). It settles 72 to 90% of rebuild instances with no solver call. The second is a span restriction on the SAT encoding, which gives a further speed-up by a factor of 2 to 15. Together they reduced the five-product sweep from an estimated 208 hours to 5.7 hours, a factor of about 36 (Section 4). To guard against solver errors, we produced DRAT proofs, which are step-by-step records of a solver's reasoning (Wetzler, Heule and Hunt 2014), for a sample of the UNSAT answers; the program drat-trim checked 102 of 103 sampled certificates (Section 7). Phases 2 and 3 also gave an analytic lower bound of 87 on the support of any rank-23 scheme over any field. This bound is far below 137 and does not decide our question, but we found no earlier study of the minimum support.</p>
+<p>The earlier lanes had used the published schemes only as seeds for walks modulo 2. Nobody had measured them modulo 3, and nobody had checked the support of the recent schemes that need few additions. We therefore re-measured every published scheme we could obtain (blog/05_literature.md). We verified all 17,376 schemes of Heule, Kauers and Seidl exactly over the integers, and all of them pass. We then gave each scheme ten randomly restarted basis descents modulo 3, that is, local searches over changes of basis that try to lower the support (Section 2.3). The change of basis lowers the support of 7,044 of them. The best support is 139, reached by Smirnov's scheme and two others. The best support outside Smirnov's class is 142, reached twice, in two different classes. Grouped by a structural invariant of a scheme that we call its core, which is defined later in the paper, the collection falls into 28 core classes. Our quality-diversity archive had already found 25 of these and holds 90 more that the collection does not contain. The archive was built with MAP-Elites, a method that keeps the best scheme found in each cell of a grid of descriptors, so that it rewards variety as well as low support. Merging the best scheme of each class of the collection into the archive and running 8 more hours changed nothing at the top.</p>
+<p>We also rebuilt five low-addition schemes from 2025 and 2026 from each paper's own listing or verification code. The 52-addition scheme had to be composed with its three basis-change matrices before it multiplies ordinary matrices. All five schemes are exact with coefficients <span class="math-i">\(\pm 1\)</span>, and their supports are 149, 152, 175, 175 and 177. A small number of additions comes from sharing, not from sparsity.</p>
+<p>The 3x3 product is unchanged when the roles of A, B and C are rotated (Section 2.3). Ballard, Ikenmeyer, Landsberg and Ryder found rank-23 decompositions with this cyclic symmetry (Ballard, Ikenmeyer, Landsberg and Ryder 2019), while none of the 17,376 published schemes has it as written. We parsed their six decompositions, with supports 147, 150, 153, 186, 186 and 201, and built an exact solver for the symmetric subspace. A symmetric scheme consists of a few cube products, each mapped to itself by the rotation, plus orbits of three products. Freeing one orbit changes three products but adds only 27 unknowns, so a rebuild can free more products than in the general case. The fully global symmetric solve failed its positive control, because it could not rediscover the 147 in 30 minutes, and it was not used as evidence. Partial rebuilds, however, reach 9 to 12 products, nearly double what is reachable without the symmetry. Every rebuild of 3 orbit generators of the 147, the 150 and the 153 is UNSAT at a support three below the original. Of the rebuilds of 4 generators of the 147, 118 of 126 are UNSAT and 8 are unresolved. For the 150, 94 of the 110 rebuilds of 4 generators that had finished when the record was written are UNSAT and 16 are unresolved. Unresolved instances decide nothing. A cyclically symmetric scheme of support 138 would be entirely new, and none appeared.</p>
+<p>Phase 7 answered from public data most of the questions we had prepared for other authors (Section 12). The collection of decompositions over F2 maintained by Kauers is the largest public set of such decompositions, so it can show whether any published F2 class has a representative sparser than Smirnov's. Over all 62,239 published decompositions over F2 in that collection, the smallest support in each gauge orbit (Section 2.3) is at least 139, and only Smirnov's class reaches 139. Any integer scheme sparser than 139 must therefore reduce modulo 2 to a class over F2 that has not been published. This statement is conditional on the collection, and we did not find it in the literature we searched. An approximate algorithm with 20 products comes arbitrarily close to T, so it was reasonable to test whether a few extra products could turn it into an exact scheme of rank 22. Phase 7 showed that Smirnov's approximate algorithm of border rank 20 (Section 2.8) does not yield a scheme of rank 22 in this way: its error tensor has full flattening rank, and absorbing at most 6 products does not give rank 22. The flattening rank of a tensor is the rank of the matrix obtained by grouping two of its three indices together. Finally, Phase 7 audited every citation in 114 files of the archive against the arXiv, Zenodo and GitHub records. The audit found errors in our own documents and corrected them (results/CITATION_AUDIT.md). Among them were an outdated statement of the rank lower bounds in our main report and the statement that the 17,376 schemes of the collection are pairwise inequivalent, as presented, whereas two pairs coincide.</p>
+<p>Further exact schemes of support 138 had appeared in Phase 5, so Phase 8 set out to count the schemes of support 138 and to test whether any move that keeps the support from rising leads away from the 138. There are three exact files but two schemes up to symmetry: scheme R, and a scheme with coefficients in Z[1/2], the ring of rational numbers whose denominators are powers of 2, that Phase 5 produced twice, as the files A and B. Phase 8 counted A and B as two schemes; the re-verification of 1 and 2 November 2026 found a symmetry of the problem that carries A onto B and showed that R is not equivalent to A under the full symmetry group (Section 16). The two schemes are one scheme modulo 3, and the count found nothing else on their support pattern with coefficients <span class="math-i">\(\pm 2^k\)</span>. Phase 8 also showed that the 138 is an isolated minimum of the support in its gauge orbit over F3 and in its flip graphs over F3, F5, F7, F11, F13 and Z[1/2] (Section 12).</p>
+<p>Rank 22 is open over F3, and imposing a symmetry reduces the number of unknowns, which brings exact solving over F3 within reach. The search for rank 22 in Phase 4, continued in Phase 6, therefore excluded several symmetric forms of a rank-22 scheme over F3: families with a cyclic symmetry of order 3, a mirror symmetry, symmetries by transvections, and the symmetry groups A4 and S3 (Sections 8 and 11). The method is that of Jason Yang (2024), who used it over F2 for rank at most 21; the F3 instances are new. Phase 6 proved, by an elementary argument based on orbit equations together with Bläser's lower bound of 19, that no decomposition of rank less than 26 over F3 has a symmetry of order 13. To understand why local walks end where they do, Phase 6 also ran a census, modulo 3, of 318 schemes and the basins they fall into under flips with a support cap, measured the barriers between these basins, computed the exact closure over Z[1/2] at support cap 144, and classified the schemes of support 139 into four inequivalent integer classes over F3: Smirnov's class, Lane A, c235e and class D. Two of these classes are not in the collection of Heule, Kauers and Seidl. All four reduce modulo 2 to Smirnov's class over F2, so they are new only as integer or F3 classes. After the continuous methods of Phase 5, Phase 6 measured how a known obstruction from border rank (Section 2.8) affects continuous relaxations of the problem. One item of the scored sweep of Phase 5 examined the group-theoretic approach of Cohn and Umans (2003). That this approach cannot give rank 23 or less for 3x3 matrices is an elementary consequence of their framework, and we do not claim it as new.</p>
+<p>Failures received the same care as results (Section 13). Three instruments failed their positive controls and were therefore not used as evidence. The two inherited tools with hidden mod-3 assumptions had silently produced empty searches in earlier work. The citation audit also qualified a claim of ours that the flip-graph move set is provably incomplete. That claim is true only for the moves we ran, since Kauers and Moosbauer proved that the full flip graph, in which the rank may rise, is weakly connected (Kauers and Moosbauer 2023). The audit also corrected a cost projection for an F3 analogue of Tomar's enumeration, which had been scaled from the 478,000 vCPU-hours of Lean machine time rather than from the much smaller time of the compiled checks.</p>
+<p>Table 2 states, for each result, the closest prior work we found and what we claim. &quot;Not found&quot; in this table means not found in the sources we searched, and it is not a proof of novelty.</p>
+<table>
+<thead>
+<tr>
+<th>result</th>
+<th>closest prior work</th>
+<th>what we claim</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>rigidity certificates (rebuilds of 4 and 5 products modulo 3 and 5)</td>
+<td>local search of Heule, Kauers and Seidl and of Kauers and Moosbauer (heuristic, no certificates)</td>
+<td>new certificates by a standard SAT method</td>
+</tr>
+<tr>
+<td>F2 support floor: orbit-minimum support at least 139 over all 62,239 published F2 decompositions, reached only by Smirnov's class</td>
+<td>Kauers and Moosbauer 2023 (components, not support); Tomar 2026</td>
+<td>new, conditional on the collection</td>
+</tr>
+<tr>
+<td>support at least 87 for every rank-23 scheme over any field</td>
+<td>no study of minimum support found</td>
+<td>new and elementary</td>
+</tr>
+<tr>
+<td>four inequivalent integer support-139 classes over F3</td>
+<td>Smirnov 2013 (one class); Heule, Kauers and Seidl 2021 (c235e)</td>
+<td>new integer classes, not new schemes over F2</td>
+</tr>
+<tr>
+<td>no decomposition of rank below 26 over F3 has a symmetry of order 13</td>
+<td>Burichenko 2022a, 2022b, 2022c; Jason Yang 2024; Ballard, Ikenmeyer, Landsberg and Ryder 2019; Moosbauer and Poole 2025</td>
+<td>new</td>
+</tr>
+<tr>
+<td>symmetric rank-22 exclusions over F3</td>
+<td>Jason Yang 2024 (F2, rank at most 21); Burichenko 2022a, 2022b</td>
+<td>new as F3 instances; the method is Jason Yang's</td>
+</tr>
+<tr>
+<td>census of 318 schemes modulo 3, barriers, exact closure over Z[1/2] at cap 144</td>
+<td>Kauers and Moosbauer 2023 (F2 census); Perminov 2026a</td>
+<td>new numbers for a credited method</td>
+</tr>
+<tr>
+<td>error tensor of Smirnov's approximate algorithm has full flattening rank; no rank 22 by absorbing at most 6 products</td>
+<td>Bini, Capovani, Romani and Lotti 1979; Solomonik and Bläser 2026</td>
+<td>new small negative result</td>
+</tr>
+<tr>
+<td>Kruskal pre-filter and span restriction for rebuilds</td>
+<td>Kruskal 1977; SAT encodings of Heule, Kauers and Seidl</td>
+<td>engineering contribution</td>
+</tr>
+<tr>
+<td>a rational rank-22 scheme must have even denominators</td>
+<td>Tomar 2026; Moran, Schwartz and Yuan 2026</td>
+<td>corollary of published work</td>
+</tr>
+<tr>
+<td>the approach of Cohn and Umans cannot give rank 23 or less</td>
+<td>Cohn and Umans 2003</td>
+<td>not claimed as new</td>
+</tr>
+<tr>
+<td>the 138</td>
+<td>none found</td>
+<td>inherited, origin unresolved, not ours to claim</td>
+</tr>
+<tr>
+<td>border-rank obstruction to continuous relaxations</td>
+<td>Bini, Capovani, Romani and Lotti 1979; de Silva and Lim 2008; Landsberg 2012; Andreini et al. 2026</td>
+<td>our measurement only</td>
+</tr>
+</tbody>
+</table>
+<p>Table 2 shows that the new material of this study is a set of certificates, measurements and small theorems; it contains no new scheme.</p>
+<p>The results leave the main question open. No scheme of support 137 or less was found, but no proof rules one out either. Every certificate is local and holds only for its field, and every search that found nothing is a search, not a proof.</p>
+<h3 id="16-outline-of-the-paper">1.6 Outline of the paper</h3>
+<p>Section 2 gives the definitions and the prior results that the rest of the paper uses. Section 3 describes the inherited material and the earlier search lanes. Section 4 describes the methods, the instruments and the conventions, including the three calibration tests Gate A, Gate B and Gate C. Section 5 covers Phase 1, with its exhaustive rebuilds, census and walks. Section 6 covers Phase 2, with deeper neighbourhoods, symmetry and deformation. Section 7 covers Phase 3, with checkable proofs and structurally different attacks. Section 8 covers Phase 4, the search for rank 22. Sections 9 and 10 cover the scored sweep of Phase 5: Section 9 its design and its exact, metaheuristic and physics-inspired methods, and Section 10 its continuous and bound methods, its methods from algebra and combinatorics, and its learning and reformulation methods. Section 11 covers Phase 6, with clues from other fields, barriers and the four 139 classes. Section 12 covers Phases 7 and 8: public data, the literature audit, the support-138 schemes and their isolation, and the computations prepared for a cluster. Section 13 collects the failures, errors and corrections. Section 14 discusses the results and draws conclusions, and Section 15 explains how to reproduce them. Section 16 reports the re-verification of the study in Lean 4 and the corrections it produced. The appendices are generated from data files.</p>
+<h2 id="2-problem-definitions-and-prior-results">2. Problem, definitions and prior results</h2>
+<h3 id="21-the-tensor-schemes-rank-and-support">2.1 The tensor, schemes, rank and support</h3>
+<p>Let A, B and C be 3x3 matrices whose rows and columns are numbered 0, 1 and 2. The 3x3 matrix multiplication tensor is the trilinear form <span class="math-i">\(T = \sum_{x,y,z} A[x,y]\, B[y,z]\, C[x,z]\)</span>, where x, y and z each run over 0, 1 and 2. It has 27 terms, one for each choice of x, y and z. Since <span class="math-i">\(\sum_y A[x,y] B[y,z]\)</span> is the entry <span class="math-i">\((AB)[x,z]\)</span>, the coefficient of <span class="math-i">\(C[x,z]\)</span> in T is the entry of AB in row x and column z. A method that evaluates T for all A, B and C therefore computes AB, and the converse also holds.</p>
+<p>We list the nine entries of each matrix as a vector of length 9, in the order given in Section 2.2. A scheme of rank <span class="math-i">\(r\)</span> is a list of <span class="math-i">\(r\)</span> products. Each product is a triple <span class="math-i">\((u_t, v_t, w_t)\)</span> of coefficient vectors of length 9, and the list must satisfy <span class="math-i">\(T = \sum_{t=1}^{r} u_t \otimes v_t \otimes w_t\)</span>, where <span class="math-i">\(u \otimes v \otimes w\)</span> is the trilinear form <span class="math-i">\((\sum_\alpha u[\alpha] A_\alpha)(\sum_\beta v[\beta] B_\beta)(\sum_\gamma w[\gamma] C_\gamma)\)</span> and <span class="math-i">\(A_\alpha\)</span>, <span class="math-i">\(B_\beta\)</span>, <span class="math-i">\(C_\gamma\)</span> are the entries of A, B and C in positions <span class="math-i">\(\alpha\)</span>, <span class="math-i">\(\beta\)</span> and <span class="math-i">\(\gamma\)</span>. Read as an algorithm, product <span class="math-i">\(t\)</span> computes <span class="math-i">\(m_t = (\sum_\alpha u_t[\alpha] A_\alpha)(\sum_\beta v_t[\beta] B_\beta)\)</span>, and the entry of AB that is paired with position <span class="math-i">\(\gamma\)</span> of C is <span class="math-i">\(\sum_t w_t[\gamma]\, m_t\)</span>. The rank of the scheme is <span class="math-i">\(r\)</span>. The rank of T over a field is the smallest rank of a scheme with coefficients in that field. The support of a scheme is the number of nonzero coefficients in all <span class="math-i">\(u\)</span>, <span class="math-i">\(v\)</span> and <span class="math-i">\(w\)</span> together. Each product has 27 coefficients, so the support is at most <span class="math-i">\(27r\)</span>. The coefficients may lie in the rationals Q, in a finite field, or in a ring such as Z[1/2]; we always state which.</p>
+<h3 id="22-the-brent-equations-and-the-hill-layout">2.2 The Brent equations and the hill layout</h3>
+<p>We use the index layout of the hill throughout. The entry <span class="math-i">\(u_t[3 \cdot row + col]\)</span> multiplies <span class="math-i">\(A[row, col]\)</span>, the entry <span class="math-i">\(v_t[3 \cdot row + col]\)</span> multiplies <span class="math-i">\(B[row, col]\)</span>, and the entry <span class="math-i">\(w_t[3 \cdot col + row]\)</span> belongs to <span class="math-i">\(C[row, col]\)</span>. In this layout T, viewed as a 9x9x9 array, has <span class="math-i">\(T[\alpha, \beta, \gamma] = 1\)</span> exactly when there are <span class="math-i">\(x, y, z\)</span> in <span class="math-i">\(\{0, 1, 2\}\)</span> with <span class="math-i">\(\alpha = 3x + y\)</span>, <span class="math-i">\(\beta = 3y + z\)</span> and <span class="math-i">\(\gamma = 3z + x\)</span>, and <span class="math-i">\(T[\alpha, \beta, \gamma] = 0\)</span> otherwise. The layout of <span class="math-i">\(w\)</span> is transposed with respect to <span class="math-i">\(u\)</span> and <span class="math-i">\(v\)</span>. With this choice the index pattern <span class="math-i">\((x, y)\)</span>, <span class="math-i">\((y, z)\)</span>, <span class="math-i">\((z, x)\)</span> keeps its form when the three positions are rotated, so the cyclic symmetry of Section 2.3 becomes a plain rotation of <span class="math-i">\((u, v, w)\)</span>.</p>
+<p>Comparing the coefficients of the two sides of <span class="math-i">\(T = \sum_t u_t \otimes v_t \otimes w_t\)</span> gives the Brent equations (Brent 1970). A list of <span class="math-i">\(r\)</span> triples is a scheme exactly when <span class="math-i">\(\sum_{t=1}^{r} u_t[\alpha]\, v_t[\beta]\, w_t[\gamma] = T[\alpha, \beta, \gamma]\)</span> for every <span class="math-i">\(\alpha\)</span>, <span class="math-i">\(\beta\)</span> and <span class="math-i">\(\gamma\)</span> from 0 to 8. These are <span class="math-i">\(9^3 = 729\)</span> polynomial identities of degree three in the <span class="math-i">\(27r\)</span> coefficients. Twenty-seven of them have right-hand side 1, and all the others have right-hand side 0. To verify a scheme is to check all 729 identities exactly.</p>
+<p>The hill alejandrozu/matrix-multiplication-tensor-3x3 takes a scheme as three coefficient tables U, V and W, whose rows are the vectors <span class="math-i">\(u_t\)</span>, <span class="math-i">\(v_t\)</span> and <span class="math-i">\(w_t\)</span> in this layout. It scores lexicographically: rank first, lower being better, then support, lower being better. It names Laderman's decomposition as the baseline, with rank 23 and support 153. A submission must be exact over the rationals, with integer or small fractional coefficients whose numerators in absolute value and whose denominators are at most <span class="math-i">\(10^6\)</span>.</p>
+<h3 id="23-symmetries-equivalence-and-orbits">2.3 Symmetries, equivalence and orbits</h3>
+<p>Several operations turn a scheme into another scheme of the same rank. The simplest two are a reordering of the products and a rescaling of one product, in which <span class="math-i">\(u_t\)</span> is multiplied by a nonzero scalar <span class="math-i">\(\lambda\)</span>, <span class="math-i">\(v_t\)</span> by <span class="math-i">\(\mu\)</span> and <span class="math-i">\(w_t\)</span> by <span class="math-i">\(1/(\lambda\mu)\)</span>. Neither changes the support.</p>
+<p>The gauge action is a change of basis. Let X, Y and Z be invertible 3x3 matrices, that is, elements of GL3. To multiply A by B, form <span class="math-i">\(A&#x27; = XAY^{-1}\)</span> and <span class="math-i">\(B&#x27; = YBZ^{-1}\)</span>, run the scheme on <span class="math-i">\(A&#x27;\)</span> and <span class="math-i">\(B&#x27;\)</span> to obtain <span class="math-i">\(A&#x27;B&#x27; = X(AB)Z^{-1}\)</span>, and return <span class="math-i">\(X^{-1}(A&#x27;B&#x27;)Z = AB\)</span>. Each entry of <span class="math-i">\(A&#x27;\)</span> is a linear combination of the entries of A, and the same holds for <span class="math-i">\(B&#x27;\)</span> and for the final step. The new method is therefore again a scheme of rank <span class="math-i">\(r\)</span>, which we call the gauge transform of the original scheme by <span class="math-i">\((X, Y, Z)\)</span>. A gauge transform acts on all products at once, and in general it changes the support. When X, Y and Z are permutation matrices with signs, the gauge transform only permutes indices and changes signs; this is a signed index permutation, and it preserves the support.</p>
+<p>The slot symmetries permute the roles of A, B and C. In the hill layout, T is unchanged when the three positions are rotated (Section 2.2), so replacing every product <span class="math-i">\((u_t, v_t, w_t)\)</span> by <span class="math-i">\((v_t, w_t, u_t)\)</span> gives another scheme. Since <span class="math-i">\((AB)^T = B^T A^T\)</span>, exchanging the roles of A and B and transposing all three matrices also gives a scheme. The rotations and this exchange generate all six permutations of the three slots, the group S3. Slot permutations only move coefficients around and preserve the support. The gauge changes and the slot permutations together give an action of <span class="math-i">\(GL_3^3 \rtimes S_3\)</span> on schemes; the group of all linear symmetries of T, its isotropy group, is described by Burichenko (2016).</p>
+<p>Two schemes are equivalent if one can be obtained from the other by these operations. Equivalent schemes have the same rank, but they need not have the same support. The gauge orbit of a scheme is the set of all its gauge transforms. Over a finite field F_p the group GL3(F_p) is finite, so each gauge orbit is finite. The orbit-minimum support of a scheme is the smallest support in its gauge orbit. A basis descent is a local search over gauge transforms that lowers the support step by step; with random restarts it gives an upper bound on the orbit-minimum support. A class is an equivalence class of schemes, and an F2 class is a class of schemes over F2.</p>
+<h3 id="24-reduction-modulo-a-prime-and-lifting">2.4 Reduction modulo a prime and lifting</h3>
+<p>For a prime <span class="math-i">\(p\)</span>, mod <span class="math-i">\(p\)</span> means arithmetic in the finite field F_p with <span class="math-i">\(p\)</span> elements; we use F2, F3, F5 and F7, and in places F11 and F13. A rational number <span class="math-i">\(a/b\)</span> in lowest terms has a well-defined image <span class="math-i">\(a \cdot b^{-1}\)</span> in F_p when <span class="math-i">\(p\)</span> does not divide <span class="math-i">\(b\)</span>, and this image is nonzero when <span class="math-i">\(p\)</span> does not divide <span class="math-i">\(a\)</span> either. We then call <span class="math-i">\(a/b\)</span> a unit at <span class="math-i">\(p\)</span>. If every nonzero coefficient of a rational scheme is a unit at <span class="math-i">\(p\)</span>, reducing all coefficients modulo <span class="math-i">\(p\)</span> gives a valid scheme over F_p with the same support, because the 729 Brent identities survive the reduction and no nonzero coefficient becomes zero. This is the reduction law. Coefficients <span class="math-i">\(\pm 2^k\)</span> are units at every odd prime, so the 138 is visible modulo 3, 5 and 7 but not modulo 2. Coefficients with thirds are visible modulo 5 and 7 but not modulo 3. An integer scheme can always be reduced modulo <span class="math-i">\(p\)</span>, but coefficients divisible by <span class="math-i">\(p\)</span> become zero, so the support can drop, and a product can vanish, so the rank can drop. Z[1/2] denotes the dyadic rationals, the rationals whose denominators are powers of 2; every coefficient of the 138 lies in Z[1/2].</p>
+<p>The reduction law fixes the scope of every certificate in this paper. A proof that no scheme of some form exists modulo <span class="math-i">\(p\)</span> excludes only the rational schemes of that form whose nonzero coefficients are all units at <span class="math-i">\(p\)</span>. It says nothing about schemes with a factor <span class="math-i">\(p\)</span> in some numerator or denominator. We state the modulus with every such result.</p>
+<p>Lifting goes in the opposite direction: it turns a scheme over F_p into an exact rational scheme. Hensel lifting refines a solution of the Brent equations modulo <span class="math-i">\(p\)</span> into solutions modulo <span class="math-i">\(p^2\)</span>, <span class="math-i">\(p^3\)</span> and higher powers of <span class="math-i">\(p\)</span>. Rational reconstruction then looks for fractions with small numerators and denominators that agree with the refined solution modulo a large power of <span class="math-i">\(p\)</span>. A mod-p solution counts only after it has been lifted in this way, with the program gfplift.py, and the resulting rational scheme has been re-verified exactly.</p>
+<h3 id="25-flips-flip-graphs-and-rebuilds">2.5 Flips, flip graphs and rebuilds</h3>
+<p>Suppose two products of a scheme share a factor, say <span class="math-i">\(u_s = u_t = a\)</span>. For any scalar <span class="math-i">\(\lambda\)</span> we have <span class="math-i">\(a \otimes b \otimes c + a \otimes b&#x27; \otimes c&#x27; = a \otimes (b + \lambda b&#x27;) \otimes c + a \otimes b&#x27; \otimes (c&#x27; - \lambda c)\)</span>, so the two products can be replaced by the two on the right without changing the sum. The same works when the shared factor is in another slot. This replacement is a flip. A flip keeps the rank and usually changes the support. If two products come to share two factors, for example <span class="math-i">\(a \otimes b \otimes c + a \otimes b \otimes c&#x27; = a \otimes b \otimes (c + c&#x27;)\)</span>, they can be merged and the rank drops by one; such a step is a reduction. The flip graph is the graph whose vertices are schemes and whose edges are flips (Kauers and Moosbauer 2023). Over a finite field, at fixed rank, the flip graph is finite. In our searches we often restrict the graph to schemes whose support is at most a cap. A component of this restricted graph is a set of schemes connected by flips, the basin of a scheme is the place where a support-lowering walk from it ends, and a closure is the complete set of schemes reachable from a starting set without exceeding the cap.</p>
+<p>A rebuild of <span class="math-i">\(k\)</span> products starts from a scheme of rank 23, chooses <span class="math-i">\(k\)</span> of its products, keeps the other <span class="math-i">\(23 - k\)</span>, and decides whether <span class="math-i">\(k\)</span> new products exist that complete a valid scheme of support at most a given cap. Over a finite field a rebuild instance is a SAT problem. If the solver reports UNSAT, no such completion exists. A sweep runs one instance for every choice of <span class="math-i">\(k\)</span> products: there are 33,649 choices for <span class="math-i">\(k = 5\)</span> and 8,855 for <span class="math-i">\(k = 4\)</span>. We call a scheme <span class="math-i">\(k\)</span>-product rigid, for a given field and cap, if every rebuild of <span class="math-i">\(k\)</span> of its products is UNSAT. Kruskal's theorem gives conditions under which a decomposition of a three-way array is unique (Kruskal 1977); we use it in the pre-filter described in Section 4.</p>
+<h3 id="26-known-rank-23-schemes-and-support-records">2.6 Known rank-23 schemes and support records</h3>
+<p>Strassen showed that the usual method of multiplying matrices is not optimal (Strassen 1969). The study of the number of multiplications needed for small formats followed (Hopcroft and Kerr 1971; Winograd 1971). For 3x3 matrices, Laderman gave the first scheme of rank 23 (Laderman 1976), and Courtois, Bard and Hulme later described another way to multiply 3x3 matrices with 23 multiplications (Courtois, Bard and Hulme 2011). Smirnov published a rank-23 scheme with support 139 and coefficients in <span class="math-i">\(\{-1, 0, 1\}\)</span> (Smirnov 2013); it is the best published support. Heule, Kauers and Seidl found a large number of rank-23 schemes by local search and SAT solving (Heule, Kauers and Seidl 2019) and published a collection of 17,376 of them with coefficients in <span class="math-i">\(\{-1, 0, 1\}\)</span> (Heule, Kauers and Seidl 2021). The collection is presented as pairwise inequivalent, and none of its schemes has support below 139 as published. In Phase 7 we found that two pairs coincide, so the collection has 17,375 classes up to permutation and 17,374 up to signed permutation (Section 12). Kauers also maintains a collection of rank-23 decompositions over F2 with 64,159 files and 62,239 decompositions over F2 (Kauers, online collection), and Kauers and Moosbauer (2022) gave a normal form for matrix multiplication schemes. Ballard, Ikenmeyer, Landsberg and Ryder found rank-23 decompositions with cyclic symmetry (Ballard, Ikenmeyer, Landsberg and Ryder 2019). Sedoglavic maintains an online catalogue of fast matrix multiplication algorithms, which we consulted on 23 October 2026 (Sedoglavic, online catalogue).</p>
+<table>
+<thead>
+<tr>
+<th>scheme or collection</th>
+<th>source</th>
+<th>support</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Laderman's scheme (hill baseline)</td>
+<td>Laderman 1976</td>
+<td>153</td>
+</tr>
+<tr>
+<td>Smirnov's scheme, coefficients <span class="math-i">\(\pm 1\)</span></td>
+<td>Smirnov 2013</td>
+<td>139</td>
+</tr>
+<tr>
+<td>17,376 schemes, coefficients in <span class="math-i">\(\{-1, 0, 1\}\)</span></td>
+<td>Heule, Kauers and Seidl 2019, 2021</td>
+<td>none below 139 as published</td>
+</tr>
+<tr>
+<td>six cyclically symmetric decompositions</td>
+<td>Ballard, Ikenmeyer, Landsberg and Ryder 2019</td>
+<td>147, 150, 153, 186, 186, 201</td>
+</tr>
+<tr>
+<td>five low-addition schemes, coefficients <span class="math-i">\(\pm 1\)</span></td>
+<td>papers of 2025 and 2026 (see below)</td>
+<td>149, 152, 175, 175, 177</td>
+</tr>
+<tr>
+<td>the 138 (scheme R), coefficients <span class="math-i">\(\pm 2^k\)</span></td>
+<td>inherited, provenance unresolved</td>
+<td>138</td>
+</tr>
+</tbody>
+</table>
+<p>Table 3 lists the rank-23 schemes that fix the support values used in this paper. The published record is Smirnov's 139; the supports of the cyclic and low-addition schemes are our own measurements, and the 138 is not published.</p>
+<p>A separate line of work minimises the number of additions of a rank-23 scheme after common subexpressions are shared. The count fell from 60 (Stapleton 2025) to 59 (Mårtensson, Stankovski Wagner and Stapleton 2025), 58 (Perminov 2025a), 56 (Sun 2026), 55 (Karunaratne and Idamekorala 2026) and 52 (Nielsen 2026); see also Karstadt and Schwartz (2020). This is a different measure from support. As Table 3 shows, the schemes we rebuilt from this line have supports between 149 and 177.</p>
+<h3 id="27-search-methods-in-the-literature">2.7 Search methods in the literature</h3>
+<p>Kauers and Moosbauer (2023) studied flip graphs for matrix multiplication. They counted the flip graph over F2 at rank at most 23 and found 584 components with 64,061 vertices in total, the largest component having 6,630 vertices and 40 vertices being isolated. They also proved that the full flip graph, in which moves that raise the rank are allowed, is weakly connected. Our census modulo 3 with a support cap (Section 11) is the F3, support-capped analogue of their census. Later work made the flip graph adaptive (Arai, Ichikawa and Hukushima 2024), added symmetry (Moosbauer and Poole 2025), drew consequences from the algorithms of Moosbauer and Poole (Kauers and Wood 2025a), explored a meta flip graph (Kauers and Wood 2025b), used ternary meta flip graphs (Perminov 2025b), and reported new schemes found with an open-source flip-graph framework and with meta flip graphs (Perminov 2026a, 2026b).</p>
+<p>SAT solving enters in two ways. Heule, Kauers and Seidl (2019) encoded the Brent equations as SAT problems and combined SAT solving with local search to find rank-23 schemes. Jason Yang (2024) used SAT solving to rule out low-rank decompositions with symmetries, over F2 for rank at most 21. The tools that make SAT answers checkable are DRAT proofs and the checker DRAT-trim (Wetzler, Heule and Hunt 2014), and cube and conquer splits hard instances into many smaller ones (Heule, Kullmann, Wieringa and Biere 2011). Local searches of the kind used by Heule, Kauers and Seidl and by Kauers and Moosbauer are heuristic: when they find nothing, this is not a certificate (results/NOVELTY_AUDIT.md).</p>
+<p>Other approaches use learning and program search. Fawzi et al. (2022) found matrix multiplication algorithms with reinforcement learning, Novikov et al. (2025) described an evolutionary program search for scientific and algorithmic discovery, and Andreini et al. (2026) trained neural networks to learn fast matrix multiplication algorithms. Benson and Ballard (2015) built a framework for practical parallel fast matrix multiplication, and Solomonik and Bläser (2026) studied simultaneous matrix multiplication by tensor contraction aggregation. On the theoretical side, Cohn and Umans (2003) proposed a group-theoretic approach to fast matrix multiplication, and Grochow and Moore (2016) obtained matrix multiplication algorithms from group orbits.</p>
+<h3 id="28-lower-bounds-symmetry-and-border-rank">2.8 Lower bounds, symmetry and border rank</h3>
+<p>The general lower bound on the rank of T is 19 (Bläser 2003). In 2026 the bounds over F2 rose quickly, as Table 4 shows.</p>
+<table>
+<thead>
+<tr>
+<th>bound</th>
+<th>field or ring</th>
+<th>source</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>rank at least 19</td>
+<td>general bound; still the best for F3, Q and C</td>
+<td>Bläser 2003</td>
+</tr>
+<tr>
+<td>rank at least 20</td>
+<td>F2</td>
+<td>Wang 2026a; verified independently by Beuchert 2026</td>
+</tr>
+<tr>
+<td>rank at least 21</td>
+<td>F2</td>
+<td>Wang 2026b; independently Yang et al. 2026</td>
+</tr>
+<tr>
+<td>rank at least 22</td>
+<td>F2 and the integers</td>
+<td>Rudich and Rousseau 2026 (1 October 2026)</td>
+</tr>
+<tr>
+<td>rank equal to 23</td>
+<td>F2, hence the integers</td>
+<td>Tomar 2026 (8 October 2026)</td>
+</tr>
+<tr>
+<td>border rank at least 17</td>
+<td>general</td>
+<td>Conner, Harper and Landsberg 2019</td>
+</tr>
+</tbody>
+</table>
+<p>Table 4 shows that rank 22 was excluded over F2 and over the integers during 2026, while for F3, Q and C the best rank bound remains 19.</p>
+<p>Tomar's result appeared on 8 October 2026, during Phase 1 of this study. It comes with programs and a Lean formalisation. The figure of 478,000 vCPU-hours associated with it is the Lean machine time for the proof with compiled checks; the compiled checks themselves take of the order of <span class="math-i">\(10^3\)</span> to <span class="math-i">\(10^4\)</span> CPU-hours. The matrix module of Wang's published code is specific to F2 (Wang, code repository). D'Ambrosio (2026) determined the exact rank over F2 of a related format, 2x3 by 3x4 matrix multiplication.</p>
+<p>The step from F2 to the integers is the reduction law of Section 2.4. An integer scheme of rank 22 would reduce modulo 2 to a scheme over F2 of rank at most 22, which Tomar's theorem excludes. The same argument applies to a rational scheme whose denominators are all odd. A rational scheme of rank 22 must therefore have an even denominator somewhere. This is an immediate corollary of Tomar (2026); Moran, Schwartz and Yuan (2026) study the related passage from complex to rational schemes. We found no earlier lower bound on the support of a rank-23 scheme; our bound of 87 (Section 1.5) is elementary.</p>
+<p>Symmetry has been used to exclude schemes. Burichenko studied the symmetries of Strassen's algorithm and of matrix multiplication algorithms in general (Burichenko 2014; Burichenko 2015). He proved that no algorithm for 3x3 matrices of length at most 23 has the symmetry group <span class="math-i">\(S_4 \times S_3\)</span> (Burichenko 2022a; Burichenko 2022b) and that the automorphism group of a hypothetical algorithm of length at most 22 embeds in a group <span class="math-i">\(S_l \times S_3\)</span> (Burichenko 2022c). This embedding does not imply our result on symmetries of order 13, since a 13-cycle embeds in <span class="math-i">\(S_l\)</span> for every <span class="math-i">\(l\)</span> of 13 or more. Jason Yang (2024) ruled out symmetric decompositions over F2 of rank at most 21 with SAT, Ballard, Ikenmeyer, Landsberg and Ryder (2019) studied the geometry of rank-23 decompositions, including cyclically symmetric ones, and Moosbauer and Poole (2025) searched flip graphs with symmetry. Chiantini, Ikenmeyer, Landsberg and Ottaviani (2019) did the same geometric study for 2x2 matrices, and Chiantini, Hauenstein, Ikenmeyer et al. (2018) related polynomials to the exponent of matrix multiplication.</p>
+<p>The border rank of T is the smallest <span class="math-i">\(r\)</span> such that T is a limit of tensors of rank <span class="math-i">\(r\)</span>. It can be smaller than the rank. Approximate algorithms, which compute AB up to an error that vanishes as a parameter goes to zero, go back to Bini, Capovani, Romani and Lotti (1979). Schönhage (1981) gave an approximate algorithm for 3x3 matrices with 21 products, and Smirnov gave one of border rank 20. With the lower bound of Conner, Harper and Landsberg (2019), the border rank of T therefore lies between 17 and 20, well below 23. This creates a known obstruction for continuous relaxations of the Brent equations. A continuous optimiser can drive the residual towards zero along tensors of rank 23 that approach T without converging to a scheme. The underlying ill-posedness of best low-rank approximation was shown by de Silva and Lim (2008) and is treated by Landsberg (2012); the three-qubit W state of Dür, Vidal and Cirac (2000) is the standard small example, and Andreini et al. (2026) report similar numerical behaviour. Our contribution on this point is a measurement only (Section 11).</p>
+<h3 id="29-what-the-prior-results-leave-open">2.9 What the prior results leave open</h3>
+<p>Together these results fix the frame of this study. For integer coefficients the rank of T is 23, and for rational coefficients a scheme of rank 22 would need even denominators. At rank 23 the published support record is Smirnov's 139. Over F2, every published class has orbit-minimum support at least 139 (Section 1.5), so an integer scheme of support 138 or less would have to reduce to an unpublished F2 class. A scheme with even denominators, like the 138, does not reduce modulo 2 at all and lies outside every F2 collection. The local searches in the literature are heuristic and give no certificates, and no lower bound on the support was known. These gaps explain why we worked with exact solvers over F3 and F5, which see the dyadic schemes, and why we report certificates together with their fields. Our bibliography has 78 entries; each carries a verification status, and the 30 entries whose standard bibliographic data were not re-fetched are marked for checking before publication (results/REFERENCES.md).</p>
+</article>
+</main>
+</div>
+<footer class="foot">
+<div class="foot-inner">
+<p>Built from commit <a href="https://github.com/sarang-kernel/mm3x3-sparse-schemes/tree/678567e161aca89afc6cfd34ccd9b21a44031e35"><code>678567e161ac</code></a> of <a href="https://github.com/sarang-kernel/mm3x3-sparse-schemes">sarang-kernel/mm3x3-sparse-schemes</a>, committed 16 December 2026, 04:39 UTC. Code is under the MIT licence; data, text and records are under CC BY 4.0. <a href="../../cite.html">How to cite</a>.</p>
+</div>
+</footer>
+</body>
+</html>

@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Part 4 — The step is bigger than the net | Sparse rank-23 schemes</title>
+<meta name="description" content="Record of a computational search for sparse rank-23 schemes for 3x3 matrix multiplication: results, certificates, data and failures.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&family=Schibsted+Grotesk:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="../../assets/site.css">
+<script defer src="../../assets/site.js"></script>
+</head>
+<body data-root="../../">
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+<div class="top-inner">
+<a class="brand" href="../../index.html">Sparse rank-23 schemes<span class="brand-sub"> for 3×3 matrix multiplication</span></a>
+<nav class="nav" aria-label="Site"><a href="../../index.html">Overview</a><a href="../../results.html">Results</a><a href="../../paper.html">Paper</a><a href="../../report/index.html">Report</a><a href="../../phases.html">Phases</a><a href="../../schemes.html">Schemes</a><a href="../../ledger.html">Ledger</a><a href="../../docs/index.html" aria-current="page">Documents</a><a href="../../files/index.html">Files</a><a href="../../figures.html">Figures</a><a href="../../references.html">References</a><a href="../../downloads.html">Downloads</a><a href="../../search.html">Search</a></nav>
+</div>
+</header>
+<div class="frame no-side">
+
+<main id="main" class="main">
+<p class="crumbs"><a href="../index.html">Documents</a> / <a href="../../files/artifacts/index.html">artifacts</a> / blog_04_stepsize.md</p><p class="meta">2.1 KB. <a href="https://github.com/sarang-kernel/mm3x3-sparse-schemes/blob/678567e161aca89afc6cfd34ccd9b21a44031e35/artifacts/blog_04_stepsize.md">View on GitHub</a>, <a href="https://raw.githubusercontent.com/sarang-kernel/mm3x3-sparse-schemes/678567e161aca89afc6cfd34ccd9b21a44031e35/artifacts/blog_04_stepsize.md">raw Markdown</a>.</p><article class="doc"><h1 id="part-4--the-step-is-bigger-than-the-net">Part 4 — The step is bigger than the net</h1>
+<p>Halfway through, a reader of our tables asked the question that reframed the campaign: <em>how far apart are the 139 and the 138?</em> If the last known improvement was a small step, 4–5-product sweeps are the right instrument. If it was a large one, they never had a chance of finding anything.</p>
+<p>We aligned the two schemes over all 663,552 signed-monomial symmetries (signed permutations of rows and columns in each slot, cyclic shifts of the three roles, transposition) and counted shared products as rank-one tensors modulo 3. The best alignment shares <strong>4 of 23</strong>. The step from 139 to 138 changed 19 products. (Control: Smirnov aligned with himself scores 23 of 23.)</p>
+<p><img src="%7B%7Bartifact:art_ac50b339-c4be-42ec-a402-70beff6c0d4f%7D%7D" alt="Step size" /></p>
+<p>Then we ran the missing positive control: the same 5-product sweep around Smirnov's 139, modulo 3, at budget 138 — the sweep the earlier mod-2 work could not do because mod 2 is blind to the 138. All 8,855 four-subsets and all 33,649 five-subsets are UNSAT (13 hours; one timeout resolved UNSAT on rerun). The gate that matters passed: a copy of the 138 worsened by one flip to 142 was repaired to 141, and to 138 at budget 138. The method finds real improvements when they are within reach. The 138 is simply not within reach of the 139 by any 5-product change, and no other 138 is either.</p>
+<p>We then measured how far exact search reaches at all, again using the flip-worsened 138 as the target: it finds the known improvement when 6 or 7 products are freed (6–7 minutes) and fails at 8, 9, 10 (30 minutes) and 12 (3 hours). Ten structured 6–7-product neighbourhoods of the 138 — products sharing an input coordinate, flip clusters, the three-way cancellation triples — all timed out at 3 hours: inconclusive.</p>
+<p>The picture: improving steps in this regime appear to be large (the only example is 19 products), exhaustive certificates reach 5, and exact search reaches 7, or 12 inside a symmetric subspace (Part 5). The net is smaller than the fish.</p>
+<p><a href="05_literature.md">Next: Part 5 — Everything published, re-measured</a></p>
+</article>
+</main>
+</div>
+<footer class="foot">
+<div class="foot-inner">
+<p>Built from commit <a href="https://github.com/sarang-kernel/mm3x3-sparse-schemes/tree/678567e161aca89afc6cfd34ccd9b21a44031e35"><code>678567e161ac</code></a> of <a href="https://github.com/sarang-kernel/mm3x3-sparse-schemes">sarang-kernel/mm3x3-sparse-schemes</a>, committed 16 December 2026, 04:39 UTC. Code is under the MIT licence; data, text and records are under CC BY 4.0. <a href="../../cite.html">How to cite</a>.</p>
+</div>
+</footer>
+</body>
+</html>

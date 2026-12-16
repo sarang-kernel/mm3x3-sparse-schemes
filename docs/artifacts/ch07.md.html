@@ -1,0 +1,940 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ch07.md | Sparse rank-23 schemes</title>
+<meta name="description" content="Record of a computational search for sparse rank-23 schemes for 3x3 matrix multiplication: results, certificates, data and failures.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&family=Schibsted+Grotesk:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="../../assets/site.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+<script defer src="../../assets/site.js"></script>
+</head>
+<body data-root="../../">
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+<div class="top-inner">
+<a class="brand" href="../../index.html">Sparse rank-23 schemes<span class="brand-sub"> for 3×3 matrix multiplication</span></a>
+<nav class="nav" aria-label="Site"><a href="../../index.html">Overview</a><a href="../../results.html">Results</a><a href="../../paper.html">Paper</a><a href="../../report/index.html">Report</a><a href="../../phases.html">Phases</a><a href="../../schemes.html">Schemes</a><a href="../../ledger.html">Ledger</a><a href="../../docs/index.html" aria-current="page">Documents</a><a href="../../files/index.html">Files</a><a href="../../figures.html">Figures</a><a href="../../references.html">References</a><a href="../../downloads.html">Downloads</a><a href="../../search.html">Search</a></nav>
+</div>
+</header>
+<div class="frame no-side">
+
+<main id="main" class="main">
+<p class="crumbs"><a href="../index.html">Documents</a> / <a href="../../files/artifacts/index.html">artifacts</a> / ch07.md</p><p class="meta">62.3 KB. <a href="https://github.com/sarang-kernel/mm3x3-sparse-schemes/blob/678567e161aca89afc6cfd34ccd9b21a44031e35/artifacts/ch07.md">View on GitHub</a>, <a href="https://raw.githubusercontent.com/sarang-kernel/mm3x3-sparse-schemes/678567e161aca89afc6cfd34ccd9b21a44031e35/artifacts/ch07.md">raw Markdown</a>.</p><article class="doc"><h2 id="8-phase-4-the-search-for-rank-22">8. Phase 4: the search for rank 22</h2>
+<p>The hill scores a scheme by rank first and by support second (Section 2). A scheme of rank 22 would therefore beat every rank-23 scheme, whatever its support. Before Phase 4 the campaign had tested rank 22 only twice. In Phase 1, mod-5 flip walks from 45 rank-23 seeds found nothing, and the inherited lane B1 had excluded some symmetric rank-22 schemes over F2 (prereg/PREREG_phase4.md). On 8 October 2026 the situation changed from outside the campaign: Tomar posted a Lean-verified proof that the rank of <span class="math-i">\(T\)</span> over F2 is exactly 23 (Tomar 2026). Phase 4 (19 to 20 October 2026) was built around that theorem. It addressed two questions. First, in which coefficient rings can a rank-22 scheme still exist? Second, can exact solvers or searches find or exclude one there?</p>
+<p>The phase was pre-registered on 19 October 2026 at 20:32, before any instance ran. The pre-registration defined four tracks with a joint budget of about 70 CPU-hours. Track D is a short theory note with exact checks and no solver time. Track A is an exact SAT search for rank-22 schemes with a prescribed symmetry over F3 and F5. Track B is a flip-graph walk from every known rank-23 scheme over F3, F5 and F7 that looks for a rank reduction. Track R tests, for 15 known rank-23 schemes, whether a rank-22 scheme can share most of its products with any of them. Four rules held for all tracks. A TIMEOUT is never read as UNSAT. Every SAT answer is verified by code that does not share the encoder. Identifiers and counts are computed into the result documents and never typed by hand. Each track writes its own result document. Here a SAT instance is a Boolean formula in conjunctive normal form (an AND of clauses, each clause an OR of literals); a SAT solver either finds a satisfying assignment (SAT), proves that none exists (UNSAT), or is stopped at its wall-clock limit (TIMEOUT). Only UNSAT is a proof of absence, and a TIMEOUT decides nothing.</p>
+<p>The phase report gives the outcome in one sentence: no rank-22 scheme was found, and the phase produced one reframing of the problem and several exact exclusions (reports/REPORT.md). Track A used 23.30 worker-hours (one worker is one CPU core), track B 25.2 CPU-hours and track R 21.8 CPU-hours. We describe track D first, because its lemma explains the design of the other three tracks.</p>
+<h3 id="81-track-d-what-a-rank-22-scheme-must-look-like">8.1 Track D: what a rank-22 scheme must look like</h3>
+<h4 id="811-the-external-theorem">8.1.1 The external theorem</h4>
+<p>Before any CPU time went into rank 22 we needed to know which searches could still succeed, and Tomar's preprint had appeared eleven days before the phase began. Over F2 the lower bound on the rank of <span class="math-i">\(T\)</span> rose several times in 2026: Wang proved <span class="math-i">\(\geq 20\)</span> (arXiv 2603.07280) and then <span class="math-i">\(\geq 21\)</span> (arXiv 2609.06725), Yang et al. independently proved <span class="math-i">\(\geq 21\)</span> (arXiv 2609.18722), and Rudich and Rousseau proved <span class="math-i">\(\geq 22\)</span> (arXiv 2610.01639). Tomar (arXiv 2610.11823) then proved <span class="math-i">\(R_{F_2}(\langle 3,3,3\rangle) = 23\)</span>. The proof combines a substitution method, an enumeration of first-factor sets up to a group of order 56,448, and a completion search, and it is checked in Lean. It used about 478,000 vCPU-hours of Lean machine time including the compiled checks; the compiled search and enumerations themselves took about <span class="math-i">\(10^3\)</span> to <span class="math-i">\(10^4\)</span> CPU-hours. A corollary is that the rank over the integers is also 23: no rank-22 scheme with integer (or odd-denominator) coefficients exists, and so no scheme with coefficients in <span class="math-i">\(\{-1, 0, 1\}\)</span> either. The rank over F3, over <span class="math-i">\(\mathbb{Q}\)</span> and over <span class="math-i">\(\mathbb{C}\)</span> remains open; over fields of characteristic 0 the known bounds are <span class="math-i">\(19 \leq R \leq 23\)</span>, from Bläser's lower bound of 19 over every field (Bläser 2003) and Laderman's scheme (Laderman 1976). In Phase 7 a citation audit corrected two statements in the Phase 4 documents: the bound &quot;Yang (<span class="math-i">\(\geq 21\)</span>)&quot; should be credited to C. Wang (arXiv 2609.06725) and, independently, to Yang et al. (arXiv 2609.18722), and the figure of 478,000 vCPU-hours is Lean machine time, not search time (results/CITATION_AUDIT.md).</p>
+<h4 id="812-the-reduction-lemma">8.1.2 The reduction lemma</h4>
+<p>The lemma uses three rings of rational numbers. <span class="math-i">\(\mathbb{Z}_{(2)}\)</span> is the set of rationals with odd denominator, <span class="math-i">\(\mathbb{Z}_{(3)}\)</span> the set of rationals with denominator prime to 3, and <span class="math-i">\(\mathbb{Z}[1/2]\)</span> the set of rationals whose denominator is a power of 2. The 2-adic valuation <span class="math-i">\(v_2(x)\)</span> of a nonzero rational <span class="math-i">\(x\)</span> is the exponent of 2 in <span class="math-i">\(x\)</span>, so a negative value means a power of 2 in the denominator. Let <span class="math-i">\(Y = \sum_{r=1}^{22} u_r \otimes v_r \otimes w_r = T\)</span> be a rank-22 scheme over <span class="math-i">\(\mathbb{Q}\)</span>. Rescale each product so that <span class="math-i">\(u_r\)</span> and <span class="math-i">\(v_r\)</span> are primitive integer vectors (integer entries with greatest common divisor 1); then <span class="math-i">\(w_r \in \mathbb{Q}^9\)</span> is fixed. Track D proved four statements about such a <span class="math-i">\(Y\)</span> (results/RESULT_phase4_trackD.md).</p>
+<p>The first statement is that some <span class="math-i">\(w_r\)</span> has an even denominator. Otherwise all coefficients lie in <span class="math-i">\(\mathbb{Z}_{(2)}\)</span>, and reducing them mod 2 gives a scheme of rank at most 22 over F2, which contradicts Tomar's theorem. Equivalently, no gauge makes <span class="math-i">\(Y\)</span> 2-integral; we call such a scheme 2-adically singular. The consequence for earlier work is direct: every rank-22 search with <span class="math-i">\(\pm 1\)</span>, ternary or integer coefficients, including every mod-2 flip-graph or SAT campaign, had been searching a set that is now known to be empty.</p>
+<p>The second statement concerns shadows at odd primes. For every prime <span class="math-i">\(p\)</span> that divides no denominator of <span class="math-i">\(Y\)</span>, the reduction <span class="math-i">\(Y \bmod p\)</span> is a scheme of rank at most 22 over <span class="math-i">\(F_p\)</span>. This holds for all but finitely many <span class="math-i">\(p\)</span>, and for <span class="math-i">\(Y\)</span> with coefficients in <span class="math-i">\(\mathbb{Z}[1/2]\)</span> it holds for every odd <span class="math-i">\(p\)</span>. So rank at most 22 over F3, over F5 and over F7 are necessary conditions for a rank-22 scheme in <span class="math-i">\(\mathbb{Z}[1/2]\)</span>, which is the ring in which the 138 lives. An UNSAT theorem over F3 for a class of schemes therefore excludes that class over <span class="math-i">\(\mathbb{Z}[1/2]\)</span> and over <span class="math-i">\(\mathbb{Z}_{(3)}\)</span>.</p>
+<p>The third statement describes the deepest denominator level. Let <span class="math-i">\(k = \max_r(-\min_e v_2(w_r[e])) \geq 1\)</span> be the largest 2-adic pole order (the largest power of 2 that occurs in a denominator), and let <span class="math-i">\(L\)</span> be the set of products that attain it. Multiply <span class="math-i">\(Y = T\)</span> by <span class="math-i">\(2^k\)</span> and reduce mod 2. The tensor <span class="math-i">\(2^k T\)</span> vanishes mod 2, and so do all products outside <span class="math-i">\(L\)</span>, which leaves <span class="math-i">\(\sum_{r \in L} \bar u_r \otimes \bar v_r \otimes (2^k w_r \bmod 2) = 0\)</span> over F2 with every term nonzero. The leading products thus form a non-trivial F2-linear dependency among rank-one tensors (a syzygy), so <span class="math-i">\(|L| \geq 2\)</span>. In the simplest case, products collide mod 2 in two slots (same <span class="math-i">\(\bar u\)</span>, same <span class="math-i">\(\bar v\)</span>) and their third factors cancel. This is the structure that flip-graph reductions exploit mod 2. Over <span class="math-i">\(\mathbb{Q}\)</span> the colliding products do not merge, because their <span class="math-i">\(w\)</span> factors sit at different 2-adic levels.</p>
+<p>The fourth statement is about support. The support bound of the earlier track T is unchanged at rank 22: <span class="math-i">\(\lfloor 22/3 \rfloor = 7\)</span>, so the u part, the v part and the w part each have at least 29 nonzero coefficients, and the support is at least 87 over every field.</p>
+<h4 id="813-the-138-as-a-model-of-the-lemma">8.1.3 The 138 as a model of the lemma</h4>
+<p>The 138, with coefficients <span class="math-i">\(\pm 2^k\)</span> for <span class="math-i">\(k\)</span> from -3 to 3, is the only scheme we hold that is not 2-integral. It is therefore the one example of the structure that the lemma forces on a rank-22 scheme, and track D computed that structure exactly. After normalising <span class="math-i">\(u_r\)</span> and <span class="math-i">\(v_r\)</span> to primitive integer vectors, the pole orders <span class="math-i">\(-\min v_2(w_r)\)</span> are 3 on 5 products, 2 on 10 products, 1 on 3 products and 0 (integral) on 5 products. The leading level is <span class="math-i">\(L = \{3, 5, 6, 11, 19\}\)</span>. The check <span class="math-i">\(\sum_{r \in L} \bar u_r \otimes \bar v_r \otimes (8 w_r \bmod 2) \equiv 0\)</span> over F2 holds. The five products form two collision groups with identical <span class="math-i">\((\bar u, \bar v)\)</span>: products 3 and 11 share <span class="math-i">\(\bar u\)</span> = 001000000 and <span class="math-i">\(\bar v\)</span> = 001000000, and products 5, 6 and 19 share <span class="math-i">\(\bar u\)</span> = 000001000 and <span class="math-i">\(\bar v\)</span> = 100000000. Within each group the leading <span class="math-i">\(w\)</span> digits sum to zero mod 2. As an integer tensor the leading-level sum <span class="math-i">\(E\)</span> has flattening ranks 5, 5 and 3 (flattenings are defined in Section 8.4.2). So <span class="math-i">\(E\)</span> is a genuine tensor of rank at most 5 that vanishes mod 2, that is <span class="math-i">\(E = 2E&#x27;\)</span>. The next level, <span class="math-i">\((8T - E)/2\)</span>, has 5 odd entries, so the products at the second level carry the first contribution that survives mod 2.</p>
+<h4 id="814-consequences-for-the-design-and-what-track-d-does-not-show">8.1.4 Consequences for the design and what track D does not show</h4>
+<p>The lemma fixed the design of the other tracks. Tracks A and B work mod 3, 5 and 7 only, because the mod-2 world is closed, and any hit over <span class="math-i">\(F_p\)</span> is a candidate for Hensel lifting into <span class="math-i">\(\mathbb{Z}[1/2]\)</span>, never into <span class="math-i">\(\mathbb{Z}\)</span>. The certificates of track R are statements about sharing products with a known rank-23 scheme; by the second statement their <span class="math-i">\(F_p\)</span> versions bound the <span class="math-i">\(\mathbb{Z}[1/2]\)</span> case, and their flattening part is exact over <span class="math-i">\(\mathbb{C}\)</span>. The third statement also suggests a constructive route that we did not run: search for rank-22 schemes over <span class="math-i">\(\mathbb{Q}\)</span> through their mod-2 shadow, by first choosing the collision pattern of the leading level (pairs or triples that share <span class="math-i">\(\bar u\)</span> and <span class="math-i">\(\bar v\)</span>) and then solving for the rest of the scheme over F3 or F5. Such a restriction narrows the search but is not a complete method, and it was declared as a future direction. Track D produces no rank-22 scheme and excludes none over <span class="math-i">\(\mathbb{Q}\)</span>. It redirects effort to odd primes, to <span class="math-i">\(\mathbb{Z}[1/2]\)</span> and to 2-adically singular structure, and the 138 shows that this structure can be realised at rank 23. The open question stays where Tomar left it: F3, <span class="math-i">\(\mathbb{Q}\)</span> and <span class="math-i">\(\mathbb{C}\)</span>.</p>
+<h3 id="82-track-a-exact-symmetric-search-over-f3-and-f5">8.2 Track A: exact symmetric search over F3 and F5</h3>
+<h4 id="821-why-a-symmetric-search">8.2.1 Why a symmetric search</h4>
+<p>By the second statement of the lemma, an exclusion over F3 or F5 is a necessary-condition test for rank-22 schemes in <span class="math-i">\(\mathbb{Z}[1/2]\)</span>. The gates of Section 8.2.4 show that even a symmetric rank-23 instance could not be solved from scratch in 2 hours, so an unrestricted exact search over F3 is out of reach. Imposing a symmetry group reduces both the unknowns (only one generator per orbit of products is free) and the equations (one Brent identity per orbit of cells). Earlier exclusions of symmetric schemes were made over F2: J. Yang (ISSAC 2024, arXiv 2402.01011; F2, rank at most 21), Burichenko (arXiv 2211.03404, 2211.04032, 2211.06485), Ballard et al. (arXiv 1801.00843) and Moosbauer and Poole (ISSAC 2025). Tomar's theorem covers the F2 case, so the odd-prime versions are new. The symmetric classes are also not empty at rank 23: the six BILR schemes in the archive are invariant under the cyclic rotation of the three slots, and the 138 mod 3 is invariant under a mirror involution. A SAT answer at rank 22 would have been verified and lifted. An UNSAT answer for a class is a theorem about that class. A TIMEOUT leaves the class open. The track is documented in (results/RESULT_phase4_trackA.md); its log has 604 records.</p>
+<h4 id="822-the-symmetry-group">8.2.2 The symmetry group</h4>
+<p>A product has 27 coordinates, 9 each for <span class="math-i">\(u\)</span>, <span class="math-i">\(v\)</span> and <span class="math-i">\(w\)</span>. The program <code>mm3group.py</code> builds the monomial symmetry group of <span class="math-i">\(T\)</span> as permutations of these 27 coordinates. The group contains the index permutations <span class="math-i">\((P, Q, R) \in S_3^3\)</span> and a role group <span class="math-i">\(S_3\)</span> generated by the cyclic rotation <span class="math-i">\(\rho: (u, v, w) \mapsto (v, w, u)\)</span> and a transpose-type involution, and it has order 1296. All 1296 elements were checked to preserve <span class="math-i">\(T\)</span>. An involution is a group element <span class="math-i">\(g\)</span> with <span class="math-i">\(g^2 = 1\)</span>; two elements are conjugate when one equals <span class="math-i">\(h g h^{-1}\)</span> for some <span class="math-i">\(h\)</span>. The group has 135 involutions in 5 conjugacy classes, labelled by size order: class 0 (9 elements, roles fixed, 15 fixed coordinates), class 1 (18 elements, transpose-type, 3 fixed coordinates), class 2 (27 elements, roles fixed, 7 fixed coordinates), class 3 (27 elements, roles fixed, 3 fixed coordinates) and class 4 (54 elements, transpose-type, 3 fixed coordinates). The mirror of the 138 lies in class 4, and the 138 mod 3 is exactly invariant under it: all 23 rows map onto each other with scalar <span class="math-i">\(\lambda = 1\)</span>. The 138 mod 5 is not invariant under this involution as a multiset of rank-one tensors (checked), so at <span class="math-i">\(p = 5\)</span> no symmetric reference scheme exists.</p>
+<p>Exactly 12 involutions <span class="math-i">\(g\)</span> satisfy <span class="math-i">\(g \rho g = \rho^{-1}\)</span>. Under the normaliser of <span class="math-i">\(\langle \rho \rangle\)</span>, which has order 36, they form two classes: <span class="math-i">\(\tau\)</span>-class 0 (3 elements, inside involution class 1) and <span class="math-i">\(\tau\)</span>-class 1 (9 elements, inside involution class 4). Each such <span class="math-i">\(\tau\)</span> generates with <span class="math-i">\(\rho\)</span> a copy of <span class="math-i">\(S_3\)</span>, whose orbits on products have size 1, 2 (a pair of <span class="math-i">\(\rho\)</span>-fixed products swapped by <span class="math-i">\(\tau\)</span>), 3 (a <span class="math-i">\(\rho\)</span>-orbit whose generator <span class="math-i">\(\tau\)</span> fixes) or 6 (a regular orbit).</p>
+<p>Three symmetry families were planned. In family (i), a Z3-cyclic scheme is invariant under <span class="math-i">\(\rho\)</span>; it consists of <span class="math-i">\(f\)</span> products fixed by <span class="math-i">\(\rho\)</span> and <span class="math-i">\(m\)</span> orbits of size 3, with <span class="math-i">\(22 = f + 3m\)</span>, so <span class="math-i">\(f\)</span> is one of 1, 4, 7, 10, 13, 16, 19 and 22. In family (ii), a scaled-mirror scheme is invariant under one involution from one of the five classes; it has <span class="math-i">\(s\)</span> self-mapped products and <span class="math-i">\((22 - s)/2\)</span> pairs, with <span class="math-i">\(s\)</span> in <span class="math-i">\(\{0, 2, 4, 6, 8\}\)</span>. In family (iii), an S3-symmetric scheme is invariant under <span class="math-i">\(\langle \rho, \tau \rangle\)</span> and has orbit type <span class="math-i">\((n_1, n_2, n_3, n_6)\)</span>, the numbers of orbits of each size, with <span class="math-i">\(n_1 + 2n_2 + 3n_3 + 6n_6 = 22\)</span>. Every S3-symmetric scheme is also Z3-cyclic with <span class="math-i">\(f = n_1 + 2n_2\)</span> fixed products, so an UNSAT result for a cyclic <span class="math-i">\(f\)</span> also excludes every S3 type with that <span class="math-i">\(f\)</span> at the same prime.</p>
+<h4 id="823-the-encoder">8.2.3 The encoder</h4>
+<p>The new encoder <code>symsat.py</code> generalises the earlier cyclic encoder <code>cyc3sat.py</code> to any rank <span class="math-i">\(r\)</span>, any prime <span class="math-i">\(p\)</span> and any orbit structure, with no support budget. Coefficients are one-hot over <span class="math-i">\(F_p\)</span>: each coordinate has <span class="math-i">\(p\)</span> Boolean literals, exactly one of which is true, and literal 0 means the value zero. Each product's contribution to a Brent identity is a one-hot value over <span class="math-i">\(F_p\)</span> given by product-table clauses, and each identity is a mod-<span class="math-i">\(p\)</span> counter chain over the <span class="math-i">\(r\)</span> products. This is the encoding family of the earlier <code>gf3lns_sb.py</code> and <code>gfplns_sb.py</code>. Symmetry is imposed by construction. A scheme is described by generator products <span class="math-i">\(x\)</span> (27 coordinates each), by coset representatives <span class="math-i">\(g\)</span> whose images <span class="math-i">\(g \cdot x\)</span> form the orbit, and by stabiliser generators <span class="math-i">\(h\)</span> with <span class="math-i">\(h \cdot x = (\lambda_u, \lambda_v, \lambda_w) \cdot x\)</span> and <span class="math-i">\(\lambda_u \lambda_v \lambda_w = 1\)</span>. The block scalars <span class="math-i">\(\lambda_u, \lambda_v \in F_p^*\)</span> are chosen by the solver, and <span class="math-i">\(\lambda_w\)</span> follows. This is the complete description of a rank-one tensor fixed by <span class="math-i">\(h\)</span>, so it covers every scaled mirror: <span class="math-i">\(\lambda = 1\)</span> at <span class="math-i">\(p = 3\)</span> for transpose-type involutions, all <span class="math-i">\(\lambda \in F_5^*\)</span> at <span class="math-i">\(p = 5\)</span>, and the sign patterns <span class="math-i">\((\pm 1, \pm 1, \pm 1)\)</span> that role-preserving involutions admit at every odd <span class="math-i">\(p\)</span>. Paired products need no scalar, since the partner is taken to be exactly <span class="math-i">\(g \cdot x\)</span>. Products fixed by <span class="math-i">\(\rho\)</span> are encoded as literal cubes <span class="math-i">\((u, u, u)\)</span>. For <span class="math-i">\(p\)</span> in <span class="math-i">\(\{3, 5\}\)</span> cubing is a bijection of <span class="math-i">\(F_p^*\)</span>, so every tensor <span class="math-i">\(c \cdot u \otimes u \otimes u\)</span> is a literal cube. Track A used only these two primes; at <span class="math-i">\(p = 7\)</span> the same encoding of fixed products would lose solutions.</p>
+<p>Two reductions keep the encoding small without losing solutions. The left-hand side of an invariant scheme is itself invariant, so the Brent identities are imposed on one representative per orbit of the symmetry group on the 729 cells: 249 identities for Z3, 378 for a class-4 involution and 138 for S3. A switch that encodes all 729 identities was used in the smoke tests. Cells whose term multisets are identical are merged syntactically. Symmetry breaking is restricted to steps that remove no solution: for every non-cube generator the first nonzero entry of <span class="math-i">\(u\)</span> and of <span class="math-i">\(v\)</span> equals 1 (a per-product rescaling that the stabiliser scalars absorb), and generators of the same kind are ordered by the index of their first nonzero <span class="math-i">\(u\)</span> entry. Cubes carry no rescaling gauge, because <span class="math-i">\(u \mapsto cu\)</span> changes the tensor by <span class="math-i">\(c^3\)</span>.</p>
+<p>Every instance ran as a detached worker process (<code>symworker.py</code>) launched by a file-queue driver (<code>driver.py</code>) with at most 3 workers. The solver was CaDiCaL 1.5.3 through PySAT. The PySAT wall timer did not work on this machine, so the driver killed each worker at its wall limit plus 150 s of grace and recorded TIMEOUT; this is why TIMEOUT rows show the wall plus up to 150 s. Every SAT answer was re-verified inside the worker by <code>verify_scheme.py</code>, which recomputes the 729 Brent identities from the definition of the matrix product and multiplies 200 random matrix pairs through the scheme, without importing the encoder.</p>
+<h4 id="824-calibration">8.2.4 Calibration</h4>
+<p>The pre-registration fixed three gates, each with a 2 h wall; they are the track's own gates, not Gates A, B and C of Section 4. Gate (a): a cyclic instance with <span class="math-i">\(f = 2\)</span> at rank 23 and <span class="math-i">\(p = 3\)</span> must be SAT, because the BILR schemes exist; if it fails, a planted check, in which all coefficients are fixed to a BILR scheme, must be accepted. Gate (b): the class-4 mirror instance with <span class="math-i">\(s = 3\)</span> at rank 23 and <span class="math-i">\(p = 3\)</span> must accept the 138 when planted and should find a scheme unplanted. Gate (c): with one bit of the target tensor flipped, a rank-23 instance must be UNSAT. If the unplanted finds of (a) and (b) fail, the instrument is classified &quot;unable to find&quot;, and its UNSAT verdicts still stand provided the planted checks and gate (c) pass.</p>
+<p>Two checks prepared the gates. The compact generator rows of three BILR families were expanded back to full schemes and verified independently at <span class="math-i">\(p = 3\)</span> and <span class="math-i">\(p = 5\)</span>: twofix (<span class="math-i">\(f = 2\)</span>, <span class="math-i">\(m = 7\)</span>), lad (<span class="math-i">\(f = 5\)</span>, <span class="math-i">\(m = 6\)</span>) and zfzt (<span class="math-i">\(f = 11\)</span>, <span class="math-i">\(m = 4\)</span>) each expand to rank 23 with 0 failures at both primes. All six BILR families were then tested for invariance under the involutions compatible with <span class="math-i">\(\rho\)</span>; each is <span class="math-i">\(\rho\)</span>-invariant, but no compatible involution fixes any of them at <span class="math-i">\(p = 3\)</span> or <span class="math-i">\(p = 5\)</span>. No BILR scheme is therefore S3-symmetric, and the S3 part of the encoder was checked instead on the standard algorithm of rank 27, which is S3-invariant. Its orbit type is (3, 0, 6, 1) under <span class="math-i">\(\tau\)</span>-class 0 and (1, 1, 2, 3) under <span class="math-i">\(\tau\)</span>-class 1. Before the queue was started, smoke tests that were not logged as jobs gave: the planted twofix scheme at <span class="math-i">\(p = 3\)</span> with symmetry breaking on, SAT in 0.3 s; twofix with two and with three orbits freed, SAT; the planted 138, SAT; and the 138 with one self-mapped generator freed plus a flipped bit, UNSAT.</p>
+<table>
+<thead>
+<tr>
+<th>gate</th>
+<th>instance</th>
+<th>variables / clauses / identities</th>
+<th>verdict</th>
+<th>wall</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>(a) unplanted find</td>
+<td>cyclic f = 2 (2 cubes + 7 orbits), rank 23, p = 3</td>
+<td>34848 / 158171 / 249</td>
+<td>TIMEOUT</td>
+<td>2h02m30s</td>
+</tr>
+<tr>
+<td>(a') planted twofix</td>
+<td>all 9 generators fixed, p = 3</td>
+<td>34848 / 158171 / 249</td>
+<td>SAT</td>
+<td>0m01s</td>
+</tr>
+<tr>
+<td>(a'') planted twofix</td>
+<td>all 9 generators fixed, p = 5</td>
+<td>58080 / 634370 / 249</td>
+<td>SAT</td>
+<td>0m06s</td>
+</tr>
+<tr>
+<td>(a''') planted lad</td>
+<td>5 cubes and 4 of 6 orbits fixed, p = 5</td>
+<td>56910 / 616136 / 249</td>
+<td>SAT</td>
+<td>0m06s</td>
+</tr>
+<tr>
+<td>(b) planted 138</td>
+<td>class 4, s = 3, 10 pairs, rank 23, p = 3, all 13 generators fixed</td>
+<td>53553 / 242862 / 378</td>
+<td>SAT</td>
+<td>0m02s</td>
+</tr>
+<tr>
+<td>(b) unplanted find</td>
+<td>same class, nothing fixed</td>
+<td>53553 / 243492 / 378</td>
+<td>TIMEOUT</td>
+<td>2h02m30s</td>
+</tr>
+<tr>
+<td>(c) flipped bit</td>
+<td>cyclic f = 2, rank 23, p = 3, T(0,0,0) flipped, nothing planted</td>
+<td>34848 / 158171 / 249</td>
+<td>TIMEOUT</td>
+<td>2h02m30s</td>
+</tr>
+<tr>
+<td>(c') flipped bit near the 138</td>
+<td>class 4, rank 23, p = 3, T(0,0,0) flipped, 11 of 13 generators fixed</td>
+<td>53553 / 242862 / 378</td>
+<td>UNSAT</td>
+<td>0m03s</td>
+</tr>
+</tbody>
+</table>
+<p>The table shows that the encoder accepts known schemes in seconds and rejects a perturbed target near a known solution in seconds, but finds no rank-23 scheme from scratch in 2 hours. The decoded schemes of the four SAT gates passed the independent verifier with 0 Brent failures and 0 random-matrix failures, with supports 150, 150, 153 and 138. Eight further checks used the standard algorithm under both <span class="math-i">\(\tau\)</span>-classes at both primes, planted and partially freed. At <span class="math-i">\(p = 3\)</span> all four were SAT (planted 0m02s and 0m02s, partially freed 1m13s and 0m16s). At <span class="math-i">\(p = 5\)</span> the planted checks were SAT in 0m05s and 0m04s; the partially freed check for <span class="math-i">\(\tau\)</span>-class 1 was SAT in 7m32s, and the one for <span class="math-i">\(\tau\)</span>-class 0 hit its 10-minute wall (TIMEOUT at 12m30s). Every SAT answer had 0 Brent failures.</p>
+<p>The verdicts follow from these numbers. Gate (a) unplanted was not solved in 2 h, so the fallback applied, and the planted BILR checks were accepted at <span class="math-i">\(p = 3\)</span> and <span class="math-i">\(p = 5\)</span>. Gate (b) accepted and reproduced the planted 138 with support 138, but the unplanted find was not achieved. Gate (c) as written is a global rank-23 decision problem and was not decided in 2 h. The soundness evidence therefore rests on gate (c'), where the flipped-bit instance is UNSAT in seconds while the same instance with the correct target is SAT, and on the seven SAT answers of the S3 checks. Following the pre-registration, the instrument is classified &quot;unable to find&quot; at rank 23 within 2 h, and its UNSAT verdicts stand on the planted checks and on (c'), not on (c). Gate (c) as pre-registered was not passed; it was left undecided, and readers should weigh the UNSAT results below with this in mind.</p>
+<h4 id="825-rank-22-instances">8.2.5 Rank-22 instances</h4>
+<p>The planned families had 16 cyclic instances (8 values of <span class="math-i">\(f\)</span> times 2 primes), 50 mirror instances (5 classes times 5 values of <span class="math-i">\(s\)</span> times 2 primes) and 400 S3 instances (100 orbit types times 2 <span class="math-i">\(\tau\)</span>-classes times 2 primes). The queue held 477 jobs in total. The walls were 30 min for the cyclic and mirror instances at <span class="math-i">\(p = 3\)</span> and for the first <span class="math-i">\(p = 5\)</span> instances, as pre-registered, and 15 min for the S3 instances and the later <span class="math-i">\(p = 5\)</span> instances, a reduction forced by the budget. Encoding sizes of killed instances were recomputed afterwards from the same deterministic construction. S3 types whose <span class="math-i">\(f\)</span> was already excluded by a cyclic UNSAT at the same prime were not run.</p>
+<table>
+<thead>
+<tr>
+<th>p</th>
+<th>f</th>
+<th>orbits m</th>
+<th>generators</th>
+<th>variables / clauses / identities</th>
+<th>verdict</th>
+<th>wall</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>3</td>
+<td>1</td>
+<td>7</td>
+<td>8</td>
+<td>33579 / 152386 / 249</td>
+<td>TIMEOUT</td>
+<td>32m34s</td>
+</tr>
+<tr>
+<td>3</td>
+<td>4</td>
+<td>6</td>
+<td>10</td>
+<td>32877 / 148930 / 249</td>
+<td>TIMEOUT</td>
+<td>32m33s</td>
+</tr>
+<tr>
+<td>3</td>
+<td>7</td>
+<td>5</td>
+<td>12</td>
+<td>32175 / 145474 / 249</td>
+<td>TIMEOUT</td>
+<td>32m33s</td>
+</tr>
+<tr>
+<td>3</td>
+<td>10</td>
+<td>4</td>
+<td>14</td>
+<td>31473 / 142018 / 249</td>
+<td>TIMEOUT</td>
+<td>32m33s</td>
+</tr>
+<tr>
+<td>3</td>
+<td>13</td>
+<td>3</td>
+<td>16</td>
+<td>30771 / 138562 / 249</td>
+<td>TIMEOUT</td>
+<td>32m33s</td>
+</tr>
+<tr>
+<td>3</td>
+<td>16</td>
+<td>2</td>
+<td>18</td>
+<td>30069 / 135106 / 249</td>
+<td>TIMEOUT</td>
+<td>32m33s</td>
+</tr>
+<tr>
+<td>3</td>
+<td>19</td>
+<td>1</td>
+<td>20</td>
+<td>29367 / 131650 / 249</td>
+<td>UNSAT</td>
+<td>0m14s</td>
+</tr>
+<tr>
+<td>3</td>
+<td>22</td>
+<td>0</td>
+<td>22</td>
+<td>22870 / 103918 / 729</td>
+<td>UNSAT</td>
+<td>0m01s</td>
+</tr>
+<tr>
+<td>5</td>
+<td>19</td>
+<td>1</td>
+<td>20</td>
+<td>48945 / 502996 / 249</td>
+<td>TIMEOUT</td>
+<td>32m33s</td>
+</tr>
+<tr>
+<td>5</td>
+<td>22</td>
+<td>0</td>
+<td>22</td>
+<td>38116 / 417814 / 729</td>
+<td>UNSAT</td>
+<td>0m05s</td>
+</tr>
+</tbody>
+</table>
+<p>The table shows the Z3-cyclic instances at rank 22: only the two most constrained values of <span class="math-i">\(f\)</span> were decided at <span class="math-i">\(p = 3\)</span>, and only <span class="math-i">\(f = 22\)</span> at <span class="math-i">\(p = 5\)</span>. The case <span class="math-i">\(f = 22\)</span> is impossible over every field, because a sum of cubes is a fully symmetric tensor and <span class="math-i">\(T\)</span> is not; the solver finds this syntactically. The two <span class="math-i">\(f = 19\)</span> and <span class="math-i">\(f = 22\)</span> instances at <span class="math-i">\(p = 3\)</span> and the <span class="math-i">\(f = 22\)</span> instance at <span class="math-i">\(p = 5\)</span> closed after identical-term merging had been added to the encoder.</p>
+<table>
+<thead>
+<tr>
+<th>involution class</th>
+<th>size</th>
+<th>type</th>
+<th>fixed coordinates</th>
+<th>s</th>
+<th>pairs</th>
+<th>variables / clauses / identities</th>
+<th>verdict</th>
+<th>wall</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0</td>
+<td>9</td>
+<td>roles fixed</td>
+<td>15</td>
+<td>8</td>
+<td>7</td>
+<td>54221 / 246398 / 405</td>
+<td>TIMEOUT</td>
+<td>32m33s</td>
+</tr>
+<tr>
+<td>1</td>
+<td>18</td>
+<td>transpose-type</td>
+<td>3</td>
+<td>8</td>
+<td>7</td>
+<td>51710 / 235328 / 378</td>
+<td>TIMEOUT</td>
+<td>32m33s</td>
+</tr>
+<tr>
+<td>2</td>
+<td>27</td>
+<td>roles fixed</td>
+<td>7</td>
+<td>8</td>
+<td>7</td>
+<td>50873 / 231638 / 369</td>
+<td>TIMEOUT</td>
+<td>32m33s</td>
+</tr>
+<tr>
+<td>3</td>
+<td>27</td>
+<td>roles fixed</td>
+<td>3</td>
+<td>8</td>
+<td>7</td>
+<td>50501 / 229998 / 365</td>
+<td>TIMEOUT</td>
+<td>32m33s</td>
+</tr>
+<tr>
+<td>4</td>
+<td>54</td>
+<td>transpose-type</td>
+<td>3</td>
+<td>8</td>
+<td>7</td>
+<td>51710 / 235328 / 378</td>
+<td>TIMEOUT</td>
+<td>32m33s</td>
+</tr>
+</tbody>
+</table>
+<p>The table shows that every scaled-mirror instance at <span class="math-i">\(p = 3\)</span> timed out, even at <span class="math-i">\(s = 8\)</span>, the most constrained value; each has 15 generators. The mirror classes were run in order of decreasing <span class="math-i">\(s\)</span>, so no instance with smaller <span class="math-i">\(s\)</span> was run, and no mirror instance was run at <span class="math-i">\(p = 5\)</span>. The space of involution-symmetric schemes is far larger than the cyclic one, since each pair contributes 27 free coordinates.</p>
+<table>
+<thead>
+<tr>
+<th>S3 family</th>
+<th>p</th>
+<th>distinct instances</th>
+<th>UNSAT</th>
+<th>open (TIMEOUT)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>f = 4</td>
+<td>3</td>
+<td>4</td>
+<td>0</td>
+<td>4</td>
+</tr>
+<tr>
+<td>f = 10</td>
+<td>3</td>
+<td>6</td>
+<td>0</td>
+<td>6</td>
+</tr>
+<tr>
+<td>f = 13</td>
+<td>3</td>
+<td>6</td>
+<td>0</td>
+<td>6</td>
+</tr>
+<tr>
+<td>f = 16</td>
+<td>3</td>
+<td>36</td>
+<td>35 by plain runs, 1 by cube-and-conquer</td>
+<td>0</td>
+</tr>
+<tr>
+<td>f = 16</td>
+<td>5</td>
+<td>6</td>
+<td>0</td>
+<td>6</td>
+</tr>
+</tbody>
+</table>
+<p>The table groups the S3 instances by their number of <span class="math-i">\(\rho\)</span>-fixed products <span class="math-i">\(f = n_1 + 2n_2\)</span>. The S3 class was explored selectively. Types were ordered by their number of free coordinates, and types with two or more regular orbits, with <span class="math-i">\(\rho\)</span>-orbits combined with a regular orbit, or with three <span class="math-i">\(\rho\)</span>-orbits were held back after their first representatives timed out. At <span class="math-i">\(p = 3\)</span> every instance with <span class="math-i">\(f = 16\)</span> was decided, and the plain UNSAT runs took between 0m17s and 9m29s, while every instance with <span class="math-i">\(f\)</span> = 4, 10 or 13 timed out at the 15-minute wall. At <span class="math-i">\(p = 5\)</span> the six <span class="math-i">\(f = 16\)</span> probes all timed out, and the rest were held. The one-hot encoding over F5 is about 4 times larger than over F3.</p>
+<p>The plain runs number 75 over 73 distinct instances; the difference is two re-runs of one instance. Of the 75 runs, 37 ended in TIMEOUT and 38 in UNSAT. Of the 73 distinct instances, 38 were decided UNSAT by a plain run and 35 were left open; cube-and-conquer (Section 8.2.6) then decided one of the 35, so 39 instances are proved UNSAT and 34 remain open. The total solver wall time over all 604 records was 23.30 worker-hours with up to 3 concurrent workers.</p>
+<h4 id="826-cube-and-conquer-on-the-last-instance-with-f--16">8.2.6 Cube-and-conquer on the last instance with f = 16</h4>
+<p>One S3 instance, orbit type (12, 2, 0, 1) with <span class="math-i">\(\tau\)</span>-class 1 at <span class="math-i">\(p = 3\)</span> (16734 variables, 76724 clauses, 138 identities), timed out three times as a plain instance: at its 15-minute wall (17m34s), with glucose4 instead of CaDiCaL (15m05s), and with a 30-minute wall (32m32s). All of its siblings had been decided within minutes, so the instance was the last gap in the <span class="math-i">\(f = 16\)</span> family. The pre-registration prescribed cube-and-conquer for this case: the instance is split into sub-instances (cubes), one for each possible set of nonzero positions among the 9 entries of the first generator's <span class="math-i">\(u\)</span> factor, which gives 511 cubes, and the instance is UNSAT exactly when every cube is UNSAT. Each cube had a 5-minute wall instead of the pre-registered 20 minutes, because the sibling instances solve in about 1 to 10 minutes. At the first pass 510 of the 511 cubes were UNSAT. The remaining cube (pattern 239) timed out; it was re-queued with a 20-minute wall, with the non-cube jobs in the queue held, and a second run with glucose4 was launched on it in parallel. The re-runs decided it UNSAT. In total there were 513 cube runs, 512 UNSAT and 1 TIMEOUT, so all 511 cubes are UNSAT and the instance is UNSAT (complete). The mean cube time was 12.8 s and the maximum 752 s. The lesson recorded for later phases was that, for a hard instance whose siblings solve quickly, a pre-registered split costs less than repeated plain runs with longer walls or another solver.</p>
+<h4 id="827-the-hensel-lift-pipeline">8.2.7 The Hensel-lift pipeline</h4>
+<p>If any rank-22 instance had been SAT, the next step would have been to turn the mod-<span class="math-i">\(p\)</span> scheme into an exact scheme over <span class="math-i">\(\mathbb{Z}[1/2]\)</span>. The program <code>hensel.py</code> does this with Newton steps restricted to the nonzero pattern of the mod-<span class="math-i">\(p\)</span> scheme, up to <span class="math-i">\(\mathbb{Z}/p^{40}\)</span>, followed by rational reconstruction with denominators restricted to powers of 2 and an exact check over <span class="math-i">\(\mathbb{Q}\)</span>. Lifting means turning a mod-<span class="math-i">\(p\)</span> scheme into an exact rational scheme. The 138 is the only scheme we hold that is not 2-integral, so it was the control. From both <code>ours138_mod3.txt</code> and <code>ours138_mod5.txt</code> the pipeline recovers an exact rank-23 scheme over <span class="math-i">\(\mathbb{Z}[1/2]\)</span> of support 138 with coefficients <span class="math-i">\(\pm 2^k\)</span>, <span class="math-i">\(k\)</span> from -3 to 3. No rank-22 instance was SAT, so the pipeline was exercised only on this control.</p>
+<h4 id="828-what-track-a-shows-and-what-it-does-not-show">8.2.8 What track A shows and what it does not show</h4>
+<p>Each UNSAT row is an exact statement about <span class="math-i">\(F_p\)</span>: no rank-22 bilinear scheme for 3x3 matrix multiplication over <span class="math-i">\(F_p\)</span> is invariant, as a multiset of rank-one tensors whose products may rescale, under the stated group with the stated orbit structure. The encoding imposes no support bound and only symmetry breaking that removes no solution, so nothing is excluded that the symmetry itself does not exclude. Over F3 the results assemble into two complete families. First, no Z3-cyclic rank-22 scheme has <span class="math-i">\(f = 19\)</span> or <span class="math-i">\(f = 22\)</span> fixed products, and hence no S3-symmetric one either; <span class="math-i">\(f = 22\)</span> is also impossible over F5 and over every field. Second, no S3-symmetric rank-22 scheme over F3 has <span class="math-i">\(f = 16\)</span>. Since <span class="math-i">\(3n_3 + 6n_6 = 6\)</span> forces <span class="math-i">\((n_3, n_6)\)</span> to be <span class="math-i">\((2, 0)\)</span> or <span class="math-i">\((0, 1)\)</span>, the nine types <span class="math-i">\((n_1, n_2, 0, 1)\)</span> and the nine types <span class="math-i">\((n_1, n_2, 2, 0)\)</span> with <span class="math-i">\(n_1 + 2n_2 = 16\)</span> are all the S3 orbit types with <span class="math-i">\(f = 16\)</span>, and each was excluded for both <span class="math-i">\(\tau\)</span>-classes.</p>
+<p>The results say nothing about non-symmetric schemes, nor about schemes with a symmetry that is GL3-conjugate to these but not monomial. They say nothing about the mirror classes, all of which timed out. They say nothing about <span class="math-i">\(p = 5\)</span> beyond <span class="math-i">\(f = 22\)</span>, and nothing about rational rank-22 schemes whose denominators are divisible by 3, since those do not reduce mod 3. By Tomar's theorem a rational rank-22 scheme must have an even denominator, so the F3 exclusions are necessary-condition tests for the ring <span class="math-i">\(\mathbb{Z}[1/2]\)</span>, but only for the symmetric sub-families listed. Cyclic <span class="math-i">\(f\)</span> in <span class="math-i">\(\{1, 4, 7, 10, 13, 16\}\)</span> and every mirror class remain open, not excluded.</p>
+<p>Five caveats complete the record. The literal gate (c) was undecided, not passed. Cubes are encoded as literal <span class="math-i">\((u, u, u)\)</span>, which is exact for <span class="math-i">\(p\)</span> in <span class="math-i">\(\{3, 5\}\)</span> and would be lossy at <span class="math-i">\(p = 7\)</span>. The S3 class was explored selectively, as described above, and the tables list exactly what ran. The file <code>mirror_lambda_p5.txt</code> is absent from the campaign archive, and the 138 mod 5 is not invariant under its mirror, so no planted mirror check at <span class="math-i">\(p = 5\)</span> exists. Encoding sizes of TIMEOUT rows were recomputed, not read from the killed workers. The declared deviations from the pre-registration were the reduced walls (15 min instead of 30 for the S3 and later <span class="math-i">\(p = 5\)</span> instances, 5-minute cubes instead of 20), the reduced coverage (6 cyclic instances at <span class="math-i">\(p = 5\)</span>, 20 mirror instances at <span class="math-i">\(p = 3\)</span> with <span class="math-i">\(s \leq 6\)</span> and all 25 mirror instances at <span class="math-i">\(p = 5\)</span> not run, and the S3 instances pruned by implication and by budget), the ordering of mirror classes by decreasing <span class="math-i">\(s\)</span>, the recomputed encoding sizes, and walls enforced by killing workers. The coverage changes were deliberate: after the first 30-minute results showed every unconstrained instance timing out, the budget was moved to the sub-families the instrument could decide.</p>
+<h3 id="83-track-b-flip-graph-rank-reduction-over-f3-f5-and-f7">8.3 Track B: flip-graph rank reduction over F3, F5 and F7</h3>
+<h4 id="831-why-a-flip-graph-walk">8.3.1 Why a flip-graph walk</h4>
+<p>Flip graphs were introduced by Kauers and Moosbauer, who found their new schemes mostly over F2 (Kauers and Moosbauer 2023). A flip keeps the rank fixed and changes two products that share a factor; a reduction merges two products into one and lowers the rank; plus transitions raise the rank by one and let a walk escape a plateau (Arai, Ichikawa and Hukushima 2024); Moosbauer and Poole (2025) added symmetry. For 3x3 these searches rediscover rank 23 and have never produced 22, and after Tomar's theorem a mod-2 flip graph cannot contain a rank-22 vertex at all. Perminov's open-source framework runs flip graphs over Z2, Z3 and the integer ternary set and improved 79 formats, none of them 3x3x3, where the best remains 23 (Perminov 2026; arXiv 2603.02398 and the follow-up arXiv 2606.02480). Its Z3 runs are the published analogue of this track. Our design differs in two ways: it starts from every published rank-23 scheme rather than from the standard algorithm, and it bounds the excursions above rank 23. The reasoning was simple. If a rank-22 scheme over F3 lies close in the flip graph to some known rank-23 scheme, then a walk from that scheme that attempts a reduction after every move should reach it. The primary modulus was 3, because an earlier observation of the campaign was that over F5 two random vectors are rarely proportional, so reductions are rare and mod-5 flip graphs are a weak instrument for lowering rank; p = 5 and p = 7 were secondary and used only for the 14 starts outside the HKS collection. A rank-22 state would have been verified mod <span class="math-i">\(p\)</span> and lifted as in track A. A negative result would be reported as a calibrated negative: N starts times S moves mod 3 never left rank 23 (results/RESULT_phase4_trackB.md).</p>
+<h4 id="832-the-walker-and-the-run-configuration">8.3.2 The walker and the run configuration</h4>
+<p>The walker <a class="path" href="https://github.com/sarang-kernel/mm3x3-sparse-schemes/blob/678567e161aca89afc6cfd34ccd9b21a44031e35/artifacts/flipgfp2.c"><code>flipgfp2.c</code></a> extends the Phase 1 walker <a class="path" href="https://github.com/sarang-kernel/mm3x3-sparse-schemes/blob/678567e161aca89afc6cfd34ccd9b21a44031e35/artifacts/flipgfp.c"><code>flipgfp.c</code></a> (Section 5) and was compiled with MinGW gcc -O3. A state is a list of rank-one terms <span class="math-i">\(u \otimes v \otimes w\)</span> over <span class="math-i">\(F_p\)</span> whose sum is <span class="math-i">\(T\)</span> mod <span class="math-i">\(p\)</span>, in the hill layout. Three moves are used. A flip acts on a uniformly chosen ordered pair of products that share a factor up to a scalar, with a random scalar <span class="math-i">\(L \in F_p^*\)</span>, and a product whose factor becomes 0 is deleted. A reduction merges two products that share two factors up to scalars; it is attempted after every move, incrementally over the modified products, so no recorded state contains a reducible pair. A plus transition replaces <span class="math-i">\(a \otimes b \otimes c + a&#x27; \otimes b&#x27; \otimes c&#x27;\)</span> by <span class="math-i">\((a - a&#x27;) \otimes b \otimes c + a&#x27; \otimes (b - b&#x27;) \otimes c + a&#x27; \otimes b&#x27; \otimes (c + c&#x27;)\)</span>, which raises the rank by one. It is used only at the home rank, when the walk has made 1,000 moves without a reduction (the plateau parameter) or when no flip exists. A state with no flip is an isolated vertex of the flip graph. Excursions are bounded: the rank may rise only to the home rank plus one, which is 24 for rank-23 starts, and if the walk does not return to the home rank within 10,000 moves (the exc parameter) the state is reverted to the last snapshot at the home rank, which counts as a failed excursion. Any state of rank 22 or less would be re-checked internally on all 729 identities and written to a hits folder, and all workers would stop.</p>
+<p>Each walk writes one JSONL record with its minimum and end rank, its counts of moves, flips, reductions, plus moves, excursions (returned and failed) and isolated-vertex events, its near-reduction statistics (Section 8.3.6), the number of distinct schemes visited, and its full end state for independent re-verification. Distinct schemes are counted through a hash of the multiset of normalised terms (<span class="math-i">\(u\)</span> and <span class="math-i">\(v\)</span> scaled to leading coefficient 1, scalars pushed into <span class="math-i">\(w\)</span>) in an open-addressing table of <span class="math-i">\(4S\)</span> slots, where <span class="math-i">\(S\)</span> is the move budget. An internal validity check runs every 100,000 moves and at the end of every walk.</p>
+<p>The configuration was declared in <a class="path" href="https://github.com/sarang-kernel/mm3x3-sparse-schemes/blob/678567e161aca89afc6cfd34ccd9b21a44031e35/campaign/phase4/trackB/runs/main/config.json"><code>runs/main/config.json</code></a> before launch and was identical for every start: <span class="math-i">\(p = 3\)</span> primary, <span class="math-i">\(S\)</span> = 200,000 moves per start, plateau 1,000, exc 10,000, one seed per HKS start and seeds 0 to 9 per non-HKS start, with <span class="math-i">\(p = 5\)</span> and <span class="math-i">\(p = 7\)</span> secondary for the non-HKS starts. The value of <span class="math-i">\(S\)</span> came from the measured throughput of about 65 to 75 thousand moves per second per unloaded worker, about 3 s per start, so that all 17,376 HKS starts would fit in about 6 h on 3 workers. On the shared, fully loaded machine the measured wall time per walk had median 3.39 s and maximum 6.79 s. The HKS starts are the 17,376 schemes of the published collection of Heule, Kauers and Seidl, parsed from <code>data/hks_3x3_rank23_collection.tgz</code>; each was re-verified exactly over <span class="math-i">\(\mathbb{Z}\)</span> before use, with 17,376 valid and 0 rejected. These schemes have coefficients <span class="math-i">\(\pm 1\)</span>, so they are valid mod every prime. The 14 non-HKS starts are the 138, Smirnov's 139, Laderman's scheme, the Lane A 139, the HKS c235e 139, the two HKS schemes of support 142 (C01 class and non-perfect), the C01 144 and the six BILR schemes. The 138 has denominators that are powers of 2, so it enters as three different files mod 3, mod 5 and mod 7. An independent check confirmed that each of these files is valid only mod its own prime, while all the other named schemes have zero Brent residual over <span class="math-i">\(\mathbb{Z}\)</span> and mod 3, 5 and 7. Three detached worker processes (<a class="path" href="https://github.com/sarang-kernel/mm3x3-sparse-schemes/blob/678567e161aca89afc6cfd34ccd9b21a44031e35/campaign/phase4/trackB/code/bworker.py"><code>bworker.py</code></a>) pulled jobs of 100 HKS starts each from a file queue with exclusive-lock claims, and a STOP file could halt them between starts.</p>
+<h4 id="833-calibration">8.3.3 Calibration</h4>
+<table>
+<thead>
+<tr>
+<th>gate</th>
+<th>test</th>
+<th>outcome</th>
+<th>verdict</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>(a)</td>
+<td>from the rank-27 standard algorithm mod 3 the walker must reach rank 23</td>
+<td>7/10 seeds within 4,000,000 moves; at 200,000 moves no seed below rank 25</td>
+<td>PASS</td>
+</tr>
+<tr>
+<td>(b)</td>
+<td>a rank-23 scheme with one product split in two (rank 24) must return to 23 within 10,000 moves</td>
+<td>50/50 recovered after 0, 10, 100 and 1,000 scrambling flips; latest at move 9</td>
+<td>PASS</td>
+</tr>
+<tr>
+<td>(b')</td>
+<td>not pre-registered: plus move, then 100, 1,000 or 10,000 flips; 14 starts times 5 seeds</td>
+<td>63/70, 62/70 and 63/70 recovered; of walks genuinely at rank 24 after scrambling (19, 8, 7), only 12, 0, 0 returned</td>
+<td>informative</td>
+</tr>
+<tr>
+<td>(c)</td>
+<td>every output state passes an independent Brent check mod p</td>
+<td>453 gate states and 17,796 main-run end states: 0 failures; 0 BUG records from internal checks</td>
+<td>PASS</td>
+</tr>
+</tbody>
+</table>
+<p>The table shows that the walker descends, recovers planted reductions and never outputs an invalid state, but also that its budget per start is short. In gate (a), with the main-run move policy, 10 seeds of 4,000,000 moves each reached rank 23 in 7 cases, at moves 399,451; 842,287; 1,068,100; 1,363,201; 1,764,789; 1,916,518; and 2,327,852, and the other seeds ended at rank 24. A pure-flip policy without forced plus moves reached rank 23 in 6 of 10 seeds, at moves 318,785; 393,351; 938,961; 939,783; 1,832,447; and 3,191,509. At the main-run budget of 200,000 moves, four seeds reached rank 25, four rank 26 and two stayed at 27. A descent from 27 to 23 therefore needs 0.4 to 3.2 million moves, which is 2 to 16 times the per-start budget. A step from 23 to 22, if flips can reach one at all, may need paths of similar length. The breadth-first main run traded this depth for coverage of every start, and the two depth launches of Section 8.3.5 were added to recover some of it.</p>
+<p>Gate (b) used 10 planted instances (5 base schemes times 2 random splits of one product <span class="math-i">\(u \otimes v \otimes w\)</span> into <span class="math-i">\(u \otimes v \otimes w_1 + u \otimes v \otimes w_2\)</span>) and 5 seeds each. Without scrambling all 50 walks recovered at move 0, through the reduction step. After 10, 100 or 1,000 reduction-free random flips all 50 recovered again, the latest at move 9. Flips themselves delete products whose factor becomes zero, so most scrambled states were already back at rank 23; only 9, 0 and 0 of them were still at rank 24 after scrambling. Gate (b) is therefore a weak test, and the extra control (b') was run as a harder version. It shows that a generic rank-24 state is not reduced back to 23 within 10,000 moves. In one case the Smirnov start with seed 0 never returned below rank 24, ended at rank 25, and spent 6997 of its 10,000 moves above the home rank. The returns from excursions in the main run are quick returns close to the plus move that started them. For gate (c), the 453 gate states comprise the end states of all gate walks and 13 rank-23 hit files from the standard-algorithm descents, all 13 valid.</p>
+<h4 id="834-main-run">8.3.4 Main run</h4>
+<p>The main run was launched on 19 October 2026 at 21:04:36 and its document was generated on 20 October at 05:46:05.</p>
+<table>
+<thead>
+<tr>
+<th>family</th>
+<th>p</th>
+<th>walks</th>
+<th>starts</th>
+<th>moves</th>
+<th>CPU-h</th>
+<th>min rank</th>
+<th>reductions (24 to 23)</th>
+<th>excursions (returned / failed)</th>
+<th>isolated-vertex walks</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>HKS</td>
+<td>3</td>
+<td>17,376</td>
+<td>17,376</td>
+<td>3,475,200,000</td>
+<td>17.78</td>
+<td>23 in all</td>
+<td>1,585,117</td>
+<td>1,763,946 (1,606,435 / 149,076)</td>
+<td>1</td>
+</tr>
+<tr>
+<td>non-HKS</td>
+<td>3</td>
+<td>140</td>
+<td>14</td>
+<td>28,000,000</td>
+<td>0.13</td>
+<td>23 in all</td>
+<td>19,225</td>
+<td>20,806 (19,350 / 1,377)</td>
+<td>30</td>
+</tr>
+<tr>
+<td>non-HKS</td>
+<td>5</td>
+<td>140</td>
+<td>14</td>
+<td>28,000,000</td>
+<td>0.13</td>
+<td>23 in all</td>
+<td>11,651</td>
+<td>13,496 (11,750 / 1,652)</td>
+<td>30</td>
+</tr>
+<tr>
+<td>non-HKS</td>
+<td>7</td>
+<td>140</td>
+<td>14</td>
+<td>28,000,000</td>
+<td>0.13</td>
+<td>23 in all</td>
+<td>8,396</td>
+<td>10,336 (8,477 / 1,756)</td>
+<td>30</td>
+</tr>
+<tr>
+<td>all</td>
+<td></td>
+<td>17,796</td>
+<td>17,390</td>
+<td>3,559,200,000</td>
+<td>18.17</td>
+<td>23 in all</td>
+<td>1,624,389</td>
+<td>1,808,584 (1,646,012 / 153,861)</td>
+<td>91</td>
+</tr>
+</tbody>
+</table>
+<p>The table shows that no walk of the main run produced a state of rank below 23, and the hits folder is empty. The reduction step fired 1,624,389 times, every time as a return from 24 to 23 after an excursion, so the absence of a reduction from 23 to 22 is not an absence of reductions. All 17,796 end states were re-verified by independent code with 0 failures, and all 17,376 HKS schemes were walked. All 177 jobs finished with return code 0. The wall time per walk had quantiles 3, 3, 5 and 7 s at 0, 50, 95 and 100 %. The reductions per walk fall from <span class="math-i">\(p = 3\)</span> to <span class="math-i">\(p = 7\)</span>, as expected, because a reduction needs exact proportionality, which is rarer over larger fields.</p>
+<p>For the HKS starts at <span class="math-i">\(p = 3\)</span>, the number of distinct rank-23 states visited in 200,000 moves had quantiles 2; 10,366; 46,674; 71,016; 87,851; 106,613; and 140,489 at 0, 5, 25, 50, 75, 95 and 100 %, and its sum over all walks was 1,151,010,127 (states shared between walks are not de-duplicated). By start, 11 counts lay between 2 and 100, 77 between 101 and 1,000, 579 between 1,001 and 10,000, 4030 between 10,001 and 50,000, and 12679 above 50,000. The walks spent a fraction 0.51 of their moves at rank 23. Of 1,763,946 excursions to rank 24, 1,606,435 returned within 10,000 moves and 149,076 were reverted. The 17,376 schemes fall into 303 HKS classes (by name prefix). The classes with the smallest median counts include 11a2b2dj3k3nw and 12a2b2d3k3nw (one scheme each, 36 distinct states) and 11a2b2dej3k3n (3 schemes, median 162, range 162 to 486); the class with the largest median count is 10a2bcdegjk4ns (one scheme, 104,388).</p>
+<table>
+<thead>
+<tr>
+<th>start</th>
+<th>median distinct rank-23 states, p = 3</th>
+<th>p = 5</th>
+<th>p = 7</th>
+<th>isolated-vertex walks (each prime)</th>
+<th>near pairs per state, p = 3</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>C01_144</td>
+<td>81,484</td>
+<td>79,416</td>
+<td>64,032</td>
+<td>0</td>
+<td>2.37</td>
+</tr>
+<tr>
+<td>bilr_addtlone</td>
+<td>216</td>
+<td>3,375</td>
+<td>21,038</td>
+<td>0</td>
+<td>2.18</td>
+</tr>
+<tr>
+<td>bilr_addtlthree</td>
+<td>69,791</td>
+<td>77,707</td>
+<td>64,560</td>
+<td>0</td>
+<td>2.51</td>
+</tr>
+<tr>
+<td>bilr_addtltwo</td>
+<td>216</td>
+<td>3,375</td>
+<td>20,684</td>
+<td>0</td>
+<td>3.37</td>
+</tr>
+<tr>
+<td>bilr_lad</td>
+<td>1</td>
+<td>1</td>
+<td>1</td>
+<td>10</td>
+<td>3.79</td>
+</tr>
+<tr>
+<td>bilr_twofix</td>
+<td>84,287</td>
+<td>76,398</td>
+<td>67,353</td>
+<td>0</td>
+<td>2.32</td>
+</tr>
+<tr>
+<td>bilr_zfzt</td>
+<td>21</td>
+<td>5</td>
+<td>2</td>
+<td>10</td>
+<td>1.30</td>
+</tr>
+<tr>
+<td>hks142_C01class</td>
+<td>66,436</td>
+<td>75,804</td>
+<td>63,124</td>
+<td>0</td>
+<td>2.25</td>
+</tr>
+<tr>
+<td>hks142_nonperfect</td>
+<td>681</td>
+<td>1,875</td>
+<td>9,594</td>
+<td>0</td>
+<td>2.32</td>
+</tr>
+<tr>
+<td>hks_c235e_139</td>
+<td>34,746</td>
+<td>76,387</td>
+<td>63,000</td>
+<td>0</td>
+<td>1.87</td>
+</tr>
+<tr>
+<td>laderman</td>
+<td>1</td>
+<td>1</td>
+<td>1</td>
+<td>10</td>
+<td>3.80</td>
+</tr>
+<tr>
+<td>laneA_139</td>
+<td>34,325</td>
+<td>83,945</td>
+<td>51,698</td>
+<td>0</td>
+<td>2.03</td>
+</tr>
+<tr>
+<td>ours138</td>
+<td>1,134</td>
+<td>26,538</td>
+<td>60,410</td>
+<td>0</td>
+<td>1.77</td>
+</tr>
+<tr>
+<td>smirnov139</td>
+<td>36,560</td>
+<td>84,630</td>
+<td>62,526</td>
+<td>0</td>
+<td>1.87</td>
+</tr>
+</tbody>
+</table>
+<p>The table gives, for the 14 non-HKS starts at 200,000 moves and 10 seeds per prime, the median number of distinct rank-23 states. Every one of these 420 walks had minimum rank 23. Laderman's scheme and the BILR scheme lad stay at one state in the median at every prime, and zfzt stays at a handful; all their walks met an isolated vertex. Laderman's scheme has no two products that share a factor mod 3, so it is an isolated vertex of the mod-3 flip graph; this had already been observed earlier in the campaign. The 138 visits 972 to 1,224 distinct states mod 3 (minimum and maximum over seeds), but far more mod 5 and mod 7.</p>
+<h4 id="835-depth-launches">8.3.5 Depth launches</h4>
+<p>Gate (a) had shown that a full descent needs 2 to 16 times the per-start budget, so two further launches were declared before they ran, with the same code and move policy and <span class="math-i">\(S\)</span> = 4,000,000 moves per walk at <span class="math-i">\(p = 3\)</span>, which is 20 times the main-run budget and matches the descent lengths of gate (a). Walks not finished by the wall deadline were not counted. Launch 2 was declared at 22:40, before the HKS pass finished, and ran after it: 10 seeds for each of the 14 non-HKS starts, 140 walks, 560,000,000 moves and 2.41 CPU-hours. Launch 3 was declared after launch 2 finished: one walk per HKS class representative, 303 walks from 303 starts, 1,212,000,000 moves and 4.58 CPU-hours.</p>
+<table>
+<thead>
+<tr>
+<th>start</th>
+<th>walks</th>
+<th>min rank</th>
+<th>distinct rank-23 states, median</th>
+<th>maximum</th>
+<th>excursions (returned)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>C01_144</td>
+<td>10</td>
+<td>23</td>
+<td>1,060,716</td>
+<td>1,362,145</td>
+<td>20,509 (18,749)</td>
+</tr>
+<tr>
+<td>bilr_addtlone</td>
+<td>10</td>
+<td>23</td>
+<td>1,728</td>
+<td>2,376</td>
+<td>18,031 (15,889)</td>
+</tr>
+<tr>
+<td>bilr_addtlthree</td>
+<td>10</td>
+<td>23</td>
+<td>527,208</td>
+<td>1,078,618</td>
+<td>20,533 (18,782)</td>
+</tr>
+<tr>
+<td>bilr_addtltwo</td>
+<td>10</td>
+<td>23</td>
+<td>1,512</td>
+<td>2,160</td>
+<td>18,116 (15,984)</td>
+</tr>
+<tr>
+<td>bilr_lad</td>
+<td>10</td>
+<td>23</td>
+<td>6</td>
+<td>12</td>
+<td>23,886 (19,896)</td>
+</tr>
+<tr>
+<td>bilr_twofix</td>
+<td>10</td>
+<td>23</td>
+<td>897,696</td>
+<td>1,668,299</td>
+<td>20,362 (18,575)</td>
+</tr>
+<tr>
+<td>bilr_zfzt</td>
+<td>10</td>
+<td>23</td>
+<td>254</td>
+<td>148,760</td>
+<td>112,880 (111,282)</td>
+</tr>
+<tr>
+<td>hks142_C01class</td>
+<td>10</td>
+<td>23</td>
+<td>492,726</td>
+<td>804,779</td>
+<td>20,300 (18,532)</td>
+</tr>
+<tr>
+<td>hks142_nonperfect</td>
+<td>10</td>
+<td>23</td>
+<td>687,291</td>
+<td>1,523,736</td>
+<td>21,219 (19,564)</td>
+</tr>
+<tr>
+<td>hks_c235e_139</td>
+<td>10</td>
+<td>23</td>
+<td>792,844</td>
+<td>1,633,255</td>
+<td>20,566 (18,835)</td>
+</tr>
+<tr>
+<td>laderman</td>
+<td>10</td>
+<td>23</td>
+<td>5</td>
+<td>7</td>
+<td>24,010 (20,020)</td>
+</tr>
+<tr>
+<td>laneA_139</td>
+<td>10</td>
+<td>23</td>
+<td>820,532</td>
+<td>1,172,805</td>
+<td>20,616 (18,891)</td>
+</tr>
+<tr>
+<td>ours138</td>
+<td>10</td>
+<td>23</td>
+<td>5,198</td>
+<td>362,239</td>
+<td>25,463 (24,137)</td>
+</tr>
+<tr>
+<td>smirnov139</td>
+<td>10</td>
+<td>23</td>
+<td>824,610</td>
+<td>1,575,093</td>
+<td>20,388 (18,641)</td>
+</tr>
+</tbody>
+</table>
+<p>The table shows launch 2. Every walk stayed at minimum rank 23, and all 140 end states were independently verified with 0 failures. Across walks the distinct rank-23 states had quantiles 2; 1,512; 358,908; 804,979; and 1,668,299 at 0, 25, 50, 75 and 100 %. The starts split into large flip components mod 3 (Smirnov's 139, Lane A, c235e, C01 144, both 142s and two BILR schemes, with medians between 492,726 and 1,060,716 distinct rank-23 states) and small ones: Laderman's scheme (median 5), lad (6), zfzt (254), addtltwo (1,512), addtlone (1,728) and the 138 (5,198). Launch 3 also stayed at minimum rank 23 in all 303 walks, all 303 end states were verified, and all 303 classes were covered. Its distinct rank-23 states per walk had quantiles 42; 485,241; 767,278; 1,070,374; and 1,734,582 at 0, 25, 50, 75 and 100 %. The classes with the fewest states at 4,000,000 moves were 11a2b2dj3k3nw (42), 12a3bdejk4n (25,552) and 12a4bdgj4n (58,292). Over all three launches the track made 18,239 walks and 5,331,200,000 moves in 25.2 CPU-hours, and no state had rank below 23.</p>
+<h4 id="836-near-reductions">8.3.6 Near-reductions</h4>
+<p>The pre-registration required a count of near-reductions as a possible early signal of reducibility. A near-reduction is a pair of products with one slot proportional (so a flip exists) and another slot at Hamming distance exactly 1 after the best rescaling, that is, one coordinate change away from a reduction. Per state (HKS, <span class="math-i">\(p = 3\)</span>) the mean number of such pairs was 2.42, with per-walk means of 2, 2 and 3 at the 5, 50 and 95 % quantiles. The number of distinct states with at least one near pair per walk had quantiles 46,492; 137,647; 161,742; 177,621; and 189,203 at 0, 25, 50, 75 and 100 %, and the largest number of near pairs in one state was 12. Near pairs are thus common at rank 23, about 2 to 3 per state. A reduction needs the third slot to become exactly proportional as well, and the 8,415,987,445 near-pair observations (states at rank 23 and 24, counted with multiplicity) went together with 1,585,117 reductions, each a return from 24 to 23 and none a step from 23 to 22. The statistic does not predict reducibility; it is reported because it was pre-registered. The pre-registered definition (&quot;u, v or w differ in at most 1 coordinate&quot;) was ambiguous about scaling and about which slots are compared, and the implemented definition above is a declared deviation.</p>
+<h4 id="837-what-track-b-shows-and-what-it-does-not-show">8.3.7 What track B shows and what it does not show</h4>
+<p>The result is negative and calibrated, but not exhaustive. The 17,376 HKS walks and 420 non-HKS walks of 200,000 moves each, with a reduction attempted at every move, never left rank 23 at <span class="math-i">\(p\)</span> = 3, 5 or 7, and neither did the 443 walks of 4,000,000 moves. This covers the flip components mod <span class="math-i">\(p\)</span> that can be reached from the published schemes within the move budget and with excursions to rank 24 of at most 10,000 moves. It is not a proof. A rank-22 scheme over F3, if one exists, may lie in a flip component that contains no published scheme, or farther away than the budget allows.</p>
+<p>The main structural caveat is component trapping. The counts per start fall into clearly separated regimes. In the small components the per-seed counts repeat the same values or exact small multiples of them (for example 216 and 432, or 3,375 and 6,750 for the BILR schemes addtlone and addtltwo, and 162, 486 and 1,620 in an HKS class). This is what one expects when a walk saturates a component and an excursion only rarely lands in a second component of the same structure. With about 1,000 excursions per walk and at most a handful of component changes, the plus-and-reduce excursions as implemented return to the component they left in almost all cases; for Laderman's isolated vertex there are about 1,000 returns per walk and 1 or 2 distinct rank-23 states. The excursions therefore give little movement between components, and for starts in tiny components the walk tests only that component. A stronger escape mechanism would be needed to extend the reach, for example deeper excursions, restarts from basis-changed copies, or meta operators in the style of Perminov. Three further points qualify the result. The runs at <span class="math-i">\(p = 5\)</span> and <span class="math-i">\(p = 7\)</span> were secondary and used only the non-HKS starts. No ternary or <span class="math-i">\(\pm 1\)</span> restriction was imposed, since after Tomar's theorem it would be pointless for rank 22; coefficients range over all of <span class="math-i">\(F_p\)</span>. The other two tracks kept all 8 cores busy, so wall times per walk were about 25 % above the calibration; this changed the schedule but not the budget <span class="math-i">\(S\)</span>.</p>
+<p>The declared deviations were the following. The non-HKS start set has 14 schemes, not the 10 of the pre-registration, because HKS c235e, the two HKS schemes of support 142 and the C01 144 were added. Gate (b') is an extra control that does not change the gate verdicts. The first launch was stopped (Section 8.5). The near-reduction statistic was implemented as defined in Section 8.3.6.</p>
+<h3 id="84-track-r-rank-rigidity-certificates">8.4 Track R: rank-rigidity certificates</h3>
+<h4 id="841-the-question">8.4.1 The question</h4>
+<p>Track R is the rank analogue of the support certificates of Phase 1 (Section 5). It poses a local question that can be decided exactly: can a rank-22 scheme be obtained by replacing a few products of a known rank-23 scheme with fewer products? Let <span class="math-i">\(X\)</span> be a known rank-23 scheme and remove <span class="math-i">\(m\)</span> of its products. A rank-22 scheme <span class="math-i">\(Y\)</span> that agrees with <span class="math-i">\(X\)</span> in the other <span class="math-i">\(23 - m\)</span> products exists if and only if the residual <span class="math-i">\(R\)</span>, the sum of the removed products, has tensor rank at most <span class="math-i">\(m - 1\)</span>. Whether any rank-22 scheme shares at least <span class="math-i">\(23 - m\)</span> products with <span class="math-i">\(X\)</span> is therefore decided by the ranks of <span class="math-i">\({23 \choose m}\)</span> small residual tensors; for <span class="math-i">\(m\)</span> = 2, 3, 4, 5, 6 and 7 there are 253, 1,771, 8,855, 33,649, 100,947 and 245,157 subsets. Fifteen schemes were tested: the 138, Smirnov's 139, Laderman's scheme, Lane A 139, HKS c235e 139, the two HKS 142s, C01 144, the scheme labelled flip-graph 143, and the six BILR schemes. A SAT answer for any subset would have given a rank-22 scheme over <span class="math-i">\(F_p\)</span>, to be verified and lifted (results/RESULT_phase4_trackR.md).</p>
+<h4 id="842-step-1-an-exact-flattening-filter">8.4.2 Step 1: an exact flattening filter</h4>
+<p>A flattening of a <span class="math-i">\(9 \times 9 \times 9\)</span> tensor is the <span class="math-i">\(9 \times 81\)</span> matrix obtained by keeping one of the three indices as the row index and combining the other two into the column index. Its matrix rank is a lower bound on the tensor rank. The residual <span class="math-i">\(R\)</span> is a sum of <span class="math-i">\(m\)</span> rank-one tensors. For one slot, its flattening is the product of the <span class="math-i">\(9 \times m\)</span> matrix of the removed factors in that slot and the transpose of the <span class="math-i">\(81 \times m\)</span> matrix of the Kronecker products of the other two factors. If both of these matrices have full column rank <span class="math-i">\(m\)</span>, the flattening has rank <span class="math-i">\(m\)</span>, so <span class="math-i">\(R\)</span> has rank <span class="math-i">\(m\)</span> over every field of characteristic 0, and the subset is refuted. Full column rank was tested exactly through integer Gram determinants (<span class="math-i">\(\det(M^{\mathsf T} M) \neq 0\)</span>), computed with the Bareiss algorithm, a fraction-free elimination over the integers. Because the test runs over <span class="math-i">\(\mathbb{Q}\)</span>, a refutation holds over <span class="math-i">\(\mathbb{C}\)</span> and for every rational scheme. A test based on Kruskal's uniqueness condition was also run on the survivors at <span class="math-i">\(m\)</span> = 4 and 5; it took 335.9 s and refuted none of them. The survivors are exactly the subsets with dependent factors, where Kruskal ranks are low.</p>
+<h4 id="843-step-2-exact-sat-over-f_p-for-the-survivors">8.4.3 Step 2: exact SAT over F_p for the survivors</h4>
+<p>The survivors, whose flattenings all have rank at most <span class="math-i">\(m - 1\)</span>, were decided mod <span class="math-i">\(p\)</span> by the campaign's one-hot encoder (<code>gfplns_span.solve</code>, no support bound, symmetry breaking that removes no solution). Each instance states: there are <span class="math-i">\(m - 1\)</span> products over <span class="math-i">\(F_p\)</span> whose sum is <span class="math-i">\(R\)</span> mod <span class="math-i">\(p\)</span>. The jobs ran in two detached worker processes (<code>rworker.py</code>) with glucose4 through PySAT and a 120 s wall per instance. The mod-5 and mod-7 jobs (3,216 of them) were held back so that the mod-3 jobs could run first. Re-runs of the timeouts with a 900 s wall were queued but not run within the phase budget.</p>
+<p>The gates were of two kinds. In a planted gate, 4 products were removed and an instance with 4 replacement products was solved; it must be SAT, since the removed products are a solution. It was SAT and independently verified for the 138 at <span class="math-i">\(p = 3\)</span> (1.39 s), for Smirnov's 139 at <span class="math-i">\(p = 3\)</span> (5.83 s) and for Laderman's scheme at <span class="math-i">\(p = 5\)</span> (21.53 s). In a consistency gate, a subset already refuted by flattening was given 3 replacement products; it must be UNSAT, and it was UNSAT for the 138 (4.74 s) and for Laderman's scheme (2.63 s) at <span class="math-i">\(p = 3\)</span>.</p>
+<h4 id="844-results">8.4.4 Results</h4>
+<table>
+<thead>
+<tr>
+<th>scheme X</th>
+<th>survivors m = 4</th>
+<th>m = 4: mod 3 / mod 5 / mod 7</th>
+<th>survivors m = 5</th>
+<th>m = 5: mod 3</th>
+<th>survivors m = 6</th>
+<th>survivors m = 7</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>138</td>
+<td>4</td>
+<td>4U / 4U / 4U</td>
+<td>147</td>
+<td>146U, 1T</td>
+<td>2605</td>
+<td>27109</td>
+</tr>
+<tr>
+<td>C01_144</td>
+<td>1</td>
+<td>1U / 1U / 1U</td>
+<td>124</td>
+<td>123U, 1T</td>
+<td>2709</td>
+<td>28405</td>
+</tr>
+<tr>
+<td>cyclic_bilr_addtlone</td>
+<td>0</td>
+<td>n/a</td>
+<td>48</td>
+<td>48U</td>
+<td>1242</td>
+<td>15563</td>
+</tr>
+<tr>
+<td>cyclic_bilr_addtlthree</td>
+<td>3</td>
+<td>3U / 3U / 3U</td>
+<td>213</td>
+<td>212U, 1T</td>
+<td>3978</td>
+<td>36007</td>
+</tr>
+<tr>
+<td>cyclic_bilr_addtltwo</td>
+<td>0</td>
+<td>n/a</td>
+<td>54</td>
+<td>54U</td>
+<td>1318</td>
+<td>15662</td>
+</tr>
+<tr>
+<td>cyclic_bilr_lad</td>
+<td>0</td>
+<td>n/a</td>
+<td>60</td>
+<td>59U, 1T</td>
+<td>1540</td>
+<td>18436</td>
+</tr>
+<tr>
+<td>cyclic_bilr_twofix</td>
+<td>3</td>
+<td>3U / 3U / 3U</td>
+<td>150</td>
+<td>150U</td>
+<td>2855</td>
+<td>28919</td>
+</tr>
+<tr>
+<td>cyclic_bilr_zfzt</td>
+<td>2</td>
+<td>2U / 2U / 1U, 1T</td>
+<td>78</td>
+<td>74U, 4T</td>
+<td>1955</td>
+<td>23759</td>
+</tr>
+<tr>
+<td>flipgraph143</td>
+<td>5</td>
+<td>5U / 5U / 3U, 1T</td>
+<td>214</td>
+<td>200U, 14T</td>
+<td>3517</td>
+<td>31845</td>
+</tr>
+<tr>
+<td>hks139_c235e</td>
+<td>0</td>
+<td>n/a</td>
+<td>91</td>
+<td>91U</td>
+<td>2165</td>
+<td>23819</td>
+</tr>
+<tr>
+<td>hks142_C01class</td>
+<td>0</td>
+<td>n/a</td>
+<td>113</td>
+<td>113U</td>
+<td>2646</td>
+<td>28324</td>
+</tr>
+<tr>
+<td>hks142_nonperfect</td>
+<td>0</td>
+<td>n/a</td>
+<td>75</td>
+<td>75U</td>
+<td>1967</td>
+<td>22954</td>
+</tr>
+<tr>
+<td>laderman153</td>
+<td>0</td>
+<td>n/a</td>
+<td>60</td>
+<td>60U</td>
+<td>1540</td>
+<td>18436</td>
+</tr>
+<tr>
+<td>laneA139</td>
+<td>0</td>
+<td>n/a</td>
+<td>88</td>
+<td>88U</td>
+<td>2128</td>
+<td>23630</td>
+</tr>
+<tr>
+<td>smirnov139</td>
+<td>0</td>
+<td>n/a</td>
+<td>76</td>
+<td>76U</td>
+<td>1875</td>
+<td>21659</td>
+</tr>
+</tbody>
+</table>
+<p>The table lists, for each scheme, the subsets that survive the flattening filter and the SAT decisions on them (U = UNSAT, T = TIMEOUT; no SAT occurred). At <span class="math-i">\(m\)</span> = 2 and 3 every subset of every scheme was refuted by flattening, so there are no survivors there. The 18 surviving 4-subsets are all UNSAT mod 3 and mod 5. At <span class="math-i">\(m = 5\)</span> the 1,591 surviving subsets were decided mod 3, except 22 TIMEOUTs; at <span class="math-i">\(m = 5\)</span> only one mod-5 decision was made (UNSAT, for Lane A 139), and mod 7 was not run. At <span class="math-i">\(m\)</span> = 6 and 7 only the flattening step was run. Over all (scheme, <span class="math-i">\(m\)</span>, subset, prime) combinations the solver made 1621 UNSAT decisions, 0 SAT and 24 TIMEOUT, in 21.8 CPU-hours.</p>
+<p>The mod-7 entries at <span class="math-i">\(m = 4\)</span> need care. The table shows 15 UNSAT and 2 TIMEOUT, one for zfzt and one for flipgraph143, and no decision for the fifth flipgraph143 subset, so 3 of the 18 subsets are undecided mod 7. The 24 TIMEOUTs of the log are the 22 at <span class="math-i">\(m = 5\)</span> plus these 2. The text of the track document states &quot;15 UNSAT, 3 TIMEOUT at 120 s, 0 not run&quot;, which does not agree with its own table; we follow the table.</p>
+<h4 id="845-what-track-r-shows-and-what-it-does-not-show">8.4.5 What track R shows and what it does not show</h4>
+<p>Three exact statements follow. First, for <span class="math-i">\(m \leq 3\)</span> every subset is refuted by flattening, so no rank-22 decomposition over <span class="math-i">\(\mathbb{C}\)</span>, and a fortiori over <span class="math-i">\(\mathbb{Q}\)</span>, shares 20 or more of its terms with any of the 15 known rank-23 schemes. Second, at <span class="math-i">\(m = 4\)</span> all survivors are UNSAT mod 3. Since the flattening refutations hold for every rational scheme and the mod-3 decisions cover every rational scheme that reduces mod 3, no rank-22 scheme in <span class="math-i">\(\mathbb{Z}_{(3)}\)</span>, and so none in <span class="math-i">\(\mathbb{Z}[1/2]\)</span>, shares 19 or more products with any of the 15 schemes. The flattening ranks were computed over <span class="math-i">\(\mathbb{Q}\)</span>, and the result documents do not report them mod 3, so we state this result for rational schemes that reduce mod 3 rather than for all schemes over F3. The mod-5 decisions at <span class="math-i">\(m = 4\)</span> are complete; the mod-7 decisions are not. Over <span class="math-i">\(\mathbb{C}\)</span> the 18 surviving 4-subsets remain open, because a tensor whose flattenings all have rank at most 3 may still have rank 4, and this method cannot decide that. Third, at <span class="math-i">\(m = 5\)</span> mod 3 the decision is complete for nine schemes (addtlone, addtltwo, twofix, c235e, both 142s, Laderman, Lane A and Smirnov), so for these nine the statement extends to 18 shared products; 22 subsets of the other six schemes (the 138, C01 144, addtlthree, lad, zfzt and flipgraph143) remain open after the 120 s TIMEOUT.</p>
+<p>By the second statement of the lemma, the mod-3 results are necessary-condition exclusions for rank-22 schemes in <span class="math-i">\(\mathbb{Z}[1/2]\)</span> and <span class="math-i">\(\mathbb{Z}_{(3)}\)</span>. The known schemes are rank-rigid in their neighbourhoods: a rank-22 scheme in <span class="math-i">\(\mathbb{Z}_{(3)}\)</span>, if one exists, differs from every known scheme in at least 5 of 23 products, and a rank-22 scheme over <span class="math-i">\(\mathbb{C}\)</span> in at least 4; by Tomar's theorem a rational one is also not 2-integral. Nothing here bounds schemes that are far from the known ones.</p>
+<h3 id="85-operational-failures-and-corrections">8.5 Operational failures and corrections</h3>
+<p>Several things went wrong in Phase 4. Each cost time or exposed a weakness in the record, and most led to a recorded rule.</p>
+<p>In track A the first version of <code>mm3group.py</code> looked up cells of the target tensor under the assumption that a group element maps <span class="math-i">\(u\)</span> coordinates to <span class="math-i">\(u\)</span> coordinates. Role permutations move coordinates between the <span class="math-i">\(u\)</span>, <span class="math-i">\(v\)</span> and <span class="math-i">\(w\)</span> blocks, and the preservation check over all 1296 elements failed at once with a key error. The fix re-sorts the three image coordinates of a cell into blocks before the lookup. About 25 minutes after launch, a hung interactive Python process, probably a stuck CaDiCaL solve, had to be force-killed, and the driver and its first three gate workers died with it. The log then held three spurious ERROR records (&quot;no result file&quot;). They were removed, the three gates were re-queued and restarted from scratch, and the incident was recorded in <a class="path" href="https://github.com/sarang-kernel/mm3x3-sparse-schemes/blob/678567e161aca89afc6cfd34ccd9b21a44031e35/campaign/phase4/trackA/logs/incidents.jsonl"><code>logs/incidents.jsonl</code></a>. The rule drawn was that a restarted driver must first re-adopt running worker processes, otherwise in-flight jobs are lost. After the restart the three 2-hour gates occupied all three worker slots, so the queue of 468 other jobs made no progress until they ended; long gates should not hold every slot when throughput matters. Solver calls made from inside an interactive Python process could not be interrupted, because the solver runs in a C extension that does not respond to an interrupt signal; in one case a solver process kept running after an interrupt was reported as successful and had to be stopped by hand. This is why every instance ran in a detached worker that the driver kills at its wall. The interactive process also crashed once with exit code 255 during the validity check of the twofix scheme; the setup was re-run, and the files on disk were unaffected.</p>
+<p>Two further track A records show a disagreement and a failure. An early smoke test of the planted twofix scheme at <span class="math-i">\(p = 5\)</span> with symmetry breaking returned UNSAT in 1.1 s, with the same encoding size as the logged gate (a''), which returned SAT in 6 s. The working records do not say what changed between the two runs, so only the logged gate is used as evidence. The first run of <code>hensel.py</code> on <code>ours138_mod3.txt</code> reported failure (&quot;inconsistent Newton step&quot;), and the mod-5 run crashed. The working records do not describe the change that made the final version work; the lesson recorded was to validate a new lifter on a known-good scheme at a small precision first, and to look for the lifting code already in the inherited archive (<code>gfplift.py</code>, <code>gf3lift.py</code>, <code>lift_real.py</code>) before writing a new one. The data file <code>mirror_lambda_p5.txt</code> was expected but is absent from the archive, which is why no planted mirror check at <span class="math-i">\(p = 5\)</span> exists; the rule recorded was to check file names against a directory listing before code depends on them. Finally, the phase report describes the <span class="math-i">\(f = 16\)</span> exclusion as covering &quot;all 18 orbit-type/involution-class pairs&quot;. The tables show eighteen orbit types, each run for both <span class="math-i">\(\tau\)</span>-classes, that is 36 instances, of which 35 were decided by plain runs and one by cube-and-conquer.</p>
+<p>In track B the first launch, at 21:00, was stopped after 4 minutes because two workers had claimed the same job. Its partial logs were discarded, nothing from it is counted, and the run was relaunched at 21:04:36 with exclusive-lock claims. Two smaller defects were caught during development and the gates. A local variable named S collided with an existing type name S in the walker source and broke compilation; it was renamed. The walker wrote Windows file paths with unescaped backslashes into its JSONL records, which made them invalid JSON; the writer was changed to emit forward slashes.</p>
+<p>In track R the first batch of five gate jobs contained two names that did not match any scheme key, and those jobs returned ERROR in 0.0 s. They were renamed and re-queued with a 600 s timeout and then gave the expected answers; the two ERROR records remain in the log. The rule recorded was to check job names against the scheme keys before launch. An earlier attempt to solve the <span class="math-i">\(m = 4\)</span> survivors inside the interactive process blocked it for more than 1326 s, because the solver ignored the interrupt, which led to the detached worker <code>rworker.py</code> with a timeout per job. The phase report first stated the mod-7 result at <span class="math-i">\(m = 4\)</span> as &quot;16 of 18 UNSAT, 2 open&quot;. This number had been typed by hand. An audit of the report against the log found 15 UNSAT and 2 TIMEOUT, with one subset undecided, and the report was corrected. The rule that followed is that aggregate counts are computed from the logs and inserted by program, never typed. The text of the report was also corrected where it implied that the 900 s re-runs had been executed; they were queued but not run within the phase budget.</p>
+<h3 id="86-what-phase-4-changes">8.6 What Phase 4 changes</h3>
+<p>Phase 4 proved some things, observed others, and redirected the search. Proven: rank 22 is impossible over F2 and over <span class="math-i">\(\mathbb{Z}\)</span> (Tomar 2026, external). Over F3 it is impossible for the symmetric structures of Section 8.2.8: Z3-cyclic with 19 or 22 fixed products, and S3-symmetric with 16, 19 or 22 fixed products. Over <span class="math-i">\(\mathbb{C}\)</span> no rank-22 scheme lies within 3 replaced products of any of the 15 known schemes, and for schemes in <span class="math-i">\(\mathbb{Z}_{(3)}\)</span> none lies within 4. Observed, not proven: no rank reduction occurred in 5,331,200,000 flip moves mod 3, 5 and 7 from every published rank-23 scheme, and the mod-3 flip graph of the known schemes is fragmented, with Laderman's scheme an isolated vertex and the 138 in a small component. Redirected: any future rank-22 search must target 2-adically singular schemes over <span class="math-i">\(\mathbb{Q}\)</span>, which means working mod odd primes and lifting into <span class="math-i">\(\mathbb{Z}[1/2]\)</span>; track D describes a restriction that starts from the mod-2 shadow of the leading level. Unchanged: the support race at rank 23, the submission recommendation and the open items carried over from the earlier phases.</p>
+</article>
+</main>
+</div>
+<footer class="foot">
+<div class="foot-inner">
+<p>Built from commit <a href="https://github.com/sarang-kernel/mm3x3-sparse-schemes/tree/678567e161aca89afc6cfd34ccd9b21a44031e35"><code>678567e161ac</code></a> of <a href="https://github.com/sarang-kernel/mm3x3-sparse-schemes">sarang-kernel/mm3x3-sparse-schemes</a>, committed 16 December 2026, 04:39 UTC. Code is under the MIT licence; data, text and records are under CC BY 4.0. <a href="../../cite.html">How to cite</a>.</p>
+</div>
+</footer>
+</body>
+</html>

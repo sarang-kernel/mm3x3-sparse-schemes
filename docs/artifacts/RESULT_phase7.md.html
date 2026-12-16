@@ -1,0 +1,206 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RESULT — Phase 7 (23 October 2026): answers computed from public data; citation and novelty audit | Sparse rank-23 schemes</title>
+<meta name="description" content="Record of a computational search for sparse rank-23 schemes for 3x3 matrix multiplication: results, certificates, data and failures.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&family=Schibsted+Grotesk:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="../../assets/site.css">
+<script defer src="../../assets/site.js"></script>
+</head>
+<body data-root="../../">
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+<div class="top-inner">
+<a class="brand" href="../../index.html">Sparse rank-23 schemes<span class="brand-sub"> for 3×3 matrix multiplication</span></a>
+<nav class="nav" aria-label="Site"><a href="../../index.html">Overview</a><a href="../../results.html">Results</a><a href="../../paper.html">Paper</a><a href="../../report/index.html">Report</a><a href="../../phases.html">Phases</a><a href="../../schemes.html">Schemes</a><a href="../../ledger.html">Ledger</a><a href="../../docs/index.html" aria-current="page">Documents</a><a href="../../files/index.html">Files</a><a href="../../figures.html">Figures</a><a href="../../references.html">References</a><a href="../../downloads.html">Downloads</a><a href="../../search.html">Search</a></nav>
+</div>
+</header>
+<div class="frame no-side">
+
+<main id="main" class="main">
+<p class="crumbs"><a href="../index.html">Documents</a> / <a href="../../files/artifacts/index.html">artifacts</a> / RESULT_phase7.md</p><p class="meta">9.6 KB. <a href="https://github.com/sarang-kernel/mm3x3-sparse-schemes/blob/678567e161aca89afc6cfd34ccd9b21a44031e35/artifacts/RESULT_phase7.md">View on GitHub</a>, <a href="https://raw.githubusercontent.com/sarang-kernel/mm3x3-sparse-schemes/678567e161aca89afc6cfd34ccd9b21a44031e35/artifacts/RESULT_phase7.md">raw Markdown</a>.</p><article class="doc"><h1 id="result--phase-7-23-october-2026-answers-computed-from-public-data-citation-and-novelty-audit">RESULT — Phase 7 (23 October 2026): answers computed from public data; citation and novelty audit</h1>
+<p>&lt;!-- phase7-2026-10-23 --&gt;</p>
+<p>The outreach note of phase 5 listed questions for other researchers. Before sending anything we checked which of them the
+authors' own publications, code and data already answer. Most could be answered, fully or in part, from public sources
+(§2–§5, §7); the remainder are drafted as emails in <a class="path" href="OUTREACH_emails.md.html"><code>OUTREACH_emails.md</code></a>. The same pass audited every citation in the archive
+(<a class="path" href="CITATION_AUDIT.md.html"><code>CITATION_AUDIT.md</code></a>, bibliography <a class="path" href="REFERENCES.md.html"><code>REFERENCES.md</code></a>) and placed each of our results against the closest prior work (<a class="path" href="NOVELTY_AUDIT.md.html"><code>NOVELTY_AUDIT.md</code></a>).
+Code: <a class="path" href="../../files/campaign/phase7/code/index.html"><code>phase7/code/</code></a>; outputs: <code>phase7/results/*.json</code>; logs: <a class="path" href="../../files/campaign/phase7/logs/index.html"><code>phase7/logs/</code></a>.</p>
+<h2 id="1-inputs-all-public">1. Inputs (all public)</h2>
+<ul>
+<li>Kauers' ⟨3,3,3;23⟩ collection, <code>333x23.tgz</code> (SHA-256 <code>bfe79080…ca1923</code>, the file Tomar's paper relies on): 64,159 files; 62,230 canonical <code>.exp</code> files and 9 named schemes are exact rank-23 decompositions over F₂ (62,239 in total, the count Tomar reports); 1,920 files are not decompositions — each becomes a decomposition when one factor of one product is changed, and Tomar lists those single-factor corrections; we did not use them.</li>
+<li>Benson &amp; Ballard, <em>fast-matmul</em> (BSD-2-Clause, commit <code>132358be</code>): Smirnov's border-rank-20 algorithm <code>smirnov333-20-182-approx</code>, Smirnov's 139, five rank-23 schemes by G. Ballard (<code>grey333-23-*</code>). Copied unmodified to <a class="path" href="../../files/campaign/phase7/external/fast-matmul/index.html"><code>phase7/external/fast-matmul/</code></a> with the licence.</li>
+<li>The 17,376 HKS schemes (phase 5 copy), Tomar's published counts (arXiv 2610.11823 Tables 1, 3, §8.4), Zenodo and GitHub metadata.</li>
+</ul>
+<h2 id="2-the-f₂-support-floor-of-every-published-f₂-decomposition">2. The F₂ support floor of every published F₂ decomposition</h2>
+<p>For an F₂ decomposition D let m(D) be the minimum support over its orbit under GL₃(F₂)³ ⋊ S₃ (|GL₃(F₂)|³ = 4,741,632; support is invariant under the six tensor symmetries, so the S₃ factor is free). We computed m(D) exactly for all 62,239 decompositions with a lookup table popprod[M, A, B] = nnz(A·M·B) over all 512 matrices M and all A, B (<code>f2_tables.py</code>, rebuilt and checked byte-identical), using the action U ↦ A U B, V ↦ B⁻¹ V C, W ↦ A⁻ᵀ W C⁻ᵀ; ≈0.09 s per scheme, 1.7 CPU-h on six processes (<code>f2_minsup3.py</code>). Recorded minima were re-derived by applying the recorded group element (21/21 spot checks pass).</p>
+<p><strong>Result.</strong> min m(D) = <strong>139</strong>, attained by exactly <strong>1</strong> canonical file (<code>canonic/20x2+49x+4y6+8y4+11y3+2z30+z29/01b5c275.exp</code>) and by <code>smirnov.txt</code> — Smirnov's F₂ class. <strong>No decomposition in the collection has m(D) ≤ 138.</strong> Lowest values: 139: 1, 140: 2, 141: 6, 142: 10, 143: 22, 144: 53; median 160, maximum 183. Named schemes: smirnov 139, heule4 140, heule6 140, heule3 144, moon 152, laderman 153, heule2 155, heule1 158, courtois 162.</p>
+<p>Our four pairwise inequivalent integer support-139 classes (phase 6) all reduce mod 2 into that single F₂ class (648 minimum-support representatives compared as product sets):</p>
+<table>
+<thead>
+<tr>
+<th>scheme</th>
+<th>integer support</th>
+<th>m(scheme mod 2)</th>
+<th>in Smirnov's F₂ class</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>smirnov.txt</code></td>
+<td>139</td>
+<td>139</td>
+<td>yes</td>
+</tr>
+<tr>
+<td><code>laneA_139.txt</code></td>
+<td>139</td>
+<td>139</td>
+<td>yes</td>
+</tr>
+<tr>
+<td><code>new139b_eq_HKS_i41w163c235e.txt</code></td>
+<td>139</td>
+<td>139</td>
+<td>yes</td>
+</tr>
+<tr>
+<td><a class="path" href="https://github.com/sarang-kernel/mm3x3-sparse-schemes/blob/678567e161aca89afc6cfd34ccd9b21a44031e35/artifacts/new139_classD_flip_of_hks_10a4b4dj4n.txt"><code>new139_classD_flip_of_hks_10a4b4dj4n.txt</code></a></td>
+<td>139</td>
+<td>139</td>
+<td>yes</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Proposition 7.1.</strong> Let S be a rank-23 decomposition of ⟨3,3,3⟩ with coefficients in Z₍₂₎ (rationals with odd denominators; e.g. any integer scheme). (a) S mod 2 is a rank-23 decomposition over F₂ (a vanishing product would give rank ≤ 22 over F₂, contradicting Tomar). (b) supp(S) ≥ supp(S mod 2) ≥ m(S mod 2). (c) Hence if supp(S) ≤ 138, then S mod 2 lies outside the orbits of all 62,239 decompositions in Kauers' collection; and if supp(S) = 139 and S mod 2 lies in one of those orbits, it is Smirnov's F₂ class.</p>
+<p><em>Reading.</em> A support-≤ 138 scheme over Z₍₂₎ — in particular any ±1 or integer scheme — would have to reduce to a <strong>new F₂ class</strong>, outside every flip-graph component published so far. The 138 escapes because it is not 2-integral (coefficients ±1/8 … ±4, −8), consistent with the phase-4 2-adic analysis. The two phase-6 classes not found in HKS (Lane A, class D) are new as integer/F₃ classes but are sign lifts of Smirnov's F₂ class. (Script <code>f2_floor_analysis.py</code>, output <code>f2_floor_summary.json</code>.)</p>
+<h2 id="3-two-duplicate-pairs-in-the-hks-collection">3. Two duplicate pairs in the HKS collection</h2>
+<p>A mod-2 orbit hash under index permutations × tensor symmetries (1,296 maps) groups the 17,376 HKS schemes into 17,372 classes; every collision group was then tested exactly over Z allowing signed permutations and product re-scalings. Exactly 2 pairs are the same scheme: <code>8a4b3dj4m3n/i91w197c347f-000</code> = <code>8a4b3dj4m3n/i91w197c347f-001</code> (already up to index permutation — a duplicate inside the generated set); <code>classic/smirnov</code> = <code>11a3b3d2j4n/i41w163c367g-000</code> (only with sign changes — the generated file is Smirnov's scheme, listed next to the classic copy). The other 3 mod-2 coincidences (<code>i44w165c235e-000</code>/<code>i44w165c28aj-000</code>, <code>smirnov</code>/<code>i41w163c235e-000</code>, <code>i41w163c235e-000</code>/<code>i41w163c367g-000</code>) are different schemes over Z. Classes: 17,375 up to index permutation and tensor symmetry (the phase-5 count), 17,374 if sign changes are also allowed (<code>hks_duplicates.py</code>, <code>hks_dup_summary.json</code>, <code>hks_dup_permonly.json</code>).</p>
+<h2 id="4-smirnovs-border-rank-20-algorithm-no-short-route-to-rank-22">4. Smirnov's border-rank-20 algorithm: no short route to rank 22</h2>
+<p>The phase-5 question for Smirnov — <em>does the error tensor of his ε-algorithm have small exact rank at ε a power of 2?</em> — needs only the algorithm, which is public in Benson &amp; Ballard's <em>fast-matmul</em> repository (the source Solomonik &amp; Bläser, arXiv 2610.26563, use for it). We verified it exactly over Laurent polynomials: the 20 products sum to T + Σ_k ε^k E_k with no negative powers, error orders [1, 2, 3, 4, 5, 6, 7, 8, 10], coefficients |E_k| ≤ 2. At any ε ≠ 0, T = Σ_(r∉J) P_r(ε) + R_J(ε) with R_J = Σ_(r∈J) P_r(ε) − E(ε), so rank T ≤ 20 − |J| + rank R_J; rank 22 by this route needs rank R_J ≤ 2 + |J|. Flattening ranks mod p = 1,000,003 are lower bounds on rank over Q (ε = 2⁻ᵏ is a unit mod p).</p>
+<table>
+<thead>
+<tr>
+<th>ε</th>
+<th>j = 0</th>
+<th>1</th>
+<th>2</th>
+<th>3</th>
+<th>4</th>
+<th>5</th>
+<th>6</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>2^-1</td>
+<td>9 (1)</td>
+<td>9 (20)</td>
+<td>9 (190)</td>
+<td>9 (1,140)</td>
+<td>9 (4,845)</td>
+<td>9 (15,504)</td>
+<td>9 (38,760)</td>
+</tr>
+<tr>
+<td>2^-2</td>
+<td>9 (1)</td>
+<td>9 (20)</td>
+<td>9 (190)</td>
+<td>9 (1,140)</td>
+<td>9 (4,845)</td>
+<td>9 (15,504)</td>
+<td>9 (38,760)</td>
+</tr>
+<tr>
+<td>2^-3</td>
+<td>9 (1)</td>
+<td>9 (20)</td>
+<td>9 (190)</td>
+<td>9 (1,140)</td>
+<td>9 (4,845)</td>
+<td>9 (15,504)</td>
+<td>9 (38,760)</td>
+</tr>
+<tr>
+<td>2^-8</td>
+<td>9 (1)</td>
+<td>9 (20)</td>
+<td>9 (190)</td>
+<td>9 (1,140)</td>
+<td>9 (4,845)</td>
+<td>9 (15,504)</td>
+<td>9 (38,760)</td>
+</tr>
+</tbody>
+</table>
+<p>Entries: smallest maximum flattening rank of R_J over all subsets J of size j = |J| (number of subsets in parentheses). For |J| ≤ 3 the same holds for every ε = 2⁻ᵏ, k = 1…24; the error tensor alone has maximum flattening rank 9 at 10,006 of the 10,006 values ε ∈ F_10007^×. <strong>Result:</strong> no residual reaches flattening rank ≤ 2 + |J| (minimum 9); the error is &quot;full&quot;: with rank R_J ≥ 9 the route gives at best 29 − |J| products, i.e. ≥ 26 for |J| ≤ 3 and ≥ 23 for |J| ≤ 6 — never 22. For |J| ≥ 7 the flattening test is vacuous (2 + |J| ≥ 9), so that range is not decided here. (<code>smirnov_eps_test.py</code>, <code>smirnov_eps_summary.json</code>.)</p>
+<h2 id="5-the-fast-matmul-rank-23-schemes">5. The fast-matmul rank-23 schemes</h2>
+<table>
+<thead>
+<tr>
+<th>scheme</th>
+<th>support</th>
+<th>m(mod 2)</th>
+<th>in Smirnov's F₂ class</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>grey333-23-142</code></td>
+<td>142</td>
+<td>142</td>
+<td>no</td>
+</tr>
+<tr>
+<td><code>grey333-23-143</code></td>
+<td>143</td>
+<td>143</td>
+<td>no</td>
+</tr>
+<tr>
+<td><code>grey333-23-144</code></td>
+<td>144</td>
+<td>140</td>
+<td>no</td>
+</tr>
+<tr>
+<td><code>grey333-23-152</code></td>
+<td>152</td>
+<td>149</td>
+<td>no</td>
+</tr>
+<tr>
+<td><code>grey333-23-221</code></td>
+<td>221</td>
+<td>156</td>
+<td>no</td>
+</tr>
+<tr>
+<td><code>smirnov333-23-139</code></td>
+<td>139</td>
+<td>139</td>
+<td>yes</td>
+</tr>
+</tbody>
+</table>
+<p>All exact over Z with coefficients in {−1, 0, 1} (re-indexed copies in <code>external/fast-matmul/converted_hill27/</code>). <code>eliminated/grey333-23-125</code> is a common-subexpression form of <code>grey333-23-152</code>, not a support-125 scheme.</p>
+<h2 id="6-provenance-of-the-138-unresolved">6. Provenance of the 138 (unresolved)</h2>
+<p>Searched without result: web and arXiv searches for the scheme and for &quot;C. Sharma et al.&quot;; the Sedoglavic catalogue (⟨3×3×3:23⟩ page lists Laderman and Karunaratne–Idamekorala only); the HKS and Kauers collections (the 138 is not 2-integral, so it cannot appear in an F₂ collection); fast-matmul; Perminov's repository; and the public issue tracker of the OPENMATH-2026 campaign that hosts the hill slot (github.com/grandchallenge/MATHSOLVE, 9 H6 issues read, &quot;Sharma&quot; 0 hits): its contest candidate as of 1 Oct 2026 is Laderman's decomposition, baseline support 153. Those issues contain instructions addressed to automated workers; they were read as data only. Status unchanged: the 138 must not be submitted as our work until its origin is known (email E1).</p>
+<h2 id="7-the-f₃-cost-model-recomputed-from-tomars-own-numbers">7. The F₃ cost model, recomputed from Tomar's own numbers</h2>
+<p>See <a class="path" href="COST_MODEL_F3_addendum.md.html"><code>COST_MODEL_F3_addendum.md</code></a>. Summary: Tomar's compiled checks take 1–2 ms per search node, 0.004–0.03 ms per enumeration node and ≈0.02 ms per leaf; his search has 3,397,379,082 nodes and the three largest quoted enumerations 764,898,757,698 nodes, i.e. ≈2,874–9,342 CPU-h of compiled checking against 478,000 vCPU-h of total Lean machine time. Rescaling our phase-5 model B from the compiled-check base lowers its optimistic projection from ~10⁹ to ~10^7.4 CPU-h — still far beyond a desktop, within reach only of a large allocation, and only if F₃ capacity tables prune as well as F₂ ones, which nobody has computed. The concrete first step is to port the (F₂-only) matrix module of Wang's MIT-licensed framework to F₃.</p>
+<h2 id="8-what-remains-for-people">8. What remains for people</h2>
+<p>Provenance of the 138 (hill maintainer); whether Smirnov ever saw support &lt; 139; whether Kauers holds F₂ classes outside 333x23 or Z₃/integer collections; expert views on the F₃ transfer (Tomar, Wang); Z₃ statistics (Perminov); a benchmark home for our open instances (Heule). Drafts: <a class="path" href="OUTREACH_emails.md.html"><code>OUTREACH_emails.md</code></a>; question-by-question status: <a class="path" href="OUTREACH_computed_answers.md.html"><code>OUTREACH_computed_answers.md</code></a>.</p>
+</article>
+</main>
+</div>
+<footer class="foot">
+<div class="foot-inner">
+<p>Built from commit <a href="https://github.com/sarang-kernel/mm3x3-sparse-schemes/tree/678567e161aca89afc6cfd34ccd9b21a44031e35"><code>678567e161ac</code></a> of <a href="https://github.com/sarang-kernel/mm3x3-sparse-schemes">sarang-kernel/mm3x3-sparse-schemes</a>, committed 16 December 2026, 04:39 UTC. Code is under the MIT licence; data, text and records are under CC BY 4.0. <a href="../../cite.html">How to cite</a>.</p>
+</div>
+</footer>
+</body>
+</html>

@@ -1,0 +1,379 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RESULT phase 5 -- slice S5 (machine learning, reformulations, process) | Sparse rank-23 schemes</title>
+<meta name="description" content="Record of a computational search for sparse rank-23 schemes for 3x3 matrix multiplication: results, certificates, data and failures.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&family=Schibsted+Grotesk:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="../../../../../assets/site.css">
+<script defer src="../../../../../assets/site.js"></script>
+</head>
+<body data-root="../../../../../">
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+<div class="top-inner">
+<a class="brand" href="../../../../../index.html">Sparse rank-23 schemes<span class="brand-sub"> for 3×3 matrix multiplication</span></a>
+<nav class="nav" aria-label="Site"><a href="../../../../../index.html">Overview</a><a href="../../../../../results.html">Results</a><a href="../../../../../paper.html">Paper</a><a href="../../../../../report/index.html">Report</a><a href="../../../../../phases.html">Phases</a><a href="../../../../../schemes.html">Schemes</a><a href="../../../../../ledger.html">Ledger</a><a href="../../../../../docs/index.html" aria-current="page">Documents</a><a href="../../../../../files/index.html">Files</a><a href="../../../../../figures.html">Figures</a><a href="../../../../../references.html">References</a><a href="../../../../../downloads.html">Downloads</a><a href="../../../../../search.html">Search</a></nav>
+</div>
+</header>
+<div class="frame no-side">
+
+<main id="main" class="main">
+<p class="crumbs"><a href="../../../../index.html">Documents</a> / <a href="../../../../../files/campaign/index.html">campaign</a> / <a href="../../../../../files/campaign/archive_work/index.html">archive_work</a> / <a href="../../../../../files/campaign/archive_work/mm3x3_campaign_archive/index.html">mm3x3_campaign_archive</a> / <a href="../../../../../files/campaign/archive_work/mm3x3_campaign_archive/results/index.html">results</a> / RESULT_phase5_S5.md</p><p class="meta">18.1 KB. <a href="https://github.com/sarang-kernel/mm3x3-sparse-schemes/blob/678567e161aca89afc6cfd34ccd9b21a44031e35/campaign/archive_work/mm3x3_campaign_archive/results/RESULT_phase5_S5.md">View on GitHub</a>, <a href="https://raw.githubusercontent.com/sarang-kernel/mm3x3-sparse-schemes/678567e161aca89afc6cfd34ccd9b21a44031e35/campaign/archive_work/mm3x3_campaign_archive/results/RESULT_phase5_S5.md">raw Markdown</a>.</p><article class="doc"><h1 id="result-phase-5----slice-s5-machine-learning-reformulations-process">RESULT phase 5 -- slice S5 (machine learning, reformulations, process)</h1>
+<blockquote>
+<p><strong>Citation erratum (23 Oct 2026, phase 7).</strong> #49: the Sedoglavic catalogue, Perminov's repository and Benson–Ballard's fast-matmul were consulted in phase 7; no 3×3 rank-23 scheme of support &lt; 139 is in any of them. Full list: <code>results/CITATION_AUDIT.md</code>. &lt;!-- phase7-2026-10-23 --&gt;</p>
+</blockquote>
+<p>Run folder: <code>Documents\mm3x3-sweeps\phase5\S5_ml_reformulations_process\</code>.  Scoring protocol: PREREG_phase5.md (a point requires an exact rational rank-23 scheme with support &lt;= 138, or rank &lt;= 22, passing the independent verifier <code>verify_s5.py</code>, reached from allowed starts).</p>
+<p>Wall time of the slice: 7.3 h (start to report).  Logged method compute: 6.65 CPU-h (single core at a time, as instructed).</p>
+<h2 id="scoreboard-30-rows-0-points-total">Scoreboard (30 rows, 0 points total)</h2>
+<table>
+<thead>
+<tr>
+<th>method</th>
+<th>decision</th>
+<th>gate</th>
+<th>budget</th>
+<th>best result</th>
+<th>points</th>
+<th>seconds</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>#52 cluster/cloud F_3 enumeration</td>
+<td>NOT-RUNNABLE</td>
+<td>n/a</td>
+<td>doc</td>
+<td>none</td>
+<td>0</td>
+<td>0</td>
+</tr>
+<tr>
+<td>#51 contact the field</td>
+<td>NOT-RUNNABLE</td>
+<td>n/a</td>
+<td>doc</td>
+<td>none</td>
+<td>0</td>
+<td>0</td>
+</tr>
+<tr>
+<td>#53 open problem page</td>
+<td>NOT-RUNNABLE</td>
+<td>n/a</td>
+<td>doc</td>
+<td>none</td>
+<td>0</td>
+<td>0</td>
+</tr>
+<tr>
+<td>#54 SAT benchmark submission</td>
+<td>NOT-RUNNABLE</td>
+<td>n/a</td>
+<td>doc</td>
+<td>none</td>
+<td>0</td>
+<td>0</td>
+</tr>
+<tr>
+<td>#121 public rank-22 F_3 benchmark set</td>
+<td>NOT-RUNNABLE</td>
+<td>n/a</td>
+<td>doc</td>
+<td>none</td>
+<td>0</td>
+<td>0</td>
+</tr>
+<tr>
+<td>#122 cost model F_3 enumeration</td>
+<td>run by lead</td>
+<td>n/a</td>
+<td>doc</td>
+<td>none</td>
+<td>0</td>
+<td>0</td>
+</tr>
+<tr>
+<td>#119 rank-24/25 waypoints (attempt 1: school-&gt;24)</td>
+<td>RUNNABLE</td>
+<td>n/a</td>
+<td>20 min</td>
+<td>rank-24 best support 276/304 from schoolbook; no waypoint &lt;=200, stage 2 not reached</td>
+<td>0</td>
+<td>386</td>
+</tr>
+<tr>
+<td>#39 learned flip-move selection (v1: label=future-min&lt;current, high-T data)</td>
+<td>RUNNABLE</td>
+<td>FAILED planted-138 gate: policy 0/3 vs random 3/3 (500 steps from 138's flip-139)</td>
+<td>20 min</td>
+<td>best 139 (smirnov, laneA139), 153 (laderman: no flip moves mod 3); 63 guided walks x 20k steps; 0 hits</td>
+<td>0</td>
+<td>1185</td>
+</tr>
+<tr>
+<td>#48 restriction from larger formats &lt;3,3,4&gt;/&lt;3,4,3&gt;/&lt;4,4,4&gt;</td>
+<td>NOT-RUNNABLE</td>
+<td>n/a</td>
+<td>0</td>
+<td>none</td>
+<td>0</td>
+<td>0</td>
+</tr>
+<tr>
+<td>#50 approximate-algorithm catalogue -&gt; exact 22 at special eps</td>
+<td>NOT-RUNNABLE</td>
+<td>n/a</td>
+<td>0</td>
+<td>none</td>
+<td>0</td>
+<td>0</td>
+</tr>
+<tr>
+<td>#113 imitation learning of the 139-&gt;138 step</td>
+<td>NOT-RUNNABLE</td>
+<td>n/a</td>
+<td>0</td>
+<td>none</td>
+<td>0</td>
+<td>0</td>
+</tr>
+<tr>
+<td>#114 contrastive embedding for flip-component membership</td>
+<td>NOT-RUNNABLE</td>
+<td>n/a</td>
+<td>0</td>
+<td>none</td>
+<td>0</td>
+<td>0</td>
+</tr>
+<tr>
+<td>#39 learned flip-move selection (v2: label=new low vs pre-move support, T 1.0-&gt;0.3 data)</td>
+<td>RUNNABLE</td>
+<td>planted-138 gate PASSED: policy 3/3 = random 3/3</td>
+<td>20 min</td>
+<td>best 139 (smirnov, laneA139), 153 (laderman); 41 guided walks x 20k steps; 0 hits</td>
+<td>0</td>
+<td>1185</td>
+</tr>
+<tr>
+<td>#41 generative model over HKS + SAT repair (v1)</td>
+<td>RUNNABLE</td>
+<td>drop-4-and-repair gate SAT (scheme 12485, support 165)</td>
+<td>20 min</td>
+<td>no feasible sample completed: sampled 18-product partials have support ~124 (HKS products average 7 nonzeros), leaving &lt; 15 for 5 products; the few feasible attempts ran 150k-conflict LIMITs and the wall was hit before any log line</td>
+<td>0</td>
+<td>1260</td>
+</tr>
+<tr>
+<td>#43 Bayesian optimisation of flipgf3 streamliners (T0,T1,pplus,L)</td>
+<td>RUNNABLE</td>
+<td>n/a (objective signal check: default config 157.0 vs BO best 153.5 on cbh/150k steps)</td>
+<td>20 min</td>
+<td>BO best config T0=1.39 T1=0.69 pplus=0.0178 L=177 (objective 153.5 vs default 157.0, 2 seeds); scored 5-min runs from Smirnov and cbh with that config saved no state &lt;= 138 (flipgf3 prints its best only on completion, killed at wall -&gt; best unknown, no file)</td>
+<td>0</td>
+<td>1190</td>
+</tr>
+<tr>
+<td>#47 matrix-pencil / Jennrich-seeded ALS + dyadic rounding</td>
+<td>RUNNABLE</td>
+<td>n/a (no planted gate; ALS residual monitored)</td>
+<td>20 min</td>
+<td>1079 ALS attempts (half Jennrich-seeded, half random), 0 converged below 1e-6 (best residual 0.024), 0 rounded candidates, 0 exact schemes</td>
+<td>0</td>
+<td>1180</td>
+</tr>
+<tr>
+<td>#40 surrogate SAT/UNSAT classifier for cube ordering</td>
+<td>NOT-RUNNABLE</td>
+<td>n/a</td>
+<td>0</td>
+<td>none</td>
+<td>0</td>
+<td>24</td>
+</tr>
+<tr>
+<td>#115 active learning over cube ordering (v1: 3M-conflict cap)</td>
+<td>RUNNABLE</td>
+<td>holdout R2 0.82 / Spearman 0.83 for log(solve time) ridge model on 9,375 Smirnov m=4/5 cubes</td>
+<td>20 min</td>
+<td>scored stage mis-budgeted: the first Smirnov m=6 cube at budget 138 did not finish within the 20-min wall under a 3M-conflict cap; 0 cubes closed</td>
+<td>0</td>
+<td>1260</td>
+</tr>
+<tr>
+<td>#42 latent interpolation between known schemes (product-set interpolation + SAT repair)</td>
+<td>RUNNABLE</td>
+<td>n/a (repair kit gated in #41: drop-4 recovery SAT)</td>
+<td>15 min</td>
+<td>11 interpolations (Smirnov x laneA139 and Smirnov x 3 random HKS; lam 0.25/0.5/0.75; m=4/5 rebuilt at budget 138): 6 UNSAT, 3 LIMIT (250k conflicts), 2 skipped (budget infeasible), 0 SAT</td>
+<td>0</td>
+<td>949</td>
+</tr>
+<tr>
+<td>#44 program synthesis of index-pattern rules (index-shift-invariant schemes via exact mod-3 SAT, idxsat.py)</td>
+<td>RUNNABLE</td>
+<td>PASSED: rank-27 schoolbook recovered (F=0,K=9,budget 81, SAT in 105 s, verified exactly)</td>
+<td>20 min (5 min / F)</td>
+<td>F=11,K=4 at support &lt;= 137: UNSAT (proof, 153 s); F=2,5,8: open (5-min timeouts); no scheme</td>
+<td>0</td>
+<td>1056</td>
+</tr>
+<tr>
+<td>#119 rank-24 waypoints (attempt 2: split-based waypoints from Smirnov/Laderman/laneA139)</td>
+<td>RUNNABLE</td>
+<td>n/a</td>
+<td>20 min</td>
+<td>rank-24 split states (support 147/147/162) annealed at rank 24 and descended to rank 23: no state &lt;= 138 saved; flipgf3 step budgets exceeded the per-stage walls so best supports were not reported</td>
+<td>0</td>
+<td>1180</td>
+</tr>
+<tr>
+<td>#115 active learning over cube ordering (v2: 150k-conflict cap, predicted-fast vs random arms)</td>
+<td>RUNNABLE</td>
+<td>holdout R2 0.82 / Spearman 0.83 on logged m=4/5 cube times</td>
+<td>20 min</td>
+<td>Smirnov m=6 cubes at budget 138: 7 cubes run, all LIMIT at 150k conflicts (~160-175 s each) in both arms; 0 SAT; the surrogate's ordering could not be tested at m=6 because no cube closes within the cap</td>
+<td>0</td>
+<td>1197</td>
+</tr>
+<tr>
+<td>#43 BO streamliners -- scored re-run with finishing step budgets</td>
+<td>RUNNABLE</td>
+<td>as above</td>
+<td>12 min</td>
+<td>BO-best config, 1.2M steps x 2 seeds: Smirnov -&gt; 139, 139; cbh -&gt; 154, 157; no state &lt;= 138</td>
+<td>0</td>
+<td>346</td>
+</tr>
+<tr>
+<td>#119 rank-24 waypoints (v3: finishing step budgets)</td>
+<td>RUNNABLE</td>
+<td>n/a</td>
+<td>20 min</td>
+<td>rank-24 split waypoints (147/147/162) -&gt; flipgf3 to rank 23 (1M + 1.5M steps): 139, 139, 153 (Smirnov-class floor and Laderman floor again); no state &lt;= 138</td>
+<td>0</td>
+<td>718</td>
+</tr>
+<tr>
+<td>#41 generative model over HKS + SAT repair (v2: sparse-biased sampling, 20k/40k conflict caps)</td>
+<td>RUNNABLE</td>
+<td>drop-4-and-repair gate SAT (HKS scheme 12485, support 165, 58 s)</td>
+<td>20 min</td>
+<td>124 sampled partial schemes (18-19 products from the co-occurrence model), rebuilt at total support &lt;= 137: 31 UNSAT, 41 LIMIT, 52 budget-infeasible, 0 SAT</td>
+<td>0</td>
+<td>1221</td>
+</tr>
+<tr>
+<td>#112 generator-guided program search over move-scoring heuristics (proposal generator)</td>
+<td>RUNNABLE</td>
+<td>fitness-signal check FAILED: baseline, uniform and all 24 generator proposals tie at 157.0 (cbh, 2x2500 steps) and 186 (oh-kim-moon)</td>
+<td>26 generator calls + 15 min scored</td>
+<td>best heuristic = baseline (-d); scored pywalk run: Smirnov 139, laneA139 139, cbh 157 over 37 walks x 30k steps; 0 hits</td>
+<td>0</td>
+<td>1416</td>
+</tr>
+<tr>
+<td>#49 census of coefficient rings in public catalogues</td>
+<td>RUNNABLE (partial: local catalogues only)</td>
+<td>n/a</td>
+<td>5 min</td>
+<td>no non-2-integral scheme besides the 138 among 17,406 locally available schemes</td>
+<td>0</td>
+<td>90</td>
+</tr>
+<tr>
+<td>#118 census of non-2-integral schemes in public catalogues</td>
+<td>RUNNABLE (partial: local catalogues only; same computation as #49)</td>
+<td>n/a</td>
+<td>0 (shared)</td>
+<td>same as #49: the 138 is the only dyadic scheme available to deform</td>
+<td>0</td>
+<td>0</td>
+</tr>
+<tr>
+<td>#120 transposition/cyclic-image canonicalisation of the 17,376 HKS schemes</td>
+<td>RUNNABLE</td>
+<td>symmetry self-test: all images of HKS scheme 0/1 remain valid schemes</td>
+<td>15 min</td>
+<td>17,375 classes of 17,376 under the 1,296-element group (6 slot symmetries x row/col permutations x product signs/order; diagonal sign changes not included); only one duplicate pair: [['8a4b3dj4m3n/i91w197c347f-000', '8a4b3dj4m3n/i91w197c347f-001']]</td>
+<td>0</td>
+<td>891</td>
+</tr>
+<tr>
+<td>#44 extended: index-shift-invariant exact search, F=2,5,8 at 40 min each (cadical153)</td>
+<td>RUNNABLE</td>
+<td>as #44</td>
+<td>120 min</td>
+<td>F=2 (K=7), F=5 (K=6), F=8 (K=5) at support &lt;= 137: all still open after 40 min each (no SAT, no UNSAT)</td>
+<td>0</td>
+<td>7200</td>
+</tr>
+</tbody>
+</table>
+<h2 id="notes-per-method">Notes per method</h2>
+<ul>
+<li><strong>#52 cluster/cloud F_3 enumeration</strong> -- needs 1e5-1e6 CPU-h; slice has 9 CPU-h; doc docs/52_cluster_compute_F3_enumeration.md; cost model is lead's #122</li>
+<li><strong>#51 contact the field</strong> -- process item, no algorithm; doc docs/51_contact_the_field.md (ask list)</li>
+<li><strong>#53 open problem page</strong> -- process item; doc docs/53_open_problem_page.md</li>
+<li><strong>#54 SAT benchmark submission</strong> -- process item; doc docs/54_sat_benchmark_submission.md</li>
+<li><strong>#121 public rank-22 F_3 benchmark set</strong> -- document written docs/121_public_benchmark_set.md; release cannot score</li>
+<li><strong>#122 cost model F_3 enumeration</strong> -- phase5/COST_MODEL_F3_enumeration.md exists (already_run_by_lead=yes)</li>
+<li><strong>#119 rank-24/25 waypoints (attempt 1: school-&gt;24)</strong> -- flipgf3 target 24 from school.txt: phase B at rank 24 stays &gt;=276; attempt 2 (split-based waypoints from allowed rank-23 schemes) follows</li>
+<li><strong>#39 learned flip-move selection (v1: label=future-min&lt;current, high-T data)</strong> -- logistic policy on 12 move features, 77k samples, train AUC 0.97 but label trivially predicted by uphill moves (pos rate 0.90); policy is anti-useful; v2 with pre-move-relative label follows</li>
+<li><strong>#48 restriction from larger formats &lt;3,3,4&gt;/&lt;3,4,3&gt;/&lt;4,4,4&gt;</strong> -- no larger-format schemes in the archive and the FMM catalogue is outside the sandbox allowlist; also rank-29 &lt;3,3,4&gt; restricts to rank &lt;=29 generically, so no route to rank 23 without external data</li>
+<li><strong>#50 approximate-algorithm catalogue -&gt; exact 22 at special eps</strong> -- no border-rank / approximate 3x3 algorithms (Schonhage, Smirnov border-rank 20) are available locally; reconstructing them is a research task &gt; 10 min; external catalogue not reachable</li>
+<li><strong>#113 imitation learning of the 139-&gt;138 step</strong> -- exactly one aligned pair exists and it IS the 138's flip component, which scored runs may not read; nothing to learn from allowed data</li>
+<li><strong>#114 contrastive embedding for flip-component membership</strong> -- component labels exist for only 5 schemes / 3 components (RESULT_components.md); producing more labels = running the component walks themselves (hours each); no training set</li>
+<li><strong>#39 learned flip-move selection (v2: label=new low vs pre-move support, T 1.0-&gt;0.3 data)</strong> -- logistic policy, 30164 samples, train AUC 1.00; no improvement over plain SA; mod-3 states only (a hit would still need lifting to Q)</li>
+<li><strong>#41 generative model over HKS + SAT repair (v1)</strong> -- token unigram + pairwise co-occurrence model (vocab 118,923 products, 2.74M pairs); v2 with sparse-biased sampling and 20k/40k conflict caps follows</li>
+<li><strong>#43 Bayesian optimisation of flipgf3 streamliners (T0,T1,pplus,L)</strong> -- GP-EI over 4 params, 4 init + 14 BO evals; engineering gain of ~3 support units on a 150k-step budget from a 162 start; no 138</li>
+<li><strong>#47 matrix-pencil / Jennrich-seeded ALS + dyadic rounding</strong> -- Jennrich generalised-eigenvector seeding gives 9 of 23 directions; plain ALS at rank 23 swamps/stalls; LM (lead's M2) is the stronger continuous engine; no scheme produced</li>
+<li><strong>#40 surrogate SAT/UNSAT classifier for cube ordering</strong> -- no positive class exists: all 9,375 logged Smirnov cubes at budget 138 and all 7,531 logged 138-cubes at budget 137 are UNSAT (1 TIMEOUT); a SAT/UNSAT surrogate cannot be trained; collapses to the runtime model of #115</li>
+<li><strong>#115 active learning over cube ordering (v1: 3M-conflict cap)</strong> -- v2 with a 150k-conflict cap and a random-cube control arm follows (queue 2)</li>
+<li><strong>#42 latent interpolation between known schemes (product-set interpolation + SAT repair)</strong> -- no learned latent space available (no VAE library); interpolation done in product-set space; mixed partial sets are almost always UNSAT at 138 (components are disconnected at low support, as the slice note predicted)</li>
+<li><strong>#44 program synthesis of index-pattern rules (index-shift-invariant schemes via exact mod-3 SAT, idxsat.py)</strong> -- rule family = products generated by the simultaneous cyclic index shift (r,c)-&gt;(r+1,c+1) on A,B,X (not previously searched; the 138 has only a mirror symmetry so this family cannot contain it); the schoolbook gate also validates the encoding</li>
+<li><strong>#119 rank-24 waypoints (attempt 2: split-based waypoints from Smirnov/Laderman/laneA139)</strong> -- v3 with finishing step budgets queued</li>
+<li><strong>#115 active learning over cube ordering (v2: 150k-conflict cap, predicted-fast vs random arms)</strong> -- the runtime model is accurate on m=4/5 (R2 0.82) but m=6 unrestricted cubes need &gt;&gt; 150k conflicts (lead's logs: 1-30 min each); 0 points</li>
+<li><strong>#43 BO streamliners -- scored re-run with finishing step budgets</strong> -- re-run because flipgf3 writes its best state only on completion and the first scored stage was wall-killed; confirms 0 points</li>
+<li><strong>#119 rank-24 waypoints (v3: finishing step budgets)</strong> -- the rank-24 annealing stage (flipgf3 target 24, phase B only) never completed within 170 s even at 600k steps, so waypoints were the raw split states; the descent reproduces the known floors; 0 points</li>
+<li><strong>#41 generative model over HKS + SAT repair (v2: sparse-biased sampling, 20k/40k conflict caps)</strong> -- unigram + pairwise co-occurrence model over 118,923 canonical HKS products; all HKS products are +-1 so any hit would be mod-2-visible and could not be a rank 22 (Tomar); 0 points</li>
+<li><strong>#112 generator-guided program search over move-scoring heuristics (proposal generator)</strong> -- the pure-Python flip-only walker (no plus moves) cannot descend from HKS starts, so the evaluation landscape gives the generator no gradient; a C-level evaluation with plus moves would be needed; 0 points</li>
+<li><strong>#49 census of coefficient rings in public catalogues</strong> -- local-only census (FMM Lille / Perminov catalogues are outside the sandbox allowlist -&gt; partial, declared): 17,376 HKS schemes are all +-1 (2-integral, mod-2-visible); the archive's 30 other text schemes (Smirnov, Laderman, Lane A, cyclic BILR, addition-paper schemes, C01 144, flip 143) are all +-1 over Z; the only non-2-integral 3x3 rank-23 scheme known locally is the 138 itself (best138_solution.json, coefficients +-2^k, k in [-3,3]); ours138_mod5/mod7 and ctrl_flip_mod5 are modular images, not rational schemes</li>
+<li><strong>#118 census of non-2-integral schemes in public catalogues</strong> -- duplicate of #49 in the slice CSV; no external catalogue reachable</li>
+<li><strong>#120 transposition/cyclic-image canonicalisation of the 17,376 HKS schemes</strong> -- the collection is already essentially deduplicated at this level, so 'reduce redundant starts' removes 1 start of 17,376; no scored walk launched (the lead's M7 portfolio covers HKS starts); upper bound on classes under the full signed-monomial group</li>
+<li><strong>#44 extended: index-shift-invariant exact search, F=2,5,8 at 40 min each (cadical153)</strong> -- closes nothing new; F=11 remains the only proven case; these three instances are candidates for the #121 benchmark set</li>
+</ul>
+<h2 id="honest-reading">Honest reading</h2>
+<ul>
+<li><strong>0 points from 23 methods</strong> (30 scoreboard rows including re-runs). No run produced any exact rational scheme of support &lt;= 138 or rank &lt;= 22; no mod-3 state below the known floors (139 from the Smirnov class, 153 from Laderman, 154-157 from the HKS cbh start) was ever reached, so the independent verifier <code>verify_s5.py</code> was exercised only on known schemes (Smirnov/Laderman/Lane A/HKS/schoolbook all pass; a corrupted control fails) and on the idxsat gate output.</li>
+<li><strong>Runnable (11 distinct methods, several re-run):</strong> #39, #41, #42, #43, #44, #47, #49/#118 (local census), #112, #115, #119, #120. <strong>NOT-RUNNABLE (10):</strong> #40 (no positive class in 16,906 logged cubes), #48 and #50 (external data), #51/#52/#53/#54/#121 (process items; documents written under <code>docs/</code>), #113 (one example, inside the forbidden component), #114 (no component labels). <strong>Run by lead:</strong> #122.</li>
+<li><strong>The one new exact fact:</strong> rank-23 schemes invariant under the simultaneous cyclic index shift (r,c)-&gt;(r+1,c+1) on A, B, X with 11 shift-fixed products and 4 orbits cannot have support &lt;= 137 mod 3 (<code>idxsat.py</code>, UNSAT in 153 s). The F=2,5,8 cases are open after 40 min each; the encoding passed the schoolbook gate (rank 27 recovered and verified exactly).</li>
+<li><strong>HKS collection structure:</strong> under the 1,296-element group (6 slot symmetries x row/col permutations x product signs/order) the 17,376 schemes form 17,375 classes (one duplicate pair: 8a4b3dj4m3n/i91w197c347f-000/-001). Deduplication cannot reduce starts; all HKS schemes are +-1, hence mod-2-visible (no rank 22 can hide there, Tomar 2026).</li>
+<li><strong>Why the ML items failed on their own terms:</strong> the pure-Python flip-only walker built for learned/generated move policies has no plus moves and cannot descend from HKS starts (oh-kim-moon stays at 186 for 4,000 steps under any policy), so fitness has no gradient; the learned logistic policy at best matched plain annealing on the planted-138 gate (v2) and was worse in v1. Surrogate runtime prediction for cubes is accurate on m=4/5 (holdout R2 0.82) but moot at m=6, where no cube closes in 150k conflicts. BO of flipgf3 parameters gains ~3 support units on a 150k-step budget from a 162 start and nothing at the 139 floor.</li>
+<li><strong>Mis-budgeted first attempts (re-run, declared):</strong> #41 v1 (150k-conflict LIMITs consumed the wall before any log line), #115 v1 (3M-conflict cap: 0 cubes closed), #119 v1/v2 and the #43 scored stage (flipgf3 writes its best state only on completion, so wall-killed seeds report nothing; re-run with finishing step budgets).</li>
+</ul>
+<h2 id="deviations">Deviations</h2>
+<ol>
+<li>One CPU core was the rule; brief in-kernel gates (idxsat schoolbook gate 105 s, two ~30-s repair tests, the #112 fitness evaluations ~8 min) overlapped with a detached run, i.e. up to 2 cores for roughly 15 minutes in total.</li>
+<li>#49/#118 census covers only locally available catalogues (HKS, archive schemes, addition-paper schemes); FMM Lille / Perminov were not fetched (outside the sandbox allowlist) -&gt; &quot;only the 138 is non-2-integral&quot; is provisional.</li>
+<li>#112 used 26 generator calls (14 + 12 after fixing a response-truncation bug) instead of the planned &lt;= 16.</li>
+<li>#44 received an extra 120 min beyond the default 20-min budget (declared before launch) because it is the only exact decision procedure in the slice; it closed nothing further.</li>
+<li>Walker/SAT hits would have been mod-3 schemes needing a lift to Q before scoring; no hit occurred, so no lift was run.</li>
+<li>CPU-h in the table counts logged method seconds (6.65 h); the slice's wall time was ~7.7 h. [note of 3 November 2026: the measured wall time is 7.3 h, as stated at the top of this report; the paper uses 7.3 h] &lt;!-- correction d04d44e6-wall --&gt;</li>
+</ol>
+<h2 id="files">Files</h2>
+<p><code>scoreboard_S5.jsonl</code> (all rows), <code>verify_s5.py</code> (independent verifier), <code>s5lib.py</code>, <code>pywalk.py</code>, <code>repair.py</code>, <code>hksparse.py</code>, <code>idxsat.py</code>, <code>canon_fast.py</code>, drivers <code>drv_*.py</code>, <code>m112.py</code>, <code>queue.py</code>, <code>docs/</code> (process items), <code>runs_*/</code> (logs, summaries) -- bundled in <code>S5_code_and_logs.tgz</code>.</p>
+</article>
+</main>
+</div>
+<footer class="foot">
+<div class="foot-inner">
+<p>Built from commit <a href="https://github.com/sarang-kernel/mm3x3-sparse-schemes/tree/678567e161aca89afc6cfd34ccd9b21a44031e35"><code>678567e161ac</code></a> of <a href="https://github.com/sarang-kernel/mm3x3-sparse-schemes">sarang-kernel/mm3x3-sparse-schemes</a>, committed 16 December 2026, 04:39 UTC. Code is under the MIT licence; data, text and records are under CC BY 4.0. <a href="../../../../../cite.html">How to cite</a>.</p>
+</div>
+</footer>
+</body>
+</html>

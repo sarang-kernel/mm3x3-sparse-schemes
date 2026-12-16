@@ -1,0 +1,1203 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>122 untried methods (phase-5 candidate pool) | Sparse rank-23 schemes</title>
+<meta name="description" content="Record of a computational search for sparse rank-23 schemes for 3x3 matrix multiplication: results, certificates, data and failures.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&family=Schibsted+Grotesk:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="../../../../../assets/site.css">
+<script defer src="../../../../../assets/site.js"></script>
+</head>
+<body data-root="../../../../../">
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+<div class="top-inner">
+<a class="brand" href="../../../../../index.html">Sparse rank-23 schemes<span class="brand-sub"> for 3×3 matrix multiplication</span></a>
+<nav class="nav" aria-label="Site"><a href="../../../../../index.html">Overview</a><a href="../../../../../results.html">Results</a><a href="../../../../../paper.html">Paper</a><a href="../../../../../report/index.html">Report</a><a href="../../../../../phases.html">Phases</a><a href="../../../../../schemes.html">Schemes</a><a href="../../../../../ledger.html">Ledger</a><a href="../../../../../docs/index.html" aria-current="page">Documents</a><a href="../../../../../files/index.html">Files</a><a href="../../../../../figures.html">Figures</a><a href="../../../../../references.html">References</a><a href="../../../../../downloads.html">Downloads</a><a href="../../../../../search.html">Search</a></nav>
+</div>
+</header>
+<div class="frame no-side">
+
+<main id="main" class="main">
+<p class="crumbs"><a href="../../../../index.html">Documents</a> / <a href="../../../../../files/campaign/index.html">campaign</a> / <a href="../../../../../files/campaign/archive_work/index.html">archive_work</a> / <a href="../../../../../files/campaign/archive_work/backup_post_b7/index.html">backup_post_b7</a> / <a href="../../../../../files/campaign/archive_work/backup_post_b7/phase5/index.html">phase5</a> / UNTRIED_methods.md</p><p class="meta">24.8 KB. <a href="https://github.com/sarang-kernel/mm3x3-sparse-schemes/blob/678567e161aca89afc6cfd34ccd9b21a44031e35/campaign/archive_work/backup_post_b7/phase5/UNTRIED_methods.md">View on GitHub</a>, <a href="https://raw.githubusercontent.com/sarang-kernel/mm3x3-sparse-schemes/678567e161aca89afc6cfd34ccd9b21a44031e35/campaign/archive_work/backup_post_b7/phase5/UNTRIED_methods.md">raw Markdown</a>.</p><article class="doc"><h1 id="122-untried-methods-phase-5-candidate-pool">122 untried methods (phase-5 candidate pool)</h1>
+<p>Only methods not run in this campaign and not reported in the literature or the parallel-lane archives.  Parallel tempering and genetic algorithms were removed from the untried pool: the laneB1/B2 archives report both converging to invalid pseudo-solutions.  Each row is a candidate for a scored run under the phase-5 protocol (<a class="path" href="PREREG_phase5.md.html"><code>PREREG_phase5.md</code></a>).</p>
+<table>
+<thead>
+<tr>
+<th>field</th>
+<th>untried methods</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A. Exact search &amp; logic</td>
+<td>22</td>
+</tr>
+<tr>
+<td>B. Local search &amp; metaheuristics</td>
+<td>20</td>
+</tr>
+<tr>
+<td>C. Continuous optimisation &amp; numerical algebraic geometry</td>
+<td>20</td>
+</tr>
+<tr>
+<td>D. Algebra, representation theory &amp; number theory</td>
+<td>17</td>
+</tr>
+<tr>
+<td>E. Combinatorics, designs &amp; coding</td>
+<td>8</td>
+</tr>
+<tr>
+<td>F. Physics-inspired</td>
+<td>8</td>
+</tr>
+<tr>
+<td>G. Machine learning</td>
+<td>10</td>
+</tr>
+<tr>
+<td>H. Lower bounds &amp; impossibility (knowing when to stop)</td>
+<td>4</td>
+</tr>
+<tr>
+<td>I. Reformulations &amp; external structure</td>
+<td>7</td>
+</tr>
+<tr>
+<td>J. Process, people &amp; compute</td>
+<td>6</td>
+</tr>
+<tr>
+<td><strong>total</strong></td>
+<td><strong>122</strong></td>
+</tr>
+</tbody>
+</table>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>field</th>
+<th>approach</th>
+<th>mechanism</th>
+<th>feas.</th>
+<th>promise</th>
+<th>note</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>Exact search &amp; logic</td>
+<td>SMT with bit-vector/integer theory (Z3, cvc5) over Z[1/2]</td>
+<td>coefficients = ±2^k encoded as bounded integers; exact over Q, no prime shadow</td>
+<td>M</td>
+<td>4</td>
+<td>directly attacks the ring Tomar leaves open</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Exact search &amp; logic</td>
+<td>CP-SAT (OR-Tools) with integer domains {−8..8}</td>
+<td>constraint programming with linearised products and propagation</td>
+<td>M</td>
+<td>3</td>
+<td>bilinear terms via table constraints; good at support minimisation</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Exact search &amp; logic</td>
+<td>MaxSAT / weighted support minimisation</td>
+<td>hard Brent clauses, soft &quot;coefficient is zero&quot; clauses</td>
+<td>H</td>
+<td>2</td>
+<td>turns the support race into one optimisation call per neighbourhood</td>
+</tr>
+<tr>
+<td>4</td>
+<td>Exact search &amp; logic</td>
+<td>Triangular decomposition / regular chains</td>
+<td>case-split the polynomial system into triangular sets</td>
+<td>L</td>
+<td>2</td>
+<td>Maple RegularChains; same scale limits as Gröbner</td>
+</tr>
+<tr>
+<td>5</td>
+<td>Exact search &amp; logic</td>
+<td>Resultants and elimination on small residual systems</td>
+<td>for m−1 unknown products rebuilding a residual, eliminate variables one slot at a time</td>
+<td>M</td>
+<td>2</td>
+<td>alternative decision procedure for track R survivors over Q</td>
+</tr>
+<tr>
+<td>6</td>
+<td>Exact search &amp; logic</td>
+<td>Nullstellensatz infeasibility certificates (degree-bounded LP)</td>
+<td>find polynomials g_i with Σ g_i f_i = 1 by linear algebra</td>
+<td>M</td>
+<td>3</td>
+<td>would give field-independent (char 0) UNSAT certificates; degree may be high</td>
+</tr>
+<tr>
+<td>7</td>
+<td>Exact search &amp; logic</td>
+<td>Positivstellensatz / SOS infeasibility over R</td>
+<td>real infeasibility of Brent equations under support bound</td>
+<td>L</td>
+<td>2</td>
+<td>Lasserre hierarchy on 27·23 variables is beyond a desktop except for small residuals</td>
+</tr>
+<tr>
+<td>8</td>
+<td>Exact search &amp; logic</td>
+<td>BDD/ZDD enumeration of factor patterns</td>
+<td>decision diagrams over nonzero patterns; count/enumerate shape multisets</td>
+<td>M</td>
+<td>2</td>
+<td>useful for exhausting pattern classes before SAT</td>
+</tr>
+<tr>
+<td>9</td>
+<td>Exact search &amp; logic</td>
+<td>Substitution-method bounds computed over F_3</td>
+<td>rank(T mod subspace) tables à la Wang/Rudich–Rousseau over F_3</td>
+<td>L</td>
+<td>3</td>
+<td>lower-bound route; Lean formalisation exists for F_2 to copy</td>
+</tr>
+<tr>
+<td>10</td>
+<td>Local search &amp; metaheuristics</td>
+<td>Flip graphs directly over Z[1/2] (exact rationals, denominator cap 2^k)</td>
+<td>same moves with exact dyadic arithmetic; no shadow, no lifting</td>
+<td>H</td>
+<td>4</td>
+<td>the obvious next walker: the 138 lives here; reductions need exact proportionality</td>
+</tr>
+<tr>
+<td>11</td>
+<td>Local search &amp; metaheuristics</td>
+<td>Flip graphs over Z[1/6] or Z[1/2,1/3]</td>
+<td>allow denominators 2 and 3</td>
+<td>H</td>
+<td>2</td>
+<td>wider ring, same walker</td>
+</tr>
+<tr>
+<td>12</td>
+<td>Local search &amp; metaheuristics</td>
+<td>Tabu search over flips</td>
+<td>forbid recently undone flips; escape plateaus deterministically</td>
+<td>H</td>
+<td>2</td>
+<td>cheap variant of the walker</td>
+</tr>
+<tr>
+<td>13</td>
+<td>Local search &amp; metaheuristics</td>
+<td>Cross-entropy / estimation-of-distribution methods</td>
+<td>learn a product-level distribution from good schemes, resample</td>
+<td>M</td>
+<td>2</td>
+<td>needs a scheme-level generative model (see ML)</td>
+</tr>
+<tr>
+<td>14</td>
+<td>Local search &amp; metaheuristics</td>
+<td>Beam search over partial schemes (product by product)</td>
+<td>grow a scheme by adding rank-one terms that reduce residual rank most</td>
+<td>M</td>
+<td>2</td>
+<td>greedy construction; residual-rank oracle is the bottleneck</td>
+</tr>
+<tr>
+<td>15</td>
+<td>Local search &amp; metaheuristics</td>
+<td>Monte-Carlo tree search over flips (AlphaTensor-style without the net)</td>
+<td>UCT over move sequences with a rank/support reward</td>
+<td>M</td>
+<td>2</td>
+<td>compute-heavy; the plain walker already visits 10^6 states/s</td>
+</tr>
+<tr>
+<td>16</td>
+<td>Local search &amp; metaheuristics</td>
+<td>Novelty search</td>
+<td>reward unseen scheme hashes rather than support</td>
+<td>H</td>
+<td>2</td>
+<td>addresses the small-component problem found in track B</td>
+</tr>
+<tr>
+<td>17</td>
+<td>Continuous optimisation &amp; numerical algebraic geometry</td>
+<td>Riemannian optimisation on products of Segre manifolds</td>
+<td>trust-region on the manifold of rank-r tensors</td>
+<td>M</td>
+<td>2</td>
+<td>manopt-style; same landscape as LM</td>
+</tr>
+<tr>
+<td>18</td>
+<td>Continuous optimisation &amp; numerical algebraic geometry</td>
+<td>Homotopy continuation of the Brent system (HomotopyContinuation.jl / Bertini)</td>
+<td>track solution paths from a start system; counts isolated solutions</td>
+<td>L</td>
+<td>2</td>
+<td>27·22 unknowns is far too many for total-degree homotopy; feasible on symmetric ansätze</td>
+</tr>
+<tr>
+<td>19</td>
+<td>Continuous optimisation &amp; numerical algebraic geometry</td>
+<td>Nuclear-norm / tensor-norm relaxations of rank</td>
+<td>convex relaxations of CP rank</td>
+<td>H</td>
+<td>1</td>
+<td>known to be loose for CP rank; worthless at this precision</td>
+</tr>
+<tr>
+<td>20</td>
+<td>Continuous optimisation &amp; numerical algebraic geometry</td>
+<td>Lasserre / SOS lower bounds on rank</td>
+<td>moment relaxations of the Brent system</td>
+<td>L</td>
+<td>1</td>
+<td>theoretical interest only at this size</td>
+</tr>
+<tr>
+<td>21</td>
+<td>Continuous optimisation &amp; numerical algebraic geometry</td>
+<td>Border-rank algorithms evaluated at ε = 2^{-k} + error-rank measurement</td>
+<td>T = Σ_{20} u(ε)v(ε)w(ε) + ε·E(ε); at ε a power of 2 the error tensor might have rank ≤ 2</td>
+<td>H</td>
+<td>3</td>
+<td>new idea from track D; needs Smirnov's border-rank-20 algorithm (data to obtain)</td>
+</tr>
+<tr>
+<td>22</td>
+<td>Continuous optimisation &amp; numerical algebraic geometry</td>
+<td>LLL / PSLQ lattice reduction to lift numerical near-solutions to Z[1/2]</td>
+<td>recognise coefficients as small dyadics from 1e-12 accurate floats</td>
+<td>H</td>
+<td>3</td>
+<td>missing step after every numerical run so far; cheap</td>
+</tr>
+<tr>
+<td>23</td>
+<td>Continuous optimisation &amp; numerical algebraic geometry</td>
+<td>Interval-arithmetic / Krawczyk certification of isolated real solutions</td>
+<td>prove a numerical solution is a true one</td>
+<td>H</td>
+<td>2</td>
+<td>turns a float hit into a theorem; only matters after a hit</td>
+</tr>
+<tr>
+<td>24</td>
+<td>Continuous optimisation &amp; numerical algebraic geometry</td>
+<td>Hamiltonian Monte Carlo on the rank-23 solution manifold</td>
+<td>sample the manifold of exact schemes and look for boundary points where a product vanishes</td>
+<td>M</td>
+<td>2</td>
+<td>explores the 1-dimensional deformation space systematically</td>
+</tr>
+<tr>
+<td>25</td>
+<td>Continuous optimisation &amp; numerical algebraic geometry</td>
+<td>Quantisation-aware gradient descent (round-while-training)</td>
+<td>straight-through estimator to dyadic grid</td>
+<td>M</td>
+<td>2</td>
+<td>ML-flavoured version of LM + rounding</td>
+</tr>
+<tr>
+<td>26</td>
+<td>Algebra, representation theory &amp; number theory</td>
+<td>Larger symmetry groups (Z3×Z3, Z9, A4, S4 sub-actions of GL3^3)</td>
+<td>non-monomial symmetries conjugate under GL3</td>
+<td>M</td>
+<td>3</td>
+<td>symmetry census found only monomial stabilisers; GL3-conjugates never searched</td>
+</tr>
+<tr>
+<td>27</td>
+<td>Algebra, representation theory &amp; number theory</td>
+<td>Schemes over quadratic extensions Q(√2), Q(i), Q(√−3)</td>
+<td>rank can drop over a field extension; a 22 over Q(√2) would be new mathematics even if not a hill entry</td>
+<td>M</td>
+<td>3</td>
+<td>mod-p shadows: p splitting in the extension; hill requires rationals so this is science, not scoring</td>
+</tr>
+<tr>
+<td>28</td>
+<td>Algebra, representation theory &amp; number theory</td>
+<td>Cyclotomic / DFT bases (Winograd-style)</td>
+<td>diagonalise cyclic structure with roots of unity</td>
+<td>M</td>
+<td>2</td>
+<td>non-commutativity limits the trick</td>
+</tr>
+<tr>
+<td>29</td>
+<td>Algebra, representation theory &amp; number theory</td>
+<td>Structure-tensor view: M3(K) ⊗ L ≅ algebra isomorphisms</td>
+<td>decompositions from algebra maps over extension fields</td>
+<td>L</td>
+<td>2</td>
+<td>relates to Cohn–Umans group-theoretic method</td>
+</tr>
+<tr>
+<td>30</td>
+<td>Algebra, representation theory &amp; number theory</td>
+<td>Quiver / module-theoretic reformulation</td>
+<td>schemes as modules over a path algebra</td>
+<td>L</td>
+<td>1</td>
+<td>reformulation without an algorithm</td>
+</tr>
+<tr>
+<td>31</td>
+<td>Algebra, representation theory &amp; number theory</td>
+<td>Shadow-first search: fix a mod-2 collision pattern, solve mod 3</td>
+<td>choose the leading 2-adic level's collision groups, then complete over F_3</td>
+<td>M</td>
+<td>3</td>
+<td>streamliner suggested by track D §4</td>
+</tr>
+<tr>
+<td>32</td>
+<td>Algebra, representation theory &amp; number theory</td>
+<td>Galois-cohomology / descent of a scheme over an extension to Q</td>
+<td>if a 22 exists over Q(√d) with conjugate symmetry, descend</td>
+<td>L</td>
+<td>1</td>
+<td>only relevant after an extension-field hit</td>
+</tr>
+<tr>
+<td>33</td>
+<td>Combinatorics, designs &amp; coding</td>
+<td>Latin-square / design constructions (Laderman's index patterns)</td>
+<td>build products from combinatorial designs on the 3×3 index set</td>
+<td>H</td>
+<td>2</td>
+<td>how Laderman reasoned in 1976; systematic enumeration never done</td>
+</tr>
+<tr>
+<td>34</td>
+<td>Combinatorics, designs &amp; coding</td>
+<td>Polyhedral/zonotope view of support vectors</td>
+<td>support as a lattice point of a polytope cut by Brent constraints</td>
+<td>L</td>
+<td>1</td>
+<td>reformulation</td>
+</tr>
+<tr>
+<td>35</td>
+<td>Combinatorics, designs &amp; coding</td>
+<td>Difference sets / finite-geometry (PG(2,2), Fano plane) ansätze</td>
+<td>index 3×3 by a projective plane point/line structure</td>
+<td>H</td>
+<td>1</td>
+<td>speculative but cheap to enumerate</td>
+</tr>
+<tr>
+<td>36</td>
+<td>Physics-inspired</td>
+<td>Tensor-network (MPS/PEPS/DMRG) optimisation of the 9×9×9 tensor</td>
+<td>variational minimisation over structured networks; CP is the extreme case</td>
+<td>M</td>
+<td>1</td>
+<td>bond dimension ≠ CP rank; unlikely to bite</td>
+</tr>
+<tr>
+<td>37</td>
+<td>Physics-inspired</td>
+<td>Qudit QUBO over F_3 on simulators</td>
+<td>ternary variables; small symmetric instances</td>
+<td>L</td>
+<td>1</td>
+<td>no hardware advantage expected</td>
+</tr>
+<tr>
+<td>38</td>
+<td>Physics-inspired</td>
+<td>Variational quantum eigensolver on a Brent Hamiltonian</td>
+<td>encode residual as Hamiltonian, minimise</td>
+<td>L</td>
+<td>0</td>
+<td>no advantage over classical annealing at this size</td>
+</tr>
+<tr>
+<td>39</td>
+<td>Machine learning</td>
+<td>Learned flip-move selection (idea 7)</td>
+<td>policy network trained on walks that reduced support</td>
+<td>M</td>
+<td>2</td>
+<td>the one untried item of the original programme</td>
+</tr>
+<tr>
+<td>40</td>
+<td>Machine learning</td>
+<td>Surrogate model predicting SAT/UNSAT of subsets to order cubes</td>
+<td>GNN/boosted trees on subset features</td>
+<td>H</td>
+<td>2</td>
+<td>would prioritise the 143-h cube passes</td>
+</tr>
+<tr>
+<td>41</td>
+<td>Machine learning</td>
+<td>Generative model over the 17,376 HKS schemes</td>
+<td>VAE/diffusion in scheme space; sample and repair by SAT</td>
+<td>M</td>
+<td>2</td>
+<td>all HKS schemes are ±1 → mod-2-visible → cannot contain a 22 by Tomar; useful only for support</td>
+</tr>
+<tr>
+<td>42</td>
+<td>Machine learning</td>
+<td>Latent interpolation between known schemes</td>
+<td>walk in a learned latent space between Smirnov and the 138</td>
+<td>M</td>
+<td>1</td>
+<td>components are disconnected at low support; latent paths pass through invalid schemes</td>
+</tr>
+<tr>
+<td>43</td>
+<td>Machine learning</td>
+<td>Bayesian optimisation of solver streamliners</td>
+<td>tune cube variables, walls, symmetry choices</td>
+<td>H</td>
+<td>2</td>
+<td>engineering gain, not a new direction</td>
+</tr>
+<tr>
+<td>44</td>
+<td>Machine learning</td>
+<td>Program synthesis of index-pattern rules</td>
+<td>search for a rule generating products from index arithmetic</td>
+<td>M</td>
+<td>1</td>
+<td>Laderman-style rediscovery</td>
+</tr>
+<tr>
+<td>45</td>
+<td>Lower bounds &amp; impossibility (knowing when to stop)</td>
+<td>Lean formalisation of our exclusions</td>
+<td>mechanise the flattening and symmetry certificates</td>
+<td>M</td>
+<td>2</td>
+<td>Tomar/Rudich–Rousseau infrastructure exists to reuse</td>
+</tr>
+<tr>
+<td>46</td>
+<td>Lower bounds &amp; impossibility (knowing when to stop)</td>
+<td>Field-independent UNSAT via Nullstellensatz certificates</td>
+<td>char-0 infeasibility proofs for residual systems</td>
+<td>M</td>
+<td>3</td>
+<td>would lift track R's mod-3 statements to Q</td>
+</tr>
+<tr>
+<td>47</td>
+<td>Reformulations &amp; external structure</td>
+<td>Matrix-pencil / simultaneous-diagonalisation view of slices</td>
+<td>9 slices as 9×9 matrices; rank via joint decompositions (Jennrich-type)</td>
+<td>M</td>
+<td>2</td>
+<td>exact for rank ≤ 9 slices only; heuristic beyond</td>
+</tr>
+<tr>
+<td>48</td>
+<td>Reformulations &amp; external structure</td>
+<td>Restriction from larger formats (⟨3,3,4⟩, ⟨3,4,3⟩, ⟨4,4,4⟩ schemes)</td>
+<td>project a bigger scheme onto 3×3</td>
+<td>H</td>
+<td>1</td>
+<td>best ⟨3,3,4⟩ has rank 29 → no gain; worth a census for support only</td>
+</tr>
+<tr>
+<td>49</td>
+<td>Reformulations &amp; external structure</td>
+<td>Census of coefficient rings in public catalogues (FMM Lille, Perminov)</td>
+<td>which 3×3 schemes are non-2-integral besides the 138</td>
+<td>H</td>
+<td>2</td>
+<td>only non-2-integral schemes can be deformed toward a 22</td>
+</tr>
+<tr>
+<td>50</td>
+<td>Reformulations &amp; external structure</td>
+<td>Approximate-algorithm catalogue → exact 22 via error cancellation at special ε</td>
+<td>enumerate ε values and border-rank algorithms</td>
+<td>M</td>
+<td>2</td>
+<td>same as the ε = 2^{-k} item, extended to all catalogued approximate algorithms</td>
+</tr>
+<tr>
+<td>51</td>
+<td>Process, people &amp; compute</td>
+<td>Contact the field (Smirnov, Kauers, Heule, Tomar, Perminov) for data and compute</td>
+<td>obtain border-rank algorithms, flip-graph collections, Lean infrastructure</td>
+<td>H</td>
+<td>3</td>
+<td>cheapest high-value action remaining</td>
+</tr>
+<tr>
+<td>52</td>
+<td>Process, people &amp; compute</td>
+<td>Cloud or cluster compute for a Tomar-style F_3 enumeration</td>
+<td>scale the only method that ever closed a case</td>
+<td>L</td>
+<td>4</td>
+<td>cost estimate first; likely 10^5–10^6 CPU-h</td>
+</tr>
+<tr>
+<td>53</td>
+<td>Process, people &amp; compute</td>
+<td>Crowd / Polymath-style open problem page</td>
+<td>publish the archive and open items for others to attack</td>
+<td>H</td>
+<td>2</td>
+<td>the archive is already written for this</td>
+</tr>
+<tr>
+<td>54</td>
+<td>Process, people &amp; compute</td>
+<td>Submit the exclusions to the matrix-challenges SAT benchmark community</td>
+<td>rank-22 mod-3 symmetric instances as public benchmarks</td>
+<td>H</td>
+<td>2</td>
+<td>makes the open instances someone else's compute problem</td>
+</tr>
+<tr>
+<td>55</td>
+<td>Exact search &amp; logic</td>
+<td>Dyadic CP-SAT finder (coefficients ±2^k as integers scaled by 8)</td>
+<td>exact over Q: integer products via AddMultiplicationEquality, support as a sum of Booleans</td>
+<td>H</td>
+<td>3</td>
+<td>phase-5 batch 1</td>
+</tr>
+<tr>
+<td>56</td>
+<td>Exact search &amp; logic</td>
+<td>Pseudo-Boolean (PB) solver with exact rational sums</td>
+<td>scale denominators, encode each Brent identity as a PB equality over one-hot coefficients</td>
+<td>H</td>
+<td>3</td>
+<td>RoundingSat / Sat4j PB; exact over Z[1/2]</td>
+</tr>
+<tr>
+<td>57</td>
+<td>Exact search &amp; logic</td>
+<td>Lazy-clause-generation CP (Chuffed/Gecode) on the support objective</td>
+<td>branch on nonzero patterns, propagate identities</td>
+<td>M</td>
+<td>2</td>
+<td></td>
+</tr>
+<tr>
+<td>58</td>
+<td>Exact search &amp; logic</td>
+<td>Answer-set programming (clingo) formulation</td>
+<td>stable-model search with symmetry-breaking rules</td>
+<td>M</td>
+<td>2</td>
+<td></td>
+</tr>
+<tr>
+<td>59</td>
+<td>Exact search &amp; logic</td>
+<td>Mixed-integer bilinear programming (Gurobi/SCIP spatial B&amp;B)</td>
+<td>McCormick envelopes on products of bounded integers</td>
+<td>M</td>
+<td>2</td>
+<td>free solvers only (SCIP/HiGHS)</td>
+</tr>
+<tr>
+<td>60</td>
+<td>Exact search &amp; logic</td>
+<td>QBF / 2QBF formulation of &quot;no completion exists&quot;</td>
+<td>∀ completions ∃ violated identity, for small residuals</td>
+<td>L</td>
+<td>1</td>
+<td></td>
+</tr>
+<tr>
+<td>61</td>
+<td>Exact search &amp; logic</td>
+<td>Knowledge compilation (d-DNNF) of factor-pattern feasibility</td>
+<td>compile the pattern constraints once, query many budgets</td>
+<td>L</td>
+<td>1</td>
+<td></td>
+</tr>
+<tr>
+<td>62</td>
+<td>Exact search &amp; logic</td>
+<td>Core-guided MaxSAT (RC2) for minimum support given a fixed core</td>
+<td>soft zero-literals, hard identities</td>
+<td>H</td>
+<td>2</td>
+<td></td>
+</tr>
+<tr>
+<td>63</td>
+<td>Exact search &amp; logic</td>
+<td>Incremental SAT with assumption-based neighbourhood sweeps</td>
+<td>one solver instance, assumptions select the freed subset</td>
+<td>H</td>
+<td>2</td>
+<td>engineering speed-up of the certificates</td>
+</tr>
+<tr>
+<td>64</td>
+<td>Exact search &amp; logic</td>
+<td>Streamliners from the shape law (≤3 nonzeros per factor) as hard constraints</td>
+<td>search only shape-law schemes globally</td>
+<td>H</td>
+<td>2</td>
+<td>B2 law holds for the 138; unknown for a 137</td>
+</tr>
+<tr>
+<td>65</td>
+<td>Exact search &amp; logic</td>
+<td>Exact cover (Knuth DLX) over needed terms with cancellation columns</td>
+<td>products as rows covering 27 needed monomials plus zero-sum side constraints</td>
+<td>M</td>
+<td>2</td>
+<td></td>
+</tr>
+<tr>
+<td>66</td>
+<td>Exact search &amp; logic</td>
+<td>Gröbner bases of residual systems mod p then lift</td>
+<td>small residual systems (m−1 products) decided algebraically</td>
+<td>M</td>
+<td>2</td>
+<td>alternative to SAT for track R survivors</td>
+</tr>
+<tr>
+<td>67</td>
+<td>Exact search &amp; logic</td>
+<td>Sparse-polynomial system solving via monodromy (numerical) for residuals</td>
+<td>count solutions of the residual system over C</td>
+<td>M</td>
+<td>2</td>
+<td>decides the m = 4 survivors over C</td>
+</tr>
+<tr>
+<td>68</td>
+<td>Local search &amp; metaheuristics</td>
+<td>Tabu search over flips with aspiration</td>
+<td>forbid reversing recent flips; accept non-improving moves</td>
+<td>H</td>
+<td>2</td>
+<td></td>
+</tr>
+<tr>
+<td>69</td>
+<td>Local search &amp; metaheuristics</td>
+<td>Iterated local search with kick moves (plus-transitions as kicks)</td>
+<td>perturb then descend</td>
+<td>H</td>
+<td>2</td>
+<td></td>
+</tr>
+<tr>
+<td>70</td>
+<td>Local search &amp; metaheuristics</td>
+<td>Variable-neighbourhood search over m-product rebuilds</td>
+<td>alternate SAT rebuilds of size 3,4,5 around the incumbent</td>
+<td>H</td>
+<td>2</td>
+<td>LNS with adaptive m</td>
+</tr>
+<tr>
+<td>71</td>
+<td>Local search &amp; metaheuristics</td>
+<td>Late-acceptance hill climbing on support</td>
+<td>accept if better than the state L steps ago</td>
+<td>H</td>
+<td>2</td>
+<td></td>
+</tr>
+<tr>
+<td>72</td>
+<td>Local search &amp; metaheuristics</td>
+<td>Great-deluge / threshold accepting</td>
+<td>water-level schedule on support</td>
+<td>H</td>
+<td>2</td>
+<td></td>
+</tr>
+<tr>
+<td>73</td>
+<td>Local search &amp; metaheuristics</td>
+<td>Hyper-heuristic selecting among move types online</td>
+<td>bandit over flip/reduce/plus/rebuild operators</td>
+<td>M</td>
+<td>2</td>
+<td></td>
+</tr>
+<tr>
+<td>74</td>
+<td>Local search &amp; metaheuristics</td>
+<td>Scatter search / path relinking between elite schemes</td>
+<td>interpolate along flip paths between two schemes</td>
+<td>M</td>
+<td>2</td>
+<td>components analysis makes this hard between 138 and Smirnov</td>
+</tr>
+<tr>
+<td>75</td>
+<td>Local search &amp; metaheuristics</td>
+<td>Restart portfolio with learned seed classes</td>
+<td>seed from each HKS class, short runs, keep the best classes</td>
+<td>H</td>
+<td>2</td>
+<td></td>
+</tr>
+<tr>
+<td>76</td>
+<td>Local search &amp; metaheuristics</td>
+<td>Walks over Z[1/2] with denominator-aware energy</td>
+<td>penalise 2-adic poles as well as support</td>
+<td>H</td>
+<td>3</td>
+<td>requires the dyadic walker</td>
+</tr>
+<tr>
+<td>77</td>
+<td>Local search &amp; metaheuristics</td>
+<td>Walks over Z[1/3], Z[1/5] rings</td>
+<td>other singular rings</td>
+<td>M</td>
+<td>2</td>
+<td></td>
+</tr>
+<tr>
+<td>78</td>
+<td>Local search &amp; metaheuristics</td>
+<td>Self-avoiding walks with a visited-hash exclusion</td>
+<td>never revisit a state</td>
+<td>H</td>
+<td>2</td>
+<td>addresses small components</td>
+</tr>
+<tr>
+<td>79</td>
+<td>Local search &amp; metaheuristics</td>
+<td>Multi-objective (support, 2-adic depth, shape) Pareto search</td>
+<td>NSGA-style archive over schemes</td>
+<td>M</td>
+<td>2</td>
+<td></td>
+</tr>
+<tr>
+<td>80</td>
+<td>Local search &amp; metaheuristics</td>
+<td>Walks in the dual (transpose/cyclic) roles simultaneously</td>
+<td>apply moves to all three cyclic images at once</td>
+<td>M</td>
+<td>2</td>
+<td></td>
+</tr>
+<tr>
+<td>81</td>
+<td>Continuous optimisation &amp; numerical algebraic geometry</td>
+<td>Levenberg–Marquardt + LLL/PSLQ rounding to dyadics</td>
+<td>LM on Brent residual, gauge-fix, recognise dyadics, verify exactly</td>
+<td>H</td>
+<td>3</td>
+<td>phase-5 batch 1</td>
+</tr>
+<tr>
+<td>82</td>
+<td>Continuous optimisation &amp; numerical algebraic geometry</td>
+<td>Gauss–Newton with sparsity-promoting reweighting (IRLS)</td>
+<td>iteratively reweighted least squares toward few nonzeros</td>
+<td>H</td>
+<td>2</td>
+<td></td>
+</tr>
+<tr>
+<td>83</td>
+<td>Continuous optimisation &amp; numerical algebraic geometry</td>
+<td>Projected gradient onto the dyadic grid with annealed step</td>
+<td>discrete relaxation with rounding schedule</td>
+<td>H</td>
+<td>2</td>
+<td></td>
+</tr>
+<tr>
+<td>84</td>
+<td>Continuous optimisation &amp; numerical algebraic geometry</td>
+<td>Trust-region on the quotient manifold (gauge removed)</td>
+<td>remove per-product scaling before optimising</td>
+<td>M</td>
+<td>2</td>
+<td></td>
+</tr>
+<tr>
+<td>85</td>
+<td>Continuous optimisation &amp; numerical algebraic geometry</td>
+<td>Deflation to find multiple distinct exact solutions</td>
+<td>deflate found solutions to force new ones</td>
+<td>M</td>
+<td>2</td>
+<td></td>
+</tr>
+<tr>
+<td>86</td>
+<td>Continuous optimisation &amp; numerical algebraic geometry</td>
+<td>Homotopy from a scheme with 24 products to 23 (and 22) by parameter continuation</td>
+<td>parametrise one product shrinking to zero along a path</td>
+<td>M</td>
+<td>2</td>
+<td></td>
+</tr>
+<tr>
+<td>87</td>
+<td>Continuous optimisation &amp; numerical algebraic geometry</td>
+<td>Algebraic-geometric dimension of the rank-23 variety at each known scheme (tangent space)</td>
+<td>compute Jacobian rank at the 15 schemes; find positive-dimensional families</td>
+<td>H</td>
+<td>2</td>
+<td>phase 2 did this for the 138 and the 139 only</td>
+</tr>
+<tr>
+<td>88</td>
+<td>Continuous optimisation &amp; numerical algebraic geometry</td>
+<td>Newton–Puiseux expansion of degenerating families</td>
+<td>extract exact ε-families from numerical degenerations</td>
+<td>M</td>
+<td>2</td>
+<td></td>
+</tr>
+<tr>
+<td>89</td>
+<td>Continuous optimisation &amp; numerical algebraic geometry</td>
+<td>Border-rank-20 algorithm construction by numerical optimisation then ε-recognition</td>
+<td>ALS with growing norms, fit polynomial families</td>
+<td>M</td>
+<td>2</td>
+<td>needed input for the ε = 2^-k idea</td>
+</tr>
+<tr>
+<td>90</td>
+<td>Continuous optimisation &amp; numerical algebraic geometry</td>
+<td>Semidefinite lower bounds on sparse rank (restricted isometry-type)</td>
+<td>SDP relaxation of support-constrained decomposition</td>
+<td>L</td>
+<td>1</td>
+<td></td>
+</tr>
+<tr>
+<td>91</td>
+<td>Continuous optimisation &amp; numerical algebraic geometry</td>
+<td>Random-restart Newton on the symmetric (S3) reduced system</td>
+<td>far fewer unknowns; exact rational recognition</td>
+<td>H</td>
+<td>2</td>
+<td></td>
+</tr>
+<tr>
+<td>92</td>
+<td>Algebra, representation theory &amp; number theory</td>
+<td>Exhaustive stabiliser-subgroup ansätze under GL3^3 (non-monomial)</td>
+<td>enumerate conjugacy classes of small subgroups, impose invariance</td>
+<td>M</td>
+<td>3</td>
+<td>census found only monomial stabilisers among published schemes</td>
+</tr>
+<tr>
+<td>93</td>
+<td>Algebra, representation theory &amp; number theory</td>
+<td>Twisted symmetries (invariance up to a nontrivial permutation of products with scalars)</td>
+<td>σ·scheme = scheme with product relabelling and λ scalings</td>
+<td>M</td>
+<td>2</td>
+<td></td>
+</tr>
+<tr>
+<td>94</td>
+<td>Algebra, representation theory &amp; number theory</td>
+<td>Schemes over Q(√2) with Galois-conjugate pairs of products</td>
+<td>search over the quadratic field, descend if conjugation-invariant</td>
+<td>M</td>
+<td>2</td>
+<td></td>
+</tr>
+<tr>
+<td>95</td>
+<td>Algebra, representation theory &amp; number theory</td>
+<td>Schemes over Q(ζ_3) / Eisenstein integers</td>
+<td>cube roots of unity match the Z3 symmetry</td>
+<td>M</td>
+<td>2</td>
+<td></td>
+</tr>
+<tr>
+<td>96</td>
+<td>Algebra, representation theory &amp; number theory</td>
+<td>Trace-form (Waring) decompositions of tr(XYZ) of length 22–23</td>
+<td>symmetric algorithms via apolarity; cactus decompositions</td>
+<td>M</td>
+<td>2</td>
+<td></td>
+</tr>
+<tr>
+<td>97</td>
+<td>Algebra, representation theory &amp; number theory</td>
+<td>Group-algebra search over all groups of order ≤ 60 (triple product property)</td>
+<td>Cohn–Umans embeddings exhaustively</td>
+<td>H</td>
+<td>2</td>
+<td></td>
+</tr>
+<tr>
+<td>98</td>
+<td>Algebra, representation theory &amp; number theory</td>
+<td>Structured matrices: Toeplitz/circulant/Hankel-indexed products</td>
+<td>products built from structured 3×3 patterns</td>
+<td>H</td>
+<td>1</td>
+<td></td>
+</tr>
+<tr>
+<td>99</td>
+<td>Algebra, representation theory &amp; number theory</td>
+<td>Modular lifting from F_9, F_25 (extension fields)</td>
+<td>shadows over small extension fields instead of prime fields</td>
+<td>M</td>
+<td>2</td>
+<td></td>
+</tr>
+<tr>
+<td>100</td>
+<td>Algebra, representation theory &amp; number theory</td>
+<td>Hensel lifting of F_3 pseudo-solutions with free denominators</td>
+<td>lift partial solutions and let 2-adic poles appear</td>
+<td>M</td>
+<td>2</td>
+<td></td>
+</tr>
+<tr>
+<td>101</td>
+<td>Algebra, representation theory &amp; number theory</td>
+<td>Invariant-theory degree bounds and syzygies of the leading 2-adic level</td>
+<td>classify possible leading-level syzygies for rank 22</td>
+<td>M</td>
+<td>2</td>
+<td></td>
+</tr>
+<tr>
+<td>102</td>
+<td>Combinatorics, designs &amp; coding</td>
+<td>Exhaustive index-pattern designs for the 27 needed terms (Laderman-style)</td>
+<td>enumerate how needed terms are grouped into products</td>
+<td>M</td>
+<td>2</td>
+<td></td>
+</tr>
+<tr>
+<td>103</td>
+<td>Combinatorics, designs &amp; coding</td>
+<td>Steiner-system / block-design indexing of products</td>
+<td>products indexed by blocks of a design on 9 points</td>
+<td>H</td>
+<td>1</td>
+<td></td>
+</tr>
+<tr>
+<td>104</td>
+<td>Combinatorics, designs &amp; coding</td>
+<td>Graph-colouring formulation of cancellation structure</td>
+<td>conflict graph of spurious terms must be coverable</td>
+<td>M</td>
+<td>1</td>
+<td></td>
+</tr>
+<tr>
+<td>105</td>
+<td>Combinatorics, designs &amp; coding</td>
+<td>Sparse-code constraint: factor vectors as low-weight codewords of a ternary code</td>
+<td>restrict factors to a code with good cancellation</td>
+<td>M</td>
+<td>1</td>
+<td></td>
+</tr>
+<tr>
+<td>106</td>
+<td>Combinatorics, designs &amp; coding</td>
+<td>Integer-partition enumeration of shape multisets with the slot-rank lemma</td>
+<td>list all admissible per-slot nonzero profiles, seed searches</td>
+<td>H</td>
+<td>2</td>
+<td></td>
+</tr>
+<tr>
+<td>107</td>
+<td>Physics-inspired</td>
+<td>Belief propagation / survey propagation on the Brent CSP mod 3</td>
+<td>message passing to guide decimation</td>
+<td>M</td>
+<td>1</td>
+<td>laneB1 BP over reals gave pseudo-solutions; mod-3 decimation untried</td>
+</tr>
+<tr>
+<td>108</td>
+<td>Physics-inspired</td>
+<td>Population annealing with exact repair</td>
+<td>anneal populations, repair invalid states by SAT rebuild</td>
+<td>M</td>
+<td>2</td>
+<td>laneB1 population annealing without repair failed</td>
+</tr>
+<tr>
+<td>109</td>
+<td>Physics-inspired</td>
+<td>Replica-exchange over primes (p=3,5,7 shadows exchanged)</td>
+<td>run walks mod different primes, exchange lifted states</td>
+<td>M</td>
+<td>1</td>
+<td></td>
+</tr>
+<tr>
+<td>110</td>
+<td>Physics-inspired</td>
+<td>Dynamical-systems view: flip graph as Markov chain, spectral gap per component</td>
+<td>measure mixing; target poorly mixed components</td>
+<td>H</td>
+<td>1</td>
+<td></td>
+</tr>
+<tr>
+<td>111</td>
+<td>Physics-inspired</td>
+<td>Percolation analysis of the low-support flip graph</td>
+<td>where do components connect as the cap rises</td>
+<td>H</td>
+<td>2</td>
+<td>extends the components analysis</td>
+</tr>
+<tr>
+<td>112</td>
+<td>Machine learning</td>
+<td>generator-guided program search (AlphaEvolve-style) over search heuristics</td>
+<td>the generator proposes/mutates heuristics scored by support reached</td>
+<td>M</td>
+<td>2</td>
+<td></td>
+</tr>
+<tr>
+<td>113</td>
+<td>Machine learning</td>
+<td>Imitation learning of the 139→138 step from aligned pairs</td>
+<td>learn which 19-product changes work</td>
+<td>L</td>
+<td>1</td>
+<td>one example only</td>
+</tr>
+<tr>
+<td>114</td>
+<td>Machine learning</td>
+<td>Contrastive embedding of schemes to predict flip-component membership</td>
+<td>guide walks toward unexplored components</td>
+<td>M</td>
+<td>1</td>
+<td></td>
+</tr>
+<tr>
+<td>115</td>
+<td>Machine learning</td>
+<td>Active learning over cube ordering for 7-product neighbourhoods</td>
+<td>predict UNSAT-fast cubes</td>
+<td>H</td>
+<td>2</td>
+<td></td>
+</tr>
+<tr>
+<td>116</td>
+<td>Lower bounds &amp; impossibility (knowing when to stop)</td>
+<td>Field-independent rank-rigidity via Nullstellensatz for the 18 m=4 survivors</td>
+<td>char-0 certificates</td>
+<td>M</td>
+<td>3</td>
+<td></td>
+</tr>
+<tr>
+<td>117</td>
+<td>Lower bounds &amp; impossibility (knowing when to stop)</td>
+<td>Dimension/tangent-space argument for isolation of the 138 at support 138</td>
+<td>rigidity of the exact point</td>
+<td>H</td>
+<td>2</td>
+<td></td>
+</tr>
+<tr>
+<td>118</td>
+<td>Reformulations &amp; external structure</td>
+<td>Census of non-2-integral schemes in public catalogues</td>
+<td>find other dyadic schemes to deform</td>
+<td>H</td>
+<td>2</td>
+<td></td>
+</tr>
+<tr>
+<td>119</td>
+<td>Reformulations &amp; external structure</td>
+<td>Rank-24 and rank-25 low-support schemes as intermediate waypoints</td>
+<td>search support-minimal schemes at higher rank, then reduce</td>
+<td>H</td>
+<td>2</td>
+<td>plus-transitions do this implicitly</td>
+</tr>
+<tr>
+<td>120</td>
+<td>Reformulations &amp; external structure</td>
+<td>Transposition/cyclic-image canonicalisation to dedupe 17,376 HKS schemes into true classes</td>
+<td>reduce redundant starts</td>
+<td>H</td>
+<td>1</td>
+<td></td>
+</tr>
+<tr>
+<td>121</td>
+<td>Process, people &amp; compute</td>
+<td>Public rank-22 F_3 benchmark set</td>
+<td>release the open symmetric instances</td>
+<td>H</td>
+<td>2</td>
+<td></td>
+</tr>
+<tr>
+<td>122</td>
+<td>Process, people &amp; compute</td>
+<td>Cost model for a Tomar-style F_3 enumeration</td>
+<td>estimate CPU-hours before anyone pays for them</td>
+<td>H</td>
+<td>2</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+</article>
+</main>
+</div>
+<footer class="foot">
+<div class="foot-inner">
+<p>Built from commit <a href="https://github.com/sarang-kernel/mm3x3-sparse-schemes/tree/678567e161aca89afc6cfd34ccd9b21a44031e35"><code>678567e161ac</code></a> of <a href="https://github.com/sarang-kernel/mm3x3-sparse-schemes">sarang-kernel/mm3x3-sparse-schemes</a>, committed 16 December 2026, 04:39 UTC. Code is under the MIT licence; data, text and records are under CC BY 4.0. <a href="../../../../../cite.html">How to cite</a>.</p>
+</div>
+</footer>
+</body>
+</html>

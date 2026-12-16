@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Results | Sparse rank-23 schemes</title>
+<meta name="description" content="Record of a computational search for sparse rank-23 schemes for 3x3 matrix multiplication: results, certificates, data and failures.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&family=Schibsted+Grotesk:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="assets/site.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+<script defer src="assets/site.js"></script>
+</head>
+<body data-root="">
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+<div class="top-inner">
+<a class="brand" href="index.html">Sparse rank-23 schemes<span class="brand-sub"> for 3×3 matrix multiplication</span></a>
+<nav class="nav" aria-label="Site"><a href="index.html">Overview</a><a href="results.html" aria-current="page">Results</a><a href="paper.html">Paper</a><a href="report/index.html">Report</a><a href="phases.html">Phases</a><a href="schemes.html">Schemes</a><a href="ledger.html">Ledger</a><a href="docs/index.html">Documents</a><a href="files/index.html">Files</a><a href="figures.html">Figures</a><a href="references.html">References</a><a href="downloads.html">Downloads</a><a href="search.html">Search</a></nav>
+</div>
+</header>
+<div class="frame no-side">
+
+<main id="main" class="main">
+<h1>Results</h1>
+<p class="lede">No rank-23 scheme with support 137 or less was found, and no scheme of rank 22. The best scheme in hand, R, has
+support 138. What the campaign established are certificates: statements that exclude a sparser scheme from a stated region,
+each under stated conditions. This page collects them; the <a href="paper.html">paper</a> states them in full and the
+<a href="report/index.html">report</a> gives every experiment behind them.</p>
+<h2 id="established">What holds, and under which conditions</h2>
+<div class="tbl-scroll wide"><table class="data claims"><thead><tr><th>statement</th><th>holds for</th><th>evidence</th></tr></thead>
+<tbody><tr><td>No scheme of support at most 137 differs from R in five or fewer of its 23 products.</td><td>Schemes valid modulo 3, or modulo 5: rational schemes whose coefficients are units at that prime.</td><td>Every four-product and five-product rebuild of R decided at each prime (8,855 and 33,649 subsets), with the Kruskal pre-filter settling most instances without a solver call; a sample of 103 UNSAT answers was certified with DRAT proofs, 102 verified and one timed out.</td></tr><tr><td>No scheme of support at most 138 differs from Smirnov&#x27;s support-139 scheme in five or fewer products.</td><td>Schemes valid modulo 3.</td><td>Exhaustive rebuilds of all subsets of at most five products.</td></tr><tr><td>No scheme of rank at most 23 and support at most 137 keeps the supports of any 18 of the 23 products of R.</td><td>Every field.</td><td>One SAT solver&#x27;s UNSAT answers and integer certificates for the refuted support patterns; a second solver re-solved a sample.</td></tr><tr><td>None keeps exactly the supports of the other 17 products of R when any six products are freed.</td><td>Every field; all 50,601 orbit representatives of freed sextuples.</td><td>Stated in tiers of evidence: the 1,233 sets that the last phase closed with cores have LRAT proofs verified by an independent checker; the UNSAT answers rest on one solver with an audited sample; two classes of earlier closures carry flags.</td></tr><tr><td>No flip path through 3-primitive rank-23 schemes takes R below support 138.</td><td>Paths of flips through 3-primitive schemes over the 3-local integers; a second theorem covers short excursions through rank 24.</td><td>Theorems with written proofs, reviewed but not machine-checked, whose instances rest on exact enumerations.</td></tr><tr><td>R is an isolated minimum of the support under change of basis.</td><td>Its image modulo 3: among all 5616³ frames of PGL₃(F₃)³, support 138 occurs only at the 24³ = 13,824 monomial ones.</td><td>Exhaustive scan.</td></tr><tr><td>The support-138 schemes on R&#x27;s pattern form a one-parameter rational family with infinitely many inequivalent members.</td><td>Over the rationals, up to rescaling and diagonal changes of basis.</td><td>Exact computation; 89 classes written out and verified.</td></tr><tr><td>Every rank-23 scheme has support at least 87.</td><td>Every field.</td><td>An elementary written argument, not machine-checked.</td></tr><tr><td>No scheme of rank 22 has integer coefficients.</td><td>The integers.</td><td>The 2026 theorem that the rank over F₂ is 23 (Tomar 2026).</td></tr></tbody></table></div>
+<h2 id="open">What remains open</h2>
+<p>Whether a rank-23 scheme with support 137 exists. A scheme of support 137, if one exists, differs from R in more than five
+products whenever its coefficients are units at 3 or at 5, and, in the tiered form of the six-product result and with its flags, changes in R's coordinates
+the supports of at least seven of R's products. Rank 22 remains
+open over F<sub>3</sub>, over the rationals and over the complex numbers. The computations that remain open are listed with their
+cost in <a href="report/s27.html">report Section 27</a>.</p>
+<h2 id="local">Certificates modulo a prime</h2>
+<figure class="fig" id="fig:filter"><img src="paper/figures/fig_filter.png" alt="Figure 1" loading="lazy"><figcaption><span class="cap-n">Figure 1.</span> Cost of exact neighbourhood certificates. (a) Share of rebuild instances modulo 3 that the Kruskal pre-filter settles without a solver call, for four-product and five-product rebuilds of R and of a scheme C01 of support 144 with a different core (8,855 and 33,649 instances respectively). (b) Wall time of the five-product rebuild of R with six workers: the estimate before the two speed-ups and the measured time after them.</figcaption></figure>
+<figure class="tbl" id="tab:local"><figcaption><span class="cap-n">Table 2.</span> Neighbourhood certificates by exact rebuild. A rebuild of <span class="math-i">\(k\)</span> products covers every scheme that agrees with the reference scheme in at least <span class="math-i">\(23-k\)</span> products. The three further support-139 classes are inequivalent to Smirnov's scheme over <span class="math-i">\(\F_3\)</span> but reduce to its class modulo 2.</figcaption>
+<div class="tbl-scroll"><table class="data">
+<thead>
+<tr><th>reference scheme</th><th>support</th><th>rebuild of</th><th>bound</th><th>modulus</th><th>instances decided UNSAT</th></tr>
+</thead>
+<tbody>
+<tr><td>R</td><td>138</td><td>4</td><td>137</td><td>3 and 5</td><td>8,855 of 8,855</td></tr>
+<tr><td>R</td><td>138</td><td>5</td><td>137</td><td>3 and 5</td><td>33,649 of 33,649</td></tr>
+<tr><td>Smirnov's scheme</td><td>139</td><td>5</td><td>138</td><td>3</td><td>33,649 of 33,649</td></tr>
+<tr><td>three further 139 classes</td><td>139</td><td>4</td><td>138</td><td>3</td><td>8,855 of 8,855 each</td></tr>
+<tr><td>C01 and the two sparsest schemes of the collection</td><td>144, 142, 142</td><td>4</td><td>own support <span class="math-i">\(-1\)</span></td><td>3</td><td>8,855 of 8,855 each</td></tr>
+</tbody></table></div></figure>
+<h2 id="field">Statements over every field</h2>
+<figure class="tbl" id="tab:pattern"><figcaption><span class="cap-n">Table 3.</span> Pattern-level statements over every field: no scheme of rank at most 23 and support at most the bound keeps the supports of the kept products. They rest on uncertified UNSAT answers of one SAT solver, on integer certificates that hold in every characteristic and on the construction of certificate cores; a second solver re-solved one UNSAT answer in 100 and every set closed with cores in Phases 14 to 20, while sets credited from earlier runs and sets refuted through residual patterns alone have no second-solver check.</figcaption>
+<div class="tbl-scroll"><table class="data">
+<thead>
+<tr><th>pattern</th><th>kept products</th><th>bound</th><th>report</th></tr>
+</thead>
+<tbody>
+<tr><td>R</td><td>any 19 of 23</td><td>137</td><td>15.5, 17</td></tr>
+<tr><td>R, and the common pattern of the four support-139 classes</td><td>any 18 of 23</td><td>137</td><td>17.8, 18.8</td></tr>
+<tr><td>each of the 142 library patterns of support 139 to 145</td><td>any 20 or 19</td><td>137</td><td>18.8</td></tr>
+<tr><td>the 27 library patterns of support 139 to 141</td><td>any 18</td><td>137</td><td>19.8</td></tr>
+<tr><td>each library pattern</td><td>any 20 or 19</td><td>138, only R's pattern</td><td>19.8</td></tr>
+<tr><td>R</td><td>exactly the 17 outside any freed sextuple</td><td>137</td><td>20, 21, 24, 25</td></tr>
+</tbody></table></div></figure>
+<h2 id="six">The six-product rebuild of R</h2>
+<p>All 50,601 orbit representatives of freed sextuples of R were decided with no solution of support at most 137, 47,268 as
+UNSAT (no admissible support pattern) and 3,333 as ALL_REFUTED (every admissible pattern refuted). The evidence differs between
+strata and is stated in three tiers; the table gives it by group of strata and <a href="report/s25.html">report Section 25</a>
+gives every count.</p>
+<figure class="fig" id="fig:strata"><img src="paper/figures/fig_strata.png" alt="Figure 2" loading="lazy"><figcaption><span class="cap-n">Figure 2.</span> Six-product rebuild of R by removed support. Each bar counts the orbit representatives of freed sextuples in one stratum and splits them into sets with no admissible pattern of support at most 137 (UNSAT) and sets in which every admissible pattern was refuted (ALL_REFUTED); the number above a bar is the stratum's total, 50,601 in all. Rows from an earlier sampled run of the thirteenth phase contribute to every stratum; the bands name the phases that completed each range. No stratum contains a solution.</figcaption></figure>
+<figure class="tbl" id="tab:sixtiers"><figcaption><span class="cap-n">Table 4.</span> Evidence for the six-product rebuild of R by group of strata. Tier (i) is one solver's exhaustion of patterns, tier (ii) a closure with cores re-solved by a second solver, and tier (iii) a closure with cores whose formula has a checked LRAT proof. The phases are those whose rows decide the representatives; the thirteenth phase is the earlier sampled run, and its credited rows are included in the counts, so that 3,862 of the 5,458 UNSAT rows of the strata 39 to 42 belong to the twenty-first phase.</figcaption>
+<div class="tbl-scroll"><table class="data">
+<thead>
+<tr><th><span class="math-i">\(s\)</span></th><th>representatives</th><th>UNSAT</th><th>ALL_<br> REFUTED</th><th>phases</th><th>tiers</th><th>flags and checks</th></tr>
+</thead>
+<tbody>
+<tr><td>27 to 36</td><td>29,100</td><td>28,473</td><td>627</td><td>13, 16, 17</td><td>(i), (ii)</td><td>83 closures of the seventeenth phase</td></tr>
+<tr><td>37, 38</td><td>14,437</td><td>13,337</td><td>1,100</td><td>13, 16, 17, 20, 21</td><td>(i), (ii), (iii)</td><td>37 closures of the seventeenth phase in the block; 14 rows of the unvalidated class</td></tr>
+<tr><td>39 to 42</td><td>7,064</td><td>5,458</td><td>1,606</td><td>13, 21</td><td>(i), (iii)</td><td>1,214 checked closures; 392 credited rows; audit of 69 UNSAT rows</td></tr>
+<tr><td>all</td><td>50,601</td><td>47,268</td><td>3,333</td><td></td><td></td><td></td></tr>
+</tbody></table></div></figure>
+<h2 id="flips">Flip paths modulo a prime</h2>
+<div class="thm" id="thm:flip"><p><span class="thm-n">Theorem 1</span> (report, Section 22). Let <span class="math-i">\(S\)</span> be a <span class="math-i">\(p\)</span>-primitive rank-23 scheme over O whose image <span class="math-i">\(S&#x27;\)</span> admits no reduction and has a finite mod-<span class="math-i">\(p\)</span> component <span class="math-i">\(C(S&#x27;)\)</span> with no rank drop. Let <span class="math-i">\(S=S_0,S_1,\dots,S_m\)</span> be rank-23 schemes over O, each obtained from the previous one by one flip. Then every <span class="math-i">\(S_i\)</span> is <span class="math-i">\(p\)</span>-primitive, its image lies in <span class="math-i">\(C(S&#x27;)\)</span>, and the support of <span class="math-i">\(S_i\)</span> is at least the support of its image, which is at least the minimum support over <span class="math-i">\(C(S&#x27;)\)</span>.</p></div>
+<p>Proof and scope: <a href="paper.html#thm:flip">paper, Section 4</a>, and <a href="report/s22.html">report Sections 22 and 23</a>.</p>
+<h2 id="bounds">Lower bounds on the rank</h2>
+<figure class="tbl" id="tab:bounds"><figcaption><span class="cap-n">Table 1.</span> Lower bounds on the rank of <span class="math-i">\(3\times 3\)</span> matrix multiplication relevant to this work.</figcaption>
+<div class="tbl-scroll"><table class="data">
+<thead>
+<tr><th>bound</th><th>field or ring</th><th>source</th></tr>
+</thead>
+<tbody>
+<tr><td>rank at least 19</td><td>every field; still the best for <span class="math-i">\(\F_3\)</span>, <span class="math-i">\(\Q\)</span>, <span class="math-i">\(\mathbb{C}\)</span></td><td><a href="#ref-blaser2003">Bläser (2003)</a></td></tr>
+<tr><td>rank at least 20</td><td><span class="math-i">\(\F_2\)</span></td><td><a href="#ref-wang2026a">Wang (2026a)</a>; checked by <a href="#ref-beuchert2026">Beuchert (2026)</a></td></tr>
+<tr><td>rank at least 21</td><td><span class="math-i">\(\F_2\)</span></td><td><a href="#ref-wang2026b">Wang (2026b)</a>; independently <a href="#ref-yangetal2026">Yang et al. (2026)</a></td></tr>
+<tr><td>rank at least 22</td><td><span class="math-i">\(\F_2\)</span> and <span class="math-i">\(\Z\)</span></td><td><a href="#ref-rudich2026">Rudich and Rousseau (2026)</a></td></tr>
+<tr><td>rank equal to 23</td><td><span class="math-i">\(\F_2\)</span>, hence <span class="math-i">\(\Z\)</span></td><td><a href="#ref-tomar2026">Tomar (2026)</a></td></tr>
+<tr><td>border rank at least 17</td><td><span class="math-i">\(\mathbb{C}\)</span></td><td><a href="#ref-conner2023">Conner, Harper and Landsberg (2023)</a></td></tr>
+</tbody></table></div></figure>
+
+</main>
+</div>
+<footer class="foot">
+<div class="foot-inner">
+<p>Built from commit <a href="https://github.com/sarang-kernel/mm3x3-sparse-schemes/tree/678567e161aca89afc6cfd34ccd9b21a44031e35"><code>678567e161ac</code></a> of <a href="https://github.com/sarang-kernel/mm3x3-sparse-schemes">sarang-kernel/mm3x3-sparse-schemes</a>, committed 16 December 2026, 04:39 UTC. Code is under the MIT licence; data, text and records are under CC BY 4.0. <a href="cite.html">How to cite</a>.</p>
+</div>
+</footer>
+</body>
+</html>

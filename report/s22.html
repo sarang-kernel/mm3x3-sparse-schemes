@@ -1,0 +1,302 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>22. Phase 18: reduction modulo p of flip components | Sparse rank-23 schemes</title>
+<meta name="description" content="Record of a computational search for sparse rank-23 schemes for 3x3 matrix multiplication: results, certificates, data and failures.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&family=Schibsted+Grotesk:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="../assets/site.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+<script defer src="../assets/site.js"></script>
+</head>
+<body data-root="../">
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+<div class="top-inner">
+<a class="brand" href="../index.html">Sparse rank-23 schemes<span class="brand-sub"> for 3×3 matrix multiplication</span></a>
+<nav class="nav" aria-label="Site"><a href="../index.html">Overview</a><a href="../results.html">Results</a><a href="../paper.html">Paper</a><a href="../report/index.html" aria-current="page">Report</a><a href="../phases.html">Phases</a><a href="../schemes.html">Schemes</a><a href="../ledger.html">Ledger</a><a href="../docs/index.html">Documents</a><a href="../files/index.html">Files</a><a href="../figures.html">Figures</a><a href="../references.html">References</a><a href="../downloads.html">Downloads</a><a href="../search.html">Search</a></nav>
+</div>
+</header>
+<div class="frame with-side">
+<aside class="side" aria-label="Section navigation"><p class="side-h"><a href="index.html">Campaign report</a></p><ol>
+<li><a href="abstract.html" data-slug="abstract">Abstract</a></li>
+<li><a href="s01.html" data-slug="s01"><span class="num">1</span>Introduction</a></li>
+<li><a href="s02.html" data-slug="s02"><span class="num">2</span>Problem, definitions and prior results</a></li>
+<li><a href="s03.html" data-slug="s03"><span class="num">3</span>Inherited material and earlier search lanes</a></li>
+<li><a href="s04.html" data-slug="s04"><span class="num">4</span>Methods, instruments and conventions</a></li>
+<li><a href="s05.html" data-slug="s05"><span class="num">5</span>Phase 1: exhaustive rebuilds, census and walks</a></li>
+<li><a href="s06.html" data-slug="s06"><span class="num">6</span>Phase 2: deeper neighbourhoods, symmetry and deformation</a></li>
+<li><a href="s07.html" data-slug="s07"><span class="num">7</span>Phase 3: checkable proofs and structurally different attacks</a></li>
+<li><a href="s08.html" data-slug="s08"><span class="num">8</span>Phase 4: the search for rank 22</a></li>
+<li><a href="s09.html" data-slug="s09"><span class="num">9</span>Phase 5, part one: the scored sweep of untried methods (design, exact methods, metaheuristic and physics-inspired methods)</a></li>
+<li><a href="s10.html" data-slug="s10"><span class="num">10</span>Phase 5, part two: continuous and bound methods, algebra and combinatorics, learning and reformulation methods</a></li>
+<li><a href="s11.html" data-slug="s11"><span class="num">11</span>Phase 6: clues from other fields, barriers and the four 139 classes</a></li>
+<li><a href="s12.html" data-slug="s12"><span class="num">12</span>Phases 7 and 8: public data, literature audit, the support-138 schemes and their isolation, computations prepared for a cluster</a></li>
+<li><a href="s13.html" data-slug="s13"><span class="num">13</span>Phase 9: the support-138 schemes on the pattern of R form a one-parameter family</a></li>
+<li><a href="s14.html" data-slug="s14"><span class="num">14</span>Phase 10: more members of the family, and searches that can go below 138</a></li>
+<li><a href="s15.html" data-slug="s15"><span class="num">15</span>Phase 11: fifty algorithms on independent starts, their configurations, and methods that start from R</a></li>
+<li><a href="s16.html" data-slug="s16"><span class="num">16</span>Phase 12: GPU flip-graph walks, lifting, and the CPU work beside them</a></li>
+<li><a href="s17.html" data-slug="s17"><span class="num">17</span>Phase 13: pattern-level rebuilds with every admissible pattern decided, and a rerun of the G02 walk settings</a></li>
+<li><a href="s18.html" data-slug="s18"><span class="num">18</span>Phase 14: certificate cores, the open sets of Phase 13, and rebuilds of a library of 142 patterns</a></li>
+<li><a href="s19.html" data-slug="s19"><span class="num">19</span>Phase 15: support-138 schemes near the library, and five-product rebuilds of the lowest library patterns</a></li>
+<li><a href="s20.html" data-slug="s20"><span class="num">20</span>Phase 16: six-product rebuilds of R in ascending removed support</a></li>
+<li><a href="s21.html" data-slug="s21"><span class="num">21</span>Phase 17: closure of Phase 16&#x27;s time-outs at raised limits</a></li>
+<li><a href="s22.html" data-slug="s22" aria-current="page"><span class="num">22</span>Phase 18: reduction modulo p of flip components</a></li>
+<li><a href="s23.html" data-slug="s23"><span class="num">23</span>Phase 19: excursions through rank 24 modulo p</a></li>
+<li><a href="s24.html" data-slug="s24"><span class="num">24</span>Phase 20: six-product rebuilds of R in strata 37 and 38, and a pilot of checked proofs</a></li>
+<li><a href="s25.html" data-slug="s25"><span class="num">25</span>Phase 21: checked proofs for the closures of strata 39 to 42</a></li>
+<li><a href="s26.html" data-slug="s26"><span class="num">26</span>Failures, errors and corrections</a></li>
+<li><a href="s27.html" data-slug="s27"><span class="num">27</span>Discussion and conclusions</a></li>
+<li><a href="s28.html" data-slug="s28"><span class="num">28</span>Reproducibility</a></li>
+<li><a href="s29.html" data-slug="s29"><span class="num">29</span>Re-verification and corrections</a></li>
+<li><a href="references.html" data-slug="references">References</a></li>
+<li><a href="appendix-a.html" data-slug="appendix-a">Appendix A. Run ledger</a></li>
+<li><a href="appendix-b.html" data-slug="appendix-b">Appendix B. Experiment records</a></li>
+<li><a href="appendix-c.html" data-slug="appendix-c">Appendix C. Failure log</a></li>
+<li><a href="appendix-d.html" data-slug="appendix-d">Appendix D. Experiments not to repeat</a></li>
+<li><a href="appendix-e.html" data-slug="appendix-e">Appendix E. Open items</a></li>
+<li><a href="appendix-f.html" data-slug="appendix-f">Appendix F. Scheme files and programs</a></li>
+</ol></aside>
+<main id="main" class="main">
+<p class="crumbs"><a href="index.html">Campaign report, version 1.4.1</a> / 22. Phase 18: reduction modulo p of flip components. Source: <a href="https://github.com/sarang-kernel/mm3x3-sparse-schemes/blob/678567e161aca89afc6cfd34ccd9b21a44031e35/campaign/phase12_gpu/paper/PAPER.md">campaign/phase12_gpu/paper/PAPER.md</a></p><details class="onpage" open><summary>In this section</summary><ol><li><a href="#sec-22-1">22.1 Why this phase</a></li><li><a href="#sec-22-2">22.2 Definitions</a></li><li><a href="#sec-22-3">22.3 The theorem</a></li><li><a href="#sec-22-4">22.4 Instruments, questions and controls</a></li><li><a href="#sec-22-5">22.5 Registration, review and amendment</a></li><li><a href="#sec-22-6">22.6 Results: the instances of the theorem</a></li><li><a href="#sec-22-7">22.7 Results: the dump checks</a></li><li><a href="#sec-22-8">22.8 Results: the census of the collection</a></li><li><a href="#sec-22-9">22.9 What Phase 18 establishes, and what it does not</a></li><li><a href="#sec-22-10">22.10 Failures, errors and corrections</a></li><li><a href="#sec-22-11">22.11 How Phase 18 led to Phase 19</a></li></ol></details><h2 id="sec-22">22. Phase 18: reduction modulo p of flip components</h2>
+<p>Phase 18 was registered on 27 November 2026 and ran on 27 and 28 November 2026 on the shared node, beside Phase 17. It replaced the exact breadth-first searches of dyadic flip components at rising support caps by a theorem: if a scheme over a ring between Z and <span class="math-i">\(\mathbb{Z}_{(p)}\)</span> is <span class="math-i">\(p\)</span>-primitive, its image modulo a prime <span class="math-i">\(p\)</span> admits no reduction, and the mod-<span class="math-i">\(p\)</span> flip component of that image is closed with no rank drop, then reduction modulo <span class="math-i">\(p\)</span> maps every flip path from the scheme into that component. A closed flip component modulo <span class="math-i">\(p\)</span> therefore bounds the support of every scheme that can be reached from the start by flips, at every cap and on every grid. It then computed the instances of the theorem for the known schemes of low support and ran a census of the mod-3 flip components of the collection of Heule, Kauers and Seidl. The registration is campaign/phase18_reduction/PREREG_phase18.md as amended by amendment 1 and pinned again in ledger entry 623 (the first version was pinned in entry 622); the results are entries 624, 625, 631 and 632 and RESULT_phase18.md; the review record is process/REVIEW_phase18.md. Paths in this section are relative to campaign/phase18_reduction.</p>
+<h3 id="sec-22-1">22.1 Why this phase</h3>
+<p>The exact breadth-first search of the flip component of Smirnov's 139 over Z[1/2] had been closed at support cap 144 in Phase 6 and at cap 145 in Phase 12, where it took 16,412,789 states and 13,731 s (Section <a class="xref" href="s16.html#sec-16-2-4">16.2.4</a>). Caps of 146 and above were listed as open (Section <a class="xref" href="s16.html#sec-16-6">16.6</a>), and the Phase 13 registration noted that cap 146 would need a compact state layout or about 1.3 TB of memory (PREREG_phase13.md, Section <a class="xref" href="s06.html#sec-6">6</a>). Each cap of this ladder costs more than the last and covers only one cap on one grid. In the planning round of Phase 18, Reviewers A and B observed that reduction modulo 3 maps dyadic flip paths into flip paths modulo 3 (entry 622). The mod-3 flip components of R and of Smirnov's scheme are small and were known from Phase 6, with 972 and 26,244 states. If the mapping holds, these finite components bound every flip path from R or from Smirnov's 139 over the dyadic rationals, at every cap. An unscored pilot on 27 November from 17:00 to 17:30Z confirmed the premises on R and on the four 139 schemes, found 26,244 states in the mod-3 component of each 139 scheme, and found that the dumped states of the Phase 10 components map into these components. Proving the mapping and checking it on data was therefore the logical way to retire the ladder.</p>
+<p>The phase was not expected to find a scheme of support at most 137. Any state of support at most 137, or of lower rank, met in a computation would have been handled as a lead (Section <a class="xref" href="s22.html#sec-22-4">22.4</a>).</p>
+<h3 id="sec-22-2">22.2 Definitions</h3>
+<p>Let <span class="math-i">\(p\)</span> be a prime and let O be a ring with <span class="math-i">\(\mathbb{Z} \subseteq O \subseteq \mathbb{Z}_{(p)}\)</span>, where <span class="math-i">\(\mathbb{Z}_{(p)}\)</span> is the set of rationals whose denominator is prime to <span class="math-i">\(p\)</span>. Examples are Z, Z[1/N] with <span class="math-i">\(p\)</span> not dividing N, and <span class="math-i">\(\mathbb{Z}_{(p)}\)</span> itself; for <span class="math-i">\(p\)</span> = 3, the dyadic rationals Z[1/2] are such a ring. A vector over <span class="math-i">\(\mathbb{Z}_{(p)}\)</span> is primitive if one of its coordinates is a unit of <span class="math-i">\(\mathbb{Z}_{(p)}\)</span>. A product is <span class="math-i">\(p\)</span>-primitive if its tensor <span class="math-i">\(u \otimes v \otimes w\)</span> is not divisible by <span class="math-i">\(p\)</span>; over O this holds exactly when each of the three factors is primitive. A scheme is <span class="math-i">\(p\)</span>-primitive if all its products are. Its image <span class="math-i">\(S&#x27;\)</span> is the list of the 23 products of the reductions modulo <span class="math-i">\(p\)</span> of primitive representatives of the factors. For a <span class="math-i">\(p\)</span>-primitive scheme over O, <span class="math-i">\(S&#x27;\)</span> is a scheme over <span class="math-i">\(\mathbb{F}_p\)</span> with 23 nonzero products.</p>
+<p>A flip takes two products whose factors in one slot are proportional, and moves part of one of the other factors from one product to the other with a multiplier <span class="math-i">\(L\)</span> (the formulas are in Appendix A of the registration); products with a zero factor are then deleted. A reduction merges two products that share two factors up to scalars, which lowers the rank. A mod-<span class="math-i">\(p\)</span> flip is the same move over <span class="math-i">\(\mathbb{F}_p\)</span> with every multiplier in <span class="math-i">\(\mathbb{F}_p^*\)</span>. The mod-<span class="math-i">\(p\)</span> component <span class="math-i">\(C(T)\)</span> of a scheme <span class="math-i">\(T\)</span> over <span class="math-i">\(\mathbb{F}_p\)</span> is the set of rank-23 states reachable from <span class="math-i">\(T\)</span> by mod-<span class="math-i">\(p\)</span> flips, up to the rescaling of products and their order. The component has no rank drop if no mod-<span class="math-i">\(p\)</span> flip of any of its states produces a zero product or a pair that admits a reduction; this is tested on every generated neighbour.</p>
+<h3 id="sec-22-3">22.3 The theorem</h3>
+<p>The theorems of this section and of Section <a class="xref" href="s23.html#sec-23">23</a> are numbered after the phases that proved them.</p>
+<p>Theorem 18. Let <span class="math-i">\(S\)</span> be a <span class="math-i">\(p\)</span>-primitive rank-23 scheme over O whose image <span class="math-i">\(S&#x27;\)</span> admits no reduction and has a finite mod-<span class="math-i">\(p\)</span> component <span class="math-i">\(C(S&#x27;)\)</span> with no rank drop. Let <span class="math-i">\(S = S_0, S_1, \ldots, S_m\)</span> be any sequence of rank-23 schemes over O in which each scheme arises from the previous one by one flip. Then every <span class="math-i">\(S_i\)</span> is <span class="math-i">\(p\)</span>-primitive, its image lies in <span class="math-i">\(C(S&#x27;)\)</span>, and the support of <span class="math-i">\(S_i\)</span> is at least the support of its image, which is at least the minimum support over <span class="math-i">\(C(S&#x27;)\)</span>.</p>
+<p>The proof in the registration is an induction along the path (PREREG_phase18.md, Section <a class="xref" href="s02.html#sec-2">2</a>). Suppose <span class="math-i">\(S_i\)</span> is <span class="math-i">\(p\)</span>-primitive with image in <span class="math-i">\(C\)</span>. The two products of a flip share a factor <span class="math-i">\(x\)</span> in one slot. Since <span class="math-i">\(\mathbb{Z}_{(p)}\)</span> is a valuation ring, every nonzero vector over it is a scalar times a primitive vector (the registration calls this step Gauss's lemma), so the two products can be written with primitive factors, as <span class="math-i">\(x \otimes y \otimes z\)</span> and <span class="math-i">\(x \otimes y_2 \otimes z_2\)</span>. In this form the flip gives <span class="math-i">\(x \otimes (y + \lambda y_2) \otimes z\)</span> and <span class="math-i">\(x \otimes y_2 \otimes (z_2 - \lambda z)\)</span> for one rational <span class="math-i">\(\lambda\)</span>, and the first new product has coefficients in O only if <span class="math-i">\(\lambda\)</span> is in <span class="math-i">\(\mathbb{Z}_{(p)}\)</span>. If <span class="math-i">\(p\)</span> divides <span class="math-i">\(\lambda\)</span>, the images do not change. Otherwise the images of the new products are those of the mod-<span class="math-i">\(p\)</span> flip of <span class="math-i">\(S_i&#x27;\)</span> with multiplier <span class="math-i">\(\bar\lambda\)</span>, which is one of the enumerated moves. Because <span class="math-i">\(C\)</span> has no rank drop, that mod-<span class="math-i">\(p\)</span> flip produces no zero product and no reducible pair, so the new products are <span class="math-i">\(p\)</span>-primitive and the new image is a flip neighbour of <span class="math-i">\(S_i&#x27;\)</span> inside <span class="math-i">\(C\)</span>. A reduction of <span class="math-i">\(S_{i+1}\)</span> over O would reduce to a reduction of its image, which <span class="math-i">\(C\)</span> excludes. Finally, reduction modulo <span class="math-i">\(p\)</span> cannot turn a zero coefficient into a nonzero one, so the support of a scheme is at least that of its image.</p>
+<p>Two corollaries are stated. No rank-22 scheme over O is reachable from <span class="math-i">\(S\)</span> by flips and the coded reductions (a zero product, or a pair sharing two factors up to scalars), since either would reduce to a rank drop modulo <span class="math-i">\(p\)</span>; more general rank reductions are not moves of this graph and are not covered. And if the components of the images of two schemes are disjoint, no flip path over O joins them.</p>
+<p>The scope is stated in the registration. Covered are all flips with any multiplier in O and any proportionality factor, at every support cap, on every grid, over every ring between Z and <span class="math-i">\(\mathbb{Z}_{(p)}\)</span>. A rational scheme is covered only along paths of <span class="math-i">\(p\)</span>-primitive states over <span class="math-i">\(\mathbb{Z}_{(p)}\)</span>; a flip with <span class="math-i">\(p\)</span> in a denominator leaves the class. Not covered are plus moves and every other step through rank 24, schemes that are not <span class="math-i">\(p\)</span>-primitive, and schemes not connected to the start by flips. The paper may therefore say &quot;no scheme connected to R by flips through rank-23 schemes over <span class="math-i">\(\mathbb{Z}_{(3)}\)</span> has support below 138&quot;, and never &quot;no scheme of support 137 over Z&quot;.</p>
+<h3 id="sec-22-4">22.4 Instruments, questions and controls</h3>
+<p>The mod-<span class="math-i">\(p\)</span> components were computed by <a class="path" href="https://github.com/sarang-kernel/mm3x3-sparse-schemes/blob/678567e161aca89afc6cfd34ccd9b21a44031e35/campaign/phase18_reduction/fbp.c"><code>fbp.c</code></a>, an exhaustive flip search for <span class="math-i">\(p\)</span> = 3, 5 or 7, written for this phase from <code>flipbfs.c</code> of Phase 6 with the same move set and canonical form. It adds a state limit, a support cap, a binary list of states and a rule for leads, and it counts rank drops on every generated neighbour before the visited test and before the cap test. An independent Python program, <a class="path" href="https://github.com/sarang-kernel/mm3x3-sparse-schemes/blob/678567e161aca89afc6cfd34ccd9b21a44031e35/campaign/phase18_reduction/lib18.py"><code>lib18.py</code></a>, repeats the search, computes images from primitive representatives, checks that a list of states is closed (every flip neighbour of every listed state is a rank-23 state in the list) and checks dumps of dyadic searches. The dyadic searches used <a class="path" href="https://github.com/sarang-kernel/mm3x3-sparse-schemes/blob/678567e161aca89afc6cfd34ccd9b21a44031e35/campaign/phase12_gpu/w3/bfsdy12.c"><code>bfsdy12.c</code></a> of Phase 12, pinned again here. A code-reading record with line numbers compares the move sets and canonical forms of the four programs (Appendix B of the registration). The theorem does not depend on any of these programs; its instances do.</p>
+<p>Question Q1 computed the instances. Its starts were R, R's exact variants (R's dyadic copy s138_exact.txt, which the results call R_m5, and the variants A and B), the 62 support-138 classes of Phase 10 (Section <a class="xref" href="s14.html#sec-14-1">14.1</a>, file s138_62_classes.json), and the four support-139 schemes. The 27 further classes found in Phase 11 (Section <a class="xref" href="s15.html#sec-15">15</a>), which bring the known support-138 classes to 89, were not among the starts of Phase 18 or of Phase 19; the registrations do not give a reason. R and Smirnov's scheme were run at <span class="math-i">\(p\)</span> = 3, 5 and 7, every other start at the first of these primes at which its premise holds: the scheme is exact of rank 23, no coefficient has <span class="math-i">\(p\)</span> in its denominator, every product is <span class="math-i">\(p\)</span>-primitive, the image is a scheme modulo <span class="math-i">\(p\)</span>, and the image admits no reduction. Each start was run by <a class="path" href="https://github.com/sarang-kernel/mm3x3-sparse-schemes/blob/678567e161aca89afc6cfd34ccd9b21a44031e35/campaign/phase18_reduction/fbp.c"><code>fbp.c</code></a> without a cap, with a limit of <span class="math-i">\(10^7\)</span> states, 6 CPU-hours and 10 GB. For closed components of at most <span class="math-i">\(2 \times 10^5\)</span> states, the Python search had to reproduce the list and the closure checker had to pass; larger closed components were checked on a seeded sample of 2,000 states. R at <span class="math-i">\(p\)</span> = 3 had to give 972 states and 12,960 edges, and Smirnov's scheme 26,244 states and 489,888 edges, the values of Phase 6.</p>
+<p>The dump checks tested the mechanism of the theorem on integer data. <a class="path" href="https://github.com/sarang-kernel/mm3x3-sparse-schemes/blob/678567e161aca89afc6cfd34ccd9b21a44031e35/campaign/phase12_gpu/w3/bfsdy12.c"><code>bfsdy12.c</code></a> was run from R's dyadic copy at denominators 8, 16 and 32 (caps 144, 142 and 142), from A and B at denominator 8 (cap 143) and from Smirnov's scheme at denominator 8 (cap 144), with every state dumped. Every dumped state had to be an exact scheme, 3-primitive, with its image in the start's mod-3 component and an image support at most its own. The first three dumps start from R's dyadic copy, s138_exact.txt, which the results call R_m5: <a class="path" href="https://github.com/sarang-kernel/mm3x3-sparse-schemes/blob/678567e161aca89afc6cfd34ccd9b21a44031e35/campaign/phase18_reduction/q18.py"><code>q18.py</code></a> defines R_m5 as this file, and its SHA-256 equals the digest pinned in entry 622 (q18_dumps.jsonl).</p>
+<p>Question Q2 was a census of the 17,376 schemes of the collection, each at the first prime at which its premise holds, ordered by image support, then exact support, then name. In stage 1 each start was run without a cap with a limit of <span class="math-i">\(10^6\)</span> states and 600 CPU-s. A start whose image lies in a closed component found earlier was recorded as a member of it and not run; membership was decided by a 64-bit hash of the canonical form, with a chance of a false match below <span class="math-i">\(M \times 2^{-64}\)</span> per start for <span class="math-i">\(M\)</span> stored hashes. Stage 2 would rerun truncated starts with a cap, and a check (q2check) would re-run 20 closed components with the closure checker and the Python search.</p>
+<p>A state other than the start with support at most 137, a rank drop, or a start whose image admits a reduction, was a lead: the task stops, the state is saved and verified modulo <span class="math-i">\(p\)</span>, and a lift to Q is attempted on its support pattern with the Phase 14 instrument. A start whose image has support at most 137 is recorded as a finding. The controls included a positive control (a support-140 state one flip above R must have the 972-state component), the regressions above, and negative controls in which the checks must fail: a dumped state changed by one denominator unit, a planted factor divisible by 3, a planted reducible pair, a list of states with a state removed, duplicated or changed, and the CPU and memory limits. The tests passed before the pin: 52 synthetic checks and 22 checks of a dry run of the driver (23 after the amendment).</p>
+<p>The phase used at most 16 compute processes, beside Phase 17, with 10 GB per process and a cap of 300 CPU-h, of which at most 50 for Q1.</p>
+<h3 id="sec-22-5">22.5 Registration, review and amendment</h3>
+<p>The plan was reviewed in four rounds (process/REVIEW_phase18.md). In round 1 Reviewers A and B proposed the reduction argument instead of a larger dyadic search. In round 2, on the brief, the scores were 9, 8.5 and 8, and Reviewer C checked that the induction is correct. Round 3, on draft 2 of the registration, approved with conditions (9.5 and 9 from Reviewers A and B), and round 4 approved draft 3 with 9.5, 9.5 and 9.5. The conditions were written into the theorem and the procedure: the primitivity step and the ring condition of the proof, the exclusion of plus moves and rank 24, the rank-drop corollary, a capped component defined as the set reached through states under the cap with the rank-drop test before the cap test, a test that the start's image admits no reduction, leads reported as findings over a finite field with an attempted lift, CPU limits instead of wall-clock limits, and a memory limit with allocation failures reported as errors. The code reviewer reviewed the programs in six rounds: three rounds of CHANGES with findings T1 to T33, approval in round 4 with two nits, a fifth round on the wrappers, and a sixth on amendment 1, which the code reviewer approved (process/REVIEW_phase18.md). The header of the registration, written before amendment 1, counts the rounds up to the fifth; entry 622 counts six rounds before amendment 1 (see the paragraph on amendment 1 below).</p>
+<p>Amendment 1 (entry 623). The first scored command of Q1 ran from 21:16:24Z to 21:50:11Z on 27 November. It submitted five tasks and then stopped with the message that the cap was reached: with a reserve of 9 CPU-hours for each task in flight, a sixth task did not fit the 50 CPU-h of Q1, and the submission loop treated this as the cap. This stopped early and could not exceed the cap. The amendment changed only the submission loop, which now waits for a task to end and tests again; a dry-run test of the wait was added, the tests were rerun, and the amended files were pinned again. The pin entry was written at the pin, before amendment 1: its fragment, last changed at 21:16:19Z on 27 November, has exactly the content of entry 622, which was merged at 21:16:02Z, and the hash chain verifies. That entry already counts six code-review rounds. Entry 623, merged at 21:58:41Z, records the review of amendment 1 separately, as an approval without a round number. The review record numbers that review as round 6 and counts five rounds before it, so the record and the ledger count the rounds differently; the records do not say which review entry 622 counted as its sixth round. The five rows of the first command stand, since the search program and the row computation were not changed: R at <span class="math-i">\(p\)</span> = 3 (972 states, 12,960 edges, regression equal), 5 (28,125 states) and 7 (268,912 states), and Smirnov's scheme at <span class="math-i">\(p\)</span> = 3 (26,244 states, 489,888 edges, regression equal) and 5 (3,515,625 states, sampled check), all closed with no rank drop.</p>
+<h3 id="sec-22-6">22.6 Results: the instances of the theorem</h3>
+<p>Q1 ran from 21:16Z on 27 November to 00:50:18Z on 28 November and used 12.826 CPU-h (entry 624). Of its 74 rows, 69 are CLOSED, 4 have no statement because <span class="math-i">\(p\)</span> divides a coefficient at 3, 5 and 7, and 1 is TRUNCATED. No component has a rank drop. Table 22.1 gives the components of R and of Smirnov's scheme.</p>
+<table>
+<thead>
+<tr>
+<th>start</th>
+<th><span class="math-i">\(p\)</span></th>
+<th>states</th>
+<th>edges</th>
+<th>minimum support</th>
+<th>status</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>R</td>
+<td>3</td>
+<td>972</td>
+<td>12,960</td>
+<td>138</td>
+<td>closed</td>
+</tr>
+<tr>
+<td>R</td>
+<td>5</td>
+<td>28,125</td>
+<td>720,000</td>
+<td>138</td>
+<td>closed</td>
+</tr>
+<tr>
+<td>R</td>
+<td>7</td>
+<td>268,912</td>
+<td>10,141,824</td>
+<td>138</td>
+<td>closed</td>
+</tr>
+<tr>
+<td>Smirnov's 139</td>
+<td>3</td>
+<td>26,244</td>
+<td>489,888</td>
+<td>139</td>
+<td>closed</td>
+</tr>
+<tr>
+<td>Smirnov's 139</td>
+<td>5</td>
+<td>3,515,625</td>
+<td>123,750,000</td>
+<td>139</td>
+<td>closed</td>
+</tr>
+<tr>
+<td>Smirnov's 139</td>
+<td>7</td>
+<td>10,000,000 (limit)</td>
+<td>173,146,564</td>
+<td>139 so far</td>
+<td>truncated</td>
+</tr>
+</tbody>
+</table>
+<p>Table 22.1 shows that the mod-<span class="math-i">\(p\)</span> components of R and of Smirnov's scheme are closed and small at <span class="math-i">\(p\)</span> = 3 and that every closed one has R's or Smirnov's support as its minimum.</p>
+<p>R's exact variants, and 58 of the 62 support-138 classes, have closed components with minimum 138 at the first prime at which their premise holds: 16 classes at <span class="math-i">\(p\)</span> = 3 (972 states), 25 at <span class="math-i">\(p\)</span> = 5 (28,125 states) and 17 at <span class="math-i">\(p\)</span> = 7 (268,912 states). The four classes c62_S138_v5_3, c62_S138_v6_5, c62_S138_vm7_10 and c62_S138_vm7_6 have no statement, because <span class="math-i">\(p\)</span> divides one of their coefficients at 3, 5 and 7. Lane A, c235e and class D have closed components of 26,244 states at <span class="math-i">\(p\)</span> = 3 with minimum 139. The independent Python search reproduced 50 component lists exactly (equal digests), and the closure check passed on all 69 closed rows, in full or on a sample. These counts fit the registered rule, a full check for closed components of at most <span class="math-i">\(2 \times 10^5\)</span> states: exactly 19 closed components are larger (R at <span class="math-i">\(p\)</span> = 7, the 17 classes at <span class="math-i">\(p\)</span> = 7 and Smirnov's scheme at <span class="math-i">\(p\)</span> = 5). The program's limit is <span class="math-i">\(2 \times 10^5\)</span> states (<a class="path" href="https://github.com/sarang-kernel/mm3x3-sparse-schemes/blob/678567e161aca89afc6cfd34ccd9b21a44031e35/campaign/phase18_reduction/q18.py"><code>q18.py</code></a>, constant Q1_FULLCHECK). Entry 624 describes the full check as applying to components of at most <span class="math-i">\(10^6\)</span> states, under which 68 components would have been checked in full; entry 638 corrects the wording of entry 624. The regressions for R and Smirnov's scheme at <span class="math-i">\(p\)</span> = 3 were equal. There was no lead and no finding.</p>
+<p>By the theorem, no scheme connected to R by flips through rank-23 schemes over <span class="math-i">\(\mathbb{Z}_{(3)}\)</span> has support below 138, and the same holds over <span class="math-i">\(\mathbb{Z}_{(5)}\)</span> and <span class="math-i">\(\mathbb{Z}_{(7)}\)</span>. No scheme connected in this way to Smirnov's scheme has support below 139 over <span class="math-i">\(\mathbb{Z}_{(3)}\)</span> or <span class="math-i">\(\mathbb{Z}_{(5)}\)</span>. The bound 138 holds in the same sense for R's exact variants and for the 58 classes with a statement, and the bound 139 for Lane A, c235e and class D (entry 632). The 62 classes are those of Phase 10; of the 89 known classes, the 27 of Phase 11 were not run.</p>
+<h3 id="sec-22-7">22.7 Results: the dump checks</h3>
+<p>The dumps ran from 00:50:40Z to 01:16:27Z on 28 November with 6 processes and used 0.518 CPU-h (entry 625). Table 22.2 gives the results.</p>
+<table>
+<thead>
+<tr>
+<th>dump</th>
+<th>states</th>
+<th>mod-3 component of the start</th>
+<th>states failing a check</th>
+<th>minimum exact support</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>R_m5, denominator 8, cap 144</td>
+<td>25,411</td>
+<td>972</td>
+<td>0</td>
+<td>138</td>
+</tr>
+<tr>
+<td>R_m5, denominator 16, cap 142</td>
+<td>45,067</td>
+<td>972</td>
+<td>0</td>
+<td>138</td>
+</tr>
+<tr>
+<td>R_m5, denominator 32, cap 142</td>
+<td>80,065</td>
+<td>972</td>
+<td>0</td>
+<td>138</td>
+</tr>
+<tr>
+<td>A, denominator 8, cap 143</td>
+<td>62,833</td>
+<td>972</td>
+<td>0</td>
+<td>138</td>
+</tr>
+<tr>
+<td>B, denominator 8, cap 143</td>
+<td>53,821</td>
+<td>972</td>
+<td>0</td>
+<td>138</td>
+</tr>
+<tr>
+<td>Smirnov's 139, denominator 8, cap 144</td>
+<td>900,515</td>
+<td>26,244</td>
+<td>0</td>
+<td>139</td>
+</tr>
+</tbody>
+</table>
+<p>Table 22.2 shows that all six dumps reproduced their registered sizes, and that every dumped state is an exact scheme, 3-primitive, with its image in the start's mod-3 component and an image support at most its own.</p>
+<p>The dumps confirm the mechanism of the proof on every state they hold; the Smirnov dump is the closed cap-144 component of Phase 6, whose size Phase 12 had reproduced (Section <a class="xref" href="s16.html#sec-16-2-4">16.2.4</a>). They retire the dyadic ladder at caps of 146 and above as an open computation, because the theorem covers every cap and every grid (entries 625 and 632).</p>
+<h3 id="sec-22-8">22.8 Results: the census of the collection</h3>
+<p>Q2 is an ordered sample. It ended in stage 1 when the phase reached its cap of 300 CPU-h, at 19:36:06Z on 28 November, after 286.51 CPU-h (entry 631). The premise held at <span class="math-i">\(p\)</span> = 3 for all 17,376 starts. The first 15,551 starts by image support, of image support 139 to 167, were processed; the other 1,825, of image support 167 to 186, were not run. Of the processed starts, 7,706 have closed components, all distinct, of 1 to 903,744 states; 4,348 are members of 672 components found earlier, two of them from Q1 (Smirnov's and class D's); and 3,497 were truncated at <span class="math-i">\(10^6\)</span> states and carry no statement. There was no rank drop, no lead and no image of support at most 137. Table 22.3 gives the minimum support of the closed components.</p>
+<table>
+<thead>
+<tr>
+<th>minimum support</th>
+<th>139</th>
+<th>141</th>
+<th>142</th>
+<th>143</th>
+<th>144</th>
+<th>145</th>
+<th>146</th>
+<th>147</th>
+<th>148</th>
+<th>149</th>
+<th>150</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>closed starts</td>
+<td>137</td>
+<td>235</td>
+<td>910</td>
+<td>399</td>
+<td>737</td>
+<td>793</td>
+<td>994</td>
+<td>891</td>
+<td>545</td>
+<td>711</td>
+<td>396</td>
+</tr>
+</tbody>
+</table>
+<table>
+<thead>
+<tr>
+<th>minimum support</th>
+<th>151</th>
+<th>152</th>
+<th>153</th>
+<th>154</th>
+<th>155</th>
+<th>156</th>
+<th>157</th>
+<th>158</th>
+<th>159</th>
+<th>161</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>closed starts</td>
+<td>182</td>
+<td>480</td>
+<td>77</td>
+<td>130</td>
+<td>30</td>
+<td>22</td>
+<td>17</td>
+<td>10</td>
+<td>9</td>
+<td>1</td>
+</tr>
+</tbody>
+</table>
+<p>Table 22.3 shows that the minima of the closed components range from 139 to 161 and that none is 140 or below 139.</p>
+<p>For 7,642 of the closed starts the minimum lies below the start's own support, by up to 24. For each closed start, no scheme connected to it by flips through rank-23 schemes over <span class="math-i">\(\mathbb{Z}_{(3)}\)</span> has support below its component's minimum. The registration does not identify starts that are equivalent under the support-preserving symmetries, so distinct components may be images of one another under these symmetries. Stage 2 and the registered re-check q2check did not run, because the cap was reached. The Q2 statements therefore rest on <a class="path" href="https://github.com/sarang-kernel/mm3x3-sparse-schemes/blob/678567e161aca89afc6cfd34ccd9b21a44031e35/campaign/phase18_reduction/fbp.c"><code>fbp.c</code></a> alone, with its agreement with the Python search on Q1 as the only check, and they are flagged as such.</p>
+<h3 id="sec-22-9">22.9 What Phase 18 establishes, and what it does not</h3>
+<p>Phase 18 establishes Theorem 18, with its written proof reviewed by three reviewers. The proof is not machine-checked. Its instances establish that every flip path through rank-23 schemes over <span class="math-i">\(\mathbb{Z}_{(3)}\)</span> from R, from R's exact variants or from 16 of the 62 classes stays at support 138 or above, that the same holds over <span class="math-i">\(\mathbb{Z}_{(5)}\)</span> or <span class="math-i">\(\mathbb{Z}_{(7)}\)</span> for the other classes with a statement, and that every such path over <span class="math-i">\(\mathbb{Z}_{(3)}\)</span> from one of the four support-139 schemes stays at 139 or above. Since Z[1/2] lies in <span class="math-i">\(\mathbb{Z}_{(3)}\)</span>, this covers every dyadic flip search of the campaign from these starts, at every cap and on every grid; in particular the flip component of Smirnov's 139 over Z[1/2] contains no scheme of support below 139 and no rank drop by the coded reductions, at any cap. The same bounds hold over <span class="math-i">\(\mathbb{Z}_{(5)}\)</span> and <span class="math-i">\(\mathbb{Z}_{(7)}\)</span> where the components were closed. The census adds lower bounds, over <span class="math-i">\(\mathbb{Z}_{(3)}\)</span>, on flip paths from the 7,706 collection schemes with closed components and from the 4,348 that lie in components found earlier.</p>
+<p>The instances are conditional on trusted code. They rest on the enumeration of <a class="path" href="https://github.com/sarang-kernel/mm3x3-sparse-schemes/blob/678567e161aca89afc6cfd34ccd9b21a44031e35/campaign/phase18_reduction/fbp.c"><code>fbp.c</code></a> and on its canonical form, with an independent Python search that agreed in full on 50 components and checked the others on samples. The census rests on <a class="path" href="https://github.com/sarang-kernel/mm3x3-sparse-schemes/blob/678567e161aca89afc6cfd34ccd9b21a44031e35/campaign/phase18_reduction/fbp.c"><code>fbp.c</code></a> alone and on 64-bit hashes for membership. The phase does not cover plus moves or any step through rank 24, which are the moves of the GPU walks; schemes that are not <span class="math-i">\(p\)</span>-primitive, such as schemes with thirds at <span class="math-i">\(p\)</span> = 3; paths that leave <span class="math-i">\(\mathbb{Z}_{(p)}\)</span> and return; general rank reductions; and schemes not connected to the start by flips. Smirnov's component at <span class="math-i">\(p\)</span> = 7 was truncated, 4 of the 62 classes have no statement, the 27 support-138 classes of Phase 11 were not run, and in the census 3,497 starts were truncated and 1,825 were not run. Nothing in Phase 18 is a statement about a scheme of support 137 over Z in general.</p>
+<h3 id="sec-22-10">22.10 Failures, errors and corrections</h3>
+<p>The first command of Q1 stopped after five tasks because the submission loop read a failed reserve test as the cap; amendment 1 corrected the loop before any statement depended on it, and the five rows were kept (Section <a class="xref" href="s22.html#sec-22-5">22.5</a>). Q2 ended at the phase cap in stage 1, so stage 2 and the registered sampled re-check did not run and its statements carry a flag. Several records describe the same computation in different terms: the limit of the full Python check (Section <a class="xref" href="s22.html#sec-22-6">22.6</a>), the name of R's dyadic start (Section <a class="xref" href="s22.html#sec-22-4">22.4</a>), and the count of code-review rounds and the merge time of the pin entry (Section <a class="xref" href="s22.html#sec-22-5">22.5</a>). The registration also says that Phases 8, 11 and 12 enumerated the dyadic flip components; by the paper, Smirnov's component was closed at cap 144 in Phase 6, and the registration itself takes its regression values from the program of Phase 6, so its list is incomplete, and Section <a class="xref" href="s22.html#sec-22-1">22.1</a> follows the paper.</p>
+<h3 id="sec-22-11">22.11 How Phase 18 led to Phase 19</h3>
+<p>Theorem 18 bounds every flip path at rank 23 but says nothing about steps through rank 24. Those steps are exactly what the successful GPU walks used: the walks that reached the 138 from collection starts in Phase 12 and in Phase 13 used plus transitions (Sections <a class="xref" href="s16.html#sec-16-2-1">16.2.1</a>, <a class="xref" href="s16.html#sec-16-3">16.3</a> and <a class="xref" href="s17.html#sec-17-7">17.7</a>). The census also showed that every closed mod-3 flip component of a collection scheme has a minimum of 139 or more, so flips through rank-23 schemes over <span class="math-i">\(\mathbb{Z}_{(3)}\)</span> cannot bring the 7,706 closed starts, or the 4,348 starts in components found earlier, to 138; it says nothing about the 3,497 truncated starts or the 1,825 that were not run. The records do not say whether hks13946 and hks15966 are among the closed starts: the census input names schemes by their collection identifiers, while hks13946 and hks15966 are indices of the strict start set of the earlier walks, and the mapping between the two is not in the records. The start hks142_nonperfect of G02 is a collection scheme after a change of basis (Section <a class="xref" href="s05.html#sec-5-6-2">5.6.2</a>); its published form, 12a3b2djm4n/i49w199c23ci-000, has a closed census component of 162 states with minimum support 147 (q18_q2.jsonl), but the walk of G02 started from the scheme in the changed basis, not from the published form that the census ran. Walks with plus transitions brought these three schemes to the 138. To bound the walks, the theorem had to be extended to paths that leave rank 23 by a plus move and return. Phase 19 did that.</p>
+<nav class="pn" aria-label="Previous and next section"><a rel="prev" href="s21.html">Previous: 21. Phase 17: closure of Phase 16&#x27;s time-outs at raised limits</a><a rel="next" href="s23.html">Next: 23. Phase 19: excursions through rank 24 modulo p</a></nav>
+</main>
+</div>
+<footer class="foot">
+<div class="foot-inner">
+<p>Built from commit <a href="https://github.com/sarang-kernel/mm3x3-sparse-schemes/tree/678567e161aca89afc6cfd34ccd9b21a44031e35"><code>678567e161ac</code></a> of <a href="https://github.com/sarang-kernel/mm3x3-sparse-schemes">sarang-kernel/mm3x3-sparse-schemes</a>, committed 16 December 2026, 04:39 UTC. Code is under the MIT licence; data, text and records are under CC BY 4.0. <a href="../cite.html">How to cite</a>.</p>
+</div>
+</footer>
+</body>
+</html>

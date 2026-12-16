@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>STYLE_AND_OUTLINE.md | Sparse rank-23 schemes</title>
+<meta name="description" content="Record of a computational search for sparse rank-23 schemes for 3x3 matrix multiplication: results, certificates, data and failures.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&family=Schibsted+Grotesk:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="../../assets/site.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+<script defer src="../../assets/site.js"></script>
+</head>
+<body data-root="../../">
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+<div class="top-inner">
+<a class="brand" href="../../index.html">Sparse rank-23 schemes<span class="brand-sub"> for 3×3 matrix multiplication</span></a>
+<nav class="nav" aria-label="Site"><a href="../../index.html">Overview</a><a href="../../results.html">Results</a><a href="../../paper.html">Paper</a><a href="../../report/index.html">Report</a><a href="../../phases.html">Phases</a><a href="../../schemes.html">Schemes</a><a href="../../ledger.html">Ledger</a><a href="../../docs/index.html" aria-current="page">Documents</a><a href="../../files/index.html">Files</a><a href="../../figures.html">Figures</a><a href="../../references.html">References</a><a href="../../downloads.html">Downloads</a><a href="../../search.html">Search</a></nav>
+</div>
+</header>
+<div class="frame no-side">
+
+<main id="main" class="main">
+<p class="crumbs"><a href="../index.html">Documents</a> / <a href="../../files/artifacts/index.html">artifacts</a> / STYLE_AND_OUTLINE.md</p><p class="meta">6.7 KB. <a href="https://github.com/sarang-kernel/mm3x3-sparse-schemes/blob/678567e161aca89afc6cfd34ccd9b21a44031e35/artifacts/STYLE_AND_OUTLINE.md">View on GitHub</a>, <a href="https://raw.githubusercontent.com/sarang-kernel/mm3x3-sparse-schemes/678567e161aca89afc6cfd34ccd9b21a44031e35/artifacts/STYLE_AND_OUTLINE.md">raw Markdown</a>.</p><article class="doc"><p>STYLE GUIDE AND OUTLINE FOR THE PAPER
+&quot;Searching for sparser rank-23 schemes for 3x3 matrix multiplication: a record of methods, certificates and failures&quot;</p>
+<p>A. HARD STYLE RULES (a script will reject the chapter if any is broken)</p>
+<ol>
+<li>No bullet points and no lists of any kind. No line may start with &quot;-&quot;, &quot;*&quot;, &quot;+&quot;, a bullet character, or &quot;1.&quot; / &quot;(a)&quot; style enumeration. Write connected prose paragraphs. Use &quot;First, ... Second, ...&quot; inside sentences when order matters. Markdown pipe tables ARE allowed for numeric results.</li>
+<li>No em dash (U+2014) and no en dash (U+2013) anywhere, and no &quot;--&quot; used as a dash. Write ranges as &quot;4 to 12 October&quot;, &quot;caps 140 to 158&quot;, &quot;k from -3 to 3&quot;. Use commas, colons, semicolons, parentheses or separate sentences instead of dashes. Hyphenated words (rank-23, mod-3, two-step) are fine.</li>
+<li>No promotional or filler vocabulary. Never use: leverage, utilize, robust, comprehensive, delve, seamless, cutting-edge, state-of-the-art, groundbreaking, game-changing, harness, unlock, empower, synergy, holistic, paradigm, tapestry, realm, intricate, meticulous, showcase, underscore, foster, navigate, journey, embark, elevate, streamline, transformative, innovative, revolutionize, vibrant, profound, notably, furthermore, moreover, crucial, crucially, pivotal, powerful, exciting, remarkable, boasts, bespoke, multifaceted, nuanced, myriad, plethora, essentially, arguably, unveil, spearhead, landscape, deep dive, key insight, it is important to note, it is worth noting, plays a key role, a testament to, in conclusion.</li>
+<li>Plain, simple English. Short sentences. Define every technical term the first time it appears in the chapter (or point to the section where it is defined). A reader with undergraduate linear algebra and some programming must be able to follow.</li>
+<li>Never mention any software assistant, worker, chat, session, kernel, tool call, artifact store, memory or reviewer of the writing process, and never mention a &quot;user&quot; or anyone &quot;asking&quot; for something. The study is described as the work of &quot;we&quot;. Exception: experiment #112 in Phase 5 was itself a generator-guided program search; describe it factually as an experiment, say that its generation step needs access to a generator service, and that the evolved heuristic is stored so that the scored run can be repeated without that service.</li>
+<li>Every method needs a LOGICAL reason. For each experiment write, in this order and as prose: why it was a reasonable next step (what earlier result, gap, theorem, cost argument or analogy made it worth testing, and what outcome would have changed our view), what exactly was done (object, ring or field, neighbourhood, solver, limits, parameters), how the instrument was checked (calibration gates, controls), what happened (numbers), and what the result does and does not show. &quot;Because it was requested&quot; or &quot;for completeness&quot; alone is NOT a reason.</li>
+<li>Numbers: copy every number exactly from the source bundle. If a number is not in the bundle, do not write it. Keep the distinction between proofs (UNSAT, INFEASIBLE, closed component, complete enumeration) and searches that simply found nothing, and say that a timeout decides nothing.</li>
+<li>Cite the archive file that holds the evidence for each experiment once, in parentheses, by its path as given in the bundle, for example (results/RESULT_phase3_trackP.md) or (phase5/S2_metaheuristics_physics/RESULT_phase5_S2.md). Cite literature by author and year, for example (Smirnov 2013), (Kauers and Moosbauer 2023), (Heule, Kauers and Seidl 2019), using results/REFERENCES.md.</li>
+<li>Failures get the same care as successes: say what went wrong, how it was detected, what it cost, how it was fixed, and what rule it led to.</li>
+</ol>
+<p>B. NOTATION AND NAMES (use consistently)
+T is the 3x3 matrix multiplication tensor, T = sum over x,y,z of A[x,y] B[y,z] C[x,z]. A scheme of rank r is a list of r products, each product a triple (u, v, w) of coefficient vectors of length 9. The support of a scheme is the number of nonzero coefficients in all u, v and w together. Brent equations: the 729 polynomial identities a scheme must satisfy. Hill layout: u is indexed 3<em>row+col of A, v is indexed 3</em>row+col of B, w is indexed 3*col+row of C. The objective (score) is rank first, then support, both smaller is better; the public baseline is Laderman's scheme of rank 23 and support 153. &quot;The 138&quot; or scheme R: the inherited exact rank-23 scheme of support 138 with coefficients plus or minus 2^k, k from -3 to 3. Schemes A and B: two further exact support-138 schemes found in Phase 5 and recognised as distinct in Phase 8. &quot;Smirnov's 139&quot;: Smirnov's 2013 rank-23 scheme of support 139 with coefficients plus or minus 1. The four support-139 classes: Smirnov, Lane A, c235e and class D. Mod p means arithmetic in the finite field with p elements; F2, F3, F5, F7. Lifting: turning a mod-p scheme into an exact rational scheme (Hensel lifting and rational reconstruction). Flip graph: the graph whose vertices are schemes and whose edges are flips (Kauers and Moosbauer). Gauge: the change of basis (X, Y, Z) in GL3 acting on all products; slot symmetries permute the roles of A, B, C. Gate A, B, C: the three calibration tests defined in Section 4.
+Phases: Phase 1 (4 to 12 October 2026), Phase 2 (13 to 18 October), Phase 3 (18 to 19 October), Phase 4 (19 to 20 October), Phase 5 (19 to 20 October), Phase 6 (20 to 21 October), Phase 7 (23 October), Phase 8 (23 to 28 October). Work done before Phase 1 by earlier search lanes is &quot;inherited work&quot;.</p>
+<p>C. OUTLINE (section numbers are fixed; write only your own section and use these numbers for cross references)
+1 Introduction. 2 Problem, definitions and prior results. 3 Inherited material and earlier search lanes. 4 Methods, instruments and conventions. 5 Phase 1: exhaustive rebuilds, census and walks. 6 Phase 2: deeper neighbourhoods, symmetry and deformation. 7 Phase 3: checkable proofs and structurally different attacks. 8 Phase 4: the search for rank 22. 9 Phase 5, part one: the scored sweep of untried methods (design, exact methods, metaheuristic and physics-inspired methods). 10 Phase 5, part two (continuous and bound methods, algebra and combinatorics, learning and reformulation methods). 11 Phase 6: clues from other fields, barriers and the four 139 classes. 12 Phases 7 and 8: public data, literature audit, the three 138s and their isolation, computations prepared for a cluster. 13 Failures, errors and corrections. 14 Discussion and conclusions. 15 Reproducibility. Appendices are generated from data files.</p>
+<p>D. FORMAT OF YOUR OUTPUT
+Markdown. Start with &quot;## N. Title&quot; for your section, then &quot;### N.1 ...&quot;, &quot;### N.2 ...&quot; subsections (and &quot;#### N.M.K&quot; if needed). Inline mathematics with <span class="math-i">\(...\)</span>. Pipe tables for numeric results, each followed by a sentence that states what the table shows. Aim for completeness over brevity: every experiment in your bundle must appear.</p>
+</article>
+</main>
+</div>
+<footer class="foot">
+<div class="foot-inner">
+<p>Built from commit <a href="https://github.com/sarang-kernel/mm3x3-sparse-schemes/tree/678567e161aca89afc6cfd34ccd9b21a44031e35"><code>678567e161ac</code></a> of <a href="https://github.com/sarang-kernel/mm3x3-sparse-schemes">sarang-kernel/mm3x3-sparse-schemes</a>, committed 16 December 2026, 04:39 UTC. Code is under the MIT licence; data, text and records are under CC BY 4.0. <a href="../../cite.html">How to cite</a>.</p>
+</div>
+</footer>
+</body>
+</html>

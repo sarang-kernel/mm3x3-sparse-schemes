@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Changelog | Sparse rank-23 schemes</title>
+<meta name="description" content="Record of a computational search for sparse rank-23 schemes for 3x3 matrix multiplication: results, certificates, data and failures.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&family=Schibsted+Grotesk:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="../../../../../../../../assets/site.css">
+<script defer src="../../../../../../../../assets/site.js"></script>
+</head>
+<body data-root="../../../../../../../../">
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+<div class="top-inner">
+<a class="brand" href="../../../../../../../../index.html">Sparse rank-23 schemes<span class="brand-sub"> for 3×3 matrix multiplication</span></a>
+<nav class="nav" aria-label="Site"><a href="../../../../../../../../index.html">Overview</a><a href="../../../../../../../../results.html">Results</a><a href="../../../../../../../../paper.html">Paper</a><a href="../../../../../../../../report/index.html">Report</a><a href="../../../../../../../../phases.html">Phases</a><a href="../../../../../../../../schemes.html">Schemes</a><a href="../../../../../../../../ledger.html">Ledger</a><a href="../../../../../../../../docs/index.html" aria-current="page">Documents</a><a href="../../../../../../../../files/index.html">Files</a><a href="../../../../../../../../figures.html">Figures</a><a href="../../../../../../../../references.html">References</a><a href="../../../../../../../../downloads.html">Downloads</a><a href="../../../../../../../../search.html">Search</a></nav>
+</div>
+</header>
+<div class="frame no-side">
+
+<main id="main" class="main">
+<p class="crumbs"><a href="../../../../../../../index.html">Documents</a> / <a href="../../../../../../../../files/campaign/index.html">campaign</a> / <a href="../../../../../../../../files/campaign/phase5/index.html">phase5</a> / <a href="../../../../../../../../files/campaign/phase5/S3_continuous_bounds/index.html">S3_continuous_bounds</a> / <a href="../../../../../../../../files/campaign/phase5/S3_continuous_bounds/archive/index.html">archive</a> / <a href="../../../../../../../../files/campaign/phase5/S3_continuous_bounds/archive/mm3x3_campaign_archive/index.html">mm3x3_campaign_archive</a> / <a href="../../../../../../../../files/campaign/phase5/S3_continuous_bounds/archive/mm3x3_campaign_archive/external/index.html">external</a> / <a href="../../../../../../../../files/campaign/phase5/S3_continuous_bounds/archive/mm3x3_campaign_archive/external/sparse3x3_docs/index.html">sparse3x3_docs</a> / CHANGELOG.md</p><p class="meta">3.3 KB. <a href="https://github.com/sarang-kernel/mm3x3-sparse-schemes/blob/678567e161aca89afc6cfd34ccd9b21a44031e35/campaign/phase5/S3_continuous_bounds/archive/mm3x3_campaign_archive/external/sparse3x3_docs/CHANGELOG.md">View on GitHub</a>, <a href="https://raw.githubusercontent.com/sarang-kernel/mm3x3-sparse-schemes/678567e161aca89afc6cfd34ccd9b21a44031e35/campaign/phase5/S3_continuous_bounds/archive/mm3x3_campaign_archive/external/sparse3x3_docs/CHANGELOG.md">raw Markdown</a>.</p><article class="doc"><h1 id="changelog">Changelog</h1>
+<h2 id="2026-10-04--v22">2026-10-04 — v2.2</h2>
+<ul>
+<li>Rank-22 attempts (E128–E131): <code>relax.c</code> BASE knob, <code>walk4s22.c</code>, 22-slot cores in <code>results/rank22/</code>; report II.14; paper section on rank 22.</li>
+</ul>
+<h2 id="2026-10-04--v21">2026-10-04 — v2.1</h2>
+<ul>
+<li>Pattern-deletion tests (<code>code/ancient.py</code>, E123–E126): no smaller scheme inside the pattern of the 138 (GF(3), GF(5), GF(7)) or of any known 139 (GF(3)); Egyptian-fraction cores (E127, uninformative). Report II.13, paper section 5.11, figure F9 updated.</li>
+</ul>
+<h2 id="2026-10-04--v20-research-archive">2026-10-04 — v2.0 (research archive)</h2>
+<ul>
+<li><code>paper/</code>: 12-page manuscript (LaTeX source, bibliography, compiled PDF).</li>
+<li><code>figures/</code>: 11 figures (PNG, PDF), generator script, CSV data behind every figure; two blog panels.</li>
+<li><a class="path" href="REPORT.md.html"><code>REPORT.md</code></a> Part II (cross-review, base-problem check, Navier–Stokes translation, relax walker, siblings, sandbox campaign, updated evidence map); <code>REPORT.html</code>.</li>
+<li><a class="path" href="START_HERE.md.html"><code>START_HERE.md</code></a>: reading order for the archive.</li>
+</ul>
+<h2 id="2026-10-04--v15">2026-10-04 — v1.5</h2>
+<ul>
+<li>Sandbox-scale relax campaign and identification (E121–E122); <code>data/new139_b_smirnov_neighbour.txt</code>.</li>
+</ul>
+<h2 id="2026-10-04--v14">2026-10-04 — v1.4</h2>
+<ul>
+<li><code>code/minsupp.py</code>: exact minimum-support SAT for small formats over GF(2), GF(3), GF(5); ledger E118–E120.</li>
+</ul>
+<h2 id="2026-10-04--v13">2026-10-04 — v1.3</h2>
+<ul>
+<li><code>code/relax.c</code>, <code>kits/laneB_relax_kit.tgz</code>: guided relax-and-tighten walker and campaign; ledger E111–E117.</li>
+<li><code>code/fliprank.py</code>, <code>code/walk4s24.c</code>, <code>results/rank24/</code>: relaxation tests E108–E110.</li>
+</ul>
+<h2 id="2026-10-04--v12">2026-10-04 — v1.2</h2>
+<ul>
+<li><code>kits/laneB2_help_bundle.tgz</code>: briefing and calibrated tools for the parallel Lane B (walk6s, signed Laderman core, split-core generator and screen, new 139).</li>
+<li><code>walk4s.c</code>: <code>REPORT_EVERY</code>; <code>data/laderman_core_signed.txt</code>, <code>data/new139.txt</code>; ledger E100–E107.</li>
+</ul>
+<h2 id="2026-10-04--v11">2026-10-04 — v1.1</h2>
+<ul>
+<li>Cross-review against the parallel Lane B repository (E093–E099); correction: the two 139 classes are one scheme.</li>
+<li><code>lane_b2/</code>: the parallel repository included verbatim with a provenance note.</li>
+<li><code>walk5s.c</code>: <code>REPORT_EVERY</code> environment variable (per-seed residual reporting).</li>
+<li><code>kits/laneB_merged_kit.tgz</code>: merged job kit (<code>run_merged.sh</code>, <code>select_cores.py</code>, <code>classify.py</code>).</li>
+<li><code>code/walk5_exactness_check.c</code>: the instrumented walk5 used for E096.</li>
+</ul>
+<h2 id="2026-10-04--codebase-v10-this-bundle">2026-10-04 — codebase v1.0 (this bundle)</h2>
+<ul>
+<li><code>experiments/EXPERIMENTS.md</code>: full ledger of every run (E001-E131) and measurement (M01-M10).</li>
+<li><code>docs/REPRODUCING.md</code>, <a class="path" href="https://github.com/sarang-kernel/mm3x3-sparse-schemes/blob/678567e161aca89afc6cfd34ccd9b21a44031e35/CITATION.cff"><code>CITATION.cff</code></a>, this changelog.</li>
+<li>Campaign results and raw sandbox outputs included.</li>
+</ul>
+<h2 id="2026-10-03--compute-kit-v4-run_allsh-job-selection">2026-10-03 — compute kit v4 (<code>run_all.sh</code> job selection)</h2>
+<ul>
+<li><code>ONLY</code>, <code>NJ1..NJ4</code>, <code>SKIP_SANITY</code>, <code>SCALE</code>, <code>JOBS</code> knobs; <code>collect</code> mode; per-job joblist files.</li>
+</ul>
+<h2 id="2026-10-03--compute-kit-v3">2026-10-03 — compute kit v3</h2>
+<ul>
+<li><code>run_all.sh</code>: build, sanity check, 250-seed chunks over all cores, <code>ALERT_le137.log</code>, results zip.</li>
+</ul>
+<h2 id="2026-10-03--compute-kit-v2">2026-10-03 — compute kit v2</h2>
+<ul>
+<li>Added <code>smirnov_core.txt</code>, <code>mirror_map.txt</code>, <code>pi.txt</code>, <code>ours138_mod3.txt</code>, <code>smirnov.txt</code> (v1 lacked them and segfaulted).</li>
+<li><code>fopen</code> guards with <code>cannot open ...</code> messages in <code>walk4s.c</code>, <code>walk5s.c</code>.</li>
+</ul>
+<h2 id="2026-10-03--compute-kit-v1">2026-10-03 — compute kit v1</h2>
+<ul>
+<li><code>walk4s.c</code>, <code>walk5s.c</code> (shape cap via <code>MAXSHAPE</code>), <code>dedupe.py</code>, <code>laderman_core.txt</code>, job README.</li>
+</ul>
+<h2 id="2026-10-02--03--lane-b-tools">2026-10-02 .. 03 — Lane B tools</h2>
+<ul>
+<li><code>orbit.py</code>, <code>orbit_sa.py</code> (Oct 2); <code>bp3.py</code>, <code>bprein.py</code>, <code>bpsat.py</code>, <a class="path" href="https://github.com/sarang-kernel/mm3x3-sparse-schemes/blob/678567e161aca89afc6cfd34ccd9b21a44031e35/campaign/phase5/S5_ml_reformulations_process/repair.py"><code>repair.py</code></a>, <code>battery.py</code> (Oct 3).</li>
+</ul>
+<h2 id="2026-10-01--handover-from-lane-a">2026-10-01 — handover from Lane A</h2>
+<ul>
+<li><code>walk3.c</code>, <code>walk4.c</code>, <code>walk5.c</code>, <code>flip3.c</code>, exact SAT and lift tools, cross-checkers, data files.</li>
+</ul>
+</article>
+</main>
+</div>
+<footer class="foot">
+<div class="foot-inner">
+<p>Built from commit <a href="https://github.com/sarang-kernel/mm3x3-sparse-schemes/tree/678567e161aca89afc6cfd34ccd9b21a44031e35"><code>678567e161ac</code></a> of <a href="https://github.com/sarang-kernel/mm3x3-sparse-schemes">sarang-kernel/mm3x3-sparse-schemes</a>, committed 16 December 2026, 04:39 UTC. Code is under the MIT licence; data, text and records are under CC BY 4.0. <a href="../../../../../../../../cite.html">How to cite</a>.</p>
+</div>
+</footer>
+</body>
+</html>

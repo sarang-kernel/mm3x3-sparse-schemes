@@ -1,0 +1,450 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>3×3 matmul hill: summary of all efforts (prior workers + this session), Oct 12 2026 (v4, phase 2 included) | Sparse rank-23 schemes</title>
+<meta name="description" content="Record of a computational search for sparse rank-23 schemes for 3x3 matrix multiplication: results, certificates, data and failures.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&family=Schibsted+Grotesk:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="../../../../../../../assets/site.css">
+<script defer src="../../../../../../../assets/site.js"></script>
+</head>
+<body data-root="../../../../../../../">
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+<div class="top-inner">
+<a class="brand" href="../../../../../../../index.html">Sparse rank-23 schemes<span class="brand-sub"> for 3×3 matrix multiplication</span></a>
+<nav class="nav" aria-label="Site"><a href="../../../../../../../index.html">Overview</a><a href="../../../../../../../results.html">Results</a><a href="../../../../../../../paper.html">Paper</a><a href="../../../../../../../report/index.html">Report</a><a href="../../../../../../../phases.html">Phases</a><a href="../../../../../../../schemes.html">Schemes</a><a href="../../../../../../../ledger.html">Ledger</a><a href="../../../../../../../docs/index.html" aria-current="page">Documents</a><a href="../../../../../../../files/index.html">Files</a><a href="../../../../../../../figures.html">Figures</a><a href="../../../../../../../references.html">References</a><a href="../../../../../../../downloads.html">Downloads</a><a href="../../../../../../../search.html">Search</a></nav>
+</div>
+</header>
+<div class="frame no-side">
+
+<main id="main" class="main">
+<p class="crumbs"><a href="../../../../../../index.html">Documents</a> / <a href="../../../../../../../files/campaign/index.html">campaign</a> / <a href="../../../../../../../files/campaign/phase4/index.html">phase4</a> / <a href="../../../../../../../files/campaign/phase4/trackA/index.html">trackA</a> / <a href="../../../../../../../files/campaign/phase4/trackA/archive/index.html">archive</a> / <a href="../../../../../../../files/campaign/phase4/trackA/archive/mm3x3_campaign_archive/index.html">mm3x3_campaign_archive</a> / <a href="../../../../../../../files/campaign/phase4/trackA/archive/mm3x3_campaign_archive/results/index.html">results</a> / ALL_EFFORTS_SUMMARY.md</p><p class="meta">9.9 KB. <a href="https://github.com/sarang-kernel/mm3x3-sparse-schemes/blob/678567e161aca89afc6cfd34ccd9b21a44031e35/campaign/phase4/trackA/archive/mm3x3_campaign_archive/results/ALL_EFFORTS_SUMMARY.md">View on GitHub</a>, <a href="https://raw.githubusercontent.com/sarang-kernel/mm3x3-sparse-schemes/678567e161aca89afc6cfd34ccd9b21a44031e35/campaign/phase4/trackA/archive/mm3x3_campaign_archive/results/ALL_EFFORTS_SUMMARY.md">raw Markdown</a>.</p><article class="doc"><h1 id="33-matmul-hill-summary-of-all-efforts-prior-workers--this-session-oct-12-2026-v4-phase-2-included">3×3 matmul hill: summary of all efforts (prior workers + this session), Oct 12 2026 (v4, phase 2 included)</h1>
+<h2 id="standing">Standing</h2>
+<table>
+<thead>
+<tr>
+<th></th>
+<th></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Hill baseline (Laderman)</td>
+<td>153</td>
+</tr>
+<tr>
+<td>Best public, submittable now</td>
+<td>Smirnov 139 (+14)</td>
+</tr>
+<tr>
+<td>Best in hand</td>
+<td>138 (+15), provenance unresolved (handover credits C. Sharma et al.)</td>
+</tr>
+<tr>
+<td>Found below 138</td>
+<td>nothing, by any effort</td>
+</tr>
+<tr>
+<td>Submitted to the hill</td>
+<td>nothing yet</td>
+</tr>
+</tbody>
+</table>
+<h2 id="a-prior-workers-from-handovermd-the-mm3x3-package-lane-b-archives">A. Prior workers (from HANDOVER.md, the mm3x3 package, Lane B archives)</h2>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>Who</th>
+<th>What</th>
+<th>Result</th>
+<th>Verified by us</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>P1</td>
+<td>Earlier workers (mod-2 lane)</td>
+<td>Mod-2 flip-graph walks, annealing, parallel tempering; seeds from all 17,376 published schemes</td>
+<td>Everything converged to Smirnov's 139; best other families 140/141</td>
+<td>Not re-run (reported in handover)</td>
+</tr>
+<tr>
+<td>P2</td>
+<td>Earlier workers (mod-2 lane)</td>
+<td>Exact SAT mod 2 around Smirnov's 139</td>
+<td>All 8,855 four-product and all 33,649 five-product rebuilds impossible at 138 (DRAT-certified; 200 checked in Lean)</td>
+<td>Not re-run</td>
+</tr>
+<tr>
+<td>P3</td>
+<td>Earlier workers</td>
+<td>Unconstrained mod-3 walks</td>
+<td>Floor 139 near Smirnov</td>
+<td>Not re-run</td>
+</tr>
+<tr>
+<td>P4</td>
+<td>Lane A</td>
+<td>Mod-3 walk with Smirnov's 81 core entries planted + support cap (walk3)</td>
+<td><strong>Found the 138</strong> (handover: reproduced from C. Sharma et al., Sep 30 2026)</td>
+<td>Yes: 138 exact over Q</td>
+</tr>
+<tr>
+<td>P5</td>
+<td>Lane A</td>
+<td>Capped walks around the 138 at cap 137 (wipe 9–21 products); one core product unplanted; Smirnov's core in 9 other bases</td>
+<td>0/2,400; 0/540; 0 hits (540 runs each)</td>
+<td>Not re-run</td>
+</tr>
+<tr>
+<td>P6</td>
+<td>Lane A</td>
+<td>Mod-5 capped walk</td>
+<td>Too weak from scratch; 0/800 around the 138 at cap 137</td>
+<td>Not re-run</td>
+</tr>
+<tr>
+<td>P7</td>
+<td>Lane A</td>
+<td>Exact mod-3 SAT: 5 random 4-product sets; self-mirror slots + any 1 mirrored pair</td>
+<td>No 137; the 10 one-pair cases proven</td>
+<td>Partly: we later did all 8,855 (row 6 below)</td>
+</tr>
+<tr>
+<td>P8</td>
+<td>Lane A</td>
+<td>Exact assembly from aligned parts (CP-SAT), 95-part library</td>
+<td>Optimum 138 (proven); library too uniform</td>
+<td>Not re-run</td>
+</tr>
+<tr>
+<td>P9</td>
+<td>Earlier workers</td>
+<td>Continuous deformation, real random starts, cyclic/transpose symmetry classes, CP-SAT, crossover, plain global SAT</td>
+<td>All failed</td>
+<td>Not re-run</td>
+</tr>
+<tr>
+<td>P10</td>
+<td>mm3x3 package</td>
+<td>Mode C (symmetric) 34,380 + mode D 55,260 cap-137 walk starts, ~41 h on 16 threads</td>
+<td>0 hits; ~70% end 1 identity short = the 138 minus one entry (identity 115)</td>
+<td>Yes: counts and near-miss reproduced</td>
+</tr>
+<tr>
+<td>P11</td>
+<td>mm3x3 package</td>
+<td>Mode E: ban one mirror orbit of the 138's entries</td>
+<td>Even cap 138 drops to 0/30, so the walk funnels only into the 138</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>P12</td>
+<td>mm3x3 package</td>
+<td>Exact symmetric SAT proof: 3 self-mirror + 3 of 10 mirrored pairs (120 cases)</td>
+<td>5/120 done, all UNSAT (3.3–14.8 h each); 115 open</td>
+<td>Yes: logs agree</td>
+</tr>
+<tr>
+<td>P13</td>
+<td>mm3x3 package (not packaged)</td>
+<td>GL(3,3)^3 gauge-orbit scan; ~20,300 alternative cores; hypergraph/SDP relaxations; continuation from 4,812 published schemes</td>
+<td>138 minimal in its orbit; nothing below 139</td>
+<td>No: data not in archives</td>
+</tr>
+<tr>
+<td>P14</td>
+<td>Lane B (both sessions)</td>
+<td>Shape cap MAXSHAPE=3</td>
+<td>Hit rate on the 138 rises from 3/10 to 7–8/10</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>P15</td>
+<td>Lane B</td>
+<td>565 mirror-compatible core orbits (287 scanned); 6,000 shape-capped seeds in Smirnov's basin; cyclic Z3 cores (44 orbits)</td>
+<td>No other core reaches Smirnov's results; no 137</td>
+<td>Core count yes; runs not re-run</td>
+</tr>
+<tr>
+<td>P16</td>
+<td>Lane B</td>
+<td>Symmetric SAT k=3 backbones; GF(5) m=4 on 13 random sets</td>
+<td>Backbone B UNSAT; backbone A 15/60 uncapped; GF(5) sets UNSAT</td>
+<td>Partly (GF(5) spot checks reproduced)</td>
+</tr>
+<tr>
+<td>P17</td>
+<td>Lane B</td>
+<td>Proven structural laws: single-sided GL3(F3) sweep minimal at 138; cyclic schemes have support ≡ 0 mod 3</td>
+<td>Proven (exhaustive / counting)</td>
+<td>Sweep yes</td>
+</tr>
+</tbody>
+</table>
+<h2 id="b-this-session">B. This session</h2>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>Who</th>
+<th>What</th>
+<th>Result</th>
+<th>Verified by us</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>S1</td>
+<td>This session</td>
+<td>Verified bundle + 3 archives from first principles</td>
+<td>All valid; the 3 archives are one 138 (byte-identical); no 137 anywhere</td>
+<td>—</td>
+</tr>
+<tr>
+<td>S2</td>
+<td>This session</td>
+<td>Spec review, retrospective, submission package</td>
+<td>Smirnov 139 + the 138 pass all rules; packaged, not submitted</td>
+<td>—</td>
+</tr>
+<tr>
+<td>S3</td>
+<td>This session</td>
+<td>Tool audit</td>
+<td>Two inherited tools valid only mod 3 (silent empty searches); mirror needs scaling (−2)^k</td>
+<td>—</td>
+</tr>
+<tr>
+<td>S4</td>
+<td>This session</td>
+<td>Scaled-mirror symmetric exact SAT, k=1, budget 137</td>
+<td>20/20 UNSAT at p=5 and p=7</td>
+<td>—</td>
+</tr>
+<tr>
+<td>S5</td>
+<td>This session</td>
+<td>Same, k=2 at p=5</td>
+<td>3 UNSAT, 42 timeouts</td>
+<td>—</td>
+</tr>
+<tr>
+<td>S6</td>
+<td>This session</td>
+<td>Every 4-product rebuild of the 138, mod 3</td>
+<td>8,855/8,855 UNSAT (23.7 CPU-h)</td>
+<td>—</td>
+</tr>
+<tr>
+<td>S7</td>
+<td>This session</td>
+<td>Every 4-product rebuild of the 138, mod 5</td>
+<td>8,855/8,855 UNSAT (112 CPU-h)</td>
+<td>—</td>
+</tr>
+<tr>
+<td>S8</td>
+<td>This session</td>
+<td>Mod-3 flip graph from schoolbook (no Smirnov input)</td>
+<td>Best 143; couldn't recover 139/138; the 143 has Smirnov's core</td>
+<td>—</td>
+</tr>
+<tr>
+<td>S9</td>
+<td>This session</td>
+<td>70-walk population → core classes → planting</td>
+<td>7 new core classes (144–162), same block shape; none improved; planting only works on Smirnov's core</td>
+<td>—</td>
+</tr>
+<tr>
+<td>S10</td>
+<td>This session</td>
+<td>Every 4-product rebuild of the new-core 144</td>
+<td>8,855/8,855 UNSAT (33.4 CPU-h)</td>
+<td>—</td>
+</tr>
+<tr>
+<td>S11</td>
+<td>This session</td>
+<td>Column generation with exact pricing</td>
+<td>LPs vacuous (rank LP = 1, support LP ≤ 27); finds only Smirnov</td>
+<td>—</td>
+</tr>
+<tr>
+<td>S12</td>
+<td>This session</td>
+<td>Recombination MIP over symmetric copies</td>
+<td>Check failed (can't find the known 139)</td>
+<td>—</td>
+</tr>
+<tr>
+<td>S13</td>
+<td>This session</td>
+<td>Rank-22 flip walks mod 5</td>
+<td>45 seeds × 10M steps: no rank 22</td>
+<td>—</td>
+</tr>
+<tr>
+<td>S14</td>
+<td>This session</td>
+<td>Speed-up: Kruskal filter + span restriction</td>
+<td>72–90% of instances proven without SAT; 5-product sweep ~208 h → 5.7 h</td>
+<td>—</td>
+</tr>
+<tr>
+<td>S15</td>
+<td>This session</td>
+<td>Every 5-product rebuild of the 138, mod 3</td>
+<td>33,649/33,649 UNSAT (5.7 h)</td>
+<td>—</td>
+</tr>
+<tr>
+<td>S16</td>
+<td>This session</td>
+<td>Literature check</td>
+<td>Rank ≥ 22 proven for integer schemes (arXiv 2610.01639)</td>
+<td>—</td>
+</tr>
+<tr>
+<td>S17</td>
+<td>This session</td>
+<td>Idea 0: product distance 139↔138; all 4- and 5-product rebuilds of the 139 mod 3 at 138</td>
+<td>distance 19; all UNSAT; gate C passed</td>
+<td>—</td>
+</tr>
+<tr>
+<td>S18</td>
+<td>This session</td>
+<td>Idea 2: structured 6–12-product neighbourhoods</td>
+<td>10/10 size 6–7 timeouts (open); 8–12 not run</td>
+<td>—</td>
+</tr>
+<tr>
+<td>S19</td>
+<td>This session</td>
+<td>Idea 5: MAP-Elites launch 1 (17,962 mutations) and 2 (+28 HKS cell bests, 17,004 mutations)</td>
+<td>115 → 134 cells; top 138/142/142/144 unchanged</td>
+<td>—</td>
+</tr>
+<tr>
+<td>S20</td>
+<td>This session</td>
+<td>HKS census: 17,376 schemes verified, basis-descended mod 3, core-classified</td>
+<td>best 139; best non-Smirnov 142 ×2; 28 classes</td>
+<td>—</td>
+</tr>
+<tr>
+<td>S21</td>
+<td>This session</td>
+<td>Every 4-product rebuild of both HKS 142s, mod 3, at 141</td>
+<td>8,855/8,855 UNSAT each (655 + 1,438 solver instances after Kruskal)</td>
+<td>—</td>
+</tr>
+<tr>
+<td>S22</td>
+<td>This session</td>
+<td>2025–26 low-addition schemes (52, 55, 56, 58, 60 additions) rebuilt and measured</td>
+<td>supports 149–177; 148–155 after basis change; all in known classes</td>
+<td>—</td>
+</tr>
+<tr>
+<td>S23</td>
+<td>This session</td>
+<td>Cyclic-subspace exact search on the six BILR schemes</td>
+<td>147: k3 84/84, k4 118/126 UNSAT; 150: k3 84/84, k4 94 UNSAT + 16 timeouts of 110 done; 153: k3 163/165; chain continuing</td>
+<td>—</td>
+</tr>
+</tbody>
+</table>
+<p>| S25 | This session (phase 2) | Phase 2: route 139→138 exact first step (≤3 products) + sampled 3–5 freed + 6–8 freed both directions | 21,660 + 18,504 UNSAT; 53 UNSAT/140 timeouts; 0 SAT | — |
+| S26 | This session (phase 2) | Phase 2: idea 3 deformation analysis | zero-preserving dims 1 (138) / 3 (139); asymptotic degeneration, no finite 137 | — |
+| S27 | This session (phase 2) | Phase 2: every 5-product rebuild of the 138, mod 5 | 3,066/3,066 solver UNSAT + 13,831 Kruskal; complete | — |
+| S28 | This session (phase 2) | Phase 2: cyclic cleanup + deferred levels (186 k3, 201 k3) | all 3-generator levels complete; 4-generator open cases 4/31/13 | — |
+| S29 | This session (phase 2) | Phase 2: 42 open mirror k=2 p=5 cases + gauge-free variant | 18 (+10 gauge-free) UNSAT; 24 open | — |
+| S30 | This session (phase 2) | Phase 2: ten structured 6–7-product neighbourhoods, 24 h | 4 UNSAT (size 6); 6 open (size 7) | — |
+| S31 | This session (phase 2) | Phase 2: symmetric 9-product cases — Kruskal + pilot | 20/120 Kruskal UNSAT; pilot 0/6 in 4 h; full run not launched | — |
+| S32 | This session (phase 2) | Phase 2: symmetry census of 17,376 schemes | 4 symmetric schemes only (138, Laderman, two cyclic BILR) | — |
+| S33 | This session (post-phase 2) | Flip-graph components between 5 schemes at support cap 150 | 138 ↔ flip139 and HKS c235e → Smirnov connected; 138 never &gt;4 shared with any ±1 139 | — |
+| S34 | This session (phase 3, track T) | Analytic lower bound on support of any rank-23 scheme | per slot ≥ 29, support ≥ 87, any field | — |
+| S35 | This session (phase 3, track G) | Global unplanted support-bounded SAT ladder, p = 2 and 3 | find-gates timed out; B = 69 UNSAT; B = 80 open after 16 CPU-h | — |
+| S36 | This session (phase 3, track P) | DRAT proof logging + drat-trim on 103 sampled UNSAT certificates | 102/103 VERIFIED, 1 timeout, 0 rejected; gates pass | — |
+| S37 | This session (phase 3, track P) | Cube-and-conquer on the six 7-product neighbourhoods | gate pass; 74/3,066 cubes (44 UNSAT, 30 timeouts); all 6 open | — |</p>
+<h2 id="combined-certificates-around-the-138-and-smirnovs-139">Combined certificates around the 138 and Smirnov's 139</h2>
+<table>
+<thead>
+<tr>
+<th>Neighbourhood</th>
+<th>Mod 2</th>
+<th>Mod 3</th>
+<th>Mod 5</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Smirnov 139, rebuild ≤ 5 products, budget 138</td>
+<td>all impossible (P2)</td>
+<td>all UNSAT (S17)</td>
+<td>—</td>
+</tr>
+<tr>
+<td>The 138, rebuild ≤ 4 products, budget 137</td>
+<td>blind (138 invisible mod 2)</td>
+<td>all UNSAT (S6)</td>
+<td>all UNSAT (S7)</td>
+</tr>
+<tr>
+<td>The 138, rebuild 5 products, budget 137</td>
+<td>blind</td>
+<td>all UNSAT (S15)</td>
+<td>all UNSAT (S27)</td>
+</tr>
+<tr>
+<td>The 138, symmetric 9-product cases</td>
+<td>—</td>
+<td>5/120 UNSAT (P12); 20/120 by Kruskal (S31)</td>
+<td>—</td>
+</tr>
+<tr>
+<td>The 138, 10 structured 6–7-product neighbourhoods, budget 137</td>
+<td>—</td>
+<td>4 size-6 UNSAT at 24 h (S30); 6 size-7 open after 24 h and a partial cube pass (S37)</td>
+<td>—</td>
+</tr>
+<tr>
+<td>HKS 142 ×2, rebuild ≤ 4 products, budget 141</td>
+<td>—</td>
+<td>all UNSAT (S21)</td>
+<td>—</td>
+</tr>
+<tr>
+<td>C01 144, rebuild ≤ 4 products, budget 143</td>
+<td>—</td>
+<td>all UNSAT (S10)</td>
+<td>—</td>
+</tr>
+<tr>
+<td>Cyclic 147 / 150 / 153, any 3 generators, budget support − 3</td>
+<td>—</td>
+<td>84/84; 84/84; 163/165 (S23)</td>
+<td>—</td>
+</tr>
+</tbody>
+</table>
+<h2 id="lower-bound-phase-3">Lower bound (phase 3)</h2>
+<p>Any rank-23 scheme over any field has support ≥ 87 (each factor slot ≥ 29); known schemes have per-slot 44–51 (S34).  Global SAT could not improve this computationally (S35).</p>
+</article>
+</main>
+</div>
+<footer class="foot">
+<div class="foot-inner">
+<p>Built from commit <a href="https://github.com/sarang-kernel/mm3x3-sparse-schemes/tree/678567e161aca89afc6cfd34ccd9b21a44031e35"><code>678567e161ac</code></a> of <a href="https://github.com/sarang-kernel/mm3x3-sparse-schemes">sarang-kernel/mm3x3-sparse-schemes</a>, committed 16 December 2026, 04:39 UTC. Code is under the MIT licence; data, text and records are under CC BY 4.0. <a href="../../../../../../../cite.html">How to cite</a>.</p>
+</div>
+</footer>
+</body>
+</html>

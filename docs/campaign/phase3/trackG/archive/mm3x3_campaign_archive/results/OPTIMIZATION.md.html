@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Making the exact rebuild sweeps cheaper (measured Oct 8 2026) | Sparse rank-23 schemes</title>
+<meta name="description" content="Record of a computational search for sparse rank-23 schemes for 3x3 matrix multiplication: results, certificates, data and failures.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&family=Schibsted+Grotesk:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="../../../../../../../assets/site.css">
+<script defer src="../../../../../../../assets/site.js"></script>
+</head>
+<body data-root="../../../../../../../">
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+<div class="top-inner">
+<a class="brand" href="../../../../../../../index.html">Sparse rank-23 schemes<span class="brand-sub"> for 3×3 matrix multiplication</span></a>
+<nav class="nav" aria-label="Site"><a href="../../../../../../../index.html">Overview</a><a href="../../../../../../../results.html">Results</a><a href="../../../../../../../paper.html">Paper</a><a href="../../../../../../../report/index.html">Report</a><a href="../../../../../../../phases.html">Phases</a><a href="../../../../../../../schemes.html">Schemes</a><a href="../../../../../../../ledger.html">Ledger</a><a href="../../../../../../../docs/index.html" aria-current="page">Documents</a><a href="../../../../../../../files/index.html">Files</a><a href="../../../../../../../figures.html">Figures</a><a href="../../../../../../../references.html">References</a><a href="../../../../../../../downloads.html">Downloads</a><a href="../../../../../../../search.html">Search</a></nav>
+</div>
+</header>
+<div class="frame no-side">
+
+<main id="main" class="main">
+<p class="crumbs"><a href="../../../../../../index.html">Documents</a> / <a href="../../../../../../../files/campaign/index.html">campaign</a> / <a href="../../../../../../../files/campaign/phase3/index.html">phase3</a> / <a href="../../../../../../../files/campaign/phase3/trackG/index.html">trackG</a> / <a href="../../../../../../../files/campaign/phase3/trackG/archive/index.html">archive</a> / <a href="../../../../../../../files/campaign/phase3/trackG/archive/mm3x3_campaign_archive/index.html">mm3x3_campaign_archive</a> / <a href="../../../../../../../files/campaign/phase3/trackG/archive/mm3x3_campaign_archive/results/index.html">results</a> / OPTIMIZATION.md</p><p class="meta">3.0 KB. <a href="https://github.com/sarang-kernel/mm3x3-sparse-schemes/blob/678567e161aca89afc6cfd34ccd9b21a44031e35/campaign/phase3/trackG/archive/mm3x3_campaign_archive/results/OPTIMIZATION.md">View on GitHub</a>, <a href="https://raw.githubusercontent.com/sarang-kernel/mm3x3-sparse-schemes/678567e161aca89afc6cfd34ccd9b21a44031e35/campaign/phase3/trackG/archive/mm3x3_campaign_archive/results/OPTIMIZATION.md">raw Markdown</a>.</p><article class="doc"><h1 id="making-the-exact-rebuild-sweeps-cheaper-measured-oct-8-2026">Making the exact rebuild sweeps cheaper (measured Oct 8 2026)</h1>
+<h2 id="where-the-time-went-c01-m4-sweep-8855-instances-334-solver-cpu-h">Where the time went (C01 m=4 sweep, 8855 instances, 33.4 solver CPU-h)</h2>
+<ul>
+<li>Python process startup: 4.3% of wall. CNF encoding plus solver load: ~0.4 s of a 2–12 s instance. <strong>85–95% is the SAT search itself.</strong></li>
+<li>Instance cost is uniform: the slowest 10% of instances account for only 18% of the time.</li>
+</ul>
+<h2 id="levers-measured">Levers measured</h2>
+<table>
+<thead>
+<tr>
+<th>lever</th>
+<th>gain</th>
+<th>notes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>incremental solver (one CNF, counter starts and support bound as assumptions)</td>
+<td>~6%</td>
+<td>correct (3/3 calibration SAT, 6/6 UNSAT agree), but few learned clauses carry across subsets</td>
+</tr>
+<tr>
+<td>SAT backend</td>
+<td>≤12%</td>
+<td>8 fixed UNSAT instances: glucose4 52.9 s, cadical153 59.9 s, glucose42 61.2 s, cadical195 61.3 s, minisat22 82.6 s, lingeling 135.4 s, maplechrono &gt;200 s; kissat404 and cadical300 crash (access violation) in this Windows pysat build</td>
+</tr>
+<tr>
+<td>more parallel workers</td>
+<td>saturates</td>
+<td>1/2/4/6/8 workers → 472/796/1164/1316/1317 instances/h; beyond 6 workers there is no gain</td>
+</tr>
+<tr>
+<td><strong>Kruskal pre-filter</strong> (exact)</td>
+<td><strong>5–10× fewer SAT calls</strong></td>
+<td>see below</td>
+</tr>
+<tr>
+<td><strong>span restriction</strong> (exact)</td>
+<td><strong>~2.5× mean on what remains, up to 10–15×</strong></td>
+<td>see below</td>
+</tr>
+</tbody>
+</table>
+<h2 id="kruskal-pre-filter">Kruskal pre-filter</h2>
+<p>If the freed products' factor matrices have k-ranks with k_U + k_V + k_W ≥ 2m+2, Kruskal's theorem says the residual has rank m and a unique rank-m decomposition up to scaling. The theorem holds over any field, including GF(3). A unique decomposition cannot change support, so the instance is UNSAT at budget − 1 without any SAT call.</p>
+<ul>
+<li>m=4, C01: 7423/8855 certified (83.8%). They used 29.2 of the 33.4 solver CPU-h, i.e. 87% of the sweep was spent on instances settled by microsecond linear algebra.</li>
+<li>m=4, the 138: 7974/8855 (90.1%).</li>
+<li>m=5, the 138: 27538/33649 (81.8%), leaving 6111. m=5, C01: 24362/33649 (72.4%).</li>
+<li>Uncertified cases are dominated by k-rank profile (1,m,m): two freed products share a factor up to scale, which is exactly where flips act.</li>
+</ul>
+<h2 id="span-restriction">Span restriction</h2>
+<p>If a flattening of the residual has rank m, every new factor in that slot lies in its m-dimensional column space: 3^m candidate vectors instead of 3^9. It is encoded as x = Σ c_q b_q (mod 3) with mod-3 counters. Sound (a necessary condition).</p>
+<ul>
+<li>Calibration: 7/7 SAT at current support with valid schemes; 4/4 known-UNSAT m=4 instances agree. m=4 timings: 12.5 s vs 38.1 s.</li>
+<li>m=5, the 138, budget 137, 6 uncertified instances (6 in parallel): base [122.5, 67.3, 145.5, 152.6, 40.3, 271.5] s (mean 133); span [35.2, 57.6, 13.5, 9.9, 4.4, 200.3] s (mean 53). With 2 restricted slots the gain was 10–15×; with 1 slot, 1.2–3.5×.</li>
+</ul>
+<h2 id="consequence-for-the-m5-rebuild-of-the-138-previously-judged-infeasible-locally">Consequence for the m=5 rebuild of the 138 (previously judged infeasible locally)</h2>
+<ul>
+<li>Before: all 33649 subsets × ~133 s / 6 workers ≈ 208 h wall.</li>
+<li>Now: 6111 uncertified × ~53 s / 6 workers ≈ 15 h wall. Halving with the mirror involution's orbit reduction would give ≈ 8 h.</li>
+<li>Caveat: a 6-instance sample with a heavy tail (one instance 200 s). Expect roughly 10–30 h wall.</li>
+</ul>
+</article>
+</main>
+</div>
+<footer class="foot">
+<div class="foot-inner">
+<p>Built from commit <a href="https://github.com/sarang-kernel/mm3x3-sparse-schemes/tree/678567e161aca89afc6cfd34ccd9b21a44031e35"><code>678567e161ac</code></a> of <a href="https://github.com/sarang-kernel/mm3x3-sparse-schemes">sarang-kernel/mm3x3-sparse-schemes</a>, committed 16 December 2026, 04:39 UTC. Code is under the MIT licence; data, text and records are under CC BY 4.0. <a href="../../../../../../../cite.html">How to cite</a>.</p>
+</div>
+</footer>
+</body>
+</html>

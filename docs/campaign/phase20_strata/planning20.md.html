@@ -1,0 +1,212 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Phase 20 planning data (node, 1 December 2026) | Sparse rank-23 schemes</title>
+<meta name="description" content="Record of a computational search for sparse rank-23 schemes for 3x3 matrix multiplication: results, certificates, data and failures.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&family=Schibsted+Grotesk:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="../../../assets/site.css">
+<script defer src="../../../assets/site.js"></script>
+</head>
+<body data-root="../../../">
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+<div class="top-inner">
+<a class="brand" href="../../../index.html">Sparse rank-23 schemes<span class="brand-sub"> for 3×3 matrix multiplication</span></a>
+<nav class="nav" aria-label="Site"><a href="../../../index.html">Overview</a><a href="../../../results.html">Results</a><a href="../../../paper.html">Paper</a><a href="../../../report/index.html">Report</a><a href="../../../phases.html">Phases</a><a href="../../../schemes.html">Schemes</a><a href="../../../ledger.html">Ledger</a><a href="../../../docs/index.html" aria-current="page">Documents</a><a href="../../../files/index.html">Files</a><a href="../../../figures.html">Figures</a><a href="../../../references.html">References</a><a href="../../../downloads.html">Downloads</a><a href="../../../search.html">Search</a></nav>
+</div>
+</header>
+<div class="frame no-side">
+
+<main id="main" class="main">
+<p class="crumbs"><a href="../../index.html">Documents</a> / <a href="../../../files/campaign/index.html">campaign</a> / <a href="../../../files/campaign/phase20_strata/index.html">phase20_strata</a> / planning20.md</p><p class="meta">6.1 KB. <a href="https://github.com/sarang-kernel/mm3x3-sparse-schemes/blob/678567e161aca89afc6cfd34ccd9b21a44031e35/campaign/phase20_strata/planning20.md">View on GitHub</a>, <a href="https://raw.githubusercontent.com/sarang-kernel/mm3x3-sparse-schemes/678567e161aca89afc6cfd34ccd9b21a44031e35/campaign/phase20_strata/planning20.md">raw Markdown</a>.</p><article class="doc"><h1 id="phase-20-planning-data-node-1-december-2026">Phase 20 planning data (node, 1 December 2026)</h1>
+<p>Q3 rows per stratum (Phase 13 instrument, pattern cap 1,000): n, status counts, UNSAT and ALL_REFUTED CPU seconds (mean, p50, p95, max), ALL_REFUTED pattern counts.</p>
+<table>
+<thead>
+<tr>
+<th>s</th>
+<th>n</th>
+<th>status</th>
+<th>UNSAT mean/p95/max</th>
+<th>ALL_REFUTED mean/p95/max</th>
+<th>AR patterns mean/p95/max</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>33</td>
+<td>1095</td>
+<td>{'UNSAT': 1077, 'ALL_REFUTED': 18}</td>
+<td>126.3/305.9/1439.9</td>
+<td>132.3/293.0/293.0</td>
+<td>4.2/35/35</td>
+</tr>
+<tr>
+<td>34</td>
+<td>1695</td>
+<td>{'UNSAT': 1675, 'ALL_REFUTED': 19, 'INTERRUPTED': 1}</td>
+<td>203.2/508.0/4289.9</td>
+<td>332.5/1099.8/1099.8</td>
+<td>1.4/3/3</td>
+</tr>
+<tr>
+<td>35</td>
+<td>2218</td>
+<td>{'UNSAT': 2158, 'ALL_REFUTED': 58, 'INTERRUPTED': 2}</td>
+<td>312.5/808.3/4530.2</td>
+<td>535.8/1295.6/1981.0</td>
+<td>5.4/27/34</td>
+</tr>
+<tr>
+<td>36</td>
+<td>2437</td>
+<td>{'UNSAT': 2344, 'ALL_REFUTED': 84, 'INTERRUPTED': 4, 'NOT_EXHAUSTED': 5}</td>
+<td>454.0/1161.0/4530.0</td>
+<td>739.4/1593.0/2389.2</td>
+<td>35.2/262/300</td>
+</tr>
+<tr>
+<td>37</td>
+<td>2322</td>
+<td>{'UNSAT': 2160, 'ALL_REFUTED': 150, 'NOT_EXHAUSTED': 7, 'INTERRUPTED': 5}</td>
+<td>629.8/1546.9/4882.6</td>
+<td>1061.8/3273.1/5381.8</td>
+<td>5.6/20/80</td>
+</tr>
+<tr>
+<td>38</td>
+<td>1863</td>
+<td>{'UNSAT': 1696, 'ALL_REFUTED': 156, 'INTERRUPTED': 7, 'NOT_EXHAUSTED': 4}</td>
+<td>899.6/2183.6/6629.7</td>
+<td>1537.4/4354.3/5411.5</td>
+<td>45.4/282/489</td>
+</tr>
+<tr>
+<td>39</td>
+<td>1222</td>
+<td>{'UNSAT': 1003, 'ALL_REFUTED': 197, 'NOT_EXHAUSTED': 10, 'INTERRUPTED': 7, 'UNDECIDED': 5}</td>
+<td>1103.6/2478.3/6709.1</td>
+<td>1926.5/5402.9/7090.2</td>
+<td>9.0/22/221</td>
+</tr>
+<tr>
+<td>40</td>
+<td>600</td>
+<td>{'UNSAT': 462, 'ALL_REFUTED': 110, 'UNDECIDED': 18, 'NOT_EXHAUSTED': 9, 'INTERRUPTED': 1}</td>
+<td>1468.4/4053.3/6976.3</td>
+<td>2442.9/5548.4/8647.3</td>
+<td>58.7/302/538</td>
+</tr>
+<tr>
+<td>41</td>
+<td>216</td>
+<td>{'UNSAT': 111, 'INTERRUPTED': 4, 'ALL_REFUTED': 75, 'NOT_EXHAUSTED': 18, 'UNDECIDED': 8}</td>
+<td>1569.9/4700.1/6890.3</td>
+<td>2423.8/5761.2/7031.4</td>
+<td>4.1/12/30</td>
+</tr>
+<tr>
+<td>42</td>
+<td>35</td>
+<td>{'UNSAT': 20, 'ALL_REFUTED': 10, 'NOT_EXHAUSTED': 2, 'UNDECIDED': 2, 'INTERRUPTED': 1}</td>
+<td>2206.6/6064.1/6064.1</td>
+<td>4831.2/8950.8/8950.8</td>
+<td>124.5/318/318</td>
+</tr>
+</tbody>
+</table>
+<p>Phase 16 folders (Phase 14 instrument, old limits): rows, status counts, UNSAT and ALL_REFUTED CPU seconds, ALL_REFUTED time after the cegar step (second solver).</p>
+<table>
+<thead>
+<tr>
+<th>folder</th>
+<th>n</th>
+<th>status</th>
+<th>UNSAT mean/p95/max</th>
+<th>ALL_REFUTED mean/p95/max</th>
+<th>AR after cegar mean/p95/max</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>E16_S33</td>
+<td>1086</td>
+<td>{'UNSAT': 1084, 'ALL_REFUTED': 2}</td>
+<td>195.4/497.6/1417.9</td>
+<td>399.9/410.5/410.5</td>
+<td>244.0/264.3/264.3</td>
+</tr>
+<tr>
+<td>E16_S34</td>
+<td>2294</td>
+<td>{'UNSAT': 2291, 'ALL_REFUTED': 3}</td>
+<td>345.9/916.6/5543.9</td>
+<td>1454.5/1919.5/1919.5</td>
+<td>860.1/1116.4/1116.4</td>
+</tr>
+<tr>
+<td>E16_S35</td>
+<td>3811</td>
+<td>{'UNSAT': 3738, 'ALL_REFUTED': 71, 'UNDECIDED': 2}</td>
+<td>420.3/1139.7/4168.9</td>
+<td>1842.4/3693.6/4610.1</td>
+<td>1317.9/2800.4/3463.7</td>
+</tr>
+<tr>
+<td>E16_S36</td>
+<td>4927</td>
+<td>{'UNSAT': 4817, 'ALL_REFUTED': 73, 'UNDECIDED': 37}</td>
+<td>617.8/1585.0/5515.7</td>
+<td>2475.1/4818.4/4949.2</td>
+<td>1797.7/3490.2/3535.0</td>
+</tr>
+<tr>
+<td>E16_T</td>
+<td>8397</td>
+<td>{'UNSAT': 8083, 'UNDECIDED': 91, 'ALL_REFUTED': 223}</td>
+<td>345.5/1157.1/4813.7</td>
+<td>1816.4/4182.2/4881.6</td>
+<td>1346.4/3170.8/3465.3</td>
+</tr>
+<tr>
+<td>E16_X</td>
+<td>39</td>
+<td>{'UNDECIDED': 34, 'ALL_REFUTED': 5}</td>
+<td>None/None/None</td>
+<td>4409.9/5425.5/5425.5</td>
+<td>3169.7/3374.9/3374.9</td>
+</tr>
+<tr>
+<td>E16_XT</td>
+<td>91</td>
+<td>{'UNDECIDED': 86, 'ALL_REFUTED': 4, 'UNSAT': 1}</td>
+<td>275.6/275.6/275.6</td>
+<td>4506.6/4892.9/4892.9</td>
+<td>3350.5/3524.5/3524.5</td>
+</tr>
+</tbody>
+</table>
+<p>E16_T status by s: {&quot;27&quot;: {&quot;UNSAT&quot;: 1}, &quot;28&quot;: {&quot;UNSAT&quot;: 16}, &quot;29&quot;: {&quot;UNSAT&quot;: 64}, &quot;30&quot;: {&quot;UNSAT&quot;: 226, &quot;ALL_REFUTED&quot;: 1}, &quot;31&quot;: {&quot;UNSAT&quot;: 537, &quot;ALL_REFUTED&quot;: 1}, &quot;32&quot;: {&quot;UNSAT&quot;: 1022, &quot;UNDECIDED&quot;: 1, &quot;ALL_REFUTED&quot;: 1}, &quot;33&quot;: {&quot;UNSAT&quot;: 1561, &quot;ALL_REFUTED&quot;: 28}, &quot;34&quot;: {&quot;UNSAT&quot;: 1717, &quot;ALL_REFUTED&quot;: 47}, &quot;35&quot;: {&quot;UNSAT&quot;: 1497, &quot;UNDECIDED&quot;: 11, &quot;ALL_REFUTED&quot;: 63}, &quot;36&quot;: {&quot;UNSAT&quot;: 1112, &quot;UNDECIDED&quot;: 41, &quot;ALL_REFUTED&quot;: 63}, &quot;37&quot;: {&quot;UNSAT&quot;: 330, &quot;ALL_REFUTED&quot;: 19, &quot;UNDECIDED&quot;: 38}}</p>
+<p>Phase 17 rows (raised limits): s, status, CPU h, cegar h, time after cegar h, reason.</p>
+<ul>
+<li>E17_T: 86 rows; by (s, status): {(35, 'ALL_REFUTED'): 11, (36, 'ALL_REFUTED'): 38, (37, 'ALL_REFUTED'): 37}; mean CPU h 2.49; max after-cegar h 6.66</li>
+<li>E17_S35: 1 rows; by (s, status): {(35, 'ALL_REFUTED'): 1}; mean CPU h 1.17; max after-cegar h 0.91</li>
+<li>E17_S36: 33 rows; by (s, status): {(36, 'ALL_REFUTED'): 33}; mean CPU h 1.97; max after-cegar h 2.86</li>
+<li>E17_V1: 11 rows; by (s, status): {(39, 'ALL_REFUTED'): 1, (39, 'UNDECIDED'): 4, (40, 'UNDECIDED'): 3, (41, 'ALL_REFUTED'): 1, (42, 'ALL_REFUTED'): 2}; mean CPU h 12.52; max after-cegar h 15.31</li>
+<li>E17_V2: 10 rows; by (s, status): {(35, 'ALL_REFUTED'): 2, (36, 'ALL_REFUTED'): 8}; mean CPU h 0.93; max after-cegar h 0.87</li>
+</ul>
+<p>V1 rows: [{&quot;s&quot;: 40, &quot;status&quot;: &quot;UNDECIDED&quot;, &quot;cpu_h&quot;: 15.12, &quot;cegar_h&quot;: 0.0, &quot;after_h&quot;: 15.17, &quot;reason&quot;: null, &quot;patterns&quot;: null}, {&quot;s&quot;: 42, &quot;status&quot;: &quot;ALL_REFUTED&quot;, &quot;cpu_h&quot;: 13.11, &quot;cegar_h&quot;: 2.74, &quot;after_h&quot;: 10.4, &quot;reason&quot;: null, &quot;patterns&quot;: 4}, {&quot;s&quot;: 39, &quot;status&quot;: &quot;ALL_REFUTED&quot;, &quot;cpu_h&quot;: 4.76, &quot;cegar_h&quot;: 0.76, &quot;after_h&quot;: 4.01, &quot;reason&quot;: null, &quot;patterns&quot;: 2}, {&quot;s&quot;: 39, &quot;status&quot;: &quot;UNDECIDED&quot;, &quot;cpu_h&quot;: 14.74, &quot;cegar_h&quot;: 0.0, &quot;after_h&quot;: 14.79, &quot;reason&quot;: null, &quot;patterns&quot;: null}, {&quot;s&quot;: 40, &quot;status&quot;: &quot;UNDECIDED&quot;, &quot;cpu_h&quot;: 14.94, &quot;cegar_h&quot;: 0.0, &quot;after_h&quot;: 14.98, &quot;reason&quot;: null, &quot;patterns&quot;: null}, {&quot;s&quot;: 42, &quot;status&quot;: &quot;ALL_REFUTED&quot;, &quot;cpu_h&quot;: 7.79, &quot;cegar_h&quot;: 1.3, &quot;after_h&quot;: 6.5, &quot;reason&quot;: null, &quot;patterns&quot;: 3}, {&quot;s&quot;: 39, &quot;status&quot;: &quot;UNDECIDED&quot;, &quot;cpu_h&quot;: 14.48, &quot;cegar_h&quot;: 0.0, &quot;after_h&quot;: 14.53, &quot;reason&quot;: null, &quot;patterns&quot;: null}, {&quot;s&quot;: 40, &quot;status&quot;: &quot;UNDECIDED&quot;, &quot;cpu_h&quot;: 15.26, &quot;cegar_h&quot;: 0.0, &quot;after_h&quot;: 15.31, &quot;reason&quot;: null, &quot;patterns&quot;: null}, {&quot;s&quot;: 39, &quot;status&quot;: &quot;UNDECIDED&quot;, &quot;cpu_h&quot;: 14.32, &quot;cegar_h&quot;: 0.0, &quot;after_h&quot;: 14.36, &quot;reason&quot;: null, &quot;patterns&quot;: null}, {&quot;s&quot;: 39, &quot;status&quot;: &quot;UNDECIDED&quot;, &quot;cpu_h&quot;: 15.17, &quot;cegar_h&quot;: 0.0, &quot;after_h&quot;: 15.22, &quot;reason&quot;: null, &quot;patterns&quot;: null}, {&quot;s&quot;: 41, &quot;status&quot;: &quot;ALL_REFUTED&quot;, &quot;cpu_h&quot;: 8.03, &quot;cegar_h&quot;: 1.85, &quot;after_h&quot;: 6.2, &quot;reason&quot;: null, &quot;patterns&quot;: 2}]</p>
+<p>Projection of draft 1 (CPU-h; two-class model, rho_U 1.40, rho_A 3.4, T 12 h): {&quot;37&quot;: {&quot;a&quot;: 0.065, &quot;u&quot;: 0.0052, &quot;body&quot;: 1541, &quot;tail&quot;: 327, &quot;total&quot;: 1867, &quot;mean_h&quot;: 0.355}, &quot;38&quot;: {&quot;a&quot;: 0.084, &quot;u&quot;: 0.0059, &quot;body&quot;: 2034, &quot;tail&quot;: 328, &quot;total&quot;: 2362, &quot;mean_h&quot;: 0.511}, &quot;39&quot;: {&quot;a&quot;: 0.161, &quot;u&quot;: 0.018, &quot;body&quot;: 1875, &quot;tail&quot;: 627, &quot;total&quot;: 2502, &quot;mean_h&quot;: 0.862}, &quot;40&quot;: {&quot;a&quot;: 0.183, &quot;u&quot;: 0.0467, &quot;body&quot;: 1313, &quot;tail&quot;: 852, &quot;total&quot;: 2165, &quot;mean_h&quot;: 1.423}, &quot;41&quot;: {&quot;a&quot;: 0.347, &quot;u&quot;: 0.1389, &quot;body&quot;: 632, &quot;tail&quot;: 950, &quot;total&quot;: 1582, &quot;mean_h&quot;: 2.775}, &quot;42&quot;: {&quot;a&quot;: 0.286, &quot;u&quot;: 0.1429, &quot;body&quot;: 144, &quot;tail&quot;: 137, &quot;total&quot;: 281, &quot;mean_h&quot;: 3.508}}</p>
+</article>
+</main>
+</div>
+<footer class="foot">
+<div class="foot-inner">
+<p>Built from commit <a href="https://github.com/sarang-kernel/mm3x3-sparse-schemes/tree/678567e161aca89afc6cfd34ccd9b21a44031e35"><code>678567e161ac</code></a> of <a href="https://github.com/sarang-kernel/mm3x3-sparse-schemes">sarang-kernel/mm3x3-sparse-schemes</a>, committed 16 December 2026, 04:39 UTC. Code is under the MIT licence; data, text and records are under CC BY 4.0. <a href="../../../cite.html">How to cite</a>.</p>
+</div>
+</footer>
+</body>
+</html>

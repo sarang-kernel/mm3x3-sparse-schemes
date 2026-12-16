@@ -1,0 +1,1368 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ch09.md | Sparse rank-23 schemes</title>
+<meta name="description" content="Record of a computational search for sparse rank-23 schemes for 3x3 matrix multiplication: results, certificates, data and failures.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&family=Schibsted+Grotesk:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="../../assets/site.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+<script defer src="../../assets/site.js"></script>
+</head>
+<body data-root="../../">
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+<div class="top-inner">
+<a class="brand" href="../../index.html">Sparse rank-23 schemes<span class="brand-sub"> for 3×3 matrix multiplication</span></a>
+<nav class="nav" aria-label="Site"><a href="../../index.html">Overview</a><a href="../../results.html">Results</a><a href="../../paper.html">Paper</a><a href="../../report/index.html">Report</a><a href="../../phases.html">Phases</a><a href="../../schemes.html">Schemes</a><a href="../../ledger.html">Ledger</a><a href="../../docs/index.html" aria-current="page">Documents</a><a href="../../files/index.html">Files</a><a href="../../figures.html">Figures</a><a href="../../references.html">References</a><a href="../../downloads.html">Downloads</a><a href="../../search.html">Search</a></nav>
+</div>
+</header>
+<div class="frame no-side">
+
+<main id="main" class="main">
+<p class="crumbs"><a href="../index.html">Documents</a> / <a href="../../files/artifacts/index.html">artifacts</a> / ch09.md</p><p class="meta">104.0 KB. <a href="https://github.com/sarang-kernel/mm3x3-sparse-schemes/blob/678567e161aca89afc6cfd34ccd9b21a44031e35/artifacts/ch09.md">View on GitHub</a>, <a href="https://raw.githubusercontent.com/sarang-kernel/mm3x3-sparse-schemes/678567e161aca89afc6cfd34ccd9b21a44031e35/artifacts/ch09.md">raw Markdown</a>.</p><article class="doc"><h2 id="10-phase-5-part-two-continuous-and-bound-methods-algebra-and-combinatorics-learning-and-reformulation-methods">10. Phase 5, part two: continuous and bound methods, algebra and combinatorics, learning and reformulation methods</h2>
+<h3 id="101-scope-scoring-rule-and-working-conditions">10.1 Scope, scoring rule and working conditions</h3>
+<p>This section reports the second half of the Phase 5 sweep (19 to 20 October 2026). Section 9 described why the sweep was set up, how the pool of untried methods was assembled, and what happened in the exact-search slice S1, the metaheuristic slice S2 and the lead methods M1 to M7. Here we report the other three slices: S3 (continuous optimisation, numerical algebraic geometry and lower bounds), S4 (algebra, representation theory, number theory and combinatorial designs) and S5 (machine learning, reformulations of the problem, and process items such as cost estimates and contact with other groups). We close with the outcome of Phase 5 as a whole. The evidence for every slice is held in its own result file, which we cite at the start of each subsection, and the phase summary is in the main report (reports/REPORT.md).</p>
+<p>The scoring rule was fixed before any slice started (prereg/PREREG_phase5.md). A method earned a point only if it produced an exact rational scheme that passed an independent verifier and that either had rank 23 and support at most 138 or had rank at most 22. The scheme also had to be reached from an allowed start: no method could seed from the 138 or from any scheme in the 138's flip component, including its one-flip neighbour of support 139. A flip replaces two products that share a factor by two other products and keeps the scheme valid, and the flip component of a scheme is the set of schemes reachable from it by flips and the related moves that change the rank (Kauers and Moosbauer 2023). The point values were 1 for a 138 in the orbit of the known one, 2 for an inequivalent 138, 10 for a 137 and 100 for any rank-22 scheme. Every method had a gate, which is a planted or known instance the method must recover before its scored runs count, and a declared budget. A SAT solver answers SAT with a solution or UNSAT with a proof that no solution exists. A TIMEOUT, a solver stopping at its time limit, decides nothing and was never read as UNSAT; the same holds for a LIMIT, a solver stopping at its cap on conflicts. Each slice used its own independent exact verifier, so that a bug in the campaign's shared code could not make a wrong scheme pass.</p>
+<p>Slices S3 and S4 record their start at 13:26 on 20 October 2026, and all five slices ran at the same time on one desktop machine with 8 cores and 16 GB of memory. Each slice was limited to at most 2 cores at a time (S5 used one core as its rule), and long runs were launched as detached processes whose wall-clock limits were enforced by killing the process, because the interrupt call of the SAT library did not work on this machine. The machine reported 7 to 8 busy cores for most of the sweep, and at one check 8.1 busy cores and 0 free cores. A declared budget of 20 minutes therefore bought much less than 20 minutes of an idle core. Every slice report declares this, and we repeat it wherever it limits a result.</p>
+<table>
+<thead>
+<tr>
+<th>slice</th>
+<th>topic</th>
+<th>methods logged</th>
+<th>run</th>
+<th>not runnable (reason logged)</th>
+<th>run as lead method</th>
+<th>points</th>
+<th>CPU-h</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>S3</td>
+<td>continuous methods and bounds</td>
+<td>24</td>
+<td>17</td>
+<td>6</td>
+<td>1</td>
+<td>0</td>
+<td>10.2</td>
+</tr>
+<tr>
+<td>S4</td>
+<td>algebra and combinatorics</td>
+<td>25</td>
+<td>17</td>
+<td>8</td>
+<td>0</td>
+<td>0</td>
+<td>11.6</td>
+</tr>
+<tr>
+<td>S5</td>
+<td>learning, reformulations, process</td>
+<td>30</td>
+<td>19</td>
+<td>10</td>
+<td>1</td>
+<td>0</td>
+<td>6.65</td>
+</tr>
+</tbody>
+</table>
+<p>The table shows the bookkeeping of the three slices reported here, as recorded in the phase summary; none of them scored a point. In S5 the 30 lines include re-runs of the same method, so S5 covers 23 distinct methods.</p>
+<h3 id="102-slice-s3-continuous-methods-and-bounds">10.2 Slice S3: continuous methods and bounds</h3>
+<p>The evidence for every S3 method is in the slice result file (results/RESULT_phase5_S3.md), which also holds the tangent-space table and the characteristic-zero certificates as appendices. The slice ran for 6.9 h of wall time and used 10.2 CPU-h, all in single-threaded detached processes with at most 2 running at once.</p>
+<h4 id="1021-why-continuous-methods-were-tested-and-the-shared-instruments">10.2.1 Why continuous methods were tested, and the shared instruments</h4>
+<p>A scheme is a solution of the Brent equations, a system of 729 cubic polynomial equations in the <span class="math-i">\(23 \times 27 = 621\)</span> unknown coefficients. Every exact method used before Phase 5 worked over a finite field or over a fixed set of allowed coefficient values. Continuous methods instead treat the coefficients as real numbers and minimise the sum of squared residuals of the Brent equations. Lead method M2 (Section 9) had already run Levenberg-Marquardt with rounding: Levenberg-Marquardt (LM) is a standard method for nonlinear least squares that blends Gauss-Newton steps with gradient steps. It converged only to dense generic real solutions, which could not be rounded to rational schemes. This could have been a weakness of LM, or a property of the solution set itself. Slice S3 was set up to tell these two cases apart. If any continuous method with a different geometry, a different penalty or a different restriction had landed on a sparse rational point, our view that continuous search cannot reach the sparse schemes would have changed. The slice also held the lower-bound methods, which try to prove that no better scheme exists in a given region, because they share the same algebraic tools.</p>
+<p>The slice first built its instruments and checked them. The independent verifier (s3common.verify_exact) checks the 729 Brent identities, derived directly from the definition of matrix multiplication, and also multiplies 200 random pairs of integer matrices, all in exact rational arithmetic. Before any new run it was applied to known files: Laderman's scheme (rank 23, support 153), Smirnov's 139, Lane A's 139 and the 138 (best138_solution.json) were all accepted, as was the schoolbook scheme of rank 27 and support 81. Applied to the whole scheme archive, the verifier rejected the files ours138_mod3.txt, ours138_mod5.txt, ours138_mod7.txt, new139_flip_of_138.txt, ctrl138_f2.txt, ctrl139_f3.txt and ctrl_flip_mod5.txt. These are modular images or control perturbations, not exact schemes, so the rejection was correct; the lesson recorded was that a file name is not evidence, and that a mod-p file must be checked with the matching modulus. A related failure occurred at the first launch: the loader of known schemes read every text file in the archive folder and crashed on three files that are not schemes (pi.txt, mirror_map.txt and smirnov_core.txt). The fix was to load an explicit list of scheme files rather than everything in the folder.</p>
+<p>The second instrument was a fast LM solver. The first timing tests were very slow: a least-squares solve on the Jacobian with 621 columns took 13.09 s and a singular value decomposition took 15.14 s, although building the Jacobian took only 0.0108 s. The cause was that the numerical library started many threads on a machine whose 8 cores were already busy, and setting the thread count from inside a running Python process had no effect. The library that can limit threads at run time was not installed. We fixed this by setting the thread variables before each process started. With one thread, a dense least-squares solve took 0.567 s and dense LM from a perturbed Laderman start converged in 47 function evaluations and 85.7 s. We then wrote a structured solver that forms <span class="math-i">\(J^T J\)</span> directly from small Gram matrices, where <span class="math-i">\(J\)</span> is the Jacobian. It converged from the same start in 7 iterations and 4.5 s (residual 2.3e-15). From a random start, however, 300 iterations took 274.8 s and reached only a residual of 7.07e-3. Random-start LM is slow and rarely converges, and this shaped every budget below.</p>
+<p>The third instrument was the lift, the step that turns a converged floating-point solution into exact rationals. It uses continued fractions and the LLL lattice-reduction algorithm for simultaneous Diophantine approximation, with denominators up to 4096. Its gate is described under method 22.</p>
+<h4 id="1022-methods-87-and-117-the-dimension-of-the-solution-set-at-the-known-schemes">10.2.2 Methods 87 and 117: the dimension of the solution set at the known schemes</h4>
+<p>Reason. A local method can converge to a sparse rational scheme only if such a scheme is, in some sense, an attracting point. If a known scheme were an isolated solution, LM started near it would return to it. If instead it lies on a family of solutions of positive dimension, a local method converges to some generic point of the family, and a generic point of a family of real solutions has irrational, nonzero coordinates. Measuring this dimension at the known schemes would therefore predict the behaviour of every continuous method in the slice, so it was the natural first measurement.</p>
+<p>Method. The Jacobian of the Brent equations at a scheme describes all first-order deformations. Its nullity (the dimension of its null space) is the dimension of the tangent space of the solution set at that point. It is an upper bound on the true dimension, because a tangent direction need not extend to an actual curve of solutions. From the nullity we subtract 46 trivial directions, the independent rescalings of the three factors of each of the 23 products, and call the result the full first-order family dimension. We also computed the dimension of the family that keeps the same zero pattern, so that only the nonzero coefficients may move, again with the trivial directions removed; we call this the support-preserving family dimension. Method 87 did this for the known schemes from allowed sources; method 117 did it for the 138, for analysis only, with no scored search.</p>
+<p>Check. The structured <span class="math-i">\(J^T J\)</span> was cross-checked against the dense Jacobian to 1e-13, and the nullity at Laderman agreed between the two.</p>
+<p>Result. The slice table counts 47 schemes: 11 files of the archive, 6 schemes with cyclic symmetry from the BILR set in the archive, and 30 schemes of the HKS collection (Heule, Kauers and Seidl 2019). The full first-order family dimension ranged from 30 (Laderman) to 48 (the BILR scheme addtlthree). The support-preserving family dimension was between 6 and 13 at every rank-23 scheme: 12 for Laderman, 9 for Smirnov, Lane A and the archive's own 139, and 7 to 13 for the HKS schemes. No rank-23 scheme was isolated, even to first order inside its own zero pattern. For the 138 (method 117) the full first-order family dimension was 45 and the support-preserving dimension was 7. The archive group also contains the schoolbook scheme of rank 27, whose support-preserving dimension is 0, so the computation does return zero when a pattern is rigid. The full table is in Appendix A of the slice file and in analysis_87_117.json. A selection follows.</p>
+<table>
+<thead>
+<tr>
+<th>scheme</th>
+<th>support</th>
+<th>full first-order family dimension</th>
+<th>support-preserving family dimension</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Laderman</td>
+<td>153</td>
+<td>30</td>
+<td>12</td>
+</tr>
+<tr>
+<td>Smirnov</td>
+<td>139</td>
+<td>41</td>
+<td>9</td>
+</tr>
+<tr>
+<td>Lane A 139</td>
+<td>139</td>
+<td>41</td>
+<td>9</td>
+</tr>
+<tr>
+<td>HKS 139 (c235e)</td>
+<td>139</td>
+<td>41</td>
+<td>9</td>
+</tr>
+<tr>
+<td>C01 (support 144)</td>
+<td>144</td>
+<td>44</td>
+<td>8</td>
+</tr>
+<tr>
+<td>flip-graph scheme 143</td>
+<td>143</td>
+<td>47</td>
+<td>8</td>
+</tr>
+<tr>
+<td>BILR addtlthree</td>
+<td>147</td>
+<td>48</td>
+<td>9</td>
+</tr>
+<tr>
+<td>BILR twofix</td>
+<td>150</td>
+<td>44</td>
+<td>6</td>
+</tr>
+<tr>
+<td>schoolbook (rank 27)</td>
+<td>81</td>
+<td>162</td>
+<td>0</td>
+</tr>
+<tr>
+<td>the 138 (method 117)</td>
+<td>138</td>
+<td>45</td>
+<td>7</td>
+</tr>
+</tbody>
+</table>
+<p>The table shows that every rank-23 scheme we hold sits on a family of positive dimension, even when its zero pattern is kept fixed, while the rank-27 schoolbook scheme is rigid within its pattern.</p>
+<p>Reading. This is the measured reason why least-squares methods end at dense irrational points: they converge to a generic point of a family of dimension 30 to 48. It also shows that a first-order argument cannot prove that the 138 is isolated at support 138. A proof would need a second-order (obstruction) analysis of its 7 pattern-preserving directions. This agrees with the Phase 2 finding (Section 6) that the deformation family of the 138 never reaches a finite 137. The dimensions are first-order upper bounds, not exact dimensions.</p>
+<h4 id="1023-method-22-with-method-81-numerical-solving-followed-by-a-lattice-lift">10.2.3 Method 22, with method 81: numerical solving followed by a lattice lift</h4>
+<p>Reason. If a numerical solver could be made to converge, the lift could recover an exact scheme from the floating-point answer. Lead method M2 had already run LM with lattice rounding (logged here as method 81: 24 restarts, dense generic solutions only), so method 22 tested the lift itself and gave the solver more varied starts.</p>
+<p>Method and check. The gate took the exact 138, scrambled it with a random rescaling of the factors of each product, and asked the lift to recover it. This passed: the scrambled 138 was recovered and verified. The gate also showed the limit of the approach. When the 138 was perturbed by noise of size 1e-3 and polished back onto the solution set by LM, the lift failed, because the polished point is a different point of the 45-dimensional family through the 138 and has no reason to be rational. A separate check gave the same picture: with a random rescaling plus noise of size 1e-3, LM converged to a residual of 4.42e-15 in 46 function evaluations and 20.51 s, the noisy point did not lift, and the rescaled point without noise lifted back to the 138. Perturbations of size 0.05 of the 138 and of Laderman, polished by LM, also failed to lift.</p>
+<p>Result. In two runs of 20 minutes on one core, 36 random or sparse LM restarts gave no convergence (the smallest residual was 0.0049 after 250 iterations), and 44 restarts warm-started by alternating least squares (ALS, which solves for one factor matrix at a time while the other two are fixed) gave one converged point. That point was dense, with support 621 (618 after polishing), and its lift failed because it is irrational. There was nothing rational to lift. Two small failures occurred along the way: the argument parser crashed when a start-mode tag (&quot;als&quot;) was passed where a rank number was expected, which was fixed by testing whether the argument is numeric, and one relaunch exited with an error code soon after starting, which was caught by checking the exit code before trusting the absence of results.</p>
+<p>Reading. The lift works on exact input but cannot help, because the solver never produces a point that is close to a rational one. This is what methods 87 and 117 predict.</p>
+<h4 id="1024-methods-17-and-84-riemannian-and-quotient-manifold-newton">10.2.4 Methods 17 and 84: Riemannian and quotient-manifold Newton</h4>
+<p>Reason. Part of the trouble with LM could be poor conditioning caused by the scaling freedom of each product. Riemannian optimisation keeps <span class="math-i">\(u_r\)</span> and <span class="math-i">\(v_r\)</span> on unit spheres, which removes most of this freedom (method 17), and a trust-region method on the quotient manifold projects the trivial directions out of the Newton system (method 84). If either converged to sparse points, the failure of LM would have been a numerical artefact.</p>
+<p>Method and check. Method 17 used a damped projected Newton method with <span class="math-i">\(u_r\)</span> and <span class="math-i">\(v_r\)</span> normalised to the unit sphere after each step, 16 random restarts in 15 minutes on one core. Method 84 projected the trivial directions out of the Newton system and used the same sphere retraction, 14 random restarts in 15 minutes. Both were checked by smoke tests (short runs that must start, log and finish without errors).</p>
+<p>Result. Method 17 converged in 2 of 16 restarts, both to dense exact floating-point solutions of support 621 that could not be lifted. Method 84 converged in 2 of 14 restarts, again dense (621) and not liftable.</p>
+<p>Reading. Removing the scaling freedom improves conditioning but does not change where the solver ends: the quotient removes only the 46 trivial directions, not the 45 nontrivial ones that the dimension count of methods 87 and 117 found.</p>
+<h4 id="1025-method-85-deflation">10.2.5 Method 85: deflation</h4>
+<p>Reason. Deflation modifies the objective so that a solver is repelled from solutions it has already found. If the known schemes had sparse neighbours, deflation started near them should find new solutions, and some of these might be sparse.</p>
+<p>Method and check. We ran 249 deflated LM runs, each started from a known scheme (Laderman, Smirnov, Lane A or a BILR scheme) perturbed by 0.3, in 20 minutes on one core. The check was that the deflated objective really rejects re-convergence: in coordinates where the trivial freedom is fixed, every limit point was at distance at least 6.9 from every anchor.</p>
+<p>Result. Of the 249 runs, 238 converged to exact floating-point solutions distinct from all anchors (distance 6.9 to 237). All were dense: support 621, or 579 to 613 after polishing. None could be lifted to a rational scheme.</p>
+<p>Reading. Deflation works mechanically, but the new solutions are generic points of the irrational families through the anchors. To find sparse points it would have to be combined with a penalty that forces sparsity, not only with repulsion from known points.</p>
+<h4 id="1026-method-82-gauss-newton-with-sparsity-promoting-reweighting">10.2.6 Method 82: Gauss-Newton with sparsity-promoting reweighting</h4>
+<p>Reason. Iteratively reweighted least squares (IRLS) adds a weighted penalty on the coefficients and updates the weights so that small coefficients are pushed further toward zero. It is a standard way to find sparse solutions of underdetermined systems, and our solution sets are positive-dimensional, which makes them underdetermined in this sense.</p>
+<p>Method and check. There were 13 IRLS runs from random starts and from Laderman, Smirnov, Lane A and BILR starts, in 20 minutes on one core, checked by a smoke test.</p>
+<p>Result. The best polished exact floating-point support was 139, reached only from the 139 starts; Laderman and BILR starts gave 147 to 177 and random starts gave 293. Five rational lifts were attempted and all failed exact verification. The lifted values were close to the right ones but wrong; one coordinate came back as 1387331/1387332, for example. These points are irrational.</p>
+<p>Reading. Reweighting walks into the dense irrational family rather than toward sparser rational points, and it never went below the support of its start. The run also confirmed a rule we kept: a numerical residual near 1e-9 does not guarantee that the lifted values satisfy the Brent identities exactly, so every lifted candidate goes through the exact verifier.</p>
+<h4 id="1027-method-19-group-lasso-relaxation-of-rank">10.2.7 Method 19: group-lasso relaxation of rank</h4>
+<p>Reason. Convex penalties such as the nuclear norm are used to lower the rank of matrices. For our problem the analogous penalty is a group lasso, <span class="math-i">\(\sum_r |u_r||v_r||w_r|\)</span>, which rewards driving a whole product to zero. If one of the 23 products could be driven to zero while the residual stays at zero, we would have a rank-22 scheme.</p>
+<p>Method and check. There were 10 runs with penalty weight <span class="math-i">\(\lambda\)</span> between 1e-3 and 1e-1, from Laderman, Smirnov, Lane A, BILR and random starts, in 20 minutes on one core, checked by a smoke test.</p>
+<p>Result. No product norm ever dropped below 1.0 (the minimum was 1.0002), and the residual stayed between 0.02 and 0.6. There was no rank-22 candidate.</p>
+<p>Reading. The convex surrogate trades feasibility against the penalty and spreads the weight over all 23 products instead of removing one. It is too loose for exact tensor rank at this precision. This is a search that found nothing, not a proof.</p>
+<h4 id="1028-methods-83-and-25-rounding-toward-the-dyadic-grid">10.2.8 Methods 83 and 25: rounding toward the dyadic grid</h4>
+<p>Reason. The 138 has coefficients <span class="math-i">\(\pm 2^k\)</span> with <span class="math-i">\(k\)</span> from -3 to 3. If a continuous solution could be pulled onto that grid while staying feasible, the result would be an exact scheme with no separate lift. Method 83 does this by projected gradient with an annealed step, and method 25 by quantisation-aware training with a straight-through estimator, a technique from neural-network quantisation in which the forward pass uses rounded values while the gradient is computed as if no rounding had occurred.</p>
+<p>Method and check. Method 83 ran 22 anneals from LM-polished random starts, projecting toward the grid <span class="math-i">\(\{0, \pm 2^k\}\)</span>, in 20 minutes on one core. Method 25 ran 19 runs with the Adam optimiser that annealed to hard rounding over 2000 steps, from the same kind of starts, in 20 minutes. Both had smoke tests. The smoke test of method 83 crashed at once because a logged value was used before it was computed; the fix moved the computation before the log call, and the lesson, to smoke-test every new method for one short run before launching batches, was applied to the rest of the slice.</p>
+<p>Result. Method 83 reached a best grid-projected residual of 9.0 and never went below 1e-12. Method 25 reached a best grid-projected residual of 2.99, never below 1e-12, with a minimum grid support of 348. Neither produced an exact scheme.</p>
+<p>Reading. Pulling generic irrational points toward the grid destroys feasibility, and LM cannot restore it within the anneal. In method 25 the hidden real-valued weights drift inside the dense family instead of settling on the grid.</p>
+<h4 id="1029-method-91-newton-on-the--symmetric-reduced-system">10.2.9 Method 91: Newton on the <span class="math-i">\(\mathbb{Z}_3\)</span>-symmetric reduced system</h4>
+<p>Reason. Imposing a cyclic symmetry of order 3, which permutes the roles of A, B and C, cuts the number of unknowns by about a factor of three. A smaller system converges more often, and the symmetric solution set might be smaller and so contain isolated points. The same reduction allows a direct test at rank 22.</p>
+<p>Method and check. A symmetric scheme consists of products fixed by the symmetry plus orbits of three products. At rank 23 we used 2 fixed products and 7 orbits (207 unknowns). At rank 22 we used 1 fixed product and 7 orbits, and 4 fixed products and 6 orbits (198 unknowns each). We ran three runs of 20 minutes on one core. The reduced parametrisation was checked against the full residual, and converged points were verified numerically to 1e-14.</p>
+<p>Result. At rank 23, 13 of 85 restarts converged to exact floating-point solutions, all dense (support 621, or 591 to 621 after polishing) and none liftable. At rank 22, 0 of 77 restarts converged with 1 fixed product (minimum residual 0.0021), and 0 of 117 converged with 4 fixed products (minimum residual 0.0016).</p>
+<p>Reading. The reduced solver converges far more often (about 15 % at rank 23) than full LM from random starts (0 of 36), but the symmetric rank-23 solution set is itself a positive-dimensional irrational family. At rank 22, 0 of 194 restarts converged while the same solver converges 15 % of the time at rank 23. This is a weak, numerical sign that no <span class="math-i">\(\mathbb{Z}_3\)</span>-cyclic rank-22 scheme exists; it is not a proof.</p>
+<h4 id="10210-method-86-homotopy-in-the-number-of-products">10.2.10 Method 86: homotopy in the number of products</h4>
+<p>Reason. Homotopy methods follow a path of solutions while a parameter changes. One idea was to shrink one product of a rank-23 scheme to zero along a parameter <span class="math-i">\(t\)</span>, solving for the other 22 products at each step, which would end at a rank-22 scheme if the path survived.</p>
+<p>Method and check. From Laderman's scheme we tried all 23 shrink-paths in 20 minutes on one core. There is no planted analogue for this method, so it had only a smoke test. In a first smoke test of 60 s the runner produced no log output; the scored run then recorded all 23 paths.</p>
+<p>Result. All 23 paths failed at the first step (<span class="math-i">\(t = 0.95\)</span>), and the largest coefficient stayed at 1.</p>
+<p>Reading. The construction is ill-posed. The tensor <span class="math-i">\(T - t\,p_r\)</span>, where <span class="math-i">\(p_r\)</span> is the removed product, is not a rank-22 tensor for <span class="math-i">\(t &lt; 1\)</span>: the set of tensors of rank at most 22 has dimension at most 550, which is less than 729, so a generic tensor near <span class="math-i">\(T\)</span> is not in it. The Brent system then has no solution along the path, and a least-squares version of the path only reproduces the border-rank degeneration seen in method 89. Because the problem is in the construction and not in the start, the method was not repeated from other starts.</p>
+<h4 id="10211-methods-89-21-and-88-border-rank">10.2.11 Methods 89, 21 and 88: border rank</h4>
+<p>Reason. Border rank is the smallest <span class="math-i">\(r\)</span> such that <span class="math-i">\(T\)</span> is a limit of tensors of rank <span class="math-i">\(r\)</span>; for the 3x3 case an approximate algorithm of border rank 20 exists (Smirnov 2013). Method 21 proposed to evaluate such an approximate algorithm at a dyadic value of its small parameter <span class="math-i">\(\varepsilon\)</span> and to measure the rank of the error tensor. Method 88 proposed a Newton-Puiseux expansion, a series expansion in fractional powers of the parameter, of degenerating families. Both need an explicit border-rank-20 algorithm as input, which was not in the archive and could not be obtained offline. Method 89 tried to construct one numerically.</p>
+<p>Method and check. Method 89 ran 61 rank-20 fits (200 ALS sweeps followed by LM, from random starts) in 10 minutes on one core. Two successive versions of the ALS code used to measure border-rank residuals crashed with an array shape mismatch, because the result of the least-squares call was transposed twice; removing the extra transpose fixed it.</p>
+<p>Result. The best residual was 1.0061, against <span class="math-i">\(|T| = \sqrt{27} \approx 5.2\)</span>, with largest coefficient 55. There was no sequence of approximations with residual tending to 0 and so no <span class="math-i">\(\varepsilon\)</span>-family to fit. Method 21 was therefore marked not runnable. We also noted a flaw in its idea: it needs the error tensor at a dyadic <span class="math-i">\(\varepsilon\)</span> to have rank at most 2, which would itself be a rank-22 scheme over <span class="math-i">\(\mathbb{Q}\)</span>, and a dimension count makes a generic slice of the error tensor have rank greater than 2. Method 88 was marked not runnable with partial data only: the only degenerations observed were the coordinate-vanishing limits of method 24, which point to a border-rank-type limit and not to a finite scheme.</p>
+<p>Reading. Plain ALS and LM do not find the border-rank-20 regime, which needs families whose coefficients grow while cancelling in a controlled way. This blocked methods 21 and 88 within the budget.</p>
+<h4 id="10212-method-24-walking-on-the-exact-solution-set">10.2.12 Method 24: walking on the exact solution set</h4>
+<p>Reason. Methods 87 and 117 showed that each known scheme lies on a family of solutions with a fixed zero pattern. A point of lower support would be a point of such a family where one more coordinate becomes exactly zero. The direct test is to move along the family and try to drive individual coordinates to zero while staying exactly on the solution set. This is the one continuous method in the slice with a concrete mechanism for lowering support. Method 24 was listed as Hamiltonian Monte Carlo; we implemented it as a Metropolis random walk plus a deterministic projected descent on the solution set, because Hamiltonian dynamics add nothing to the question of whether a coordinate can vanish at a finite point.</p>
+<p>Method and check. Three variants were run, all from allowed starts only. In the random walk, every accepted point was checked to lie on the solution set (residual below 1e-10). The walk ran for three runs of 20 minutes inside the support-preserving families of Laderman (dimension 12), Smirnov (9) and Lane A (9). The systematic variant (24b) took each nonzero coordinate in turn and ran projected descent along the family to drive it to zero, in about 4.5 h. A coordinate counts as truly vanishing only if its fixed residual drops below 1e-9 while all other coefficients stay bounded. The pattern-extension variant (24c) did the reverse: it allowed one coordinate outside the support to become nonzero, then minimised a smoothed count of nonzeros, <span class="math-i">\(\sum_c x_c^2/(x_c^2+\epsilon^2)\)</span> with <span class="math-i">\(\epsilon = 0.1\)</span>, hoping to make two other coordinates vanish (a net gain of one), in four runs of 25 minutes.</p>
+<p>Result. The random walk produced near-vanishings only, none exact. From Laderman, 224 steps and 120 vanishing attempts left the support at 153 (smallest residual 0.0006); from Lane A, 361 steps and 77 attempts left it at 139; from Smirnov, 363 steps produced no vanishing event. In the systematic descent the final table records all 139 coordinates of Smirnov and of Lane A (each plus 94 coordinates from random points of the family), 114 of 139 for the HKS 139 c235e and all 153 for Laderman (plus 7). The slice's own reading, written earlier in the run, quotes 131 of 139 for Smirnov and 113 of 139 for Lane A. Every coordinate that could be driven below 1e-3 (76, 77, 38 and 64 cases) did so only while the largest coefficient grew without bound. The clearest example is Smirnov's coordinate 62: its value reached 1.6e-9 while the largest coefficient reached 31, with residual 1.2e-9, at support 138. On Laderman the best bounded candidate was followed with a further projected descent of 300 steps; its value fell to 8.4e-10 but the largest coefficient grew to 15.05. Eight Smirnov coordinates are bounded away from zero to first order. Two further passes of 20 minutes covered 68 of 144 coordinates of the C01 scheme (smallest fixed residual 2.92e-06) and 59 of 147 of BILR addtlthree (smallest fixed residual 4.75e-06), with no exact zero. In the pattern-extension variant, 364 off-support coordinates of Smirnov's and Lane A's 139 were tested, and after every restoring solve the freed coordinate was below 1e-6. No continuous deformation makes it nonzero.</p>
+<p>The pattern extension had a failure that was caught by reading its logs. The first version started the descent with the freed coordinate still at zero and relied on the gradient to move it, which it never did, so the first runs did not test the intended family. The fix computed the tangent family of the enlarged pattern, stepped along the direction with the largest component on the freed coordinate (step sizes 0.5, 0.25, 0.1 and 0.05), and only then started the descent. The rerun gave the same outcome as before: the smoothed count stayed at 100.82 and no new coordinate vanished. A non-fatal error message from the linear-algebra library appeared during the run on the c235e scheme; the run continued and its records were kept.</p>
+<p>Reading. On the exact solution set, a coordinate of a 139 vanishes only as the family runs off to infinity. This is the continuous analogue of border rank, and it matches the Phase 2 finding for the 138 (Section 6). No finite 138 is reachable this way from either 139, and the one-flip neighbours of the 139s are discrete points, not reachable along the solution set. For the C01 and BILR schemes the coverage was partial, so those results are incomplete negatives, not exhaustive ones.</p>
+<h4 id="10213-method-23-interval-certification">10.2.13 Method 23: interval certification</h4>
+<p>Reason. If any method produced a floating-point point of support at most 138 or of rank 22, we would need a way to prove that a true solution exists nearby before investing in a lift. The Krawczyk operator, an interval-arithmetic test, proves that a square system of equations has a unique zero inside a given box.</p>
+<p>Method and check. The gate took a perturbation of Laderman of size 1e-4 polished by LM, fixed 46 coordinates for the trivial rescalings and 12 coordinates along the family, and certified the resulting 95 by 95 square subsystem of the Brent equations. The certificate held at radius 1e-7, with residual 1.8e-15 and <span class="math-i">\(\|I - YJ(X)\|_\infty = 8.1e-06\)</span>, in 0.96 s.</p>
+<p>Result and reading. The tool is ready, but no method in the slice produced a floating-point point with support at most 138 or rank 22, so there was nothing to certify. We record this so that it is not mistaken for a negative result about the search. The certificate also has a limited scope: it proves a zero of the chosen square subsystem only, and a statement about the full system still needs the remaining 634 equations. For rational points, the exact verifier settles the question anyway.</p>
+<h4 id="10214-methods-116-and-46-characteristic-zero-certificates">10.2.14 Methods 116 and 46: characteristic-zero certificates</h4>
+<p>Reason. Phase 4 track R (Section 8) had tested whether a rank-22 scheme can share 19 products with a known scheme. Removing 4 products (<span class="math-i">\(m = 4\)</span>) leaves a residual tensor that the rank-22 scheme would have to write as a sum of 3 products. Track R had 18 such four-product subsets left as survivors and had refuted them only modulo 3, 5 and 7. A modular refutation does not exclude a rational scheme with denominators divisible by those primes, so a proof over every field of characteristic 0 was the missing piece. Method 46 aimed at this in general through Nullstellensatz certificates (algebraic identities that prove a polynomial system has no solution); method 116 aimed at it for the 18 survivors.</p>
+<p>Method. For residuals of this size an exact algebraic test plays the role of a Nullstellensatz certificate. Each residual is a concise <span class="math-i">\(3 \times 3 \times 3\)</span> tensor, meaning it does not fit in a smaller format, and a concise tensor of this format has rank 3 only if its three slices, viewed as a pencil of matrices, can be diagonalised simultaneously. The test checks this in exact arithmetic over <span class="math-i">\(\mathbb{Q}\)</span> with a computer algebra library.</p>
+<p>Check. Three gates were run: a generic sum of 3 rank-one tensors returned &quot;rank 3&quot;; a pencil containing a Jordan block returned &quot;rank at least 4&quot;; and a commuting pencil with irrational eigenvalues returned &quot;rank 3 over <span class="math-i">\(\mathbb{C}\)</span>, not over <span class="math-i">\(\mathbb{Q}\)</span>&quot;. A fourth example, a companion matrix with characteristic polynomial <span class="math-i">\(x^3 - 2\)</span>, also returned rank at least 4. Two small failures occurred while rerunning the gates (test tensors used before being defined, and a script fragment that relied on its own file name when run from a string); both were fixed by defining every input explicitly.</p>
+<p>Result. All 18 survivors (4 of the 138, 1 of C01, 5 of the flip-graph scheme 143, 3 of BILR addtlthree, 3 of BILR twofix and 2 of BILR zfzt) have residual pencils that are not simultaneously diagonalisable. Each residual therefore has rank at least 4 over every field of characteristic 0, and no rank-22 scheme over <span class="math-i">\(\mathbb{Q}\)</span> or <span class="math-i">\(\mathbb{C}\)</span> shares 19 products with any of these schemes. The computation took 13 s (charzero_116.json). The flattening ranks and concise dimensions were [3, 3, 3] in every case.</p>
+<table>
+<thead>
+<tr>
+<th>scheme</th>
+<th>number of four-product subsets refuted</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>the 138</td>
+<td>4</td>
+</tr>
+<tr>
+<td>C01 (support 144)</td>
+<td>1</td>
+</tr>
+<tr>
+<td>flip-graph scheme 143</td>
+<td>5</td>
+</tr>
+<tr>
+<td>BILR addtlthree</td>
+<td>3</td>
+</tr>
+<tr>
+<td>BILR twofix</td>
+<td>3</td>
+</tr>
+<tr>
+<td>BILR zfzt</td>
+<td>2</td>
+</tr>
+</tbody>
+</table>
+<p>The table lists, for each scheme, how many of the 18 four-product subsets that survived track R were refuted over every field of characteristic 0.</p>
+<p>Reading. This is a proof, and it upgrades the modular statements of track R to characteristic 0 for <span class="math-i">\(m = 4\)</span>. It is still a negative result and scores 0 points. Method 46 was answered through the same computation for <span class="math-i">\(m = 4\)</span> only. The <span class="math-i">\(m = 5\)</span> systems (147, 124, 48 and more survivors, with residual dimensions up to 4) were not attempted: they need a rank decision for <span class="math-i">\(4 \times 4 \times 4\)</span> tensors of rank at most 4, for which there is no closed criterion, and degree-1 certificates would need exact sparse linear systems with about 1e5 unknowns per instance, with no known degree bound. Any future negative claim for method 46 must state that only <span class="math-i">\(m = 4\)</span> was covered.</p>
+<h4 id="10215-methods-that-could-not-be-run-18-20-45-and-90">10.2.15 Methods that could not be run: 18, 20, 45 and 90</h4>
+<p>Homotopy continuation of the full Brent system (method 18) was a reasonable idea because it can in principle find all isolated solutions of a polynomial system. It was not runnable for two reasons. No Julia installation was present and the standard packages could not be installed with the Python package manager. More basically, the Brent system is overdetermined (729 equations in 621 unknowns) and its solution sets are positive-dimensional (full nullity 91 at the 138 and 76 at Laderman), so the standard homotopies have no square start system. The symmetric variant of the idea is covered by methods 91 and 86. Lasserre or sum-of-squares lower bounds on rank (method 20), which use semidefinite relaxations of increasing order to prove that no solution exists, would give a proof if they worked, but no semidefinite solver was installed, and even with one the order-2 moment matrix for 594 unknowns (rank 22) has side about <span class="math-i">\(\binom{596}{2} \approx 1.8 \times 10^5\)</span>, far beyond 16 GB, while order 1 is vacuous for cubic constraints. Semidefinite lower bounds on sparse rank (method 90) failed for the same reasons at 621 variables. A Lean formalisation of our exclusions (method 45) would make the proofs machine-checked, but no toolchain for the Lean theorem prover was available and installing one from source was not allowed. Methods 20, 45 and 90 can only give lower bounds or formal proofs, so they cannot score by construction.</p>
+<h4 id="10216-process-failure-in-s3-summary-table-and-reading">10.2.16 Process failure in S3, summary table and reading</h4>
+<p>The slice fell behind. After about 4.5 h it had logged only 5 methods (4 not runnable and 1 already covered by a lead method), while the sibling slices had logged 20 to 50 entries each. Most of the time had gone into one method, the coordinate-vanishing continuation from Smirnov. We detected this by counting the lines of each slice's scoreboard file, and the slice was switched to a coverage mode: at most 15 minutes of working time per remaining method, a default solver budget of 10 minutes, every method logged (run or not runnable, with a reason), and no new runs after 9 h from the slice start. The slice then completed all 24 methods. The rule we drew is to monitor coverage per slice early and to time-box any single method. Separately, the loaded machine cut the number of effective restarts of the random-start methods 22, 17 and 84 below plan. Lingering worker processes from method 24c were found and killed before the next batch, to respect the limit of 2 concurrent processes.</p>
+<table>
+<thead>
+<tr>
+<th>method</th>
+<th>approach</th>
+<th>decision</th>
+<th>budget</th>
+<th>best result</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>17</td>
+<td>Riemannian Newton on sphere-normalised factors</td>
+<td>run</td>
+<td>15 min</td>
+<td>2 of 16 converged, dense (621), not liftable</td>
+</tr>
+<tr>
+<td>18</td>
+<td>homotopy continuation of the Brent system</td>
+<td>not runnable</td>
+<td>3 min feasibility</td>
+<td>no Julia; no square start system</td>
+</tr>
+<tr>
+<td>19</td>
+<td>group-lasso relaxation of rank</td>
+<td>run</td>
+<td>20 min</td>
+<td>no product norm below 1.0 (min 1.0002)</td>
+</tr>
+<tr>
+<td>20</td>
+<td>Lasserre / sum-of-squares bounds</td>
+<td>not runnable</td>
+<td>3 min feasibility</td>
+<td>no solver; moment matrix too large</td>
+</tr>
+<tr>
+<td>21</td>
+<td>border-rank algorithm at <span class="math-i">\(\varepsilon = 2^{-k}\)</span></td>
+<td>not runnable</td>
+<td>none</td>
+<td>no border-rank-20 input</td>
+</tr>
+<tr>
+<td>22</td>
+<td>numerical solve plus lattice lift</td>
+<td>run</td>
+<td>2 x 20 min</td>
+<td>gate passed; 1 of 44 warm starts converged, irrational</td>
+</tr>
+<tr>
+<td>23</td>
+<td>Krawczyk certification</td>
+<td>gate only</td>
+<td>1 s</td>
+<td>tool ready; nothing to certify</td>
+</tr>
+<tr>
+<td>24</td>
+<td>walk and descent on the solution set</td>
+<td>run</td>
+<td>3 x 20 min, about 4.5 h, 4 x 25 min</td>
+<td>vanishing only with diverging coefficients; 364 extensions null</td>
+</tr>
+<tr>
+<td>25</td>
+<td>straight-through rounding to the grid</td>
+<td>run</td>
+<td>20 min</td>
+<td>best grid residual 2.99</td>
+</tr>
+<tr>
+<td>45</td>
+<td>Lean formalisation</td>
+<td>not runnable</td>
+<td>2 min feasibility</td>
+<td>no toolchain</td>
+</tr>
+<tr>
+<td>46</td>
+<td>Nullstellensatz certificates</td>
+<td>run (via 116)</td>
+<td>13 s</td>
+<td><span class="math-i">\(m = 4\)</span> only; <span class="math-i">\(m = 5\)</span> not attempted</td>
+</tr>
+<tr>
+<td>81</td>
+<td>LM plus lattice rounding</td>
+<td>run as lead method</td>
+<td>none</td>
+<td>24 restarts, dense only</td>
+</tr>
+<tr>
+<td>82</td>
+<td>IRLS</td>
+<td>run</td>
+<td>20 min</td>
+<td>best 139 from 139 starts; 5 lifts failed</td>
+</tr>
+<tr>
+<td>83</td>
+<td>projected gradient to the grid</td>
+<td>run</td>
+<td>20 min</td>
+<td>best grid residual 9.0</td>
+</tr>
+<tr>
+<td>84</td>
+<td>quotient-manifold trust region</td>
+<td>run</td>
+<td>15 min</td>
+<td>2 of 14 converged, dense (621)</td>
+</tr>
+<tr>
+<td>85</td>
+<td>deflation</td>
+<td>run</td>
+<td>20 min</td>
+<td>238 of 249 new solutions, all dense</td>
+</tr>
+<tr>
+<td>86</td>
+<td>homotopy in the number of products</td>
+<td>run</td>
+<td>20 min</td>
+<td>all 23 paths fail at <span class="math-i">\(t = 0.95\)</span></td>
+</tr>
+<tr>
+<td>87</td>
+<td>tangent dimension at known schemes</td>
+<td>run (analysis)</td>
+<td>10 s</td>
+<td>no scheme isolated; dimensions 6 to 13</td>
+</tr>
+<tr>
+<td>88</td>
+<td>Newton-Puiseux expansion</td>
+<td>not runnable</td>
+<td>none</td>
+<td>no <span class="math-i">\(\varepsilon\)</span>-family to expand</td>
+</tr>
+<tr>
+<td>89</td>
+<td>numerical border-rank-20 construction</td>
+<td>run</td>
+<td>10 min</td>
+<td>best residual 1.0061</td>
+</tr>
+<tr>
+<td>90</td>
+<td>semidefinite sparse-rank bounds</td>
+<td>not runnable</td>
+<td>2 min feasibility</td>
+<td>no solver; too large</td>
+</tr>
+<tr>
+<td>91</td>
+<td><span class="math-i">\(\mathbb{Z}_3\)</span>-symmetric Newton</td>
+<td>run</td>
+<td>3 x 20 min</td>
+<td>rank 23: 13 of 85, dense; rank 22: 0 of 194</td>
+</tr>
+<tr>
+<td>116</td>
+<td>characteristic-zero pencil certificates</td>
+<td>run (exact)</td>
+<td>13 s</td>
+<td>all 18 survivors refuted</td>
+</tr>
+<tr>
+<td>117</td>
+<td>tangent dimension at the 138</td>
+<td>run (analysis)</td>
+<td>10 s</td>
+<td>dimension 7 within pattern; not isolated</td>
+</tr>
+</tbody>
+</table>
+<p>The table lists the 24 methods of slice S3 with their decision, budget and best result; none earned a point.</p>
+<p>The reading of the slice is short. No method produced an exact rational scheme with support at most 138 or any rank-22 scheme, and nothing even approached a finite point with support at most 138 numerically from an allowed start. The reason is measured, not assumed: every known scheme lies on a positive-dimensional family even inside its own zero pattern, so least-squares, Riemannian, deflated, reweighted and penalised descents converge to generic irrational points (support 621, or 579 to 621 after polishing), and rounding methods never regain feasibility. On the exact solution set, coordinates vanish only through a border-rank-type degeneration. On the lower-bound side the slice proved one new exact statement, the characteristic-zero refutation of the 18 survivors of track R.</p>
+<h3 id="103-slice-s4-algebra-and-combinatorics">10.3 Slice S4: algebra and combinatorics</h3>
+<p>The evidence for every S4 method is in the slice result file (results/RESULT_phase5_S4.md), which holds a per-method table, a table of all 102 solver runs and the notes on the items that were decided on paper. The slice's own reading is also stored separately (phase5/S4_algebra_combinatorics/RESULT_reading.md). The slice ran for 6.7 h of wall time and logged 11.58 CPU-h of solver time in 112 scoreboard rows, with two single-threaded workers.</p>
+<h4 id="1031-why-algebraic-restrictions-the-engine-and-its-gates">10.3.1 Why algebraic restrictions, the engine and its gates</h4>
+<p>In Phase 4 (Section 8), rank-22 instances over <span class="math-i">\(\mathbb{F}_3\)</span> restricted by a symmetry were either refuted quickly or left undecided; track A excluded 38 symmetry classes at rank 22 over <span class="math-i">\(\mathbb{F}_3\)</span> and <span class="math-i">\(\mathbb{F}_5\)</span> and left 35 open. Slice S4 tested whether other algebraic structure could make the instances decidable: larger and non-monomial symmetry groups, coefficients in extension fields, the forced 2-adic structure of a rational rank-22 scheme, menus of factor supports taken from combinatorial designs, and constructions from group algebras. A satisfiable instance would give a new scheme modulo <span class="math-i">\(p\)</span> that could then be lifted; an UNSAT instance with a passed gate is a theorem about that restricted class.</p>
+<p>All runs used one engine, linsat.py, written for the slice. It builds a one-hot SAT encoding of the Brent equations over <span class="math-i">\(\mathbb{F}_2\)</span>, <span class="math-i">\(\mathbb{F}_3\)</span>, <span class="math-i">\(\mathbb{F}_4\)</span>, <span class="math-i">\(\mathbb{F}_5\)</span>, <span class="math-i">\(\mathbb{F}_7\)</span>, <span class="math-i">\(\mathbb{F}_9\)</span> or <span class="math-i">\(\mathbb{Z}_4\)</span> (each coefficient is a set of Boolean variables, one per field element, exactly one of which is true). It can impose an arbitrary linear symmetry, a menu of allowed factor supports, a budget on the total support and bounds on the weights of factors, and it has a mode for symmetric forms. The solver was CaDiCaL. Most runs had 15 minutes of wall time, extension fields 20 minutes, the Waring instance 25 minutes, and the exhaustive A4 fill-ins 10 minutes; the conflict budget of 2e9 never bound.</p>
+<p>The gates were planted instances. The builder of symmetric instances recovered a planted rank-23 scheme with cyclic <span class="math-i">\(\mathbb{Z}_3\)</span> symmetry (that is, invariant under the rotation of the roles of A, B and C) in 10.2 s with no violated identity. Planted versions of Laderman's scheme were solved over <span class="math-i">\(\mathbb{F}_4\)</span> in 10.4 s and over <span class="math-i">\(\mathbb{F}_9\)</span> in 31.6 s (the <span class="math-i">\(\mathbb{F}_9\)</span> encoding had 317601 variables and 4117560 clauses and took 21.3 s to build). For non-monomial symmetry, a schoolbook scheme conjugated by a random element was planted as 9 orbits of 3 products and recovered in 5.8 s. The gates had a negative control: the same instance with the planted orientation reversed (a &quot;flip test&quot;) had to be UNSAT, and it was. The verifier verify_s4.py was run on Laderman, Smirnov, the two 139s, the schoolbook scheme and one HKS record.</p>
+<p>The gates caught four errors, each of which could have produced a false conclusion. First, candidate symmetries were tested with a check that the map sends the tensor <span class="math-i">\(T\)</span> to itself. Random elements of <span class="math-i">\(\mathrm{GL}_3^3\)</span> are not symmetries in general, but the rotation map and conjugation by a Jordan block are, and the check rejected them too. The lesson recorded was that the action must use the correct convention for how each factor transforms. The routine that computes the cells fixed by a map was rewritten to detect block permutations, and afterwards the rotation had a fixed space of dimension 249 and the Jordan conjugation one of dimension 243. Second, and most serious, a planted Smirnov scheme came back UNSAT at support budget 139, which is impossible since its support is 139. The cause was that repeated cardinality constraints reused the same auxiliary variable numbers. After the fix the planted Smirnov scheme was SAT at budget 139 (about 21.8 s) and correctly UNSAT at budget 137 (about 21.0 s). Without this gate, every support-budget UNSAT of the slice would have been suspect. Third, a planted Laderman scheme was rejected because its rows were not normalised in the way the symmetry-breaking clauses require; the fix normalised planted rows first and guarded the decoding step against UNSAT results. Fourth, planting orbit generators for the non-monomial gate failed with a lookup error until the same canonical form was used both for removing duplicate rows and for the planted values. One run crashed on a file-lock race between the two workers and was re-queued; its rerun is the logged result.</p>
+<h4 id="1032-methods-26-and-92-invariance-under-larger-and-non-monomial-symmetry-groups">10.3.2 Methods 26 and 92: invariance under larger and non-monomial symmetry groups</h4>
+<p>Reason. A symmetry of <span class="math-i">\(T\)</span> is an element of <span class="math-i">\(\mathrm{GL}_3^3\)</span>, possibly combined with the rotation of roles, that maps <span class="math-i">\(T\)</span> to itself. If a scheme is invariant under a group of symmetries, its products fall into orbits, and the search only needs one representative per orbit, so the instance shrinks by roughly the size of the group. Known schemes do have symmetries (the BILR schemes are cyclic). Method 26 (promise 3, the highest score in the slice's table) tried larger groups: <span class="math-i">\(\mathbb{Z}_3 \times \mathbb{Z}_3\)</span>, <span class="math-i">\(\mathbb{Z}_9\)</span>, and the groups A4 and S4. Method 92 (also promise 3) tried stabiliser subgroups that are not monomial. A SAT answer at rank 22 would have been the main prize of the phase.</p>
+<p>Method. We write <span class="math-i">\(J_3\)</span> for the full <span class="math-i">\(3 \times 3\)</span> Jordan block with eigenvalue 1, which has order 3 over <span class="math-i">\(\mathbb{F}_3\)</span>, and <span class="math-i">\(T_2\)</span> for a transvection (Jordan type 2 plus 1), an element of <span class="math-i">\(\mathrm{GL}_3(\mathbb{F}_3)\)</span> that is not conjugate to any monomial matrix. A symmetry can act by simultaneous conjugation of all three matrices, such as <span class="math-i">\((T_2,T_2,T_2)\)</span>, or on one side only, such as <span class="math-i">\((T_2, I, I)\)</span>, which sends <span class="math-i">\(A\)</span> to <span class="math-i">\(T_2 A\)</span> and the third matrix to itself times <span class="math-i">\(T_2^{-1}\)</span>. For a group of order 3, an invariant rank-22 scheme has <span class="math-i">\(f\)</span> fixed products and <span class="math-i">\((22-f)/3\)</span> free orbits, with <span class="math-i">\(f = 1, 4, \ldots, 22\)</span>. For larger groups we enumerated the possible orbit sizes. All runs were over <span class="math-i">\(\mathbb{F}_3\)</span> at rank 22, or at rank 23 with support at most 137.</p>
+<p>Some groups needed care. <span class="math-i">\(\mathrm{GL}_3(\mathbb{F}_3)\)</span> has no element of order 9, so &quot;<span class="math-i">\(\mathbb{Z}_9\)</span>&quot; was realised as the group generated by the rotation composed with the inner map <span class="math-i">\((J_3, I, I)\)</span>. For the Singer cycle (an element of order 13 that acts irreducibly) and an element of order 8, we searched companion matrices and found elements of orders 8, 13 and 26; we used <span class="math-i">\(P_{13}\)</span> = [[0,0,1],[1,0,0],[0,1,2]] and <span class="math-i">\(P_8\)</span> = [[0,0,1],[1,0,0],[0,1,1]]. A4 was represented as the rotation group of the tetrahedron by signed permutation matrices acting by simultaneous conjugation. In an A4-invariant scheme, a product fixed by the whole group must be proportional to <span class="math-i">\(I \otimes I \otimes I\)</span>, because this representation of A4 is absolutely irreducible and A4 has no nontrivial character into <span class="math-i">\(\mathbb{F}_3^*\)</span>; two such products would be proportional, so at most one product can be fully fixed. The A4 search was therefore exhaustive over all orbit-size partitions with at most one fully fixed product: 16 partitions at rank 22 and 13 at rank 23 with support at most 137.</p>
+<p>Check. The transvection encodings were gated by planting an invariant decomposition of a synthetic invariant target for exactly that symmetry (SAT), and the non-monomial machinery by the conjugated schoolbook gate above.</p>
+<p>Result. Method 26 made 64 runs (55 UNSAT, 9 TIMEOUT, 11046 s of solver time) and method 92 made 14 runs (7 UNSAT, 7 TIMEOUT, 7454 s).</p>
+<table>
+<thead>
+<tr>
+<th>symmetry group</th>
+<th>method</th>
+<th>target</th>
+<th>runs</th>
+<th>UNSAT</th>
+<th>TIMEOUT</th>
+<th>wall time per run (s)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>inner <span class="math-i">\(\mathbb{Z}_3\)</span> by <span class="math-i">\((T_2,T_2,T_2)\)</span></td>
+<td>26</td>
+<td>rank 22</td>
+<td>8</td>
+<td>8</td>
+<td>0</td>
+<td>5 to 30</td>
+</tr>
+<tr>
+<td>inner <span class="math-i">\(\mathbb{Z}_3\)</span> by <span class="math-i">\((T_2,I,I)\)</span></td>
+<td>26</td>
+<td>rank 22</td>
+<td>8</td>
+<td>8</td>
+<td>0</td>
+<td>5 to 10</td>
+</tr>
+<tr>
+<td>inner <span class="math-i">\(\mathbb{Z}_3\)</span> by <span class="math-i">\((T_2,T_2,I)\)</span></td>
+<td>26</td>
+<td>rank 22</td>
+<td>8</td>
+<td>8</td>
+<td>0</td>
+<td>5</td>
+</tr>
+<tr>
+<td>A4, simultaneous conjugation</td>
+<td>26</td>
+<td>rank 22</td>
+<td>16</td>
+<td>16</td>
+<td>0</td>
+<td>10 to 271</td>
+</tr>
+<tr>
+<td>A4, simultaneous conjugation</td>
+<td>26</td>
+<td>rank 23, support at most 137</td>
+<td>13</td>
+<td>13</td>
+<td>0</td>
+<td>5 to 416</td>
+</tr>
+<tr>
+<td>inner <span class="math-i">\(\mathbb{Z}_3 \times \mathbb{Z}_3\)</span> by <span class="math-i">\((J_3,I,I)\)</span>, <span class="math-i">\((I,J_3,I)\)</span></td>
+<td>92</td>
+<td>rank 22</td>
+<td>4</td>
+<td>4</td>
+<td>0</td>
+<td>5 to 56</td>
+</tr>
+<tr>
+<td>inner <span class="math-i">\(\mathbb{Z}_3 \times \mathbb{Z}_3\)</span> by <span class="math-i">\((J_3,I,I)\)</span>, <span class="math-i">\((I,J_3,I)\)</span></td>
+<td>92</td>
+<td>rank 23, support at most 137</td>
+<td>3</td>
+<td>3</td>
+<td>0</td>
+<td>20 to 566</td>
+</tr>
+<tr>
+<td><span class="math-i">\(\mathbb{Z}_3 \times \mathbb{Z}_3\)</span> by rotation and conjugation by <span class="math-i">\(T_2\)</span></td>
+<td>26</td>
+<td>rank 22</td>
+<td>1</td>
+<td>1</td>
+<td>0</td>
+<td>65</td>
+</tr>
+<tr>
+<td>&quot;<span class="math-i">\(\mathbb{Z}_9\)</span>&quot; by rotation composed with <span class="math-i">\((J_3,I,I)\)</span></td>
+<td>26</td>
+<td>rank 22</td>
+<td>3</td>
+<td>1</td>
+<td>2</td>
+<td>65 to 904</td>
+</tr>
+<tr>
+<td>inner <span class="math-i">\(\mathbb{Z}_3\)</span> by conjugation with <span class="math-i">\(J_3\)</span></td>
+<td>26</td>
+<td>rank 22</td>
+<td>2</td>
+<td>0</td>
+<td>2</td>
+<td>903 to 904</td>
+</tr>
+<tr>
+<td>inner <span class="math-i">\(\mathbb{Z}_3\)</span> by <span class="math-i">\((J_3,I,I)\)</span></td>
+<td>26</td>
+<td>rank 22</td>
+<td>2</td>
+<td>0</td>
+<td>2</td>
+<td>903 to 904</td>
+</tr>
+<tr>
+<td><span class="math-i">\(\mathbb{Z}_3 \times \mathbb{Z}_3\)</span> by rotation and conjugation by <span class="math-i">\(J_3\)</span></td>
+<td>26</td>
+<td>rank 22</td>
+<td>3</td>
+<td>0</td>
+<td>3</td>
+<td>900 to 903</td>
+</tr>
+<tr>
+<td><span class="math-i">\(\mathbb{Z}_4\)</span>, conjugation by a signed rotation</td>
+<td>92</td>
+<td>rank 22</td>
+<td>2</td>
+<td>0</td>
+<td>2</td>
+<td>902 to 903</td>
+</tr>
+<tr>
+<td><span class="math-i">\(\mathbb{Z}_4\)</span>, conjugation by a signed rotation</td>
+<td>92</td>
+<td>rank 23, support at most 137</td>
+<td>3</td>
+<td>0</td>
+<td>3</td>
+<td>902 to 905</td>
+</tr>
+<tr>
+<td><span class="math-i">\(\mathbb{Z}_{13}\)</span> Singer cycle, conjugation</td>
+<td>92</td>
+<td>rank 22</td>
+<td>1</td>
+<td>0</td>
+<td>1</td>
+<td>901</td>
+</tr>
+<tr>
+<td><span class="math-i">\(\mathbb{Z}_8\)</span>, conjugation</td>
+<td>92</td>
+<td>rank 22</td>
+<td>1</td>
+<td>0</td>
+<td>1</td>
+<td>903</td>
+</tr>
+</tbody>
+</table>
+<p>The table groups the 78 symmetry runs of methods 26 and 92 by group and target, all over <span class="math-i">\(\mathbb{F}_3\)</span>; 62 were refuted and 16 stopped at the time limit.</p>
+<p>A spot check of the transvection symmetries at rank 23, with <span class="math-i">\(f = 2, 5, 8\)</span> fixed products and a conflict budget of 3,000,000, returned UNSAT in all 9 combinations, in under a second for <span class="math-i">\((T_2,T_2,I)\)</span> and <span class="math-i">\((T_2,I,I)\)</span> and in 14 to 21 s for <span class="math-i">\((T_2,T_2,T_2)\)</span>.</p>
+<p>Reading. Three statements are proved over <span class="math-i">\(\mathbb{F}_3\)</span>. First, transvection-type symmetries are incompatible with rank at most 23: every orbit type at rank 22 is UNSAT within 30 s, and the rank-23 spot check is also UNSAT, so the obstruction lies in the symmetry, which forces too much structure, and not in rank 22 as such. Second, A4, and therefore S4, which contains it, admits no invariant decomposition of rank 22 and none of rank 23 with support at most 137. Over <span class="math-i">\(\mathbb{Q}\)</span> these statements apply to schemes whose denominators are prime to 3, since only those can be reduced modulo 3. Third, every orbit type tried for the inner <span class="math-i">\(\mathbb{Z}_3 \times \mathbb{Z}_3\)</span> and for the group generated by the rotation and <span class="math-i">\(T_2\)</span> is UNSAT, in 5 s to 9.5 min; this is not exhaustive over orbit types. The symmetries built from the full Jordan block, the Singer cycle, the elements of orders 8 and 4, two of the three &quot;<span class="math-i">\(\mathbb{Z}_9\)</span>&quot; orbit types, and the group generated by the rotation and conjugation by <span class="math-i">\(J_3\)</span>, stopped at the time limit. For them the question &quot;is there an invariant rank-22 scheme over <span class="math-i">\(\mathbb{F}_3\)</span>?&quot; remains open; their TIMEOUTs decide nothing. No symmetry type gave a SAT answer, so no new rank-23 scheme was found either. Method 92 and the inner <span class="math-i">\(\mathbb{Z}_3 \times \mathbb{Z}_3\)</span>, <span class="math-i">\(\mathbb{Z}_4\)</span>, <span class="math-i">\(\mathbb{Z}_8\)</span>, <span class="math-i">\(\mathbb{Z}_{13}\)</span> and &quot;<span class="math-i">\(\mathbb{Z}_9\)</span>&quot; families were run for a few orbit types only, so &quot;exhaustive&quot; is not claimed for them.</p>
+<h4 id="1033-methods-27-94-95-and-99-with-32-and-28-extension-fields">10.3.3 Methods 27, 94, 95 and 99, with 32 and 28: extension fields</h4>
+<p>Reason. The rank of a tensor can drop when the field is enlarged. If <span class="math-i">\(T\)</span> had rank 22 over a quadratic field such as <span class="math-i">\(\mathbb{Q}(\sqrt{2})\)</span>, <span class="math-i">\(\mathbb{Q}(i)\)</span> or <span class="math-i">\(\mathbb{Q}(\zeta_3)\)</span>, where <span class="math-i">\(\zeta_3\)</span> is a primitive cube root of 1, a rational scheme might follow by Galois descent, and the reduction of such a scheme modulo a suitable prime would be a rank-22 scheme over a finite field that contains the same square or cube roots. Over <span class="math-i">\(\mathbb{F}_3\)</span>, both 2 and <span class="math-i">\(-1\)</span> are non-squares, so <span class="math-i">\(\mathbb{F}_9 = \mathbb{F}_3(\sqrt{2}) = \mathbb{F}_3(i)\)</span> is the shadow of <span class="math-i">\(\mathbb{Q}(\sqrt{2})\)</span> and <span class="math-i">\(\mathbb{Q}(i)\)</span> at <span class="math-i">\(p = 3\)</span>. <span class="math-i">\(\mathbb{F}_4 = \mathbb{F}_2(\zeta_3)\)</span> is the shadow of <span class="math-i">\(\mathbb{Q}(\zeta_3)\)</span> at <span class="math-i">\(p = 2\)</span>; since the rank over <span class="math-i">\(\mathbb{F}_2\)</span> is 23 (Tomar 2026), <span class="math-i">\(\mathbb{F}_4\)</span> is the first place in characteristic 2 where a 22 could appear. <span class="math-i">\(\mathbb{F}_7\)</span> already contains <span class="math-i">\(\sqrt{2}\)</span> and <span class="math-i">\(\zeta_3\)</span>. Methods 27 (quadratic extensions), 94 (Galois-conjugate pairs over <span class="math-i">\(\mathbb{Q}(\sqrt{2})\)</span>), 95 (Eisenstein integers) and 99 (lifting from <span class="math-i">\(\mathbb{F}_9\)</span> and <span class="math-i">\(\mathbb{F}_{25}\)</span>) all reduce to these instances.</p>
+<p>Method and check. The four methods were merged into one family of instances with the cyclic rotation imposed, to make the instances small enough to build. The gates were the planted Laderman solves over <span class="math-i">\(\mathbb{F}_4\)</span> and <span class="math-i">\(\mathbb{F}_9\)</span> described above. The runs were rank 22 over <span class="math-i">\(\mathbb{F}_9\)</span> with 1, 4 or 7 fixed products (methods 94 and 99), over <span class="math-i">\(\mathbb{F}_4\)</span> with 1 or 4 fixed products (method 95) and over <span class="math-i">\(\mathbb{F}_7\)</span> with 1 fixed product (method 27). The <span class="math-i">\(\mathbb{F}_9\)</span> instance with 1 fixed product had 114532 variables and 1432401 clauses.</p>
+<p>Result. All six runs stopped at the 20-minute limit without a decision. <span class="math-i">\(\mathbb{F}_{25}\)</span> was not built, and the instances without the symmetry over <span class="math-i">\(\mathbb{F}_9\)</span> and <span class="math-i">\(\mathbb{F}_4\)</span> were not run.</p>
+<p>Reading. There is no evidence for or against a drop of rank over a quadratic extension. Method 32, Galois descent of an extension-field scheme to <span class="math-i">\(\mathbb{Q}\)</span>, was therefore not runnable: it needs an extension-field rank-22 scheme to descend, and none was found. Method 28 proposed bases built from the discrete Fourier transform on 3-vectors, in the spirit of Winograd. This transform needs <span class="math-i">\(\zeta_3\)</span>, so it lives over <span class="math-i">\(\mathbb{F}_4\)</span> or <span class="math-i">\(\mathbb{F}_7\)</span>, and acting as <span class="math-i">\(A \mapsto F A F^{-1}\)</span> it is an element of <span class="math-i">\(\mathrm{GL}_3^3\)</span>, which preserves rank. Without an extra sparsity condition in the transformed basis it is the plain rank-22 search, which already timed out over <span class="math-i">\(\mathbb{F}_4\)</span> and <span class="math-i">\(\mathbb{F}_7\)</span>. The variant with a support budget on the transformed products was planned but not implemented before the slice stopped launching runs, so method 28 is recorded honestly as not run.</p>
+<h4 id="1034-methods-101-and-31-the-leading-2-adic-level">10.3.4 Methods 101 and 31: the leading 2-adic level</h4>
+<p>Reason. Phase 4 track D (Section 8) showed that a rational rank-22 scheme needs even denominators, because the rank over <span class="math-i">\(\mathbb{F}_2\)</span> is 23. Write such a scheme with its products scaled so that the largest power of 2 in a denominator is <span class="math-i">\(2^m\)</span>, and look at the products that carry that leading denominator. Reducing the scheme modulo 2 at that level shows that the mod-2 patterns of the leading products must sum to zero. Such a zero sum of rank-one tensors over <span class="math-i">\(\mathbb{F}_2\)</span> is a syzygy. Classifying the small syzygies (method 101) tells us what the leading level can look like, and fixing one of them as a &quot;shadow&quot; before solving the rest (method 31) gives a smaller, structured instance.</p>
+<p>Method 101 and its failures. We classified all multisets of <span class="math-i">\(k \le 4\)</span> nonzero rank-one tensors over <span class="math-i">\(\mathbb{F}_2\)</span> that sum to zero. The first version of the script crashed on a negative bit shift inside the <span class="math-i">\(\mathbb{F}_2\)</span> rank routine, apparently triggered by a zero vector, and the follow-up step then failed because the output file had never been written; the lesson was to check the exit status before reading an output file. A second error left zero rows in the row-reduced basis, which would have corrupted the rank; the fix dropped zero rows after each elimination step and checked the routine on small known cases. The corrected run took about 8 s.</p>
+<p>Result of 101. There is 1 class with <span class="math-i">\(k = 2\)</span>, there are 3 with <span class="math-i">\(k = 3\)</span> and 6 with <span class="math-i">\(k = 4\)</span>, so 10 classes in all, and in every class all the rank-one terms share a common factor.</p>
+<p>Method 31. For leading denominator exactly 2 (<span class="math-i">\(m = 1\)</span>), the condition was written exactly: the mod-2 patterns of the <span class="math-i">\(k\)</span> leading products sum to zero, and an equation over <span class="math-i">\(\mathbb{F}_2\)</span> of the form <span class="math-i">\(T\)</span> plus half the sum of the lifts plus derivative terms equals a sum of <span class="math-i">\(22 - k\)</span> rank-one tensors must hold. By the classification, the patterns tried (an identical pair, for four choices of the repeated product, and the 3-term class) cover the structural types, though not all orbits of the pattern vectors under <span class="math-i">\(\mathrm{GL}_3^3\)</span>. The gate planted a split Laderman scheme (rank 24, with one product present twice) and found it SAT in 17.4 s; the same instance with reversed orientation was UNSAT, as it must be.</p>
+<p>Result of 31. All five instances (69066 to 78426 variables each) stopped at the 15-minute limit.</p>
+<p>Reading. The classification is a small exact result: every syzygy of at most 4 terms has a common factor. The five TIMEOUTs decide nothing. The remaining core over <span class="math-i">\(\mathbb{F}_2\)</span> (rank 20 or 19 after removing the leading products) is as hard as the known rank-22 problem over <span class="math-i">\(\mathbb{F}_2\)</span>, which needed a cluster-scale enumeration (Tomar 2026). Larger leading denominators (<span class="math-i">\(m \ge 2\)</span>) were not tried.</p>
+<h4 id="1035-methods-33-35-98-103-105-102-and-106-menus-of-factor-supports-from-designs">10.3.5 Methods 33, 35, 98, 103, 105, 102 and 106: menus of factor supports from designs</h4>
+<p>Reason. Laderman's scheme has visible index patterns: in its factors, 51 of 69 are supported inside a line of the affine plane AG(2,3), whose lines are the rows, columns and Latin-square diagonals of a <span class="math-i">\(3 \times 3\)</span> grid. If good schemes prefer such supports, restricting every factor to a menu of design-based supports shrinks the instance enormously while keeping the schemes we hope to find. Method 33 used Latin-square patterns, method 103 the Steiner system S(2,3,9), a set of 3-element blocks on 9 points in which every pair of points lies in exactly one block, which is the same as the lines of AG(2,3), method 98 structured matrices (Toeplitz and Hankel stripes, circulant and anti-circulant diagonals), method 35 the Fano plane PG(2,2), the projective plane with 7 points and 7 lines, and method 105 low-weight codewords. Methods 102 and 106 restricted the search in other ways: method 102 required every product to cover at least one of the 27 terms <span class="math-i">\(A[x,y]B[y,z]C[x,z]\)</span> of <span class="math-i">\(T\)</span>, and method 106 bounded the factor weights.</p>
+<p>Method and check. Every instance was over <span class="math-i">\(\mathbb{F}_3\)</span>. Method 33 allowed factors supported on subsets of AG(2,3) lines (single cells, pairs in a line, whole lines). Method 103 allowed whole lines only, or lines and single cells. Method 98 allowed Toeplitz or Hankel stripes, circulant or anti-circulant diagonals, and single cells. Method 35 placed the Fano plane on cells 0 to 6, an arbitrary embedding because no canonical one exists, and allowed Fano lines or single cells. Method 105 allowed the supports of codewords of weight at most 4 in the <span class="math-i">\(\mathbb{F}_3\)</span> code spanned by the AG(2,3) lines, which has dimension 6 and 66 such supports. Method 102 was run only as the &quot;useful products&quot; restriction, because the exhaustive enumeration of index patterns is at the scale of Bell numbers and infeasible. Method 106 replaced the enumeration of support profiles by two pointwise bounds: at rank 23 with support at most 137, each product's factor weights had to lie below the sorted profile of Smirnov's 139 or of Lane A's 139, both allowed starts. The engine's gates for menus and budgets are those described at the start of this slice, including the repaired planted-Smirnov budget test.</p>
+<p>Result. Every rank-22 instance (methods 33, 103 twice, 98, 35, 105 and 102) stopped at the 15-minute limit. At rank 23 with support at most 137, the weight-4 codeword menu of method 105 was UNSAT in 40 s (176729 variables, 776466 clauses), while the Latin-line menu, the structured-matrix menu and both profile bounds stopped at the limit. The profile run with the Lane A bound first crashed on the file-lock race noted above and was rerun.</p>
+<p>Reading. One new exact statement follows: over <span class="math-i">\(\mathbb{F}_3\)</span> there is no rank-23 scheme of support at most 137 whose factors are all supported on codewords of weight at most 4 of the AG(2,3) code. The other menus did not make rank 22 decidable in 15 minutes, so they decide nothing. The choice of menus is a guess based on the appearance of Laderman's scheme, and a TIMEOUT does not show that the guess was wrong.</p>
+<h4 id="1036-method-96-waring-decomposition-of-the-trace-form">10.3.6 Method 96: Waring decomposition of the trace form</h4>
+<p>Reason. The trilinear form <span class="math-i">\(\mathrm{tr}(ABW)\)</span> is another way of writing <span class="math-i">\(T\)</span>. A Waring decomposition writes the cubic polynomial <span class="math-i">\(\mathrm{tr}(ABW)\)</span>, viewed as a cubic in all 27 entries of <span class="math-i">\(A\)</span>, <span class="math-i">\(B\)</span> and <span class="math-i">\(W\)</span> together, as a sum of cubes of linear forms. The part of each cube that is linear in each of <span class="math-i">\(A\)</span>, <span class="math-i">\(B\)</span> and <span class="math-i">\(W\)</span> separately is a product of three linear forms, so a Waring decomposition of length <span class="math-i">\(r\)</span> gives a scheme of rank <span class="math-i">\(r\)</span> when 2 and 3 are invertible. This symmetric problem has a different structure from the original one and could have been easier for the solver.</p>
+<p>Method. The instance sought a decomposition of length 22 over <span class="math-i">\(\mathbb{F}_5\)</span>; characteristic 3 makes the construction degenerate and characteristic 2 is excluded. It had 3654 identities, 830160 variables and 5964312 clauses and was built in 68 s.</p>
+<p>Result and reading. The run stopped at the 25-minute limit. The instance is several times larger than the symmetric instances of methods 26 and 92, so this formulation did not help the solver, and the TIMEOUT decides nothing.</p>
+<h4 id="1037-method-97-with-method-29-group-algebras">10.3.7 Method 97, with method 29: group algebras</h4>
+<p>Reason. The group-theoretic method of Cohn and Umans embeds matrix multiplication into the multiplication of a group algebra. If a group <span class="math-i">\(G\)</span> has three subsets with the triple product property (TPP) for the format (3,3,3), then <span class="math-i">\(\langle 3,3,3 \rangle\)</span> embeds into <span class="math-i">\(\mathbb{C}[G]\)</span>, and the rank of <span class="math-i">\(T\)</span> is at most <span class="math-i">\(\sum_i R(d_i)\)</span>, where the <span class="math-i">\(d_i\)</span> are the degrees of the irreducible representations of <span class="math-i">\(G\)</span> and <span class="math-i">\(R(d)\)</span> is the best known rank for <span class="math-i">\(d \times d\)</span> matrix multiplication. Method 97 proposed a search over all groups of order at most 60. Before running a search we checked whether any group could give rank at most 23.</p>
+<p>Argument. The TPP for (3,3,3) forces <span class="math-i">\(|G| \ge 3 \cdot 9 - 9 + 1 = 19\)</span>. With <span class="math-i">\(R(1) = 1\)</span>, <span class="math-i">\(R(2) = 7\)</span> and <span class="math-i">\(R(3) = 23\)</span>, abelian groups need <span class="math-i">\(|G| \ge 27\)</span> for the TPP and give a bound of at least 27. Every non-abelian group of order 19 to 23 gives at least 32: D10 and Dic5 give <span class="math-i">\(4 + 4 \cdot 7 = 32\)</span>, F20 gives <span class="math-i">\(4 + 49\)</span>, <span class="math-i">\(\mathbb{Z}_7 \rtimes \mathbb{Z}_3\)</span> gives <span class="math-i">\(3 + 46\)</span> and D11 gives <span class="math-i">\(2 + 35\)</span>. Groups of order at least 24 give a bound of at least <span class="math-i">\(|G| \ge 24 &gt; 23\)</span>, since <span class="math-i">\(R(d) \ge d^2\)</span>. Hence no group of any order yields rank at most 23 through the plain group-theoretic method.</p>
+<p>Reading. Method 97 was decided negatively on paper and scores 0 points by construction. The groups of order 19 to 23 were listed by hand, not by a computer enumeration, which we declare as a deviation. Method 29, the view of <span class="math-i">\(M_3(K) \otimes L\)</span> through algebra isomorphisms, is a reformulation whose only algorithmic instance is the Cohn and Umans embedding, so it falls under the same argument: every embedding into an algebra of dimension at least 19 with a non-abelian part costs rank at least 32.</p>
+<h4 id="1038-items-decided-as-reformulations-or-as-lacking-input-methods-30-34-93-100-and-104">10.3.8 Items decided as reformulations or as lacking input: methods 30, 34, 93, 100 and 104</h4>
+<p>Five more items were examined and found to add no new computation. The quiver or module-theoretic reformulation (method 30) has no search algorithm and is equivalent to the original tensor problem. The polyhedral or zonotope view of support vectors (method 34) turns the problem into a lattice-point problem that is the original problem again. Twisted symmetries (method 93), where a symmetry maps the scheme to a relabelled scheme with a scalar on each product, are exactly the stabiliser-with-scalars encoding already used in Phase 4 and in this slice, in which a product <span class="math-i">\(x\)</span> is mapped to <span class="math-i">\((l_u, l_v, l_w) \cdot x\)</span> with <span class="math-i">\(l_u l_v l_w = 1\)</span>; a strict twist, in which a product is mapped to a non-unit multiple of itself, cannot be a symmetry of a decomposition whose terms are linearly independent. Hensel lifting of approximate solutions over <span class="math-i">\(\mathbb{F}_3\)</span> (method 100) needs an exact solution modulo 3 to start from. No rank-22 solution over <span class="math-i">\(\mathbb{F}_3\)</span> exists to lift, since every such run in Phases 4 and 5 was UNSAT or TIMEOUT, and &quot;pseudo-solutions&quot; that violate identities have no lift; the freedom in denominators (powers of 2) is already part of the existing rational reconstruction. The graph-colouring formulation of the cancellation structure (method 104) adds a colourability condition that the Brent identities, which the SAT runs impose exactly, already imply.</p>
+<h4 id="1039-slice-summary-the-slices-reading-and-its-relation-to-the-literature">10.3.9 Slice summary, the slice's reading, and its relation to the literature</h4>
+<table>
+<thead>
+<tr>
+<th>method</th>
+<th>approach</th>
+<th>promise</th>
+<th>decision</th>
+<th>runs and outcome</th>
+<th>solver s</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>26</td>
+<td>larger symmetry groups (<span class="math-i">\(\mathbb{Z}_3 \times \mathbb{Z}_3\)</span>, <span class="math-i">\(\mathbb{Z}_9\)</span>, A4, S4)</td>
+<td>3</td>
+<td>run</td>
+<td>64: 55 UNSAT, 9 TIMEOUT</td>
+<td>11046</td>
+</tr>
+<tr>
+<td>27</td>
+<td>quadratic extensions</td>
+<td>3</td>
+<td>run</td>
+<td>1: TIMEOUT</td>
+<td>1200</td>
+</tr>
+<tr>
+<td>31</td>
+<td>shadow-first: fixed mod-2 collision pattern</td>
+<td>3</td>
+<td>run</td>
+<td>5: TIMEOUT</td>
+<td>4505</td>
+</tr>
+<tr>
+<td>92</td>
+<td>non-monomial stabiliser subgroups</td>
+<td>3</td>
+<td>run</td>
+<td>14: 7 UNSAT, 7 TIMEOUT</td>
+<td>7454</td>
+</tr>
+<tr>
+<td>28</td>
+<td>cyclotomic / Fourier bases</td>
+<td>2</td>
+<td>not run</td>
+<td>variant not reached in time</td>
+<td>0</td>
+</tr>
+<tr>
+<td>29</td>
+<td>structure tensor, algebra isomorphisms</td>
+<td>2</td>
+<td>not runnable</td>
+<td>reformulation; covered by 97</td>
+<td>0</td>
+</tr>
+<tr>
+<td>33</td>
+<td>Latin-square / design patterns</td>
+<td>2</td>
+<td>run</td>
+<td>2: TIMEOUT</td>
+<td>1807</td>
+</tr>
+<tr>
+<td>93</td>
+<td>twisted symmetries</td>
+<td>2</td>
+<td>not runnable</td>
+<td>already the encoding in use</td>
+<td>0</td>
+</tr>
+<tr>
+<td>94</td>
+<td><span class="math-i">\(\mathbb{Q}(\sqrt{2})\)</span> with conjugate pairs</td>
+<td>2</td>
+<td>run</td>
+<td>2: TIMEOUT</td>
+<td>2405</td>
+</tr>
+<tr>
+<td>95</td>
+<td><span class="math-i">\(\mathbb{Q}(\zeta_3)\)</span>, Eisenstein integers</td>
+<td>2</td>
+<td>run</td>
+<td>2: TIMEOUT</td>
+<td>2401</td>
+</tr>
+<tr>
+<td>96</td>
+<td>Waring decomposition of the trace form</td>
+<td>2</td>
+<td>run</td>
+<td>1: TIMEOUT</td>
+<td>1504</td>
+</tr>
+<tr>
+<td>97</td>
+<td>group algebras (Cohn and Umans)</td>
+<td>2</td>
+<td>decided negative</td>
+<td>no group gives rank at most 23</td>
+<td>0</td>
+</tr>
+<tr>
+<td>99</td>
+<td>modular lifting from <span class="math-i">\(\mathbb{F}_9\)</span>, <span class="math-i">\(\mathbb{F}_{25}\)</span></td>
+<td>2</td>
+<td>run</td>
+<td>1: TIMEOUT</td>
+<td>1202</td>
+</tr>
+<tr>
+<td>100</td>
+<td>Hensel lifting of pseudo-solutions</td>
+<td>2</td>
+<td>not runnable</td>
+<td>no exact mod-3 input</td>
+<td>0</td>
+</tr>
+<tr>
+<td>101</td>
+<td>syzygies of the leading 2-adic level</td>
+<td>2</td>
+<td>run</td>
+<td>classification: 10 classes</td>
+<td>8</td>
+</tr>
+<tr>
+<td>102</td>
+<td>index-pattern designs (useful products)</td>
+<td>2</td>
+<td>run</td>
+<td>1: TIMEOUT</td>
+<td>902</td>
+</tr>
+<tr>
+<td>106</td>
+<td>factor-weight profiles</td>
+<td>2</td>
+<td>run</td>
+<td>2: TIMEOUT</td>
+<td>1807</td>
+</tr>
+<tr>
+<td>30</td>
+<td>quiver / module reformulation</td>
+<td>1</td>
+<td>not runnable</td>
+<td>no algorithm</td>
+<td>0</td>
+</tr>
+<tr>
+<td>32</td>
+<td>Galois descent</td>
+<td>1</td>
+<td>not runnable</td>
+<td>nothing to descend</td>
+<td>0</td>
+</tr>
+<tr>
+<td>34</td>
+<td>polyhedral / zonotope view</td>
+<td>1</td>
+<td>not runnable</td>
+<td>reformulation</td>
+<td>0</td>
+</tr>
+<tr>
+<td>35</td>
+<td>Fano-plane patterns</td>
+<td>1</td>
+<td>run</td>
+<td>1: TIMEOUT</td>
+<td>903</td>
+</tr>
+<tr>
+<td>98</td>
+<td>Toeplitz, Hankel, circulant patterns</td>
+<td>1</td>
+<td>run</td>
+<td>2: TIMEOUT</td>
+<td>1806</td>
+</tr>
+<tr>
+<td>103</td>
+<td>Steiner-system patterns</td>
+<td>1</td>
+<td>run</td>
+<td>2: TIMEOUT</td>
+<td>1809</td>
+</tr>
+<tr>
+<td>104</td>
+<td>graph-colouring formulation</td>
+<td>1</td>
+<td>not runnable</td>
+<td>implied by Brent identities</td>
+<td>0</td>
+</tr>
+<tr>
+<td>105</td>
+<td>low-weight codeword supports</td>
+<td>1</td>
+<td>run</td>
+<td>2: 1 UNSAT, 1 TIMEOUT</td>
+<td>943</td>
+</tr>
+</tbody>
+</table>
+<p>The table lists the 25 methods of slice S4 with the promise score they had in the pool, the decision, the outcome of their runs and the solver time; none earned a point.</p>
+<p>No run produced a rank-22 scheme over any field, and no run produced a rank-23 scheme of support at most 138 over any field, so nothing reached the rational verification stage, and the lifting pipeline, though wired, never had an input. The slice behaved like Phase 4: a symmetry either kills the instance quickly, when it is strong or incompatible, or leaves an instance that CaDiCaL cannot decide in 15 to 20 minutes. Its reusable outputs are the exhaustive negative results (transvection symmetries, and A4 and S4 at rank 22 and at rank 23 with support at most 137), the classification of syzygies with at most 4 terms, and the engine itself. Because one method was not run and several were run in reduced form (the merged extension-field family, method 31 for <span class="math-i">\(m = 1\)</span> and five patterns only, the two profile bounds in method 106, and a few orbit types for several groups), the slice's zero is an incomplete negative, not an exhaustive one.</p>
+<p>The slice's reading (phase5/S4_algebra_combinatorics/RESULT_reading.md) depends on a few published results, which we list so that the reader can separate them from the slice's own computations. The rank over <span class="math-i">\(\mathbb{F}_2\)</span> is 23 (Tomar 2026); this is what makes even denominators necessary (method 31) and makes <span class="math-i">\(\mathbb{F}_4\)</span> the first field of characteristic 2 worth testing (method 95). The bound for the group-theoretic method combines the triple product property of Cohn and Umans with the small ranks <span class="math-i">\(R(2) = 7\)</span> and <span class="math-i">\(R(3) = 23\)</span> (method 97). The border-rank-20 algorithm (Smirnov 2013) was needed by methods 21 and 88 of slice S3 and was not available. The design menus were motivated by the index patterns of Laderman's scheme, and the cyclic symmetry by the BILR cyclic schemes. The proofs listed above (transvections, A4 and S4, the codeword menu, the syzygy classification and the character-degree argument) are computations of this slice.</p>
+<h3 id="104-slice-s5-learning-methods-reformulations-and-process-methods">10.4 Slice S5: learning methods, reformulations and process methods</h3>
+<p>The evidence for every S5 method is in the slice result file (results/RESULT_phase5_S5.md); the cost model is in its own file (results/COST_MODEL_F3_enumeration.md), and the process items have documents in the docs folder of the slice. The slice took 7.3 h from start to report and logged 6.65 CPU-h of method time. One core at a time was the rule; short gates run alongside a detached run raised this to 2 cores for roughly 15 minutes in total. The slice logged 30 scoreboard rows for 23 distinct methods, because several methods were run a second or third time after a first attempt was mis-budgeted.</p>
+<h4 id="1041-why-learning-methods-were-tested-and-the-instruments">10.4.1 Why learning methods were tested, and the instruments</h4>
+<p>Every walker used before Phase 5 chose its moves at random or by a fixed rule. The flip walkers move between schemes by flips: a flip replaces two products that share a factor by two other products, keeping the scheme valid and the rank fixed. A plus move splits the scheme into one with one more product, and a reduction removes a product when two products can be merged (Kauers and Moosbauer 2023). Machine learning offered three things that the earlier phases lacked: a learned rule for choosing moves, a learned model of which SAT sub-instances are worth solving, and generative models that propose new partial schemes. Slice S5 also held items that are not algorithms (cost estimates, contact with other groups, public benchmarks), which belonged in the sweep because they decide what can be done next and at what price.</p>
+<p>The slice used two walkers. The pure-Python walker pywalk performs flips only, with no plus moves, and was written so that learned or proposed move rules could be plugged in. The C program flipgf3 performs simulated annealing modulo 3 with flips, plus moves and reductions; it is the mod-3 walker used by several earlier methods. The independent verifier verify_s5.py accepted Smirnov, Laderman, Lane A, the HKS schemes and the schoolbook scheme and rejected a deliberately corrupted control. Every walker hit would have been a scheme modulo 3 that needed a lift to <span class="math-i">\(\mathbb{Q}\)</span> before scoring; no hit occurred, so no lift was run.</p>
+<p>One property of flipgf3 cost several runs. It writes its best state only when a seed finishes, so a seed that is killed at the wall-clock limit reports nothing, even if it made progress. Four first attempts were lost this way or by similar mis-budgeting: method 41 version 1, method 115 version 1, method 119 versions 1 and 2, and the scored stage of method 43. Each was detected because the run left no result file, and each was rerun with step budgets that finish within the wall time. The rule we drew is that a time-boxed run must either be sized to finish or must write its best state as it goes.</p>
+<h4 id="1042-method-39-learned-selection-of-flip-moves">10.4.2 Method 39: learned selection of flip moves</h4>
+<p>Reason. At a given scheme there are many possible flips, and a random walker spends most of its time on moves that do not help. If a model could predict which flips lead toward lower support, guided walks might reach states that random walks miss. The planted-138 gate tests this directly: starting from the 138's one-flip neighbour of support 139 (allowed for gates, not for scored runs), a walker must find the 138 within 500 steps.</p>
+<p>Method, check and result. We trained a logistic-regression policy on 12 features of each candidate move. In version 1 the training label was &quot;the future minimum support falls below the current support&quot;, taken from walks at high temperature; there were 77,464 samples and the training AUC was 0.97 (AUC is the probability that the model ranks a random positive example above a random negative one). The policy failed the gate: 0 of 3 hits against 3 of 3 for random choice. The cause was found in the data: 90 % of the labels were positive, so the label was predicted trivially by uphill moves, and the policy learned to prefer moves that are worse than random. In version 2 the label was &quot;the move reaches a new low relative to the support before the move&quot;, with data from walks whose temperature fell from 1.0 to 0.3; there were 30164 samples and the training AUC was 1.00. The policy passed the gate, but only by matching random choice (3 of 3 each). In scored runs, version 1 made 63 guided walks and version 2 made 41 guided walks, each of at most 20,000 steps, from Smirnov, Lane A and Laderman; the walks from Laderman's scheme ended at step 0. Both found 139 from Smirnov and Lane A and 153 from Laderman, where no flip is available modulo 3, and neither found anything lower.</p>
+<p>Reading. A policy with a nearly perfect training score did no better than plain annealing. The walks covered states modulo 3 only, and the obstacle is not the choice of moves but the closed flip components themselves (Section 9, method 111).</p>
+<h4 id="1043-method-112-generator-guided-program-search-over-move-scoring-rules">10.4.3 Method 112: generator-guided program search over move-scoring rules</h4>
+<p>Reason. Instead of fitting the weights of a fixed model, one can search over programs: candidate move-scoring rules are written as short functions, scored by running the walker, and the best are mutated further. Evolutionary program search of this kind can find rules that a fixed model family cannot express. If any proposed rule had lowered the support reached from a fixed start, it would have shown that the move rule matters.</p>
+<p>Method. Method 112 was a generator-guided program search. In each round a generator proposed or mutated a Python function that scores a candidate flip from 12 move features, the current support and the rank. Each proposal was scored by its fitness, the mean best support over 2 seeds of 2500 steps of pywalk from the HKS scheme of Courtois, Bard and Hulme (support 162). The generation step needs access to a generator service. The evolved heuristic is stored with the code of the method, so the scored run can be repeated without that service. The plan allowed at most 16 generation calls; 26 were used (14, then 12 more after a bug that truncated the model's responses was fixed), and the overrun is declared.</p>
+<p>Check. The fitness-signal check asks whether the fitness can tell rules apart at all. It failed. The baseline rule, a uniform rule and all 24 proposed rules tied at 157.0 from the Courtois, Bard and Hulme start, and at 186 from the HKS scheme of Oh, Kim and Moon. A separate test of three fixed rules (uniform, greedy on support, and a rule that rewards possible merges) from the Oh, Kim and Moon start found 186 in every run of 4000 steps.</p>
+<p>Result. The best rule was the baseline. A scored run with it made 37 walks of 30,000 steps and reached 139 from Smirnov, 139 from Lane A and 157 from the Courtois, Bard and Hulme start, with no hit, in 1416 s.</p>
+<p>Reading. The instrument was too weak to evaluate the proposals. A flip-only walker without plus moves cannot descend from the HKS starts, so every rule scores the same and the search has no gradient to follow. A fair test would need an evaluator in C with plus moves. The result says nothing about whether better move rules exist.</p>
+<h4 id="1044-method-43-bayesian-optimisation-of-walker-parameters">10.4.4 Method 43: Bayesian optimisation of walker parameters</h4>
+<p>Reason. The flipgf3 walker has several parameters that were set by hand in earlier phases. If better settings existed, a tuned walker might pass floors that the default walker cannot. Bayesian optimisation fits a statistical model of the objective to the runs made so far and chooses the next setting where improvement is most likely, which suits objectives that are expensive to evaluate.</p>
+<p>Method and check. We tuned four parameters: two temperatures T0 and T1, the plus-move parameter pplus and a parameter L. The model was a Gaussian process with a squared-exponential covariance function, written directly in numerical Python, and the next point was chosen by expected improvement. There were 4 random initial points and 14 optimisation steps. The objective was the mean best support after a fixed budget of 150 thousand annealing steps from the Courtois, Bard and Hulme scheme (support 162), because from Smirnov every setting reaches 139 at once and gives no signal. The signal check compared the default setting (157.0) with the best found setting (153.5) over 2 seeds, so the objective did respond.</p>
+<p>Result. The best setting was T0 = 1.39, T1 = 0.69, pplus = 0.0178 and L = 177. The first scored runs of 5 minutes were killed at the wall limit and saved nothing (Section 10.4.1). The rerun used 1.2 million steps and 2 seeds per start: Smirnov reached 139 and 139, and the Courtois, Bard and Hulme start reached 154 and 157. No state of support at most 138 appeared.</p>
+<p>Reading. Tuning gains about 3 units of support on a short budget from a start of 162, and nothing at the 139 floor. Better parameters do not move the floor, which agrees with the finding that the floor is a property of the flip component (Section 9, method 111).</p>
+<h4 id="1045-method-119-waypoints-at-rank-24">10.4.5 Method 119: waypoints at rank 24</h4>
+<p>Reason. The flip components at rank 23 are closed (Section 9), so no rank-23 walk can leave one. A path that rises to rank 24, moves there, and comes back down could in principle land in a different rank-23 component. Method 119 tested such waypoints at rank 24 or 25.</p>
+<p>Method and result. Version 1 annealed from the schoolbook scheme toward rank 24. The walk at rank 24 never went below 276 (the logged best supports were 276 and 304), no waypoint of support at most 200 appeared, and the second stage was never reached (386 s). Version 2 built rank-24 waypoints by splitting one product of Smirnov, Lane A and Laderman (supports 147, 147 and 162), annealed them at rank 24 and descended to rank 23. It saved no state, because the step budgets did not finish within the stage limits. Version 3 used finishing budgets. The annealing stage at rank 24 never completed within 170 s even with 600 thousand steps, so the raw split states were used as waypoints, and the descent (1 million and 1.5 million steps) returned 139, 139 and 153.</p>
+<p>Reading. The descent from these waypoints returned to the known floors of the Smirnov class and of Laderman. This shows that these particular waypoints do not lead elsewhere; it does not exclude other routes through rank 24.</p>
+<h4 id="1046-method-41-a-generative-model-over-the-hks-collection-with-sat-repair">10.4.6 Method 41: a generative model over the HKS collection, with SAT repair</h4>
+<p>Reason. The HKS collection holds 17,376 schemes. A generative model trained on their products could propose partial schemes that look like real ones, and an exact SAT solve could then complete each partial scheme within a support budget. Any completion at total support at most 137 would score.</p>
+<p>Method and check. The model was a unigram plus pairwise co-occurrence model over the products of the collection, with a vocabulary of 118,923 products and 2.74 million pairs; it sampled 18 or 19 products, and the remaining products were rebuilt by an exact SAT solve modulo 3. The gate removed 4 products from an HKS scheme (number 12485, support 165) and repaired it at its own support: SAT, in 58 s in the final version.</p>
+<p>Result. Version 1 completed no sample. A timing breakdown showed that fitting the model took 168.9 s, that a sampled partial scheme of 18 products already had support 124, since HKS products average 7 nonzeros, and that this left 13 nonzeros for 5 products, so the repair was UNSAT at once; the few feasible attempts ran into conflict limits of 150 thousand and the wall limit of 1260.6 s passed before any result was logged. Version 2 sampled with a bias toward sparse products and used conflict caps of 20,000 and 40,000. Of 124 sampled partial schemes, 31 were UNSAT, 41 stopped at the conflict limit, 52 were infeasible within the budget before solving, and none was SAT.</p>
+<p>Reading. The model reproduces the products of the collection, and those products are too dense to leave room for a support-137 completion. There is also a structural limit: every HKS product has coefficients <span class="math-i">\(\pm 1\)</span>, so any scheme built from them reduces to a scheme over <span class="math-i">\(\mathbb{F}_2\)</span> of the same rank and could never be of rank 22 (Tomar 2026).</p>
+<h4 id="1047-method-42-interpolation-between-known-schemes">10.4.7 Method 42: interpolation between known schemes</h4>
+<p>Reason. In generative modelling, points between two encoded examples often decode to plausible new examples. The analogue here is to take part of one known 139 and part of another, and to ask SAT to complete the mixture at support 138. Smirnov's 139 and Lane A's 139 share 17 of their 23 products, which made the idea concrete.</p>
+<p>Method and check. No library for learned latent spaces was available, so the interpolation was done directly on sets of products: for a mixing weight <span class="math-i">\(\lambda\)</span> of 0.25, 0.5 or 0.75 and <span class="math-i">\(m = 4\)</span> or 5 missing products, a fraction <span class="math-i">\(\lambda\)</span> of the <span class="math-i">\(23 - m\)</span> kept products came from one scheme and the rest from the other, and the <span class="math-i">\(m\)</span> missing products were rebuilt by exact SAT modulo 3 at budget 138. The pairs were Smirnov with Lane A and Smirnov with three random HKS schemes. The 138 and its component were never read. The repair tool was the one gated in method 41.</p>
+<p>Result. Of 11 interpolations, 6 were UNSAT, 3 stopped at the conflict limit of 250 thousand, 2 were skipped as infeasible within the budget, and none was SAT.</p>
+<p>Reading. Mixed partial schemes almost never repair at 138, as one expects if the components are disconnected at low support.</p>
+<h4 id="1048-methods-40-and-115-learning-to-order-sat-sub-instances">10.4.8 Methods 40 and 115: learning to order SAT sub-instances</h4>
+<p>Reason. A rebuild instance (a &quot;cube&quot; in what follows) fixes all but <span class="math-i">\(m\)</span> products of a known scheme and asks SAT to rebuild the <span class="math-i">\(m\)</span> missing products within a support budget. An earlier sweep had solved all logged cubes of Smirnov's 139 with <span class="math-i">\(m = 4\)</span> and 5 at budget 138 (1242 and 8133 UNSAT, 1 TIMEOUT; median time 12 s, 95th percentile 109.33 s, maximum 1638.6 s) and 7,531 cubes of the 138 at budget 137, all UNSAT. The next frontier, Smirnov's cubes with <span class="math-i">\(m = 6\)</span> at budget 138, is far too large to solve completely, and any SAT cube there would be a new 138 from an allowed start. A model that predicts which cubes are SAT (method 40), or which are fast (method 115), could order the frontier so that the useful cubes are solved first.</p>
+<p>Method 40. A classifier needs examples of both classes, and all 16,906 logged cubes were UNSAT (apart from 1 TIMEOUT). With no positive example a SAT/UNSAT classifier cannot be trained, so method 40 was not runnable and collapsed into the runtime model of method 115.</p>
+<p>Method 115 and check. We fitted a ridge regression (least squares with a penalty on the size of the weights), written in numerical Python because the usual machine-learning library was not installed, to predict the logarithm of the solve time from features of the removed subset. On held-out cubes it reached <span class="math-i">\(R^2 = 0.82\)</span> (the fraction of variance explained) and a Spearman rank correlation of 0.83. The scored stage drew a pool of 3,000 random 6-subsets of Smirnov's products, solved them in order of predicted time and refitted the model every 5 cubes.</p>
+<p>Result. Version 1 used a cap of 3 million conflicts: the first cube did not finish within the 20-minute wall, and no cube was closed. Version 2 used a cap of 150 thousand conflicts and two arms, cubes predicted to be fast and random cubes as a control. Seven cubes were run, and all stopped at the cap (about 160 to 175 s each) in both arms, with no SAT.</p>
+<p>Reading. The runtime model is accurate for <span class="math-i">\(m = 4\)</span> and 5 but could not be tested at <span class="math-i">\(m = 6\)</span>, where earlier logs show 1 to 30 minutes per cube; with a cap of 150 thousand conflicts no cube closes, so the run produced no informative outcome. The cap, not the model, decided this result.</p>
+<h4 id="1049-method-47-matrix-pencil-jennrich-starts-for-alternating-least-squares">10.4.9 Method 47: matrix-pencil (Jennrich) starts for alternating least squares</h4>
+<p>Reason. Jennrich's algorithm recovers the factors of a tensor from the generalised eigenvectors of two random combinations of its slices, provided the rank is at most the dimension. <span class="math-i">\(T\)</span> has dimension 9 and rank 23, so the algorithm cannot recover a scheme, but it might give starting directions that help alternating least squares converge where random starts fail (Section 10.2.3).</p>
+<p>Method and check. Half of 1079 attempts seeded 9 of the 23 rank-one terms with generalised eigenvectors of random pencils and the rest randomly; the other half were fully random. Each ran ALS at rank 23 toward a residual below 1e-6, with rounding to the dyadic grid if it converged. There was no planted gate; the ALS residual was monitored. A smoke test first crashed because the driver used its own file name when run from a string; once that was supplied, 40 ALS iterations reached a residual of 1.10.</p>
+<p>Result. None of the 1079 attempts converged (best residual 0.024), so there were no rounded candidates and no exact schemes.</p>
+<p>Reading. The pencil seeding gives only 9 of 23 directions, and plain ALS at rank 23 stalls. Lead method M2 with LM remains the stronger continuous engine, and slice S3 explains why even converged points are of no use (Section 10.2.2).</p>
+<h4 id="10410-method-44-schemes-invariant-under-an-index-shift">10.4.10 Method 44: schemes invariant under an index shift</h4>
+<p>Reason. Method 44 was listed as program synthesis of index-pattern rules: describing a scheme by a rule that generates its products from a few seeds. We made this concrete with a rule family that had not been searched before: products generated by the simultaneous cyclic index shift <span class="math-i">\((r,c) \mapsto (r+1, c+1)\)</span> applied to the matrices A, B and C. The 138 has only a mirror symmetry, so this family cannot contain it, and a scheme found here would be new. Because the family is small, exact SAT modulo 3 can decide it.</p>
+<p>Method and check. A scheme in the family has <span class="math-i">\(F\)</span> products fixed by the shift and <span class="math-i">\(K\)</span> orbits of 3 products, with <span class="math-i">\(F + 3K = 23\)</span>. The encoding (idxsat.py) was gated on the schoolbook scheme of rank 27 (<span class="math-i">\(F = 0\)</span>, <span class="math-i">\(K = 9\)</span>, budget 81). The first gate run returned UNSAT, which is impossible. The cause was that auxiliary variables were keyed by the memory address of a Python object, so distinct variables could collide; the fix keyed them by their content. The gate then returned SAT in 105 s, and the result was verified exactly (rank 27, support 81, no violated identity). A run made before the gate, with <span class="math-i">\(F = 2\)</span>, <span class="math-i">\(K = 7\)</span> and support budget 400, had returned UNSAT in 23.0 s with 1,199,624 clauses. An UNSAT at budget 400 would imply UNSAT at every smaller budget and would have closed the case <span class="math-i">\(F = 2\)</span>; since the encoding was wrong at that time, that result is void, and the case <span class="math-i">\(F = 2\)</span> is recorded as open. The rule we drew is never to read an UNSAT from an encoding that has not passed its gate.</p>
+<p>Result. With <span class="math-i">\(F = 11\)</span> and <span class="math-i">\(K = 4\)</span> at support at most 137 the instance was UNSAT in 153 s, which is a proof. The cases <span class="math-i">\(F = 2\)</span>, 5 and 8 timed out at 5 minutes. Because this is the only exact decision procedure in the slice, an extra 120 minutes was declared before launch, and the three cases were rerun for 40 minutes each (<span class="math-i">\(F = 2\)</span> with <span class="math-i">\(K = 7\)</span>, <span class="math-i">\(F = 5\)</span> with <span class="math-i">\(K = 6\)</span>, <span class="math-i">\(F = 8\)</span> with <span class="math-i">\(K = 5\)</span>); all three remained open, with neither SAT nor UNSAT.</p>
+<p>Reading. The one new exact fact of the slice is that no rank-23 scheme invariant under this index shift, with 11 shift-fixed products and 4 orbits, has support at most 137 modulo 3. The other three cases are undecided, and they were proposed as instances for the public benchmark set of method 121.</p>
+<h4 id="10411-methods-49-and-118-a-census-of-coefficient-rings">10.4.11 Methods 49 and 118: a census of coefficient rings</h4>
+<p>Reason. A rational rank-22 scheme needs even denominators (Section 8, track D, and method 31 above), and the inherited 138 has coefficients <span class="math-i">\(\pm 2^k\)</span>. A scheme whose coefficients all have odd denominators (a 2-integral scheme) reduces to a scheme over <span class="math-i">\(\mathbb{F}_2\)</span>. Only non-2-integral, dyadic schemes can be deformed toward an even denominator, so it matters how many such schemes exist. Method 49 put this question to the public catalogues, and method 118 posed the same question and was the same computation.</p>
+<p>Method and result. The census read every locally available scheme: the 17,376 HKS schemes, which all have coefficients <span class="math-i">\(\pm 1\)</span>, and the 30 other text schemes of the archive (Smirnov, Laderman, Lane A, the cyclic BILR schemes, the schemes of the addition paper, C01 and the flip-graph 143), which are all <span class="math-i">\(\pm 1\)</span> over <span class="math-i">\(\mathbb{Z}\)</span>. Among these 17,406 schemes the only non-2-integral rank-23 scheme is the 138 itself (best138_solution.json); the files ours138_mod5, ours138_mod7 and ctrl_flip_mod5 are modular images, not rational schemes. The census took 90 s. Its first output file was corrupted: a Boolean value of a numerical-library type could not be written, the writer stopped in the middle of the file, and the next read failed. The fix converted such values to plain Booleans, and the rule is to check an output file for truncation after any crash.</p>
+<p>Reading. The FMM catalogue of Lille and Perminov's collection could not be fetched from the offline machine, so the statement &quot;only the 138 is non-2-integral&quot; was provisional in Phase 5. In Phase 7 the catalogue of Sedoglavic, Perminov's repository and the fast-matmul collection of Benson and Ballard were consulted, and none contains a 3x3 scheme of rank 23 with support below 139 (results/CITATION_AUDIT.md, Section 12).</p>
+<h4 id="10412-method-120-canonical-forms-for-the-hks-collection">10.4.12 Method 120: canonical forms for the HKS collection</h4>
+<p>Reason. Walkers were started from many HKS schemes. If many of these were equivalent under simple symmetries, the start portfolios could be reduced and the saved time spent elsewhere.</p>
+<p>Method and check. Each of the 17,376 HKS schemes was put into a canonical form under a group of 1,296 elements: the 6 symmetries that permute or transpose the roles of A, B and C, combined with row and column permutations, with product signs and order also normalised. Diagonal sign changes were not included, so the number of classes is an upper bound for the full signed-monomial group. As a self-test, all images of HKS schemes 0 and 1 were checked to remain valid schemes.</p>
+<p>Result. The 17,376 schemes form 17,375 classes; the only duplicate pair is 8a4b3dj4m3n/i91w197c347f-000 and 8a4b3dj4m3n/i91w197c347f-001. The run took 891 s.</p>
+<p>Reading. The collection is already free of duplicates at this level, so canonicalisation removes 1 start of 17,376. No scored walk was launched, since lead method M7 already covers the HKS starts.</p>
+<h4 id="10413-methods-that-could-not-be-run-48-50-113-and-114">10.4.13 Methods that could not be run: 48, 50, 113 and 114</h4>
+<p>Restriction from larger formats (method 48) would take a scheme for <span class="math-i">\(\langle 3,3,4 \rangle\)</span>, <span class="math-i">\(\langle 3,4,3 \rangle\)</span> or <span class="math-i">\(\langle 4,4,4 \rangle\)</span> and restrict it to <span class="math-i">\(\langle 3,3,3 \rangle\)</span>. There were no larger-format schemes in the archive and the FMM catalogue was not reachable. In addition, a rank-29 scheme for <span class="math-i">\(\langle 3,3,4 \rangle\)</span> restricts in general to rank at most 29, so there is no route to 23 without external data. An exact rank-22 scheme from an approximate algorithm at a special value of its parameter (method 50) needs approximate 3x3 algorithms, such as Schönhage's or Smirnov's of border rank 20, and none was available locally; reconstructing one is a research task, not a run. Imitation learning of the step from 139 to 138 (method 113) has exactly one aligned example, and that example is the 138's own flip component, which scored runs may not read. A contrastive embedding that predicts membership of flip components (method 114) needs labelled components, and labels existed for only 5 schemes in 3 components; producing more labels means running the component walks themselves, at hours each.</p>
+<h4 id="10414-process-items-and-the-cost-model-methods-51-52-53-54-121-and-122">10.4.14 Process items and the cost model: methods 51, 52, 53, 54, 121 and 122</h4>
+<p>Reason. Several entries of the pool were not algorithms but actions that could change what is possible: asking other groups for data and code, buying compute for an exhaustive enumeration, publishing the problem, and releasing benchmark instances. They cannot produce a scheme inside the sweep, so they score 0 by construction, but each needed a written decision.</p>
+<p>Method 51 (contact with the field) is a list of questions (phase5/S5_ml_reformulations_process/docs/51_contact_the_field.md), building on the outreach note already drafted (results/OUTREACH_note.md).</p>
+<table>
+<thead>
+<tr>
+<th>contact</th>
+<th>request</th>
+<th>why it matters</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A. V. Smirnov</td>
+<td>the border-rank-20 approximate algorithm (2013), the full list of exact rank-23 schemes he holds, the provenance of the public 139</td>
+<td>the 138 sits in a small flip component reachable only from the Smirnov class; unpublished neighbours are the most likely allowed starts</td>
+</tr>
+<tr>
+<td>M. Kauers and J. Moosbauer</td>
+<td>all rank-23 schemes their flip-graph runs generated over <span class="math-i">\(\mathbb{Z}\)</span>, not only the 17,376 sign and zero patterns, and the code for the flip graph over <span class="math-i">\(\mathbb{Z}\)</span></td>
+<td>only non-2-integral (dyadic) schemes can be deformed toward an even denominator</td>
+</tr>
+<tr>
+<td>M. Heule, M. Kauers and M. Seidl</td>
+<td>the SAT encodings and cube files behind the HKS collection</td>
+<td>would let our symmetric rank-22 instances over <span class="math-i">\(\mathbb{F}_3\)</span> run with proven encodings</td>
+</tr>
+<tr>
+<td>T. Tomar</td>
+<td>the Lean-verified enumeration pipeline over <span class="math-i">\(\mathbb{F}_2\)</span>, its cost, and whether an analogue over <span class="math-i">\(\mathbb{F}_3\)</span> is tractable</td>
+<td>the only method that has closed a case (rank 23 over <span class="math-i">\(\mathbb{F}_2\)</span>)</td>
+</tr>
+<tr>
+<td>A. Perminov</td>
+<td>an export of the FMM catalogue with coefficient rings</td>
+<td>a census of non-2-integral 3x3 schemes besides the 138 (methods 49 and 118)</td>
+</tr>
+</tbody>
+</table>
+<p>The table lists whom the study would contact, what it would ask for, and why each answer bears on a 137 or a rank-22 scheme.</p>
+<p>The outreach note itself asks the authors of the border-rank-20 result and of the <span class="math-i">\(\mathbb{F}_2\)</span> result the questions whose answers would change the campaign, in particular the 2-adic structure of their constructions and whether the three known 139s are equivalent.</p>
+<p>Method 52, cluster or cloud compute for an exhaustive enumeration over <span class="math-i">\(\mathbb{F}_3\)</span>, was not runnable on the desktop (phase5/S5_ml_reformulations_process/docs/52_cluster_compute_F3_enumeration.md). The document used a rough need of <span class="math-i">\(10^5\)</span> to <span class="math-i">\(10^6\)</span> CPU-h, against the slice's 9 CPU-h (one core for 9 h), which is <span class="math-i">\(10^{-5}\)</span> of that figure, and referred to the cost model of method 122 below for the estimate. A cluster run would need, first, the symmetric rank-22 instances over <span class="math-i">\(\mathbb{F}_3\)</span> as DIMACS files (the standard input format of SAT solvers) together with cube files; second, a cube-and-conquer driver, which splits an instance into many cubes that are solved independently (march with CaDiCaL or kissat; kissat crashes under the Python SAT library on this Windows machine but works on Linux); and third, a Lean proof or a trimmed DRAT proof log (a standard format for UNSAT proofs) for every UNSAT cube if the result is to be citable. Methods 53 (a public page describing the open problem), 54 (submission of instances to a SAT competition) and 121 (a public benchmark set of rank-22 instances over <span class="math-i">\(\mathbb{F}_3\)</span>, for which the open cases of method 44 were proposed as candidates) were written up as documents in the slice's docs folder.</p>
+<p>Method 122, the cost model, was computed outside the slices, alongside the lead methods (results/COST_MODEL_F3_enumeration.md). Reason: Tomar decided rank 22 over <span class="math-i">\(\mathbb{F}_2\)</span> by an exhaustive enumeration (Tomar 2026), and the obvious next question was what the same decision would cost over <span class="math-i">\(\mathbb{F}_3\)</span>, the field in which almost all of our exact work was done. The reference computation enumerated all sets of 22 nonzero first factors in <span class="math-i">\(\mathbb{F}_2^{3 \times 3}\)</span> (511 candidates) that satisfy capacity constraints from the substitution method (a technique for proving lower bounds on rank), up to a symmetry group of order 56,448, then ran a completion search on each leaf; it took about 478,000 vCPU-h and was checked in Lean. Over <span class="math-i">\(\mathbb{F}_3\)</span> the space of first factors has 9,841 projective points (<span class="math-i">\(3^9 - 1 = 19,682\)</span> nonzero matrices, up to the two nonzero scalars), the analogous projective symmetry group has order about 63,078,912, and every coefficient of the completion search has three values instead of two.</p>
+<table>
+<thead>
+<tr>
+<th>model</th>
+<th>assumption</th>
+<th>cost ratio <span class="math-i">\(\mathbb{F}_3\)</span> to <span class="math-i">\(\mathbb{F}_2\)</span></th>
+<th>projected vCPU-h</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A (unpruned orbit count)</td>
+<td>cost proportional to the number of 22-subsets divided by the group order</td>
+<td><span class="math-i">\(10^{25}\)</span></td>
+<td>not feasible</td>
+</tr>
+<tr>
+<td>B, effective depth 3</td>
+<td>pruned tree; branching scales with <span class="math-i">\(n_3/n_2\)</span> over 3 effective levels</td>
+<td><span class="math-i">\(10^{3.9}\)</span></td>
+<td><span class="math-i">\(10^{9.5}\)</span></td>
+</tr>
+<tr>
+<td>B, effective depth 4</td>
+<td>same, 4 levels</td>
+<td><span class="math-i">\(10^{5.1}\)</span></td>
+<td><span class="math-i">\(10^{10.8}\)</span></td>
+</tr>
+<tr>
+<td>B, effective depth 5</td>
+<td>same, 5 levels</td>
+<td><span class="math-i">\(10^{6.4}\)</span></td>
+<td><span class="math-i">\(10^{12.1}\)</span></td>
+</tr>
+<tr>
+<td>B, effective depth 6</td>
+<td>same, 6 levels</td>
+<td><span class="math-i">\(10^{7.7}\)</span></td>
+<td><span class="math-i">\(10^{13.4}\)</span></td>
+</tr>
+</tbody>
+</table>
+<p>The table shows the projected cost of a Tomar-style decision of rank 22 over <span class="math-i">\(\mathbb{F}_3\)</span> under an unpruned model and under pruned models of increasing effective depth.</p>
+<p>Even the most optimistic pruned model puts a complete decision over <span class="math-i">\(\mathbb{F}_3\)</span> at about <span class="math-i">\(10^9\)</span> vCPU-h, a thousand times the computation over <span class="math-i">\(\mathbb{F}_2\)</span>, which was itself a cluster-scale project lasting months. The capacity tables that make the <span class="math-i">\(\mathbb{F}_2\)</span> enumeration tractable would also have to be recomputed over <span class="math-i">\(\mathbb{F}_3\)</span>, which is a research project of its own. The conclusion was that such a decision is a new paper and not a compute purchase, and that its cost is best estimated by its authors, which is the first question of the outreach note. Cheaper exact targets over <span class="math-i">\(\mathbb{F}_3\)</span> exist: symmetric subfamilies (track A), neighbourhood rigidity (track R), and the substitution-method lower bound over <span class="math-i">\(\mathbb{F}_3\)</span>, currently 19 (Bläser), where raising the bound to 20 or 21 with Wang's method would be publishable and feasible on a desktop for small subspace classes. In Phase 7 the model was corrected (results/COST_MODEL_F3_addendum.md): the base for scaling should be the time of Tomar's compiled check, about <span class="math-i">\(10^3\)</span> to <span class="math-i">\(10^4\)</span> CPU-h, not the 478,000 vCPU-h of the Lean total, and the optimistic projection falls from about <span class="math-i">\(10^9\)</span> to about <span class="math-i">\(10^{7.4}\)</span> CPU-h, conditional on capacity tables over <span class="math-i">\(\mathbb{F}_3\)</span> that do not yet exist. Either figure is far beyond a desktop; the correction changes the size of the gap, not the decision. The rough figure of <span class="math-i">\(10^5\)</span> to <span class="math-i">\(10^6\)</span> CPU-h used in the method 52 document is lower than both projections, and the cost model, not that figure, is the reference.</p>
+<h4 id="10415-slice-summary-and-reading">10.4.15 Slice summary and reading</h4>
+<table>
+<thead>
+<tr>
+<th>method</th>
+<th>approach</th>
+<th>decision</th>
+<th>gate</th>
+<th>best result</th>
+<th>seconds</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>39 v1</td>
+<td>learned move selection</td>
+<td>run</td>
+<td>failed (0 of 3 against 3 of 3)</td>
+<td>139, 139, 153; 0 hits</td>
+<td>1185</td>
+</tr>
+<tr>
+<td>39 v2</td>
+<td>learned move selection</td>
+<td>run</td>
+<td>passed (3 of 3 = random)</td>
+<td>139, 139, 153; 0 hits</td>
+<td>1185</td>
+</tr>
+<tr>
+<td>40</td>
+<td>SAT/UNSAT surrogate for cube order</td>
+<td>not runnable</td>
+<td>none</td>
+<td>no positive class</td>
+<td>24</td>
+</tr>
+<tr>
+<td>41 v1</td>
+<td>generative model plus SAT repair</td>
+<td>run</td>
+<td>SAT (scheme 12485)</td>
+<td>no sample completed</td>
+<td>1260</td>
+</tr>
+<tr>
+<td>41 v2</td>
+<td>same, sparse-biased</td>
+<td>run</td>
+<td>SAT in 58 s</td>
+<td>31 UNSAT, 41 LIMIT, 52 infeasible, 0 SAT</td>
+<td>1221</td>
+</tr>
+<tr>
+<td>42</td>
+<td>product-set interpolation</td>
+<td>run</td>
+<td>repair gated in 41</td>
+<td>6 UNSAT, 3 LIMIT, 2 skipped, 0 SAT</td>
+<td>949</td>
+</tr>
+<tr>
+<td>43</td>
+<td>Bayesian optimisation of walker parameters</td>
+<td>run</td>
+<td>signal 157.0 against 153.5</td>
+<td>first scored stage saved nothing</td>
+<td>1190</td>
+</tr>
+<tr>
+<td>43 rerun</td>
+<td>same, finishing budgets</td>
+<td>run</td>
+<td>as above</td>
+<td>139, 139 (Smirnov); 154, 157 (cbh)</td>
+<td>346</td>
+</tr>
+<tr>
+<td>44</td>
+<td>index-shift-invariant exact search</td>
+<td>run</td>
+<td>passed (schoolbook)</td>
+<td><span class="math-i">\(F = 11\)</span> UNSAT; <span class="math-i">\(F = 2, 5, 8\)</span> open</td>
+<td>1056</td>
+</tr>
+<tr>
+<td>44 extended</td>
+<td>same, 40 min per case</td>
+<td>run</td>
+<td>as above</td>
+<td><span class="math-i">\(F = 2, 5, 8\)</span> still open</td>
+<td>7200</td>
+</tr>
+<tr>
+<td>47</td>
+<td>Jennrich-seeded ALS</td>
+<td>run</td>
+<td>residual monitored</td>
+<td>0 of 1079 converged</td>
+<td>1180</td>
+</tr>
+<tr>
+<td>48</td>
+<td>restriction from larger formats</td>
+<td>not runnable</td>
+<td>none</td>
+<td>no data</td>
+<td>0</td>
+</tr>
+<tr>
+<td>49</td>
+<td>census of coefficient rings</td>
+<td>run (local only)</td>
+<td>none</td>
+<td>only the 138 is non-2-integral</td>
+<td>90</td>
+</tr>
+<tr>
+<td>50</td>
+<td>approximate algorithms at special parameter</td>
+<td>not runnable</td>
+<td>none</td>
+<td>no data</td>
+<td>0</td>
+</tr>
+<tr>
+<td>51</td>
+<td>contact with the field</td>
+<td>not runnable</td>
+<td>none</td>
+<td>document</td>
+<td>0</td>
+</tr>
+<tr>
+<td>52</td>
+<td>cluster enumeration over <span class="math-i">\(\mathbb{F}_3\)</span></td>
+<td>not runnable</td>
+<td>none</td>
+<td>document</td>
+<td>0</td>
+</tr>
+<tr>
+<td>53</td>
+<td>open problem page</td>
+<td>not runnable</td>
+<td>none</td>
+<td>document</td>
+<td>0</td>
+</tr>
+<tr>
+<td>54</td>
+<td>SAT benchmark submission</td>
+<td>not runnable</td>
+<td>none</td>
+<td>document</td>
+<td>0</td>
+</tr>
+<tr>
+<td>112</td>
+<td>generator-guided program search</td>
+<td>run</td>
+<td>fitness signal failed</td>
+<td>best rule = baseline; 139, 139, 157</td>
+<td>1416</td>
+</tr>
+<tr>
+<td>113</td>
+<td>imitation learning of 139 to 138</td>
+<td>not runnable</td>
+<td>none</td>
+<td>one example, forbidden</td>
+<td>0</td>
+</tr>
+<tr>
+<td>114</td>
+<td>contrastive component embedding</td>
+<td>not runnable</td>
+<td>none</td>
+<td>no labels</td>
+<td>0</td>
+</tr>
+<tr>
+<td>115 v1</td>
+<td>learned cube ordering</td>
+<td>run</td>
+<td><span class="math-i">\(R^2\)</span> 0.82 on held-out cubes</td>
+<td>0 cubes closed</td>
+<td>1260</td>
+</tr>
+<tr>
+<td>115 v2</td>
+<td>same, capped, with control arm</td>
+<td>run</td>
+<td>as above</td>
+<td>7 cubes, all LIMIT</td>
+<td>1197</td>
+</tr>
+<tr>
+<td>118</td>
+<td>census of non-2-integral schemes</td>
+<td>run (same as 49)</td>
+<td>none</td>
+<td>same as 49</td>
+<td>0</td>
+</tr>
+<tr>
+<td>119 v1</td>
+<td>rank-24 waypoints from schoolbook</td>
+<td>run</td>
+<td>none</td>
+<td>rank 24 best 276</td>
+<td>386</td>
+</tr>
+<tr>
+<td>119 v2</td>
+<td>split waypoints</td>
+<td>run</td>
+<td>none</td>
+<td>nothing saved</td>
+<td>1180</td>
+</tr>
+<tr>
+<td>119 v3</td>
+<td>split waypoints, finishing budgets</td>
+<td>run</td>
+<td>none</td>
+<td>139, 139, 153</td>
+<td>718</td>
+</tr>
+<tr>
+<td>120</td>
+<td>canonicalisation of HKS</td>
+<td>run</td>
+<td>self-test passed</td>
+<td>17,375 classes of 17,376</td>
+<td>891</td>
+</tr>
+<tr>
+<td>121</td>
+<td>public benchmark set</td>
+<td>not runnable</td>
+<td>none</td>
+<td>document</td>
+<td>0</td>
+</tr>
+<tr>
+<td>122</td>
+<td>cost model for <span class="math-i">\(\mathbb{F}_3\)</span></td>
+<td>run as lead method</td>
+<td>none</td>
+<td>about <span class="math-i">\(10^9\)</span> vCPU-h (later about <span class="math-i">\(10^{7.4}\)</span>)</td>
+<td>0</td>
+</tr>
+</tbody>
+</table>
+<p>The table lists the 30 scoreboard rows of slice S5, covering 23 distinct methods; none earned a point.</p>
+<p>No run produced an exact rational scheme of support at most 138 or of rank at most 22, and no state modulo 3 below the known floors (139 from the Smirnov class, 153 from Laderman, 154 to 157 from the Courtois, Bard and Hulme start) was ever reached. Eleven distinct methods were run (39, 41, 42, 43, 44, 47, 49 with 118, 112, 115, 119 and 120), ten were not runnable for the reasons above, and one was covered outside the slice. The learning methods failed on their own terms, and for a common reason. The flip-only walker gives no fitness gradient from HKS starts; the learned policy at best matched plain annealing; the runtime model was accurate but untestable at <span class="math-i">\(m = 6\)</span>; and parameter tuning helped only far above the floor. The slice's exact results are the index-shift exclusion for <span class="math-i">\(F = 11\)</span> and the structure of the HKS collection: 17,375 classes, all with coefficients <span class="math-i">\(\pm 1\)</span>, so no rank-22 scheme can hide among them.</p>
+<h3 id="105-overall-outcome-of-phase-5">10.5 Overall outcome of Phase 5</h3>
+<p>Phase 5 tested the cheap end of the method space in about two days. Section 9 and this section together cover every method line; the table below, from the phase summary (reports/REPORT.md), shows the totals.</p>
+<table>
+<thead>
+<tr>
+<th>slice</th>
+<th>methods logged</th>
+<th>run</th>
+<th>not runnable (reason logged)</th>
+<th>run as lead method</th>
+<th>points</th>
+<th>CPU-h</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>S1</td>
+<td>24</td>
+<td>13</td>
+<td>10</td>
+<td>1</td>
+<td>0</td>
+<td>9.8</td>
+</tr>
+<tr>
+<td>S2</td>
+<td>28</td>
+<td>21</td>
+<td>2</td>
+<td>5</td>
+<td>0</td>
+<td>9.0</td>
+</tr>
+<tr>
+<td>S3</td>
+<td>24</td>
+<td>17</td>
+<td>6</td>
+<td>1</td>
+<td>0</td>
+<td>10.2</td>
+</tr>
+<tr>
+<td>S4</td>
+<td>25</td>
+<td>17</td>
+<td>8</td>
+<td>0</td>
+<td>0</td>
+<td>11.6</td>
+</tr>
+<tr>
+<td>S5</td>
+<td>30</td>
+<td>19</td>
+<td>10</td>
+<td>1</td>
+<td>0</td>
+<td>6.65</td>
+</tr>
+<tr>
+<td>lead (M1 to M7)</td>
+<td>7</td>
+<td>6</td>
+<td>0 (1 gate failure)</td>
+<td>none</td>
+<td>0</td>
+<td>about 4</td>
+</tr>
+<tr>
+<td>total</td>
+<td>138</td>
+<td>93</td>
+<td>36</td>
+<td>8</td>
+<td>0</td>
+<td>about 51</td>
+</tr>
+</tbody>
+</table>
+<p>The table shows the bookkeeping of the whole phase: 138 method lines were logged, 93 were run, 36 were not runnable with a logged reason (closed by Tomar's result, needing data or software not available offline, or subsumed by an exact result), 8 duplicated lead methods, and the phase used about 51 CPU-h and scored 0 points.</p>
+<p>The score is zero, and the phase explains why. Four findings carry the explanation. First, Smirnov's flip component modulo 3 is closed and contains exactly one state of support 139 (Section 9, method 111): it has 26,244 states and 489,888 edges, while the 138's component has 972 states and is disjoint from it. Every flip-only walker run from Smirnov modulo 3, in this phase or earlier, was therefore unable to reach a 138 whatever its schedule or budget; the obstacle is the component, not the dynamics. Lane A's 139 and the HKS 139 c235e give identical component statistics; this was read at the time as a sign that they are the same scheme up to a change of basis, which Section 11 shows to be false. Second, continuous methods cannot land on sparse points (slice S3): all known rank-23 schemes lie on positive-dimensional families, every converged numerical run ends at a dense irrational point, and driving a coordinate to zero along the solution set sends the family to infinity. Third, the phase added new exact exclusions: the characteristic-zero refutation of the 18 survivors of track R (S3); the incompatibility of transvection symmetries with rank 22 and 23 over <span class="math-i">\(\mathbb{F}_3\)</span>, the exhaustive refutation of A4 symmetry at rank 22 and at rank 23 with support at most 137, the refuted inner <span class="math-i">\(\mathbb{Z}_3 \times \mathbb{Z}_3\)</span> orbit types, the impossibility of rank at most 23 through the method of Cohn and Umans, and the 10 classes of zero sums over <span class="math-i">\(\mathbb{F}_2\)</span> (S4); the index-shift exclusion for 11 fixed products and 4 orbits, and the structure of the HKS collection (S5). Every neighbourhood that the exact solvers of S1 closed was UNSAT (Section 9). Fourth, several instruments failed their gates or had no gradient: CP-SAT over dyadic coefficients, ternary annealing and belief-propagation decimation (Section 9), and the learned move policies, the generator-guided program search and the Bayesian optimisation of walker parameters (this section).</p>
+<p>The cost model sets the scale of the one exact method that has closed a case: a Tomar-style decision of rank 22 over <span class="math-i">\(\mathbb{F}_3\)</span> is a research project, not an experiment, and the outreach note lists the questions whose answers would change the campaign.</p>
+<p>What Phase 5 changes is the status of the cheap methods: everything that can be run in minutes to hours on a desktop has now been listed, run or decided, with gates. The two findings that bind are structural. The known schemes sit in small closed flip components whose floors are their own supports, and the continuous methods have no sparse exact points to converge to. The only instruments that can produce a 138, an exact SAT rebuild of 6 or more products or the exact dyadic walk of Section 9, do so only from inside the 138's component. The standing of the campaign was unchanged: no scheme better than rank 23 and support 138 was found.</p>
+</article>
+</main>
+</div>
+<footer class="foot">
+<div class="foot-inner">
+<p>Built from commit <a href="https://github.com/sarang-kernel/mm3x3-sparse-schemes/tree/678567e161aca89afc6cfd34ccd9b21a44031e35"><code>678567e161ac</code></a> of <a href="https://github.com/sarang-kernel/mm3x3-sparse-schemes">sarang-kernel/mm3x3-sparse-schemes</a>, committed 16 December 2026, 04:39 UTC. Code is under the MIT licence; data, text and records are under CC BY 4.0. <a href="../../cite.html">How to cite</a>.</p>
+</div>
+</footer>
+</body>
+</html>

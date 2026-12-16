@@ -1,0 +1,280 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>20. Phase 16: six-product rebuilds of R in ascending removed support | Sparse rank-23 schemes</title>
+<meta name="description" content="Record of a computational search for sparse rank-23 schemes for 3x3 matrix multiplication: results, certificates, data and failures.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&family=Schibsted+Grotesk:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="../assets/site.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+<script defer src="../assets/site.js"></script>
+</head>
+<body data-root="../">
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+<div class="top-inner">
+<a class="brand" href="../index.html">Sparse rank-23 schemes<span class="brand-sub"> for 3×3 matrix multiplication</span></a>
+<nav class="nav" aria-label="Site"><a href="../index.html">Overview</a><a href="../results.html">Results</a><a href="../paper.html">Paper</a><a href="../report/index.html" aria-current="page">Report</a><a href="../phases.html">Phases</a><a href="../schemes.html">Schemes</a><a href="../ledger.html">Ledger</a><a href="../docs/index.html">Documents</a><a href="../files/index.html">Files</a><a href="../figures.html">Figures</a><a href="../references.html">References</a><a href="../downloads.html">Downloads</a><a href="../search.html">Search</a></nav>
+</div>
+</header>
+<div class="frame with-side">
+<aside class="side" aria-label="Section navigation"><p class="side-h"><a href="index.html">Campaign report</a></p><ol>
+<li><a href="abstract.html" data-slug="abstract">Abstract</a></li>
+<li><a href="s01.html" data-slug="s01"><span class="num">1</span>Introduction</a></li>
+<li><a href="s02.html" data-slug="s02"><span class="num">2</span>Problem, definitions and prior results</a></li>
+<li><a href="s03.html" data-slug="s03"><span class="num">3</span>Inherited material and earlier search lanes</a></li>
+<li><a href="s04.html" data-slug="s04"><span class="num">4</span>Methods, instruments and conventions</a></li>
+<li><a href="s05.html" data-slug="s05"><span class="num">5</span>Phase 1: exhaustive rebuilds, census and walks</a></li>
+<li><a href="s06.html" data-slug="s06"><span class="num">6</span>Phase 2: deeper neighbourhoods, symmetry and deformation</a></li>
+<li><a href="s07.html" data-slug="s07"><span class="num">7</span>Phase 3: checkable proofs and structurally different attacks</a></li>
+<li><a href="s08.html" data-slug="s08"><span class="num">8</span>Phase 4: the search for rank 22</a></li>
+<li><a href="s09.html" data-slug="s09"><span class="num">9</span>Phase 5, part one: the scored sweep of untried methods (design, exact methods, metaheuristic and physics-inspired methods)</a></li>
+<li><a href="s10.html" data-slug="s10"><span class="num">10</span>Phase 5, part two: continuous and bound methods, algebra and combinatorics, learning and reformulation methods</a></li>
+<li><a href="s11.html" data-slug="s11"><span class="num">11</span>Phase 6: clues from other fields, barriers and the four 139 classes</a></li>
+<li><a href="s12.html" data-slug="s12"><span class="num">12</span>Phases 7 and 8: public data, literature audit, the support-138 schemes and their isolation, computations prepared for a cluster</a></li>
+<li><a href="s13.html" data-slug="s13"><span class="num">13</span>Phase 9: the support-138 schemes on the pattern of R form a one-parameter family</a></li>
+<li><a href="s14.html" data-slug="s14"><span class="num">14</span>Phase 10: more members of the family, and searches that can go below 138</a></li>
+<li><a href="s15.html" data-slug="s15"><span class="num">15</span>Phase 11: fifty algorithms on independent starts, their configurations, and methods that start from R</a></li>
+<li><a href="s16.html" data-slug="s16"><span class="num">16</span>Phase 12: GPU flip-graph walks, lifting, and the CPU work beside them</a></li>
+<li><a href="s17.html" data-slug="s17"><span class="num">17</span>Phase 13: pattern-level rebuilds with every admissible pattern decided, and a rerun of the G02 walk settings</a></li>
+<li><a href="s18.html" data-slug="s18"><span class="num">18</span>Phase 14: certificate cores, the open sets of Phase 13, and rebuilds of a library of 142 patterns</a></li>
+<li><a href="s19.html" data-slug="s19"><span class="num">19</span>Phase 15: support-138 schemes near the library, and five-product rebuilds of the lowest library patterns</a></li>
+<li><a href="s20.html" data-slug="s20" aria-current="page"><span class="num">20</span>Phase 16: six-product rebuilds of R in ascending removed support</a></li>
+<li><a href="s21.html" data-slug="s21"><span class="num">21</span>Phase 17: closure of Phase 16&#x27;s time-outs at raised limits</a></li>
+<li><a href="s22.html" data-slug="s22"><span class="num">22</span>Phase 18: reduction modulo p of flip components</a></li>
+<li><a href="s23.html" data-slug="s23"><span class="num">23</span>Phase 19: excursions through rank 24 modulo p</a></li>
+<li><a href="s24.html" data-slug="s24"><span class="num">24</span>Phase 20: six-product rebuilds of R in strata 37 and 38, and a pilot of checked proofs</a></li>
+<li><a href="s25.html" data-slug="s25"><span class="num">25</span>Phase 21: checked proofs for the closures of strata 39 to 42</a></li>
+<li><a href="s26.html" data-slug="s26"><span class="num">26</span>Failures, errors and corrections</a></li>
+<li><a href="s27.html" data-slug="s27"><span class="num">27</span>Discussion and conclusions</a></li>
+<li><a href="s28.html" data-slug="s28"><span class="num">28</span>Reproducibility</a></li>
+<li><a href="s29.html" data-slug="s29"><span class="num">29</span>Re-verification and corrections</a></li>
+<li><a href="references.html" data-slug="references">References</a></li>
+<li><a href="appendix-a.html" data-slug="appendix-a">Appendix A. Run ledger</a></li>
+<li><a href="appendix-b.html" data-slug="appendix-b">Appendix B. Experiment records</a></li>
+<li><a href="appendix-c.html" data-slug="appendix-c">Appendix C. Failure log</a></li>
+<li><a href="appendix-d.html" data-slug="appendix-d">Appendix D. Experiments not to repeat</a></li>
+<li><a href="appendix-e.html" data-slug="appendix-e">Appendix E. Open items</a></li>
+<li><a href="appendix-f.html" data-slug="appendix-f">Appendix F. Scheme files and programs</a></li>
+</ol></aside>
+<main id="main" class="main">
+<p class="crumbs"><a href="index.html">Campaign report, version 1.4.1</a> / 20. Phase 16: six-product rebuilds of R in ascending removed support. Source: <a href="https://github.com/sarang-kernel/mm3x3-sparse-schemes/blob/678567e161aca89afc6cfd34ccd9b21a44031e35/campaign/phase12_gpu/paper/PAPER.md">campaign/phase12_gpu/paper/PAPER.md</a></p><details class="onpage" open><summary>In this section</summary><ol><li><a href="#sec-20-1">20.1 Why this phase</a></li><li><a href="#sec-20-2">20.2 Removed support, the proxy test and the order</a></li><li><a href="#sec-20-3">20.3 Questions, controls and rules</a></li><li><a href="#sec-20-4">20.4 Registration and review</a></li><li><a href="#sec-20-5">20.5 Results: controls</a></li><li><a href="#sec-20-6">20.6 Results: block T</a></li><li><a href="#sec-20-7">20.7 Results: the strata</a></li><li><a href="#sec-20-8">20.8 What Phase 16 establishes, and what it does not</a></li><li><a href="#sec-20-9">20.9 Failures, errors and corrections</a></li><li><a href="#sec-20-10">20.10 How Phase 16 led to Phase 17</a></li></ol></details><h2 id="sec-20">20. Phase 16: six-product rebuilds of R in ascending removed support</h2>
+<p>Phase 16 was planned from 22 to 23 November 2026, registered on 23 November and run from 24 to 27 November 2026 on the shared node. It asked the question of Phase 13's Q3, six freed products of R at budget 137 at the pattern level, but in an order chosen so that whole parts of the question could be completed and stated. The planning brief is campaign/phase16_plan/concepts_brief.md; the registration is campaign/phase16_r6/PREREG_phase16.md, pinned in ledger entry 609; the results are entries 614 to 616 and 621; the review record is process/REVIEW_phase16.md. Paths in this section are relative to campaign/phase16_r6.</p>
+<h3 id="sec-20-1">20.1 Why this phase</h3>
+<p>After Phase 15, every completed pattern-level question was negative (Section <a class="xref" href="s19.html#sec-19-10">19.10</a>). The next step had to be chosen by cost and by what a negative answer would cover. A planning brief listed the options with rates measured on the node: 0.47 CPU-h per pattern for three freed products at budget 138, 2.9 CPU-h per pattern for four at 137, 69 to 106 CPU-h per pattern (mean 88) for five at 137, and 546 CPU-s per freed set for six on R (from 944 CPU-h of Q3 for 6,227 sets). It offered four options: (A) five freed products on the 25 library patterns of support 142 and 143, about 2,200 CPU-h; (B) a larger library of support 146 to 150 with three and four freed products; (C) five freed products at budget 138 on the 27 lowest patterns, about 2,400 CPU-h; and (D) a sample of 2,000 freed sextuples of L000, about 300 CPU-h, as a rate estimate only.</p>
+<p>Round 1 of the review of the brief changed the recommendation. The reviewers pointed out that budget 138 dominates budget 137 for any new five-product question, since a freed set with no admissible pattern at 138 has none at 137; that the per-set data of Q3 had not been used; and that a sixth option was missing, six freed products on R restricted to a registered part of the question. Q3's rows (8,478 sets on 22 November) gave the cost by stratum, and showed that Q3, which took the representatives in random order, had covered about 17 percent of them (8,478 of the 50,601 representatives that it runs), spread at random over the strata, and would end at its CPU cap as a sample. A random-order run gives counts but no statement; a statement needs a part of the question in which every representative is decided. This made option E, the six-product question on R in registered strata, the preferred step. The cost of the whole orbit-reduced question on R was about 8,150 CPU-h at Q3's means, too much for one phase, so the order of the strata had to be chosen.</p>
+<h3 id="sec-20-2">20.2 Removed support, the proxy test and the order</h3>
+<p>The removed support <span class="math-i">\(s\)</span> of a freed sextuple is the sum of the supports in R of its six products. R's products have supports 7 (ten products), 6 (six), 5 (four) and 4 (three), so <span class="math-i">\(s\)</span> runs from 27 to 42. The six new products of a solution may have total support at most <span class="math-i">\(s - 1\)</span>, so <span class="math-i">\(s\)</span> measures how much room a rebuild has. A stratum is the set of orbit representatives with one value of <span class="math-i">\(s\)</span>. Q3's mean CPU per set rises with <span class="math-i">\(s\)</span>: 30 CPU-s at <span class="math-i">\(s\)</span> = 30, 118 at 33, 302 at 35, 433 at 36, 625 at 37, 1,238 at 39 and 3,612 at 42.</p>
+<p>In round 2 the reviewers proposed running the strata from the highest <span class="math-i">\(s\)</span> down, since the sets with the most room seemed the natural place to look, and draft 3 of the brief adopted that order. Reviewer A also asked whether removed support locates solutions at all. We tested this at no cost on the node, using the known neighbours of R. For each of the 15 library patterns that share at least 18 products with an image of R's pattern (Table 19.3), we listed the products of R that the best map does not match and the percentile of their total support among all subsets of R's products of the same size. Table 20.1 gives the result (brief, &quot;Revision after the proxy test&quot;).</p>
+<table>
+<thead>
+<tr>
+<th>pattern</th>
+<th>shared products</th>
+<th>supports in R of the replaced products</th>
+<th>total</th>
+<th>percentile (as a fraction)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>L000, L004, L005, L015, L018, L036, L038</td>
+<td>21</td>
+<td>4, 5</td>
+<td>9</td>
+<td>0.012</td>
+</tr>
+<tr>
+<td>L003, L016, L017</td>
+<td>20</td>
+<td>5, 5, 6</td>
+<td>16</td>
+<td>0.088</td>
+</tr>
+<tr>
+<td>L014, L037</td>
+<td>20</td>
+<td>4, 5, 5</td>
+<td>14</td>
+<td>0.007</td>
+</tr>
+<tr>
+<td>L034, L035</td>
+<td>19</td>
+<td>4, 4, 5, 5</td>
+<td>18</td>
+<td>0.000</td>
+</tr>
+<tr>
+<td>L012</td>
+<td>18</td>
+<td>4, 5, 5, 5, 6</td>
+<td>25</td>
+<td>0.006</td>
+</tr>
+</tbody>
+</table>
+<p>Table 20.1 shows that every known transition from R to a nearby known pattern replaces some of R's lightest products, of support 4 to 6, at the bottom of the distribution of removed support, and that none replaces a product of support 7.</p>
+<p>Up to the automorphism of R's pattern the 15 transitions replace seven distinct sets of R's products: {1, 2}, {1, 2, 4}, {1, 2, 4, 6, 17}, {1, 2, 6, 15}, {1, 2, 11, 13}, {1, 9, 11} and {6, 15}. This is weak evidence: the neighbours are upward neighbours only, the library was built by flips and capped at support 145, and there are about seven independent cases. The order was therefore set by coverage per CPU-hour, with the proxy test as a secondary reason. At Q3's means the strata with <span class="math-i">\(s\)</span> at most 36 hold 57.5 percent of R's sextuples for about 1,800 CPU-h, while the strata with <span class="math-i">\(s\)</span> at least 39 hold 13.9 percent for about 2,400. Phase 16 runs a block T of every representative related to a known transition first, then the strata in ascending <span class="math-i">\(s\)</span>.</p>
+<p>The 100,947 freed sextuples of R form 50,601 orbit representatives under the automorphism group of R's pattern, which has order 2. Every freed set of Q3 was found to be the smallest member of its orbit in lexicographic order (9,114 of 9,114 sets at 01:10Z and 9,571 of 9,571 at 03:50Z on 23 November), so Q3 and Phase 16 use the same representatives. The set builder <a class="path" href="https://github.com/sarang-kernel/mm3x3-sparse-schemes/blob/678567e161aca89afc6cfd34ccd9b21a44031e35/campaign/phase16_r6/make_sets16.py"><code>make_sets16.py</code></a> checks exactly that R is a scheme and that the image of R's coefficients under each automorphism of its pattern is again an exact scheme on the same pattern, and refuses to write set files otherwise.</p>
+<h3 id="sec-20-3">20.3 Questions, controls and rules</h3>
+<p>All questions ran on R with six freed products, budget 137 and a pattern cap of 1,000, with three exceptions: TC ran at budget 138, PC ran at budget 138 on library patterns, and the closure passes XT and X used a pattern cap of 5,000. After Q3 had ended, the driver took a snapshot of Q3's final rows and wrote the set files. A Q3 row was credited, and not rerun, only if it was UNSAT or ALL_REFUTED with no cap reason.</p>
+<p>The agreement sample G0 holds credited Q3 representatives (10 per stratum 28 to 37, the 20 Q3 sets with the most CPU, and 3 images under the involution of R's pattern per stratum 30 to 39). This is 150 sets if every stratum has 10 credited sets and no set is chosen twice. The final snapshot had only 4 credited sets at stratum 28, all of them in G0, and the final set file holds 144 sets: by removed support, 4 at 28, 10 at 29, 13 at each of 30 to 37, 6 at 38, 8 at 39, 8 at 40, 2 at 41 and 2 at 42 (manifest16.json, the manifest of entry 614). The registration's test build, from an earlier snapshot, gave 143 sets. With 3 credited sets at stratum 28, as in the brief's table of strata, the same rule gives 143, which is the likely reason; the manifest of the test build was not found. G0 agrees with Q3 when every compared set has the same final status in both runs and, where Q3's row has no cap reason, no more enumerated patterns than Q3's; at least 95 percent of G0's sets outside the 20 costliest must be compared. The threshold control TC runs R at budget 138 on G0's sets, one per stratum 30 to 37, and on the images of four of them; each must be SOLVED with a valid support-138 scheme on R's pattern. The seven positive controls PC run at budget 138, one for each replaced set: the first library pattern whose transition replaces that set (L000, L003, L012, L014, L015, L034 and L035), with its products outside R's pattern freed together with further products to make six; each must be SOLVED on R's pattern. These controls test that the whole instrument, from the set files to the reports, finds R's pattern when a scheme with the kept supports exists. They cannot test a budget-137 answer; for that the agreement with the independent random-order run Q3 is the check.</p>
+<p>Block T holds every orbit representative whose orbit contains a sextuple containing one of the seven replaced sets, 11,806 in all, every one with <span class="math-i">\(s\)</span> at most 37. The closure XT reruns T's undecided sets with a pattern cap of 5,000. The strata S27 to S37 hold the remaining representatives of each <span class="math-i">\(s\)</span>, run in ascending <span class="math-i">\(s\)</span>, and the closure X reruns their undecided sets. Before T and before each stratum, a projection gate requires that the CPU used plus 1.2 times the projected CPU of the block fit within the cap; the projection is the number of undecided sets times Q3's mean CPU per set in their stratum, times a measured ratio between this instrument and Q3's. The caps were 3,600 CPU-h for the phase, 200 for G0, 50 for TC, 50 for each PC, 1,500 for T and 150 for XT.</p>
+<p>The instrument is the Phase 14 instrument without change (Section <a class="xref" href="s18.html#sec-18-2">18.2</a>), with 64 workers at nice 19 and the decision limits of Phase 13. One of its constants matters here. A set closed with cores is solved again by glucose4 in a child with a hard limit of 3,600 s, and a time-out gives an UNDECIDED row with the reason second_solver_timeout. The cegar step has a soft limit of 6,000 s and a hard limit of 7,200 s. These limits are covered by the code SHA-256 and cannot be raised without changing the instrument, and the closure passes keep them. A stratum, or T, is complete when every one of its representatives has an UNSAT or ALL_REFUTED deciding row in a clean folder or a credited Q3 row. Its statement reads: no scheme of rank at most 23 (freed products may vanish) and support at most 137 over F keeps exactly the supports of the 17 products of R outside any freed sextuple whose supports in R sum to <span class="math-i">\(s\)</span> (for T: whose orbit contains a sextuple containing one of the seven replaced sets).</p>
+<p>A programme rule was registered: if every committed question (G0, TC, PC, T and the strata 30 to 36) ends with no hit and T and every stratum 30 to 36 complete, no further rebuild question on R is registered &quot;before version 1.3 is published&quot;, and the remaining strata are named in the paper as the next computation. The registration uses this wording although the version line of version 1.3 carries the date 24 November; the rule was not reached (Section <a class="xref" href="s20.html#sec-20-8">20.8</a>), so no result depends on which publication it meant.</p>
+<p>The pilots of 23 November (03:19 to 03:40Z and 04:07 to 05:01Z, at most three extra worker processes, approved by the project owner) ran the real instrument on real set files. Two credited Q3 sets of <span class="math-i">\(s\)</span> = 28 were UNSAT as in Q3 (14 CPU-s each); a TC set of <span class="math-i">\(s\)</span> = 37 at budget 138 was SOLVED on R's pattern in 902 CPU-s; and the PC set of L012 was SOLVED on R's pattern. Three Q3 sets that Q3 had found ALL_REFUTED (<span class="math-i">\(s\)</span> = 34, 35 and 36, with 1, 34 and 1 patterns in Q3) stayed ALL_REFUTED with 1, 5 and 1 patterns, the cores cutting 34 patterns to 5, and two UNSAT sets agreed as well. The CPU relative to Q3 was 1.0 to 1.3 for UNSAT sets and 3.1 to 5.5 for ALL_REFUTED sets, whose second-solver re-solve took 712, 1,224 and 2,548 s against the limit of 3,600 s. The registration therefore expected time-outs in the strata of <span class="math-i">\(s\)</span> at least 36, and it stated that T and the strata 35 and 36 might not complete. The expected use was about 2,650 CPU-h; S37, at about 1,550 CPU-h, was not expected to fit.</p>
+<h3 id="sec-20-4">20.4 Registration and review</h3>
+<p>The brief went through three review rounds (process/REVIEW_phase16.md). Round 1 (scores 6, 5 and 5) gave the changes of Section <a class="xref" href="s20.html#sec-20-1">20.1</a>. Round 2 (7, 7 and 6.5) corrected the cost of the top strata, asked for nested strata each with its own statement, for a check of the orbit reduction against Q3 and for an agreement sample. Round 3 (7.5, 7.5 and 7) accepted the ascending order on the grounds of coverage per CPU-hour, asked that every sextuple extending a known transition run first, that the strata up to 36 be committed and 37 be conditional, and that a positive control be run with six freed products.</p>
+<p>The registration went through four rounds and a confirmation. Table 20.2 gives the verdicts.</p>
+<table>
+<thead>
+<tr>
+<th>round</th>
+<th>Reviewer A</th>
+<th>Reviewer B</th>
+<th>Reviewer C</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>CHANGES, 6.5 then 7</td>
+<td>CHANGES, 6 then 6.5</td>
+<td>CHANGES, 6 then 6.5</td>
+</tr>
+<tr>
+<td>2</td>
+<td>CHANGES, 8</td>
+<td>APPROVE on two conditions, 8</td>
+<td>CHANGES, 8</td>
+</tr>
+<tr>
+<td>3</td>
+<td>APPROVE once one finding is fixed, 9</td>
+<td>APPROVE, 9</td>
+<td>APPROVE, 8.5</td>
+</tr>
+<tr>
+<td>4</td>
+<td>APPROVE once one finding is fixed, 9</td>
+<td>APPROVE on conditions, 8.5</td>
+<td>CHANGES, 8.5, then APPROVE, 9 on draft 5</td>
+</tr>
+</tbody>
+</table>
+<p>Table 20.2 shows that the registration was approved on its fifth draft. In round 1 each reviewer gave a first score and a second one after the test of the driver's yield block was fixed during the round; entry 609 quotes the second scores, 7, 6.5 and 6.5.</p>
+<p>The reviews of the registration added most of the controls and rules of Section <a class="xref" href="s20.html#sec-20-3">20.3</a>. Round 1 found that the yield test of the driver used the worker variable of the Phase 15 driver instead of its own; this was fixed during the round, and the test was rerun. Round 1 also led to the exact check of R and of its automorphic images, to the header checks, to G0's 95 percent rule, to TC and one PC per replaced set, to the hit rule in every folder, to the projection gate before every stratum and to the closure pass X. Round 2 led to the rule that an ALL_REFUTED row in Q3 against an UNSAT row here is a disagreement, to the gate and closure of T, to the pilots of TC and PC at budget 138, and to the requirement that Q3 be finished before the snapshot. In round 3 the reviewers asked for a pilot of real ALL_REFUTED rows through the agreement check; while preparing it we found that the rule &quot;every row with cores re-solved UNSAT&quot; would have counted an UNDECIDED row produced by a second-solver time-out as unclean, which would have halted G0 or T. The rule was restricted to UNSAT and ALL_REFUTED rows. Round 4 found that G0's 95 percent rule was counted over the rows present, so that a G0 ended at its cap could pass on a partial sample; it is now counted over the set file.</p>
+<p>The caps were raised from 3,000 to 3,600 CPU-h for the phase and from 1,200 to 1,500 CPU-h for T on the pilots' CPU ratios, not on any outcome. Reviewer C recorded this as a resource decision that needed the project owner's confirmation; the owner, asked on 23 November, left the decision to us, and we chose 3,600 CPU-h (entry 609). The tests on the node passed: 60 checks of the report script, 27 of the driver's main body and 12 of its yield block.</p>
+<h3 id="sec-20-5">20.5 Results: controls</h3>
+<p>The driver waited for Phase 15's driver to end (05:02:52Z on 24 November) and for Q3 to end (09:07:59Z). Its checks passed at 05:07:09Z, and at 09:12:15Z it took the snapshot of Q3 (14,705 rows, 14,585 decided) and wrote the set files (entry 614). T had 8,397 sets to run of its 11,806 representatives, and the strata S30 to S37 had 12, 104, 421, 1,086, 2,294, 3,811, 4,927 and 5,265; S27 to S29 had none beyond those of T and Q3.</p>
+<p>G0 ran 144 sets and was clean (entry 615). Of these, 133 agree with Q3 in final status, with never more patterns than Q3's; 30 of them are images under the involution of R's pattern. There were 0 disagreements, 0 hits and 0 missing sets. The other 11 were not compared: all are UNDECIDED here and ALL_REFUTED in Q3, 7 at the second-solver limit of 3,600 s and 4 at the cegar limit of 7,200 s, and 10 of them are among G0's 20 costliest sets. G0 compared 0.9919 of its sets outside the 20 costliest, above the registered 0.95, and 0.9236 of all its sets. TC ran 12 of 12 sets (8 of G0's sets of <span class="math-i">\(s\)</span> = 30 to 37 and 4 images) at budget 138; all were SOLVED on R's pattern, with no new pattern and no contradiction. The seven positive controls L000, L003, L012, L014, L015, L034 and L035 were each SOLVED on R's pattern. The controls used 52.4 CPU-h (G0 50.5, TC 1.1, PC 0.81). T's projection gate measured a ratio of 1.268 on G0's T-type sets, projected 743.6 CPU-h, and passed, and T started at 13:53:59Z on 24 November.</p>
+<h3 id="sec-20-6">20.6 Results: block T</h3>
+<p>T ran from 13:53:59Z on 24 November to 12:12:04Z on 25 November and used 1,021.7 CPU-h, about 1.8 times Q3's CPU for the same sets, against the gate's ratio of 1.268. Of its 8,397 sets it decided 8,306 (8,083 UNSAT and 223 ALL_REFUTED) and left 91 UNDECIDED, with no SOLVED row and no HIT file. XT reran the 91 with a pattern cap of 5,000 from 12:12:07Z to 16:35:39Z (135.6 CPU-h), decided 5 (4 ALL_REFUTED and 1 UNSAT) and left 86 UNDECIDED. Of T's 11,806 representatives, 3,409 rest on Q3's rows, 8,311 were decided here (11,381 UNSAT and 339 ALL_REFUTED in all), and 86 are undecided, every one at the second-solver limit of 3,600 s. By the registered rule T is not complete and has no statement in this phase. No scheme of support at most 137 was found (entry 616).</p>
+<p>A pilot run on three of T's time-out sets with the second-solver limit raised to 14,400 s (25 November, 02:49 to 07:20Z, three extra worker processes, approved) closed all three as ALL_REFUTED with the second solver's UNSAT; the time after the cegar step was 3,495, 12,395 and 13,691 s (Section <a class="xref" href="s21.html#sec-21-1">21.1</a>). This pilot led to Phase 17.</p>
+<h3 id="sec-20-7">20.7 Results: the strata</h3>
+<p>Table 20.3 gives the strata that ran (entry 621).</p>
+<table>
+<thead>
+<tr>
+<th>stratum</th>
+<th>sets run</th>
+<th>decided</th>
+<th>ALL_REFUTED among them</th>
+<th>undecided after the stratum</th>
+<th>CPU-h</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>S30</td>
+<td>12</td>
+<td>12</td>
+<td>0</td>
+<td>0</td>
+<td>0.114</td>
+</tr>
+<tr>
+<td>S31</td>
+<td>104</td>
+<td>104</td>
+<td>0</td>
+<td>0</td>
+<td>2.214</td>
+</tr>
+<tr>
+<td>S32</td>
+<td>421</td>
+<td>421</td>
+<td>0</td>
+<td>0</td>
+<td>14.142</td>
+</tr>
+<tr>
+<td>S33</td>
+<td>1,086</td>
+<td>1,086</td>
+<td>2</td>
+<td>0</td>
+<td>59.055</td>
+</tr>
+<tr>
+<td>S34</td>
+<td>2,294</td>
+<td>2,294</td>
+<td>3</td>
+<td>0</td>
+<td>221.344</td>
+</tr>
+<tr>
+<td>S35</td>
+<td>3,811</td>
+<td>3,809</td>
+<td>71</td>
+<td>2</td>
+<td>475.971</td>
+</tr>
+<tr>
+<td>S36</td>
+<td>4,927</td>
+<td>4,890</td>
+<td>73</td>
+<td>37</td>
+<td>931.033</td>
+</tr>
+<tr>
+<td>X (closure of S35 and S36)</td>
+<td>39</td>
+<td>5</td>
+<td>5</td>
+<td>34</td>
+<td>54.397</td>
+</tr>
+</tbody>
+</table>
+<p>Table 20.3 shows that the strata up to 34 were decided completely, that S35 and S36 left 39 sets at the second-solver limit, and that the closure X at the same limits decided only 5 of them.</p>
+<p>S30 to S34 ran from 16:35:41Z to 23:00:23Z on 25 November. S35 ran from 23:00:25Z on 25 November to 18:17:59Z on 26 November and yielded to Phase 14's last questions from 08:25Z, as registered; its second pass started at 17:30:37Z, after Phase 14's driver had ended at 17:27:27Z (entries 619 and 621; driver16.log). S36 ran from 18:18:01Z on 26 November to 12:43:30Z on 27 November. S37, with 5,265 sets without a row, did not fit the remaining cap: 2,913.6 CPU-h had been used, and the projection of 1,429.5 CPU-h, multiplied by 1.2, exceeded what was left of 3,600. No further stratum was run. X ran from 12:43:34Z to 14:25:48Z on 27 November. Every folder was clean, with no SOLVED row, no HIT file and no conflicting duplicate. The second solver checked sampled UNSAT answers in S31 (1), S32 (5), S33 (12), S34 (35, and 1 more timed out), S35 (38) and S36 (41, and 3 more timed out), with no disagreement. Phase 16 used about 2,968 CPU-h of its 3,600 in all, and the driver ended at 14:25:51Z on 27 November.</p>
+<p>The final strata report gives the strata 27 to 34 as complete: 12,931 representatives, of which 3,791 rest on Q3's rows and instrument and 124 are ALL_REFUTED with every pattern infeasible over every field, the rest UNSAT. Hence, for each <span class="math-i">\(s\)</span> from 27 to 34, no scheme of rank at most 23 (freed products may vanish) and support at most 137 over any field keeps exactly the supports of the 17 products of R outside any freed sextuple whose supports in R sum to <span class="math-i">\(s\)</span>. Not complete: T (86 undecided), stratum 35 (7,598 representatives, 12 undecided), stratum 36 (8,571, 71 undecided), stratum 37 (7,962, 5,302 undecided: 5,265 without a row and 37 at the second-solver limit), and the strata 38 to 42, which have Q3's rows only. Every undecided set with a row stopped at the second-solver limit. No scheme of support at most 137 was found (entry 621).</p>
+<h3 id="sec-20-8">20.8 What Phase 16 establishes, and what it does not</h3>
+<p>Phase 16 establishes the statements for the strata 27 to 34 of six freed products of R. They concern freed sextuples whose six products are among the lightest of R, the region where the known transitions from R lie. Since every entry of R is a unit modulo every odd prime, each of these statements also implies that the six-product rebuild of R modulo any odd prime <span class="math-i">\(p\)</span> at budget 137 has no solution for these freed sets (the argument of Section <a class="xref" href="s17.html#sec-17-1">17.1</a>). The controls showed that the instrument finds R's pattern when the kept supports allow it (all 12 TC sets and all 7 PC sets), and G0 showed that the instrument agrees with the random-order run Q3 on every compared set.</p>
+<p>The statements are conditional on trusted code in the ways stated for Phase 14 (Section <a class="xref" href="s18.html#sec-18-8">18.8</a>). The credited sets add one more condition: 3,791 representatives of the strata 27 to 34 rest on Phase 13's instrument, and G0 checks agreement only on a sample. Agreement detects a different final status or more patterns in the new run; it does not detect a false UNSAT that both instruments share, since they share the encoding and the first solver. The statements cover schemes that keep exactly the supports of the 17 kept products; a scheme in which a kept product gains or loses a position is not covered.</p>
+<p>Phase 16 did not complete T, the strata 35 to 37, or any stratum above 37, so the programme rule was not reached in this phase. The covered strata hold 12,931 of the 50,601 representatives. Entry 621 lists what remained open: the 86 sets of T and the 34 sets of S35 and S36 that stopped at the second-solver limit, the 5,265 sets of S37 that had no row, and the strata 38 to 42.</p>
+<h3 id="sec-20-9">20.9 Failures, errors and corrections</h3>
+<p>The defects found in review are described in Section <a class="xref" href="s20.html#sec-20-4">20.4</a>: the wrong worker variable in the yield test, and the cleanliness rule that would have halted on time-out rows. The pilot ran a copy of <a class="path" href="https://github.com/sarang-kernel/mm3x3-sparse-schemes/blob/678567e161aca89afc6cfd34ccd9b21a44031e35/campaign/phase14_cores/r14c.py"><code>r14c.py</code></a> under another file name; because the instrument's code SHA-256 hashes its own file name, the pilot headers carry a code SHA-256 beginning d729b195 instead of 697c7790. The value was reproduced from the file name alone, and the registered runs used <a class="path" href="https://github.com/sarang-kernel/mm3x3-sparse-schemes/blob/678567e161aca89afc6cfd34ccd9b21a44031e35/campaign/phase14_cores/r14c.py"><code>r14c.py</code></a> itself. The gate of T underestimated its cost: the projection was 743.6 CPU-h with a ratio of 1.268, and T used 1,021.7 CPU-h at a measured ratio of about 1.8, still within its cap of 1,500. The counts in the registration were taken from a test build of 23 November at 03:50Z, when Q3 had 9,571 rows, and the registration said that they would fall by about a sixth when Q3 ended. The run counts of entries 614 and 615 are the final ones: T fell from 9,564 to 8,397 sets and the strata S30 to S37 from 16, 123, 475, 1,253, 2,631, 4,362, 5,614 and 6,039 to the counts of Section <a class="xref" href="s20.html#sec-20-5">20.5</a>, while G0 rose from 143 to 144 sets (Section <a class="xref" href="s20.html#sec-20-3">20.3</a>). The main shortfall was registered in advance as a possibility: the second-solver limit of 3,600 s left 86 sets of T and 39 sets of the strata 35 and 36 undecided, and the closure pass X at the same limit decided only 5 of the 39, so 34 stayed undecided.</p>
+<h3 id="sec-20-10">20.10 How Phase 16 led to Phase 17</h3>
+<p>Every undecided set of T and of the strata 35 and 36 had stopped at one limit, the second-solver re-solve of 3,600 s. The pilot of Section <a class="xref" href="s20.html#sec-20-6">20.6</a> had closed three of them with a limit of 14,400 s, each as ALL_REFUTED with the second solver's UNSAT. Raising the limits in a copy of the instrument and rerunning exactly these sets was therefore the cheapest way to complete T and the strata 35 and 36, and to decide whether the programme rule could be met. That closure is Phase 17.</p>
+<nav class="pn" aria-label="Previous and next section"><a rel="prev" href="s19.html">Previous: 19. Phase 15: support-138 schemes near the library, and five-product rebuilds of the lowest library patterns</a><a rel="next" href="s21.html">Next: 21. Phase 17: closure of Phase 16&#x27;s time-outs at raised limits</a></nav>
+</main>
+</div>
+<footer class="foot">
+<div class="foot-inner">
+<p>Built from commit <a href="https://github.com/sarang-kernel/mm3x3-sparse-schemes/tree/678567e161aca89afc6cfd34ccd9b21a44031e35"><code>678567e161ac</code></a> of <a href="https://github.com/sarang-kernel/mm3x3-sparse-schemes">sarang-kernel/mm3x3-sparse-schemes</a>, committed 16 December 2026, 04:39 UTC. Code is under the MIT licence; data, text and records are under CC BY 4.0. <a href="../cite.html">How to cite</a>.</p>
+</div>
+</footer>
+</body>
+</html>

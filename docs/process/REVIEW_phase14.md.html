@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>REVIEW_phase14.md | Sparse rank-23 schemes</title>
+<meta name="description" content="Record of a computational search for sparse rank-23 schemes for 3x3 matrix multiplication: results, certificates, data and failures.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&family=Schibsted+Grotesk:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="../../assets/site.css">
+<script defer src="../../assets/site.js"></script>
+</head>
+<body data-root="../../">
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+<div class="top-inner">
+<a class="brand" href="../../index.html">Sparse rank-23 schemes<span class="brand-sub"> for 3×3 matrix multiplication</span></a>
+<nav class="nav" aria-label="Site"><a href="../../index.html">Overview</a><a href="../../results.html">Results</a><a href="../../paper.html">Paper</a><a href="../../report/index.html">Report</a><a href="../../phases.html">Phases</a><a href="../../schemes.html">Schemes</a><a href="../../ledger.html">Ledger</a><a href="../../docs/index.html" aria-current="page">Documents</a><a href="../../files/index.html">Files</a><a href="../../figures.html">Figures</a><a href="../../references.html">References</a><a href="../../downloads.html">Downloads</a><a href="../../search.html">Search</a></nav>
+</div>
+</header>
+<div class="frame no-side">
+
+<main id="main" class="main">
+<p class="crumbs"><a href="../index.html">Documents</a> / <a href="../../files/process/index.html">process</a> / REVIEW_phase14.md</p><p class="meta">2.6 KB. <a href="https://github.com/sarang-kernel/mm3x3-sparse-schemes/blob/678567e161aca89afc6cfd34ccd9b21a44031e35/process/REVIEW_phase14.md">View on GitHub</a>, <a href="https://raw.githubusercontent.com/sarang-kernel/mm3x3-sparse-schemes/678567e161aca89afc6cfd34ccd9b21a44031e35/process/REVIEW_phase14.md">raw Markdown</a>.</p><article class="doc"><h2 id="round-4-21-november-2026">Round 4 (21 November 2026)</h2>
+<p>Material: the round-3 dispositions, the dry runs (results/dryrun), the third development run of the controls on the
+files to be pinned, and the diff since round 3. All three sandboxes started this time: A ran install() and synthetic C
+runs through merge and c_sets.py, B ran install() and the k5 checks on two sets, C ran an independent core-sufficiency
+and single-cell mutation check on cores of R. The lead told B the verdicts of A and C and asked it to conclude within
+about 15 minutes, because the node session was closing; B stopped its reproduction after two of the seven k5 sets.</p>
+<table>
+<thead>
+<tr>
+<th>reviewer</th>
+<th>verdict</th>
+<th>score</th>
+<th>blockers</th>
+<th>should</th>
+<th>nits</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A</td>
+<td>APPROVE</td>
+<td>9</td>
+<td>0</td>
+<td>0</td>
+<td>6</td>
+</tr>
+<tr>
+<td>B</td>
+<td>APPROVE</td>
+<td>9</td>
+<td>0</td>
+<td>0</td>
+<td>5</td>
+</tr>
+<tr>
+<td>C</td>
+<td>APPROVE</td>
+<td>9</td>
+<td>0</td>
+<td>0</td>
+<td>5</td>
+</tr>
+</tbody>
+</table>
+<p>All eleven round-3 findings of A resolved; B: six resolved, two partly (records overtaken by the third development run;
+no core control on a library pattern, accepted as a follow-up); C: all resolved, T3-4 partly (driver shell flow not run).</p>
+<table>
+<thead>
+<tr>
+<th>topic</th>
+<th>findings</th>
+<th>disposition</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>third development run not in the text or the pin list</td>
+<td>A T4-3, B T4-1</td>
+<td>fixed (text): Section 4 names the three runs and the two stopped starts; the pin list holds the third run's files</td>
+</tr>
+<tr>
+<td>reporting of Q3 and Q4 with their C questions</td>
+<td>A T4-4, B T4-2</td>
+<td>fixed (text): counts within and beyond Phase 13's prefix; complete only if every representative has a decided row; Q4's cap stated as an estimate</td>
+</tr>
+<tr>
+<td>k7 single-cell drops and their meaning</td>
+<td>C T4-1</td>
+<td>fixed (text): 282 and 94 drops, none agreeing; part B detects gross defects, not one missing cell; 'k7 included'</td>
+</tr>
+<tr>
+<td>assert-based checks under python -O</td>
+<td>A T4-1</td>
+<td>recorded in the pin entry: PYTHONOPTIMIZE unset, sys.flags.optimize 0</td>
+</tr>
+<tr>
+<td>process match and stale files before the start</td>
+<td>A T4-2, B T4-3, C T4-3</td>
+<td>recorded in the pin entry: the match lists exactly the running Phase 13 driver; no stale C sets, merge reports or library folders</td>
+</tr>
+<tr>
+<td>stale code comments</td>
+<td>A T4-5, B T4-4, C T4-2</td>
+<td>not changed (instrument files; the gated run would be void); the pin entry says the PREREG governs</td>
+</tr>
+<tr>
+<td>cert_errors on library patterns</td>
+<td>C T4-5</td>
+<td>fixed (text): read as a cost, not a result</td>
+</tr>
+<tr>
+<td>driver shell flow and summarize14 lib unexecuted</td>
+<td>C T4-4</td>
+<td>not changed; the driver's first steps were watched at the start (C1 started with 4 shards)</td>
+</tr>
+<tr>
+<td>k7 cegar seconds not recorded</td>
+<td>A T4-6</td>
+<td>follow-up for the next revision</td>
+</tr>
+<tr>
+<td>commit of the reviewed blobs</td>
+<td>B T4-5</td>
+<td>the pin entry names it</td>
+</tr>
+</tbody>
+</table>
+<p>Phase 14 pinned in ledger entry 597. The driver started on the node at 15:22:22Z.</p>
+</article>
+</main>
+</div>
+<footer class="foot">
+<div class="foot-inner">
+<p>Built from commit <a href="https://github.com/sarang-kernel/mm3x3-sparse-schemes/tree/678567e161aca89afc6cfd34ccd9b21a44031e35"><code>678567e161ac</code></a> of <a href="https://github.com/sarang-kernel/mm3x3-sparse-schemes">sarang-kernel/mm3x3-sparse-schemes</a>, committed 16 December 2026, 04:39 UTC. Code is under the MIT licence; data, text and records are under CC BY 4.0. <a href="../../cite.html">How to cite</a>.</p>
+</div>
+</footer>
+</body>
+</html>

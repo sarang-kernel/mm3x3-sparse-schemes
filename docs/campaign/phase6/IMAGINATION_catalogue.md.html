@@ -1,0 +1,236 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Wide-imagination catalogue: analogies from crafts, arts, games and everyday fields | Sparse rank-23 schemes</title>
+<meta name="description" content="Record of a computational search for sparse rank-23 schemes for 3x3 matrix multiplication: results, certificates, data and failures.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&family=Schibsted+Grotesk:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="../../../assets/site.css">
+<script defer src="../../../assets/site.js"></script>
+</head>
+<body data-root="../../../">
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+<div class="top-inner">
+<a class="brand" href="../../../index.html">Sparse rank-23 schemes<span class="brand-sub"> for 3×3 matrix multiplication</span></a>
+<nav class="nav" aria-label="Site"><a href="../../../index.html">Overview</a><a href="../../../results.html">Results</a><a href="../../../paper.html">Paper</a><a href="../../../report/index.html">Report</a><a href="../../../phases.html">Phases</a><a href="../../../schemes.html">Schemes</a><a href="../../../ledger.html">Ledger</a><a href="../../../docs/index.html" aria-current="page">Documents</a><a href="../../../files/index.html">Files</a><a href="../../../figures.html">Figures</a><a href="../../../references.html">References</a><a href="../../../downloads.html">Downloads</a><a href="../../../search.html">Search</a></nav>
+</div>
+</header>
+<div class="frame no-side">
+
+<main id="main" class="main">
+<p class="crumbs"><a href="../../index.html">Documents</a> / <a href="../../../files/campaign/index.html">campaign</a> / <a href="../../../files/campaign/phase6/index.html">phase6</a> / IMAGINATION_catalogue.md</p><p class="meta">10.4 KB. <a href="https://github.com/sarang-kernel/mm3x3-sparse-schemes/blob/678567e161aca89afc6cfd34ccd9b21a44031e35/campaign/phase6/IMAGINATION_catalogue.md">View on GitHub</a>, <a href="https://raw.githubusercontent.com/sarang-kernel/mm3x3-sparse-schemes/678567e161aca89afc6cfd34ccd9b21a44031e35/campaign/phase6/IMAGINATION_catalogue.md">raw Markdown</a>.</p><article class="doc"><h1 id="wide-imagination-catalogue-analogies-from-crafts-arts-games-and-everyday-fields">Wide-imagination catalogue: analogies from crafts, arts, games and everyday fields</h1>
+<p>Request: 'we have a lot of fields; anything can give a clue — knitting, dance …'.  Each row: the field’s mechanism, the honest mapping onto the 3×3 problem, and what it yields (a new test, a confirmation, or nothing).  Three analogies became tests; one (knot theory’s complete move set) was decided on paper.</p>
+<table>
+<thead>
+<tr>
+<th>field</th>
+<th>mechanism</th>
+<th>mapping onto the problem</th>
+<th>yield</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Knitting / crochet</td>
+<td>knit-purl is a binary code; hyperbolic crochet (Taimina) realises negative curvature by adding stitches at a constant rate; knitting patterns are programs with local consistency rules</td>
+<td>knit/purl ↔ F₂ coefficients (closed by Tomar); exponential stitch growth ↔ exponential growth of flip components with the support cap (measured: 39→81→282→769→2,563→6,231 states from cap 142 to 153); pattern rules ↔ local Brent identities</td>
+<td>no new test; the growth-rate picture is confirmed by the census</td>
+</tr>
+<tr>
+<td>Weaving / Jacquard loom</td>
+<td>a drawdown pattern factors as Threading × Tie-up × Treadling — a Boolean matrix factorisation whose inner dimension is the number of shafts; weavers minimise shafts</td>
+<td>rank minimisation with 0/1 constraints is exactly Boolean rank; weavers’ shaft-minimising heuristics are rank heuristics; the loom’s punch cards are the first stored bilinear program</td>
+<td>conceptual confirmation only: Boolean/F₂ rank is the closed case</td>
+</tr>
+<tr>
+<td>Knot theory (via knitting)</td>
+<td>Reidemeister moves are a COMPLETE local move set: any two diagrams of the same knot are connected</td>
+<td>is our move set (flip, reduction, plus) complete for schemes of a given rank? No — Laderman is an isolated vertex mod 3 and the 138 and Smirnov sit in disjoint basins.  Candidate extra move: rewrite k products sharing a factor a as a⊗M with any rank-k decomposition of M (GL_k rewriting).  Checked on paper: over F₃ transvections and per-product scalings generate GL_k, so compositions of flips already realise every GL_k rewriting — the generalisation adds nothing.  Genuinely new moves must involve products sharing NO factor (plus is the only one known); finding a complete move set is an open research question</td>
+<td>test done (negative on paper): GL_k moves ⊂ flip compositions</td>
+</tr>
+<tr>
+<td>Origami</td>
+<td>rigid foldability is a constraint-satisfaction problem; Kawasaki/Maekawa conditions are local vertex rules; Miura-ori is a periodic (symmetric) pattern</td>
+<td>local vertex rules ↔ per-identity constraints; periodic patterns ↔ symmetric ansätze (done, many exclusions)</td>
+<td>no new test</td>
+</tr>
+<tr>
+<td>Change ringing (bell ringing)</td>
+<td>all permutations are traversed exactly once by adjacent swaps — a Hamiltonian path (Gray code) in a Cayley graph, designed systematically rather than by random walk</td>
+<td>random walkers on the flip graph vs systematic exhaustive enumeration: the exhaustive BFS of basins (phase 5/6) is the change-ringer’s answer; it turned 10⁹ random moves into an exact statement (closed basin, one 139)</td>
+<td>test running: basin census over all 318 known classes</td>
+</tr>
+<tr>
+<td>Music — twelve-tone rows, all-interval series</td>
+<td>combinatorial designs on permutations; counterpoint = local rule systems</td>
+<td>designs ↔ index-pattern constructions (S4 ran Latin-square/Fano menus: UNSAT or timeout)</td>
+<td>no new test</td>
+</tr>
+<tr>
+<td>Juggling (siteswap)</td>
+<td>sequences encode permutations; valid patterns have an average-height invariant</td>
+<td>average-height invariant ↔ our counting bounds (support ≥ 87; per-slot ≥ 29); siteswap enumeration is exhaustive by design</td>
+<td>conceptual</td>
+</tr>
+<tr>
+<td>Card shuffling / magic (Diaconis)</td>
+<td>the group generated by two perfect shuffles is tiny for some deck sizes and huge for others</td>
+<td>the group generated by our moves acting on schemes is “tiny” (closed basins of 10³–10⁴ states) — same phenomenon; the fix in magic is a third shuffle; here: a third move type</td>
+<td>same conclusion as knot theory: need a new move</td>
+</tr>
+<tr>
+<td>Endgame tablebases (chess)</td>
+<td>retrograde analysis: enumerate all positions with ≤ k pieces and solve backwards from terminal states</td>
+<td>enumerate all low-support basins (forward from every known scheme) — the census; a true retrograde analysis from “support 137 states” is impossible because the terminal set is unknown</td>
+<td>test running</td>
+</tr>
+<tr>
+<td>Sudoku / exact cover (Knuth DLX)</td>
+<td>needed cells covered exactly once with side constraints</td>
+<td>needed-term cover with cancellation constraints — proposed in S1, judged not runnable without a cancellation model; the SAT encoder already is the exact-cover engine</td>
+<td>no new test</td>
+</tr>
+<tr>
+<td>Architecture — tensegrity / rigidity theory (Maxwell counting)</td>
+<td>a structure is rigid iff its constraint Jacobian has full rank; Maxwell’s count gives a quick necessary condition</td>
+<td>rigidity of a scheme = rank of the Brent Jacobian at the scheme (S3 measured: tangent dimensions 30–48, support-preserving 6–13 — all known schemes are flexible, which is why continuous methods slide off them)</td>
+<td>done (S3)</td>
+</tr>
+<tr>
+<td>Linguistics — grammar induction</td>
+<td>infer a generative grammar from a corpus of valid sentences</td>
+<td>infer a grammar of index patterns from the 17,376 HKS schemes; S5 tried generative/latent models: no gradient toward lower support; the HKS corpus is ±1 and cannot contain a 22</td>
+<td>tried (S5), negative</td>
+</tr>
+<tr>
+<td>Ecology — niches and competitive exclusion</td>
+<td>populations occupy disjoint basins; invasion requires crossing a barrier</td>
+<td>disjoint basins measured; barrier &gt; 153 support units (phase 6)</td>
+<td>done</td>
+</tr>
+<tr>
+<td>Epidemiology / percolation</td>
+<td>a cluster percolates when the threshold is crossed</td>
+<td>the support-cap threshold at which Smirnov’s basin connects to the 138’s: not reached by 153</td>
+<td>done (open above 153)</td>
+</tr>
+<tr>
+<td>Cooking / combinatorial chemistry</td>
+<td>recipes as compositions; high-throughput screening</td>
+<td>recombination of products from different schemes (MIP, GA, path relinking) — all tried; products from disjoint basins do not combine into valid schemes</td>
+<td>tried</td>
+</tr>
+<tr>
+<td>Sports scheduling / tournament designs</td>
+<td>round-robin schedules are resolvable designs</td>
+<td>index-pattern designs ↔ S4 design menus</td>
+<td>tried</td>
+</tr>
+<tr>
+<td>Cartography / map colouring</td>
+<td>four-colour theorem by computer-assisted exhaustive case analysis, later formally verified</td>
+<td>the methodological ancestor of Tomar’s F₂ proof and of our DRAT-checked certificates; the lesson is “exhaustive + formally checked”</td>
+<td>methodological</td>
+</tr>
+<tr>
+<td>Law / accounting — double-entry bookkeeping</td>
+<td>every entry balanced; audits reconcile</td>
+<td>the campaign’s own process (pre-registration, gates, independent verifiers, auditor findings)</td>
+<td>methodological</td>
+</tr>
+<tr>
+<td>Dance (Schaffer)</td>
+<td>what can be reached without breaking a rule</td>
+<td>components analysis (phase 3), basin BFS (5–6)</td>
+<td>done</td>
+</tr>
+<tr>
+<td>Painting / pointillism</td>
+<td>an image from few dots; sparsity in art</td>
+<td>sparsity objective is the support race itself</td>
+<td>conceptual</td>
+</tr>
+<tr>
+<td>Poetry — constrained writing (Oulipo, lipograms)</td>
+<td>write under a hard constraint and let the constraint generate structure</td>
+<td>streamliners: shape law (≤ 3 nonzeros per factor), symmetric ansätze, index-shift invariance (S5 found a new UNSAT class) — the constraint-first method is already the main exact instrument</td>
+<td>in use</td>
+</tr>
+<tr>
+<td>Gardening / pruning</td>
+<td>cut branches early</td>
+<td>Kruskal and flattening pre-filters (72–90 % of instances settled without a solver)</td>
+<td>in use</td>
+</tr>
+<tr>
+<td>Geology — stratigraphy</td>
+<td>layers deposited in order; read history from strata</td>
+<td>2-adic valuation levels of the 138 (track D): five pole-order strata, leading level a mod-2 syzygy</td>
+<td>done</td>
+</tr>
+<tr>
+<td>Astronomy — occultation / shadows</td>
+<td>infer an object from its shadows at several angles</td>
+<td>a rational scheme from its mod-3/5/7 shadows via CRT/Hensel — the lifting pipeline (validated on the 138; never needed)</td>
+<td>in use</td>
+</tr>
+<tr>
+<td>Medicine — differential diagnosis</td>
+<td>exclude systematically</td>
+<td>the exclusion catalogue (certificates) is the diagnosis so far: everything near the known schemes excluded; the disease (a 137 or a 22) may not exist</td>
+<td>methodological</td>
+</tr>
+<tr>
+<td>Theatre — improvisation (“yes, and”)</td>
+<td>accept the premise, build on it</td>
+<td>the plus transition (accept a worse state, then reduce) — the one move that leaves a basin; the barrier measured shows how far “yes, and” must go: &gt; 14 support units</td>
+<td>done</td>
+</tr>
+<tr>
+<td>Economics — auctions/market design</td>
+<td>mechanism design</td>
+<td>no mapping with content</td>
+<td>no transfer</td>
+</tr>
+<tr>
+<td>Sociology — six degrees / small worlds</td>
+<td>short paths through hubs</td>
+<td>the flip graph is NOT small-world: basins of 10³–10⁴ states with no bridges below cap 153</td>
+<td>measured</td>
+</tr>
+<tr>
+<td>Mycology / slime-mould computing</td>
+<td>Physarum finds shortest paths by reinforcement</td>
+<td>reinforcement on flip edges = learned move selection (S5: no gradient)</td>
+<td>tried</td>
+</tr>
+<tr>
+<td>Textile braiding (braid groups)</td>
+<td>braids as generators and relations</td>
+<td>products as strands; crossings as flips — the relations (which move sequences are identities) are unknown; computing the “braid relations” of the flip move set = computing the automorphism structure of basins (S2 spectral analysis)</td>
+<td>partly done</td>
+</tr>
+</tbody>
+</table>
+<h2 id="the-three-analogies-that-became-experiments">The three analogies that became experiments</h2>
+<ol>
+<li><strong>Change ringing / endgame tablebases → basin census.</strong>  Replace random walking by exhaustive enumeration of every basin reachable from every known scheme (318 starts: 303 HKS classes, Smirnov, Laderman, Lane A, c235e, the 142s, C01 144, the flip-graph 143, six BILR, the 138): component size, floor support, rank drops, products shared with the 138.  Running; results appended to <a class="path" href="RESULT_phase6.md.html"><code>RESULT_phase6.md</code></a>.</li>
+<li><strong>Chemistry transition states / biology neutral networks / physics percolation → barrier height.</strong>  Exhaustive BFS with rank-24 excursions: Smirnov’s basin is closed at every cap up to 153 with no new state — barrier &gt; 153 (phase 6, <a class="path" href="CLUES_cross_field.md.html"><code>CLUES_cross_field.md</code></a>).</li>
+<li><strong>Knot theory’s complete move set → GL_k rewriting moves.</strong>  Decided on paper: over F₃ the flips (transvections) with per-product scaling already generate GL_k on any group of products sharing a factor, so the generalised move adds no new edges; the incompleteness of the move set (Laderman isolated; disjoint basins) must be repaired by moves between products sharing no factor — of which the plus transition is the only known example.  Finding a provably complete move set for bilinear schemes is an open research problem and the most interesting theoretical question this exercise raised.</li>
+</ol>
+<h2 id="honest-reading">Honest reading</h2>
+<p>The crafts and arts supplied vocabulary and, in three cases, a well-posed computation; none supplied a construction.  The deepest lesson they converge on is the same one knot theory, card shuffling and change ringing all teach: a search is only as good as its move set, and ours is provably incomplete.</p>
+</article>
+</main>
+</div>
+<footer class="foot">
+<div class="foot-inner">
+<p>Built from commit <a href="https://github.com/sarang-kernel/mm3x3-sparse-schemes/tree/678567e161aca89afc6cfd34ccd9b21a44031e35"><code>678567e161ac</code></a> of <a href="https://github.com/sarang-kernel/mm3x3-sparse-schemes">sarang-kernel/mm3x3-sparse-schemes</a>, committed 16 December 2026, 04:39 UTC. Code is under the MIT licence; data, text and records are under CC BY 4.0. <a href="../../../cite.html">How to cite</a>.</p>
+</div>
+</footer>
+</body>
+</html>

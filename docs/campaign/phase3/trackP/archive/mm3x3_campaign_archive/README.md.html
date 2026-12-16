@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>3×3 matrix multiplication at rank 23: the search for support 137 — campaign archive | Sparse rank-23 schemes</title>
+<meta name="description" content="Record of a computational search for sparse rank-23 schemes for 3x3 matrix multiplication: results, certificates, data and failures.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&family=Schibsted+Grotesk:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="../../../../../../assets/site.css">
+<script defer src="../../../../../../assets/site.js"></script>
+</head>
+<body data-root="../../../../../../">
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+<div class="top-inner">
+<a class="brand" href="../../../../../../index.html">Sparse rank-23 schemes<span class="brand-sub"> for 3×3 matrix multiplication</span></a>
+<nav class="nav" aria-label="Site"><a href="../../../../../../index.html">Overview</a><a href="../../../../../../results.html">Results</a><a href="../../../../../../paper.html">Paper</a><a href="../../../../../../report/index.html">Report</a><a href="../../../../../../phases.html">Phases</a><a href="../../../../../../schemes.html">Schemes</a><a href="../../../../../../ledger.html">Ledger</a><a href="../../../../../../docs/index.html" aria-current="page">Documents</a><a href="../../../../../../files/index.html">Files</a><a href="../../../../../../figures.html">Figures</a><a href="../../../../../../references.html">References</a><a href="../../../../../../downloads.html">Downloads</a><a href="../../../../../../search.html">Search</a></nav>
+</div>
+</header>
+<div class="frame no-side">
+
+<main id="main" class="main">
+<p class="crumbs"><a href="../../../../../index.html">Documents</a> / <a href="../../../../../../files/campaign/index.html">campaign</a> / <a href="../../../../../../files/campaign/phase3/index.html">phase3</a> / <a href="../../../../../../files/campaign/phase3/trackP/index.html">trackP</a> / <a href="../../../../../../files/campaign/phase3/trackP/archive/index.html">archive</a> / <a href="../../../../../../files/campaign/phase3/trackP/archive/mm3x3_campaign_archive/index.html">mm3x3_campaign_archive</a> / README.md</p><p class="meta">5.6 KB. <a href="https://github.com/sarang-kernel/mm3x3-sparse-schemes/blob/678567e161aca89afc6cfd34ccd9b21a44031e35/campaign/phase3/trackP/archive/mm3x3_campaign_archive/README.md">View on GitHub</a>, <a href="https://raw.githubusercontent.com/sarang-kernel/mm3x3-sparse-schemes/678567e161aca89afc6cfd34ccd9b21a44031e35/campaign/phase3/trackP/archive/mm3x3_campaign_archive/README.md">raw Markdown</a>.</p><article class="doc"><h1 id="33-matrix-multiplication-at-rank-23-the-search-for-support-137--campaign-archive">3×3 matrix multiplication at rank 23: the search for support 137 — campaign archive</h1>
+<p>Target: the hill <code>alejandrozu/matrix-multiplication-tensor-3x3</code> (rank first, then support; baseline Laderman 153).
+Outcome (two phases, 4–18 October 2026, ≈1,800 logged CPU-hours): no scheme below support 138 was found; exhaustive certificates, instrument calibrations, a landscape census and a set of speed-ups are documented. Nothing has been submitted yet; see <a class="path" href="reports/REPORT.md.html"><code>reports/REPORT.md</code></a> §7.6.</p>
+<h2 id="start-here">Start here</h2>
+<ul>
+<li><a class="path" href="reports/REPORT.md.html"><code>reports/REPORT.md</code></a> — the full technical report (research question, inherited state, instruments, every experiment, synthesis, references).</li>
+<li><a class="path" href="blog/index.md.html"><code>blog/index.md</code></a> — the same material as a seven-part narrative with subpages.</li>
+<li><a class="path" href="results/ALL_EFFORTS_SUMMARY.md.html"><code>results/ALL_EFFORTS_SUMMARY.md</code></a> — one table of every effort (earlier lanes P1–P17 and this campaign S1–S23).</li>
+<li><a class="path" href="reports/REPORT.md.html"><code>reports/REPORT.md</code></a> §7.7 — disposition of the eight-idea programme; §10 — phase 2; Appendix A — run ledger with costs; Appendix B — verified scheme inventory.</li>
+<li><a class="path" href="blog/08_phase2.md.html"><code>blog/08_phase2.md</code></a> — the phase-2 narrative.</li>
+<li><a class="path" href="external/MERGE_REPORT.md.html"><code>external/MERGE_REPORT.md</code></a> — verification and cross-check of the two merged parallel-lane archives (REPORT §11).</li>
+<li><a class="path" href="../../../../../../files/campaign/phase3/trackP/archive/mm3x3_campaign_archive/figures/index.html"><code>figures/</code></a> — Figures 1–6 (PNG, 300 dpi) used by the report and blog.</li>
+</ul>
+<h2 id="layout">Layout</h2>
+<table>
+<thead>
+<tr>
+<th>folder</th>
+<th>contents</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="path" href="../../../../../../files/campaign/phase3/trackP/archive/mm3x3_campaign_archive/code/index.html"><code>code/</code></a></td>
+<td>all programs written in the campaign (33 files): exact SAT rebuild workers and sweep drivers (<code>m4worker.py</code>, <code>m5worker.py</code>, <code>sweep_m4.py</code>, <code>sweep.py</code>, <code>sweep5.py</code>, <code>sweep45.py</code>, <code>span_worker.py</code>, <code>gf3lns_span.py</code>, <code>lnsdescent.py</code>), flip-graph walkers (<code>flipgf3.c</code>, <code>flipgfp.c</code>, <code>walk6.c</code>, <code>walk7.c</code>), symmetric/mirror SAT (<code>gfpbbsym.py</code>), exact column pricing (<code>price.c</code>), recombination MIP (<code>recomb_mip.py</code>), core classifier (<code>classify_cores.py</code>), MAP-Elites (<code>mapelites.py</code>), HKS census (<code>census.py</code>), cyclic-subspace encoder and drivers (<code>cyc3sat.py</code>, <code>symdescent.py</code>, <code>chain.py</code>), verifier (<code>verify_candidate.py</code>), solver benchmark (<code>bench_sat.py</code>); <a class="path" href="../../../../../../files/campaign/phase3/trackP/archive/mm3x3_campaign_archive/code/inherited/index.html"><code>code/inherited/</code></a>: the earlier lanes' programs as received (handover <a class="path" href="../../../../../../files/campaign/phase3/trackP/archive/mm3x3_campaign_archive/code/index.html"><code>code/</code></a> and Lane B <code>src/</code>, the latter prefixed <code>laneB_</code>), including <code>gf3lns.py</code>/<code>gfplns.py</code>/<code>gfplift.py</code> on which our workers build</td>
+</tr>
+<tr>
+<td><a class="path" href="../../../../../../files/campaign/phase3/trackP/archive/mm3x3_campaign_archive/prereg/index.html"><code>prereg/</code></a></td>
+<td>pre-registration of every sweep, written before launch, with amendments</td>
+</tr>
+<tr>
+<td><a class="path" href="../../../../../../files/campaign/phase3/trackP/archive/mm3x3_campaign_archive/results/index.html"><code>results/</code></a></td>
+<td>one RESULT document per experiment plus verification report, retrospective, mod-7 correction, overlap audit, optimisation notes, progress reports</td>
+</tr>
+<tr>
+<td><a class="path" href="../../../../../../files/campaign/phase3/trackP/archive/mm3x3_campaign_archive/logs/index.html"><code>logs/</code></a></td>
+<td>per-instance JSONL logs of every exhaustive sweep (subset, budget, status, seconds)</td>
+</tr>
+<tr>
+<td><a class="path" href="../../../../../../files/campaign/phase3/trackP/archive/mm3x3_campaign_archive/data/index.html"><code>data/</code></a></td>
+<td>run tarballs (MAP-Elites archive, HKS collection and census, population run, low-addition schemes, cyclic run), the cyclic run's logs/status/scheme files (<code>cyclic_*</code>), and <a class="path" href="../../../../../../files/campaign/phase3/trackP/archive/mm3x3_campaign_archive/data/schemes/index.html"><code>data/schemes/</code></a>: canonical copies of every key scheme (the 138 exact and mod 3, Smirnov 139, Laderman, schoolbook, the flip-graph 143, the C01 144, both HKS 142s), the mirror involution <code>pi.txt</code>/<code>mirror_map.txt</code> and <code>smirnov_core.txt</code> — each re-verified (REPORT Appendix B)</td>
+</tr>
+<tr>
+<td><a class="path" href="../../../../../../files/campaign/phase3/trackP/archive/mm3x3_campaign_archive/inputs/index.html"><code>inputs/</code></a></td>
+<td>inherited handover bundles, the exact 138 (<code>best138_solution.json</code>), the hill specification</td>
+</tr>
+<tr>
+<td><a class="path" href="../../../../../../files/campaign/phase3/trackP/archive/mm3x3_campaign_archive/figures/index.html"><code>figures/</code></a></td>
+<td>report figures (fig1–fig7)</td>
+</tr>
+<tr>
+<td><a class="path" href="../../../../../../files/campaign/phase3/trackP/archive/mm3x3_campaign_archive/phase2/index.html"><code>phase2/</code></a></td>
+<td>the 13–18 October &quot;pursue everything&quot; phase: <a class="path" href="../../../../../../files/campaign/phase3/trackP/archive/mm3x3_campaign_archive/code/index.html"><code>code/</code></a> (queue runner, route search, general-prime span encoder <code>gfplns_span.py</code>, symmetric solvers, deformation continuation, symmetry census), <a class="path" href="../../../../../../files/campaign/phase3/trackP/archive/mm3x3_campaign_archive/logs/index.html"><code>logs/</code></a> (per-instance JSONL and status files of every phase-2 job, plus <code>queue.json</code>), <a class="path" href="../../../../../../files/campaign/phase3/trackP/archive/mm3x3_campaign_archive/results/index.html"><code>results/</code></a> (one RESULT per job, also copied to <a class="path" href="../../../../../../files/campaign/phase3/trackP/archive/mm3x3_campaign_archive/results/index.html"><code>results/</code></a>), <a class="path" href="../../../../../../files/campaign/phase3/trackP/archive/mm3x3_campaign_archive/prereg/index.html"><code>prereg/</code></a> (<code>PREREG_phase2.md</code>, <code>LAUNCHES_phase2.md</code>). Run folders on disk: <code>Documents\mm3x3-sweeps\phase2\&lt;job&gt;\</code></td>
+</tr>
+<tr>
+<td><a class="path" href="../../../../../../files/campaign/phase3/trackP/archive/mm3x3_campaign_archive/external/index.html"><code>external/</code></a></td>
+<td>two parallel-lane research archives merged verbatim on 18 Oct 2026 (<code>sparse3x3_research_archive.zip</code>, <code>laneB1-sparse3x3-research-archive.zip</code>), their top-level reports unpacked in <code>*_docs/</code>, the re-verification table <code>scheme_verification.json</code>, and <code>MERGE_REPORT.md</code> (what was checked, what agreed, naming hazards)</td>
+</tr>
+<tr>
+<td><a class="path" href="MANIFEST.md.html"><code>MANIFEST.md</code></a></td>
+<td>file list with sizes and sha256 prefixes</td>
+</tr>
+</tbody>
+</table>
+<h2 id="verifying-a-scheme">Verifying a scheme</h2>
+<pre><code>python code/verify_candidate.py &lt;solution.json&gt;      # exact check of all 729 Brent identities, reports rank and support
+</code></pre>
+<p>Scheme text files: first line <code>n</code>, then <code>n</code> lines of 27 integers <code>u[0..8] v[0..8] w[0..8]</code>
+(A row-major, B row-major, W indexed by 3·col+row of C). In mod-3 files, 2 means −1.</p>
+<h2 id="re-running-a-sweep">Re-running a sweep</h2>
+<ol>
+<li>Compile: <code>gcc -O3 -march=native -o flipgf3 code/flipgf3.c</code> (same for the other C files).</li>
+<li>Install: <code>pip install python-sat numpy scipy</code>.</li>
+<li>Read the sweep's PREREG in <a class="path" href="../../../../../../files/campaign/phase3/trackP/archive/mm3x3_campaign_archive/prereg/index.html"><code>prereg/</code></a> for exact parameters, then run the matching driver in <a class="path" href="../../../../../../files/campaign/phase3/trackP/archive/mm3x3_campaign_archive/code/index.html"><code>code/</code></a>
+(e.g. <code>python code/sweep5.py</code> for the 5-product rebuild of the 138; <code>python code/cyc3sat.py</code> with the argument list documented in its header for cyclic rebuilds).</li>
+<li>Compare the JSONL log with the one in <a class="path" href="../../../../../../files/campaign/phase3/trackP/archive/mm3x3_campaign_archive/logs/index.html"><code>logs/</code></a>.</li>
+</ol>
+<p>The drivers were run from per-sweep working folders and expect their inputs (scheme files such as <code>ours138_mod3.txt</code>, <code>smirnov.txt</code>, <code>smirnov_core.txt</code>, <code>pi.txt</code>) in the current directory; copy them from <a class="path" href="../../../../../../files/campaign/phase3/trackP/archive/mm3x3_campaign_archive/data/schemes/index.html"><code>data/schemes/</code></a> first. Full file list: <a class="path" href="MANIFEST.md.html"><code>MANIFEST.md</code></a>.</p>
+<p>Hardware used: Windows, 8 logical cores, 16 GiB RAM, no GPU, no remote compute. Throughput saturated at 6 solver workers.</p>
+<h2 id="provenance-notes">Provenance notes</h2>
+<ul>
+<li>The 138 scheme was inherited; the handover attributes it to a report by C. Sharma et al. (30 Sep 2026). This attribution is unresolved and the scheme should not be submitted as original work until it is.</li>
+<li>Two inherited tools were valid only mod 3; see <a class="path" href="results/MOD7_CORRECTION.md.html"><code>results/MOD7_CORRECTION.md</code></a>.</li>
+<li>Two experiments in this campaign repeated ideas recorded as tried in the handover; see <a class="path" href="results/OVERLAP_AUDIT.md.html"><code>results/OVERLAP_AUDIT.md</code></a>.</li>
+<li>The cyclic sweep chain finished during phase 2; <a class="path" href="results/RESULT_cyclic.md.html"><code>results/RESULT_cyclic.md</code></a> carries the final table.</li>
+</ul>
+</article>
+</main>
+</div>
+<footer class="foot">
+<div class="foot-inner">
+<p>Built from commit <a href="https://github.com/sarang-kernel/mm3x3-sparse-schemes/tree/678567e161aca89afc6cfd34ccd9b21a44031e35"><code>678567e161ac</code></a> of <a href="https://github.com/sarang-kernel/mm3x3-sparse-schemes">sarang-kernel/mm3x3-sparse-schemes</a>, committed 16 December 2026, 04:39 UTC. Code is under the MIT licence; data, text and records are under CC BY 4.0. <a href="../../../../../../cite.html">How to cite</a>.</p>
+</div>
+</footer>
+</body>
+</html>

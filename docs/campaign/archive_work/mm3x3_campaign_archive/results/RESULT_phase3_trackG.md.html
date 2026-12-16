@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RESULT (phase 3, track G): global, unplanted, support-bounded SAT — &quot;search from below&quot; | Sparse rank-23 schemes</title>
+<meta name="description" content="Record of a computational search for sparse rank-23 schemes for 3x3 matrix multiplication: results, certificates, data and failures.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&family=Schibsted+Grotesk:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="../../../../../assets/site.css">
+<script defer src="../../../../../assets/site.js"></script>
+</head>
+<body data-root="../../../../../">
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+<div class="top-inner">
+<a class="brand" href="../../../../../index.html">Sparse rank-23 schemes<span class="brand-sub"> for 3×3 matrix multiplication</span></a>
+<nav class="nav" aria-label="Site"><a href="../../../../../index.html">Overview</a><a href="../../../../../results.html">Results</a><a href="../../../../../paper.html">Paper</a><a href="../../../../../report/index.html">Report</a><a href="../../../../../phases.html">Phases</a><a href="../../../../../schemes.html">Schemes</a><a href="../../../../../ledger.html">Ledger</a><a href="../../../../../docs/index.html" aria-current="page">Documents</a><a href="../../../../../files/index.html">Files</a><a href="../../../../../figures.html">Figures</a><a href="../../../../../references.html">References</a><a href="../../../../../downloads.html">Downloads</a><a href="../../../../../search.html">Search</a></nav>
+</div>
+</header>
+<div class="frame no-side">
+
+<main id="main" class="main">
+<p class="crumbs"><a href="../../../../index.html">Documents</a> / <a href="../../../../../files/campaign/index.html">campaign</a> / <a href="../../../../../files/campaign/archive_work/index.html">archive_work</a> / <a href="../../../../../files/campaign/archive_work/mm3x3_campaign_archive/index.html">mm3x3_campaign_archive</a> / <a href="../../../../../files/campaign/archive_work/mm3x3_campaign_archive/results/index.html">results</a> / RESULT_phase3_trackG.md</p><p class="meta">3.5 KB. <a href="https://github.com/sarang-kernel/mm3x3-sparse-schemes/blob/678567e161aca89afc6cfd34ccd9b21a44031e35/campaign/archive_work/mm3x3_campaign_archive/results/RESULT_phase3_trackG.md">View on GitHub</a>, <a href="https://raw.githubusercontent.com/sarang-kernel/mm3x3-sparse-schemes/678567e161aca89afc6cfd34ccd9b21a44031e35/campaign/archive_work/mm3x3_campaign_archive/results/RESULT_phase3_trackG.md">raw Markdown</a>.</p><article class="doc"><h1 id="result-phase-3-track-g-global-unplanted-support-bounded-sat--search-from-below">RESULT (phase 3, track G): global, unplanted, support-bounded SAT — &quot;search from below&quot;</h1>
+<p>Run folder: <code>Documents\mm3x3-sweeps\phase3\trackG\</code> (code <code>code/g*.py</code>: global encoder over F_p with one-hot coefficients, mod-p identity counters, seqcounter cardinality, symmetry breaking; cube-and-conquer runner <code>grun.py</code>/<code>grung.py</code>; log <code>runs/main/log.jsonl</code>, 280 records).  Pre-registered as track G of <code>PREREG_phase3.md</code>.  The worker running this track was stopped by the parent after it blocked for three hours on a package build; the queue was then halted (STOP file) and this document was written from the log.  Logged solver time: 16 CPU-h.</p>
+<h2 id="gates-2-h-wall-each-as-pre-registered">Gates (2 h wall each, as pre-registered)</h2>
+<table>
+<thead>
+<tr>
+<th>gate</th>
+<th>instance</th>
+<th>verdict</th>
+<th>wall</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>(a) find Laderman</td>
+<td>p = 2, B = 153, unplanted</td>
+<td>TIMEOUT</td>
+<td>7201.9 s</td>
+</tr>
+<tr>
+<td>(a') same with shape streamliner (≤3 per factor)</td>
+<td>p = 2, B = 153</td>
+<td>cancelled by the worker after 20 s (not pursued)</td>
+<td>—</td>
+</tr>
+<tr>
+<td>(b) find a 138</td>
+<td>p = 3, B = 138, shape multiset of the 138 streamlined</td>
+<td>TIMEOUT</td>
+<td>7202.0 s</td>
+</tr>
+<tr>
+<td>(c) soundness (flipped target bit, B = 200)</td>
+<td>—</td>
+<td><strong>not run</strong> (worker did not reach it)</td>
+<td>—</td>
+</tr>
+</tbody>
+</table>
+<p>Both find-gates timed out: <strong>the instrument is &quot;unable to find&quot;</strong> in the pre-registered sense.  Only UNSAT verdicts below are usable, and because gate (c) was not run the UNSAT verdicts carry the encoder's soundness only by inspection of the code (the identity encoding is the one used throughout the campaign, where it passed soundness gates many times) — this is recorded as a caveat.</p>
+<h2 id="ladder">Ladder</h2>
+<table>
+<thead>
+<tr>
+<th>prime</th>
+<th>B</th>
+<th>plain run</th>
+<th>cubes</th>
+<th>UNSAT</th>
+<th>TIMEOUT</th>
+<th>verdict</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>2</td>
+<td>69</td>
+<td>UNSAT in 15.0 s</td>
+<td>—</td>
+<td>—</td>
+<td>—</td>
+<td><strong>UNSAT</strong> (trivial: 23 products of shape (1,1,1) cannot form T)</td>
+</tr>
+<tr>
+<td>3</td>
+<td>69</td>
+<td>UNSAT in 25.0 s</td>
+<td>—</td>
+<td>—</td>
+<td>—</td>
+<td><strong>UNSAT</strong> (trivial)</td>
+</tr>
+<tr>
+<td>2</td>
+<td>80</td>
+<td>TIMEOUT (30 min)</td>
+<td>123 cube records</td>
+<td>6</td>
+<td>120</td>
+<td><strong>open</strong> (cubes re-split twice; 300 s sub-cubes still time out)</td>
+</tr>
+<tr>
+<td>3</td>
+<td>80</td>
+<td>queued behind p = 2</td>
+<td>23 cubes, 5 settled by arithmetic</td>
+<td>—</td>
+<td>—</td>
+<td><strong>open</strong></td>
+</tr>
+<tr>
+<td>≥ 90</td>
+<td>—</td>
+<td>not reached</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<h2 id="reading">Reading</h2>
+<ul>
+<li>The only proven rungs (B = 69, both primes) lie below the analytic lower bound of track T (support ≥ 87 for every rank-23 scheme over any field), so the computational ladder added nothing beyond that theorem.  The B = 80 rung — also below 87, hence known UNSAT by the theorem — could not be settled by the solver in ~16 CPU-h, which calibrates how far global support-bounded SAT is from reaching B ≈ 137 on this machine: the first rung that would improve the bound (B = 90) is out of reach by a wide margin.</li>
+<li>Finding is likewise out of reach: the unplanted solver could not reproduce Laderman's scheme mod 2 or a 138 mod 3 (with its shape multiset given) in 2 h.  This matches the earlier failure of the cyclic global solve and the Lane B1 note that GF(3) global searches need far more compute; the Heule–Kauers–Seidl collection was produced with heavy streamlining and large compute.</li>
+<li>Process: the worker's controlling kernel was terminated three times (killing solver workers mid-run, each time relaunched from the log), and it finally blocked on compiling <code>pycryptosat</code> from source; the parent stopped it.  The secondary cyclic/S3 ladder was not started.</li>
+</ul>
+<h2 id="claim">Claim</h2>
+<p>No new certificate.  The approach &quot;search from below&quot; is sound in design but, on this hardware, cannot decide rank-23 existence at any support budget above the trivial floor; the lower bound on support stands at the analytic 87 (track T).</p>
+</article>
+</main>
+</div>
+<footer class="foot">
+<div class="foot-inner">
+<p>Built from commit <a href="https://github.com/sarang-kernel/mm3x3-sparse-schemes/tree/678567e161aca89afc6cfd34ccd9b21a44031e35"><code>678567e161ac</code></a> of <a href="https://github.com/sarang-kernel/mm3x3-sparse-schemes">sarang-kernel/mm3x3-sparse-schemes</a>, committed 16 December 2026, 04:39 UTC. Code is under the MIT licence; data, text and records are under CC BY 4.0. <a href="../../../../../cite.html">How to cite</a>.</p>
+</div>
+</footer>
+</body>
+</html>

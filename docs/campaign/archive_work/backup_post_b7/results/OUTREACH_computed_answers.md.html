@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Outreach questions: what public data already answers (23 October 2026) | Sparse rank-23 schemes</title>
+<meta name="description" content="Record of a computational search for sparse rank-23 schemes for 3x3 matrix multiplication: results, certificates, data and failures.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&family=Schibsted+Grotesk:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="../../../../../assets/site.css">
+<script defer src="../../../../../assets/site.js"></script>
+</head>
+<body data-root="../../../../../">
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+<div class="top-inner">
+<a class="brand" href="../../../../../index.html">Sparse rank-23 schemes<span class="brand-sub"> for 3×3 matrix multiplication</span></a>
+<nav class="nav" aria-label="Site"><a href="../../../../../index.html">Overview</a><a href="../../../../../results.html">Results</a><a href="../../../../../paper.html">Paper</a><a href="../../../../../report/index.html">Report</a><a href="../../../../../phases.html">Phases</a><a href="../../../../../schemes.html">Schemes</a><a href="../../../../../ledger.html">Ledger</a><a href="../../../../../docs/index.html" aria-current="page">Documents</a><a href="../../../../../files/index.html">Files</a><a href="../../../../../figures.html">Figures</a><a href="../../../../../references.html">References</a><a href="../../../../../downloads.html">Downloads</a><a href="../../../../../search.html">Search</a></nav>
+</div>
+</header>
+<div class="frame no-side">
+
+<main id="main" class="main">
+<p class="crumbs"><a href="../../../../index.html">Documents</a> / <a href="../../../../../files/campaign/index.html">campaign</a> / <a href="../../../../../files/campaign/archive_work/index.html">archive_work</a> / <a href="../../../../../files/campaign/archive_work/backup_post_b7/index.html">backup_post_b7</a> / <a href="../../../../../files/campaign/archive_work/backup_post_b7/results/index.html">results</a> / OUTREACH_computed_answers.md</p><p class="meta">2.6 KB. <a href="https://github.com/sarang-kernel/mm3x3-sparse-schemes/blob/678567e161aca89afc6cfd34ccd9b21a44031e35/campaign/archive_work/backup_post_b7/results/OUTREACH_computed_answers.md">View on GitHub</a>, <a href="https://raw.githubusercontent.com/sarang-kernel/mm3x3-sparse-schemes/678567e161aca89afc6cfd34ccd9b21a44031e35/campaign/archive_work/backup_post_b7/results/OUTREACH_computed_answers.md">raw Markdown</a>.</p><article class="doc"><h1 id="outreach-questions-what-public-data-already-answers-23-october-2026">Outreach questions: what public data already answers (23 October 2026)</h1>
+<p>&lt;!-- phase7-2026-10-23 --&gt;</p>
+<table>
+<thead>
+<tr>
+<th>question</th>
+<th>asked</th>
+<th>status</th>
+<th>consequence</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Q1 Smirnov</td>
+<td>explicit border-rank-20 ε-algorithm; small error rank at ε = 2⁻ᵏ?</td>
+<td><strong>Answered from public data.</strong> The algorithm is in Benson &amp; Ballard's fast-matmul (verified exact as a border decomposition). Its error tensor has full flattening rank at every tested ε; no rank-22 by absorbing ≤ 6 products (RESULT_phase7 §4).</td>
+<td>no email needed for this; new question E2 (sparsity)</td>
+</tr>
+<tr>
+<td>Q2a Kauers</td>
+<td>Z₃ runs for 3×3; rank-22 states ever seen?</td>
+<td>Not in the papers: Kauers–Moosbauer 2023 and HKS work over F₂ and report no rank 22; Tomar settles F₂. Z₃ collections, if any, are unpublished.</td>
+<td>E3 (short)</td>
+</tr>
+<tr>
+<td>Q2b Kauers</td>
+<td>flip-component structure of HKS mod 2</td>
+<td><strong>Published</strong>: Kauers–Moosbauer 2023 census of the F₂ flip graph (584 components, 64,061 vertices).</td>
+<td>cite; no question</td>
+</tr>
+<tr>
+<td>Q2c Kauers / Heule</td>
+<td>are Lane A and class D known?</td>
+<td><strong>Answered over F₂</strong>: both reduce mod 2 to Smirnov's F₂ class, the unique class of support floor 139 in 333x23. As integer/F₃ classes they are not in HKS (phase 6).</td>
+<td>E3 asks only about integer data</td>
+</tr>
+<tr>
+<td>Q2d Kauers</td>
+<td>1,920 non-decomposition files in 333x23</td>
+<td><strong>Published</strong> by Tomar (a single-factor correction for each).</td>
+<td>cite; no question</td>
+</tr>
+<tr>
+<td>new</td>
+<td>duplicate in the HKS data</td>
+<td><strong>Computed</strong>: two exact duplicate pairs (RESULT_phase7 §3).</td>
+<td>mention in E3</td>
+</tr>
+<tr>
+<td>Q3 Heule</td>
+<td>benchmark home for open instances</td>
+<td>Public process: SAT Competition benchmark calls accept submissions without prior contact.</td>
+<td>optional E7</td>
+</tr>
+<tr>
+<td>Q4 Tomar</td>
+<td>cost of an F₃ decision; do the capacity tables generalise?</td>
+<td><strong>Partly answered</strong> from his published counts (COST_MODEL_F3_addendum.md); his programs are public (Zenodo 10.5281/zenodo.23236154, Apache-2.0). Whether F₃ capacities prune comparably is unknown to anyone until F₃ tables exist.</td>
+<td>optional E4</td>
+</tr>
+<tr>
+<td>Q5 Perminov</td>
+<td>Z₃ component statistics for 3×3</td>
+<td>Not published; his framework is open source (supports Z₃), so the statistic can be computed by running it (HPC).</td>
+<td>optional E6</td>
+</tr>
+<tr>
+<td>new</td>
+<td>who found the 138?</td>
+<td>Not answerable from public sources (RESULT_phase7 §6).</td>
+<td>E1 (needed)</td>
+</tr>
+<tr>
+<td>new</td>
+<td>did Smirnov's search ever reach support &lt; 139?</td>
+<td>Not in his paper as far as the abstract and secondary sources show (paper is closed access).</td>
+<td>E2</td>
+</tr>
+<tr>
+<td>new</td>
+<td>F₃ port of Wang's matrix module</td>
+<td>Code public (MIT); the matrix instance is F₂-specific.</td>
+<td>optional E5</td>
+</tr>
+</tbody>
+</table>
+<p>Emails for what remains: <a class="path" href="OUTREACH_emails.md.html"><code>OUTREACH_emails.md</code></a>. The phase-5 <a class="path" href="OUTREACH_note.md.html"><code>OUTREACH_note.md</code></a> is kept as a historical record.</p>
+</article>
+</main>
+</div>
+<footer class="foot">
+<div class="foot-inner">
+<p>Built from commit <a href="https://github.com/sarang-kernel/mm3x3-sparse-schemes/tree/678567e161aca89afc6cfd34ccd9b21a44031e35"><code>678567e161ac</code></a> of <a href="https://github.com/sarang-kernel/mm3x3-sparse-schemes">sarang-kernel/mm3x3-sparse-schemes</a>, committed 16 December 2026, 04:39 UTC. Code is under the MIT licence; data, text and records are under CC BY 4.0. <a href="../../../../../cite.html">How to cite</a>.</p>
+</div>
+</footer>
+</body>
+</html>
