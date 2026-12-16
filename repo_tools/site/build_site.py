@@ -16,6 +16,7 @@ written into OUTDIR as static HTML for GitHub Pages (a .nojekyll file is include
   ledger.html        the hash-chained run ledger, with the chain re-verified here
   docs/              every Markdown document of the repository, rendered
   tables/            every CSV and TSV table of the repository, rendered (long tables truncated)
+  code/              every program (up to 256 KB) and every result file in JSON (up to 150 KB), highlighted
   figures.html       every figure (PNG) of the repository
   files/             an index of every file and folder, with links to GitHub
   references.html    the verified reference list
@@ -181,7 +182,7 @@ class Site:
         self.written += 1
 
     def page(self, url, title, body, active=None, math=False, side=None, desc=None, kind='page',
-             snippet=''):
+             snippet='', code_css=False):
         root = rel(url, 'index.html')[:-len('index.html')]
         nav = []
         for href, label in NAV:
@@ -203,7 +204,8 @@ class Site:
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&family=Schibsted+Grotesk:wght@400;500;600&display=swap">
 <link rel="stylesheet" href="{root}assets/site.css">
-{head_math}<script defer src="{root}assets/site.js"></script>
+{head_math}{f'<link rel="stylesheet" href="{root}assets/code.css">' if code_css else ''}
+<script defer src="{root}assets/site.js"></script>
 </head>
 <body data-root="{root}">
 <a class="skip" href="#main">Skip to content</a>
@@ -264,6 +266,9 @@ class Linker:
             for k in range(1, min(4, len(parts)) + 1):
                 self.suffix['/'.join(parts[-k:])].add(p)
         self.dirset = set(d for d in R.dirs if d)
+        ext = ('.py', '.c', '.cu', '.sh', '.lean', '.sbatch', '.inc', '.h')
+        self.code_pages = set(p for p in R.ent if (p.lower().endswith(ext) or ('/results/' in p and p.endswith('.json')))
+                              and not R.lfs(p) and R.size(p) <= (150 if p.endswith('.json') else 256) * 1024)
 
     def resolve(self, t, base_dir):
         t = t.strip().strip('`').replace('\\', '/')
@@ -294,7 +299,48 @@ class Linker:
             return rel(from_url, f'docs/{p}.html')
         if p.lower().endswith(('.csv', '.tsv')):
             return rel(from_url, f'tables/{p}.html')
+        if p in self.code_pages:
+            return rel(from_url, f'code/{p}.html')
         return self.R.gh_blob(p)
+
+    def fix_links(self, h, base_dir, from_url):
+        """Rewrite the relative links and images of a rendered Markdown document to site pages or GitHub."""
+        R = self.R
+
+        def target(u):
+            path, _, frag = u.partition('#')
+            path = urllib.parse.unquote(path)
+            if not path:
+                return None
+            p = posixpath.normpath(posixpath.join(base_dir, path)) if base_dir else posixpath.normpath(path)
+            if p in (REPORT_PATH, REPORT_LONG):
+                return rel(from_url, 'report/index.html')
+            if p in R.ent:
+                low = p.lower()
+                if low.endswith('.md') and not R.lfs(p):
+                    return rel(from_url, f'docs/{p}.html') + ('#' + frag if frag else '')
+                if low.endswith(('.png', '.svg', '.jpg', '.jpeg', '.gif')) and not R.lfs(p):
+                    return rel(from_url, f'figures/{p}')
+                if low.endswith(('.csv', '.tsv')) and not R.lfs(p):
+                    return rel(from_url, f'tables/{p}.html')
+                if p in self.code_pages:
+                    return rel(from_url, f'code/{p}.html')
+                return R.gh_blob(p)
+            if p.rstrip('/') in self.dirset:
+                return rel(from_url, f'files/{p.rstrip("/")}/index.html')
+            return None
+
+        def sub(m):
+            attr, u = m.group(1), html.unescape(m.group(2))
+            if re.match(r'^[a-z][a-z0-9+.-]*:', u, flags=re.I) or u.startswith('#') or u.startswith('//'):
+                if u.startswith('{{') or 'artifact:' in u:
+                    return f'{attr}="#"'
+                return m.group(0)
+            t = target(u)
+            if t is None:
+                return f'{attr}="{E(R.gh_tree(base_dir) if attr == "href" else u)}"'
+            return f'{attr}="{E(t)}"'
+        return re.sub(r'\b(href|src)="([^"]*)"', sub, h)
 
     def link_code(self, h, base_dir, from_url):
         def sub(m):
@@ -951,6 +997,7 @@ class Builder:
         for n, (slug, h, t) in enumerate(pages):
             url = f'report/{slug}.html'
             body = rendered[slug]
+            body = self.L.fix_links(body, 'campaign/phase12_gpu/paper', url)
             body = self.L.link_code(body, 'campaign/phase12_gpu/paper', url)
             body = link_sections(body, self.anchor_page, url)
             toc = headings_toc(body)
@@ -1007,6 +1054,7 @@ class Builder:
             title = first_heading(t, posixpath.basename(p))
             url = f'docs/{p}.html'
             body = self.md.render(t)
+            body = self.L.fix_links(body, posixpath.dirname(p), url)
             body = self.L.link_code(body, posixpath.dirname(p), url)
             d = posixpath.dirname(p)
             crumb = [f'<a href="{rel(url, "docs/index.html")}">Documents</a>']
@@ -1112,6 +1160,51 @@ class Builder:
         S.page('figures.html', 'Figures', '\n'.join(body), active='figures.html', kind='index')
         self.stats['figures'] = sum(len(v) for v in groups.values())
 
+    # -- programs and result data, highlighted ---------------------------------------------
+    CODE_EXT = ('.py', '.c', '.cu', '.sh', '.lean', '.sbatch', '.inc', '.h')
+
+    def build_code(self):
+        from pygments import highlight
+        from pygments.formatters import HtmlFormatter
+        from pygments.lexers import BashLexer, CLexer, JsonLexer, TextLexer, get_lexer_for_filename
+        R, S = self.R, self.S
+        fmt = HtmlFormatter(cssclass='hl')
+        S.write('assets/code.css', fmt.get_style_defs('.hl') + '\n.hl pre { margin: 0; }\n')
+        cands = [p for p in R.ent if p.lower().endswith(self.CODE_EXT) and not R.lfs(p) and R.size(p) <= 256 * 1024]
+        cands += [p for p in R.ent if '/results/' in p and p.endswith('.json') and not R.lfs(p) and R.size(p) <= 150 * 1024]
+        self.code_pages = set()
+        for p in sorted(set(cands)):
+            t = R.text(p)
+            low = p.lower()
+            if low.endswith('.json'):
+                try:
+                    t = json.dumps(json.loads(t), indent=1, ensure_ascii=False)
+                except Exception:
+                    pass
+                lexer = JsonLexer()
+            elif low.endswith('.sbatch'):
+                lexer = BashLexer()
+            elif low.endswith('.inc'):
+                lexer = CLexer()
+            else:
+                try:
+                    lexer = get_lexer_for_filename(p)
+                except Exception:
+                    lexer = TextLexer()
+            h = highlight(t, lexer, fmt)
+            url = f'code/{p}.html'
+            d = posixpath.dirname(p)
+            lines = t.count('\n') + 1
+            body = (f'<p class="crumbs"><a href="{rel(url, "files/index.html")}">repository</a> / '
+                    f'<a href="{rel(url, "files/" + d + "/index.html")}">{E(d)}</a></p>'
+                    f'<h1 class="file-h">{E(posixpath.basename(p))}</h1>'
+                    f'<p class="meta">{lines:,} lines, {human(R.size(p))}{", shown pretty-printed" if low.endswith(".json") else ""}. '
+                    f'<a href="{R.gh_blob(p)}">View on GitHub</a>, <a href="{R.raw(p)}">raw file</a>.</p>'
+                    f'<div class="code wide">{h}</div>')
+            S.page(url, posixpath.basename(p), body, active='files/index.html', kind='code', code_css=True)
+            self.code_pages.add(p)
+        self.stats['code_pages'] = len(self.code_pages)
+
     # -- file browser ---------------------------------------------------------------------
     def build_files(self):
         R, S = self.R, self.S
@@ -1151,6 +1244,8 @@ class Builder:
                     name = f'<a href="{rel(url, "report/index.html")}">{E(f)}</a>'
                 elif p.lower().endswith(('.csv', '.tsv')) and not lf:
                     name = f'<a href="{rel(url, "tables/" + p + ".html")}">{E(f)}</a>'
+                elif p in getattr(self, 'code_pages', set()):
+                    name = f'<a href="{rel(url, "code/" + p + ".html")}">{E(f)}</a>'
                 elif p.lower().endswith(('.png', '.svg', '.jpg', '.jpeg', '.gif')) and not lf:
                     name = f'<a href="{rel(url, "figures/" + p)}">{E(f)}</a>'
                 else:
@@ -1173,8 +1268,7 @@ class Builder:
                                     'shows code and data with syntax highlighting. Files marked LFS are stored in Git LFS and '
                                     'download through GitHub\'s media server.</p>')
             S.page(url, title, body, active='files/index.html', kind='folder')
-        for p in R.ent:
-            S.pages.append((R.gh_blob(p), p, 'file', ''))
+        self.file_list = sorted(R.ent)
         self.stats['files'] = len(R.ent)
         self.stats['repo_bytes'] = tot[''][1]
         self.stats['dirs'] = len(R.dirs)
@@ -1512,8 +1606,9 @@ Select a row to read its product.</figcaption>
 <h2>What was found</h2>
 <p>No rank-23 scheme with support 137 or less, and no scheme of rank 22. Rank 22 is impossible for schemes with integer
 coefficients, because the rank over the two-element field is 23 (Tomar 2026). The campaign's positive results are certificates:
-no scheme of support 137 that is valid modulo 3 or modulo 5 differs from R in five or fewer products; over every field, none keeps
-the supports of 18 of R's products; and no flip path through 3-primitive schemes takes R below 138.
+no scheme of support 137 that is valid modulo 3 or modulo 5 differs from R in five or fewer products; over every field, on one
+SAT solver's answers and integer certificates, none keeps the supports of 18 of R's products; and no flip path through
+3-primitive schemes over the 3-local integers takes R below 138.
 <a href="results.html">All results with their conditions</a>.</p>
 </div>
 <div>
@@ -1596,10 +1691,13 @@ data, text and records are under CC BY 4.0 (<a href="cite.html">how to cite</a>)
 
     def build_search(self):
         S = self.S
-        idx = [[t, u, k] for (u, t, k, _) in S.pages]
+        pages = [[t, u, k] for (u, t, k, _) in S.pages if k != 'none']
+        files = getattr(self, 'file_list', [])
+        idx = {'blob': f'https://github.com/{REPO}/blob/{self.R.commit}/', 'pages': pages, 'files': files}
         S.write('assets/search.json', json.dumps(idx, ensure_ascii=False, separators=(',', ':')))
+        n_idx = len(pages) + len(files)
         body = ('<h1>Search</h1><p class="lede">Search the titles of every page and section of this site and the path of every '
-                f'file of the repository, {len(idx):,} entries in all. Words are matched in any order.</p>'
+                f'file of the repository, {n_idx:,} entries in all. Words are matched in any order.</p>'
                 '<p><label class="filter">Search <input id="site-search" type="search" autocomplete="off" '
                 'placeholder="for example strata, Kruskal, ledger.jsonl, Phase 17"></label></p>'
                 '<p id="search-count" class="meta" aria-live="polite"></p><ol id="search-results" class="search-results"></ol>')
@@ -1625,7 +1723,7 @@ def main(argv):
     B = Builder(R, out)
     write_assets(B.S, os.path.join(os.path.dirname(os.path.abspath(__file__)), 'assets'))
     B.load_refs()
-    steps = [B.build_report, B.build_docs, B.build_tables, B.build_figures, B.build_files, B.build_schemes,
+    steps = [B.build_report, B.build_docs, B.build_tables, B.build_figures, B.build_code, B.build_files, B.build_schemes,
              B.build_ledger, B.build_phases, B.build_references, B.build_paper, B.build_results, B.build_downloads,
              B.build_cite, B.build_index, B.build_404, B.build_search]
     for st in steps:

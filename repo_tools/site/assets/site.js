@@ -73,7 +73,12 @@
     var pending = null;
     function load() {
       if (pending) return pending;
-      pending = fetch(root + 'assets/search.json').then(function (r) { return r.json(); }).then(function (j) { index = j; return j; });
+      pending = fetch(root + 'assets/search.json').then(function (r) { return r.json(); }).then(function (j) {
+        index = j.pages.concat(j.files.map(function (p) {
+          return [p, j.blob + p.split('/').map(encodeURIComponent).join('/'), 'file'];
+        }));
+        return index;
+      });
       return pending;
     }
     function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
