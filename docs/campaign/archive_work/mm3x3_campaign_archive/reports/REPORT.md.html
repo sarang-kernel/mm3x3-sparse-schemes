@@ -227,17 +227,17 @@ Phases 2 and 3 (§10–§12) add a route theorem around Smirnov's 139, a mod-5 f
 <h3 id="47-verification-pipeline-verify_candidatepy-gfpliftpy-exact-checkers">4.7 Verification pipeline (<code>verify_candidate.py</code>, <code>gfplift.py</code>, exact checkers)</h3>
 <p>mod-p validity → Hensel lift → rational reconstruction → all 729 identities over Q → coefficient bounds → hill submission format → novelty test (§3.4).</p>
 <h2 id="5-figures">5. Figures</h2>
-<p><img src="%7B%7Bartifact:art_b70467f9-304b-449b-87a4-50a2c2de74c8%7D%7D" alt="Figure 1" /></p>
+<p><span class="meta">[image not included in the repository: Figure 1]</span></p>
 <p><strong>Figure 1. The support landscape.</strong> (a) Supports of the 17,376 published rank-23 schemes as published (grey) and after the best of 10 random-restart GL_3(F_3) basis descents mod 3 (blue outline); the campaign's 138 and Smirnov's 139 are marked. No published scheme is below 139. (b) The 134 core classes discovered by the MAP-Elites archive, ranked by the best support found in each; only Smirnov's class reaches below 142. n = 17,376 schemes in (a); 134 cells in (b).</p>
-<p><img src="%7B%7Bartifact:art_47c62857-d6fe-4f40-b63e-d7ad2c0369fc%7D%7D" alt="Figure 2" /></p>
+<p><span class="meta">[image not included in the repository: Figure 2]</span></p>
 <p><strong>Figure 2. Local-optimality certificates.</strong> Each bar is one exhaustive sweep: every subset of the stated size of a scheme's products was rebuilt by exact SAT (after the Kruskal filter) at budget support−1 (support−3 for cyclic schemes). Dark bars: 100% UNSAT. Light bars: some instances hit the 1 h limit and are reported as unresolved. The mod-2 rows for Smirnov's 139 are the earlier lanes' results as recorded, not re-run here.</p>
-<p><img src="%7B%7Bartifact:art_1e87cf3a-2f66-41ed-9453-c76909f1794b%7D%7D" alt="Figure 3" /></p>
+<p><span class="meta">[image not included in the repository: Figure 3]</span></p>
 <p><strong>Figure 3. Cost reduction of exact sweeps.</strong> (a) Share of rebuild instances settled by Kruskal's uniqueness theorem without any solver call, for four sweeps. (b) Wall time of the 5-product rebuild of the 138 on 6 workers: pre-run estimate without filters versus measured time with the Kruskal filter and span restriction.</p>
-<p><img src="%7B%7Bartifact:art_ac50b339-c4be-42ec-a402-70beff6c0d4f%7D%7D" alt="Figure 4" /></p>
+<p><span class="meta">[image not included in the repository: Figure 4]</span></p>
 <p><strong>Figure 4. Step size versus reach.</strong> Products changed in a single move: the only known improvement in this regime (Smirnov's 139 → the 138, optimally aligned over 663,552 signed-monomial symmetries) changed 19 of 23 products. Exhaustive certificates cover 5; unconstrained exact SAT finds a known improvement up to 7 freed products; the cyclic-subspace solver reaches 12.</p>
-<p><img src="%7B%7Bartifact:art_0ec1b1f1-6005-460e-8ea2-b7257313fa30%7D%7D" alt="Figure 5" /></p>
+<p><span class="meta">[image not included in the repository: Figure 5]</span></p>
 <p><strong>Figure 5. Per-instance solver time</strong> (log scale; one point per instance, bar = median) for five exhaustive sweeps. Mod 5 costs about 5× mod 3; with the span restriction, 5-product instances cost about as much as unrestricted 4-product ones.</p>
-<p><img src="%7B%7Bartifact:art_2662d74c-2891-4e05-9f6e-7758cdf4a756%7D%7D" alt="Figure 6" /></p>
+<p><span class="meta">[image not included in the repository: Figure 6]</span></p>
 <p><strong>Figure 6. All efforts by best support reached</strong>, including the earlier worker lanes (light blue) and reference schemes (grey). The dotted line is the target. The red row marks the exhaustive certificates: within 5 product changes of the 138 nothing better exists (mod 3).</p>
 <h2 id="6-experiments">6. Experiments</h2>
 <p>Each subsection gives: question, method, pre-registration, calibration, result, interpretation, and what the result does not exclude. Cost figures are solver CPU-hours unless stated.</p>
@@ -668,7 +668,7 @@ Phases 2 and 3 (§10–§12) add a route theorem around Smirnov's 139, a mod-5 f
 </ul>
 <h2 id="10-phase-2-1318-october-2026-pursue-everything">10. Phase 2 (13–18 October 2026): &quot;pursue everything&quot;</h2>
 <p>After the archive was first built the user asked for every remaining item to be run.  Phase 2 was pre-registered as a whole (<code>PREREG_phase2.md</code>), executed through a sequential job queue on the same 8-core machine (852 logged CPU-hours, about 5.5 days of wall time), and produced no scheme below 138.  Each job has its own result document (<code>results/RESULT_phase2_*.md</code>); the figure below summarises the exact instances.</p>
-<p><img src="%7B%7Bartifact:art_e1929e81-dc09-4600-a780-a1c526b10c9b%7D%7D" alt="Figure 7 — phase-2 exact instances, proven vs open" /></p>
+<p><span class="meta">[image not included in the repository: Figure 7 — phase-2 exact instances, proven vs open]</span></p>
 <h3 id="101-the-route-from-the-139-to-the-138-result_phase2_routemd">10.1 The route from the 139 to the 138 (<code>RESULT_phase2_route.md</code>)</h3>
 <p>Alignment recomputed over all 663,552 signed-monomial symmetries: 4 shared products, distance 19.  <strong>Exact theorem (mod 3):</strong> no valid rank-23 scheme of any support keeps 20 or more of Smirnov's 23 products and contains any of the 138's 19 missing products (21,660 instances, all UNSAT, median 0.3 s).  Sampled extension: 18,504 instances with 2–4 Smirnov products changed (3–5 freed) and support allowed up to 155, all UNSAT; with 6–8 products freed, 53 UNSAT and 140 timeouts (20 min) in both directions, 0 SAT.  A target-directed flip walk (annealing on support − 4·shared) never raised the shared count above 4 in 8 M steps, though it solves the flip controls in ≤ 23 moves.  The barrier between the two best schemes is a validity barrier, not a support barrier: the 19-product step cannot be taken piecewise.</p>
 <h3 id="102-idea-3--deformations-result_phase2_idea3_deformationmd">10.2 Idea 3 — deformations (<code>RESULT_phase2_idea3_deformation.md</code>)</h3>
