@@ -861,6 +861,12 @@ def ref_html(r):
 # ---------------------------------------------------------------------------------------------
 # Shared rendering helpers
 
+def wrap_tables(h):
+    """Put the plain tables of rendered Markdown into horizontally scrolling containers."""
+    h = h.replace('<table>', '<div class="tbl-scroll wide"><table class="data md">')
+    return h.replace('</table>', '</table></div>')
+
+
 def number_ids(h):
     """Give numbered headings stable ids: '25.11 Title' -> id sec-25-11."""
     def f(m):
@@ -991,7 +997,7 @@ class Builder:
         rendered = {}
         for slug, h, t in pages:
             url = f'report/{slug}.html'
-            body = self.md.render(t)
+            body = wrap_tables(self.md.render(t))
             body = appendix_ids(number_ids(body))
             for m in re.finditer(r'id="((?:sec|app)-[^"]+)"', body):
                 self.anchor_page.setdefault(m.group(1), url)
@@ -1063,7 +1069,7 @@ class Builder:
             t = R.text(p)
             title = first_heading(t, posixpath.basename(p))
             url = f'docs/{p}.html'
-            body = self.md.render(t)
+            body = wrap_tables(self.md.render(t))
             body = self.L.fix_links(body, posixpath.dirname(p), url)
             body = self.L.link_code(body, posixpath.dirname(p), url)
             d = posixpath.dirname(p)
