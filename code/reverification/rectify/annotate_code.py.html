@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>annotate_code.py | Sparse rank-23 schemes</title>
+<meta name="description" content="Record of a computational search for sparse rank-23 schemes for 3x3 matrix multiplication: results, certificates, data and failures.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&family=Schibsted+Grotesk:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="../../../assets/site.css">
+<link rel="stylesheet" href="../../../assets/code.css">
+<script defer src="../../../assets/site.js"></script>
+</head>
+<body data-root="../../../">
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+<div class="top-inner">
+<a class="brand" href="../../../index.html">Sparse rank-23 schemes<span class="brand-sub"> for 3×3 matrix multiplication</span></a>
+<nav class="nav" aria-label="Site"><a href="../../../index.html">Overview</a><a href="../../../results.html">Results</a><a href="../../../paper.html">Paper</a><a href="../../../report/index.html">Report</a><a href="../../../phases.html">Phases</a><a href="../../../schemes.html">Schemes</a><a href="../../../ledger.html">Ledger</a><a href="../../../docs/index.html">Documents</a><a href="../../../files/index.html" aria-current="page">Files</a><a href="../../../figures.html">Figures</a><a href="../../../references.html">References</a><a href="../../../downloads.html">Downloads</a><a href="../../../search.html">Search</a></nav>
+</div>
+</header>
+<div class="frame no-side">
+
+<main id="main" class="main">
+<p class="crumbs"><a href="../../../files/index.html">repository</a> / <a href="../../../files/reverification/rectify/index.html">reverification/rectify</a></p><h1 class="file-h">annotate_code.py</h1><p class="meta">122 lines, 7.7 KB. <a href="https://github.com/sarang-kernel/mm3x3-sparse-schemes/blob/5148c82b0da3987cf98d650ec33b8c1ebc5b2d24/reverification/rectify/annotate_code.py">View on GitHub</a>, <a href="https://raw.githubusercontent.com/sarang-kernel/mm3x3-sparse-schemes/5148c82b0da3987cf98d650ec33b8c1ebc5b2d24/reverification/rectify/annotate_code.py">raw file</a>.</p><div class="code wide"><div class="hl"><pre><span></span><span class="sd">"""annotate_code.py -- dated corrections of comments and docstrings in campaign programs (2 November 2026).</span>
+
+<span class="sd">The reviews of the analysis sessions found comments and docstrings that misdescribe their code (ERRATA.md, Section 5).</span>
+<span class="sd">This script corrects them in place.  It changes no behaviour of any program that produced a logged result: every edit</span>
+<span class="sd">is a comment or docstring, except one, the gauge() function of drv_47.py, whose branch was never reached in the logged</span>
+<span class="sd">run (0 of 1,079 attempts converged), so no log depends on it.</span>
+
+<span class="sd">Edited: the working copy of each file in campaign/, the copy in the living campaign archive</span>
+<span class="sd">(campaign/archive_work/mm3x3_campaign_archive, shipped as the campaign-archive artifact) and every copy in the release</span>
+<span class="sd">staging tree.  Not edited: the older snapshots (other folders of campaign/archive_work and the nested */archive/* folders</span>
+<span class="sd">of the phase directories), which stay byte-identical to what was shipped at the time.  Idempotent: an edit is skipped when its replacement text is already present.</span>
+<span class="sd">Writes code_corrections_log.json with the SHA-256 of every file before and after.</span>
+<span class="sd">"""</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">hashlib</span><span class="o">,</span><span class="w"> </span><span class="nn">json</span><span class="o">,</span><span class="w"> </span><span class="nn">os</span><span class="o">,</span><span class="w"> </span><span class="nn">sys</span>
+
+<span class="n">HERE</span> <span class="o">=</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">dirname</span><span class="p">(</span><span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">abspath</span><span class="p">(</span><span class="vm">__file__</span><span class="p">))</span>
+<span class="n">PROJ</span> <span class="o">=</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">abspath</span><span class="p">(</span><span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">HERE</span><span class="p">,</span> <span class="s2">".."</span><span class="p">,</span> <span class="s2">".."</span><span class="p">))</span>
+<span class="n">CAMP</span> <span class="o">=</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">PROJ</span><span class="p">,</span> <span class="s2">"campaign"</span><span class="p">)</span>
+<span class="n">REL</span> <span class="o">=</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">PROJ</span><span class="p">,</span> <span class="s2">"scratch"</span><span class="p">,</span> <span class="s2">"release_build"</span><span class="p">,</span> <span class="s2">"mm3x3_sparse_schemes_release"</span><span class="p">)</span>
+
+<span class="n">D</span> <span class="o">=</span> <span class="s2">"2 November 2026"</span>
+<span class="n">EDITS</span> <span class="o">=</span> <span class="p">[</span>
+    <span class="p">(</span><span class="s2">"857cd927"</span><span class="p">,</span> <span class="s2">"gcommon.py"</span><span class="p">,</span>
+     <span class="s1">'    fixed: dict {t: 27-tuple} of products forced to given values (calibration only; disables lex/gauge for those)."""'</span><span class="p">,</span>
+     <span class="s1">'    fixed: dict {t: 27-tuple} of products forced to given values (calibration only).  Note ('</span> <span class="o">+</span> <span class="n">D</span> <span class="o">+</span> <span class="s1">'): when fixed</span><span class="se">\n</span><span class="s1">'</span>
+     <span class="s1">'    is given, the gauge and lex clauses below are disabled for all products, not only for the fixed ones; the</span><span class="se">\n</span><span class="s1">'</span>
+     <span class="s1">'    docstring said "for those".  The code was run as it stands."""'</span><span class="p">),</span>
+    <span class="p">(</span><span class="s2">"59e22351"</span><span class="p">,</span> <span class="s2">"mm3group.py"</span><span class="p">,</span>
+     <span class="s1">'Independent of symcensus.py (which uses matrices); agreement with it is checked in the tests below."""'</span><span class="p">,</span>
+     <span class="s1">'Independent of symcensus.py (which uses matrices).  Note ('</span> <span class="o">+</span> <span class="n">D</span> <span class="o">+</span> <span class="s1">'): the self-test below checks the group order,</span><span class="se">\n</span><span class="s1">'</span>
+     <span class="s1">'the invariance of the target and the classes of involutions; it does not compare with symcensus.py, as this</span><span class="se">\n</span><span class="s1">'</span>
+     <span class="s1">'docstring said."""'</span><span class="p">),</span>
+    <span class="p">(</span><span class="s2">"6d73f79c"</span><span class="p">,</span> <span class="s2">"verify.py"</span><span class="p">,</span>
+     <span class="s1">'or HKS .jsonl expressions.  Usage: python verify.py scheme [--maxrank 23] [--maxsupport 138]'</span><span class="p">,</span>
+     <span class="s1">'or HKS .jsonl expressions (note of '</span> <span class="o">+</span> <span class="n">D</span> <span class="o">+</span> <span class="s1">': HKS expressions are not parsed by this file, whose reader raises</span><span class="se">\n</span><span class="s1">'</span>
+     <span class="s1">'NotImplementedError; convert them with hks.py first).  Usage: python verify.py scheme [--maxrank 23] [--maxsupport 138]'</span><span class="p">),</span>
+    <span class="p">(</span><span class="s2">"ac048db5"</span><span class="p">,</span> <span class="s2">"drv_119.py"</span><span class="p">,</span>
+     <span class="s1">'Budget: 20 min wall total (declared).  Allowed starts only (school, laderman, smirnov are all allowed)."""'</span><span class="p">,</span>
+     <span class="s1">'Budget: 20 min wall total (declared).  Allowed starts only (school, laderman, smirnov are all allowed).</span><span class="se">\n</span><span class="s1">'</span>
+     <span class="s1">'Note ('</span> <span class="o">+</span> <span class="n">D</span> <span class="o">+</span> <span class="s1">'): the code below (version 2) does not start from the schoolbook scheme or from Laderman-plus.</span><span class="se">\n</span><span class="s1">'</span>
+     <span class="s1">'Stage 1 splits one product of Smirnov</span><span class="se">\'</span><span class="s1">s scheme, Laderman</span><span class="se">\'</span><span class="s1">s scheme and the Lane A 139 (seeds 1 to 3) into two and</span><span class="se">\n</span><span class="s1">'</span>
+     <span class="s1">'anneals support at rank 24; stage 2 descends to rank 23 from the sparsest waypoints.  No control runs are made."""'</span><span class="p">),</span>
+    <span class="p">(</span><span class="s2">"3aa68317"</span><span class="p">,</span> <span class="s2">"drv_47.py"</span><span class="p">,</span>
+     <span class="s1">'    Wn = np.linalg.lstsq(K.T, np.transpose(T, (2, 0, 1)).reshape(9, 81).T, rcond=None)[0].T'</span><span class="p">,</span>
+     <span class="s1">'    # Corrected '</span> <span class="o">+</span> <span class="n">D</span> <span class="o">+</span> <span class="s1">': lstsq already returns W with one row per product (23 x 9); a trailing .T made it</span><span class="se">\n</span><span class="s1">'</span>
+     <span class="s1">'    # 9 x 23, so try_round would have failed.  In the logged run no attempt converged (0 of 1,079), so this branch</span><span class="se">\n</span><span class="s1">'</span>
+     <span class="s1">'    # was never reached and no recorded result changes.</span><span class="se">\n</span><span class="s1">'</span>
+     <span class="s1">'    Wn = np.linalg.lstsq(K.T, np.transpose(T, (2, 0, 1)).reshape(9, 81).T, rcond=None)[0]'</span><span class="p">),</span>
+    <span class="p">(</span><span class="s2">"3aa78370"</span><span class="p">,</span> <span class="s2">"beam_driver.py"</span><span class="p">,</span>
+     <span class="s1">'            # keep only images that are valid rank-one tensor terms (all are); store normalised'</span><span class="p">,</span>
+     <span class="s1">'            # every role image of a rank-one term is a rank-one term, so no check is made here (comment</span><span class="se">\n</span><span class="s1">'</span>
+     <span class="s1">'            # corrected '</span> <span class="o">+</span> <span class="n">D</span> <span class="o">+</span> <span class="s1">'; it read as if a check were made); store normalised'</span><span class="p">),</span>
+    <span class="p">(</span><span class="s2">"4ff809ea"</span><span class="p">,</span> <span class="s2">"m01_z3.py"</span><span class="p">,</span>
+     <span class="s1">'    for t in range(m - 1):   # lex order by first nonzero u position (weak form): first-nonzero index nondecreasing'</span><span class="p">,</span>
+     <span class="s1">'    # Note ('</span> <span class="o">+</span> <span class="n">D</span> <span class="o">+</span> <span class="s1">'): the loop below creates variables but adds no constraint, so no lex ordering is imposed;</span><span class="se">\n</span><span class="s1">'</span>
+     <span class="s1">'    # the search is larger than intended and remains sound.</span><span class="se">\n</span><span class="s1">'</span>
+     <span class="s1">'    for t in range(m - 1):   # lex order by first nonzero u position (weak form): first-nonzero index nondecreasing'</span><span class="p">),</span>
+    <span class="p">(</span><span class="s2">"6225bdd2"</span><span class="p">,</span> <span class="s2">"analysis_87_117.py"</span><span class="p">,</span>
+     <span class="s1">'                top_pattern_eigs=[float(e) for e in evS[:3]])'</span><span class="p">,</span>
+     <span class="s1">'                top_pattern_eigs=[float(e) for e in evS[:3]])   # the three SMALLEST eigenvalues (eigh sorts</span><span class="se">\n</span><span class="s1">'</span>
+     <span class="s1">'                # ascending); the key name is kept because the logged output uses it (note of '</span> <span class="o">+</span> <span class="n">D</span> <span class="o">+</span> <span class="s1">')'</span><span class="p">),</span>
+    <span class="p">(</span><span class="s2">"d77e0db0"</span><span class="p">,</span> <span class="s2">"m66_groebner.py"</span><span class="p">,</span>
+     <span class="s1">'        common.log_jsonl(log, {"m": 1, "removed": r_, "pattern_support": len(I) + len(J) + len(Kk), "status": st, "t": round(time.time() - t0, 1)})'</span><span class="p">,</span>
+     <span class="s1">'        # Note ('</span> <span class="o">+</span> <span class="n">D</span> <span class="o">+</span> <span class="s1">'): the candidate in rows is not saved.  The residual is exactly the removed product, a</span><span class="se">\n</span><span class="s1">'</span>
+     <span class="s1">'        # rank-one tensor, so a solution on the forced pattern can only be that product again; nothing is lost.</span><span class="se">\n</span><span class="s1">'</span>
+     <span class="s1">'        common.log_jsonl(log, {"m": 1, "removed": r_, "pattern_support": len(I) + len(J) + len(Kk), "status": st, "t": round(time.time() - t0, 1)})'</span><span class="p">),</span>
+    <span class="p">(</span><span class="s2">"62fc672e"</span><span class="p">,</span> <span class="s2">"methods.py"</span><span class="p">,</span>
+     <span class="s1">'            if R &lt; len(sch):   # drop the product with smallest norm to attempt rank 22'</span><span class="p">,</span>
+     <span class="s1">'            if R &lt; len(sch):   # keeps the R products of smallest norm, so it drops the product of LARGEST norm to attempt</span><span class="se">\n</span><span class="s1">'</span>
+     <span class="s1">'                               # rank 22 (comment corrected '</span> <span class="o">+</span> <span class="n">D</span> <span class="o">+</span> <span class="s1">'; it said smallest)'</span><span class="p">),</span>
+<span class="p">]</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">sha</span><span class="p">(</span><span class="n">p</span><span class="p">):</span>
+    <span class="k">return</span> <span class="n">hashlib</span><span class="o">.</span><span class="n">sha256</span><span class="p">(</span><span class="nb">open</span><span class="p">(</span><span class="n">p</span><span class="p">,</span> <span class="s2">"rb"</span><span class="p">)</span><span class="o">.</span><span class="n">read</span><span class="p">())</span><span class="o">.</span><span class="n">hexdigest</span><span class="p">()</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">targets</span><span class="p">(</span><span class="n">name</span><span class="p">):</span>
+    <span class="n">out</span> <span class="o">=</span> <span class="p">[]</span>
+    <span class="k">for</span> <span class="n">root</span> <span class="ow">in</span> <span class="p">(</span><span class="n">CAMP</span><span class="p">,</span> <span class="n">REL</span><span class="p">):</span>
+        <span class="k">for</span> <span class="n">r</span><span class="p">,</span> <span class="n">ds</span><span class="p">,</span> <span class="n">fs</span> <span class="ow">in</span> <span class="n">os</span><span class="o">.</span><span class="n">walk</span><span class="p">(</span><span class="n">root</span><span class="p">):</span>
+            <span class="n">rel</span> <span class="o">=</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">relpath</span><span class="p">(</span><span class="n">r</span><span class="p">,</span> <span class="n">PROJ</span><span class="p">)</span><span class="o">.</span><span class="n">replace</span><span class="p">(</span><span class="s2">"</span><span class="se">\\</span><span class="s2">"</span><span class="p">,</span> <span class="s2">"/"</span><span class="p">)</span>
+            <span class="n">living</span> <span class="o">=</span> <span class="n">rel</span><span class="o">.</span><span class="n">startswith</span><span class="p">(</span><span class="s2">"campaign/archive_work/mm3x3_campaign_archive"</span><span class="p">)</span>
+            <span class="n">nested</span> <span class="o">=</span> <span class="s2">"/archive/"</span> <span class="ow">in</span> <span class="n">rel</span><span class="p">[</span><span class="nb">len</span><span class="p">(</span><span class="s2">"campaign/archive_work/mm3x3_campaign_archive"</span><span class="p">):]</span> <span class="o">+</span> <span class="s2">"/"</span> <span class="k">if</span> <span class="n">living</span> <span class="k">else</span> <span class="s2">"/archive/"</span> <span class="ow">in</span> <span class="n">rel</span> <span class="o">+</span> <span class="s2">"/"</span>
+            <span class="k">if</span> <span class="p">((</span><span class="s2">"archive_work"</span> <span class="ow">in</span> <span class="n">rel</span> <span class="ow">and</span> <span class="ow">not</span> <span class="n">living</span><span class="p">)</span> <span class="ow">or</span> <span class="n">nested</span> <span class="ow">or</span> <span class="s2">".lake"</span> <span class="ow">in</span> <span class="n">rel</span> <span class="ow">or</span> <span class="s2">"toolchain"</span> <span class="ow">in</span> <span class="n">rel</span><span class="p">):</span>
+                <span class="k">continue</span>
+            <span class="k">if</span> <span class="n">name</span> <span class="ow">in</span> <span class="n">fs</span><span class="p">:</span>
+                <span class="n">out</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">r</span><span class="p">,</span> <span class="n">name</span><span class="p">))</span>
+    <span class="k">return</span> <span class="n">out</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">main</span><span class="p">():</span>
+    <span class="n">dry</span> <span class="o">=</span> <span class="s2">"--dry-run"</span> <span class="ow">in</span> <span class="n">sys</span><span class="o">.</span><span class="n">argv</span>
+    <span class="n">log</span> <span class="o">=</span> <span class="p">[]</span>
+    <span class="k">for</span> <span class="n">review</span><span class="p">,</span> <span class="n">name</span><span class="p">,</span> <span class="n">old</span><span class="p">,</span> <span class="n">new</span> <span class="ow">in</span> <span class="n">EDITS</span><span class="p">:</span>
+        <span class="n">hit</span> <span class="o">=</span> <span class="mi">0</span>
+        <span class="k">for</span> <span class="n">p</span> <span class="ow">in</span> <span class="n">targets</span><span class="p">(</span><span class="n">name</span><span class="p">):</span>
+            <span class="n">t</span> <span class="o">=</span> <span class="nb">open</span><span class="p">(</span><span class="n">p</span><span class="p">,</span> <span class="n">encoding</span><span class="o">=</span><span class="s2">"utf-8"</span><span class="p">,</span> <span class="n">newline</span><span class="o">=</span><span class="s2">""</span><span class="p">)</span><span class="o">.</span><span class="n">read</span><span class="p">()</span>
+            <span class="n">eol</span> <span class="o">=</span> <span class="s2">"</span><span class="se">\r\n</span><span class="s2">"</span> <span class="k">if</span> <span class="s2">"</span><span class="se">\r\n</span><span class="s2">"</span> <span class="ow">in</span> <span class="n">t</span> <span class="k">else</span> <span class="s2">"</span><span class="se">\n</span><span class="s2">"</span>
+            <span class="n">o2</span><span class="p">,</span> <span class="n">n2</span> <span class="o">=</span> <span class="n">old</span><span class="o">.</span><span class="n">replace</span><span class="p">(</span><span class="s2">"</span><span class="se">\n</span><span class="s2">"</span><span class="p">,</span> <span class="n">eol</span><span class="p">),</span> <span class="n">new</span><span class="o">.</span><span class="n">replace</span><span class="p">(</span><span class="s2">"</span><span class="se">\n</span><span class="s2">"</span><span class="p">,</span> <span class="n">eol</span><span class="p">)</span>
+            <span class="k">if</span> <span class="n">n2</span> <span class="ow">in</span> <span class="n">t</span><span class="p">:</span>
+                <span class="n">log</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="nb">dict</span><span class="p">(</span><span class="n">review</span><span class="o">=</span><span class="n">review</span><span class="p">,</span> <span class="n">file</span><span class="o">=</span><span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">relpath</span><span class="p">(</span><span class="n">p</span><span class="p">,</span> <span class="n">PROJ</span><span class="p">),</span> <span class="n">status</span><span class="o">=</span><span class="s2">"already applied"</span><span class="p">,</span> <span class="n">sha256</span><span class="o">=</span><span class="n">sha</span><span class="p">(</span><span class="n">p</span><span class="p">)))</span>
+                <span class="n">hit</span> <span class="o">+=</span> <span class="mi">1</span>
+                <span class="k">continue</span>
+            <span class="k">if</span> <span class="n">t</span><span class="o">.</span><span class="n">count</span><span class="p">(</span><span class="n">o2</span><span class="p">)</span> <span class="o">!=</span> <span class="mi">1</span><span class="p">:</span>
+                <span class="k">continue</span>
+            <span class="n">before</span> <span class="o">=</span> <span class="n">sha</span><span class="p">(</span><span class="n">p</span><span class="p">)</span>
+            <span class="k">if</span> <span class="ow">not</span> <span class="n">dry</span><span class="p">:</span>
+                <span class="nb">open</span><span class="p">(</span><span class="n">p</span><span class="p">,</span> <span class="s2">"w"</span><span class="p">,</span> <span class="n">encoding</span><span class="o">=</span><span class="s2">"utf-8"</span><span class="p">,</span> <span class="n">newline</span><span class="o">=</span><span class="s2">""</span><span class="p">)</span><span class="o">.</span><span class="n">write</span><span class="p">(</span><span class="n">t</span><span class="o">.</span><span class="n">replace</span><span class="p">(</span><span class="n">o2</span><span class="p">,</span> <span class="n">n2</span><span class="p">))</span>
+            <span class="n">log</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="nb">dict</span><span class="p">(</span><span class="n">review</span><span class="o">=</span><span class="n">review</span><span class="p">,</span> <span class="n">file</span><span class="o">=</span><span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">relpath</span><span class="p">(</span><span class="n">p</span><span class="p">,</span> <span class="n">PROJ</span><span class="p">),</span> <span class="n">status</span><span class="o">=</span><span class="s2">"edited"</span><span class="p">,</span> <span class="n">sha256_before</span><span class="o">=</span><span class="n">before</span><span class="p">,</span>
+                            <span class="n">sha256_after</span><span class="o">=</span><span class="kc">None</span> <span class="k">if</span> <span class="n">dry</span> <span class="k">else</span> <span class="n">sha</span><span class="p">(</span><span class="n">p</span><span class="p">)))</span>
+            <span class="n">hit</span> <span class="o">+=</span> <span class="mi">1</span>
+        <span class="k">if</span> <span class="ow">not</span> <span class="n">hit</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="ne">SystemExit</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">review</span><span class="si">}</span><span class="s2"> </span><span class="si">{</span><span class="n">name</span><span class="si">}</span><span class="s2">: anchor not found"</span><span class="p">)</span>
+    <span class="n">json</span><span class="o">.</span><span class="n">dump</span><span class="p">(</span><span class="n">log</span><span class="p">,</span> <span class="nb">open</span><span class="p">(</span><span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">HERE</span><span class="p">,</span> <span class="s2">"code_corrections_log"</span> <span class="o">+</span> <span class="p">(</span><span class="s2">"_dry"</span> <span class="k">if</span> <span class="n">dry</span> <span class="k">else</span> <span class="s2">""</span><span class="p">)</span> <span class="o">+</span> <span class="s2">".json"</span><span class="p">),</span> <span class="s2">"w"</span><span class="p">),</span> <span class="n">indent</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span>
+    <span class="k">for</span> <span class="n">r</span> <span class="ow">in</span> <span class="n">log</span><span class="p">:</span>
+        <span class="nb">print</span><span class="p">(</span><span class="n">r</span><span class="p">[</span><span class="s2">"review"</span><span class="p">],</span> <span class="n">r</span><span class="p">[</span><span class="s2">"status"</span><span class="p">],</span> <span class="n">r</span><span class="p">[</span><span class="s2">"file"</span><span class="p">])</span>
+
+
+<span class="k">if</span> <span class="vm">__name__</span> <span class="o">==</span> <span class="s2">"__main__"</span><span class="p">:</span>
+    <span class="n">main</span><span class="p">()</span>
+</pre></div>
+</div>
+</main>
+</div>
+<footer class="foot">
+<div class="foot-inner">
+<p>Built from commit <a href="https://github.com/sarang-kernel/mm3x3-sparse-schemes/tree/5148c82b0da3987cf98d650ec33b8c1ebc5b2d24"><code>5148c82b0da3</code></a> of <a href="https://github.com/sarang-kernel/mm3x3-sparse-schemes">sarang-kernel/mm3x3-sparse-schemes</a>, committed 16 December 2026, 05:33 UTC. Code is under the MIT licence; data, text and records are under CC BY 4.0. <a href="../../../cite.html">How to cite</a>.</p>
+</div>
+</footer>
+</body>
+</html>

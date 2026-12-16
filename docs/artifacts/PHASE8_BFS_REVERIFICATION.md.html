@@ -9,6 +9,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&family=Schibsted+Grotesk:wght@400;500;600&display=swap">
 <link rel="stylesheet" href="../../assets/site.css">
+
 <script defer src="../../assets/site.js"></script>
 </head>
 <body data-root="../../">
@@ -22,7 +23,7 @@
 <div class="frame no-side">
 
 <main id="main" class="main">
-<p class="crumbs"><a href="../index.html">Documents</a> / <a href="../../files/artifacts/index.html">artifacts</a> / PHASE8_BFS_REVERIFICATION.md</p><p class="meta">4.7 KB. <a href="https://github.com/sarang-kernel/mm3x3-sparse-schemes/blob/678567e161aca89afc6cfd34ccd9b21a44031e35/artifacts/PHASE8_BFS_REVERIFICATION.md">View on GitHub</a>, <a href="https://raw.githubusercontent.com/sarang-kernel/mm3x3-sparse-schemes/678567e161aca89afc6cfd34ccd9b21a44031e35/artifacts/PHASE8_BFS_REVERIFICATION.md">raw Markdown</a>.</p><article class="doc"><h1 id="flip-graph-searches-over-z12-and-the-excursion-ladder-independent-re-implementation">Flip-graph searches over Z[1/2] and the excursion ladder: independent re-implementation</h1>
+<p class="crumbs"><a href="../index.html">Documents</a> / <a href="../../files/artifacts/index.html">artifacts</a> / PHASE8_BFS_REVERIFICATION.md</p><p class="meta">4.7 KB. <a href="https://github.com/sarang-kernel/mm3x3-sparse-schemes/blob/5148c82b0da3987cf98d650ec33b8c1ebc5b2d24/artifacts/PHASE8_BFS_REVERIFICATION.md">View on GitHub</a>, <a href="https://raw.githubusercontent.com/sarang-kernel/mm3x3-sparse-schemes/5148c82b0da3987cf98d650ec33b8c1ebc5b2d24/artifacts/PHASE8_BFS_REVERIFICATION.md">raw Markdown</a>.</p><article class="doc"><h1 id="flip-graph-searches-over-z12-and-the-excursion-ladder-independent-re-implementation">Flip-graph searches over Z[1/2] and the excursion ladder: independent re-implementation</h1>
 <p>Written 3 November 2026.  Trust level N (compiled Lean code written for the re-verification, independent of the study's
 programs), with a re-execution of the original programs alongside.</p>
 <h2 id="what-was-checked">What was checked</h2>
@@ -40,9 +41,9 @@ the six pairs of caps 146/144, 148/146, 150/148, 153/151, 156/154 and 158/156.</
 <p>Two Lean modules of the verification project implement the move sets from the documented semantics of the original
 C programs, not by translating their code:</p>
 <ul>
-<li><a class="path" href="https://github.com/sarang-kernel/mm3x3-sparse-schemes/blob/678567e161aca89afc6cfd34ccd9b21a44031e35/campaign/lean/mm3x3_lean_verification/Mm3x3Verify/FlipDy.lean"><code>Mm3x3Verify/FlipDy.lean</code></a> (command <code>bfsdy FILE DEN CAPN CAP</code>) for the original phase8/code/bfsdy.c and its parent,
+<li><a class="path" href="../../code/campaign/lean/mm3x3_lean_verification/Mm3x3Verify/FlipDy.lean.html"><code>Mm3x3Verify/FlipDy.lean</code></a> (command <code>bfsdy FILE DEN CAPN CAP</code>) for the original phase8/code/bfsdy.c and its parent,
 phase5 flipbfs_dy.c, used for Smirnov's run;</li>
-<li><a class="path" href="https://github.com/sarang-kernel/mm3x3-sparse-schemes/blob/678567e161aca89afc6cfd34ccd9b21a44031e35/campaign/lean/mm3x3_lean_verification/Mm3x3Verify/ExcBfs.lean"><code>Mm3x3Verify/ExcBfs.lean</code></a> (command <code>excbfs NAME CAP CAP24 DEPTH TS THREADS</code>) for phase6/flipbfs_exc.c.</li>
+<li><a class="path" href="../../code/campaign/lean/mm3x3_lean_verification/Mm3x3Verify/ExcBfs.lean.html"><code>Mm3x3Verify/ExcBfs.lean</code></a> (command <code>excbfs NAME CAP CAP24 DEPTH TS THREADS</code>) for phase6/flipbfs_exc.c.</li>
 </ul>
 <p>Over Z[1/2] the grid is a condition on the stored numerators, so the move set depends on which representative of a
 state was stored.  The definition of the component is therefore procedural.  The Lean program keeps the representative
@@ -72,23 +73,23 @@ tested at the top pair of caps, one state of support 138 and none of support 137
 <p>The possible 32-bit overflow of the original hash did not change any count.</p>
 <h2 id="findings-on-the-records">Findings on the records</h2>
 <ul>
-<li><a class="path" href="https://github.com/sarang-kernel/mm3x3-sparse-schemes/blob/678567e161aca89afc6cfd34ccd9b21a44031e35/campaign/phase8/schemes/s138_num8.txt"><code>campaign/phase8/schemes/s138_num8.txt</code></a> holds the coefficients of R multiplied by 8; the original program rejects it
+<li><a class="path" href="https://github.com/sarang-kernel/mm3x3-sparse-schemes/blob/5148c82b0da3987cf98d650ec33b8c1ebc5b2d24/campaign/phase8/schemes/s138_num8.txt"><code>campaign/phase8/schemes/s138_num8.txt</code></a> holds the coefficients of R multiplied by 8; the original program rejects it
 as a start (&quot;bad start&quot;).  The Phase 8 runs dy138_cap138 to dy138_cap144 match the start
-<a class="path" href="https://github.com/sarang-kernel/mm3x3-sparse-schemes/blob/678567e161aca89afc6cfd34ccd9b21a44031e35/campaign/phase5/M5_dyadic/s138_exact.txt"><code>campaign/phase5/M5_dyadic/s138_exact.txt</code></a>, whose rows equal those of the kernel-checked scheme R in the same order,
+<a class="path" href="https://github.com/sarang-kernel/mm3x3-sparse-schemes/blob/5148c82b0da3987cf98d650ec33b8c1ebc5b2d24/campaign/phase5/M5_dyadic/s138_exact.txt"><code>campaign/phase5/M5_dyadic/s138_exact.txt</code></a>, whose rows equal those of the kernel-checked scheme R in the same order,
 so that file is the start of record.</li>
 </ul>
 <h2 id="re-execution-of-the-original-programs">Re-execution of the original programs</h2>
-<p><a class="path" href="https://github.com/sarang-kernel/mm3x3-sparse-schemes/blob/678567e161aca89afc6cfd34ccd9b21a44031e35/reverification/phase8_bfs/rerun_original.py"><code>rerun_original.py</code></a> ran the original binaries again on the same inputs for the 27 runs of Phase 8
-(<a class="path" href="https://github.com/sarang-kernel/mm3x3-sparse-schemes/blob/678567e161aca89afc6cfd34ccd9b21a44031e35/reverification/phase8_bfs/rerun_original/results.jsonl"><code>rerun_original/results.jsonl</code></a>); Smirnov's run of Phase 6 was not re-executed.  <a class="path" href="https://github.com/sarang-kernel/mm3x3-sparse-schemes/blob/678567e161aca89afc6cfd34ccd9b21a44031e35/reverification/phase8_bfs/rerun_original/comparison.json"><code>rerun_original/comparison.json</code></a> compares
+<p><a class="path" href="../../code/reverification/phase8_bfs/rerun_original.py.html"><code>rerun_original.py</code></a> ran the original binaries again on the same inputs for the 27 runs of Phase 8
+(<a class="path" href="https://github.com/sarang-kernel/mm3x3-sparse-schemes/blob/5148c82b0da3987cf98d650ec33b8c1ebc5b2d24/reverification/phase8_bfs/rerun_original/results.jsonl"><code>rerun_original/results.jsonl</code></a>); Smirnov's run of Phase 6 was not re-executed.  <a class="path" href="https://github.com/sarang-kernel/mm3x3-sparse-schemes/blob/5148c82b0da3987cf98d650ec33b8c1ebc5b2d24/reverification/phase8_bfs/rerun_original/comparison.json"><code>rerun_original/comparison.json</code></a> compares
 the final result lines of each run (the line with every counter and the support histogram) with the record: all 27 are
 identical apart from the reported time.  The progress lines of the logs were not kept by the re-execution and were not
 compared.</p>
 <h2 id="files">Files</h2>
 <ul>
-<li><a class="path" href="https://github.com/sarang-kernel/mm3x3-sparse-schemes/blob/678567e161aca89afc6cfd34ccd9b21a44031e35/reverification/phase8_bfs/runs.json"><code>runs.json</code></a>: the runs, start files and parameters.</li>
-<li><a class="path" href="https://github.com/sarang-kernel/mm3x3-sparse-schemes/blob/678567e161aca89afc6cfd34ccd9b21a44031e35/reverification/phase8_bfs/run_lean.py"><code>run_lean.py</code></a>: runs the Lean commands (binary copy <code>reverification/bin/mm3x3verify_bfs.exe</code>, built from the Lean
+<li><a class="path" href="https://github.com/sarang-kernel/mm3x3-sparse-schemes/blob/5148c82b0da3987cf98d650ec33b8c1ebc5b2d24/reverification/phase8_bfs/runs.json"><code>runs.json</code></a>: the runs, start files and parameters.</li>
+<li><a class="path" href="../../code/reverification/phase8_bfs/run_lean.py.html"><code>run_lean.py</code></a>: runs the Lean commands (binary copy <code>reverification/bin/mm3x3verify_bfs.exe</code>, built from the Lean
 project); results in <code>lean_results/</code>.</li>
-<li><a class="path" href="https://github.com/sarang-kernel/mm3x3-sparse-schemes/blob/678567e161aca89afc6cfd34ccd9b21a44031e35/reverification/phase8_bfs/rerun_original.py"><code>rerun_original.py</code></a>: re-executes the original binaries; results in <code>rerun_original/</code>.</li>
+<li><a class="path" href="../../code/reverification/phase8_bfs/rerun_original.py.html"><code>rerun_original.py</code></a>: re-executes the original binaries; results in <code>rerun_original/</code>.</li>
 <li><code>comparison.json</code>, <a class="path" href="../../tables/reverification/phase8_bfs/comparison.tsv.html"><code>comparison.tsv</code></a>: the Lean result of every run beside the original record.</li>
 </ul>
 </article>
@@ -96,7 +97,7 @@ project); results in <code>lean_results/</code>.</li>
 </div>
 <footer class="foot">
 <div class="foot-inner">
-<p>Built from commit <a href="https://github.com/sarang-kernel/mm3x3-sparse-schemes/tree/678567e161aca89afc6cfd34ccd9b21a44031e35"><code>678567e161ac</code></a> of <a href="https://github.com/sarang-kernel/mm3x3-sparse-schemes">sarang-kernel/mm3x3-sparse-schemes</a>, committed 16 December 2026, 04:39 UTC. Code is under the MIT licence; data, text and records are under CC BY 4.0. <a href="../../cite.html">How to cite</a>.</p>
+<p>Built from commit <a href="https://github.com/sarang-kernel/mm3x3-sparse-schemes/tree/5148c82b0da3987cf98d650ec33b8c1ebc5b2d24"><code>5148c82b0da3</code></a> of <a href="https://github.com/sarang-kernel/mm3x3-sparse-schemes">sarang-kernel/mm3x3-sparse-schemes</a>, committed 16 December 2026, 05:33 UTC. Code is under the MIT licence; data, text and records are under CC BY 4.0. <a href="../../cite.html">How to cite</a>.</p>
 </div>
 </footer>
 </body>

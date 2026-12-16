@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>hitcheck.py | Sparse rank-23 schemes</title>
+<meta name="description" content="Record of a computational search for sparse rank-23 schemes for 3x3 matrix multiplication: results, certificates, data and failures.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&family=Schibsted+Grotesk:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="../../../../../../assets/site.css">
+<link rel="stylesheet" href="../../../../../../assets/code.css">
+<script defer src="../../../../../../assets/site.js"></script>
+</head>
+<body data-root="../../../../../../">
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+<div class="top-inner">
+<a class="brand" href="../../../../../../index.html">Sparse rank-23 schemes<span class="brand-sub"> for 3×3 matrix multiplication</span></a>
+<nav class="nav" aria-label="Site"><a href="../../../../../../index.html">Overview</a><a href="../../../../../../results.html">Results</a><a href="../../../../../../paper.html">Paper</a><a href="../../../../../../report/index.html">Report</a><a href="../../../../../../phases.html">Phases</a><a href="../../../../../../schemes.html">Schemes</a><a href="../../../../../../ledger.html">Ledger</a><a href="../../../../../../docs/index.html">Documents</a><a href="../../../../../../files/index.html" aria-current="page">Files</a><a href="../../../../../../figures.html">Figures</a><a href="../../../../../../references.html">References</a><a href="../../../../../../downloads.html">Downloads</a><a href="../../../../../../search.html">Search</a></nav>
+</div>
+</header>
+<div class="frame no-side">
+
+<main id="main" class="main">
+<p class="crumbs"><a href="../../../../../../files/index.html">repository</a> / <a href="../../../../../../files/campaign/phase13_patterns/results/Q5/P13Q5_u100-108_20261121T0332Z/index.html">campaign/phase13_patterns/results/Q5/P13Q5_u100-108_20261121T0332Z</a></p><h1 class="file-h">hitcheck.py</h1><p class="meta">60 lines, 2.7 KB. <a href="https://github.com/sarang-kernel/mm3x3-sparse-schemes/blob/5148c82b0da3987cf98d650ec33b8c1ebc5b2d24/campaign/phase13_patterns/results/Q5/P13Q5_u100-108_20261121T0332Z/hitcheck.py">View on GitHub</a>, <a href="https://raw.githubusercontent.com/sarang-kernel/mm3x3-sparse-schemes/5148c82b0da3987cf98d650ec33b8c1ebc5b2d24/campaign/phase13_patterns/results/Q5/P13Q5_u100-108_20261121T0332Z/hitcheck.py">raw file</a>.</p><div class="code wide"><div class="hl"><pre><span></span><span class="sd">"""Hit and exact-check test for one flipgpu.py output folder (code review loop V1, findings S1, S2 and N6).</span>
+
+<span class="sd">usage: python hitcheck.py OUTDIR SUPTHR</span>
+
+<span class="sd">Prints one line per finding and nothing else:</span>
+<span class="sd">  HIT &lt;source&gt; &lt;detail&gt;    a state of rank &lt; 23, or of rank 23 with support &lt;= SUPTHR, in summary.json</span>
+<span class="sd">                           (min_best_support, scramble_min_best_support, min_rank_now, records_by_rank_support)</span>
+<span class="sd">                           or in records.jsonl</span>
+<span class="sd">  VERIFY_FAILED &lt;json&gt;     summary.json shows a failed exact check (same test as flipgpu.py, which exits 2)</span>
+<span class="sd">  NO_SUMMARY               the unit wrote no summary.json</span>
+<span class="sd">  BAD_SUMMARY &lt;error&gt;      summary.json exists but does not parse (records.jsonl is still read)</span>
+<span class="sd">The summary is read first because the per-walk record gap can keep a support &lt;= SUPTHR state out of</span>
+<span class="sd">records.jsonl (it stays in best.jsonl and the checkpoint).  records.jsonl is read line by line, and a</span>
+<span class="sd">truncated last line is skipped, for units killed before they wrote a summary.</span>
+<span class="sd">Exit status is always 0; the calling script greps the output.</span>
+<span class="sd">"""</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">json</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">os</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">sys</span>
+
+<span class="n">out</span><span class="p">,</span> <span class="n">thr</span> <span class="o">=</span> <span class="n">sys</span><span class="o">.</span><span class="n">argv</span><span class="p">[</span><span class="mi">1</span><span class="p">],</span> <span class="nb">int</span><span class="p">(</span><span class="n">sys</span><span class="o">.</span><span class="n">argv</span><span class="p">[</span><span class="mi">2</span><span class="p">])</span>
+<span class="n">sp</span> <span class="o">=</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">out</span><span class="p">,</span> <span class="s2">"summary.json"</span><span class="p">)</span>
+<span class="n">s</span> <span class="o">=</span> <span class="kc">None</span>
+<span class="k">if</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">exists</span><span class="p">(</span><span class="n">sp</span><span class="p">):</span>
+    <span class="k">try</span><span class="p">:</span>
+        <span class="n">s</span> <span class="o">=</span> <span class="n">json</span><span class="o">.</span><span class="n">load</span><span class="p">(</span><span class="nb">open</span><span class="p">(</span><span class="n">sp</span><span class="p">))</span>
+        <span class="n">s</span><span class="p">[</span><span class="s2">"verify"</span><span class="p">]</span>
+    <span class="k">except</span> <span class="p">(</span><span class="ne">ValueError</span><span class="p">,</span> <span class="ne">KeyError</span><span class="p">,</span> <span class="ne">TypeError</span><span class="p">)</span> <span class="k">as</span> <span class="n">e</span><span class="p">:</span>   <span class="c1"># a summary that does not parse is itself a finding</span>
+        <span class="nb">print</span><span class="p">(</span><span class="s2">"BAD_SUMMARY"</span><span class="p">,</span> <span class="nb">repr</span><span class="p">(</span><span class="n">e</span><span class="p">)[:</span><span class="mi">200</span><span class="p">])</span>
+        <span class="n">s</span> <span class="o">=</span> <span class="kc">None</span>
+<span class="k">if</span> <span class="n">s</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+    <span class="n">v</span> <span class="o">=</span> <span class="n">s</span><span class="p">[</span><span class="s2">"verify"</span><span class="p">]</span>
+    <span class="k">if</span> <span class="n">v</span><span class="p">[</span><span class="s2">"current_valid"</span><span class="p">]</span> <span class="o">&lt;</span> <span class="n">v</span><span class="p">[</span><span class="s2">"sample"</span><span class="p">]</span> <span class="ow">or</span> <span class="n">v</span><span class="p">[</span><span class="s2">"current_support_consistent"</span><span class="p">]</span> <span class="o">&lt;</span> <span class="n">v</span><span class="p">[</span><span class="s2">"sample"</span><span class="p">]</span> <span class="ow">or</span> \
+            <span class="n">v</span><span class="p">[</span><span class="s2">"best_valid"</span><span class="p">]</span> <span class="o">&lt;</span> <span class="n">v</span><span class="p">[</span><span class="s2">"best_written"</span><span class="p">]</span> <span class="ow">or</span> <span class="n">v</span><span class="p">[</span><span class="s2">"records_valid"</span><span class="p">]</span> <span class="o">&lt;</span> <span class="n">v</span><span class="p">[</span><span class="s2">"records"</span><span class="p">]:</span>
+        <span class="nb">print</span><span class="p">(</span><span class="s2">"VERIFY_FAILED"</span><span class="p">,</span> <span class="n">json</span><span class="o">.</span><span class="n">dumps</span><span class="p">(</span><span class="n">v</span><span class="p">))</span>
+    <span class="k">if</span> <span class="n">s</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"min_best_support"</span><span class="p">)</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="ow">and</span> <span class="n">s</span><span class="p">[</span><span class="s2">"min_best_support"</span><span class="p">]</span> <span class="o">&lt;=</span> <span class="n">thr</span><span class="p">:</span>
+        <span class="nb">print</span><span class="p">(</span><span class="s2">"HIT summary min_best_support"</span><span class="p">,</span> <span class="n">s</span><span class="p">[</span><span class="s2">"min_best_support"</span><span class="p">])</span>
+    <span class="k">if</span> <span class="n">s</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"scramble_min_best_support"</span><span class="p">)</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="ow">and</span> <span class="n">s</span><span class="p">[</span><span class="s2">"scramble_min_best_support"</span><span class="p">]</span> <span class="o">&lt;=</span> <span class="n">thr</span><span class="p">:</span>
+        <span class="nb">print</span><span class="p">(</span><span class="s2">"HIT summary scramble_min_best_support"</span><span class="p">,</span> <span class="n">s</span><span class="p">[</span><span class="s2">"scramble_min_best_support"</span><span class="p">],</span> <span class="s2">"(coefficients in scramble_best.jsonl, the 100 lowest)"</span><span class="p">)</span>
+    <span class="k">if</span> <span class="n">s</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"min_rank_now"</span><span class="p">)</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="ow">and</span> <span class="n">s</span><span class="p">[</span><span class="s2">"min_rank_now"</span><span class="p">]</span> <span class="o">&lt;</span> <span class="mi">23</span><span class="p">:</span>
+        <span class="nb">print</span><span class="p">(</span><span class="s2">"HIT summary min_rank_now"</span><span class="p">,</span> <span class="n">s</span><span class="p">[</span><span class="s2">"min_rank_now"</span><span class="p">])</span>
+    <span class="n">low</span> <span class="o">=</span> <span class="p">[</span><span class="n">rs</span> <span class="k">for</span> <span class="n">rs</span> <span class="ow">in</span> <span class="n">s</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"records_by_rank_support"</span><span class="p">,</span> <span class="p">[])</span> <span class="k">if</span> <span class="n">rs</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="o">&lt;</span> <span class="mi">23</span> <span class="ow">or</span> <span class="n">rs</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span> <span class="o">&lt;=</span> <span class="n">thr</span><span class="p">]</span>
+    <span class="k">if</span> <span class="n">low</span><span class="p">:</span>
+        <span class="nb">print</span><span class="p">(</span><span class="s2">"HIT summary records_by_rank_support"</span><span class="p">,</span> <span class="n">json</span><span class="o">.</span><span class="n">dumps</span><span class="p">(</span><span class="n">low</span><span class="p">[:</span><span class="mi">10</span><span class="p">]))</span>
+<span class="k">elif</span> <span class="ow">not</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">exists</span><span class="p">(</span><span class="n">sp</span><span class="p">):</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">"NO_SUMMARY"</span><span class="p">)</span>
+<span class="n">rp</span> <span class="o">=</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">out</span><span class="p">,</span> <span class="s2">"records.jsonl"</span><span class="p">)</span>
+<span class="k">if</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">exists</span><span class="p">(</span><span class="n">rp</span><span class="p">):</span>
+    <span class="n">n</span> <span class="o">=</span> <span class="mi">0</span>
+    <span class="k">with</span> <span class="nb">open</span><span class="p">(</span><span class="n">rp</span><span class="p">)</span> <span class="k">as</span> <span class="n">f</span><span class="p">:</span>
+        <span class="k">for</span> <span class="n">line</span> <span class="ow">in</span> <span class="n">f</span><span class="p">:</span>
+            <span class="k">try</span><span class="p">:</span>
+                <span class="n">d</span> <span class="o">=</span> <span class="n">json</span><span class="o">.</span><span class="n">loads</span><span class="p">(</span><span class="n">line</span><span class="p">)</span>
+            <span class="k">except</span> <span class="ne">ValueError</span><span class="p">:</span>
+                <span class="k">continue</span>
+            <span class="k">if</span> <span class="n">d</span><span class="p">[</span><span class="s2">"rank"</span><span class="p">]</span> <span class="o">&lt;</span> <span class="mi">23</span> <span class="ow">or</span> <span class="n">d</span><span class="p">[</span><span class="s2">"support"</span><span class="p">]</span> <span class="o">&lt;=</span> <span class="n">thr</span><span class="p">:</span>
+                <span class="n">n</span> <span class="o">+=</span> <span class="mi">1</span>
+    <span class="k">if</span> <span class="n">n</span><span class="p">:</span>
+        <span class="nb">print</span><span class="p">(</span><span class="s2">"HIT records.jsonl rows"</span><span class="p">,</span> <span class="n">n</span><span class="p">)</span>
+</pre></div>
+</div>
+</main>
+</div>
+<footer class="foot">
+<div class="foot-inner">
+<p>Built from commit <a href="https://github.com/sarang-kernel/mm3x3-sparse-schemes/tree/5148c82b0da3987cf98d650ec33b8c1ebc5b2d24"><code>5148c82b0da3</code></a> of <a href="https://github.com/sarang-kernel/mm3x3-sparse-schemes">sarang-kernel/mm3x3-sparse-schemes</a>, committed 16 December 2026, 05:33 UTC. Code is under the MIT licence; data, text and records are under CC BY 4.0. <a href="../../../../../../cite.html">How to cite</a>.</p>
+</div>
+</footer>
+</body>
+</html>

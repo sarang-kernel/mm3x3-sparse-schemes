@@ -9,6 +9,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&family=Schibsted+Grotesk:wght@400;500;600&display=swap">
 <link rel="stylesheet" href="../../../assets/site.css">
+
 <script defer src="../../../assets/site.js"></script>
 </head>
 <body data-root="../../../">
@@ -22,7 +23,7 @@
 <div class="frame no-side">
 
 <main id="main" class="main">
-<p class="crumbs"><a href="../../index.html">Documents</a> / <a href="../../../files/repo_tools/index.html">repo_tools</a> / <a href="../../../files/repo_tools/release_v14/index.html">release_v14</a> / REPRODUCE_ADD.md</p><p class="meta">2.3 KB. <a href="https://github.com/sarang-kernel/mm3x3-sparse-schemes/blob/678567e161aca89afc6cfd34ccd9b21a44031e35/repo_tools/release_v14/REPRODUCE_ADD.md">View on GitHub</a>, <a href="https://raw.githubusercontent.com/sarang-kernel/mm3x3-sparse-schemes/678567e161aca89afc6cfd34ccd9b21a44031e35/repo_tools/release_v14/REPRODUCE_ADD.md">raw Markdown</a>.</p><article class="doc"><h2 id="phases-9-to-21">Phases 9 to 21</h2>
+<p class="crumbs"><a href="../../index.html">Documents</a> / <a href="../../../files/repo_tools/index.html">repo_tools</a> / <a href="../../../files/repo_tools/release_v14/index.html">release_v14</a> / REPRODUCE_ADD.md</p><p class="meta">2.3 KB. <a href="https://github.com/sarang-kernel/mm3x3-sparse-schemes/blob/5148c82b0da3987cf98d650ec33b8c1ebc5b2d24/repo_tools/release_v14/REPRODUCE_ADD.md">View on GitHub</a>, <a href="https://raw.githubusercontent.com/sarang-kernel/mm3x3-sparse-schemes/5148c82b0da3987cf98d650ec33b8c1ebc5b2d24/repo_tools/release_v14/REPRODUCE_ADD.md">raw Markdown</a>.</p><article class="doc"><h2 id="phases-9-to-21">Phases 9 to 21</h2>
 <p>The walk engine of Phase 12 (phase12_gpu/flipgpu.py with its CUDA kernel flipgpu_kernel.cu) needs an NVIDIA GPU and the Python package CuPy. Its job scripts in phase12_gpu/jobs were written for the shared node on which Phase 12 ran and call that node's GPU wrapper; the settings of every run are in its ledger entry. The audit programs of Phase 12 (phase12_gpu/audit) and the reports of Phases 9 to 12 need only the Python packages named above. The pattern-level rebuilds of Phases 13 to 17 and 20 (phase13_patterns/r14x.py and the drivers and summaries of the later phase folders, which run it or its descendants) need PySAT and SymPy and were run on a Linux node; the closures of Phase 17 and later use the raised limits named in each registration. Phases 18 and 19 use the exhaustive flip search fbp.c and the independent Python program lib18.py of phase18_reduction, and the excursion programs of phase19_excursion. Phase 21 additionally needs CaDiCaL 3.1.0, which writes LRAT proofs, and the checker lrat-check of the drat-trim distribution; the SHA-256 digests of its pinned programs are in phase21_cert/pinned21.sha256, and its driver phase21_cert/p21_driver.sh and the other shell scripts of that folder were written for the same Linux node.</p>
 <p>For Phases 9 to 21 the ledger entry takes the place of records/EXPERIMENTS.tsv: each registered run has an entry in phase11_methods/ledger.jsonl with its code digest, settings, controls and result, and from Phase 13 on each phase folder holds its registration (PREREG_<em>.md), its review records and its result report (RESULT_</em>.md). Paths in the ledger and in the reports of those phases that begin with campaign/ refer to the project repository; in this archive that prefix is dropped. Files of these folders that were left out for size are listed in OMITTED_v14.tsv and are in the project repository, most of them in Git LFS.</p>
 <h2 id="the-latex-paper">The LaTeX paper</h2>
@@ -32,7 +33,7 @@
 </div>
 <footer class="foot">
 <div class="foot-inner">
-<p>Built from commit <a href="https://github.com/sarang-kernel/mm3x3-sparse-schemes/tree/678567e161aca89afc6cfd34ccd9b21a44031e35"><code>678567e161ac</code></a> of <a href="https://github.com/sarang-kernel/mm3x3-sparse-schemes">sarang-kernel/mm3x3-sparse-schemes</a>, committed 16 December 2026, 04:39 UTC. Code is under the MIT licence; data, text and records are under CC BY 4.0. <a href="../../../cite.html">How to cite</a>.</p>
+<p>Built from commit <a href="https://github.com/sarang-kernel/mm3x3-sparse-schemes/tree/5148c82b0da3987cf98d650ec33b8c1ebc5b2d24"><code>5148c82b0da3</code></a> of <a href="https://github.com/sarang-kernel/mm3x3-sparse-schemes">sarang-kernel/mm3x3-sparse-schemes</a>, committed 16 December 2026, 05:33 UTC. Code is under the MIT licence; data, text and records are under CC BY 4.0. <a href="../../../cite.html">How to cite</a>.</p>
 </div>
 </footer>
 </body>

@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>t3lib.py | Sparse rank-23 schemes</title>
+<meta name="description" content="Record of a computational search for sparse rank-23 schemes for 3x3 matrix multiplication: results, certificates, data and failures.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&family=Schibsted+Grotesk:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="../../../../assets/site.css">
+<link rel="stylesheet" href="../../../../assets/code.css">
+<script defer src="../../../../assets/site.js"></script>
+</head>
+<body data-root="../../../../">
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+<div class="top-inner">
+<a class="brand" href="../../../../index.html">Sparse rank-23 schemes<span class="brand-sub"> for 3×3 matrix multiplication</span></a>
+<nav class="nav" aria-label="Site"><a href="../../../../index.html">Overview</a><a href="../../../../results.html">Results</a><a href="../../../../paper.html">Paper</a><a href="../../../../report/index.html">Report</a><a href="../../../../phases.html">Phases</a><a href="../../../../schemes.html">Schemes</a><a href="../../../../ledger.html">Ledger</a><a href="../../../../docs/index.html">Documents</a><a href="../../../../files/index.html" aria-current="page">Files</a><a href="../../../../figures.html">Figures</a><a href="../../../../references.html">References</a><a href="../../../../downloads.html">Downloads</a><a href="../../../../search.html">Search</a></nav>
+</div>
+</header>
+<div class="frame no-side">
+
+<main id="main" class="main">
+<p class="crumbs"><a href="../../../../files/index.html">repository</a> / <a href="../../../../files/campaign/phase11_methods/track3d/index.html">campaign/phase11_methods/track3d</a></p><h1 class="file-h">t3lib.py</h1><p class="meta">119 lines, 4.2 KB. <a href="https://github.com/sarang-kernel/mm3x3-sparse-schemes/blob/5148c82b0da3987cf98d650ec33b8c1ebc5b2d24/campaign/phase11_methods/track3d/t3lib.py">View on GitHub</a>, <a href="https://raw.githubusercontent.com/sarang-kernel/mm3x3-sparse-schemes/5148c82b0da3987cf98d650ec33b8c1ebc5b2d24/campaign/phase11_methods/track3d/t3lib.py">raw file</a>.</p><div class="code wide"><div class="hl"><pre><span></span><span class="sd">"""t3lib.py -- shared helpers for the Phase 11 sub-method track T41.c* .. T50.c* (track3d).</span>
+
+<span class="sd">Reuses the exact integer engine of slice 4 (P11/slice4/s4lib.py, imported read-only, not modified): flip graph over Z</span>
+<span class="sd">with a coefficient cap, reductions, plus transitions, parity law and +-1 sign oracle, SAT re-completion.  Changes here:</span>
+<span class="sd">  * the integer collection is read from ROOT/campaign/phase5/S5_ml_reformulations_process/hks/hks_all.npy (allowed);</span>
+<span class="sd">  * candidates go to track3d/cand/&lt;method_id&gt;_&lt;tag&gt;_&lt;n&gt;.json with no file cap (Rec);</span>
+<span class="sd">  * cs_pool(): the stronger positive control used for all flip-based configurations: 30 integer-collection schemes with</span>
+<span class="sd">    support 150..160 drawn with a fixed seed (777); the method must reach support &lt;= 139 from them within the control</span>
+<span class="sd">    budget without being told any 139 scheme.</span>
+<span class="sd">Allowed inputs only: P11/starts/*.json and the integer collection.  Nothing of R or the forbidden list is read.</span>
+<span class="sd">"""</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">json</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">os</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">random</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">sys</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">time</span>
+
+<span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
+
+<span class="n">HERE</span> <span class="o">=</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">dirname</span><span class="p">(</span><span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">abspath</span><span class="p">(</span><span class="vm">__file__</span><span class="p">))</span>
+<span class="n">P11</span> <span class="o">=</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">dirname</span><span class="p">(</span><span class="n">HERE</span><span class="p">)</span>
+<span class="n">ROOT</span> <span class="o">=</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">dirname</span><span class="p">(</span><span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">dirname</span><span class="p">(</span><span class="n">P11</span><span class="p">))</span>
+<span class="n">sys</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">insert</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">P11</span><span class="p">,</span> <span class="s2">"slice4"</span><span class="p">))</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">s4lib</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">L</span>  <span class="c1"># noqa: E402</span>
+
+<span class="n">HKS_PATH</span> <span class="o">=</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">ROOT</span><span class="p">,</span> <span class="s2">"campaign"</span><span class="p">,</span> <span class="s2">"phase5"</span><span class="p">,</span> <span class="s2">"S5_ml_reformulations_process"</span><span class="p">,</span> <span class="s2">"hks"</span><span class="p">,</span> <span class="s2">"hks_all.npy"</span><span class="p">)</span>
+<span class="n">CAND</span> <span class="o">=</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">HERE</span><span class="p">,</span> <span class="s2">"cand"</span><span class="p">)</span>
+<span class="n">_HKS</span> <span class="o">=</span> <span class="p">{}</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">hks_all</span><span class="p">():</span>
+    <span class="k">if</span> <span class="s2">"a"</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">_HKS</span><span class="p">:</span>
+        <span class="n">a</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">load</span><span class="p">(</span><span class="n">HKS_PATH</span><span class="p">)</span>
+        <span class="n">_HKS</span><span class="p">[</span><span class="s2">"a"</span><span class="p">]</span> <span class="o">=</span> <span class="n">a</span>
+        <span class="n">_HKS</span><span class="p">[</span><span class="s2">"sup"</span><span class="p">]</span> <span class="o">=</span> <span class="p">(</span><span class="n">a</span> <span class="o">!=</span> <span class="mi">0</span><span class="p">)</span><span class="o">.</span><span class="n">sum</span><span class="p">(</span><span class="n">axis</span><span class="o">=</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">))</span>
+    <span class="k">return</span> <span class="n">_HKS</span><span class="p">[</span><span class="s2">"a"</span><span class="p">],</span> <span class="n">_HKS</span><span class="p">[</span><span class="s2">"sup"</span><span class="p">]</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_hks</span><span class="p">(</span><span class="n">max_support</span><span class="o">=</span><span class="kc">None</span><span class="p">):</span>
+    <span class="n">a</span><span class="p">,</span> <span class="n">sup</span> <span class="o">=</span> <span class="n">hks_all</span><span class="p">()</span>
+    <span class="k">return</span> <span class="n">a</span> <span class="k">if</span> <span class="n">max_support</span> <span class="ow">is</span> <span class="kc">None</span> <span class="k">else</span> <span class="n">a</span><span class="p">[</span><span class="n">sup</span> <span class="o">&lt;=</span> <span class="n">max_support</span><span class="p">]</span>
+
+
+<span class="n">L</span><span class="o">.</span><span class="n">hks</span> <span class="o">=</span> <span class="n">_hks</span>          <span class="c1"># s4lib.scored_pool / control code now read the campaign copy of the collection</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">hks_range_idx</span><span class="p">(</span><span class="n">lo</span><span class="p">,</span> <span class="n">hi</span><span class="p">):</span>
+    <span class="n">a</span><span class="p">,</span> <span class="n">sup</span> <span class="o">=</span> <span class="n">hks_all</span><span class="p">()</span>
+    <span class="k">return</span> <span class="p">[</span><span class="n">n</span> <span class="k">for</span> <span class="n">n</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">a</span><span class="p">))</span> <span class="k">if</span> <span class="n">lo</span> <span class="o">&lt;=</span> <span class="n">sup</span><span class="p">[</span><span class="n">n</span><span class="p">]</span> <span class="o">&lt;=</span> <span class="n">hi</span><span class="p">]</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">hks_range</span><span class="p">(</span><span class="n">lo</span><span class="p">,</span> <span class="n">hi</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""integer-collection schemes with lo &lt;= support &lt;= hi, as scheme lists (index order)."""</span>
+    <span class="n">a</span><span class="p">,</span> <span class="n">sup</span> <span class="o">=</span> <span class="n">hks_all</span><span class="p">()</span>
+    <span class="k">return</span> <span class="p">[</span><span class="n">L</span><span class="o">.</span><span class="n">from_row</span><span class="p">(</span><span class="n">a</span><span class="p">[</span><span class="n">n</span><span class="p">])</span> <span class="k">for</span> <span class="n">n</span> <span class="ow">in</span> <span class="n">hks_range_idx</span><span class="p">(</span><span class="n">lo</span><span class="p">,</span> <span class="n">hi</span><span class="p">)]</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">cs_pool</span><span class="p">(</span><span class="n">k</span><span class="o">=</span><span class="mi">30</span><span class="p">,</span> <span class="n">lo</span><span class="o">=</span><span class="mi">150</span><span class="p">,</span> <span class="n">hi</span><span class="o">=</span><span class="mi">160</span><span class="p">,</span> <span class="n">seed</span><span class="o">=</span><span class="mi">777</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""stronger control pool: k collection schemes with support in [lo, hi] drawn with a fixed seed."""</span>
+    <span class="n">a</span><span class="p">,</span> <span class="n">sup</span> <span class="o">=</span> <span class="n">hks_all</span><span class="p">()</span>
+    <span class="n">idx</span> <span class="o">=</span> <span class="n">hks_range_idx</span><span class="p">(</span><span class="n">lo</span><span class="p">,</span> <span class="n">hi</span><span class="p">)</span>
+    <span class="n">pick</span> <span class="o">=</span> <span class="n">random</span><span class="o">.</span><span class="n">Random</span><span class="p">(</span><span class="n">seed</span><span class="p">)</span><span class="o">.</span><span class="n">sample</span><span class="p">(</span><span class="n">idx</span><span class="p">,</span> <span class="n">k</span><span class="p">)</span>
+    <span class="k">return</span> <span class="p">[(</span><span class="s2">"hks</span><span class="si">%d</span><span class="s2">_s</span><span class="si">%d</span><span class="s2">"</span> <span class="o">%</span> <span class="p">(</span><span class="n">n</span><span class="p">,</span> <span class="n">sup</span><span class="p">[</span><span class="n">n</span><span class="p">]),</span> <span class="n">L</span><span class="o">.</span><span class="n">from_row</span><span class="p">(</span><span class="n">a</span><span class="p">[</span><span class="n">n</span><span class="p">]))</span> <span class="k">for</span> <span class="n">n</span> <span class="ow">in</span> <span class="n">pick</span><span class="p">]</span>
+
+
+<span class="n">START139</span> <span class="o">=</span> <span class="p">(</span><span class="s2">"smirnov139"</span><span class="p">,</span> <span class="s2">"laneA139"</span><span class="p">,</span> <span class="s2">"c235e139"</span><span class="p">,</span> <span class="s2">"classD139"</span><span class="p">)</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">other_starts</span><span class="p">():</span>
+<span class="w">    </span><span class="sd">"""allowed starts other than the 139 classes: six BILR schemes, the two support-142 collection files, Laderman."""</span>
+    <span class="n">st</span> <span class="o">=</span> <span class="n">L</span><span class="o">.</span><span class="n">starts</span><span class="p">()</span>
+    <span class="k">return</span> <span class="p">[(</span><span class="n">k</span><span class="p">,</span> <span class="n">st</span><span class="p">[</span><span class="n">k</span><span class="p">])</span> <span class="k">for</span> <span class="n">k</span> <span class="ow">in</span> <span class="nb">sorted</span><span class="p">(</span><span class="n">st</span><span class="p">)</span> <span class="k">if</span> <span class="n">k</span><span class="o">.</span><span class="n">startswith</span><span class="p">(</span><span class="s2">"bilr"</span><span class="p">)</span> <span class="ow">or</span> <span class="n">k</span><span class="o">.</span><span class="n">startswith</span><span class="p">(</span><span class="s2">"hks142"</span><span class="p">)</span> <span class="ow">or</span> <span class="n">k</span> <span class="o">==</span> <span class="s2">"laderman"</span><span class="p">]</span>
+
+
+<span class="k">class</span><span class="w"> </span><span class="nc">Rec</span><span class="p">(</span><span class="n">L</span><span class="o">.</span><span class="n">Recorder</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""s4lib.Recorder writing to track3d/cand, without a file cap."""</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">mid</span><span class="p">,</span> <span class="n">tag</span><span class="p">,</span> <span class="n">thresh</span><span class="o">=</span><span class="mi">139</span><span class="p">,</span> <span class="n">exclude</span><span class="o">=</span><span class="p">()):</span>
+        <span class="n">L</span><span class="o">.</span><span class="n">Recorder</span><span class="o">.</span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">mid</span><span class="p">,</span> <span class="n">tag</span><span class="p">,</span> <span class="n">thresh</span><span class="o">=</span><span class="n">thresh</span><span class="p">,</span> <span class="n">max_files</span><span class="o">=</span><span class="mi">10</span> <span class="o">**</span> <span class="mi">9</span><span class="p">,</span> <span class="n">exclude</span><span class="o">=</span><span class="n">exclude</span><span class="p">)</span>
+        <span class="n">os</span><span class="o">.</span><span class="n">makedirs</span><span class="p">(</span><span class="n">CAND</span><span class="p">,</span> <span class="n">exist_ok</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">offer</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">s</span><span class="p">):</span>
+        <span class="n">r</span><span class="p">,</span> <span class="n">sp</span> <span class="o">=</span> <span class="nb">len</span><span class="p">(</span><span class="n">s</span><span class="p">),</span> <span class="n">L</span><span class="o">.</span><span class="n">support</span><span class="p">(</span><span class="n">s</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">note</span><span class="p">(</span><span class="n">r</span><span class="p">,</span> <span class="n">sp</span><span class="p">)</span>
+        <span class="k">if</span> <span class="p">(</span><span class="n">sp</span> <span class="o">&lt;=</span> <span class="bp">self</span><span class="o">.</span><span class="n">thresh</span> <span class="ow">and</span> <span class="n">r</span> <span class="o">&lt;=</span> <span class="mi">23</span><span class="p">)</span> <span class="ow">or</span> <span class="n">r</span> <span class="o">&lt;=</span> <span class="mi">22</span><span class="p">:</span>
+            <span class="n">key</span> <span class="o">=</span> <span class="n">L</span><span class="o">.</span><span class="n">canon</span><span class="p">(</span><span class="n">s</span><span class="p">)</span>
+            <span class="k">if</span> <span class="n">key</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">seen</span><span class="p">:</span>
+                <span class="k">return</span> <span class="kc">None</span>
+            <span class="k">if</span> <span class="ow">not</span> <span class="n">L</span><span class="o">.</span><span class="n">valid</span><span class="p">(</span><span class="n">s</span><span class="p">):</span>
+                <span class="k">return</span> <span class="kc">None</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">seen</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="n">key</span><span class="p">)</span>
+            <span class="k">if</span> <span class="p">(</span><span class="n">r</span><span class="p">,</span> <span class="n">sp</span><span class="p">)</span> <span class="o">&lt;</span> <span class="bp">self</span><span class="o">.</span><span class="n">best_new</span><span class="p">:</span>
+                <span class="bp">self</span><span class="o">.</span><span class="n">best_new</span> <span class="o">=</span> <span class="p">(</span><span class="n">r</span><span class="p">,</span> <span class="n">sp</span><span class="p">)</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">hist</span><span class="p">[</span><span class="n">sp</span><span class="p">]</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">hist</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">sp</span><span class="p">,</span> <span class="mi">0</span><span class="p">)</span> <span class="o">+</span> <span class="mi">1</span>
+            <span class="n">fn</span> <span class="o">=</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">CAND</span><span class="p">,</span> <span class="s2">"</span><span class="si">%s</span><span class="s2">_</span><span class="si">%s</span><span class="s2">_</span><span class="si">%d</span><span class="s2">.json"</span> <span class="o">%</span> <span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">mid</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">tag</span><span class="p">,</span> <span class="nb">len</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">files</span><span class="p">)</span> <span class="o">+</span> <span class="mi">1</span><span class="p">))</span>
+            <span class="n">L</span><span class="o">.</span><span class="n">save</span><span class="p">(</span><span class="n">s</span><span class="p">,</span> <span class="n">fn</span><span class="p">)</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">files</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">fn</span><span class="p">)</span>
+            <span class="k">return</span> <span class="n">fn</span>
+        <span class="k">return</span> <span class="kc">None</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">excl139</span><span class="p">():</span>
+    <span class="n">st</span> <span class="o">=</span> <span class="n">L</span><span class="o">.</span><span class="n">starts</span><span class="p">()</span>
+    <span class="k">return</span> <span class="p">[</span><span class="n">st</span><span class="p">[</span><span class="n">k</span><span class="p">]</span> <span class="k">for</span> <span class="n">k</span> <span class="ow">in</span> <span class="n">START139</span><span class="p">]</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">finish</span><span class="p">(</span><span class="n">rec</span><span class="p">,</span> <span class="n">out</span><span class="p">,</span> <span class="o">**</span><span class="n">kw</span><span class="p">):</span>
+    <span class="n">res</span> <span class="o">=</span> <span class="n">rec</span><span class="o">.</span><span class="n">summary</span><span class="p">(</span><span class="o">**</span><span class="n">kw</span><span class="p">)</span>
+    <span class="n">L</span><span class="o">.</span><span class="n">write_json</span><span class="p">(</span><span class="n">res</span><span class="p">,</span> <span class="n">out</span><span class="p">)</span>
+    <span class="n">keys</span> <span class="o">=</span> <span class="p">[</span><span class="n">k</span> <span class="k">for</span> <span class="n">k</span> <span class="ow">in</span> <span class="p">(</span><span class="s2">"best_rank"</span><span class="p">,</span> <span class="s2">"best_support"</span><span class="p">,</span> <span class="s2">"best_new_support"</span><span class="p">,</span> <span class="s2">"n_candidates"</span><span class="p">,</span> <span class="s2">"cpu_seconds"</span><span class="p">,</span>
+                        <span class="s2">"control_passed"</span><span class="p">,</span> <span class="s2">"time_to_hit"</span><span class="p">)</span> <span class="k">if</span> <span class="n">k</span> <span class="ow">in</span> <span class="n">res</span><span class="p">]</span>
+    <span class="nb">print</span><span class="p">(</span><span class="n">json</span><span class="o">.</span><span class="n">dumps</span><span class="p">({</span><span class="n">k</span><span class="p">:</span> <span class="n">res</span><span class="p">[</span><span class="n">k</span><span class="p">]</span> <span class="k">for</span> <span class="n">k</span> <span class="ow">in</span> <span class="n">keys</span><span class="p">}))</span>
+    <span class="k">return</span> <span class="n">res</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">argv</span><span class="p">():</span>
+<span class="w">    </span><span class="sd">"""python SCRIPT CONFIG_ID control|scored OUT.json WALL_S SEED"""</span>
+    <span class="k">return</span> <span class="n">sys</span><span class="o">.</span><span class="n">argv</span><span class="p">[</span><span class="mi">1</span><span class="p">],</span> <span class="n">sys</span><span class="o">.</span><span class="n">argv</span><span class="p">[</span><span class="mi">2</span><span class="p">],</span> <span class="n">sys</span><span class="o">.</span><span class="n">argv</span><span class="p">[</span><span class="mi">3</span><span class="p">],</span> <span class="nb">float</span><span class="p">(</span><span class="n">sys</span><span class="o">.</span><span class="n">argv</span><span class="p">[</span><span class="mi">4</span><span class="p">]),</span> <span class="nb">int</span><span class="p">(</span><span class="n">sys</span><span class="o">.</span><span class="n">argv</span><span class="p">[</span><span class="mi">5</span><span class="p">])</span>
+</pre></div>
+</div>
+</main>
+</div>
+<footer class="foot">
+<div class="foot-inner">
+<p>Built from commit <a href="https://github.com/sarang-kernel/mm3x3-sparse-schemes/tree/5148c82b0da3987cf98d650ec33b8c1ebc5b2d24"><code>5148c82b0da3</code></a> of <a href="https://github.com/sarang-kernel/mm3x3-sparse-schemes">sarang-kernel/mm3x3-sparse-schemes</a>, committed 16 December 2026, 05:33 UTC. Code is under the MIT licence; data, text and records are under CC BY 4.0. <a href="../../../../cite.html">How to cite</a>.</p>
+</div>
+</footer>
+</body>
+</html>

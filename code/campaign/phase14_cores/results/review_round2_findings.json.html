@@ -1,0 +1,568 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>review_round2_findings.json | Sparse rank-23 schemes</title>
+<meta name="description" content="Record of a computational search for sparse rank-23 schemes for 3x3 matrix multiplication: results, certificates, data and failures.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&family=Schibsted+Grotesk:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="../../../../assets/site.css">
+<link rel="stylesheet" href="../../../../assets/code.css">
+<script defer src="../../../../assets/site.js"></script>
+</head>
+<body data-root="../../../../">
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+<div class="top-inner">
+<a class="brand" href="../../../../index.html">Sparse rank-23 schemes<span class="brand-sub"> for 3×3 matrix multiplication</span></a>
+<nav class="nav" aria-label="Site"><a href="../../../../index.html">Overview</a><a href="../../../../results.html">Results</a><a href="../../../../paper.html">Paper</a><a href="../../../../report/index.html">Report</a><a href="../../../../phases.html">Phases</a><a href="../../../../schemes.html">Schemes</a><a href="../../../../ledger.html">Ledger</a><a href="../../../../docs/index.html">Documents</a><a href="../../../../files/index.html" aria-current="page">Files</a><a href="../../../../figures.html">Figures</a><a href="../../../../references.html">References</a><a href="../../../../downloads.html">Downloads</a><a href="../../../../search.html">Search</a></nav>
+</div>
+</header>
+<div class="frame no-side">
+
+<main id="main" class="main">
+<p class="crumbs"><a href="../../../../files/index.html">repository</a> / <a href="../../../../files/campaign/phase14_cores/results/index.html">campaign/phase14_cores/results</a></p><h1 class="file-h">review_round2_findings.json</h1><p class="meta">532 lines, 50.6 KB, shown pretty-printed. <a href="https://github.com/sarang-kernel/mm3x3-sparse-schemes/blob/5148c82b0da3987cf98d650ec33b8c1ebc5b2d24/campaign/phase14_cores/results/review_round2_findings.json">View on GitHub</a>, <a href="https://raw.githubusercontent.com/sarang-kernel/mm3x3-sparse-schemes/5148c82b0da3987cf98d650ec33b8c1ebc5b2d24/campaign/phase14_cores/results/review_round2_findings.json">raw file</a>.</p><div class="code wide"><div class="hl"><pre><span></span><span class="p">{</span>
+<span class="w"> </span><span class="nt">"A"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="nt">"verdict"</span><span class="p">:</span><span class="w"> </span><span class="s2">"CHANGES"</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"score"</span><span class="p">:</span><span class="w"> </span><span class="mi">7</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"summary"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Round 2 fixes most of round 1. The core argument holds. If every core cell keeps the same term set, the core cells' binomial rows and right-hand sides are unchanged, and the recorded lam (over core rows only) stays valid. Dead classes still sum to 0. The single live class still gives D*m with m a unit, whether or not m later becomes constant. So D = +-1 refutes the pattern over every field. row_cells now rebuilds each row from its cell and checks it, which closes the alignment risk. The slot-wise clause is sound under the lexicographic slot order. r14c.close_set_c matches r14x.close_set apart from the enumeration child, the core rows and the second-solver ERROR. k5 is now a real exact-semantics control. One blocker remains: summarize14.merge does not implement the completeness rule registered in Section 2. A representative with no Phase 13 row (for example after Q1's CPU cap) is counted as missing even when C decided it, and any C-only decided row also forces complete = false. The C statements could therefore never be completed in exactly the case C1 was added for. Before the first scored run: merge does not validate the C headers; k7 can pass without ever reaching the feasible pattern; k6's power test passes trivially by dropping the certificate cell; the shared modules (r17_decide etc.) are not checked against the Phase 13 run that merge combines with; the pgrep match on the Phase 13 driver depends on how it was invoked; the claim that every library pattern carries a valid scheme (used by k7) is not checked. Controls have not been run yet, so none of the fixes is demonstrated."</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"round1"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
+<span class="w">   </span><span class="p">{</span>
+<span class="w">    </span><span class="nt">"id"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Y1"</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"state"</span><span class="p">:</span><span class="w"> </span><span class="s2">"resolved"</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"note"</span><span class="p">:</span><span class="w"> </span><span class="s2">"r14x controls run on the uninstalled module; k8 checks the installed code SHA end to end. Not yet demonstrated: no controls.json with all_ok exists."</span>
+<span class="w">   </span><span class="p">},</span>
+<span class="w">   </span><span class="p">{</span>
+<span class="w">    </span><span class="nt">"id"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Y2"</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"state"</span><span class="p">:</span><span class="w"> </span><span class="s2">"resolved"</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"note"</span><span class="p">:</span><span class="w"> </span><span class="s2">"k5 (exact, clause tested by a solver, certificate checked on every excluded plain pattern) and k12 catch over-exclusion. k6 and k7 are weaker than described; see Y2-2 and Y2-3."</span>
+<span class="w">   </span><span class="p">},</span>
+<span class="w">   </span><span class="p">{</span>
+<span class="w">    </span><span class="nt">"id"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Y3"</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"state"</span><span class="p">:</span><span class="w"> </span><span class="s2">"resolved"</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"note"</span><span class="p">:</span><span class="w"> </span><span class="s2">"row_cells rebuilds every row vector and rhs from its cell's terms via B['coords'] and asserts equality. Two cells cannot give the same row, so any misalignment fails."</span>
+<span class="w">   </span><span class="p">},</span>
+<span class="w">   </span><span class="p">{</span>
+<span class="w">    </span><span class="nt">"id"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Y4"</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"state"</span><span class="p">:</span><span class="w"> </span><span class="s2">"resolved"</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"note"</span><span class="p">:</span><span class="w"> </span><span class="s2">"C2 is implemented and ordered around the Phase 13 driver. The pgrep detection is fragile; see Y2-5."</span>
+<span class="w">   </span><span class="p">},</span>
+<span class="w">   </span><span class="p">{</span>
+<span class="w">    </span><span class="nt">"id"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Y5"</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"state"</span><span class="p">:</span><span class="w"> </span><span class="s2">"resolved"</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"note"</span><span class="p">:</span><span class="w"> </span><span class="s2">"A nonzero rc from run_q14.sh, a failed summary or an empty CPU sum halts the driver. halt inside $(cpu_h_of) only exits the subshell, but the empty-value check that follows halts."</span>
+<span class="w">   </span><span class="p">},</span>
+<span class="w">   </span><span class="p">{</span>
+<span class="w">    </span><span class="nt">"id"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Y6"</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"state"</span><span class="p">:</span><span class="w"> </span><span class="s2">"resolved"</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"note"</span><span class="p">:</span><span class="w"> </span><span class="s2">"summarize14.py exists, is in INSTRUMENT and is called after L3 and L4."</span>
+<span class="w">   </span><span class="p">},</span>
+<span class="w">   </span><span class="p">{</span>
+<span class="w">    </span><span class="nt">"id"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Y7"</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"state"</span><span class="p">:</span><span class="w"> </span><span class="s2">"partly"</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"note"</span><span class="p">:</span><span class="w"> </span><span class="s2">"c_sets.py now includes INTERRUPTED rows and representatives without a row, and Section 3 states the changed semantics. summarize14.merge contradicts the registered merge rule; see Y2-1."</span>
+<span class="w">   </span><span class="p">},</span>
+<span class="w">   </span><span class="p">{</span>
+<span class="w">    </span><span class="nt">"id"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Y8"</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"state"</span><span class="p">:</span><span class="w"> </span><span class="s2">"resolved"</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"note"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Ledger entries 585 and 586 are cited; their content cannot be checked from the files."</span>
+<span class="w">   </span><span class="p">},</span>
+<span class="w">   </span><span class="p">{</span>
+<span class="w">    </span><span class="nt">"id"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Y9"</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"state"</span><span class="p">:</span><span class="w"> </span><span class="s2">"partly"</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"note"</span><span class="p">:</span><span class="w"> </span><span class="s2">"install() checks the full SHA-256 of r14x.py and summarize13.py, and the control location is stated. The other shared modules behind the merged C statements (r17_decide, family138, sat_rebuild, pattern_solver) are not checked against the Phase 13 run; see Y2-4."</span>
+<span class="w">   </span><span class="p">},</span>
+<span class="w">   </span><span class="p">{</span>
+<span class="w">    </span><span class="nt">"id"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Y10"</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"state"</span><span class="p">:</span><span class="w"> </span><span class="s2">"resolved"</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"note"</span><span class="p">:</span><span class="w"> </span><span class="s2">"collect_candidates.py is added and pinned; support &lt;= 145 is enforced and skipped counts are recorded. The validity claim for every library pattern is a separate gap; see Y2-6."</span>
+<span class="w">   </span><span class="p">},</span>
+<span class="w">   </span><span class="p">{</span>
+<span class="w">    </span><span class="nt">"id"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Y11"</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"state"</span><span class="p">:</span><span class="w"> </span><span class="s2">"resolved"</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"note"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Pilot text now matches the records. The k = 6 pilot is described as still running; see Y2-11."</span>
+<span class="w">   </span><span class="p">},</span>
+<span class="w">   </span><span class="p">{</span>
+<span class="w">    </span><span class="nt">"id"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Y12"</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"state"</span><span class="p">:</span><span class="w"> </span><span class="s2">"resolved"</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"note"</span><span class="p">:</span><span class="w"> </span><span class="s2">"900 s SIGALRM limit per certificate and a 6,600 s own limit. The second-solver step is outside the own limit (nit Y2-9)."</span>
+<span class="w">   </span><span class="p">},</span>
+<span class="w">   </span><span class="p">{</span>
+<span class="w">    </span><span class="nt">"id"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Y13"</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"state"</span><span class="p">:</span><span class="w"> </span><span class="s2">"resolved"</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"note"</span><span class="p">:</span><span class="w"> </span><span class="s2">"cert_errors is gated in k1, k2 and k5 and totalled by summarize14 lib."</span>
+<span class="w">   </span><span class="p">},</span>
+<span class="w">   </span><span class="p">{</span>
+<span class="w">    </span><span class="nt">"id"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Y14"</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"state"</span><span class="p">:</span><span class="w"> </span><span class="s2">"resolved"</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"note"</span><span class="p">:</span><span class="w"> </span><span class="s2">"k6 takes fr and p from the same row (core_rows); gone() treats zombies as gone."</span>
+<span class="w">   </span><span class="p">},</span>
+<span class="w">   </span><span class="p">{</span>
+<span class="w">    </span><span class="nt">"id"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Y15"</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"state"</span><span class="p">:</span><span class="w"> </span><span class="s2">"resolved"</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"note"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Section 4 states that controls run while Q3a runs with 5 workers."</span>
+<span class="w">   </span><span class="p">},</span>
+<span class="w">   </span><span class="p">{</span>
+<span class="w">    </span><span class="nt">"id"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Y16"</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"state"</span><span class="p">:</span><span class="w"> </span><span class="s2">"resolved"</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"note"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Docstring cleaned."</span>
+<span class="w">   </span><span class="p">}</span>
+<span class="w">  </span><span class="p">],</span>
+<span class="w">  </span><span class="nt">"findings"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
+<span class="w">   </span><span class="p">{</span>
+<span class="w">    </span><span class="nt">"id"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Y2-1"</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"severity"</span><span class="p">:</span><span class="w"> </span><span class="s2">"blocker"</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"location"</span><span class="p">:</span><span class="w"> </span><span class="s2">"summarize14.py merge(); PREREG Section 2 (completeness of a Phase 13 question together with its C question)"</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"claim"</span><span class="p">:</span><span class="w"> </span><span class="s2">"The registered rule is: complete when every representative has a final UNSAT or ALL_REFUTED row in one of the two runs. merge() does something else in two ways. (a) missing = range(n) minus the rep_index values of Phase 13 rows only. A representative with no Phase 13 row (for example one never reached after Q1's 300 CPU-h cap) stays in missing even if C decided it. (b) c_only, the C-decided sets without a Phase 13 row, is then used to force complete = false ('complete and not c_only'). c_sets.py deliberately puts exactly those representatives into the C run. So any Phase 13 question with unprocessed representatives can never be reported complete. The completed-statement ledger entries of Section 5 would then be wrong (reported open) or would need an unregistered rule change after pinning."</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"fix"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Recompute the representatives in merge as c_sets.py does: the orbit reps or the sets file, checked against the header's sets_sha256. Call a representative decided if its final Phase 13 row, or its final C row, is UNSAT or ALL_REFUTED. complete = every representative decided. Report c_only as a count but do not let it block. Add a unit control: a synthetic Phase 13 dir with one representative missing, plus a C dir deciding it, must merge as complete; and the same with the C row removed must merge as incomplete."</span>
+<span class="w">   </span><span class="p">},</span>
+<span class="w">   </span><span class="p">{</span>
+<span class="w">    </span><span class="nt">"id"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Y2-2"</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"severity"</span><span class="p">:</span><span class="w"> </span><span class="s2">"should"</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"location"</span><span class="p">:</span><span class="w"> </span><span class="s2">"summarize14.py merge()"</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"claim"</span><span class="p">:</span><span class="w"> </span><span class="s2">"merge reads the C run without checking it. It does not compare the C headers with the Phase 13 header (scheme, K, budget, and a sets_file equal to the C sets file). It does not check that all C shards have headers or that the C headers agree with each other. It does not detect conflicting duplicate C rows, as summarize13.summarize does. A C run started with the wrong scheme or budget, or a partially headed run, would still be merged."</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"fix"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Require consistent C headers with scheme, K and budget equal to Phase 13's, cap 1000, and sets_sha256 equal to the SHA of the C sets file. Require shards == range(nshards) and no conflicting duplicates. Apply this either by calling summarize13.summarize on CQDIR and requiring headers_consistent and no conflicts, or by repeating those checks. Fail closed."</span>
+<span class="w">   </span><span class="p">},</span>
+<span class="w">   </span><span class="p">{</span>
+<span class="w">    </span><span class="nt">"id"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Y2-3"</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"severity"</span><span class="p">:</span><span class="w"> </span><span class="s2">"should"</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"location"</span><span class="p">:</span><span class="w"> </span><span class="s2">"r14c.py control_cores k7"</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"claim"</span><span class="p">:</span><span class="w"> </span><span class="s2">"k7 runs cegar with cap 300 and a 60 s limit, and only gates that the own pattern agrees with no core found. If cegar stops by TIME or CAP before the own pattern, or before an over-broad core that would cover it, the test is vacuous for that case. The gate also does not require the own pattern to be reached at all. On an EXHAUSTED run, the own pattern of a valid scheme must be residual (no certificate cell with D = +-1 can exist for it). own_residual is recorded but not gated."</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"fix"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Gate the following. For every k7 test whose state is EXHAUSTED: own_residual is true and own_excluded is false. At least a stated number of tests are EXHAUSTED (for example all R and S139 tests and at least 30 library tests). For tests that are not exhausted, report them separately and do not count them toward the 40."</span>
+<span class="w">   </span><span class="p">},</span>
+<span class="w">   </span><span class="p">{</span>
+<span class="w">    </span><span class="nt">"id"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Y2-4"</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"severity"</span><span class="p">:</span><span class="w"> </span><span class="s2">"should"</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"location"</span><span class="p">:</span><span class="w"> </span><span class="s2">"r14c.install / PINNED; PREREG Sections 3 and 5 (C statements name both runs)"</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"claim"</span><span class="p">:</span><span class="w"> </span><span class="s2">"install() checks only r14x.py and summarize13.py. The merged C statements combine Phase 13 refutations, made in P13RUN with its r17_decide.py, family138.py, sat_rebuild.py, t2core.py, pattern_solver.py and other files, with C refutations made by the Phase 14 copy of the campaign tree. Those modules are not checked against the ones that produced the Phase 13 rows. Core soundness rests on r17_decide.certificate and binomial_data being the deciding code of Phase 13."</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"fix"</span><span class="p">:</span><span class="w"> </span><span class="s2">"In run_q14.sh or in the control, require that the uninstalled X.code_sha() (already in controls.json.r14x.json) equals the code_sha256 in the headers of the P13RUN questions that are merged (Q1, Q2k3, Q2k4, Q2k5, Q3a). Have summarize14.merge record both code SHAs. Alternatively, pin the full SHA-256 of each shared module in PINNED."</span>
+<span class="w">   </span><span class="p">},</span>
+<span class="w">   </span><span class="p">{</span>
+<span class="w">    </span><span class="nt">"id"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Y2-5"</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"severity"</span><span class="p">:</span><span class="w"> </span><span class="s2">"should"</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"location"</span><span class="p">:</span><span class="w"> </span><span class="s2">"p14_driver.sh (pgrep -f \"bash p13_driver.sh\"; wait loop)"</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"claim"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Detection of a running Phase 13 driver depends on the exact command line. A v2 driver started as 'bash ./p13_driver.sh', with an absolute path or via sh is not matched. The driver would then start a second Phase 13 driver, or treat Phase 13 as finished, and the 32-process rule could be broken. The p14 driver also never checks at its own start that no Phase 13 driver is running, beyond waiting for the Q3a DONE file."</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"fix"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Detect the Phase 13 driver by a lock file it holds (flock -n on P13RUN/driver.lock, adding one if needed and recording that in the ledger), or by a pidfile plus /proc cmdline. At start, and before each C/L question, check that no run_q.sh lock in P13RUN is held."</span>
+<span class="w">   </span><span class="p">},</span>
+<span class="w">   </span><span class="p">{</span>
+<span class="w">    </span><span class="nt">"id"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Y2-6"</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"severity"</span><span class="p">:</span><span class="w"> </span><span class="s2">"should"</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"location"</span><span class="p">:</span><span class="w"> </span><span class="s2">"PREREG Section 1 ('Every library pattern is the support pattern of a valid scheme ... which control k7 uses'); collect_candidates.py; build_library.py"</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"claim"</span><span class="p">:</span><span class="w"> </span><span class="s2">"The claim is not checked anywhere. gpu_off_known candidates enter as canonical keys (masks only), with no scheme. Phase 10 dump states and HKS entries are not re-verified. k7's argument ('a core must never exclude the pattern of a known valid scheme') is only valid for patterns that really carry a scheme. An unrealizable candidate makes k7 meaningless for it, and the text overstates what was established."</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"fix"</span><span class="p">:</span><span class="w"> </span><span class="s2">"For each library pattern, store one exact scheme on it (from the dump, from HKS, or the GPU unit's scheme mapped by the pattern map) and verify it with verify.check, or the F_3 or Z[1/2] checker, in build_library. Record the field in library_index.json. Alternatively, restrict k7 and the sentence to patterns with a verified scheme and say so."</span>
+<span class="w">   </span><span class="p">},</span>
+<span class="w">   </span><span class="p">{</span>
+<span class="w">    </span><span class="nt">"id"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Y2-7"</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"severity"</span><span class="p">:</span><span class="w"> </span><span class="s2">"should"</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"location"</span><span class="p">:</span><span class="w"> </span><span class="s2">"r14c.py control_cores k6"</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"claim"</span><span class="p">:</span><span class="w"> </span><span class="s2">"k6 passes if any single-cell drop gives a failure. Dropping the certificate cell itself almost always does, because patterns agreeing only on the binomial cells can have other terms in the certificate cell. So k6 cannot show that k3's sampling has power against the dangerous bug, a missing lam-row cell (row_cells or lam bookkeeping). It also uses core_rows[2:], which includes {8, 16, 20, 22} although the text names only {3, 8, 16, 22} and k2."</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"fix"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Drop only the non-certificate (lam-row) cells and gate on at least one failure among them, recording a failure count per drop. Better still, add a mutation version of k5: rebuild the cores with one lam cell removed and require unaccounted or certificate_missing &gt; 0 on at least one k5 set. Align the set list with the text."</span>
+<span class="w">   </span><span class="p">},</span>
+<span class="w">   </span><span class="p">{</span>
+<span class="w">    </span><span class="nt">"id"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Y2-8"</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"severity"</span><span class="p">:</span><span class="w"> </span><span class="s2">"nit"</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"location"</span><span class="p">:</span><span class="w"> </span><span class="s2">"p14_driver.sh cq() (n == 0 branch); summarize14.merge (SOLVED rows)"</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"claim"</span><span class="p">:</span><span class="w"> </span><span class="s2">"When c_sets finds no open sets, cq writes DONE and skips merge, so there is no merge report from which to write the completed Phase 13 statement. A Phase 13 SOLVED set appears in merge as 'undecided', with no mention that it is a hit."</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"fix"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Run summarize14.py merge in both branches. List Phase 13 SOLVED sets as hits in the merge output."</span>
+<span class="w">   </span><span class="p">},</span>
+<span class="w">   </span><span class="p">{</span>
+<span class="w">    </span><span class="nt">"id"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Y2-9"</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"severity"</span><span class="p">:</span><span class="w"> </span><span class="s2">"nit"</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"location"</span><span class="p">:</span><span class="w"> </span><span class="s2">"core_nogoods.cegar (second_solver after the loop); r14c CEGAR_TIME_LIMIT"</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"claim"</span><span class="p">:</span><span class="w"> </span><span class="s2">"second_solver runs after the 6,600 s own limit has been checked, with no limit of its own. A slow glucose4 run at k = 6 can hit the 7,200 s hard kill, giving an UNDECIDED cegar_timeout row that discards the cores. Also, CertTimeout subclasses Exception, so a broad 'except Exception' inside R17 or its helpers could swallow it."</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"fix"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Reserve time for the second solver (for example stop the loop at 6,000 s), or bound it with solve_limited and report XCHECK_TIMEOUT as an ERROR or UNDECIDED reason. Derive CertTimeout from BaseException."</span>
+<span class="w">   </span><span class="p">},</span>
+<span class="w">   </span><span class="p">{</span>
+<span class="w">    </span><span class="nt">"id"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Y2-10"</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"severity"</span><span class="p">:</span><span class="w"> </span><span class="s2">"nit"</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"location"</span><span class="p">:</span><span class="w"> </span><span class="s2">"PREREG Section 5 ('sets closed with cores: each re-solved by glucose4'); core_nogoods.second_solver"</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"claim"</span><span class="p">:</span><span class="w"> </span><span class="s2">"The second solver rebuilds the core clauses with the same core_clause function and the same lexicographic clauses. It checks the exhaustion answer, not the clause construction. That is covered by k5, which the text should say. ALL_REFUTED sets closed only by residual no-goods have no second-solver check, as in Phase 13."</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"fix"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Add one sentence to Section 5 stating what the second solver does and does not cover."</span>
+<span class="w">   </span><span class="p">},</span>
+<span class="w">   </span><span class="p">{</span>
+<span class="w">    </span><span class="nt">"id"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Y2-11"</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"severity"</span><span class="p">:</span><span class="w"> </span><span class="s2">"nit"</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"location"</span><span class="p">:</span><span class="w"> </span><span class="s2">"PREREG Section 1 'Pilots' (k = 6 pilot 'still running when this was written')"</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"claim"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Pilot results are quoted from a run that was not finished, and no record hash is given."</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"fix"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Report the final k = 6 pilot record, or state the number of sets finished at the time of writing, and append the pilot file hashes to the ledger with the pin."</span>
+<span class="w">   </span><span class="p">},</span>
+<span class="w">   </span><span class="p">{</span>
+<span class="w">    </span><span class="nt">"id"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Y2-12"</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"severity"</span><span class="p">:</span><span class="w"> </span><span class="s2">"nit"</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"location"</span><span class="p">:</span><span class="w"> </span><span class="s2">"r14c.py K5_SETS"</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"claim"</span><span class="p">:</span><span class="w"> </span><span class="s2">"The plain counts that k5 compares against are hard-coded, not read from the Phase 13 Q0 and Q1 rows that they claim to reproduce."</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"fix"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Read the 'patterns' value of the final Q0 and Q1 rows for these sets from P13RUN (or from a pinned extract) and compare with those."</span>
+<span class="w">   </span><span class="p">},</span>
+<span class="w">   </span><span class="p">{</span>
+<span class="w">    </span><span class="nt">"id"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Y2-13"</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"severity"</span><span class="p">:</span><span class="w"> </span><span class="s2">"nit"</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"location"</span><span class="p">:</span><span class="w"> </span><span class="s2">"r14c.install INSTRUMENT; run_q14.sh gate"</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"claim"</span><span class="p">:</span><span class="w"> </span><span class="s2">"c_sets.py and p14_driver.sh define which sets are run and in what order, but they are not in code_sha, so the gate does not cover them. They are pinned only in the ledger. c_sets.py imports r14c without calling install(), so it skips the r14x and summarize13 SHA checks."</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"fix"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Add c_sets.py and p14_driver.sh to INSTRUMENT, or have the driver check their hashes against controls.json. Call r14c.install() or the PINNED check in c_sets.py."</span>
+<span class="w">   </span><span class="p">}</span>
+<span class="w">  </span><span class="p">]</span>
+<span class="w"> </span><span class="p">},</span>
+<span class="w"> </span><span class="nt">"B"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="nt">"verdict"</span><span class="p">:</span><span class="w"> </span><span class="s2">"CHANGES"</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"score"</span><span class="p">:</span><span class="w"> </span><span class="mi">7</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"summary"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Review by reading only; I ran nothing, and the pilot records, ledger entries 585/586, pv_tools, family138, sat_rebuild and the full p13_driver.sh were not in the bundle, so claims resting on them are unchecked. No blocker found. (1) The core no-good is sound. The reduction of a certificate cell uses only the recorded lam combinations: constants and ratios to class representatives. In any pattern with the same terms in the core cells those rows exist with the same coordinates, so 'rest + sum coef*monomial = 0' still holds; unrecorded representatives enter only as nonzero monomials, so extra binomial rows elsewhere cannot rescue the cell, and D stays +-1. row_cells now rebuilds every row from its cell and compares it with binomial_data's rows and rhs; a mismatch raises, cegar counts it as cert_error and the pattern becomes residual. core_clause is satisfied exactly by assignments that differ from the reference in some (slot, core cell), and fresh variables start above maxvar. Slot-wise exclusion under the non-strict lexicographic order is sound, not minimal. (2) close_set_c's decision loop, HIT writing and status logic match r14x.close_set line by line; the r14x controls now run uninstalled with consistent headers, so both round-1 blockers are resolved. What remains is should-level. Several new controls can pass without exercising what they are registered to show (k5 in the over-exclusion direction, k6, k7, k12), and the residual-cap path still has no control. summarize14.merge contradicts the registered completeness rule when Phase 13 left representatives without a row, and it does not check that the C run asked the same question. The Phase 14 tree is bound to Phase 13 only through two of its files. The second solver runs inside the cegar child's time limit, unpiloted at k = 6. The driver starts on Q3a/DONE alone. The revised controls have not been run, and k5/k6 outcomes on the chosen sets are not predictable from the pilots."</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"round1"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
+<span class="w">   </span><span class="p">{</span>
+<span class="w">    </span><span class="nt">"id"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Y1"</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"state"</span><span class="p">:</span><span class="w"> </span><span class="s2">"partly"</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"note"</span><span class="p">:</span><span class="w"> </span><span class="s2">"The frozen 22 controls now run on the uninstalled module, and k1, k2, k4 are the core versions of c7 and c1. Still missing: a control where the residual cap gives state CAP in cegar and NOT_EXHAUSTED in close_set_c (see Y25)."</span>
+<span class="w">   </span><span class="p">},</span>
+<span class="w">   </span><span class="p">{</span>
+<span class="w">    </span><span class="nt">"id"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Y2"</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"state"</span><span class="p">:</span><span class="w"> </span><span class="s2">"resolved"</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"note"</span><span class="p">:</span><span class="w"> </span><span class="s2">"X.control runs before install(), so its subprocess and in-process headers are both plain. k8 and k10 cover the installed run path through r14c.py subprocesses, and all_ok requires both parts."</span>
+<span class="w">   </span><span class="p">},</span>
+<span class="w">   </span><span class="p">{</span>
+<span class="w">    </span><span class="nt">"id"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Y3"</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"state"</span><span class="p">:</span><span class="w"> </span><span class="s2">"partly"</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"note"</span><span class="p">:</span><span class="w"> </span><span class="s2">"k5 tests core_clause itself against every plain pattern, and k7 adds feasibility preservation. But k5 exercises the 'must not exclude' direction only if some set has a pattern disagreeing with some core, and k7 does not gate on the own pattern being reached (Y22, Y23)."</span>
+<span class="w">   </span><span class="p">},</span>
+<span class="w">   </span><span class="p">{</span>
+<span class="w">    </span><span class="nt">"id"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Y4"</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"state"</span><span class="p">:</span><span class="w"> </span><span class="s2">"resolved"</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"note"</span><span class="p">:</span><span class="w"> </span><span class="s2">"row_cells rebuilds each row and rhs and compares them. It runs on every certificate in scored runs and fails to residual with cert_errors reported. Per-core replay was not adopted; given this check and R17's own lam assert I accept that."</span>
+<span class="w">   </span><span class="p">},</span>
+<span class="w">   </span><span class="p">{</span>
+<span class="w">    </span><span class="nt">"id"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Y5"</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"state"</span><span class="p">:</span><span class="w"> </span><span class="s2">"partly"</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"note"</span><span class="p">:</span><span class="w"> </span><span class="s2">"k6 is gated and uses {3,8,16,22} and k2, but the gate can be met by dropping the certificate cell alone, and {3,8,16,22} cannot contribute a failure (Y24)."</span>
+<span class="w">   </span><span class="p">},</span>
+<span class="w">   </span><span class="p">{</span>
+<span class="w">    </span><span class="nt">"id"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Y6"</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"state"</span><span class="p">:</span><span class="w"> </span><span class="s2">"partly"</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"note"</span><span class="p">:</span><span class="w"> </span><span class="s2">"build_library now checks popcount and support &lt;= 145. k7 records own_residual for library patterns but does not gate on it, and k8b accepts UNSAT, which a misread library file would also give. No byte-for-byte rebuild check (Y22)."</span>
+<span class="w">   </span><span class="p">},</span>
+<span class="w">   </span><span class="p">{</span>
+<span class="w">    </span><span class="nt">"id"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Y7"</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"state"</span><span class="p">:</span><span class="w"> </span><span class="s2">"resolved"</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"note"</span><span class="p">:</span><span class="w"> </span><span class="s2">"cq() runs C for Q1, Q2k3, Q2k4, Q2k5, Q3a before L3 and for Q3, Q4 after the Phase 13 driver ends."</span>
+<span class="w">   </span><span class="p">},</span>
+<span class="w">   </span><span class="p">{</span>
+<span class="w">    </span><span class="nt">"id"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Y8"</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"state"</span><span class="p">:</span><span class="w"> </span><span class="s2">"partly"</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"note"</span><span class="p">:</span><span class="w"> </span><span class="s2">"c_sets.py takes the complement over recomputed representatives with the SHA check. merge, however, reports incomplete whenever Phase 13 has representatives without a row, and does not compare the two headers (Y20)."</span>
+<span class="w">   </span><span class="p">},</span>
+<span class="w">   </span><span class="p">{</span>
+<span class="w">    </span><span class="nt">"id"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Y9"</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"state"</span><span class="p">:</span><span class="w"> </span><span class="s2">"resolved"</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"note"</span><span class="p">:</span><span class="w"> </span><span class="s2">"A nonzero run_q14.sh exit, a failed summary or a non-cap STOP halts; DONE follows a successful summary."</span>
+<span class="w">   </span><span class="p">},</span>
+<span class="w">   </span><span class="p">{</span>
+<span class="w">    </span><span class="nt">"id"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Y10"</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"state"</span><span class="p">:</span><span class="w"> </span><span class="s2">"resolved"</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"note"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Singleton flock, pgrep before launching Phase 13, and '&gt;&gt; driver.out' are in. The start condition on the first Phase 13 driver is a new point (Y27)."</span>
+<span class="w">   </span><span class="p">},</span>
+<span class="w">   </span><span class="p">{</span>
+<span class="w">    </span><span class="nt">"id"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Y11"</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"state"</span><span class="p">:</span><span class="w"> </span><span class="s2">"partly"</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"note"</span><span class="p">:</span><span class="w"> </span><span class="s2">"CPU-sum errors now halt (through the empty-string check after the subshell) and the overshoot is stated. Start-up CPU before c_start is still uncounted and unstated (Y31)."</span>
+<span class="w">   </span><span class="p">},</span>
+<span class="w">   </span><span class="p">{</span>
+<span class="w">    </span><span class="nt">"id"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Y12"</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"state"</span><span class="p">:</span><span class="w"> </span><span class="s2">"resolved"</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"note"</span><span class="p">:</span><span class="w"> </span><span class="s2">"The text is cut to recorded quantities and the Phase 13 Q1 comparison. I could not re-check it against pilot.jsonl and libpilot.jsonl, which are not in this bundle. The table estimates are still not labelled UNSAT-only (Y30)."</span>
+<span class="w">   </span><span class="p">},</span>
+<span class="w">   </span><span class="p">{</span>
+<span class="w">    </span><span class="nt">"id"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Y13"</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"state"</span><span class="p">:</span><span class="w"> </span><span class="s2">"resolved"</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"note"</span><span class="p">:</span><span class="w"> </span><span class="s2">"summarize14.py and library_candidates.json are pinned, the full SHAs are in the text and install() asserts them. Entries 585/586 are taken on trust. Binding of the other shared files is a new point (Y21)."</span>
+<span class="w">   </span><span class="p">},</span>
+<span class="w">   </span><span class="p">{</span>
+<span class="w">    </span><span class="nt">"id"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Y14"</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"state"</span><span class="p">:</span><span class="w"> </span><span class="s2">"resolved"</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"note"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Thread variables are set in r14c.py before imports, the control timing is stated, and k5 uses fixed small sets. The control command is still not niced (Y31)."</span>
+<span class="w">   </span><span class="p">},</span>
+<span class="w">   </span><span class="p">{</span>
+<span class="w">    </span><span class="nt">"id"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Y15"</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"state"</span><span class="p">:</span><span class="w"> </span><span class="s2">"resolved"</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"note"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Every EXHAUSTED set with cores is re-solved by glucose4 without redundant clauses; SAT gives ERROR. Its time limit and missing negative control are new points (Y26, Y28)."</span>
+<span class="w">   </span><span class="p">},</span>
+<span class="w">   </span><span class="p">{</span>
+<span class="w">    </span><span class="nt">"id"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Y16"</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"state"</span><span class="p">:</span><span class="w"> </span><span class="s2">"partly"</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"note"</span><span class="p">:</span><span class="w"> </span><span class="s2">"The text now says which controls exercise new code. k11 tests only run_child_c's kill (probably during import), not the UNDECIDED row; the TIME, no_output and certificate time-out branches have no control (Y25)."</span>
+<span class="w">   </span><span class="p">},</span>
+<span class="w">   </span><span class="p">{</span>
+<span class="w">    </span><span class="nt">"id"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Y17"</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"state"</span><span class="p">:</span><span class="w"> </span><span class="s2">"resolved"</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"note"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Stated in Section 3; summarize14 reports cores, residual and patterns_seen separately."</span>
+<span class="w">   </span><span class="p">},</span>
+<span class="w">   </span><span class="p">{</span>
+<span class="w">    </span><span class="nt">"id"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Y18"</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"state"</span><span class="p">:</span><span class="w"> </span><span class="s2">"partly"</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"note"</span><span class="p">:</span><span class="w"> </span><span class="s2">"The 900 s certificate limit and 600 s margin are in. A single k = 6 SAT call or the second solver can still pass the margin, and a hard kill still loses the cores (Y26)."</span>
+<span class="w">   </span><span class="p">},</span>
+<span class="w">   </span><span class="p">{</span>
+<span class="w">    </span><span class="nt">"id"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Y19"</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"state"</span><span class="p">:</span><span class="w"> </span><span class="s2">"resolved"</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"note"</span><span class="p">:</span><span class="w"> </span><span class="s2">"gone() is zombie-aware, the cmdline is checked (gated in k9 only, not k10), docstrings are fixed and the driver SHA is pinned. Environment paths remain hard-coded."</span>
+<span class="w">   </span><span class="p">}</span>
+<span class="w">  </span><span class="p">],</span>
+<span class="w">  </span><span class="nt">"findings"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
+<span class="w">   </span><span class="p">{</span>
+<span class="w">    </span><span class="nt">"id"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Y20"</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"severity"</span><span class="p">:</span><span class="w"> </span><span class="s2">"should"</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"location"</span><span class="p">:</span><span class="w"> </span><span class="s2">"summarize14.merge; PREREG Section 2 ('complete together with its C question'); c_sets.py"</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"claim"</span><span class="p">:</span><span class="w"> </span><span class="s2">"merge iterates over by13 only. Representatives with no Phase 13 row, which c_sets.py deliberately puts into the C question, land in 'missing' and 'c_only', and both force complete = False. Their C rows are also left out of field_class. So after a Phase 13 CPU cap (likely for Q3 and Q4) the registered rule can never be reported as met, and the ledger statement would have to be written by hand. Separately, merge never compares scheme, K and budget of the two headers, nor the C header's sets_sha256 with the recomputed open list. cq() hard-codes scheme and K, so a mis-wired C run on the other scheme with the same K would be accepted as completing the question. Conflicting duplicates are ignored."</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"fix"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Recompute the representatives as c_sets.py does, with the SHA check. For each one take the Phase 13 final row if it is UNSAT or ALL_REFUTED, else the C final row; complete iff all are decided. Compute the field class over exactly those rows. Assert equal scheme, K and budget in both headers and that the C sets_sha256 equals the recomputed complement. Require summarize13's conflicting_duplicates to be empty in both runs."</span>
+<span class="w">   </span><span class="p">},</span>
+<span class="w">   </span><span class="p">{</span>
+<span class="w">    </span><span class="nt">"id"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Y21"</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"severity"</span><span class="p">:</span><span class="w"> </span><span class="s2">"should"</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"location"</span><span class="p">:</span><span class="w"> </span><span class="s2">"r14c.install (PINNED); c_sets.py; PREREG Sections 3 and 5"</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"claim"</span><span class="p">:</span><span class="w"> </span><span class="s2">"install() pins only r14x.py and summarize13.py. The deciding code that the C questions share with Phase 13 (r17_decide.py, sat_rebuild.py, t2core.py, family138.py, pv_tools.py, pattern_solver.py, R.txt, Smirnov.txt) is read from the Phase 14 copy of the tree and compared with nothing. The installed code SHA differs from Phase 13's by construction, so the headers cannot show it either. 'C completes the Phase 13 statement' assumes the same instrument."</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"fix"</span><span class="p">:</span><span class="w"> </span><span class="s2">"In install(), before changing the module, assert that X.code_sha() equals the Phase 13 gate value from the ledger. In c_sets.py, where the module is still uninstalled, assert that X.code_sha() equals the code_sha256 of the Phase 13 header, and write both values into the merge report."</span>
+<span class="w">   </span><span class="p">},</span>
+<span class="w">   </span><span class="p">{</span>
+<span class="w">    </span><span class="nt">"id"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Y22"</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"severity"</span><span class="p">:</span><span class="w"> </span><span class="s2">"should"</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"location"</span><span class="p">:</span><span class="w"> </span><span class="s2">"r14c.control_cores k7 and k8b; PREREG Section 3"</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"claim"</span><span class="p">:</span><span class="w"> </span><span class="s2">"k7 gates on agrees(own, core) being false and on one core in total across all tests. own_residual is recorded but not gated. If core_clause, or anything else in the solver path, removed the feasible pattern, k7 would still pass. For the library, a wrong mask convention or misread file would also pass: 'own' is derived from the same file, the R tests supply the one core needed, and k8b accepts UNSAT rows on L000. The library path therefore still has no gated positive control."</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"fix"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Gate: every test with state EXHAUSTED has own_residual true, and at least about 10 tests (some of them library patterns) have state EXHAUSTED, cores &gt;= 1 and own_residual true. Add one r14c.py run on a low-support library pattern known to have a rational scheme, k = 3, budget equal to its own support, expecting SOLVED, a HIT file passing verify.check, and the library pattern's canonical key."</span>
+<span class="w">   </span><span class="p">},</span>
+<span class="w">   </span><span class="p">{</span>
+<span class="w">    </span><span class="nt">"id"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Y23"</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"severity"</span><span class="p">:</span><span class="w"> </span><span class="s2">"should"</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"location"</span><span class="p">:</span><span class="w"> </span><span class="s2">"r14c.control_cores k5 (clause_mismatch); core_nogoods.clause_excludes"</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"claim"</span><span class="p">:</span><span class="w"> </span><span class="s2">"The equality clause_excludes == agrees tests over-exclusion only on (core, pattern) pairs that disagree. On {3,8,16,22} there are none: the smoke test shows one core and all 16 patterns agreeing. If the five Q1 sets also close with a single core and no residual, k5 passes with a core_clause that excludes everything. The gate requires only cores &gt;= 1 on some set."</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"fix"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Count the pairs with agrees false and gate on a minimum (for example 100) with clause_excludes false on all of them. To guarantee such pairs exist, also evaluate each core of k2's {3,8,9,16,22} (7 cores in the pilot) against the reference patterns of the other cores, and each k5 core against a few hundred admissible patterns of another freed set of the same k."</span>
+<span class="w">   </span><span class="p">},</span>
+<span class="w">   </span><span class="p">{</span>
+<span class="w">    </span><span class="nt">"id"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Y24"</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"severity"</span><span class="p">:</span><span class="w"> </span><span class="s2">"should"</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"location"</span><span class="p">:</span><span class="w"> </span><span class="s2">"r14c.control_cores k6"</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"claim"</span><span class="p">:</span><span class="w"> </span><span class="s2">"k6 drops every core cell in turn, the certificate cell included, and gates on one failure in total. Dropping the certificate cell fails almost by construction, because verify_core then looks for a cell whose terms are free; it shows nothing about the lam cells. {3,8,16,22} cannot contribute at all: its 16 admissible patterns all agree with the full core, so a reduced core has the same agreeing set and all of them carry the certificate. Only k2's cores can give power. The loop also runs on {8,16,20,22} (core_rows[2:]), which the text does not name."</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"fix"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Report failures separately for the certificate cell and for the binomial cells. Gate on at least one failure from dropping a binomial cell. If none occurs on k2, say in Section 1 that the lam-cell identification rests on row_cells, k5 and k7 only."</span>
+<span class="w">   </span><span class="p">},</span>
+<span class="w">   </span><span class="p">{</span>
+<span class="w">    </span><span class="nt">"id"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Y25"</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"severity"</span><span class="p">:</span><span class="w"> </span><span class="s2">"should"</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"location"</span><span class="p">:</span><span class="w"> </span><span class="s2">"core_nogoods.cegar (CAP, TIME, CertTimeout branches); r14c.close_set_c; r14c.child_cegar"</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"claim"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Three result-bearing branches of the new code have no control. (a) Residual cap: the CAP state and close_set_c's NOT_EXHAUSTED. A fault here would turn a truncated set into ALL_REFUTED. This is the missing part of round-1 Y1. (b) cegar's own time limit: state TIME and the UNDECIDED row. (c) The certificate time-out: SIGALRM, CertTimeout, pattern residual. k11 tests only the parent's hard kill at 0.5 s, most likely during the child's imports."</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"fix"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Let child_cegar read an optional cert_limit from the payload, as it already does for time_limit. Add gated controls. (a) close_set_c at cap 1 on a set with at least 2 residual patterns (S139 {0,7,15} at 139, or an R quadruple at 138 from k7) gives NOT_EXHAUSTED or SOLVED with residual == 1, and cegar gives state CAP. (b) time_limit 0 on a k1 set gives state TIME and an UNDECIDED row. (c) cert_limit 0.001 on {3,8,16,22} gives cert_timeouts &gt;= 1 and 16 residual patterns, all infeasible_all_fields by the r14x decision; this is also an end-to-end equality with plain close_set."</span>
+<span class="w">   </span><span class="p">},</span>
+<span class="w">   </span><span class="p">{</span>
+<span class="w">    </span><span class="nt">"id"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Y26"</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"severity"</span><span class="p">:</span><span class="w"> </span><span class="s2">"should"</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"location"</span><span class="p">:</span><span class="w"> </span><span class="s2">"core_nogoods.cegar (xcheck after the loop); r14c CEGAR_TIMEOUT and CEGAR_TIME_LIMIT; PREREG Section 3"</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"claim"</span><span class="p">:</span><span class="w"> </span><span class="s2">"The second solver runs inside the cegar child after exhaustion, with no limit of its own. It gets whatever is left of 7,200 s, as little as 600 s, where r14x gives its second solver 3,600 s. glucose4 without redundant clauses has not been piloted at k = 6; CaDiCaL with them needs 31 to 271 s there, and one k = 6 set took 586 s. An overrun is a hard kill: the row becomes UNDECIDED 'cegar_timeout', the cores are lost and nothing shows that the second solver caused it. That is safe, but it can defeat C2_Q3a, C2_Q3 and C2_Q4, and the registration does not say what a second-solver time-out means."</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"fix"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Return the cegar result first and run the second solver as its own child from close_set_c with XCHECK_TIMEOUT. Register the outcome of a time-out: status UNDECIDED, reason xcheck_timeout, cores kept in the row. Pilot the glucose4 time on the k = 6 pilot set {3,10,14,15,16,22} before registering."</span>
+<span class="w">   </span><span class="p">},</span>
+<span class="w">   </span><span class="p">{</span>
+<span class="w">    </span><span class="nt">"id"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Y27"</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"severity"</span><span class="p">:</span><span class="w"> </span><span class="s2">"should"</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"location"</span><span class="p">:</span><span class="w"> </span><span class="s2">"p14_driver.sh (wait on Q3a/DONE; pgrep -f 'bash p13_driver.sh'); PREREG Section 4"</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"claim"</span><span class="p">:</span><span class="w"> </span><span class="s2">"The 32-process rule before C1 rests on Q3a/DONE alone. If the running Phase 13 driver was started without the UNTIL argument, or is restarted that way, it goes on to Q3 with 32 workers while Phase 14 starts up to 32. Nothing checks that the driver has exited or that no r14x.py workers remain. The pgrep pattern matches only the literal command 'bash p13_driver.sh'; a driver started with a path or another shell is not seen, including at the later launch check. If the Phase 13 driver halted before Q3a, the wait loop sleeps forever with no log line."</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"fix"</span><span class="p">:</span><span class="w"> </span><span class="s2">"After Q3a/DONE, wait until there is no Phase 13 driver and no process matching 'r14x.py run', and halt if Q3 has shard files or a held lock. Have p13_driver.sh take a lock or pid file in P13RUN and test that instead of pgrep (this needs an appended ledger entry), or match on 'p13_driver.sh' alone. Log a line every hour while waiting."</span>
+<span class="w">   </span><span class="p">},</span>
+<span class="w">   </span><span class="p">{</span>
+<span class="w">    </span><span class="nt">"id"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Y28"</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"severity"</span><span class="p">:</span><span class="w"> </span><span class="s2">"should"</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"location"</span><span class="p">:</span><span class="w"> </span><span class="s2">"r14c.control_cores k12; core_nogoods.second_solver"</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"claim"</span><span class="p">:</span><span class="w"> </span><span class="s2">"k12 checks only that the second solver answers UNSAT. A rebuild fault that makes the formula UNSAT regardless would pass k12 and hide every disagreement in scored runs. r14x's c15 has both directions; the new check has one. The check also reuses cnf_x and core_clause, so unlike r14x's xcheck (SR.cnf_for) it is independent in solver and redundant clauses only."</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"fix"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Add to k12: second_solver(R, [3,8,16,22], 137, [], []) must be SAT; and for k2, the call with one core withheld must be SAT for at least one core. Say in Section 5 that the core cross-check uses the Phase 13 encoder, not the Phase 11 one."</span>
+<span class="w">   </span><span class="p">},</span>
+<span class="w">   </span><span class="p">{</span>
+<span class="w">    </span><span class="nt">"id"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Y29"</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"severity"</span><span class="p">:</span><span class="w"> </span><span class="s2">"nit"</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"location"</span><span class="p">:</span><span class="w"> </span><span class="s2">"PREREG Section 3 (k7, k6) and Section 4 (L4 rule)"</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"claim"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Text and code disagree in small points. k7: 'the 27 of support at most 141 and every fifth of the others' gives 27 + 23 = 50 library patterns (115 others, i % 5 == 0), not 40. k6: the code also uses {8,16,20,22}. 'The monitors' 10 minutes' is up to 32 x 10 min, about 5.3 CPU-h. The registration does not say what happens if a control fails for a benign reason; k5 needs excluded &gt;= 1 on all six sets and k6 needs a failure, neither piloted."</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"fix"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Correct the count or the selection. Give the overshoot in CPU-h. Add one sentence: a failed control is changed only by a re-registration before any scored run, with the failed controls.json kept."</span>
+<span class="w">   </span><span class="p">},</span>
+<span class="w">   </span><span class="p">{</span>
+<span class="w">    </span><span class="nt">"id"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Y30"</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"severity"</span><span class="p">:</span><span class="w"> </span><span class="s2">"nit"</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"location"</span><span class="p">:</span><span class="w"> </span><span class="s2">"p14_driver.sh cq(), the summarize14 calls, unfinished(), the Phase 13 launch"</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"claim"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Operational points. (a) q() writes DONE before merge runs; if merge halts, a restarted driver skips the C question and never produces the merge report. No merge report is written when there are 0 open sets. (b) results/merge_*.json, results/summary_L3.json, summary_L4.json and controls.json are opened with 'w' and replaced on a rerun, against the append-only rule. (c) An exception in unfinished() exits 1 and is read as 'nothing left'. (d) The Phase 13 driver launched by p14_driver inherits fd 8 and holds driver.lock; a restarted p14 driver is refused, or else halts on 'a Phase 13 driver is already running' instead of going to the wait loop. (e) The table estimates are still not labelled UNSAT-only extrapolations."</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"fix"</span><span class="p">:</span><span class="w"> </span><span class="s2">"(a) Key cq() on the merge output, and always write it. (b) Use time-stamped output names as summarize13 does. (c) Exit 2 on exception and halt. (d) Launch with '8&gt;&amp;-', and on restart go to the wait loop if Q3 or Q4 is in progress. (e) Add the label."</span>
+<span class="w">   </span><span class="p">},</span>
+<span class="w">   </span><span class="p">{</span>
+<span class="w">    </span><span class="nt">"id"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Y31"</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"severity"</span><span class="p">:</span><span class="w"> </span><span class="s2">"nit"</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"location"</span><span class="p">:</span><span class="w"> </span><span class="s2">"summarize14.pattern_report and lib; r14c.close_set_c; r14x.run c_start; 'python r14c.py control'"</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"claim"</span><span class="p">:</span><span class="w"> </span><span class="s2">"(a) summarize14 reports xcheck_cores counts, but 'complete' does not require xcheck UNSAT on every ALL_REFUTED row with cores, and a second-solver SAT (an instrument failure) does not halt the driver. (b) CPU before c_start is uncounted on about 18,000 shard starts; each start imports core_nogoods with r17_decide, checks automorphisms and hashes about 160 files, plausibly around a tenth of L3's CPU. (c) The control command is not niced although Section 4 says processes run at nice 19. (d) After a CertTimeout the child keeps computing certificates in the same interpreter; if pv_tools or family138 hold module-level state, an asynchronous exception could leave it half-updated. (e) k10 does not gate on child_is_cegar."</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"fix"</span><span class="p">:</span><span class="w"> </span><span class="s2">"(a) Add 'core-closed rows without UNSAT cross-check' to the report, require 0 for complete, and halt on any xcheck SAT. (b) Measure start-up CPU once and state it in Section 4. (c) Give a nice -n 19 command line for the controls. (d) Confirm the two modules keep no mutable globals, or make every later pattern of that child residual after a time-out. (e) Add the gate."</span>
+<span class="w">   </span><span class="p">},</span>
+<span class="w">   </span><span class="p">{</span>
+<span class="w">    </span><span class="nt">"id"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Y32"</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"severity"</span><span class="p">:</span><span class="w"> </span><span class="s2">"nit"</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"location"</span><span class="p">:</span><span class="w"> </span><span class="s2">"PREREG Section 1 (core argument) and Section 5"</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"claim"</span><span class="p">:</span><span class="w"> </span><span class="s2">"The soundness paragraph leaves out the step that makes it complete: terms with no recorded combination enter only as nonzero monomials, so the reduced equation holds in any agreeing pattern whether or not those monomials merge or become constants there, and D stays +-1. Section 5 does not say that ALL_REFUTED sets with residual patterns only have no second-solver check of their exhaustion (as in Phase 13)."</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"fix"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Add both sentences."</span>
+<span class="w">   </span><span class="p">}</span>
+<span class="w">  </span><span class="p">]</span>
+<span class="w"> </span><span class="p">},</span>
+<span class="w"> </span><span class="nt">"C"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="nt">"verdict"</span><span class="p">:</span><span class="w"> </span><span class="s2">"CHANGES"</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"score"</span><span class="p">:</span><span class="w"> </span><span class="mi">7</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"summary"</span><span class="p">:</span><span class="w"> </span><span class="s2">"I re-derived the core argument and found no soundness flaw. The core (certificate cell plus the cells of every `lam` row) reproduces the certificate in any pattern with the same terms in those cells. Extra binomial rows in another pattern can only merge classes. Dead classes stay dead, a single live class stays nonzero, and if it merges into the constants the cell reduces to ±D with D = ±1. The clause is sound slot-wise, and the encoding of present/absent terms is correct. `row_cells` now rebuilds every row from its cell, which closes the misalignment risk. The revised controls are much stronger: k5 is an exact accounting against plain enumeration with an independent certificate recomputation, k7 is a feasibility-preservation control, k8-k11 cover the new run machinery, and the 22 r14x controls on the uninstalled module remove the c8 deadlock. No finding below is a blocker. Before the first scored run I would fix these: `summarize14.merge` mis-handles representatives missing in Phase 13 and never compares headers; the cegar child's time arithmetic (6,600 s + 900 s certificate + glucose re-solve vs a 7,200 s hard kill) can turn a closed set into UNDECIDED; cores are not bounded; k7's count in the code is 50 vs 40 in the text and the control can pass vacuously; and some pre-registration statements (pilot claim, estimate, hashes) need tightening. Nothing has been run with the new controls, so k5 and k6 should be run and their outcomes inspected before pinning, because both depend on data."</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"round1"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
+<span class="w">   </span><span class="p">{</span>
+<span class="w">    </span><span class="nt">"id"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Y1"</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"state"</span><span class="p">:</span><span class="w"> </span><span class="s2">"partly"</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"note"</span><span class="p">:</span><span class="w"> </span><span class="s2">"The gate deadlock is resolved: the 22 r14x controls run on the uninstalled module and the new code has its own k1-k12. The requested gated control for the new cap semantics is still missing. Nothing checks `close_set_c(R,[3,8,16,22],137,1)` → ALL_REFUTED with cores&gt;=1 and residual==0, or that the cap counts residual patterns only (NOT_EXHAUSTED on a set with &gt;cap residual patterns, e.g. R at 138). k1 and k5 use caps of 1000/5000, so the cap branch of `cegar` is not exercised."</span>
+<span class="w">   </span><span class="p">},</span>
+<span class="w">   </span><span class="p">{</span>
+<span class="w">    </span><span class="nt">"id"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Y2"</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"state"</span><span class="p">:</span><span class="w"> </span><span class="s2">"resolved"</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"note"</span><span class="p">:</span><span class="w"> </span><span class="s2">"k5 (exact clause semantics, certificate recomputed independently by `R17.certificate`, plain counts compared with Phase 13), k6 (now gated) and k7 (own pattern of a valid scheme never agrees with a core) test over-exclusion directly. Remaining weaknesses are new findings Y22 (k7 can pass vacuously) and Y26 (k6/k5 data dependence)."</span>
+<span class="w">   </span><span class="p">},</span>
+<span class="w">   </span><span class="p">{</span>
+<span class="w">    </span><span class="nt">"id"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Y3"</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"state"</span><span class="p">:</span><span class="w"> </span><span class="s2">"resolved"</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"note"</span><span class="p">:</span><span class="w"> </span><span class="s2">"`row_cells` rebuilds each row and its right-hand side from its cell via binomial_data's coordinate map and asserts equality, so misaligned cell order fails. A failure becomes a residual pattern plus `cert_errors`, which is the safe direction. The remaining sufficiency risk is covered empirically by k3 and k5."</span>
+<span class="w">   </span><span class="p">},</span>
+<span class="w">   </span><span class="p">{</span>
+<span class="w">    </span><span class="nt">"id"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Y4"</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"state"</span><span class="p">:</span><span class="w"> </span><span class="s2">"resolved"</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"note"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Section 3 and the r14c docstring now list the differences (per-pattern 900 s certificate limit, SET_DECIDE_BUDGET on residual patterns only, 'patterns' counting cores, cert_errors fields). The time arithmetic of the new design is a new finding (Y20)."</span>
+<span class="w">   </span><span class="p">},</span>
+<span class="w">   </span><span class="p">{</span>
+<span class="w">    </span><span class="nt">"id"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Y5"</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"state"</span><span class="p">:</span><span class="w"> </span><span class="s2">"resolved"</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"note"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Every set closed with cores is re-solved by glucose4, and k12 gates it. Two caveats: `second_solver` builds the core clauses with the same `core_clause`, so it checks the SAT run and not the clause logic (k3/k5/k7 cover that), and it runs inside the 7,200 s cegar child (Y20)."</span>
+<span class="w">   </span><span class="p">},</span>
+<span class="w">   </span><span class="p">{</span>
+<span class="w">    </span><span class="nt">"id"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Y6"</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"state"</span><span class="p">:</span><span class="w"> </span><span class="s2">"partly"</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"note"</span><span class="p">:</span><span class="w"> </span><span class="s2">"k7 now covers S139 at 139 and 50 library patterns at their own support, and k8b runs an end-to-end L000 case. There is still no positive soundness test (k3/k5 style: agreeing patterns carry the certificate cell) on cores found for S139 or a library pattern at budget 137. All core-sufficiency tests use R only."</span>
+<span class="w">   </span><span class="p">},</span>
+<span class="w">   </span><span class="p">{</span>
+<span class="w">    </span><span class="nt">"id"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Y7"</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"state"</span><span class="p">:</span><span class="w"> </span><span class="s2">"resolved"</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"note"</span><span class="p">:</span><span class="w"> </span><span class="s2">"k5 uses six sets with 14-197 plain patterns, requires that every plain pattern is residual or agrees with a core, and requires the clause to exclude exactly the agreeing patterns. It is a real control. Caveat: `agrees` and `core_clause` share `term`."</span>
+<span class="w">   </span><span class="p">},</span>
+<span class="w">   </span><span class="p">{</span>
+<span class="w">    </span><span class="nt">"id"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Y8"</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"state"</span><span class="p">:</span><span class="w"> </span><span class="s2">"partly"</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"note"</span><span class="p">:</span><span class="w"> </span><span class="s2">"k9 (kill), k10 (STOP gives an INTERRUPTED row with cpu_s&gt;0) and k11 (hard kill of the cegar child) are good and use r14c subprocesses. The `close_set_c` branches `cegar_timeout` and `state == TIME` that build UNDECIDED rows (patterns=None) are not exercised, because k11 only tests `run_child_c`. `time_limit` is never passed in the payload."</span>
+<span class="w">   </span><span class="p">},</span>
+<span class="w">   </span><span class="p">{</span>
+<span class="w">    </span><span class="nt">"id"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Y9"</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"state"</span><span class="p">:</span><span class="w"> </span><span class="s2">"partly"</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"note"</span><span class="p">:</span><span class="w"> </span><span class="s2">"`c_sets.py` now takes the complement (INTERRUPTED rows and missing representatives included), `summarize14.py` exists and the sets SHA is checked. `summarize14.merge` does not implement the registered completeness definition for representatives missing in Phase 13 (Y19)."</span>
+<span class="w">   </span><span class="p">},</span>
+<span class="w">   </span><span class="p">{</span>
+<span class="w">    </span><span class="nt">"id"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Y10"</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"state"</span><span class="p">:</span><span class="w"> </span><span class="s2">"partly"</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"note"</span><span class="p">:</span><span class="w"> </span><span class="s2">"The driver now runs C1/C2 in a fixed order and starts the Phase 13 driver only when none is running. Nothing asserts that a C run's scheme, K and budget equal the Phase 13 header: `cq` hardcodes 137 and `merge` compares no header fields (see Y19). A hand-started run still escapes the 32-worker rule, which is acceptable if the Section 4 text says so."</span>
+<span class="w">   </span><span class="p">},</span>
+<span class="w">   </span><span class="p">{</span>
+<span class="w">    </span><span class="nt">"id"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Y11"</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"state"</span><span class="p">:</span><span class="w"> </span><span class="s2">"resolved"</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"note"</span><span class="p">:</span><span class="w"> </span><span class="s2">"The rc of `run_q14.sh`, a failed summary and a failed CPU sum all halt, and DONE is written only after a successful summary. The `halt` inside `$(cpu_h_of)` runs in a subshell, but the `[ -n \"$used\" ] || halt` guard catches it."</span>
+<span class="w">   </span><span class="p">},</span>
+<span class="w">   </span><span class="p">{</span>
+<span class="w">    </span><span class="nt">"id"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Y12"</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"state"</span><span class="p">:</span><span class="w"> </span><span class="s2">"partly"</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"note"</span><span class="p">:</span><span class="w"> </span><span class="s2">"p13_driver v2 and the order change are in ledger entries 585 and 586, and `install()` pins the full SHA of r14x.py and summarize13.py. The other instrument files (run_q.sh, r17_decide, sat_rebuild, pattern_solver, scheme files) are covered only by the Phase 14 tree's `code_sha`. Nothing compares the Phase 14 tree's base code SHA (before `install()` extends INSTRUMENT) with the `code_sha256` in the Phase 13 headers that c_sets/merge read. A cheap check: in install(), record the base SHA, and in c_sets/merge assert it equals the Phase 13 header code_sha256."</span>
+<span class="w">   </span><span class="p">},</span>
+<span class="w">   </span><span class="p">{</span>
+<span class="w">    </span><span class="nt">"id"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Y13"</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"state"</span><span class="p">:</span><span class="w"> </span><span class="s2">"partly"</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"note"</span><span class="p">:</span><span class="w"> </span><span class="s2">"The text now says the pilot sets were not chosen by the rules and that the k=6 pilot was unfinished. The sentence 'most of the k = 6 time is the SAT answer' is still not supported by any figure shown, and no per-step times are given. The 41 and 345 CPU-h estimates still extrapolate from all-UNSAT pilots, without the SAT fraction or a range, and the static-sharding wall-time caveat is missing."</span>
+<span class="w">   </span><span class="p">},</span>
+<span class="w">   </span><span class="p">{</span>
+<span class="w">    </span><span class="nt">"id"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Y14"</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"state"</span><span class="p">:</span><span class="w"> </span><span class="s2">"resolved"</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"note"</span><span class="p">:</span><span class="w"> </span><span class="s2">"'Slot by slot' and 'sound, not minimal' are now in Section 1."</span>
+<span class="w">   </span><span class="p">},</span>
+<span class="w">   </span><span class="p">{</span>
+<span class="w">    </span><span class="nt">"id"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Y15"</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"state"</span><span class="p">:</span><span class="w"> </span><span class="s2">"resolved"</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"note"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Accepted as a nit (non-minimal cores only cost speed)."</span>
+<span class="w">   </span><span class="p">},</span>
+<span class="w">   </span><span class="p">{</span>
+<span class="w">    </span><span class="nt">"id"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Y16"</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"state"</span><span class="p">:</span><span class="w"> </span><span class="s2">"resolved"</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"note"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Controls run in the Phase 14 tree copy, `control_cores` creates results/, and `r14c.py` sets the thread variables."</span>
+<span class="w">   </span><span class="p">},</span>
+<span class="w">   </span><span class="p">{</span>
+<span class="w">    </span><span class="nt">"id"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Y17"</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"state"</span><span class="p">:</span><span class="w"> </span><span class="s2">"partly"</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"note"</span><span class="p">:</span><span class="w"> </span><span class="s2">"The resume pass now runs only if the first pass left unfinished work. `while [ ! -f \"$P13RUN/Q3a/DONE\" ]; do sleep 60; done` still has no liveness check on the Phase 13 driver (a halt there, exit 5, makes it wait forever), and there are still no wall deadlines."</span>
+<span class="w">   </span><span class="p">},</span>
+<span class="w">   </span><span class="p">{</span>
+<span class="w">    </span><span class="nt">"id"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Y18"</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"state"</span><span class="p">:</span><span class="w"> </span><span class="s2">"resolved"</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"note"</span><span class="p">:</span><span class="w"> </span><span class="s2">"The pin list and the field-class definition are now complete in Section 5."</span>
+<span class="w">   </span><span class="p">}</span>
+<span class="w">  </span><span class="p">],</span>
+<span class="w">  </span><span class="nt">"findings"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
+<span class="w">   </span><span class="p">{</span>
+<span class="w">    </span><span class="nt">"id"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Y19"</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"severity"</span><span class="p">:</span><span class="w"> </span><span class="s2">"should"</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"location"</span><span class="p">:</span><span class="w"> </span><span class="s2">"summarize14.merge (and the PREREG Section 2 completeness definition)"</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"claim"</span><span class="p">:</span><span class="w"> </span><span class="s2">"The code does not implement the registered definition (a final UNSAT/ALL_REFUTED row for every representative in one of the two runs). `missing = set(range(n)) - set(reps_idx)` counts representatives that have no Phase 13 row even when the C run decided them, `complete = not undecided and not missing`, and `c_only` (C-decided sets absent from Phase 13) forces `complete=False`. `c_sets.py` deliberately puts missing representatives into the C run, so any Phase 13 question with unprocessed representatives (for example after the 300 CPU-h cap) can never be reported complete. Those C rows are also left out of `rows`, hence out of the field class. Merge also checks no header fields: scheme, K and budget of the C header against Phase 13, C sets subset of the Phase 13 representatives, C sets SHA against `C*_sets.json`. cores, cert_errors and the xcheck tallies are not reported for merged questions. The error is on the safe side (incomplete is reported), but the promised completed statements cannot be written."</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"fix"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Recompute the representatives from the Phase 13 header (as `c_sets.py` does), take for each the final row from the Phase 13 run or else the C run, and call the question complete iff all are UNSAT/ALL_REFUTED. Include C-decided missing sets in the field class. Assert equality of scheme/K/budget (and `sets_sha256` of the C file against the hash recorded for it) and that every C set is a representative. Add cores, cert_errors, cert_timeouts and xcheck counts to the merge output. Add a control or unit test with a synthetic missing representative."</span>
+<span class="w">   </span><span class="p">},</span>
+<span class="w">   </span><span class="p">{</span>
+<span class="w">    </span><span class="nt">"id"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Y20"</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"severity"</span><span class="p">:</span><span class="w"> </span><span class="s2">"should"</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"location"</span><span class="p">:</span><span class="w"> </span><span class="s2">"r14c.CEGAR_TIMEOUT/CEGAR_TIME_LIMIT/CERT_LIMIT; core_nogoods.cegar and second_solver; PREREG Section 3"</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"claim"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Everything runs inside one child with a 7,200 s hard kill, but the own limit is 6,600 s and is checked only before each SAT call. A pattern found at 6,599 s can then spend up to 900 s in its certificate (margin 600 s &lt; 900 s), and the glucose4 re-solve (no redundant clauses, plus core clauses) then runs without any limit. Hitting the hard limit gives `cegar_timeout` UNDECIDED and throws away a set that was in fact closed. In r14x the second solver had its own 3,600 s limit and a TIMEOUT left the status unchanged. Glucose4 without the redundant clauses on a set that took CaDiCaL 48 s (or 1,629 s for the Q1 sets) may be far slower, and every core-closed set now needs it."</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"fix"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Make the certificate limit min(CERT_LIMIT, remaining time) and keep a margin larger than the certificate limit plus the second-solver limit, or give the second solver its own child with XCHECK_TIMEOUT (as r14x) and record xcheck='TIMEOUT'. Register what a TIMEOUT means (set stays ALL_REFUTED with the tally reported, or is UNDECIDED) and gate it in k12. State the margin arithmetic in Section 3. Pilot the second-solver time on {3,8,9,16,22} and on the 197-pattern set and report it."</span>
+<span class="w">   </span><span class="p">},</span>
+<span class="w">   </span><span class="p">{</span>
+<span class="w">    </span><span class="nt">"id"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Y21"</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"severity"</span><span class="p">:</span><span class="w"> </span><span class="s2">"should"</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"location"</span><span class="p">:</span><span class="w"> </span><span class="s2">"core_nogoods.cegar (cap on residual patterns only); close_set_c TIME and cegar_timeout branches"</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"claim"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Only residual patterns are capped. A set with many admissible patterns, each refuted by a different core, loops until the 6,600 s limit and ends as UNDECIDED (patterns=None) instead of NOT_EXHAUSTED, spending hours of CPU per set, and the number of cores/clauses is unbounded. The summary pattern counts then say nothing about the set. This is the registered behaviour, but the CPU estimates assume it never happens. The UNDECIDED rows built by `cegar_timeout` and `cegar_time_limit` are not exercised by any control (k11 only tests `run_child_c`)."</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"fix"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Add a bound on patterns_seen (or cores) with the state NOT_EXHAUSTED, register it in Section 3, and gate it with a control. Add a control that patches CEGAR_TIME_LIMIT/CEGAR_TIMEOUT small and checks the UNDECIDED rows and that `summarize13` handles patterns=None rows. Make the time limit a payload field."</span>
+<span class="w">   </span><span class="p">},</span>
+<span class="w">   </span><span class="p">{</span>
+<span class="w">    </span><span class="nt">"id"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Y22"</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"severity"</span><span class="p">:</span><span class="w"> </span><span class="s2">"should"</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"location"</span><span class="p">:</span><span class="w"> </span><span class="s2">"r14c.control_cores k7; PREREG Section 3 (k7)"</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"claim"</span><span class="p">:</span><span class="w"> </span><span class="s2">"(a) The code picks the 27 patterns of support at most 141 plus every fifth of the other 115 (23), so 50 library patterns, while the PREREG, the dispositions and the summary say 40; `len(k7)==len(tests)` cannot catch this. (b) k7 passes vacuously whenever cegar stops at 60 s (TIME) or CAP before the own pattern is found: `own_residual` and `state` are recorded but not gated, and the only positivity requirement is one core in the whole sum. A broken core clause that excludes the own pattern would be seen only if some core agreeing with it is found before the stop. (c) The own pattern is not checked to be admissible (budget = its support) before the test."</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"fix"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Fix the number in the text or the code. Gate k7 on: own pattern found as a residual pattern, or cegar EXHAUSTED, in at least N of the tests per scheme family (R, S139, library), and on at least one core per family. Check admissibility of `own` by `enumerate_patterns` or by the SAT encoding with assumptions. Report how many tests were conclusive."</span>
+<span class="w">   </span><span class="p">},</span>
+<span class="w">   </span><span class="p">{</span>
+<span class="w">    </span><span class="nt">"id"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Y23"</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"severity"</span><span class="p">:</span><span class="w"> </span><span class="s2">"should"</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"location"</span><span class="p">:</span><span class="w"> </span><span class="s2">"PREREG Section 1 (pilots) and Section 4 (planning estimates)"</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"claim"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Round-1 finding Y13 is only partly addressed. 'most of the k = 6 time is the SAT answer' has no data behind it (the summary gives only totals), and the L3/L4 estimates use the all-UNSAT library pilot (0.6 and 1 s per set) without a range, a SAT fraction or the support of the sampled patterns. At support 139-141 there are admissible sets with minutes of SAT time (as seen for R), and under static sharding (`pos % nshards`) one slow set idles the other 31 shards, so CPU caps do not bound wall time."</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"fix"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Delete the sentence or quote cegar seconds vs cert seconds per set from `pilot.jsonl`. Label estimates as lower bounds with a stated range, say which supports the pilot patterns had, or pilot one support-139/140 pattern at k=4 on 200 random sets. Say that wall time is not bounded and what will be done if a question runs for days."</span>
+<span class="w">   </span><span class="p">},</span>
+<span class="w">   </span><span class="p">{</span>
+<span class="w">    </span><span class="nt">"id"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Y24"</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"severity"</span><span class="p">:</span><span class="w"> </span><span class="s2">"nit"</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"location"</span><span class="p">:</span><span class="w"> </span><span class="s2">"r14c.control_cores k6 and k5"</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"claim"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Both controls depend on data that nothing has produced yet. k6 drops cells from `core_rows[2:]`, which includes {8,16,20,22} (one pattern, so no agreeing patterns to test). For {3,8,16,22} all 16 admissible patterns carry the same cell (smoke test), so a dropped cell gives no failure there. k6 can therefore pass only via k2's set, which has 7 cores. k5 requires `excluded &gt;= 1` for all six sets, which fails if one of them has only patterns with D other than ±1. If either fails, the gate cannot be satisfied without an unregistered edit."</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"fix"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Run k5 and k6 once now and record which sets produce the failure in k6 and which cells; state it in the PREREG before pinning. Optionally also test k6 on unconstrained assignments (ignoring the budget) that agree on the dropped-core cells, which gives guaranteed power."</span>
+<span class="w">   </span><span class="p">},</span>
+<span class="w">   </span><span class="p">{</span>
+<span class="w">    </span><span class="nt">"id"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Y25"</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"severity"</span><span class="p">:</span><span class="w"> </span><span class="s2">"nit"</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"location"</span><span class="p">:</span><span class="w"> </span><span class="s2">"p14_driver.sh"</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"claim"</span><span class="p">:</span><span class="w"> </span><span class="s2">"(a) The wait on Q3a/DONE has no liveness check on the Phase 13 driver. (b) `exec 8&gt; driver.lock` is inherited by the Phase 13 driver started with `nohup setsid`, so driver.lock stays held until Phase 13 ends and a restarted Phase 14 driver is refused. (c) `pgrep -f \"bash p13_driver.sh\"` depends on the exact command form (path or relative). (d) `results/` is not created by the driver, which writes results/merge_*.json and results/summary_*.json. (e) For n=0 open sets no merge report is written."</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"fix"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Add a liveness check with a log message and a halt. Start the Phase 13 driver with `8&gt;&amp;-`. Use a PID/lock file for the Phase 13 driver. Add `mkdir -p results`. Write the merge report also when n=0."</span>
+<span class="w">   </span><span class="p">},</span>
+<span class="w">   </span><span class="p">{</span>
+<span class="w">    </span><span class="nt">"id"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Y26"</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"severity"</span><span class="p">:</span><span class="w"> </span><span class="s2">"nit"</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"location"</span><span class="p">:</span><span class="w"> </span><span class="s2">"PREREG Section 5 (pin list)"</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"claim"</span><span class="p">:</span><span class="w"> </span><span class="s2">"The pin list does not contain the hashes of the generated `C*_sets.json`, the merge reports or the `summarize14.py` outputs, although the C sets depend on the state of the Phase 13 results at the time `c_sets.py` runs (the header sets SHA only pins what the C run used). A regenerated file after a Phase 13 resume would be refused only by the header check."</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"fix"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Append the SHA-256 of each `C*_sets.json` to the ledger before its C run, with the counts that `c_sets.py` printed."</span>
+<span class="w">   </span><span class="p">}</span>
+<span class="w">  </span><span class="p">]</span>
+<span class="w"> </span><span class="p">}</span>
+<span class="p">}</span>
+</pre></div>
+</div>
+</main>
+</div>
+<footer class="foot">
+<div class="foot-inner">
+<p>Built from commit <a href="https://github.com/sarang-kernel/mm3x3-sparse-schemes/tree/5148c82b0da3987cf98d650ec33b8c1ebc5b2d24"><code>5148c82b0da3</code></a> of <a href="https://github.com/sarang-kernel/mm3x3-sparse-schemes">sarang-kernel/mm3x3-sparse-schemes</a>, committed 16 December 2026, 05:33 UTC. Code is under the MIT licence; data, text and records are under CC BY 4.0. <a href="../../../../cite.html">How to cite</a>.</p>
+</div>
+</footer>
+</body>
+</html>

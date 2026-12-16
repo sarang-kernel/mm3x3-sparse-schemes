@@ -1,0 +1,343 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>test_cs7_stub.sh | Sparse rank-23 schemes</title>
+<meta name="description" content="Record of a computational search for sparse rank-23 schemes for 3x3 matrix multiplication: results, certificates, data and failures.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&family=Schibsted+Grotesk:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="../../../../assets/site.css">
+<link rel="stylesheet" href="../../../../assets/code.css">
+<script defer src="../../../../assets/site.js"></script>
+</head>
+<body data-root="../../../../">
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+<div class="top-inner">
+<a class="brand" href="../../../../index.html">Sparse rank-23 schemes<span class="brand-sub"> for 3×3 matrix multiplication</span></a>
+<nav class="nav" aria-label="Site"><a href="../../../../index.html">Overview</a><a href="../../../../results.html">Results</a><a href="../../../../paper.html">Paper</a><a href="../../../../report/index.html">Report</a><a href="../../../../phases.html">Phases</a><a href="../../../../schemes.html">Schemes</a><a href="../../../../ledger.html">Ledger</a><a href="../../../../docs/index.html">Documents</a><a href="../../../../files/index.html" aria-current="page">Files</a><a href="../../../../figures.html">Figures</a><a href="../../../../references.html">References</a><a href="../../../../downloads.html">Downloads</a><a href="../../../../search.html">Search</a></nav>
+</div>
+</header>
+<div class="frame no-side">
+
+<main id="main" class="main">
+<p class="crumbs"><a href="../../../../files/index.html">repository</a> / <a href="../../../../files/campaign/phase12_gpu/jobs/index.html">campaign/phase12_gpu/jobs</a></p><h1 class="file-h">test_cs7_stub.sh</h1><p class="meta">308 lines, 24.0 KB. <a href="https://github.com/sarang-kernel/mm3x3-sparse-schemes/blob/5148c82b0da3987cf98d650ec33b8c1ebc5b2d24/campaign/phase12_gpu/jobs/test_cs7_stub.sh">View on GitHub</a>, <a href="https://raw.githubusercontent.com/sarang-kernel/mm3x3-sparse-schemes/5148c82b0da3987cf98d650ec33b8c1ebc5b2d24/campaign/phase12_gpu/jobs/test_cs7_stub.sh">raw file</a>.</p><div class="code wide"><div class="hl"><pre><span></span><span class="ch">#!/bin/bash</span>
+<span class="c1"># dry run of change set 7 with stub commands (no GPU, no python); scratch only</span>
+<span class="nb">set</span><span class="w"> </span>-u
+<span class="nv">T</span><span class="o">=</span>/ephemeral/sarang/scratch/mm3x3_test_cs7<span class="p">;</span><span class="w"> </span>rm<span class="w"> </span>-rf<span class="w"> </span><span class="nv">$T</span><span class="p">;</span><span class="w"> </span>mkdir<span class="w"> </span>-p<span class="w"> </span><span class="nv">$T</span>/stub/bin<span class="w"> </span><span class="nv">$T</span>/keep/runs<span class="w"> </span><span class="nv">$T</span>/keep/outputs
+<span class="nv">S</span><span class="o">=</span><span class="nv">$T</span>/stub<span class="p">;</span><span class="w"> </span><span class="nv">B</span><span class="o">=</span><span class="nv">$S</span>/bin
+cat<span class="w"> </span>&gt;<span class="w"> </span><span class="nv">$S</span>/env.sh<span class="w"> </span><span class="s">&lt;&lt;EOS</span>
+<span class="s">export PATH=$B:\$PATH</span>
+<span class="s">EOS</span>
+cat<span class="w"> </span>&gt;<span class="w"> </span><span class="nv">$B</span>/python<span class="w"> </span><span class="s">&lt;&lt;'EOS'</span>
+<span class="s">#!/bin/bash</span>
+<span class="s">case "$1" in</span>
+<span class="s">  -c) echo /nonexistent ;;</span>
+<span class="s">  -) cat &gt; /dev/null; echo "CONTROL_OK 139 {}" ;;</span>
+<span class="s">  flipgpu.py) shift; out=""; seed=""; cap=""; cp=""; pp=""</span>
+<span class="s">     while [ $# -gt 0 ]; do case "$1" in --out) out=$2;; --seed) seed=$2;; --cap) cap=$2;; --cap-plus) cp=$2;; --pplus) pp=$2;; esac; shift; done</span>
+<span class="s">     echo "call out=$out seed=$seed cap=$cap/$cp pplus=$pp PERS=${PERS:-unset} CUPY=${CUPY_CACHE_DIR:-unset} pwd=$(basename $PWD)" &gt;&gt; $STUBLOG</span>
+<span class="s">     mkdir -p $out</span>
+<span class="s">     if [ "$out" = "${ALLFAIL:-none}" ]; then rmdir $out 2&gt;/dev/null; exit 1; fi</span>
+<span class="s">     if [ "$out" = "${TRYFAIL:-none}" ] &amp;&amp; [ ! -f $STUBDIR/tried_${out//\//_} ]; then touch $STUBDIR/tried_${out//\//_} $out/hitmark; exit 1; fi</span>
+<span class="s">     echo '{}' &gt; $out/summary.json; echo x &gt; $out/ckpt.npz; exit 0 ;;</span>
+<span class="s">  hitcheck.py) { [ "$2" = "${HITUNIT:-none}" ] || [ -f "$2/hitmark" ]; } &amp;&amp; echo "HIT stub $2"; exit 0 ;;</span>
+<span class="s">  *) exit 0 ;;</span>
+<span class="s">esac</span>
+<span class="s">EOS</span>
+cat<span class="w"> </span>&gt;<span class="w"> </span><span class="nv">$B</span>/gpu-run<span class="w"> </span><span class="s">&lt;&lt;'EOS'</span>
+<span class="s">#!/bin/bash</span>
+<span class="s">while [ $# -gt 0 ] &amp;&amp; [ "$1" != "--" ]; do shift; done; shift; exec "$@"</span>
+<span class="s">EOS</span>
+cat<span class="w"> </span>&gt;<span class="w"> </span><span class="nv">$B</span>/nvidia-smi<span class="w"> </span><span class="s">&lt;&lt;'EOS'</span>
+<span class="s">#!/bin/bash</span>
+<span class="s">case "$*" in *memory.free*nounits*) echo "1, 60000"; echo "4, 70000";; *) echo "0 %, 100 MiB, 80000 MiB";; esac</span>
+<span class="s">EOS</span>
+cat<span class="w"> </span>&gt;<span class="w"> </span><span class="nv">$B</span>/sleep<span class="w"> </span><span class="s">&lt;&lt;'EOS'</span>
+<span class="s">#!/bin/bash</span>
+<span class="s">exit 0</span>
+<span class="s">EOS</span>
+cat<span class="w"> </span>&gt;<span class="w"> </span><span class="nv">$B</span>/sha256sum<span class="w"> </span><span class="s">&lt;&lt;'EOS'</span>
+<span class="s">#!/bin/bash</span>
+<span class="s">exit 0</span>
+<span class="s">EOS</span>
+chmod<span class="w"> </span>+x<span class="w"> </span><span class="nv">$B</span>/*
+<span class="nb">export</span><span class="w"> </span><span class="nv">STUBDIR</span><span class="o">=</span><span class="nv">$S</span><span class="w"> </span><span class="nv">STUBLOG</span><span class="o">=</span><span class="nv">$S</span>/calls.log
+cat<span class="w"> </span>&gt;<span class="w"> </span><span class="nv">$S</span>/old.sh<span class="w"> </span><span class="s">&lt;&lt;'EOS_OLD'</span>
+<span class="s"># Block 2 ladder (PREREG 'Amendments after council round 3', Block 2 decision rules; operational amendment and code review loop X1).</span>
+<span class="s"># Usage: bash b2_ladder_cmd.sh 1            rung 1: plus probability 0.002, 0.0005, 0.0001 at cap 155/160, three seeds each</span>
+<span class="s">#        bash b2_ladder_cmd.sh 2 PPLUS      rung 2: caps 150/155 and 165/170 at the rung-1 choice PPLUS, three seeds each</span>
+<span class="s"># Every unit: 262,144 walks, exactly 30,000,000 steps per walk (--max-steps), wall limit 180 minutes, starts_strict_v2.npz,</span>
+<span class="s"># T 0.3 to 2.0, rank cap 24, record threshold 138, record gap 2e7, nbest 2000, its own seed.</span>
+<span class="s">source /ephemeral/sarang/env.sh</span>
+<span class="s">SP=$(python -c "import site;print(site.getsitepackages()[0])")</span>
+<span class="s">for d in $SP/nvidia/*; do if [ -f "$d/include/cuda_runtime.h" ]; then export CUDA_PATH=$d; break; fi; done</span>
+<span class="s">LIBS=$(ls -d $SP/nvidia/*/lib 2&gt;/dev/null | tr '\n' ':'); export LD_LIBRARY_PATH="${LIBS}${LD_LIBRARY_PATH}"</span>
+<span class="s">set +e</span>
+<span class="s">RUNG=$1; PSEL=$2</span>
+<span class="s"># arguments are checked before any GPU work (exit 4); the job exits 2 only when the ladder stopped on a failed exact check</span>
+<span class="s">if ! { [ "$RUNG" = "1" ] || { [ "$RUNG" = "2" ] &amp;&amp; [ -n "$PSEL" ]; }; }; then echo "usage: b2_ladder_cmd.sh 1 | b2_ladder_cmd.sh 2 PPLUS"; exit 4; fi</span>
+<span class="s">sha256sum PREREG_phase12.md b2_ladder_cmd.sh flipgpu.py flipgpu_kernel.cu starts_strict_v2.npz starts_school.npz ckpt_census.py \</span>
+<span class="s">  rec_census.py hitcheck.py b2_stat.py canon_maps.npy R_key.json known_keys.json</span>
+<span class="s">T0=$(date +%s); DEADLINE=$(( T0 + 36000 ))</span>
+<span class="s">PERS=/ephemeral/sarang/scratch/mm3x3_w3; JD=$(basename $PWD); mkdir -p $PERS/B2/$JD</span>
+<span class="s"># --- GPU choice and duty (as for G04: GPU 1 when it has 16 GB free, else the freest such GPU, else GPU 1; duty 0.9) ---</span>
+<span class="s">pick_gpu() { timeout 60 nvidia-smi --query-gpu=index,memory.free --format=csv,noheader,nounits | tr -d ' ' | sort -t, -k2 -nr | \</span>
+<span class="s">  awk -F, -v n=16384 '$1 ~ /^[0-9]+$/ &amp;&amp; $2 ~ /^[0-9]+$/ &amp;&amp; $2+0 &gt;= n { if (g == "") g = $1; if ($1 == 1) one = 1 } END { print (one ? 1 : (g == "" ? 1 : g)) }'; }</span>
+<span class="s">export GPU_DUTY=0.9</span>
+<span class="s">GPU=$(pick_gpu); G="gpu-run -g $GPU -m 8 -c 4 -- python flipgpu.py"; echo "control on GPU $GPU, GPU_DUTY $GPU_DUTY"</span>
+<span class="s"># --- control: schoolbook over F3, 3 minutes; the ladder runs only if it passes ---</span>
+<span class="s">$G --starts starts_school.npz --p 3 --nwalk 65536 --minutes 3 --tgt 23 --rank-cap 28 --cap 400 --cap-plus 400 --pplus 0 --tmin 0.5 --tmax 3 --rec-thr 139 --seed 31 --out ctl_school 2&gt;&amp;1 | tail -n 2</span>
+<span class="s">python - &lt;&lt;'EOF' &gt; ctl_school.verdict</span>
+<span class="s">import json, os</span>
+<span class="s">try:</span>
+<span class="s">    s = json.load(open("ctl_school/summary.json")); v = s["verify"]</span>
+<span class="s">    ok = (v["current_valid"] == v["sample"] and v["current_support_consistent"] == v["sample"] and v["best_valid"] == v["best_written"]</span>
+<span class="s">          and v["records_valid"] == v["records"] and s["min_best_support"] is not None and s["min_best_support"] &lt;= 141)</span>
+<span class="s">    print("CONTROL_OK" if ok else "CONTROL_FAILED", s["min_best_support"], json.dumps(v))</span>
+<span class="s">except Exception as e:</span>
+<span class="s">    print("CONTROL_FAILED", repr(e)[:200])</span>
+<span class="s">EOF</span>
+<span class="s">cat ctl_school.verdict</span>
+<span class="s">if ! grep -q CONTROL_OK ctl_school.verdict; then echo "control failed; ladder not run"; exit 3; fi</span>
+<span class="s"># --- unit list, seed-major so that a cut job leaves every configuration with about as many units ---</span>
+<span class="s">UNITS=()</span>
+<span class="s">if [ "$RUNG" = "1" ]; then</span>
+<span class="s">  for k in 0 1 2; do for pp in 0.002 0.0005 0.0001; do UNITS+=("$pp 155 $k"); done; done</span>
+<span class="s">elif [ "$RUNG" = "2" ] &amp;&amp; [ -n "$PSEL" ]; then</span>
+<span class="s">  for k in 0 1 2; do for cap in 150 165; do UNITS+=("$PSEL $cap $k"); done; done</span>
+<span class="s">fi</span>
+<span class="s">mkdir -p B2; LASTC=""; n=0</span>
+<span class="s">for spec in "${UNITS[@]}"; do</span>
+<span class="s">  set -- $spec; PL=$1; C=$2; K=$3; SEED=$(( 5000 + 100 * RUNG + n )); U=B2/r${RUNG}_u$(printf %02d $n)</span>
+<span class="s">  for TRY in 1 2 3; do</span>
+<span class="s">    [ $(( DEADLINE - $(date +%s) )) -lt 4500 ] &amp;&amp; { echo "$U not started: under 75 minutes to the deadline (a unit needs about 55)" &gt;&gt; B2_units.log; break 2; }</span>
+<span class="s">    # the driver's wall limit is capped by the time left, so that a slow unit still writes its summary (code review loop Y1 S4)</span>
+<span class="s">    MIN=$(( (DEADLINE - $(date +%s) - 900) / 60 )); [ $MIN -gt 180 ] &amp;&amp; MIN=180</span>
+<span class="s">    GPU=$(pick_gpu); G="gpu-run -g $GPU -m 8 -c 4 -- python flipgpu.py"</span>
+<span class="s">    echo "$U try $TRY pplus $PL cap $C seed $SEED gpu $GPU: $(timeout 30 nvidia-smi -i $GPU --query-gpu=utilization.gpu,memory.used,memory.free --format=csv,noheader 2&gt;&amp;1)" &gt;&gt; B2_units.log</span>
+<span class="s">    $G --starts starts_strict_v2.npz --p 3 --nwalk 262144 --steps 2000 --minutes $MIN --max-steps 30000000 --tgt 23 --rank-cap 24 \</span>
+<span class="s">       --cap $C --cap-plus $(( C + 5 )) --pplus $PL --tmin 0.3 --tmax 2.0 --rec-thr 138 --rec-gap 20000000 --seed $SEED --nbest 2000 \</span>
+<span class="s">       --out $U 2&gt;&amp;1 | tail -n 4 &gt; $U.out; RC=${PIPESTATUS[0]}</span>
+<span class="s">    echo "$U rc=$RC" &gt;&gt; B2_units.log</span>
+<span class="s">    [ -f $U/summary.json ] &amp;&amp; break</span>
+<span class="s">    if [ -f $U/ckpt.npz ]; then echo "$U stopped after its first checkpoint: kept as partial (not ranked)" &gt;&gt; B2_units.log; break; fi</span>
+<span class="s">    HT=$(python hitcheck.py $U 138 2&gt;&amp;1); [ -n "$HT" ] &amp;&amp; echo "$U try $TRY hitcheck: $HT" &gt;&gt; B2_units.log</span>
+<span class="s">    echo "$HT" | grep -q '^HIT' &amp;&amp; { echo "$HT" &gt; $PERS/B2/$JD/HIT_$(basename $U)_try$TRY; echo "!!! ${U}_try$TRY: $HT" | tee -a B2_units.log; }</span>
+<span class="s">    echo "$U wrote no checkpoint; kept as ${U}_try$TRY" &gt;&gt; B2_units.log; [ -d $U ] &amp;&amp; mv $U ${U}_try$TRY</span>
+<span class="s">    [ $TRY -lt 3 ] &amp;&amp; sleep 300</span>
+<span class="s">  done</span>
+<span class="s">  # hit test: strict track, support &lt;= 138 or rank &lt; 23 is an event (PREREG 'What counts')</span>
+<span class="s">  HC=$(python hitcheck.py $U 138 2&gt;&amp;1) || HC="$HC HITCHECK_ERROR"; [ -n "$HC" ] &amp;&amp; echo "$U hitcheck: $HC" &gt;&gt; B2_units.log</span>
+<span class="s">  if echo "$HC" | grep -qE '^HIT|^VERIFY_FAILED|HITCHECK_ERROR|^BAD_SUMMARY'; then echo "$HC" &gt; $PERS/B2/$JD/HIT_$(basename $U); echo "!!! $U: $HC" | tee -a B2_units.log; fi</span>
+<span class="s">  CK=$PERS/B2/$JD/$(basename $U)_ckpt.npz</span>
+<span class="s">  [ "$RC" = "2" ] &amp;&amp; [ ! -f $U/summary.json ] &amp;&amp; echo "$U rc 2 without summary.json (not an exact-check failure)" &gt;&gt; B2_units.log</span>
+<span class="s">  if { [ "$RC" = "2" ] &amp;&amp; [ -f $U/summary.json ]; } || echo "$HC" | grep -q '^VERIFY_FAILED' || grep -q 'EXACT CHECK FAILED' $U.out 2&gt;/dev/null; then</span>
+<span class="s">    [ -f $U/ckpt.npz ] &amp;&amp; mv -n $U/ckpt.npz $CK   # kept: candidates of a failed run still go to W2</span>
+<span class="s">    echo "$U failed its exact checks; ladder stopped" | tee -a B2_units.log; FAIL=2; break; fi</span>
+<span class="s">  # checkpoint to the persistent folder, then census and statistic there, one at a time</span>
+<span class="s">  [ -n "$LASTC" ] &amp;&amp; wait $LASTC</span>
+<span class="s">  ( [ -f $U/ckpt.npz ] &amp;&amp; mv -n $U/ckpt.npz $CK; [ -f $CK ] &amp;&amp; { nice -n 10 python ckpt_census.py $CK $U/ck 23 141 starts_strict_v2.npz 3 &gt; $U/ck.log 2&gt;&amp;1; \</span>
+<span class="s">      nice -n 10 python b2_stat.py $CK starts_strict_v2.npz $U/summary.json $U/stat.json 3 $PL $C &gt; $U/stat.log 2&gt;&amp;1; } ) &amp;</span>
+<span class="s">  LASTC=$!</span>
+<span class="s">  n=$(( n + 1 ))</span>
+<span class="s">done</span>
+<span class="s">[ -n "$LASTC" ] &amp;&amp; wait $LASTC</span>
+<span class="s">echo "== units"; cat B2_units.log | tail -n 60</span>
+<span class="s">echo "== statistics (config, ranked, levels)"</span>
+<span class="s">for d in B2/r${RUNG}_u*/; do python -c "import json,sys;s=json.load(open(sys.argv[1]+'stat.json'));print(sys.argv[1],s['config']['pplus'],s['config']['cap'],s['ranked'],json.dumps(s['levels']))" $d 2&gt;/dev/null || echo "$d no stat"; done</span>
+<span class="s">ls $PERS/B2/$JD/HIT_* 2&gt;/dev/null || true</span>
+<span class="s">exit ${FAIL:-0}</span>
+<span class="s">EOS_OLD</span>
+cat<span class="w"> </span>&gt;<span class="w"> </span><span class="nv">$S</span>/new.sh<span class="w"> </span><span class="s">&lt;&lt;'EOS_NEW'</span>
+<span class="s"># Block 2 ladder (PREREG 'Amendments after council round 3', Block 2 decision rules; operational amendment and code review loop X1).</span>
+<span class="s"># Usage: bash b2_ladder_cmd.sh 1            rung 1: plus probability 0.002, 0.0005, 0.0001 at cap 155/160, three seeds each</span>
+<span class="s">#        bash b2_ladder_cmd.sh 2 PPLUS      rung 2: caps 150/155 and 165/170 at the rung-1 choice PPLUS, three seeds each</span>
+<span class="s">#        bash b2_ladder_cmd.sh 3 PPLUS CAP N FIRST   long strict run: N units at one configuration, unit numbers FIRST..FIRST+N-1</span>
+<span class="s">#                                           (seed 5300 + unit number), same unit definition; a hit ends the job after that unit</span>
+<span class="s"># Every unit: 262,144 walks, exactly 30,000,000 steps per walk (--max-steps), wall limit 180 minutes, starts_strict_v2.npz,</span>
+<span class="s"># T 0.3 to 2.0, rank cap 24, record threshold 138, record gap 2e7, nbest 2000, its own seed.</span>
+<span class="s">source /ephemeral/sarang/env.sh</span>
+<span class="s">SP=$(python -c "import site;print(site.getsitepackages()[0])")</span>
+<span class="s">for d in $SP/nvidia/*; do if [ -f "$d/include/cuda_runtime.h" ]; then export CUDA_PATH=$d; break; fi; done</span>
+<span class="s">LIBS=$(ls -d $SP/nvidia/*/lib 2&gt;/dev/null | tr '\n' ':'); export LD_LIBRARY_PATH="${LIBS}${LD_LIBRARY_PATH}"</span>
+<span class="s">set +e</span>
+<span class="s">RUNG=$1; PSEL=$2; CSEL=$3; NUN=$4; FIRST=$5</span>
+<span class="s"># arguments are checked before any GPU work (exit 4); the job exits 2 only when the ladder stopped on a failed exact check,</span>
+<span class="s"># 7 when a mode-3 job stopped after a unit that reported a hit, and 8 when a mode-3 unit had three tries without a checkpoint</span>
+<span class="s">NUMRE='^(0|[1-9][0-9]*)$'   # decimal without leading zeros (a leading zero would be read as octal below)</span>
+<span class="s">if ! { [ "$RUNG" = "1" ] || { [ "$RUNG" = "2" ] &amp;&amp; [ -n "$PSEL" ]; } || { [ "$RUNG" = "3" ] &amp;&amp; [ -n "$PSEL" ] &amp;&amp; [[ "$CSEL" =~ $NUMRE ]] &amp;&amp; [[ "$NUN" =~ $NUMRE ]] &amp;&amp; [[ "$FIRST" =~ $NUMRE ]]; }; }; then</span>
+<span class="s">  echo "usage: b2_ladder_cmd.sh 1 | b2_ladder_cmd.sh 2 PPLUS | b2_ladder_cmd.sh 3 PPLUS CAP N FIRST"; exit 4; fi</span>
+<span class="s">sha256sum PREREG_phase12.md b2_ladder_cmd.sh flipgpu.py flipgpu_kernel.cu starts_strict_v2.npz starts_school.npz ckpt_census.py \</span>
+<span class="s">  rec_census.py hitcheck.py b2_stat.py canon_maps.npy R_key.json known_keys.json</span>
+<span class="s">T0=$(date +%s); DEADLINE=$(( T0 + 36000 )); [ "$RUNG" = "3" ] &amp;&amp; DEADLINE=$(( T0 + 43200 ))</span>
+<span class="s"># a unit starts only with this much time left; mode 3 keeps 90 minutes so that a started unit always gets a wall limit of 75 minutes or more</span>
+<span class="s">MARGIN=4500; [ "$RUNG" = "3" ] &amp;&amp; MARGIN=5400</span>
+<span class="s"># checkpoints go to PERS: the kept-data run folder when the caller sets it (long run), else the old scratch folder (rungs 1 and 2)</span>
+<span class="s">PERS=${PERS:-/ephemeral/sarang/scratch/mm3x3_w3}; JD=$(basename $PWD); mkdir -p $PERS/B2/$JD</span>
+<span class="s"># --- GPU choice and duty (as for G04: GPU 1 when it has 16 GB free, else the freest such GPU, else GPU 1; duty 0.9) ---</span>
+<span class="s">pick_gpu() { timeout 60 nvidia-smi --query-gpu=index,memory.free --format=csv,noheader,nounits | tr -d ' ' | sort -t, -k2 -nr | \</span>
+<span class="s">  awk -F, -v n=16384 '$1 ~ /^[0-9]+$/ &amp;&amp; $2 ~ /^[0-9]+$/ &amp;&amp; $2+0 &gt;= n { if (g == "") g = $1; if ($1 == 1) one = 1 } END { print (one ? 1 : (g == "" ? 1 : g)) }'; }</span>
+<span class="s">export GPU_DUTY=0.9</span>
+<span class="s">GPU=$(pick_gpu); G="gpu-run -g $GPU -m 8 -c 4 -- python flipgpu.py"; echo "control on GPU $GPU, GPU_DUTY $GPU_DUTY"</span>
+<span class="s"># --- control: schoolbook over F3, 3 minutes; the ladder runs only if it passes ---</span>
+<span class="s">$G --starts starts_school.npz --p 3 --nwalk 65536 --minutes 3 --tgt 23 --rank-cap 28 --cap 400 --cap-plus 400 --pplus 0 --tmin 0.5 --tmax 3 --rec-thr 139 --seed 31 --out ctl_school 2&gt;&amp;1 | tail -n 2</span>
+<span class="s">python - &lt;&lt;'EOF' &gt; ctl_school.verdict</span>
+<span class="s">import json, os</span>
+<span class="s">try:</span>
+<span class="s">    s = json.load(open("ctl_school/summary.json")); v = s["verify"]</span>
+<span class="s">    ok = (v["current_valid"] == v["sample"] and v["current_support_consistent"] == v["sample"] and v["best_valid"] == v["best_written"]</span>
+<span class="s">          and v["records_valid"] == v["records"] and s["min_best_support"] is not None and s["min_best_support"] &lt;= 141)</span>
+<span class="s">    print("CONTROL_OK" if ok else "CONTROL_FAILED", s["min_best_support"], json.dumps(v))</span>
+<span class="s">except Exception as e:</span>
+<span class="s">    print("CONTROL_FAILED", repr(e)[:200])</span>
+<span class="s">EOF</span>
+<span class="s">cat ctl_school.verdict</span>
+<span class="s">if ! grep -q CONTROL_OK ctl_school.verdict; then echo "control failed; ladder not run"; exit 3; fi</span>
+<span class="s"># --- unit list, seed-major so that a cut job leaves every configuration with about as many units ---</span>
+<span class="s">UNITS=()</span>
+<span class="s">if [ "$RUNG" = "1" ]; then</span>
+<span class="s">  for k in 0 1 2; do for pp in 0.002 0.0005 0.0001; do UNITS+=("$pp 155 $k"); done; done</span>
+<span class="s">elif [ "$RUNG" = "2" ] &amp;&amp; [ -n "$PSEL" ]; then</span>
+<span class="s">  for k in 0 1 2; do for cap in 150 165; do UNITS+=("$PSEL $cap $k"); done; done</span>
+<span class="s">elif [ "$RUNG" = "3" ]; then</span>
+<span class="s">  for k in $(seq 1 $NUN); do UNITS+=("$PSEL $CSEL $k"); done</span>
+<span class="s">fi</span>
+<span class="s">mkdir -p B2; LASTC=""; n=0; [ "$RUNG" = "3" ] &amp;&amp; n=$FIRST</span>
+<span class="s">for spec in "${UNITS[@]}"; do</span>
+<span class="s">  set -- $spec; PL=$1; C=$2; K=$3; SEED=$(( 5000 + 100 * RUNG + n )); U=B2/r${RUNG}_u$(printf %02d $n); UHIT=""</span>
+<span class="s">  for TRY in 1 2 3; do</span>
+<span class="s">    if [ $(( DEADLINE - $(date +%s) )) -lt $MARGIN ]; then</span>
+<span class="s">      if [ $TRY -eq 1 ]; then echo "$U not started: under $(( MARGIN / 60 )) minutes to the deadline (ladder units took 38 to 65 wall minutes)" &gt;&gt; B2_units.log</span>
+<span class="s">      else echo "$U try $TRY not started: under $(( MARGIN / 60 )) minutes to the deadline (unit already started; counts as killed)" &gt;&gt; B2_units.log; fi</span>
+<span class="s">      [ "$RUNG" = "3" ] &amp;&amp; [ -n "$UHIT" ] &amp;&amp; HITSTOP=7</span>
+<span class="s">      break 2; fi</span>
+<span class="s">    # the driver's wall limit is capped by the time left, so that a slow unit still writes its summary (code review loop Y1 S4)</span>
+<span class="s">    MIN=$(( (DEADLINE - $(date +%s) - 900) / 60 )); [ $MIN -gt 180 ] &amp;&amp; MIN=180</span>
+<span class="s">    GPU=$(pick_gpu); G="gpu-run -g $GPU -m 8 -c 4 -- python flipgpu.py"</span>
+<span class="s">    echo "$U try $TRY pplus $PL cap $C seed $SEED gpu $GPU: $(timeout 30 nvidia-smi -i $GPU --query-gpu=utilization.gpu,memory.used,memory.free --format=csv,noheader 2&gt;&amp;1)" &gt;&gt; B2_units.log</span>
+<span class="s">    $G --starts starts_strict_v2.npz --p 3 --nwalk 262144 --steps 2000 --minutes $MIN --max-steps 30000000 --tgt 23 --rank-cap 24 \</span>
+<span class="s">       --cap $C --cap-plus $(( C + 5 )) --pplus $PL --tmin 0.3 --tmax 2.0 --rec-thr 138 --rec-gap 20000000 --seed $SEED --nbest 2000 \</span>
+<span class="s">       --out $U 2&gt;&amp;1 | tail -n 4 &gt; $U.out; RC=${PIPESTATUS[0]}</span>
+<span class="s">    echo "$U rc=$RC" &gt;&gt; B2_units.log</span>
+<span class="s">    [ -f $U/summary.json ] &amp;&amp; break</span>
+<span class="s">    if [ -f $U/ckpt.npz ]; then echo "$U stopped after its first checkpoint: kept as partial (not ranked)" &gt;&gt; B2_units.log; break; fi</span>
+<span class="s">    HT=$(python hitcheck.py $U 138 2&gt;&amp;1); [ -n "$HT" ] &amp;&amp; echo "$U try $TRY hitcheck: $HT" &gt;&gt; B2_units.log</span>
+<span class="s">    echo "$HT" | grep -q '^HIT' &amp;&amp; { echo "$HT" &gt; $PERS/B2/$JD/HIT_$(basename $U)_try$TRY; echo "!!! ${U}_try$TRY: $HT" | tee -a B2_units.log; UHIT=1; }</span>
+<span class="s">    echo "$U wrote no checkpoint; kept as ${U}_try$TRY" &gt;&gt; B2_units.log; [ -d $U ] &amp;&amp; mv $U ${U}_try$TRY</span>
+<span class="s">    [ $TRY -lt 3 ] &amp;&amp; sleep 300</span>
+<span class="s">  done</span>
+<span class="s">  # hit test: strict track, support &lt;= 138 or rank &lt; 23 is an event (PREREG 'What counts')</span>
+<span class="s">  HC=$(python hitcheck.py $U 138 2&gt;&amp;1) || HC="$HC HITCHECK_ERROR"; [ -n "$HC" ] &amp;&amp; echo "$U hitcheck: $HC" &gt;&gt; B2_units.log</span>
+<span class="s">  if echo "$HC" | grep -qE '^HIT|^VERIFY_FAILED|HITCHECK_ERROR|^BAD_SUMMARY'; then echo "$HC" &gt; $PERS/B2/$JD/HIT_$(basename $U); echo "!!! $U: $HC" | tee -a B2_units.log; fi</span>
+<span class="s">  CK=$PERS/B2/$JD/$(basename $U)_ckpt.npz</span>
+<span class="s">  [ "$RC" = "2" ] &amp;&amp; [ ! -f $U/summary.json ] &amp;&amp; echo "$U rc 2 without summary.json (not an exact-check failure)" &gt;&gt; B2_units.log</span>
+<span class="s">  if { [ "$RC" = "2" ] &amp;&amp; [ -f $U/summary.json ]; } || echo "$HC" | grep -q '^VERIFY_FAILED' || grep -q 'EXACT CHECK FAILED' $U.out 2&gt;/dev/null; then</span>
+<span class="s">    [ -f $U/ckpt.npz ] &amp;&amp; mv -n $U/ckpt.npz $CK   # kept: candidates of a failed run still go to W2</span>
+<span class="s">    echo "$U failed its exact checks; ladder stopped" | tee -a B2_units.log; FAIL=2; break; fi</span>
+<span class="s">  # checkpoint to the persistent folder, then census and statistic there, one at a time</span>
+<span class="s">  [ -n "$LASTC" ] &amp;&amp; wait $LASTC</span>
+<span class="s">  ( [ -f $U/ckpt.npz ] &amp;&amp; mv -n $U/ckpt.npz $CK; [ -f $CK ] &amp;&amp; { nice -n 10 python ckpt_census.py $CK $U/ck 23 141 starts_strict_v2.npz 3 &gt; $U/ck.log 2&gt;&amp;1; \</span>
+<span class="s">      nice -n 10 python b2_stat.py $CK starts_strict_v2.npz $U/summary.json $U/stat.json 3 $PL $C &gt; $U/stat.log 2&gt;&amp;1; } ) &amp;</span>
+<span class="s">  LASTC=$!</span>
+<span class="s">  # mode 3: a hit in the unit or in any of its tries ends the job after this unit (exit 7), so that the states go to W2 first</span>
+<span class="s">  if [ "$RUNG" = "3" ] &amp;&amp; { echo "$HC" | grep -q '^HIT' || [ -n "$UHIT" ]; }; then echo "$U reported a hit: the long-run job stops after this unit (its states go to W2 first)" | tee -a B2_units.log; HITSTOP=7; break; fi</span>
+<span class="s">  # mode 3: three tries without a checkpoint (for example the GPU wrapper refusing at start) stop the job (exit 8), so that the</span>
+<span class="s">  # cause is looked at before more unit numbers are used up</span>
+<span class="s">  if [ "$RUNG" = "3" ] &amp;&amp; [ ! -d $U ]; then echo "$U: three tries without a checkpoint; the long-run job stops after this unit" | tee -a B2_units.log; HITSTOP=8; break; fi</span>
+<span class="s">  n=$(( n + 1 ))</span>
+<span class="s">done</span>
+<span class="s">[ -n "$LASTC" ] &amp;&amp; wait $LASTC</span>
+<span class="s">echo "== units"; cat B2_units.log | tail -n 60</span>
+<span class="s">echo "== statistics (config, ranked, levels)"</span>
+<span class="s">for d in B2/r${RUNG}_u*/; do python -c "import json,sys;s=json.load(open(sys.argv[1]+'stat.json'));print(sys.argv[1],s['config']['pplus'],s['config']['cap'],s['ranked'],json.dumps(s['levels']))" $d 2&gt;/dev/null || echo "$d no stat"; done</span>
+<span class="s">ls $PERS/B2/$JD/HIT_* 2&gt;/dev/null || true</span>
+<span class="s">exit ${FAIL:-${HITSTOP:-0}}</span>
+<span class="s">EOS_NEW</span>
+cat<span class="w"> </span>&gt;<span class="w"> </span><span class="nv">$S</span>/wrap.sh<span class="w"> </span><span class="s">&lt;&lt;'EOS_WR'</span>
+<span class="s">#!/bin/bash</span>
+<span class="s"># b2_long_job.sh -- one job of the long strict run of Block 2 (PREREG_phase12.md, 'Futility reading and long run').</span>
+<span class="s"># Usage: bash b2_long_job.sh FIRST N      units FIRST..FIRST+N-1 (within 0..35) at plus probability 0.002 and cap 165/170,</span>
+<span class="s">#                                         seed 5300 + unit number</span>
+<span class="s"># Storage rule of the shared node (17 November 2026): kept data lives in /data/ruchita-v2; each run has its own folder</span>
+<span class="s"># runs/&lt;run-id&gt; and the job runs from inside it, with checkpoints, logs and caches there; /ephemeral is scratch only.</span>
+<span class="s"># The job folder of the harness (in scratch) holds only the uploaded inputs and a copy of the small outputs for harvest.</span>
+<span class="s"># Exit status: that of the ladder (0 done or cut by the deadline, 2 failed exact check, 3 failed control, 7 stopped after a</span>
+<span class="s"># unit that reported a hit, 8 stopped after a unit whose three tries wrote no checkpoint), or 4 bad arguments, 5 refused (unit already started, or folder/archive exists), 6 setup error.</span>
+<span class="s">set -u</span>
+<span class="s">FIRST=${1:-}; NUN=${2:-}; NUMRE='^(0|[1-9][0-9]*)$'</span>
+<span class="s">if ! { [[ "$FIRST" =~ $NUMRE ]] &amp;&amp; [[ "$NUN" =~ $NUMRE ]] &amp;&amp; [ "$NUN" -ge 1 ] &amp;&amp; [ $(( FIRST + NUN - 1 )) -le 35 ]; }; then</span>
+<span class="s">  echo "usage: b2_long_job.sh FIRST N   (N &gt;= 1; units FIRST..FIRST+N-1 within 0..35)"; exit 4; fi</span>
+<span class="s">LAST=$(( FIRST + NUN - 1 )); JOB=$PWD; KEEP=/data/ruchita-v2</span>
+<span class="s">[ -d $KEEP/runs ] &amp;&amp; [ -d $KEEP/outputs ] || { echo "kept-data folders missing under $KEEP"; exit 6; }</span>
+<span class="s"># a unit number is never run twice (no replacement units): refuse if an earlier long-run job started any of these units;</span>
+<span class="s"># the ladder logs a line 'B2/r3_uKK try N ...' before every try, so units of killed jobs are found as well</span>
+<span class="s">for k in $(seq $FIRST $LAST); do</span>
+<span class="s">  if grep -qs "^B2/r3_u$(printf %02d $k) try" $KEEP/runs/B2L_*/B2_units.log; then</span>
+<span class="s">    echo "unit $k was already started by an earlier long-run job ($(grep -ls "^B2/r3_u$(printf %02d $k) try" $KEEP/runs/B2L_*/B2_units.log | head -1)); not rerun"; exit 5; fi</span>
+<span class="s">done</span>
+<span class="s"># the run id carries the start time, so a job that started no unit can be followed by another for the same units</span>
+<span class="s">RID=B2L_u$(printf %02d $FIRST)-$(printf %02d $LAST)_$(date -u +%Y%m%dT%H%MZ); RUN=$KEEP/runs/$RID</span>
+<span class="s">[ -e $KEEP/outputs/$RID.tgz ] &amp;&amp; { echo "$KEEP/outputs/$RID.tgz exists; not overwritten"; exit 5; }</span>
+<span class="s">mkdir $RUN || { echo "$RUN exists or cannot be made; a run folder is never reused"; exit 5; }</span>
+<span class="s">mkdir -p $RUN/.cache/cupy || exit 6</span>
+<span class="s">cp -p PREREG_phase12.md R_key.json b2_ladder_cmd.sh b2_stat.py canon_maps.npy ckpt_census.py flipgpu.py flipgpu_kernel.cu hitcheck.py known_keys.json rec_census.py starts_school.npz starts_strict_v2.npz $RUN/ || exit 6</span>
+<span class="s">cd $RUN || exit 6</span>
+<span class="s">export PERS=$RUN CUPY_CACHE_DIR=$RUN/.cache/cupy</span>
+<span class="s">echo "run $RID (units $FIRST to $LAST) in $RUN from job folder $JOB, $(date -u +%FT%TZ)" &gt; run_info.txt</span>
+<span class="s">timeout 60 nvidia-smi --query-gpu=index,memory.used,memory.free,utilization.gpu --format=csv,noheader &gt;&gt; run_info.txt 2&gt;&amp;1</span>
+<span class="s">bash b2_ladder_cmd.sh 3 0.002 165 $NUN $FIRST &gt; ladder.log 2&gt;&amp;1; RC=$?</span>
+<span class="s">echo "ladder exit $RC, $(date -u +%FT%TZ)" &gt;&gt; run_info.txt</span>
+<span class="s"># small outputs: one archive in outputs/ (checkpoints stay in the run folder), and a copy in the job folder for harvest</span>
+<span class="s">{ tar czf $KEEP/outputs/$RID.tgz --exclude='*.npz' --exclude='.cache' -C $KEEP/runs $RID &amp;&amp; cp -p $KEEP/outputs/$RID.tgz $JOB/; } \</span>
+<span class="s">  || echo "archive or copy-back failed; the run folder is complete" | tee -a run_info.txt</span>
+<span class="s">tail -n 80 ladder.log</span>
+<span class="s">exit $RC</span>
+<span class="s">EOS_WR</span>
+<span class="k">for</span><span class="w"> </span>f<span class="w"> </span><span class="k">in</span><span class="w"> </span>old<span class="w"> </span>new<span class="p">;</span><span class="w"> </span><span class="k">do</span><span class="w"> </span>sed<span class="w"> </span>-i<span class="w"> </span><span class="s2">"s#source /ephemeral/sarang/env.sh#source </span><span class="nv">$S</span><span class="s2">/env.sh#"</span><span class="w"> </span><span class="nv">$S</span>/<span class="nv">$f</span>.sh<span class="p">;</span><span class="w"> </span><span class="k">done</span>
+sed<span class="w"> </span>-i<span class="w"> </span><span class="s2">"s#^PERS=/ephemeral/sarang/scratch/mm3x3_w3;#PERS=</span><span class="nv">$T</span><span class="s2">/pers_old;#"</span><span class="w"> </span><span class="nv">$S</span>/old.sh<span class="p">;</span><span class="w"> </span>grep<span class="w"> </span>-c<span class="w"> </span><span class="s2">"mm3x3_w3"</span><span class="w"> </span><span class="nv">$S</span>/old.sh<span class="w"> </span><span class="nv">$S</span>/new.sh
+sed<span class="w"> </span>-i<span class="w"> </span><span class="s2">"s#KEEP=/data/ruchita-v2#KEEP=</span><span class="nv">$T</span><span class="s2">/keep#"</span><span class="w"> </span><span class="nv">$S</span>/wrap.sh
+<span class="nb">echo</span><span class="w"> </span><span class="s2">"== bash -n"</span><span class="p">;</span><span class="w"> </span><span class="k">for</span><span class="w"> </span>f<span class="w"> </span><span class="k">in</span><span class="w"> </span>old<span class="w"> </span>new<span class="w"> </span>wrap<span class="p">;</span><span class="w"> </span><span class="k">do</span><span class="w"> </span>bash<span class="w"> </span>-n<span class="w"> </span><span class="nv">$S</span>/<span class="nv">$f</span>.sh<span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="nb">echo</span><span class="w"> </span><span class="s2">"</span><span class="nv">$f</span><span class="s2"> syntax ok"</span><span class="p">;</span><span class="w"> </span><span class="k">done</span>
+run<span class="o">()</span><span class="w"> </span><span class="o">{</span><span class="w">  </span><span class="c1"># name script args...</span>
+<span class="w">  </span><span class="nb">local</span><span class="w"> </span><span class="nv">name</span><span class="o">=</span><span class="nv">$1</span><span class="p">;</span><span class="w"> </span>shift<span class="p">;</span><span class="w"> </span><span class="nb">local</span><span class="w"> </span><span class="nv">sc</span><span class="o">=</span><span class="nv">$1</span><span class="p">;</span><span class="w"> </span>shift<span class="p">;</span><span class="w"> </span>mkdir<span class="w"> </span>-p<span class="w"> </span><span class="nv">$T</span>/w_<span class="nv">$name</span><span class="p">;</span><span class="w"> </span><span class="nb">cd</span><span class="w"> </span><span class="nv">$T</span>/w_<span class="nv">$name</span><span class="p">;</span><span class="w"> </span>:<span class="w"> </span>&gt;<span class="w"> </span><span class="nv">$STUBLOG</span>
+<span class="w">  </span><span class="nv">PERS</span><span class="o">=</span><span class="nv">$T</span>/pers_<span class="nv">$name</span><span class="w"> </span>bash<span class="w"> </span><span class="nv">$S</span>/<span class="nv">$sc</span>.sh<span class="w"> </span><span class="s2">"</span><span class="nv">$@</span><span class="s2">"</span><span class="w"> </span>&gt;<span class="w"> </span>out.txt<span class="w"> </span><span class="m">2</span>&gt;<span class="p">&amp;</span><span class="m">1</span><span class="p">;</span><span class="w"> </span><span class="nb">echo</span><span class="w"> </span><span class="s2">"rc=</span><span class="nv">$?</span><span class="s2">"</span><span class="w"> </span>&gt;<span class="w"> </span>rc.txt<span class="p">;</span><span class="w"> </span>cp<span class="w"> </span><span class="nv">$STUBLOG</span><span class="w"> </span>calls.txt<span class="p">;</span><span class="w"> </span><span class="nb">cd</span><span class="w"> </span><span class="nv">$T</span><span class="p">;</span><span class="w"> </span><span class="o">}</span>
+<span class="nb">echo</span><span class="w"> </span><span class="s2">"== modes 1 and 2: old against new"</span>
+run<span class="w"> </span>o1<span class="w"> </span>old<span class="w"> </span><span class="m">1</span><span class="p">;</span><span class="w"> </span>run<span class="w"> </span>n1<span class="w"> </span>new<span class="w"> </span><span class="m">1</span><span class="p">;</span><span class="w"> </span>run<span class="w"> </span>o2<span class="w"> </span>old<span class="w"> </span><span class="m">2</span><span class="w"> </span><span class="m">0</span>.002<span class="p">;</span><span class="w"> </span>run<span class="w"> </span>n2<span class="w"> </span>new<span class="w"> </span><span class="m">2</span><span class="w"> </span><span class="m">0</span>.002
+<span class="k">for</span><span class="w"> </span>m<span class="w"> </span><span class="k">in</span><span class="w"> </span><span class="m">1</span><span class="w"> </span><span class="m">2</span><span class="p">;</span><span class="w"> </span><span class="k">do</span><span class="w"> </span>diff<span class="w"> </span>&lt;<span class="o">(</span>sed<span class="w"> </span><span class="s1">'s/ PERS=.*//'</span><span class="w"> </span><span class="nv">$T</span>/w_o<span class="nv">$m</span>/calls.txt<span class="o">)</span><span class="w"> </span>&lt;<span class="o">(</span>sed<span class="w"> </span><span class="s1">'s/ PERS=.*//'</span><span class="w"> </span><span class="nv">$T</span>/w_n<span class="nv">$m</span>/calls.txt<span class="o">)</span><span class="w"> </span>&gt;<span class="w"> </span>/dev/null<span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="nb">echo</span><span class="w"> </span><span class="s2">"mode </span><span class="nv">$m</span><span class="s2"> calls identical (</span><span class="k">$(</span>wc<span class="w"> </span>-l<span class="w"> </span>&lt;<span class="w"> </span><span class="nv">$T</span>/w_n<span class="nv">$m</span>/calls.txt<span class="k">)</span><span class="s2"> calls)"</span><span class="w"> </span><span class="o">||</span><span class="w"> </span><span class="nb">echo</span><span class="w"> </span><span class="s2">"mode </span><span class="nv">$m</span><span class="s2"> calls DIFFER"</span><span class="p">;</span><span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>diff<span class="w"> </span>&lt;<span class="o">(</span>sed<span class="w"> </span>-e<span class="w"> </span><span class="s2">"s#pers_o[0-9]#P#g"</span><span class="w"> </span>-e<span class="w"> </span><span class="s2">"s#pers_old#P#g"</span><span class="w"> </span><span class="nv">$T</span>/w_o<span class="nv">$m</span>/B2_units.log<span class="o">)</span><span class="w"> </span>&lt;<span class="o">(</span>sed<span class="w"> </span>-e<span class="w"> </span><span class="s2">"s#pers_n[0-9]#P#g"</span><span class="w"> </span><span class="nv">$T</span>/w_n<span class="nv">$m</span>/B2_units.log<span class="o">)</span><span class="w"> </span>&gt;<span class="w"> </span>/dev/null<span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="nb">echo</span><span class="w"> </span><span class="s2">"mode </span><span class="nv">$m</span><span class="s2"> B2_units.log identical"</span><span class="w"> </span><span class="o">||</span><span class="w"> </span><span class="nb">echo</span><span class="w"> </span><span class="s2">"mode </span><span class="nv">$m</span><span class="s2"> B2_units.log DIFFERS"</span><span class="p">;</span><span class="w"> </span><span class="se">\</span>
+<span class="w">  </span><span class="nb">echo</span><span class="w"> </span><span class="s2">"mode </span><span class="nv">$m</span><span class="s2"> rc old </span><span class="k">$(</span>cat<span class="w"> </span><span class="nv">$T</span>/w_o<span class="nv">$m</span>/rc.txt<span class="k">)</span><span class="s2"> new </span><span class="k">$(</span>cat<span class="w"> </span><span class="nv">$T</span>/w_n<span class="nv">$m</span>/rc.txt<span class="k">)</span><span class="s2">"</span><span class="p">;</span><span class="w"> </span><span class="k">done</span>
+<span class="nb">echo</span><span class="w"> </span><span class="s2">"== mode 3 bad arguments"</span>
+<span class="k">for</span><span class="w"> </span>a<span class="w"> </span><span class="k">in</span><span class="w"> </span><span class="s2">"3 0.002 165 9"</span><span class="w"> </span><span class="s2">"3 0.002 165 09 0"</span><span class="w"> </span><span class="s2">"3 0.002 165 9 x"</span><span class="p">;</span><span class="w"> </span><span class="k">do</span><span class="w"> </span>mkdir<span class="w"> </span>-p<span class="w"> </span><span class="nv">$T</span>/w_bad<span class="p">;</span><span class="w"> </span><span class="nb">cd</span><span class="w"> </span><span class="nv">$T</span>/w_bad<span class="p">;</span><span class="w"> </span>bash<span class="w"> </span><span class="nv">$S</span>/new.sh<span class="w"> </span><span class="nv">$a</span><span class="w"> </span>&gt;<span class="w"> </span>/dev/null<span class="w"> </span><span class="m">2</span>&gt;<span class="p">&amp;</span><span class="m">1</span><span class="p">;</span><span class="w"> </span><span class="nb">echo</span><span class="w"> </span><span class="s2">"args [</span><span class="nv">$a</span><span class="s2">] rc=</span><span class="nv">$?</span><span class="s2">"</span><span class="p">;</span><span class="w"> </span><span class="nb">cd</span><span class="w"> </span><span class="nv">$T</span><span class="p">;</span><span class="w"> </span><span class="k">done</span>
+<span class="nb">echo</span><span class="w"> </span><span class="s2">"== mode 3 units 9..11"</span>
+run<span class="w"> </span>m3<span class="w"> </span>new<span class="w"> </span><span class="m">3</span><span class="w"> </span><span class="m">0</span>.002<span class="w"> </span><span class="m">165</span><span class="w"> </span><span class="m">3</span><span class="w"> </span><span class="m">9</span><span class="p">;</span><span class="w"> </span>sed<span class="w"> </span><span class="s1">'s/ CUPY=.*//'</span><span class="w"> </span><span class="nv">$T</span>/w_m3/calls.txt<span class="w"> </span><span class="p">|</span><span class="w"> </span>grep<span class="w"> </span>-v<span class="w"> </span>ctl_school<span class="p">;</span><span class="w"> </span>cat<span class="w"> </span><span class="nv">$T</span>/w_m3/rc.txt
+<span class="nb">echo</span><span class="w"> </span><span class="s2">"== mode 3 hit in final hitcheck of u10"</span>
+<span class="nv">HITUNIT</span><span class="o">=</span>B2/r3_u10<span class="w"> </span>run<span class="w"> </span>h3<span class="w"> </span>new<span class="w"> </span><span class="m">3</span><span class="w"> </span><span class="m">0</span>.002<span class="w"> </span><span class="m">165</span><span class="w"> </span><span class="m">3</span><span class="w"> </span><span class="m">9</span><span class="p">;</span><span class="w"> </span>grep<span class="w"> </span>-c<span class="w"> </span><span class="s2">"out=B2/r3"</span><span class="w"> </span><span class="nv">$T</span>/w_h3/calls.txt<span class="p">;</span><span class="w"> </span>grep<span class="w"> </span><span class="s2">"reported a hit"</span><span class="w"> </span><span class="nv">$T</span>/w_h3/B2_units.log<span class="p">;</span><span class="w"> </span>cat<span class="w"> </span><span class="nv">$T</span>/w_h3/rc.txt
+<span class="nb">echo</span><span class="w"> </span><span class="s2">"== mode 3 hit in a failed first try of u10"</span>
+<span class="nv">TRYFAIL</span><span class="o">=</span>B2/r3_u10<span class="w"> </span>run<span class="w"> </span>t3<span class="w"> </span>new<span class="w"> </span><span class="m">3</span><span class="w"> </span><span class="m">0</span>.002<span class="w"> </span><span class="m">165</span><span class="w"> </span><span class="m">3</span><span class="w"> </span><span class="m">9</span><span class="p">;</span><span class="w"> </span>grep<span class="w"> </span><span class="s2">"out=B2/r3"</span><span class="w"> </span><span class="nv">$T</span>/w_t3/calls.txt<span class="w"> </span><span class="p">|</span><span class="w"> </span>sed<span class="w"> </span><span class="s1">'s/ PERS=.*//'</span><span class="p">;</span><span class="w"> </span>grep<span class="w"> </span>-E<span class="w"> </span><span class="s2">"hitcheck|reported a hit|kept as"</span><span class="w"> </span><span class="nv">$T</span>/w_t3/B2_units.log<span class="p">;</span><span class="w"> </span>cat<span class="w"> </span><span class="nv">$T</span>/w_t3/rc.txt
+<span class="nb">echo</span><span class="w"> </span><span class="s2">"== mode 3, all three tries of u10 without a checkpoint"</span>
+<span class="nv">ALLFAIL</span><span class="o">=</span>B2/r3_u10<span class="w"> </span>run<span class="w"> </span>a3<span class="w"> </span>new<span class="w"> </span><span class="m">3</span><span class="w"> </span><span class="m">0</span>.002<span class="w"> </span><span class="m">165</span><span class="w"> </span><span class="m">3</span><span class="w"> </span><span class="m">9</span><span class="p">;</span><span class="w"> </span>grep<span class="w"> </span>-c<span class="w"> </span><span class="s2">"out=B2/r3_u10"</span><span class="w"> </span><span class="nv">$T</span>/w_a3/calls.txt<span class="w"> </span><span class="p">|</span><span class="w"> </span>sed<span class="w"> </span><span class="s1">'s/^/tries of u10: /'</span><span class="p">;</span><span class="w"> </span>grep<span class="w"> </span>-c<span class="w"> </span><span class="s2">"out=B2/r3_u11"</span><span class="w"> </span><span class="nv">$T</span>/w_a3/calls.txt<span class="w"> </span><span class="p">|</span><span class="w"> </span>sed<span class="w"> </span><span class="s1">'s/^/calls of u11: /'</span><span class="p">;</span><span class="w"> </span>grep<span class="w"> </span><span class="s2">"three tries"</span><span class="w"> </span><span class="nv">$T</span>/w_a3/B2_units.log<span class="p">;</span><span class="w"> </span>cat<span class="w"> </span><span class="nv">$T</span>/w_a3/rc.txt
+<span class="nb">echo</span><span class="w"> </span><span class="s2">"== wrapper"</span>
+mkdir<span class="w"> </span>-p<span class="w"> </span><span class="nv">$T</span>/job<span class="p">;</span><span class="w"> </span><span class="nb">cd</span><span class="w"> </span><span class="nv">$T</span>/job<span class="p">;</span><span class="w"> </span><span class="k">for</span><span class="w"> </span>f<span class="w"> </span><span class="k">in</span><span class="w"> </span>PREREG_phase12.md<span class="w"> </span>R_key.json<span class="w"> </span>b2_ladder_cmd.sh<span class="w"> </span>b2_stat.py<span class="w"> </span>canon_maps.npy<span class="w"> </span>ckpt_census.py<span class="w"> </span>flipgpu.py<span class="w"> </span>flipgpu_kernel.cu<span class="w"> </span>hitcheck.py<span class="w"> </span>known_keys.json<span class="w"> </span>rec_census.py<span class="w"> </span>starts_school.npz<span class="w"> </span>starts_strict_v2.npz<span class="p">;</span><span class="w"> </span><span class="k">do</span><span class="w"> </span><span class="nb">echo</span><span class="w"> </span>stub<span class="w"> </span>&gt;<span class="w"> </span><span class="nv">$f</span><span class="p">;</span><span class="w"> </span><span class="k">done</span>
+cat<span class="w"> </span>&gt;<span class="w"> </span>b2_ladder_cmd.sh<span class="w"> </span><span class="s">&lt;&lt;'EOS'</span>
+<span class="s">echo "ladder args $* PERS=$PERS CUPY=$CUPY_CACHE_DIR pwd=$PWD"; mkdir -p B2/r3_u09; echo '{}' &gt; B2/r3_u09/summary.json; echo x &gt; B2/r3_u09/ckpt.npz</span>
+<span class="s">for k in $(seq $5 $(( $5 + $4 - 1 ))); do echo "B2/r3_u$(printf %02d $k) try 1 pplus 0.002 cap 165 seed $((5300 + k))" &gt;&gt; B2_units.log; done; exit 7</span>
+<span class="s">EOS</span>
+<span class="k">for</span><span class="w"> </span>a<span class="w"> </span><span class="k">in</span><span class="w"> </span><span class="s2">""</span><span class="w"> </span><span class="s2">"09 1"</span><span class="w"> </span><span class="s2">"30 7"</span><span class="w"> </span><span class="s2">"0 0"</span><span class="w"> </span><span class="s2">"x 1"</span><span class="p">;</span><span class="w"> </span><span class="k">do</span><span class="w"> </span>bash<span class="w"> </span><span class="nv">$S</span>/wrap.sh<span class="w"> </span><span class="nv">$a</span><span class="w"> </span>&gt;<span class="w"> </span>/dev/null<span class="w"> </span><span class="m">2</span>&gt;<span class="p">&amp;</span><span class="m">1</span><span class="p">;</span><span class="w"> </span><span class="nb">echo</span><span class="w"> </span><span class="s2">"wrap args [</span><span class="nv">$a</span><span class="s2">] rc=</span><span class="nv">$?</span><span class="s2">"</span><span class="p">;</span><span class="w"> </span><span class="k">done</span>
+bash<span class="w"> </span><span class="nv">$S</span>/wrap.sh<span class="w"> </span><span class="m">9</span><span class="w"> </span><span class="m">3</span><span class="w"> </span>&gt;<span class="w"> </span>w1.txt<span class="w"> </span><span class="m">2</span>&gt;<span class="p">&amp;</span><span class="m">1</span><span class="p">;</span><span class="w"> </span><span class="nb">echo</span><span class="w"> </span><span class="s2">"wrap 9 3 rc=</span><span class="nv">$?</span><span class="s2">"</span><span class="p">;</span><span class="w"> </span>grep<span class="w"> </span><span class="s2">"ladder args"</span><span class="w"> </span>w1.txt
+ls<span class="w"> </span><span class="nv">$T</span>/keep/runs<span class="p">;</span><span class="w"> </span>ls<span class="w"> </span><span class="nv">$T</span>/keep/outputs<span class="p">;</span><span class="w"> </span>ls<span class="w"> </span><span class="nv">$T</span>/job/*.tgz<span class="w"> </span><span class="m">2</span>&gt;/dev/null<span class="w"> </span><span class="p">|</span><span class="w"> </span>xargs<span class="w"> </span>-n1<span class="w"> </span>basename
+tar<span class="w"> </span>tzf<span class="w"> </span><span class="nv">$T</span>/keep/outputs/*.tgz<span class="w"> </span><span class="p">|</span><span class="w"> </span>grep<span class="w"> </span>-c<span class="w"> </span>npz<span class="w"> </span><span class="p">|</span><span class="w"> </span>sed<span class="w"> </span><span class="s1">'s/^/npz files in archive: /'</span>
+bash<span class="w"> </span><span class="nv">$S</span>/wrap.sh<span class="w"> </span><span class="m">11</span><span class="w"> </span><span class="m">2</span><span class="w"> </span>&gt;<span class="w"> </span>w2.txt<span class="w"> </span><span class="m">2</span>&gt;<span class="p">&amp;</span><span class="m">1</span><span class="p">;</span><span class="w"> </span><span class="nb">echo</span><span class="w"> </span><span class="s2">"wrap 11 2 (overlaps unit 11) rc=</span><span class="nv">$?</span><span class="s2">"</span><span class="p">;</span><span class="w"> </span>head<span class="w"> </span>-1<span class="w"> </span>w2.txt
+bash<span class="w"> </span><span class="nv">$S</span>/wrap.sh<span class="w"> </span><span class="m">12</span><span class="w"> </span><span class="m">2</span><span class="w"> </span>&gt;<span class="w"> </span>w3.txt<span class="w"> </span><span class="m">2</span>&gt;<span class="p">&amp;</span><span class="m">1</span><span class="p">;</span><span class="w"> </span><span class="nb">echo</span><span class="w"> </span><span class="s2">"wrap 12 2 rc=</span><span class="nv">$?</span><span class="s2">"</span>
+</pre></div>
+</div>
+</main>
+</div>
+<footer class="foot">
+<div class="foot-inner">
+<p>Built from commit <a href="https://github.com/sarang-kernel/mm3x3-sparse-schemes/tree/5148c82b0da3987cf98d650ec33b8c1ebc5b2d24"><code>5148c82b0da3</code></a> of <a href="https://github.com/sarang-kernel/mm3x3-sparse-schemes">sarang-kernel/mm3x3-sparse-schemes</a>, committed 16 December 2026, 05:33 UTC. Code is under the MIT licence; data, text and records are under CC BY 4.0. <a href="../../../../cite.html">How to cite</a>.</p>
+</div>
+</footer>
+</body>
+</html>

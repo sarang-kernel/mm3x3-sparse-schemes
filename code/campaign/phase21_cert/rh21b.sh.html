@@ -1,0 +1,250 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>rh21b.sh | Sparse rank-23 schemes</title>
+<meta name="description" content="Record of a computational search for sparse rank-23 schemes for 3x3 matrix multiplication: results, certificates, data and failures.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&family=Schibsted+Grotesk:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="../../../assets/site.css">
+<link rel="stylesheet" href="../../../assets/code.css">
+<script defer src="../../../assets/site.js"></script>
+</head>
+<body data-root="../../../">
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+<div class="top-inner">
+<a class="brand" href="../../../index.html">Sparse rank-23 schemes<span class="brand-sub"> for 3×3 matrix multiplication</span></a>
+<nav class="nav" aria-label="Site"><a href="../../../index.html">Overview</a><a href="../../../results.html">Results</a><a href="../../../paper.html">Paper</a><a href="../../../report/index.html">Report</a><a href="../../../phases.html">Phases</a><a href="../../../schemes.html">Schemes</a><a href="../../../ledger.html">Ledger</a><a href="../../../docs/index.html">Documents</a><a href="../../../files/index.html" aria-current="page">Files</a><a href="../../../figures.html">Figures</a><a href="../../../references.html">References</a><a href="../../../downloads.html">Downloads</a><a href="../../../search.html">Search</a></nav>
+</div>
+</header>
+<div class="frame no-side">
+
+<main id="main" class="main">
+<p class="crumbs"><a href="../../../files/index.html">repository</a> / <a href="../../../files/campaign/phase21_cert/index.html">campaign/phase21_cert</a></p><h1 class="file-h">rh21b.sh</h1><p class="meta">215 lines, 13.8 KB. <a href="https://github.com/sarang-kernel/mm3x3-sparse-schemes/blob/5148c82b0da3987cf98d650ec33b8c1ebc5b2d24/campaign/phase21_cert/rh21b.sh">View on GitHub</a>, <a href="https://raw.githubusercontent.com/sarang-kernel/mm3x3-sparse-schemes/5148c82b0da3987cf98d650ec33b8c1ebc5b2d24/campaign/phase21_cert/rh21b.sh">raw file</a>.</p><div class="code wide"><div class="hl"><pre><span></span><span class="ch">#!/bin/bash</span>
+<span class="c1"># rh21b.sh -- the rehearsal's second run (PREREG_phase21.md Section 9; rows not credited; its CPU counts in "used").  rh21.sh's</span>
+<span class="c1"># run passed every check but the pilot re-solve: its proof went to the pool's proof folder, and the pool's start-up kill of</span>
+<span class="c1"># processes naming that folder ended the solve (rh/pilot_cpu.json, rc -9).  This run, after the code review:</span>
+<span class="c1">#   1. the pool (cert21.py pool, pool limit 2, cap 80 h less the other rehearsal CPU) again on the rows of rh21.sh's run in</span>
+<span class="c1">#      ../phase21_rehearsal, with the reviewed cert21.py and summarize21.py, in rh/cert_b with proof folder</span>
+<span class="c1">#      /ephemeral/sarang/p21rh_b; the pool's self-test into rh/cert_b;</span>
+<span class="c1">#   2. at the same time the re-solve of the pilot formula of 3,8,11,13,20,22 (CaDiCaL with LRAT output, then lrat-check) with</span>
+<span class="c1">#      its proof in /ephemeral/sarang/p21rh_pilot, a folder that no pool names; every 30 s the resident memory of each pool</span>
+<span class="c1">#      step and of the re-solve is sampled into rh/mem_b.tsv; END is written when the re-solve has ended and no row of</span>
+<span class="c1">#      E21_RH waits for its job (summarize21.py pending);</span>
+<span class="c1">#   3. rh/rehearsal21b.json: rh21.sh's checks again (the shard rows, their CPU and their peak memory from the first run; the</span>
+<span class="c1">#      pool's jobs, the re-solve and their peak memory from this run; the CPU of both runs &lt;= 80 h), and rh/w21 again.</span>
+<span class="c1"># The first run's files stay.  Exit 0 if every check passes, 1 otherwise.</span>
+<span class="c1"># Usage (from campaign/phase21_cert): bash rh21b.sh   (refuses to start without rh/rehearsal21.json, with rh/cert_b, or while a</span>
+<span class="c1"># pool runs)</span>
+<span class="nb">set</span><span class="w"> </span>-u
+<span class="nv">HERE</span><span class="o">=</span><span class="k">$(</span><span class="nb">cd</span><span class="w"> </span><span class="s2">"</span><span class="k">$(</span>dirname<span class="w"> </span><span class="s2">"</span><span class="nv">$0</span><span class="s2">"</span><span class="k">)</span><span class="s2">"</span><span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="nb">pwd</span><span class="w"> </span>-P<span class="k">)</span>
+<span class="nv">RHD</span><span class="o">=</span><span class="s2">"</span><span class="nv">$HERE</span><span class="s2">/../phase21_rehearsal"</span>
+<span class="nv">OUT</span><span class="o">=</span><span class="s2">"</span><span class="nv">$HERE</span><span class="s2">/rh"</span>
+<span class="nv">PRF</span><span class="o">=</span>/ephemeral/sarang/p21rh_b
+<span class="nv">PILOTPRF</span><span class="o">=</span>/ephemeral/sarang/p21rh_pilot
+<span class="nv">TOOLS</span><span class="o">=</span>/ephemeral/sarang/p20tools/bin
+<span class="nv">PILOT</span><span class="o">=</span><span class="s2">"</span><span class="nv">$HERE</span><span class="s2">/../phase20_strata/cert/work/3,8,11,13,20,22"</span>
+<span class="o">[</span><span class="w"> </span>-f<span class="w"> </span><span class="s2">"</span><span class="nv">$OUT</span><span class="s2">/rehearsal21.json"</span><span class="w"> </span><span class="o">]</span><span class="w"> </span><span class="o">||</span><span class="w"> </span><span class="o">{</span><span class="w"> </span><span class="nb">echo</span><span class="w"> </span><span class="s2">"no first run (rh/rehearsal21.json)"</span><span class="p">;</span><span class="w"> </span><span class="nb">exit</span><span class="w"> </span><span class="m">1</span><span class="p">;</span><span class="w"> </span><span class="o">}</span>
+<span class="o">[</span><span class="w"> </span>-f<span class="w"> </span><span class="s2">"</span><span class="nv">$PILOT</span><span class="s2">/formula.cnf"</span><span class="w"> </span><span class="o">]</span><span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="o">[</span><span class="w"> </span>-f<span class="w"> </span><span class="s2">"</span><span class="nv">$PILOT</span><span class="s2">/digest.log"</span><span class="w"> </span><span class="o">]</span><span class="w"> </span><span class="o">||</span><span class="w"> </span><span class="o">{</span><span class="w"> </span><span class="nb">echo</span><span class="w"> </span><span class="s2">"the pilot's formula.cnf or digest.log is missing"</span><span class="p">;</span><span class="w"> </span><span class="nb">exit</span><span class="w"> </span><span class="m">1</span><span class="p">;</span><span class="w"> </span><span class="o">}</span>
+<span class="o">[</span><span class="w"> </span>!<span class="w"> </span>-e<span class="w"> </span><span class="s2">"</span><span class="nv">$OUT</span><span class="s2">/cert_b"</span><span class="w"> </span><span class="o">]</span><span class="w"> </span><span class="o">||</span><span class="w"> </span><span class="o">{</span><span class="w"> </span><span class="nb">echo</span><span class="w"> </span><span class="s2">"</span><span class="nv">$OUT</span><span class="s2">/cert_b exists"</span><span class="p">;</span><span class="w"> </span><span class="nb">exit</span><span class="w"> </span><span class="m">1</span><span class="p">;</span><span class="w"> </span><span class="o">}</span>
+!<span class="w"> </span>pgrep<span class="w"> </span>-u<span class="w"> </span><span class="s2">"</span><span class="k">$(</span>id<span class="w"> </span>-u<span class="k">)</span><span class="s2">"</span><span class="w"> </span>-f<span class="w"> </span><span class="s2">"cert21\.py pool"</span><span class="w"> </span>&gt;<span class="w"> </span>/dev/null<span class="w"> </span><span class="o">||</span><span class="w"> </span><span class="o">{</span><span class="w"> </span><span class="nb">echo</span><span class="w"> </span><span class="s2">"a pool runs"</span><span class="p">;</span><span class="w"> </span><span class="nb">exit</span><span class="w"> </span><span class="m">1</span><span class="p">;</span><span class="w"> </span><span class="o">}</span>
+<span class="nb">set</span><span class="w"> </span>+u<span class="p">;</span><span class="w"> </span><span class="nb">source</span><span class="w"> </span><span class="s2">"</span><span class="si">${</span><span class="nv">P21_ENV</span><span class="k">:-</span><span class="p">/ephemeral/sarang/env.sh</span><span class="si">}</span><span class="s2">"</span><span class="p">;</span><span class="w"> </span><span class="nb">set</span><span class="w"> </span>-u
+<span class="nb">export</span><span class="w"> </span><span class="nv">PYTHONPATH</span><span class="o">=</span><span class="si">${</span><span class="nv">P21_PYTHONPATH</span><span class="k">:-</span><span class="p">/ephemeral/sarang/envs/satlib</span><span class="si">}</span>
+<span class="nb">export</span><span class="w"> </span><span class="nv">OPENBLAS_NUM_THREADS</span><span class="o">=</span><span class="m">1</span><span class="w"> </span><span class="nv">OMP_NUM_THREADS</span><span class="o">=</span><span class="m">1</span><span class="w"> </span><span class="nv">MKL_NUM_THREADS</span><span class="o">=</span><span class="m">1</span><span class="w"> </span><span class="nv">NUMEXPR_NUM_THREADS</span><span class="o">=</span><span class="m">1</span><span class="w"> </span><span class="nv">VECLIB_MAXIMUM_THREADS</span><span class="o">=</span><span class="m">1</span><span class="w"> </span><span class="nv">GOTO_NUM_THREADS</span><span class="o">=</span><span class="m">1</span>
+<span class="nv">RHD</span><span class="o">=</span><span class="k">$(</span><span class="nb">cd</span><span class="w"> </span><span class="s2">"</span><span class="nv">$RHD</span><span class="s2">"</span><span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="nb">pwd</span><span class="w"> </span>-P<span class="k">)</span>
+mkdir<span class="w"> </span>-p<span class="w"> </span><span class="s2">"</span><span class="nv">$OUT</span><span class="s2">/cert_b"</span><span class="w"> </span><span class="s2">"</span><span class="nv">$PRF</span><span class="s2">"</span><span class="w"> </span><span class="s2">"</span><span class="nv">$PILOTPRF</span><span class="s2">"</span>
+<span class="nv">LOG</span><span class="o">=</span><span class="s2">"</span><span class="nv">$OUT</span><span class="s2">/rh21b.log"</span>
+say<span class="o">()</span><span class="w"> </span><span class="o">{</span><span class="w"> </span><span class="nb">echo</span><span class="w"> </span><span class="s2">"</span><span class="k">$(</span>date<span class="w"> </span>-u<span class="w"> </span>+%FT%TZ<span class="k">)</span><span class="s2"> </span><span class="nv">$*</span><span class="s2">"</span><span class="w"> </span><span class="p">|</span><span class="w"> </span>tee<span class="w"> </span>-a<span class="w"> </span><span class="s2">"</span><span class="nv">$LOG</span><span class="s2">"</span><span class="p">;</span><span class="w"> </span><span class="o">}</span>
+bash<span class="w"> </span><span class="s2">"</span><span class="nv">$HERE</span><span class="s2">/check_cores21.sh"</span><span class="w"> </span><span class="s2">"</span><span class="nv">$RHD</span><span class="s2">"</span><span class="w"> </span>&gt;&gt;<span class="w"> </span><span class="s2">"</span><span class="nv">$LOG</span><span class="s2">"</span><span class="w"> </span><span class="m">2</span>&gt;<span class="p">&amp;</span><span class="m">1</span><span class="w"> </span><span class="o">||</span><span class="w"> </span><span class="o">{</span><span class="w"> </span>say<span class="w"> </span><span class="s2">"the rehearsal copy fails check_cores21.sh"</span><span class="p">;</span><span class="w"> </span><span class="nb">exit</span><span class="w"> </span><span class="m">1</span><span class="p">;</span><span class="w"> </span><span class="o">}</span>
+say<span class="w"> </span><span class="s2">"rehearsal copy </span><span class="nv">$RHD</span><span class="s2">: check_cores21.sh passed; cert21.py </span><span class="k">$(</span>sha256sum<span class="w"> </span>&lt;<span class="w"> </span><span class="s2">"</span><span class="nv">$HERE</span><span class="s2">/cert21.py"</span><span class="w"> </span><span class="p">|</span><span class="w"> </span>cut<span class="w"> </span>-c1-64<span class="k">)</span><span class="s2">, summarize21.py </span><span class="k">$(</span>sha256sum<span class="w"> </span>&lt;<span class="w"> </span><span class="s2">"</span><span class="nv">$HERE</span><span class="s2">/summarize21.py"</span><span class="w"> </span><span class="p">|</span><span class="w"> </span>cut<span class="w"> </span>-c1-64<span class="k">)</span><span class="s2">"</span>
+<span class="nb">export</span><span class="w"> </span><span class="nv">P21_CORES</span><span class="o">=</span><span class="s2">"</span><span class="nv">$RHD</span><span class="s2">"</span><span class="w"> </span><span class="nv">P21_QROOT</span><span class="o">=</span><span class="s2">"</span><span class="nv">$RHD</span><span class="s2">"</span><span class="w"> </span><span class="nv">P21_CERT_DIR</span><span class="o">=</span><span class="s2">"</span><span class="nv">$OUT</span><span class="s2">/cert_b"</span><span class="w"> </span><span class="nv">P21_PROOFS</span><span class="o">=</span><span class="s2">"</span><span class="nv">$PRF</span><span class="s2">"</span>
+python<span class="w"> </span><span class="s2">"</span><span class="nv">$HERE</span><span class="s2">/cert21.py"</span><span class="w"> </span>selftest<span class="w"> </span>&gt;&gt;<span class="w"> </span><span class="s2">"</span><span class="nv">$LOG</span><span class="s2">"</span><span class="w"> </span><span class="m">2</span>&gt;<span class="p">&amp;</span><span class="m">1</span><span class="w"> </span><span class="o">||</span><span class="w"> </span><span class="o">{</span><span class="w"> </span>say<span class="w"> </span><span class="s2">"the tools' self-test failed"</span><span class="p">;</span><span class="w"> </span><span class="nb">exit</span><span class="w"> </span><span class="m">1</span><span class="p">;</span><span class="w"> </span><span class="o">}</span>
+<span class="nb">echo</span><span class="w"> </span><span class="m">2</span><span class="w"> </span>&gt;<span class="w"> </span><span class="s2">"</span><span class="nv">$OUT</span><span class="s2">/cert_b/pool_limit"</span>
+capfiles<span class="o">()</span><span class="w"> </span><span class="o">{</span><span class="w">  </span><span class="c1"># cap.json (80 h) and other_used.json (the rehearsal's shard CPU, the first pool's and the re-solves') for the pool</span>
+<span class="w">  </span>python<span class="w"> </span>-<span class="w"> </span><span class="s2">"</span><span class="nv">$RHD</span><span class="s2">"</span><span class="w"> </span><span class="s2">"</span><span class="nv">$OUT</span><span class="s2">"</span><span class="w"> </span><span class="s">&lt;&lt;'EOF'</span>
+<span class="s">import glob, json, os, sys, time</span>
+<span class="s">rhd, out = sys.argv[1:3]</span>
+<span class="s">u = sum(json.load(open(f))["cpu_s"] for f in glob.glob(os.path.join(rhd, "E21_*", "cpu_*.json")))</span>
+<span class="s">u += sum(json.load(open(f))["cpu_s"] for f in glob.glob(os.path.join(out, "pilot_cpu*.json")))</span>
+<span class="s">p = os.path.join(out, "cert", "cpu.json")</span>
+<span class="s">u += json.load(open(p))["cpu_s"] if os.path.exists(p) else 0.0</span>
+<span class="s">for n, v in (("cap.json", {"cap_h": 80.0}), ("other_used.json", {"cpu_s": u, "at": time.time()})):</span>
+<span class="s">    json.dump(v, open(os.path.join(out, "cert_b", n + ".part"), "w")); os.replace(os.path.join(out, "cert_b", n + ".part"), os.path.join(out, "cert_b", n))</span>
+<span class="s">EOF</span>
+<span class="o">}</span>
+capfiles
+python3<span class="w"> </span>-<span class="w"> </span><span class="s2">"</span><span class="nv">$OUT</span><span class="s2">"</span><span class="w"> </span><span class="s2">"</span><span class="nv">$PRF</span><span class="s2">"</span><span class="w"> </span><span class="s2">"</span><span class="nv">$PILOTPRF</span><span class="s2">"</span><span class="w"> </span><span class="s">&lt;&lt;'EOF' &amp;</span>
+<span class="s">import os, sys, time</span>
+<span class="s">out, prf, pprf = sys.argv[1:4]</span>
+<span class="s">def procs():</span>
+<span class="s">    P = {}</span>
+<span class="s">    for p in os.listdir("/proc"):</span>
+<span class="s">        if p.isdigit():</span>
+<span class="s">            try:</span>
+<span class="s">                st = open("/proc/%s/stat" % p).read().rsplit(")", 1)[1].split()</span>
+<span class="s">                cmd = open("/proc/%s/cmdline" % p, "rb").read().replace(b"\0", b" ").decode("utf-8", "replace")</span>
+<span class="s">                P[int(p)] = (int(st[1]), int(st[21]) * os.sysconf("SC_PAGE_SIZE") // 1024, cmd)</span>
+<span class="s">            except (OSError, IndexError, ValueError):</span>
+<span class="s">                pass</span>
+<span class="s">    return P</span>
+<span class="s">mark = lambda c: "pool" if ((out + "/cert_b/work") in c or (prf + "/") in c) else "pilot" if (pprf + "/") in c else None</span>
+<span class="s">f = open(os.path.join(out, "mem_b.tsv"), "a")</span>
+<span class="s">while not os.path.exists(os.path.join(out, "SAMPLER_END_B")):</span>
+<span class="s">    P = procs(); kids = {}</span>
+<span class="s">    for p, (pp, r, c) in P.items():</span>
+<span class="s">        kids.setdefault(pp, []).append(p)</span>
+<span class="s">    t = time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())</span>
+<span class="s">    for p, (pp, r, c) in P.items():</span>
+<span class="s">        kind = mark(c)</span>
+<span class="s">        if kind is None or (pp in P and mark(P[pp][2]) == kind):</span>
+<span class="s">            continue</span>
+<span class="s">        st, tot, n = [p], 0, 0</span>
+<span class="s">        while st:</span>
+<span class="s">            q = st.pop(); tot += P[q][1] if q in P else 0; n += 1; st += kids.get(q, [])</span>
+<span class="s">        f.write("%s\t%s\t%d\t%d\t%d\t%s\n" % (t, kind, p, tot, n, c[:120])); f.flush()</span>
+<span class="s">    time.sleep(30)</span>
+<span class="s">EOF</span>
+<span class="nv">spid</span><span class="o">=</span><span class="nv">$!</span>
+<span class="nb">trap</span><span class="w"> </span><span class="s1">'touch "$OUT/SAMPLER_END_B"; kill "$spid" 2&gt; /dev/null'</span><span class="w"> </span>EXIT
+nohup<span class="w"> </span>setsid<span class="w"> </span>python<span class="w"> </span><span class="s2">"</span><span class="nv">$HERE</span><span class="s2">/cert21.py"</span><span class="w"> </span>pool<span class="w"> </span>&gt;&gt;<span class="w"> </span><span class="s2">"</span><span class="nv">$OUT</span><span class="s2">/cert_b/pool.out"</span><span class="w"> </span><span class="m">2</span>&gt;<span class="p">&amp;</span><span class="m">1</span><span class="w"> </span>&lt;<span class="w"> </span>/dev/null<span class="w"> </span><span class="p">&amp;</span><span class="w"> </span><span class="nv">ppid</span><span class="o">=</span><span class="nv">$!</span>
+say<span class="w"> </span><span class="s2">"start: the pool (pid </span><span class="nv">$ppid</span><span class="s2">) on the rows of E21_RH and E21_RH_TC, and the pilot re-solve (proof in </span><span class="nv">$PILOTPRF</span><span class="s2">)"</span>
+<span class="o">(</span><span class="w"> </span><span class="nb">exec</span><span class="w"> </span>python<span class="w"> </span>-<span class="w"> </span><span class="s2">"</span><span class="nv">$PILOT</span><span class="s2">"</span><span class="w"> </span><span class="s2">"</span><span class="nv">$PILOTPRF</span><span class="s2">"</span><span class="w"> </span><span class="s2">"</span><span class="nv">$OUT</span><span class="s2">"</span><span class="w"> </span><span class="s2">"</span><span class="nv">$TOOLS</span><span class="s2">"</span><span class="w"> </span><span class="s">&lt;&lt;'EOF'</span>
+<span class="s">import ctypes, json, os, resource, signal, subprocess, sys, time, hashlib</span>
+<span class="s">pilot, prf, out, tools = sys.argv[1:5]</span>
+<span class="s">pr = os.path.join(prf, "pilot_3_8_11_13_20_22.lrat")</span>
+<span class="s">def bye(*_):                                               # interrupted: no proof is left behind (the tools die with us)</span>
+<span class="s">    if os.path.exists(pr):</span>
+<span class="s">        os.remove(pr)</span>
+<span class="s">    sys.exit(143)</span>
+<span class="s">signal.signal(signal.SIGTERM, bye); signal.signal(signal.SIGHUP, bye); signal.signal(signal.SIGINT, bye)</span>
+<span class="s">def pre():                                                 # 24 CPU-h, 64 GB, killed with this process</span>
+<span class="s">    resource.setrlimit(resource.RLIMIT_CPU, (24 * 3600, 24 * 3600))</span>
+<span class="s">    resource.setrlimit(resource.RLIMIT_AS, (64 &lt;&lt; 30, 64 &lt;&lt; 30))</span>
+<span class="s">    ctypes.CDLL("libc.so.6").prctl(1, signal.SIGKILL)</span>
+<span class="s">def run(argv, log):</span>
+<span class="s">    t0 = time.time(); r0 = resource.getrusage(resource.RUSAGE_CHILDREN)</span>
+<span class="s">    rc = subprocess.run(["nice", "-n", "19"] + argv, stdout=open(log, "w"), stderr=subprocess.STDOUT, preexec_fn=pre).returncode</span>
+<span class="s">    r1 = resource.getrusage(resource.RUSAGE_CHILDREN)</span>
+<span class="s">    return rc, r1.ru_utime + r1.ru_stime - r0.ru_utime - r0.ru_stime, round(time.time() - t0, 1), r1.ru_maxrss</span>
+<span class="s">rc1, c1, w1, m1 = run([os.path.join(tools, "cadical"), "--lrat=true", "--binary=false", "-q", os.path.join(pilot, "formula.cnf"), pr], os.path.join(out, "pilot_b_solve.log"))</span>
+<span class="s">h = hashlib.sha256()</span>
+<span class="s">open(pr, "ab").close()                                     # a solve that wrote nothing gives an empty proof (not equal)</span>
+<span class="s">with open(pr, "rb") as f:</span>
+<span class="s">    for b in iter(lambda: f.read(1 &lt;&lt; 24), b""):</span>
+<span class="s">        h.update(b)</span>
+<span class="s">size = os.path.getsize(pr)</span>
+<span class="s">rc2, c2, w2, m2 = run([os.path.join(tools, "lrat-check"), os.path.join(pilot, "formula.cnf"), pr], os.path.join(out, "pilot_b_check.log"))</span>
+<span class="s">verified = any(l.strip() == "c VERIFIED" for l in open(os.path.join(out, "pilot_b_check.log")))</span>
+<span class="s">os.remove(pr)</span>
+<span class="s">want = open(os.path.join(pilot, "digest.log")).read().split()[0]</span>
+<span class="s">json.dump(dict(cpu_s=round(c1 + c2, 1), solve=dict(rc=rc1, cpu_s=round(c1, 1), wall_s=w1), check=dict(rc=rc2, cpu_s=round(c2, 1), wall_s=w2, verified=verified),</span>
+<span class="s">               proof_sha256=h.hexdigest(), pilot_sha256=want, equal=h.hexdigest() == want, proof_bytes=size, maxrss_kb=max(m1, m2)),</span>
+<span class="s">          open(os.path.join(out, "pilot_cpu_b.json.part"), "w"), indent=1)</span>
+<span class="s">os.replace(os.path.join(out, "pilot_cpu_b.json.part"), os.path.join(out, "pilot_cpu_b.json"))</span>
+<span class="s">EOF</span>
+<span class="o">)</span><span class="w"> </span>&gt;<span class="w"> </span><span class="s2">"</span><span class="nv">$OUT</span><span class="s2">/pilot_b.out"</span><span class="w"> </span><span class="m">2</span>&gt;<span class="p">&amp;</span><span class="m">1</span><span class="w"> </span><span class="p">&amp;</span><span class="w"> </span><span class="nv">p3</span><span class="o">=</span><span class="nv">$!</span>
+<span class="nb">trap</span><span class="w"> </span><span class="s1">'touch "$OUT/SAMPLER_END_B"; kill "$spid" "$p3" 2&gt; /dev/null'</span><span class="w"> </span>EXIT
+<span class="nv">k</span><span class="o">=</span><span class="m">0</span>
+<span class="k">while</span><span class="w"> </span>true<span class="p">;</span><span class="w"> </span><span class="k">do</span>
+<span class="w">  </span>sleep<span class="w"> </span><span class="m">60</span><span class="p">;</span><span class="w"> </span>capfiles
+<span class="w">  </span><span class="nb">kill</span><span class="w"> </span>-0<span class="w"> </span><span class="nv">$p3</span><span class="w"> </span><span class="m">2</span>&gt;<span class="w"> </span>/dev/null<span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="k">continue</span>
+<span class="w">  </span><span class="nv">n</span><span class="o">=</span><span class="k">$(</span>python<span class="w"> </span><span class="s2">"</span><span class="nv">$HERE</span><span class="s2">/summarize21.py"</span><span class="w"> </span>pending<span class="w"> </span><span class="s2">"</span><span class="nv">$RHD</span><span class="s2">"</span><span class="w"> </span><span class="s2">"</span><span class="nv">$OUT</span><span class="s2">/cert_b"</span><span class="w"> </span>E21_RH<span class="w"> </span>E21_RH_TC<span class="w"> </span><span class="m">2</span>&gt;&gt;<span class="w"> </span><span class="s2">"</span><span class="nv">$LOG</span><span class="s2">"</span><span class="w"> </span><span class="p">|</span><span class="w"> </span>tail<span class="w"> </span>-1<span class="k">)</span>
+<span class="w">  </span><span class="o">[</span><span class="w"> </span><span class="s2">"</span><span class="nv">$n</span><span class="s2">"</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="m">0</span><span class="w"> </span><span class="o">]</span><span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="k">break</span>
+<span class="w">  </span><span class="nb">kill</span><span class="w"> </span>-0<span class="w"> </span><span class="nv">$ppid</span><span class="w"> </span><span class="m">2</span>&gt;<span class="w"> </span>/dev/null<span class="w"> </span><span class="o">||</span><span class="w"> </span><span class="o">{</span><span class="w"> </span>say<span class="w"> </span><span class="s2">"the pool exited with </span><span class="nv">$n</span><span class="s2"> rows waiting"</span><span class="p">;</span><span class="w"> </span><span class="k">break</span><span class="p">;</span><span class="w"> </span><span class="o">}</span>
+<span class="w">  </span><span class="nv">k</span><span class="o">=</span><span class="k">$((</span><span class="w"> </span><span class="nv">k</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="m">1</span><span class="w"> </span><span class="k">))</span><span class="p">;</span><span class="w"> </span><span class="o">[</span><span class="w"> </span><span class="nv">$k</span><span class="w"> </span>-ge<span class="w"> </span><span class="m">360</span><span class="w"> </span><span class="o">]</span><span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="o">{</span><span class="w"> </span>say<span class="w"> </span><span class="s2">"6 h after the re-solve: </span><span class="nv">$n</span><span class="s2"> rows still wait; END"</span><span class="p">;</span><span class="w"> </span><span class="k">break</span><span class="p">;</span><span class="w"> </span><span class="o">}</span>
+<span class="k">done</span>
+<span class="nb">wait</span><span class="w"> </span><span class="nv">$p3</span><span class="p">;</span><span class="w"> </span><span class="nv">r3</span><span class="o">=</span><span class="nv">$?</span>
+capfiles<span class="p">;</span><span class="w"> </span>date<span class="w"> </span>-u<span class="w"> </span>+%FT%TZ<span class="w"> </span>&gt;<span class="w"> </span><span class="s2">"</span><span class="nv">$OUT</span><span class="s2">/cert_b/END"</span>
+<span class="k">while</span><span class="w"> </span><span class="nb">kill</span><span class="w"> </span>-0<span class="w"> </span><span class="nv">$ppid</span><span class="w"> </span><span class="m">2</span>&gt;<span class="w"> </span>/dev/null<span class="p">;</span><span class="w"> </span><span class="k">do</span><span class="w"> </span>sleep<span class="w"> </span><span class="m">30</span><span class="p">;</span><span class="w"> </span>capfiles<span class="p">;</span><span class="w"> </span><span class="k">done</span>
+touch<span class="w"> </span><span class="s2">"</span><span class="nv">$OUT</span><span class="s2">/SAMPLER_END_B"</span><span class="p">;</span><span class="w"> </span><span class="nb">kill</span><span class="w"> </span><span class="s2">"</span><span class="nv">$spid</span><span class="s2">"</span><span class="w"> </span><span class="m">2</span>&gt;<span class="w"> </span>/dev/null<span class="p">;</span><span class="w"> </span><span class="nb">trap</span><span class="w"> </span>-<span class="w"> </span>EXIT
+say<span class="w"> </span><span class="s2">"the pool ended; the pilot re-solve exit </span><span class="nv">$r3</span><span class="s2">"</span>
+python<span class="w"> </span>-<span class="w"> </span><span class="s2">"</span><span class="nv">$HERE</span><span class="s2">"</span><span class="w"> </span><span class="s2">"</span><span class="nv">$RHD</span><span class="s2">"</span><span class="w"> </span><span class="s2">"</span><span class="nv">$OUT</span><span class="s2">"</span><span class="w"> </span><span class="s">&lt;&lt;'EOF' | tee -a "$LOG"</span>
+<span class="s">import glob, json, os, sys</span>
+<span class="s">here, rhd, out = sys.argv[1:4]</span>
+<span class="s">sys.path.insert(0, here)</span>
+<span class="s">import summarize21 as S</span>
+<span class="s">first = json.load(open(os.path.join(out, "rehearsal21.json")))</span>
+<span class="s">cb = os.path.join(out, "cert_b")</span>
+<span class="s">res = dict(first_run=dict(exits=first["exits"], checks=first["checks"], cpu_h=first["cpu_h"]), checks={}, rows={})</span>
+<span class="s">recs = S.records(cb)</span>
+<span class="s">tools = json.load(open(os.path.join(cb, "selftest.json")))["tools"]</span>
+<span class="s">dig = S.Digests(cb, rhd)</span>
+<span class="s">shard = 0.0</span>
+<span class="s">for name in ("E21_RH", "E21_RH_TC"):</span>
+<span class="s">    q = os.path.join(rhd, name)</span>
+<span class="s">    shard += sum(json.load(open(f))["cpu_s"] for f in glob.glob(os.path.join(q, "cpu_*.json")))</span>
+<span class="s">    hdrs, by = S.finals(q)</span>
+<span class="s">    res["checks"][name + "_code_sha256"] = bool(hdrs) and all(h.get("code_sha256") == S.CODE21 for h in hdrs)</span>
+<span class="s">    res["checks"][name + "_all_sets_have_rows"] = sorted(map(list, by)) == sorted(json.load(open(os.path.join(out, "sets", name + ".json"))))</span>
+<span class="s">    for F, (r, h) in sorted(by.items()):</span>
+<span class="s">        j = S.join_row(name, F, r, h, recs, dig, hdrs[0]["budget"] if hdrs else None, "R", tools)</span>
+<span class="s">        res["rows"][S.key(F)] = dict(qdir=name, status=r["status"], reason=r.get("reason"), joined=j["status"], joined_reason=j["reason"], tier=j["tier"],</span>
+<span class="s">                                    cpu_s=r.get("cpu_s"), pool_cpu_s=j["pool_cpu_s"], cores=r.get("cores"), residual=r.get("residual"),</span>
+<span class="s">                                    switch=r.get("p21_switch"), kinds=[list(k) for k in S.S16.solved_kinds(r)] if r["status"] == "SOLVED" else [])</span>
+<span class="s">dig.save()</span>
+<span class="s">rh = [v for v in res["rows"].values() if v["qdir"] == "E21_RH"]</span>
+<span class="s">res["checks"]["rh_pending_and_certified"] = len(rh) == 2 and all(v["reason"] == "certificate_pending" and v["joined"] == "ALL_REFUTED"</span>
+<span class="s">                                                                 and v["tier"] == S.TIER_III and v["switch"] for v in rh)</span>
+<span class="s">tc = [v for v in res["rows"].values() if v["qdir"] == "E21_RH_TC"]</span>
+<span class="s">res["checks"]["tc_solved_R_138"] = len(tc) == 1 and any(k[0] == "R" and k[1] == 138 and k[2] for k in tc[0]["kinds"])</span>
+<span class="s">res["checks"]["no_support_137"] = not any(k[1] &lt;= 137 and k[2] for v in res["rows"].values() for k in v["kinds"])</span>
+<span class="s">if not res["checks"]["no_support_137"] or glob.glob(os.path.join(rhd, "E21_RH", "HIT_*.json")):</span>
+<span class="s">    json.dump(res["rows"], open(os.path.join(out, "ALERT_RH_HIT_B.json"), "w"), indent=1)</span>
+<span class="s">    print("ALERT: a SOLVED row of support &lt;= 137 or a HIT file in the rehearsal (rh/ALERT_RH_HIT_B.json)")</span>
+<span class="s">pc = json.load(open(os.path.join(out, "pilot_cpu_b.json"))) if os.path.exists(os.path.join(out, "pilot_cpu_b.json")) else {}</span>
+<span class="s">res["pilot_resolve"] = pc</span>
+<span class="s">res["checks"]["pilot_proof_bit_for_bit_and_verified"] = bool(pc.get("equal")) and bool((pc.get("check") or {}).get("verified"))</span>
+<span class="s">pool_a = json.load(open(os.path.join(out, "cert", "cpu.json")))["cpu_s"] if os.path.exists(os.path.join(out, "cert", "cpu.json")) else 0.0</span>
+<span class="s">pool_b = json.load(open(os.path.join(cb, "cpu.json")))["cpu_s"] if os.path.exists(os.path.join(cb, "cpu.json")) else 0.0</span>
+<span class="s">pilot_a = json.load(open(os.path.join(out, "pilot_cpu.json")))["cpu_s"] if os.path.exists(os.path.join(out, "pilot_cpu.json")) else 0.0</span>
+<span class="s">res["records"] = [dict(job=r["job"], outcome=r["outcome"], attempt=r["attempt"], cpu_s=r["cpu_s"], rss_kb=r.get("rss_kb"), proof_size=r.get("proof_size"))</span>
+<span class="s">                  for r in (json.loads(l) for l in open(os.path.join(cb, "xcert.jsonl")))] if os.path.exists(os.path.join(cb, "xcert.jsonl")) else []</span>
+<span class="s">res["checks"]["no_pool_halt"] = not os.path.exists(os.path.join(cb, "POOL_HALT"))</span>
+<span class="s">lastrec = {}</span>
+<span class="s">for r in res["records"]:</span>
+<span class="s">    lastrec[r["job"]] = r</span>
+<span class="s">res["checks"]["pool_jobs_checked"] = len(lastrec) == 2 and all(r["outcome"] == "checked" for r in lastrec.values())</span>
+<span class="s">res["cpu_h"] = dict(shards=round(shard / 3600, 2), pool_first=round(pool_a / 3600, 2), pool=round(pool_b / 3600, 2),</span>
+<span class="s">                    pilot_first=round(pilot_a / 3600, 2), pilot=round((pc.get("cpu_s") or 0) / 3600, 2))</span>
+<span class="s">res["cpu_h"]["total"] = round(sum(res["cpu_h"].values()), 2)</span>
+<span class="s">res["checks"]["cpu_within_80_h"] = res["cpu_h"]["total"] &lt;= 80.0</span>
+<span class="s">peak = {"shard": 0, "pool": 0}</span>
+<span class="s">for fn, kinds in (("mem.tsv", ("shard",)), ("mem_b.tsv", ("pool", "pilot"))):</span>
+<span class="s">    p = os.path.join(out, fn)</span>
+<span class="s">    for l in open(p) if os.path.exists(p) else []:</span>
+<span class="s">        f = l.split("\t")</span>
+<span class="s">        if f[1] in kinds:</span>
+<span class="s">            k = "shard" if f[1] == "shard" else "pool"</span>
+<span class="s">            peak[k] = max(peak[k], int(f[3]))</span>
+<span class="s">for r in res["records"]:</span>
+<span class="s">    for v in (r.get("rss_kb") or {}).values():</span>
+<span class="s">        peak["pool"] = max(peak["pool"], v or 0)</span>
+<span class="s">peak["pool"] = max(peak["pool"], pc.get("maxrss_kb") or 0)</span>
+<span class="s">res["peak_rss_gib"] = {k: round(v / 2 ** 20, 3) for k, v in peak.items()}</span>
+<span class="s">memtotal = next(int(l.split()[1]) for l in open("/proc/meminfo") if l.startswith("MemTotal:"))</span>
+<span class="s">quarter = memtotal / 4 / 2 ** 20</span>
+<span class="s">res["memory"] = dict(memtotal_gib=round(memtotal / 2 ** 20, 1), quarter_gib=round(quarter, 1))</span>
+<span class="s">p = max(peak.values())</span>
+<span class="s">res["w21"] = min(80, int(quarter / (1.5 * p / 2 ** 20))) if p else 80</span>
+<span class="s">res["checks"]["memory_sampled"] = peak["shard"] &gt; 0 and peak["pool"] &gt; 0</span>
+<span class="s">fe = first["exits"]</span>
+<span class="s">res["ok"] = all(res["checks"].values()) and fe["E21_RH"] == 0 and fe["E21_RH_TC"] == 0</span>
+<span class="s">json.dump(res, open(os.path.join(out, "rehearsal21b.json"), "w"), indent=1)</span>
+<span class="s">open(os.path.join(out, "w21"), "w").write("%d\n" % res["w21"])</span>
+<span class="s">print(json.dumps(dict(ok=res["ok"], checks=res["checks"], cpu_h=res["cpu_h"], peak=res["peak_rss_gib"], w21=res["w21"])))</span>
+<span class="s">sys.exit(0 if res["ok"] else 1)</span>
+<span class="s">EOF</span>
+</pre></div>
+</div>
+</main>
+</div>
+<footer class="foot">
+<div class="foot-inner">
+<p>Built from commit <a href="https://github.com/sarang-kernel/mm3x3-sparse-schemes/tree/5148c82b0da3987cf98d650ec33b8c1ebc5b2d24"><code>5148c82b0da3</code></a> of <a href="https://github.com/sarang-kernel/mm3x3-sparse-schemes">sarang-kernel/mm3x3-sparse-schemes</a>, committed 16 December 2026, 05:33 UTC. Code is under the MIT licence; data, text and records are under CC BY 4.0. <a href="../../../cite.html">How to cite</a>.</p>
+</div>
+</footer>
+</body>
+</html>

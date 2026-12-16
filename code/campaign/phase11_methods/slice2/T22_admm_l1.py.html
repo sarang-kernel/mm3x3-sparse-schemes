@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>T22_admm_l1.py | Sparse rank-23 schemes</title>
+<meta name="description" content="Record of a computational search for sparse rank-23 schemes for 3x3 matrix multiplication: results, certificates, data and failures.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&family=Schibsted+Grotesk:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="../../../../assets/site.css">
+<link rel="stylesheet" href="../../../../assets/code.css">
+<script defer src="../../../../assets/site.js"></script>
+</head>
+<body data-root="../../../../">
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+<div class="top-inner">
+<a class="brand" href="../../../../index.html">Sparse rank-23 schemes<span class="brand-sub"> for 3×3 matrix multiplication</span></a>
+<nav class="nav" aria-label="Site"><a href="../../../../index.html">Overview</a><a href="../../../../results.html">Results</a><a href="../../../../paper.html">Paper</a><a href="../../../../report/index.html">Report</a><a href="../../../../phases.html">Phases</a><a href="../../../../schemes.html">Schemes</a><a href="../../../../ledger.html">Ledger</a><a href="../../../../docs/index.html">Documents</a><a href="../../../../files/index.html" aria-current="page">Files</a><a href="../../../../figures.html">Figures</a><a href="../../../../references.html">References</a><a href="../../../../downloads.html">Downloads</a><a href="../../../../search.html">Search</a></nav>
+</div>
+</header>
+<div class="frame no-side">
+
+<main id="main" class="main">
+<p class="crumbs"><a href="../../../../files/index.html">repository</a> / <a href="../../../../files/campaign/phase11_methods/slice2/index.html">campaign/phase11_methods/slice2</a></p><h1 class="file-h">T22_admm_l1.py</h1><p class="meta">65 lines, 2.3 KB. <a href="https://github.com/sarang-kernel/mm3x3-sparse-schemes/blob/5148c82b0da3987cf98d650ec33b8c1ebc5b2d24/campaign/phase11_methods/slice2/T22_admm_l1.py">View on GitHub</a>, <a href="https://raw.githubusercontent.com/sarang-kernel/mm3x3-sparse-schemes/5148c82b0da3987cf98d650ec33b8c1ebc5b2d24/campaign/phase11_methods/slice2/T22_admm_l1.py">raw file</a>.</p><div class="code wide"><div class="hl"><pre><span></span><span class="sd">"""T22 -- ADMM on the l1-penalised Brent least-squares problem.</span>
+
+<span class="sd">Principle: split min 0.5||R(x)||^2 + lam ||z||_1 subject to x = z.  x-step: one proximal block sweep (for each factor</span>
+<span class="sd">matrix the exact minimiser of 0.5||T_(f) - F^T M||^2 + rho/2 ||F - (z - y)_F||^2, closed form); z-step: soft</span>
+<span class="sd">thresholding of x + y at lam/rho (exact zeros); y-step: scaled dual ascent y += x - z.  lam = 0.01 is held fixed</span>
+<span class="sd">(a continuation that raised lam until ||z||_0 &lt;= K over-shrank the scheme in the first control try); the converged</span>
+<span class="sd">sparse iterate z goes to the common LM polish on its K largest coefficients and exact landing (s2lib.run_generic).</span>
+<span class="sd">Usage: python T22_admm_l1.py control|scored WALL_SECONDS [SEED]</span>
+<span class="sd">"""</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">os</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">sys</span>
+
+<span class="n">sys</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">insert</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">dirname</span><span class="p">(</span><span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">abspath</span><span class="p">(</span><span class="vm">__file__</span><span class="p">)))</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">s2lib</span><span class="w"> </span><span class="kn">import</span> <span class="o">*</span>  <span class="c1"># noqa: E402,F401,F403</span>
+
+<span class="n">T1</span> <span class="o">=</span> <span class="n">T</span><span class="o">.</span><span class="n">reshape</span><span class="p">(</span><span class="mi">9</span><span class="p">,</span> <span class="mi">81</span><span class="p">)</span>
+<span class="n">T2</span> <span class="o">=</span> <span class="n">T</span><span class="o">.</span><span class="n">transpose</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">2</span><span class="p">)</span><span class="o">.</span><span class="n">reshape</span><span class="p">(</span><span class="mi">9</span><span class="p">,</span> <span class="mi">81</span><span class="p">)</span>
+<span class="n">T3</span> <span class="o">=</span> <span class="n">T</span><span class="o">.</span><span class="n">transpose</span><span class="p">(</span><span class="mi">2</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">)</span><span class="o">.</span><span class="n">reshape</span><span class="p">(</span><span class="mi">9</span><span class="p">,</span> <span class="mi">81</span><span class="p">)</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">kr</span><span class="p">(</span><span class="n">A</span><span class="p">,</span> <span class="n">B</span><span class="p">):</span>
+    <span class="k">return</span> <span class="n">np</span><span class="o">.</span><span class="n">einsum</span><span class="p">(</span><span class="s1">'ta,tb-&gt;tab'</span><span class="p">,</span> <span class="n">A</span><span class="p">,</span> <span class="n">B</span><span class="p">)</span><span class="o">.</span><span class="n">reshape</span><span class="p">(</span><span class="n">A</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span> <span class="mi">81</span><span class="p">)</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">prox_sweep</span><span class="p">(</span><span class="n">x</span><span class="p">,</span> <span class="n">r</span><span class="p">,</span> <span class="n">rho</span><span class="p">,</span> <span class="n">center</span><span class="p">):</span>
+    <span class="n">U</span><span class="p">,</span> <span class="n">V</span><span class="p">,</span> <span class="n">W</span> <span class="o">=</span> <span class="p">[</span><span class="n">a</span><span class="o">.</span><span class="n">copy</span><span class="p">()</span> <span class="k">for</span> <span class="n">a</span> <span class="ow">in</span> <span class="n">split</span><span class="p">(</span><span class="n">x</span><span class="p">,</span> <span class="n">r</span><span class="p">)]</span>
+    <span class="n">C</span> <span class="o">=</span> <span class="n">split</span><span class="p">(</span><span class="n">center</span><span class="p">,</span> <span class="n">r</span><span class="p">)</span>
+    <span class="k">for</span> <span class="n">f</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">3</span><span class="p">):</span>
+        <span class="k">if</span> <span class="n">f</span> <span class="o">==</span> <span class="mi">0</span><span class="p">:</span>
+            <span class="n">M</span><span class="p">,</span> <span class="n">Tm</span><span class="p">,</span> <span class="n">F_</span> <span class="o">=</span> <span class="n">kr</span><span class="p">(</span><span class="n">V</span><span class="p">,</span> <span class="n">W</span><span class="p">),</span> <span class="n">T1</span><span class="p">,</span> <span class="n">U</span>
+        <span class="k">elif</span> <span class="n">f</span> <span class="o">==</span> <span class="mi">1</span><span class="p">:</span>
+            <span class="n">M</span><span class="p">,</span> <span class="n">Tm</span><span class="p">,</span> <span class="n">F_</span> <span class="o">=</span> <span class="n">kr</span><span class="p">(</span><span class="n">U</span><span class="p">,</span> <span class="n">W</span><span class="p">),</span> <span class="n">T2</span><span class="p">,</span> <span class="n">V</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="n">M</span><span class="p">,</span> <span class="n">Tm</span><span class="p">,</span> <span class="n">F_</span> <span class="o">=</span> <span class="n">kr</span><span class="p">(</span><span class="n">U</span><span class="p">,</span> <span class="n">V</span><span class="p">),</span> <span class="n">T3</span><span class="p">,</span> <span class="n">W</span>
+        <span class="n">F_</span><span class="p">[:]</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">linalg</span><span class="o">.</span><span class="n">solve</span><span class="p">(</span><span class="n">M</span> <span class="o">@</span> <span class="n">M</span><span class="o">.</span><span class="n">T</span> <span class="o">+</span> <span class="n">rho</span> <span class="o">*</span> <span class="n">np</span><span class="o">.</span><span class="n">eye</span><span class="p">(</span><span class="n">r</span><span class="p">),</span> <span class="n">M</span> <span class="o">@</span> <span class="n">Tm</span><span class="o">.</span><span class="n">T</span> <span class="o">+</span> <span class="n">rho</span> <span class="o">*</span> <span class="n">C</span><span class="p">[</span><span class="n">f</span><span class="p">])</span>
+    <span class="k">return</span> <span class="n">join</span><span class="p">(</span><span class="n">U</span><span class="p">,</span> <span class="n">V</span><span class="p">,</span> <span class="n">W</span><span class="p">)</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">soft</span><span class="p">(</span><span class="n">a</span><span class="p">,</span> <span class="n">t</span><span class="p">):</span>
+    <span class="k">return</span> <span class="n">np</span><span class="o">.</span><span class="n">sign</span><span class="p">(</span><span class="n">a</span><span class="p">)</span> <span class="o">*</span> <span class="n">np</span><span class="o">.</span><span class="n">maximum</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">abs</span><span class="p">(</span><span class="n">a</span><span class="p">)</span> <span class="o">-</span> <span class="n">t</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">)</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">solve</span><span class="p">(</span><span class="n">x</span><span class="p">,</span> <span class="n">r</span><span class="p">,</span> <span class="n">K</span><span class="p">,</span> <span class="n">rng</span><span class="p">,</span> <span class="n">deadline</span><span class="p">,</span> <span class="n">iters</span><span class="o">=</span><span class="mi">1500</span><span class="p">,</span> <span class="n">rho</span><span class="o">=</span><span class="mf">1.0</span><span class="p">,</span> <span class="n">lam</span><span class="o">=</span><span class="mf">0.01</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""ADMM at a fixed small penalty lam (continuation removed after the first control try, see fragment amendment);</span>
+<span class="sd">    the converged z is a shrunken l1-sparse point whose K largest coefficients give the pattern for the common polish."""</span>
+    <span class="n">x</span> <span class="o">=</span> <span class="n">balance</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">(</span><span class="n">x</span><span class="p">,</span> <span class="nb">float</span><span class="p">),</span> <span class="n">r</span><span class="p">)</span>
+    <span class="n">z</span> <span class="o">=</span> <span class="n">x</span><span class="o">.</span><span class="n">copy</span><span class="p">()</span>
+    <span class="n">y</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">zeros_like</span><span class="p">(</span><span class="n">x</span><span class="p">)</span>
+    <span class="k">for</span> <span class="n">it</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">iters</span><span class="p">):</span>
+        <span class="k">if</span> <span class="n">time</span><span class="o">.</span><span class="n">time</span><span class="p">()</span> <span class="o">&gt;</span> <span class="n">deadline</span><span class="p">:</span>
+            <span class="k">break</span>
+        <span class="n">x</span> <span class="o">=</span> <span class="n">prox_sweep</span><span class="p">(</span><span class="n">x</span><span class="p">,</span> <span class="n">r</span><span class="p">,</span> <span class="n">rho</span><span class="p">,</span> <span class="n">z</span> <span class="o">-</span> <span class="n">y</span><span class="p">)</span>
+        <span class="n">z_old</span> <span class="o">=</span> <span class="n">z</span>
+        <span class="n">z</span> <span class="o">=</span> <span class="n">soft</span><span class="p">(</span><span class="n">x</span> <span class="o">+</span> <span class="n">y</span><span class="p">,</span> <span class="n">lam</span> <span class="o">/</span> <span class="n">rho</span><span class="p">)</span>
+        <span class="n">y</span> <span class="o">+=</span> <span class="n">x</span> <span class="o">-</span> <span class="n">z</span>
+        <span class="k">if</span> <span class="n">it</span> <span class="o">&gt;</span> <span class="mi">50</span> <span class="ow">and</span> <span class="n">np</span><span class="o">.</span><span class="n">linalg</span><span class="o">.</span><span class="n">norm</span><span class="p">(</span><span class="n">z</span> <span class="o">-</span> <span class="n">z_old</span><span class="p">)</span> <span class="o">&lt;</span> <span class="mf">1e-9</span> <span class="ow">and</span> <span class="n">np</span><span class="o">.</span><span class="n">linalg</span><span class="o">.</span><span class="n">norm</span><span class="p">(</span><span class="n">x</span> <span class="o">-</span> <span class="n">z</span><span class="p">)</span> <span class="o">&lt;</span> <span class="mf">1e-7</span><span class="p">:</span>
+            <span class="k">break</span>
+    <span class="k">return</span> <span class="n">z</span>
+
+
+<span class="k">if</span> <span class="vm">__name__</span> <span class="o">==</span> <span class="s1">'__main__'</span><span class="p">:</span>
+    <span class="n">mode</span><span class="p">,</span> <span class="n">wall</span> <span class="o">=</span> <span class="n">sys</span><span class="o">.</span><span class="n">argv</span><span class="p">[</span><span class="mi">1</span><span class="p">],</span> <span class="nb">float</span><span class="p">(</span><span class="n">sys</span><span class="o">.</span><span class="n">argv</span><span class="p">[</span><span class="mi">2</span><span class="p">])</span>
+    <span class="n">seed</span> <span class="o">=</span> <span class="nb">int</span><span class="p">(</span><span class="n">sys</span><span class="o">.</span><span class="n">argv</span><span class="p">[</span><span class="mi">3</span><span class="p">])</span> <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">sys</span><span class="o">.</span><span class="n">argv</span><span class="p">)</span> <span class="o">&gt;</span> <span class="mi">3</span> <span class="k">else</span> <span class="mi">22</span>
+    <span class="n">run_generic</span><span class="p">(</span><span class="s1">'T22'</span><span class="p">,</span> <span class="n">mode</span><span class="p">,</span> <span class="n">solve</span><span class="p">,</span> <span class="n">wall</span><span class="p">,</span> <span class="n">seed</span><span class="o">=</span><span class="n">seed</span><span class="p">)</span>
+</pre></div>
+</div>
+</main>
+</div>
+<footer class="foot">
+<div class="foot-inner">
+<p>Built from commit <a href="https://github.com/sarang-kernel/mm3x3-sparse-schemes/tree/5148c82b0da3987cf98d650ec33b8c1ebc5b2d24"><code>5148c82b0da3</code></a> of <a href="https://github.com/sarang-kernel/mm3x3-sparse-schemes">sarang-kernel/mm3x3-sparse-schemes</a>, committed 16 December 2026, 05:33 UTC. Code is under the MIT licence; data, text and records are under CC BY 4.0. <a href="../../../../cite.html">How to cite</a>.</p>
+</div>
+</footer>
+</body>
+</html>

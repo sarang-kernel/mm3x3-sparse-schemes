@@ -12,6 +12,7 @@
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
 <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
 <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+
 <script defer src="../../assets/site.js"></script>
 </head>
 <body data-root="../../">
@@ -25,7 +26,7 @@
 <div class="frame no-side">
 
 <main id="main" class="main">
-<p class="crumbs"><a href="../index.html">Documents</a> / <a href="../../files/artifacts/index.html">artifacts</a> / ch05.md</p><p class="meta">57.4 KB. <a href="https://github.com/sarang-kernel/mm3x3-sparse-schemes/blob/678567e161aca89afc6cfd34ccd9b21a44031e35/artifacts/ch05.md">View on GitHub</a>, <a href="https://raw.githubusercontent.com/sarang-kernel/mm3x3-sparse-schemes/678567e161aca89afc6cfd34ccd9b21a44031e35/artifacts/ch05.md">raw Markdown</a>.</p><article class="doc"><h2 id="6-phase-2-deeper-neighbourhoods-symmetry-and-deformation">6. Phase 2: deeper neighbourhoods, symmetry and deformation</h2>
+<p class="crumbs"><a href="../index.html">Documents</a> / <a href="../../files/artifacts/index.html">artifacts</a> / ch05.md</p><p class="meta">57.4 KB. <a href="https://github.com/sarang-kernel/mm3x3-sparse-schemes/blob/5148c82b0da3987cf98d650ec33b8c1ebc5b2d24/artifacts/ch05.md">View on GitHub</a>, <a href="https://raw.githubusercontent.com/sarang-kernel/mm3x3-sparse-schemes/5148c82b0da3987cf98d650ec33b8c1ebc5b2d24/artifacts/ch05.md">raw Markdown</a>.</p><article class="doc"><h2 id="6-phase-2-deeper-neighbourhoods-symmetry-and-deformation">6. Phase 2: deeper neighbourhoods, symmetry and deformation</h2>
 <h3 id="61-aims-pre-registration-and-execution">6.1 Aims, pre-registration and execution</h3>
 <p>Phase 1 (Section 5) ended with the 138 still the sparsest exact rank-23 scheme we knew. It also ended with a list of unfinished items: instances that had timed out, neighbourhoods that had been designed but not run, and ideas that had not been tested at all. Phase 2 (13 to 18 October 2026) set out to run every one of these items. Each item has its own reason, given in the subsections below, but the reasons share one logic. A timeout decides nothing, so a negative statement that still has open instances is weaker than it looks. Each item therefore either tried to turn open instances into proofs, or tested a different explanation for the absence of a support-137 scheme. The explanations tested were these: a support-137 scheme exists but needs coefficients that the primes already checked cannot see; it exists in a symmetric form; it can be reached by a chain of small valid steps; or it can be reached by a continuous deformation of the 138. One scheme of rank 23 and support at most 137 would have overturned the picture. A clean set of negative results would sharpen it.</p>
 <p>The phase was pre-registered as a whole before any of its instances ran. The declaration is dated 2026-10-12 22:40 (phase2/prereg/PREREG_phase2.md). For every job it fixed the method, the new code needed, the wall-time budget, the calibration gate and the criteria for success or stopping. The hardware was the same desktop machine as before, with 8 cores and 16 GiB of RAM; six solver workers saturate its throughput. All jobs ran from one folder through a sequential queue (queue_runner.py reading queue.json), and a stop file (QUEUE_STOP) could halt the queue between jobs. Every job wrote its own log in JSON Lines format and its own result document. Three rules applied throughout. First, a TIMEOUT or LIMIT was never counted as UNSAT. Second, every job with a known positive control had to pass a calibration gate before its main run. Third, a verified scheme with rank 23 and support at most 137, exact over the rationals or mod p with a successful lift to an exact scheme, would stop the queue and be reported at once. The third rule never fired. The phase used 852 logged CPU-hours and about 5.5 days of wall time, and it produced no scheme below support 138 (reports/REPORT.md).</p>
@@ -661,7 +662,7 @@
 </div>
 <footer class="foot">
 <div class="foot-inner">
-<p>Built from commit <a href="https://github.com/sarang-kernel/mm3x3-sparse-schemes/tree/678567e161aca89afc6cfd34ccd9b21a44031e35"><code>678567e161ac</code></a> of <a href="https://github.com/sarang-kernel/mm3x3-sparse-schemes">sarang-kernel/mm3x3-sparse-schemes</a>, committed 16 December 2026, 04:39 UTC. Code is under the MIT licence; data, text and records are under CC BY 4.0. <a href="../../cite.html">How to cite</a>.</p>
+<p>Built from commit <a href="https://github.com/sarang-kernel/mm3x3-sparse-schemes/tree/5148c82b0da3987cf98d650ec33b8c1ebc5b2d24"><code>5148c82b0da3</code></a> of <a href="https://github.com/sarang-kernel/mm3x3-sparse-schemes">sarang-kernel/mm3x3-sparse-schemes</a>, committed 16 December 2026, 05:33 UTC. Code is under the MIT licence; data, text and records are under CC BY 4.0. <a href="../../cite.html">How to cite</a>.</p>
 </div>
 </footer>
 </body>

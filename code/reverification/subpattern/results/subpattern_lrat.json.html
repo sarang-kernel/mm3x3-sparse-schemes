@@ -1,0 +1,181 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>subpattern_lrat.json | Sparse rank-23 schemes</title>
+<meta name="description" content="Record of a computational search for sparse rank-23 schemes for 3x3 matrix multiplication: results, certificates, data and failures.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&family=Schibsted+Grotesk:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="../../../../assets/site.css">
+<link rel="stylesheet" href="../../../../assets/code.css">
+<script defer src="../../../../assets/site.js"></script>
+</head>
+<body data-root="../../../../">
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+<div class="top-inner">
+<a class="brand" href="../../../../index.html">Sparse rank-23 schemes<span class="brand-sub"> for 3×3 matrix multiplication</span></a>
+<nav class="nav" aria-label="Site"><a href="../../../../index.html">Overview</a><a href="../../../../results.html">Results</a><a href="../../../../paper.html">Paper</a><a href="../../../../report/index.html">Report</a><a href="../../../../phases.html">Phases</a><a href="../../../../schemes.html">Schemes</a><a href="../../../../ledger.html">Ledger</a><a href="../../../../docs/index.html">Documents</a><a href="../../../../files/index.html" aria-current="page">Files</a><a href="../../../../figures.html">Figures</a><a href="../../../../references.html">References</a><a href="../../../../downloads.html">Downloads</a><a href="../../../../search.html">Search</a></nav>
+</div>
+</header>
+<div class="frame no-side">
+
+<main id="main" class="main">
+<p class="crumbs"><a href="../../../../files/index.html">repository</a> / <a href="../../../../files/reverification/subpattern/results/index.html">reverification/subpattern/results</a></p><h1 class="file-h">subpattern_lrat.json</h1><p class="meta">145 lines, 3.7 KB, shown pretty-printed. <a href="https://github.com/sarang-kernel/mm3x3-sparse-schemes/blob/5148c82b0da3987cf98d650ec33b8c1ebc5b2d24/reverification/subpattern/results/subpattern_lrat.json">View on GitHub</a>, <a href="https://raw.githubusercontent.com/sarang-kernel/mm3x3-sparse-schemes/5148c82b0da3987cf98d650ec33b8c1ebc5b2d24/reverification/subpattern/results/subpattern_lrat.json">raw file</a>.</p><div class="code wide"><div class="hl"><pre><span></span><span class="p">[</span>
+<span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="nt">"name"</span><span class="p">:</span><span class="w"> </span><span class="s2">"R"</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"file"</span><span class="p">:</span><span class="w"> </span><span class="s2">"R.json"</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"rank"</span><span class="p">:</span><span class="w"> </span><span class="mi">23</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"support"</span><span class="p">:</span><span class="w"> </span><span class="mi">138</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"exact_valid"</span><span class="p">:</span><span class="w"> </span><span class="kc">true</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"cells"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">   </span><span class="nt">"target0_terms2"</span><span class="p">:</span><span class="w"> </span><span class="mi">65</span><span class="p">,</span>
+<span class="w">   </span><span class="nt">"target0_terms3"</span><span class="p">:</span><span class="w"> </span><span class="mi">4</span><span class="p">,</span>
+<span class="w">   </span><span class="nt">"target1_terms1"</span><span class="p">:</span><span class="w"> </span><span class="mi">27</span>
+<span class="w">  </span><span class="p">},</span>
+<span class="w">  </span><span class="nt">"cell_shape_ok"</span><span class="p">:</span><span class="w"> </span><span class="kc">true</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"variables"</span><span class="p">:</span><span class="w"> </span><span class="mi">307</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"clauses"</span><span class="p">:</span><span class="w"> </span><span class="mi">846</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"cnf_sha256"</span><span class="p">:</span><span class="w"> </span><span class="s2">"8d2d43327e1d152e147f4141961fca26c4e7903cd80afba4eb634f9d6e286d65"</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"solver_rc"</span><span class="p">:</span><span class="w"> </span><span class="mi">20</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"lean_unsat_verified"</span><span class="p">:</span><span class="w"> </span><span class="kc">true</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"proof_steps"</span><span class="p">:</span><span class="w"> </span><span class="mi">312</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"proof_sha256"</span><span class="p">:</span><span class="w"> </span><span class="s2">"a20a0c187181947c7cccf346964505bf4b459dfd48d4a10e1c13259c37b76cc4"</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"certified_no_proper_subpattern"</span><span class="p">:</span><span class="w"> </span><span class="kc">true</span>
+<span class="w"> </span><span class="p">},</span>
+<span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="nt">"name"</span><span class="p">:</span><span class="w"> </span><span class="s2">"A"</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"file"</span><span class="p">:</span><span class="w"> </span><span class="s2">"A.json"</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"rank"</span><span class="p">:</span><span class="w"> </span><span class="mi">23</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"support"</span><span class="p">:</span><span class="w"> </span><span class="mi">138</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"exact_valid"</span><span class="p">:</span><span class="w"> </span><span class="kc">true</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"cells"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">   </span><span class="nt">"target0_terms2"</span><span class="p">:</span><span class="w"> </span><span class="mi">65</span><span class="p">,</span>
+<span class="w">   </span><span class="nt">"target0_terms3"</span><span class="p">:</span><span class="w"> </span><span class="mi">4</span><span class="p">,</span>
+<span class="w">   </span><span class="nt">"target1_terms1"</span><span class="p">:</span><span class="w"> </span><span class="mi">27</span>
+<span class="w">  </span><span class="p">},</span>
+<span class="w">  </span><span class="nt">"cell_shape_ok"</span><span class="p">:</span><span class="w"> </span><span class="kc">true</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"variables"</span><span class="p">:</span><span class="w"> </span><span class="mi">307</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"clauses"</span><span class="p">:</span><span class="w"> </span><span class="mi">846</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"cnf_sha256"</span><span class="p">:</span><span class="w"> </span><span class="s2">"46c037f174f8d2122e07bfd8447171b837b8f0a0ef2564c2ebe6fce92178ca45"</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"solver_rc"</span><span class="p">:</span><span class="w"> </span><span class="mi">20</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"lean_unsat_verified"</span><span class="p">:</span><span class="w"> </span><span class="kc">true</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"proof_steps"</span><span class="p">:</span><span class="w"> </span><span class="mi">318</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"proof_sha256"</span><span class="p">:</span><span class="w"> </span><span class="s2">"cea13319f2c3eac764b3fa6b658ee58173a163e3bbfef1155e41ef98e55a3edb"</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"certified_no_proper_subpattern"</span><span class="p">:</span><span class="w"> </span><span class="kc">true</span>
+<span class="w"> </span><span class="p">},</span>
+<span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="nt">"name"</span><span class="p">:</span><span class="w"> </span><span class="s2">"B"</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"file"</span><span class="p">:</span><span class="w"> </span><span class="s2">"B.json"</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"rank"</span><span class="p">:</span><span class="w"> </span><span class="mi">23</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"support"</span><span class="p">:</span><span class="w"> </span><span class="mi">138</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"exact_valid"</span><span class="p">:</span><span class="w"> </span><span class="kc">true</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"cells"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">   </span><span class="nt">"target0_terms2"</span><span class="p">:</span><span class="w"> </span><span class="mi">65</span><span class="p">,</span>
+<span class="w">   </span><span class="nt">"target0_terms3"</span><span class="p">:</span><span class="w"> </span><span class="mi">4</span><span class="p">,</span>
+<span class="w">   </span><span class="nt">"target1_terms1"</span><span class="p">:</span><span class="w"> </span><span class="mi">27</span>
+<span class="w">  </span><span class="p">},</span>
+<span class="w">  </span><span class="nt">"cell_shape_ok"</span><span class="p">:</span><span class="w"> </span><span class="kc">true</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"variables"</span><span class="p">:</span><span class="w"> </span><span class="mi">307</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"clauses"</span><span class="p">:</span><span class="w"> </span><span class="mi">846</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"cnf_sha256"</span><span class="p">:</span><span class="w"> </span><span class="s2">"80623a4b8ea7c4e38f5510d895871b693b1ca31735e509f61b4db5378dd51814"</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"solver_rc"</span><span class="p">:</span><span class="w"> </span><span class="mi">20</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"lean_unsat_verified"</span><span class="p">:</span><span class="w"> </span><span class="kc">true</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"proof_steps"</span><span class="p">:</span><span class="w"> </span><span class="mi">314</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"proof_sha256"</span><span class="p">:</span><span class="w"> </span><span class="s2">"4fc330bb96bb45565919e1326e5da44e24b66bd598e246f7d11b544e581716cc"</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"certified_no_proper_subpattern"</span><span class="p">:</span><span class="w"> </span><span class="kc">true</span>
+<span class="w"> </span><span class="p">},</span>
+<span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="nt">"name"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Smirnov"</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"file"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Smirnov.txt"</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"rank"</span><span class="p">:</span><span class="w"> </span><span class="mi">23</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"support"</span><span class="p">:</span><span class="w"> </span><span class="mi">139</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"exact_valid"</span><span class="p">:</span><span class="w"> </span><span class="kc">true</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"cells"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">   </span><span class="nt">"target0_terms2"</span><span class="p">:</span><span class="w"> </span><span class="mi">68</span><span class="p">,</span>
+<span class="w">   </span><span class="nt">"target1_terms1"</span><span class="p">:</span><span class="w"> </span><span class="mi">27</span>
+<span class="w">  </span><span class="p">},</span>
+<span class="w">  </span><span class="nt">"cell_shape_ok"</span><span class="p">:</span><span class="w"> </span><span class="kc">true</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"variables"</span><span class="p">:</span><span class="w"> </span><span class="mi">302</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"clauses"</span><span class="p">:</span><span class="w"> </span><span class="mi">816</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"cnf_sha256"</span><span class="p">:</span><span class="w"> </span><span class="s2">"b73e24c2a46340cb1a69f6b239f5c14e32933beeefc58b3a440f44c48944792f"</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"solver_rc"</span><span class="p">:</span><span class="w"> </span><span class="mi">20</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"lean_unsat_verified"</span><span class="p">:</span><span class="w"> </span><span class="kc">true</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"proof_steps"</span><span class="p">:</span><span class="w"> </span><span class="mi">294</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"proof_sha256"</span><span class="p">:</span><span class="w"> </span><span class="s2">"cd9bc69f4a2b1eec65bca259f6b5d5270cdff01b397505442fae56a8e66201d5"</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"certified_no_proper_subpattern"</span><span class="p">:</span><span class="w"> </span><span class="kc">true</span>
+<span class="w"> </span><span class="p">},</span>
+<span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="nt">"name"</span><span class="p">:</span><span class="w"> </span><span class="s2">"LaneA139"</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"file"</span><span class="p">:</span><span class="w"> </span><span class="s2">"LaneA139.txt"</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"rank"</span><span class="p">:</span><span class="w"> </span><span class="mi">23</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"support"</span><span class="p">:</span><span class="w"> </span><span class="mi">139</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"exact_valid"</span><span class="p">:</span><span class="w"> </span><span class="kc">true</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"cells"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">   </span><span class="nt">"target0_terms2"</span><span class="p">:</span><span class="w"> </span><span class="mi">68</span><span class="p">,</span>
+<span class="w">   </span><span class="nt">"target1_terms1"</span><span class="p">:</span><span class="w"> </span><span class="mi">27</span>
+<span class="w">  </span><span class="p">},</span>
+<span class="w">  </span><span class="nt">"cell_shape_ok"</span><span class="p">:</span><span class="w"> </span><span class="kc">true</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"variables"</span><span class="p">:</span><span class="w"> </span><span class="mi">302</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"clauses"</span><span class="p">:</span><span class="w"> </span><span class="mi">816</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"cnf_sha256"</span><span class="p">:</span><span class="w"> </span><span class="s2">"d58fe5e21bfc90ef966a3ce542d45352d96a943e87aab0849da8448a8e3c93a1"</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"solver_rc"</span><span class="p">:</span><span class="w"> </span><span class="mi">20</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"lean_unsat_verified"</span><span class="p">:</span><span class="w"> </span><span class="kc">true</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"proof_steps"</span><span class="p">:</span><span class="w"> </span><span class="mi">292</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"proof_sha256"</span><span class="p">:</span><span class="w"> </span><span class="s2">"6237847bb1658558a12890387cf502037e3cfd7e169ff372a3522577e4006d37"</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"certified_no_proper_subpattern"</span><span class="p">:</span><span class="w"> </span><span class="kc">true</span>
+<span class="w"> </span><span class="p">},</span>
+<span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="nt">"name"</span><span class="p">:</span><span class="w"> </span><span class="s2">"C235e"</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"file"</span><span class="p">:</span><span class="w"> </span><span class="s2">"C235e.txt"</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"rank"</span><span class="p">:</span><span class="w"> </span><span class="mi">23</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"support"</span><span class="p">:</span><span class="w"> </span><span class="mi">139</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"exact_valid"</span><span class="p">:</span><span class="w"> </span><span class="kc">true</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"cells"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">   </span><span class="nt">"target0_terms2"</span><span class="p">:</span><span class="w"> </span><span class="mi">68</span><span class="p">,</span>
+<span class="w">   </span><span class="nt">"target1_terms1"</span><span class="p">:</span><span class="w"> </span><span class="mi">27</span>
+<span class="w">  </span><span class="p">},</span>
+<span class="w">  </span><span class="nt">"cell_shape_ok"</span><span class="p">:</span><span class="w"> </span><span class="kc">true</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"variables"</span><span class="p">:</span><span class="w"> </span><span class="mi">302</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"clauses"</span><span class="p">:</span><span class="w"> </span><span class="mi">816</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"cnf_sha256"</span><span class="p">:</span><span class="w"> </span><span class="s2">"1c2dd4bf28d8cc9a0651aba2567550a980f5a1c92166311f5058dbcc28d2b4dc"</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"solver_rc"</span><span class="p">:</span><span class="w"> </span><span class="mi">20</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"lean_unsat_verified"</span><span class="p">:</span><span class="w"> </span><span class="kc">true</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"proof_steps"</span><span class="p">:</span><span class="w"> </span><span class="mi">289</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"proof_sha256"</span><span class="p">:</span><span class="w"> </span><span class="s2">"16f0e6c2043a96e146af111a2688f3675489363cdb8e2a72a895ab8993ac38e7"</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"certified_no_proper_subpattern"</span><span class="p">:</span><span class="w"> </span><span class="kc">true</span>
+<span class="w"> </span><span class="p">},</span>
+<span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="nt">"name"</span><span class="p">:</span><span class="w"> </span><span class="s2">"ClassD"</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"file"</span><span class="p">:</span><span class="w"> </span><span class="s2">"ClassD.txt"</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"rank"</span><span class="p">:</span><span class="w"> </span><span class="mi">23</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"support"</span><span class="p">:</span><span class="w"> </span><span class="mi">139</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"exact_valid"</span><span class="p">:</span><span class="w"> </span><span class="kc">true</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"cells"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">   </span><span class="nt">"target0_terms2"</span><span class="p">:</span><span class="w"> </span><span class="mi">68</span><span class="p">,</span>
+<span class="w">   </span><span class="nt">"target1_terms1"</span><span class="p">:</span><span class="w"> </span><span class="mi">27</span>
+<span class="w">  </span><span class="p">},</span>
+<span class="w">  </span><span class="nt">"cell_shape_ok"</span><span class="p">:</span><span class="w"> </span><span class="kc">true</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"variables"</span><span class="p">:</span><span class="w"> </span><span class="mi">302</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"clauses"</span><span class="p">:</span><span class="w"> </span><span class="mi">816</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"cnf_sha256"</span><span class="p">:</span><span class="w"> </span><span class="s2">"1dad72805dac47c7f7a2a1d457a7f44dc01acd7fb76370b3e4de4b29df32fb5e"</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"solver_rc"</span><span class="p">:</span><span class="w"> </span><span class="mi">20</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"lean_unsat_verified"</span><span class="p">:</span><span class="w"> </span><span class="kc">true</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"proof_steps"</span><span class="p">:</span><span class="w"> </span><span class="mi">331</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"proof_sha256"</span><span class="p">:</span><span class="w"> </span><span class="s2">"2aac33ad4916c4a22effc8089d21ab43a2d28d3bfb4b458564c8aa89f055fa87"</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"certified_no_proper_subpattern"</span><span class="p">:</span><span class="w"> </span><span class="kc">true</span>
+<span class="w"> </span><span class="p">}</span>
+<span class="p">]</span>
+</pre></div>
+</div>
+</main>
+</div>
+<footer class="foot">
+<div class="foot-inner">
+<p>Built from commit <a href="https://github.com/sarang-kernel/mm3x3-sparse-schemes/tree/5148c82b0da3987cf98d650ec33b8c1ebc5b2d24"><code>5148c82b0da3</code></a> of <a href="https://github.com/sarang-kernel/mm3x3-sparse-schemes">sarang-kernel/mm3x3-sparse-schemes</a>, committed 16 December 2026, 05:33 UTC. Code is under the MIT licence; data, text and records are under CC BY 4.0. <a href="../../../../cite.html">How to cite</a>.</p>
+</div>
+</footer>
+</body>
+</html>

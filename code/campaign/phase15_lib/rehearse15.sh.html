@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>rehearse15.sh | Sparse rank-23 schemes</title>
+<meta name="description" content="Record of a computational search for sparse rank-23 schemes for 3x3 matrix multiplication: results, certificates, data and failures.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&family=Schibsted+Grotesk:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="../../../assets/site.css">
+<link rel="stylesheet" href="../../../assets/code.css">
+<script defer src="../../../assets/site.js"></script>
+</head>
+<body data-root="../../../">
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+<div class="top-inner">
+<a class="brand" href="../../../index.html">Sparse rank-23 schemes<span class="brand-sub"> for 3×3 matrix multiplication</span></a>
+<nav class="nav" aria-label="Site"><a href="../../../index.html">Overview</a><a href="../../../results.html">Results</a><a href="../../../paper.html">Paper</a><a href="../../../report/index.html">Report</a><a href="../../../phases.html">Phases</a><a href="../../../schemes.html">Schemes</a><a href="../../../ledger.html">Ledger</a><a href="../../../docs/index.html">Documents</a><a href="../../../files/index.html" aria-current="page">Files</a><a href="../../../figures.html">Figures</a><a href="../../../references.html">References</a><a href="../../../downloads.html">Downloads</a><a href="../../../search.html">Search</a></nav>
+</div>
+</header>
+<div class="frame no-side">
+
+<main id="main" class="main">
+<p class="crumbs"><a href="../../../files/index.html">repository</a> / <a href="../../../files/campaign/phase15_lib/index.html">campaign/phase15_lib</a></p><h1 class="file-h">rehearse15.sh</h1><p class="meta">37 lines, 2.3 KB. <a href="https://github.com/sarang-kernel/mm3x3-sparse-schemes/blob/5148c82b0da3987cf98d650ec33b8c1ebc5b2d24/campaign/phase15_lib/rehearse15.sh">View on GitHub</a>, <a href="https://raw.githubusercontent.com/sarang-kernel/mm3x3-sparse-schemes/5148c82b0da3987cf98d650ec33b8c1ebc5b2d24/campaign/phase15_lib/rehearse15.sh">raw file</a>.</p><div class="code wide"><div class="hl"><pre><span></span><span class="ch">#!/bin/bash</span>
+<span class="c1"># rehearse15.sh -- rehearsal of the yield path of p15_driver.sh (Phase 15, not scored): one question at W = 8 (B3 setting on</span>
+<span class="c1"># L141), a yield STOP written by hand after 100 samples of the shard count (41 s after the start in the run of 22 November),</span>
+<span class="c1"># the STOP renamed and the question run again to completion; the samples (p15_driver.sh's workers() and a plain pgrep, one</span>
+<span class="c1"># pair every 0.2 s plus the sampling time) are taken during the first pass.  This header was corrected after that run;</span>
+<span class="c1"># the commands are unchanged (SHA-256 of the file as run: d55dde3e7b5246707ff8681a91a5e461cdb16335751a166fdbfc21336c557240).</span>
+<span class="nb">set</span><span class="w"> </span>-u
+<span class="nv">HERE</span><span class="o">=</span><span class="k">$(</span><span class="nb">cd</span><span class="w"> </span><span class="s2">"</span><span class="k">$(</span>dirname<span class="w"> </span><span class="s2">"</span><span class="nv">$0</span><span class="s2">"</span><span class="k">)</span><span class="s2">"</span><span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="nb">pwd</span><span class="w"> </span>-P<span class="k">)</span>
+<span class="nv">P14D</span><span class="o">=</span><span class="k">$(</span><span class="nb">cd</span><span class="w"> </span><span class="s2">"</span><span class="nv">$HERE</span><span class="s2">/../phase14_cores"</span><span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="nb">pwd</span><span class="w"> </span>-P<span class="k">)</span>
+<span class="nb">cd</span><span class="w"> </span><span class="s2">"</span><span class="nv">$P14D</span><span class="s2">"</span>
+<span class="nb">set</span><span class="w"> </span>+u<span class="p">;</span><span class="w"> </span><span class="nb">source</span><span class="w"> </span>/ephemeral/sarang/env.sh<span class="w"> </span>&gt;<span class="w"> </span>/dev/null<span class="w"> </span><span class="m">2</span>&gt;<span class="p">&amp;</span><span class="m">1</span><span class="p">;</span><span class="w"> </span><span class="nb">set</span><span class="w"> </span>-u
+<span class="nb">export</span><span class="w"> </span><span class="nv">PYTHONPATH</span><span class="o">=</span>/ephemeral/sarang/envs/satlib<span class="w"> </span><span class="nv">PATH</span><span class="o">=</span>/ephemeral/sarang/envs/qc/bin:<span class="nv">$PATH</span>
+<span class="nb">eval</span><span class="w"> </span><span class="s2">"</span><span class="k">$(</span>sed<span class="w"> </span>-n<span class="w"> </span><span class="s1">'/^workers() {/,/^}/p'</span><span class="w"> </span><span class="s2">"</span><span class="nv">$HERE</span><span class="s2">/p15_driver.sh"</span><span class="k">)</span><span class="s2">"</span>
+<span class="nv">Q</span><span class="o">=</span>rehearse15_B3_L141
+<span class="nv">OUT</span><span class="o">=</span><span class="s2">"</span><span class="nv">$HERE</span><span class="s2">/results/dev/rehearse15.out"</span>
+<span class="nb">echo</span><span class="w"> </span><span class="s2">"start </span><span class="k">$(</span>date<span class="w"> </span>-u<span class="w"> </span>+%FT%TZ<span class="k">)</span><span class="s2">"</span><span class="w"> </span>&gt;<span class="w"> </span><span class="s2">"</span><span class="nv">$OUT</span><span class="s2">"</span>
+bash<span class="w"> </span>run_q14.sh<span class="w"> </span><span class="nv">$Q</span><span class="w"> </span>L141<span class="w"> </span><span class="m">3</span><span class="w"> </span><span class="m">138</span><span class="w"> </span><span class="m">8</span><span class="w"> </span><span class="m">1000</span><span class="w"> </span>-<span class="w"> </span><span class="m">81</span><span class="w"> </span><span class="m">20</span><span class="w"> </span>&gt;<span class="w"> </span><span class="s2">"</span><span class="nv">$HERE</span><span class="s2">/results/dev/rehearse15_pass1.log"</span><span class="w"> </span><span class="m">2</span>&gt;<span class="p">&amp;</span><span class="m">1</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="nv">rp</span><span class="o">=</span><span class="nv">$!</span>
+<span class="k">for</span><span class="w"> </span>i<span class="w"> </span><span class="k">in</span><span class="w"> </span><span class="k">$(</span>seq<span class="w"> </span><span class="m">100</span><span class="k">)</span><span class="p">;</span><span class="w"> </span><span class="k">do</span><span class="w"> </span><span class="nb">echo</span><span class="w"> </span><span class="s2">"</span><span class="k">$(</span>workers<span class="k">)</span><span class="s2"> </span><span class="k">$(</span>pgrep<span class="w"> </span>-u<span class="w"> </span><span class="s2">"</span><span class="k">$(</span>id<span class="w"> </span>-u<span class="k">)</span><span class="s2">"</span><span class="w"> </span>-fc<span class="w"> </span><span class="s1">'(r14x|r14c)\.py run '</span><span class="w"> </span><span class="o">||</span><span class="w"> </span><span class="nb">true</span><span class="k">)</span><span class="s2">"</span><span class="p">;</span><span class="w"> </span>sleep<span class="w"> </span><span class="m">0</span>.2<span class="p">;</span><span class="w"> </span><span class="k">done</span><span class="w"> </span><span class="p">|</span><span class="w"> </span>sort<span class="w"> </span><span class="p">|</span><span class="w"> </span>uniq<span class="w"> </span>-c<span class="w"> </span>&gt;<span class="w"> </span><span class="s2">"</span><span class="nv">$HERE</span><span class="s2">/results/dev/rehearse15_counts.txt"</span>
+<span class="nb">echo</span><span class="w"> </span><span class="s2">"yield: rehearsal"</span><span class="w"> </span>&gt;<span class="w"> </span><span class="s2">"</span><span class="nv">$Q</span><span class="s2">/STOP"</span><span class="p">;</span><span class="w"> </span><span class="nb">echo</span><span class="w"> </span><span class="s2">"STOP written </span><span class="k">$(</span>date<span class="w"> </span>-u<span class="w"> </span>+%FT%TZ<span class="k">)</span><span class="s2">"</span><span class="w"> </span>&gt;&gt;<span class="w"> </span><span class="s2">"</span><span class="nv">$OUT</span><span class="s2">"</span>
+<span class="nb">wait</span><span class="w"> </span><span class="nv">$rp</span><span class="p">;</span><span class="w"> </span><span class="nb">echo</span><span class="w"> </span><span class="s2">"pass 1 rc=</span><span class="nv">$?</span><span class="s2"> </span><span class="k">$(</span>date<span class="w"> </span>-u<span class="w"> </span>+%FT%TZ<span class="k">)</span><span class="s2">"</span><span class="w"> </span>&gt;&gt;<span class="w"> </span><span class="s2">"</span><span class="nv">$OUT</span><span class="s2">"</span>
+python<span class="w"> </span>-<span class="w"> </span><span class="s2">"</span><span class="nv">$Q</span><span class="s2">"</span><span class="w"> </span>&gt;&gt;<span class="w"> </span><span class="s2">"</span><span class="nv">$OUT</span><span class="s2">"</span><span class="w"> </span><span class="s">&lt;&lt;'EOF'</span>
+<span class="s">import json, glob, sys, collections</span>
+<span class="s">rows = [json.loads(l) for f in glob.glob(sys.argv[1] + "/shard_*.jsonl") for l in open(f) if l.strip() and '"freed"' in l]</span>
+<span class="s">print("after pass 1:", dict(collections.Counter(r["status"] for r in rows)))</span>
+<span class="s">EOF</span>
+mv<span class="w"> </span><span class="s2">"</span><span class="nv">$Q</span><span class="s2">/STOP"</span><span class="w"> </span><span class="s2">"</span><span class="nv">$Q</span><span class="s2">/STOP.yield.</span><span class="k">$(</span>date<span class="w"> </span>-u<span class="w"> </span>+%Y%m%dT%H%M%SZ<span class="k">)</span><span class="s2">"</span>
+bash<span class="w"> </span>run_q14.sh<span class="w"> </span><span class="nv">$Q</span><span class="w"> </span>L141<span class="w"> </span><span class="m">3</span><span class="w"> </span><span class="m">138</span><span class="w"> </span><span class="m">8</span><span class="w"> </span><span class="m">1000</span><span class="w"> </span>-<span class="w"> </span><span class="m">81</span><span class="w"> </span><span class="m">20</span><span class="w"> </span>&gt;<span class="w"> </span><span class="s2">"</span><span class="nv">$HERE</span><span class="s2">/results/dev/rehearse15_pass2.log"</span><span class="w"> </span><span class="m">2</span>&gt;<span class="p">&amp;</span><span class="m">1</span><span class="p">;</span><span class="w"> </span><span class="nb">echo</span><span class="w"> </span><span class="s2">"pass 2 rc=</span><span class="nv">$?</span><span class="s2"> </span><span class="k">$(</span>date<span class="w"> </span>-u<span class="w"> </span>+%FT%TZ<span class="k">)</span><span class="s2">"</span><span class="w"> </span>&gt;&gt;<span class="w"> </span><span class="s2">"</span><span class="nv">$OUT</span><span class="s2">"</span>
+python<span class="w"> </span>-<span class="w"> </span><span class="s2">"</span><span class="nv">$Q</span><span class="s2">"</span><span class="w"> </span><span class="s2">"</span><span class="nv">$P14D</span><span class="s2">/../phase13_patterns"</span><span class="w"> </span>&gt;&gt;<span class="w"> </span><span class="s2">"</span><span class="nv">$OUT</span><span class="s2">"</span><span class="w"> </span><span class="s">&lt;&lt;'EOF'</span>
+<span class="s">import sys</span>
+<span class="s">sys.path.insert(0, sys.argv[2])</span>
+<span class="s">import summarize13 as S</span>
+<span class="s">s = S.summarize(sys.argv[1])</span>
+<span class="s">print("after pass 2: complete", s["complete"], "status", s["all"]["status"], "missing", s["missing_count"], "conflicts", s["conflicting_duplicates"], "cpu_h", s["cpu_h_shards"])</span>
+<span class="s">EOF</span>
+<span class="nb">echo</span><span class="w"> </span><span class="s2">"end </span><span class="k">$(</span>date<span class="w"> </span>-u<span class="w"> </span>+%FT%TZ<span class="k">)</span><span class="s2">"</span><span class="w"> </span>&gt;&gt;<span class="w"> </span><span class="s2">"</span><span class="nv">$OUT</span><span class="s2">"</span>
+</pre></div>
+</div>
+</main>
+</div>
+<footer class="foot">
+<div class="foot-inner">
+<p>Built from commit <a href="https://github.com/sarang-kernel/mm3x3-sparse-schemes/tree/5148c82b0da3987cf98d650ec33b8c1ebc5b2d24"><code>5148c82b0da3</code></a> of <a href="https://github.com/sarang-kernel/mm3x3-sparse-schemes">sarang-kernel/mm3x3-sparse-schemes</a>, committed 16 December 2026, 05:33 UTC. Code is under the MIT licence; data, text and records are under CC BY 4.0. <a href="../../../cite.html">How to cite</a>.</p>
+</div>
+</footer>
+</body>
+</html>

@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>T44_fresh.py | Sparse rank-23 schemes</title>
+<meta name="description" content="Record of a computational search for sparse rank-23 schemes for 3x3 matrix multiplication: results, certificates, data and failures.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&family=Schibsted+Grotesk:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="../../../../assets/site.css">
+<link rel="stylesheet" href="../../../../assets/code.css">
+<script defer src="../../../../assets/site.js"></script>
+</head>
+<body data-root="../../../../">
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+<div class="top-inner">
+<a class="brand" href="../../../../index.html">Sparse rank-23 schemes<span class="brand-sub"> for 3×3 matrix multiplication</span></a>
+<nav class="nav" aria-label="Site"><a href="../../../../index.html">Overview</a><a href="../../../../results.html">Results</a><a href="../../../../paper.html">Paper</a><a href="../../../../report/index.html">Report</a><a href="../../../../phases.html">Phases</a><a href="../../../../schemes.html">Schemes</a><a href="../../../../ledger.html">Ledger</a><a href="../../../../docs/index.html">Documents</a><a href="../../../../files/index.html" aria-current="page">Files</a><a href="../../../../figures.html">Figures</a><a href="../../../../references.html">References</a><a href="../../../../downloads.html">Downloads</a><a href="../../../../search.html">Search</a></nav>
+</div>
+</header>
+<div class="frame no-side">
+
+<main id="main" class="main">
+<p class="crumbs"><a href="../../../../files/index.html">repository</a> / <a href="../../../../files/campaign/phase11_methods/slice4/index.html">campaign/phase11_methods/slice4</a></p><h1 class="file-h">T44_fresh.py</h1><p class="meta">95 lines, 4.0 KB. <a href="https://github.com/sarang-kernel/mm3x3-sparse-schemes/blob/5148c82b0da3987cf98d650ec33b8c1ebc5b2d24/campaign/phase11_methods/slice4/T44_fresh.py">View on GitHub</a>, <a href="https://raw.githubusercontent.com/sarang-kernel/mm3x3-sparse-schemes/5148c82b0da3987cf98d650ec33b8c1ebc5b2d24/campaign/phase11_methods/slice4/T44_fresh.py">raw file</a>.</p><div class="code wide"><div class="hl"><pre><span></span><span class="sd">"""T44_fresh.py -- Phase 11 strict method T44: fresh-scheme generation from the schoolbook.</span>
+
+<span class="sd">Each round starts from the schoolbook (rank 27, support 81) and runs an exact integer flip walk (coefficient cap 1)</span>
+<span class="sd">in which every flip with support change d &lt;= UP is accepted and other flips with probability P_ACC, with no plus</span>
+<span class="sd">transitions, so the rank never increases (version 3.  Version 1 used the same acceptance but added a plus transition</span>
+<span class="sd">whenever no flip was found, which pushed the rank back up from 25; version 2 used Metropolis on support at T = 1,</span>
+<span class="sd">stayed near the schoolbook and made no reduction in 2.4 million steps; both failed the control); vanishing factors and two-factor coincidences are reduced at once (s4lib.FlipState), so the rank</span>
+<span class="sd">falls 27 -&gt; 26 -&gt; ... as reductions occur.  When rank 23 is reached (a new exact scheme, nothing but the schoolbook</span>
+<span class="sd">used), an annealed Metropolis descent at rank 23 (T from 1.0 to 0.25 over DESC steps, plus transitions 0.001) lowers</span>
+<span class="sd">its support; the round's best is recorded and a new round starts.  Rank &lt;= 22 or support &lt;= 139 states are saved.</span>
+<span class="sd">The walk is over Z, so no lifting step is needed.</span>
+
+<span class="sd">Usage: python T44_fresh.py control|scored OUT.json [wall_seconds] [seed]</span>
+<span class="sd">"""</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">json</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">math</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">os</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">random</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">sys</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">time</span>
+
+<span class="n">sys</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">insert</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">dirname</span><span class="p">(</span><span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">abspath</span><span class="p">(</span><span class="vm">__file__</span><span class="p">)))</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">s4lib</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">L</span>  <span class="c1"># noqa: E402</span>
+
+<span class="n">MID</span> <span class="o">=</span> <span class="s2">"T44"</span>
+<span class="n">UP</span><span class="p">,</span> <span class="n">P_ACC</span><span class="p">,</span> <span class="n">MAXW</span><span class="p">,</span> <span class="n">DESC</span> <span class="o">=</span> <span class="mi">2</span><span class="p">,</span> <span class="mf">0.15</span><span class="p">,</span> <span class="mi">3000000</span><span class="p">,</span> <span class="mi">60000</span>   <span class="c1"># reduction walk acceptance (version 3)</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">reduce_walk</span><span class="p">(</span><span class="n">rng</span><span class="p">,</span> <span class="n">deadline</span><span class="p">):</span>
+    <span class="n">fs</span> <span class="o">=</span> <span class="n">L</span><span class="o">.</span><span class="n">FlipState</span><span class="p">(</span><span class="n">L</span><span class="o">.</span><span class="n">schoolbook</span><span class="p">(),</span> <span class="mi">1</span><span class="p">)</span>
+    <span class="n">steps</span> <span class="o">=</span> <span class="mi">0</span>
+    <span class="n">trace</span> <span class="o">=</span> <span class="p">[]</span>
+    <span class="k">while</span> <span class="n">fs</span><span class="o">.</span><span class="n">rank</span> <span class="o">&gt;</span> <span class="mi">23</span> <span class="ow">and</span> <span class="n">steps</span> <span class="o">&lt;</span> <span class="n">MAXW</span> <span class="ow">and</span> <span class="n">time</span><span class="o">.</span><span class="n">time</span><span class="p">()</span> <span class="o">&lt;</span> <span class="n">deadline</span><span class="p">:</span>
+        <span class="n">mv</span> <span class="o">=</span> <span class="n">fs</span><span class="o">.</span><span class="n">random_flip</span><span class="p">(</span><span class="n">rng</span><span class="p">)</span>
+        <span class="n">steps</span> <span class="o">+=</span> <span class="mi">1</span>
+        <span class="k">if</span> <span class="n">mv</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="k">continue</span>
+        <span class="n">i</span><span class="p">,</span> <span class="n">j</span><span class="p">,</span> <span class="n">s</span><span class="p">,</span> <span class="n">p</span><span class="p">,</span> <span class="n">q</span><span class="p">,</span> <span class="n">yi</span><span class="p">,</span> <span class="n">zj</span> <span class="o">=</span> <span class="n">mv</span>
+        <span class="n">d</span> <span class="o">=</span> <span class="n">fs</span><span class="o">.</span><span class="n">flip_delta</span><span class="p">(</span><span class="n">i</span><span class="p">,</span> <span class="n">j</span><span class="p">,</span> <span class="n">p</span><span class="p">,</span> <span class="n">q</span><span class="p">,</span> <span class="n">yi</span><span class="p">,</span> <span class="n">zj</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">d</span> <span class="o">&lt;=</span> <span class="n">UP</span> <span class="ow">or</span> <span class="n">rng</span><span class="o">.</span><span class="n">random</span><span class="p">()</span> <span class="o">&lt;</span> <span class="n">P_ACC</span><span class="p">:</span>
+            <span class="n">r0</span> <span class="o">=</span> <span class="n">fs</span><span class="o">.</span><span class="n">rank</span>
+            <span class="n">fs</span><span class="o">.</span><span class="n">apply_flip</span><span class="p">(</span><span class="n">i</span><span class="p">,</span> <span class="n">j</span><span class="p">,</span> <span class="n">s</span><span class="p">,</span> <span class="n">p</span><span class="p">,</span> <span class="n">q</span><span class="p">,</span> <span class="n">yi</span><span class="p">,</span> <span class="n">zj</span><span class="p">)</span>
+            <span class="k">if</span> <span class="n">fs</span><span class="o">.</span><span class="n">rank</span> <span class="o">&lt;</span> <span class="n">r0</span><span class="p">:</span>
+                <span class="n">trace</span><span class="o">.</span><span class="n">append</span><span class="p">((</span><span class="n">fs</span><span class="o">.</span><span class="n">rank</span><span class="p">,</span> <span class="n">steps</span><span class="p">,</span> <span class="n">fs</span><span class="o">.</span><span class="n">supp</span><span class="p">))</span>
+    <span class="k">return</span> <span class="n">fs</span><span class="p">,</span> <span class="n">steps</span><span class="p">,</span> <span class="n">trace</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">descend</span><span class="p">(</span><span class="n">fs</span><span class="p">,</span> <span class="n">rng</span><span class="p">,</span> <span class="n">rec</span><span class="p">,</span> <span class="n">deadline</span><span class="p">):</span>
+    <span class="n">best</span> <span class="o">=</span> <span class="p">(</span><span class="n">fs</span><span class="o">.</span><span class="n">supp</span><span class="p">,</span> <span class="n">fs</span><span class="o">.</span><span class="n">scheme</span><span class="p">())</span>
+    <span class="n">n</span> <span class="o">=</span> <span class="mi">6</span>
+    <span class="k">for</span> <span class="n">k</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">n</span><span class="p">):</span>
+        <span class="n">T</span> <span class="o">=</span> <span class="mf">1.0</span> <span class="o">*</span> <span class="p">(</span><span class="mf">0.25</span> <span class="o">/</span> <span class="mf">1.0</span><span class="p">)</span> <span class="o">**</span> <span class="p">(</span><span class="n">k</span> <span class="o">/</span> <span class="p">(</span><span class="n">n</span> <span class="o">-</span> <span class="mi">1</span><span class="p">))</span>
+        <span class="n">b</span> <span class="o">=</span> <span class="n">L</span><span class="o">.</span><span class="n">metropolis_walk</span><span class="p">(</span><span class="n">fs</span><span class="p">,</span> <span class="n">rng</span><span class="p">,</span> <span class="n">DESC</span> <span class="o">//</span> <span class="n">n</span><span class="p">,</span> <span class="n">T</span><span class="o">=</span><span class="n">T</span><span class="p">,</span> <span class="n">p_plus</span><span class="o">=</span><span class="mf">0.001</span><span class="p">,</span> <span class="n">deadline</span><span class="o">=</span><span class="n">deadline</span><span class="p">,</span>
+                              <span class="n">record</span><span class="o">=</span><span class="k">lambda</span> <span class="n">f</span><span class="p">:</span> <span class="n">rec</span><span class="o">.</span><span class="n">offer</span><span class="p">(</span><span class="n">f</span><span class="o">.</span><span class="n">scheme</span><span class="p">())</span> <span class="k">if</span> <span class="p">(</span><span class="n">f</span><span class="o">.</span><span class="n">supp</span> <span class="o">&lt;=</span> <span class="mi">139</span> <span class="ow">or</span> <span class="n">f</span><span class="o">.</span><span class="n">rank</span> <span class="o">&lt;=</span> <span class="mi">22</span><span class="p">)</span> <span class="k">else</span> <span class="kc">None</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">b</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="ow">and</span> <span class="n">b</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="o">&lt;</span> <span class="n">best</span><span class="p">[</span><span class="mi">0</span><span class="p">]:</span>
+            <span class="n">best</span> <span class="o">=</span> <span class="n">b</span>
+    <span class="k">return</span> <span class="n">best</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">main</span><span class="p">(</span><span class="n">mode</span><span class="p">,</span> <span class="n">out</span><span class="p">,</span> <span class="n">wall</span><span class="p">,</span> <span class="n">seed</span><span class="p">):</span>
+    <span class="n">rng</span> <span class="o">=</span> <span class="n">random</span><span class="o">.</span><span class="n">Random</span><span class="p">(</span><span class="n">seed</span><span class="p">)</span>
+    <span class="n">rec</span> <span class="o">=</span> <span class="n">L</span><span class="o">.</span><span class="n">Recorder</span><span class="p">(</span><span class="n">MID</span><span class="p">,</span> <span class="n">mode</span><span class="p">)</span>
+    <span class="n">deadline</span> <span class="o">=</span> <span class="n">time</span><span class="o">.</span><span class="n">time</span><span class="p">()</span> <span class="o">+</span> <span class="n">wall</span>
+    <span class="n">rounds</span> <span class="o">=</span> <span class="p">[]</span>
+    <span class="n">t23</span> <span class="o">=</span> <span class="kc">None</span>
+    <span class="k">while</span> <span class="n">time</span><span class="o">.</span><span class="n">time</span><span class="p">()</span> <span class="o">&lt;</span> <span class="n">deadline</span><span class="p">:</span>
+        <span class="n">fs</span><span class="p">,</span> <span class="n">steps</span><span class="p">,</span> <span class="n">trace</span> <span class="o">=</span> <span class="n">reduce_walk</span><span class="p">(</span><span class="n">rng</span><span class="p">,</span> <span class="n">deadline</span><span class="p">)</span>
+        <span class="n">row</span> <span class="o">=</span> <span class="nb">dict</span><span class="p">(</span><span class="n">steps</span><span class="o">=</span><span class="n">steps</span><span class="p">,</span> <span class="n">reached_rank</span><span class="o">=</span><span class="n">fs</span><span class="o">.</span><span class="n">rank</span><span class="p">,</span> <span class="n">support_at_23</span><span class="o">=</span><span class="n">fs</span><span class="o">.</span><span class="n">supp</span> <span class="k">if</span> <span class="n">fs</span><span class="o">.</span><span class="n">rank</span> <span class="o">&lt;=</span> <span class="mi">23</span> <span class="k">else</span> <span class="kc">None</span><span class="p">,</span>
+                   <span class="n">reductions</span><span class="o">=</span><span class="n">trace</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">fs</span><span class="o">.</span><span class="n">rank</span> <span class="o">&lt;=</span> <span class="mi">23</span><span class="p">:</span>
+            <span class="n">s</span> <span class="o">=</span> <span class="n">fs</span><span class="o">.</span><span class="n">scheme</span><span class="p">()</span>
+            <span class="k">assert</span> <span class="n">L</span><span class="o">.</span><span class="n">valid</span><span class="p">(</span><span class="n">s</span><span class="p">)</span>
+            <span class="n">rec</span><span class="o">.</span><span class="n">offer</span><span class="p">(</span><span class="n">s</span><span class="p">)</span>
+            <span class="k">if</span> <span class="n">t23</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+                <span class="n">t23</span> <span class="o">=</span> <span class="n">time</span><span class="o">.</span><span class="n">time</span><span class="p">()</span> <span class="o">-</span> <span class="n">rec</span><span class="o">.</span><span class="n">t0</span>
+            <span class="k">if</span> <span class="n">mode</span> <span class="o">==</span> <span class="s2">"control"</span><span class="p">:</span>
+                <span class="n">rounds</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">row</span><span class="p">)</span>
+                <span class="k">break</span>
+            <span class="n">b</span> <span class="o">=</span> <span class="n">descend</span><span class="p">(</span><span class="n">fs</span><span class="p">,</span> <span class="n">rng</span><span class="p">,</span> <span class="n">rec</span><span class="p">,</span> <span class="n">deadline</span><span class="p">)</span>
+            <span class="n">row</span><span class="p">[</span><span class="s2">"descended_support"</span><span class="p">]</span> <span class="o">=</span> <span class="n">b</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span>
+            <span class="n">rec</span><span class="o">.</span><span class="n">offer</span><span class="p">(</span><span class="n">b</span><span class="p">[</span><span class="mi">1</span><span class="p">])</span>
+        <span class="n">rounds</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">row</span><span class="p">)</span>
+    <span class="n">res</span> <span class="o">=</span> <span class="n">rec</span><span class="o">.</span><span class="n">summary</span><span class="p">(</span><span class="n">mode</span><span class="o">=</span><span class="n">mode</span><span class="p">,</span> <span class="n">seed</span><span class="o">=</span><span class="n">seed</span><span class="p">,</span> <span class="n">rounds</span><span class="o">=</span><span class="n">rounds</span><span class="p">,</span> <span class="n">time_to_rank23</span><span class="o">=</span><span class="n">t23</span><span class="p">,</span>
+                      <span class="n">n_rank23</span><span class="o">=</span><span class="nb">sum</span><span class="p">(</span><span class="mi">1</span> <span class="k">for</span> <span class="n">r</span> <span class="ow">in</span> <span class="n">rounds</span> <span class="k">if</span> <span class="n">r</span><span class="p">[</span><span class="s2">"reached_rank"</span><span class="p">]</span> <span class="o">&lt;=</span> <span class="mi">23</span><span class="p">),</span>
+                      <span class="n">descended</span><span class="o">=</span><span class="nb">sorted</span><span class="p">(</span><span class="n">r</span><span class="p">[</span><span class="s2">"descended_support"</span><span class="p">]</span> <span class="k">for</span> <span class="n">r</span> <span class="ow">in</span> <span class="n">rounds</span> <span class="k">if</span> <span class="s2">"descended_support"</span> <span class="ow">in</span> <span class="n">r</span><span class="p">),</span>
+                      <span class="n">control_passed</span><span class="o">=</span><span class="p">(</span><span class="n">t23</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">)</span> <span class="k">if</span> <span class="n">mode</span> <span class="o">==</span> <span class="s2">"control"</span> <span class="k">else</span> <span class="kc">None</span><span class="p">)</span>
+    <span class="n">L</span><span class="o">.</span><span class="n">write_json</span><span class="p">(</span><span class="n">res</span><span class="p">,</span> <span class="n">out</span><span class="p">)</span>
+    <span class="nb">print</span><span class="p">(</span><span class="n">json</span><span class="o">.</span><span class="n">dumps</span><span class="p">({</span><span class="n">k</span><span class="p">:</span> <span class="n">res</span><span class="p">[</span><span class="n">k</span><span class="p">]</span> <span class="k">for</span> <span class="n">k</span> <span class="ow">in</span> <span class="p">(</span><span class="s2">"best_rank"</span><span class="p">,</span> <span class="s2">"best_support"</span><span class="p">,</span> <span class="s2">"n_candidates"</span><span class="p">,</span> <span class="s2">"n_rank23"</span><span class="p">,</span> <span class="s2">"descended"</span><span class="p">,</span>
+                                          <span class="s2">"time_to_rank23"</span><span class="p">,</span> <span class="s2">"cpu_seconds"</span><span class="p">,</span> <span class="s2">"control_passed"</span><span class="p">)}))</span>
+
+
+<span class="k">if</span> <span class="vm">__name__</span> <span class="o">==</span> <span class="s2">"__main__"</span><span class="p">:</span>
+    <span class="n">main</span><span class="p">(</span><span class="n">sys</span><span class="o">.</span><span class="n">argv</span><span class="p">[</span><span class="mi">1</span><span class="p">],</span> <span class="n">sys</span><span class="o">.</span><span class="n">argv</span><span class="p">[</span><span class="mi">2</span><span class="p">],</span> <span class="nb">float</span><span class="p">(</span><span class="n">sys</span><span class="o">.</span><span class="n">argv</span><span class="p">[</span><span class="mi">3</span><span class="p">])</span> <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">sys</span><span class="o">.</span><span class="n">argv</span><span class="p">)</span> <span class="o">&gt;</span> <span class="mi">3</span> <span class="k">else</span> <span class="mf">720.0</span><span class="p">,</span>
+         <span class="nb">int</span><span class="p">(</span><span class="n">sys</span><span class="o">.</span><span class="n">argv</span><span class="p">[</span><span class="mi">4</span><span class="p">])</span> <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">sys</span><span class="o">.</span><span class="n">argv</span><span class="p">)</span> <span class="o">&gt;</span> <span class="mi">4</span> <span class="k">else</span> <span class="mi">44</span><span class="p">)</span>
+</pre></div>
+</div>
+</main>
+</div>
+<footer class="foot">
+<div class="foot-inner">
+<p>Built from commit <a href="https://github.com/sarang-kernel/mm3x3-sparse-schemes/tree/5148c82b0da3987cf98d650ec33b8c1ebc5b2d24"><code>5148c82b0da3</code></a> of <a href="https://github.com/sarang-kernel/mm3x3-sparse-schemes">sarang-kernel/mm3x3-sparse-schemes</a>, committed 16 December 2026, 05:33 UTC. Code is under the MIT licence; data, text and records are under CC BY 4.0. <a href="../../../../cite.html">How to cite</a>.</p>
+</div>
+</footer>
+</body>
+</html>

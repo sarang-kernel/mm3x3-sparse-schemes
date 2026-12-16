@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>pin18.sh | Sparse rank-23 schemes</title>
+<meta name="description" content="Record of a computational search for sparse rank-23 schemes for 3x3 matrix multiplication: results, certificates, data and failures.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&family=Schibsted+Grotesk:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="../../../assets/site.css">
+<link rel="stylesheet" href="../../../assets/code.css">
+<script defer src="../../../assets/site.js"></script>
+</head>
+<body data-root="../../../">
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+<div class="top-inner">
+<a class="brand" href="../../../index.html">Sparse rank-23 schemes<span class="brand-sub"> for 3×3 matrix multiplication</span></a>
+<nav class="nav" aria-label="Site"><a href="../../../index.html">Overview</a><a href="../../../results.html">Results</a><a href="../../../paper.html">Paper</a><a href="../../../report/index.html">Report</a><a href="../../../phases.html">Phases</a><a href="../../../schemes.html">Schemes</a><a href="../../../ledger.html">Ledger</a><a href="../../../docs/index.html">Documents</a><a href="../../../files/index.html" aria-current="page">Files</a><a href="../../../figures.html">Figures</a><a href="../../../references.html">References</a><a href="../../../downloads.html">Downloads</a><a href="../../../search.html">Search</a></nav>
+</div>
+</header>
+<div class="frame no-side">
+
+<main id="main" class="main">
+<p class="crumbs"><a href="../../../files/index.html">repository</a> / <a href="../../../files/campaign/phase18_reduction/index.html">campaign/phase18_reduction</a></p><h1 class="file-h">pin18.sh</h1><p class="meta">46 lines, 2.4 KB. <a href="https://github.com/sarang-kernel/mm3x3-sparse-schemes/blob/5148c82b0da3987cf98d650ec33b8c1ebc5b2d24/campaign/phase18_reduction/pin18.sh">View on GitHub</a>, <a href="https://raw.githubusercontent.com/sarang-kernel/mm3x3-sparse-schemes/5148c82b0da3987cf98d650ec33b8c1ebc5b2d24/campaign/phase18_reduction/pin18.sh">raw file</a>.</p><div class="code wide"><div class="hl"><pre><span></span><span class="ch">#!/bin/bash</span>
+<span class="c1"># pin18.sh -- Phase 18 pin (27 November 2026): SHA-256 of every file the phase depends on (pinned18.sha256), the environment (env18.txt).</span>
+<span class="c1"># Refuses to overwrite an existing pin.  Rebuilds the four binaries from the pinned sources with the recorded commands and requires</span>
+<span class="c1"># byte-identical results; requires that both test outputs passed and were produced by exactly the files being pinned (their DIGEST lines).</span>
+<span class="c1"># Prints PIN18_OK on success.</span>
+<span class="nb">set</span><span class="w"> </span>-eu
+<span class="nb">cd</span><span class="w"> </span><span class="s2">"</span><span class="k">$(</span>dirname<span class="w"> </span><span class="s2">"</span><span class="nv">$0</span><span class="s2">"</span><span class="k">)</span><span class="s2">"</span>
+<span class="nv">PY</span><span class="o">=</span>/ephemeral/sarang/envs/qc/bin/python
+<span class="nv">T15</span><span class="o">=</span>/data/ruchita-v2/runs/P15_lib_20261122
+<span class="nv">ST</span><span class="o">=</span><span class="nv">$T15</span>/campaign/phase10_search/states
+<span class="o">[</span><span class="w"> </span>-e<span class="w"> </span>pinned18.sha256<span class="w"> </span><span class="o">]</span><span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="o">{</span><span class="w"> </span><span class="nb">echo</span><span class="w"> </span><span class="s2">"pin18: pinned18.sha256 exists; refusing to overwrite"</span><span class="w"> </span>&gt;<span class="p">&amp;</span><span class="m">2</span><span class="p">;</span><span class="w"> </span><span class="nb">exit</span><span class="w"> </span><span class="m">1</span><span class="p">;</span><span class="w"> </span><span class="o">}</span>
+grep<span class="w"> </span>-q<span class="w"> </span><span class="s1">'^SYNTH18_OK'</span><span class="w"> </span>dev/synth18.out
+grep<span class="w"> </span>-q<span class="w"> </span><span class="s1">'^DRY18_OK'</span><span class="w"> </span>dev/dry18.out
+<span class="nv">TMP</span><span class="o">=</span><span class="k">$(</span>mktemp<span class="w"> </span>-d<span class="k">)</span>
+<span class="nb">trap</span><span class="w"> </span><span class="s1">'rm -rf "$TMP"'</span><span class="w"> </span>EXIT
+<span class="k">for</span><span class="w"> </span>p<span class="w"> </span><span class="k">in</span><span class="w"> </span><span class="m">3</span><span class="w"> </span><span class="m">5</span><span class="w"> </span><span class="m">7</span><span class="p">;</span><span class="w"> </span><span class="k">do</span><span class="w"> </span>gcc<span class="w"> </span>-O2<span class="w"> </span>-Wall<span class="w"> </span>-DP<span class="o">=</span><span class="nv">$p</span><span class="w"> </span>-o<span class="w"> </span><span class="nv">$TMP</span>/fbp<span class="nv">$p</span><span class="w"> </span>fbp.c<span class="p">;</span><span class="w"> </span><span class="k">done</span>
+gcc<span class="w"> </span>-O2<span class="w"> </span>-o<span class="w"> </span><span class="nv">$TMP</span>/bfsdy12<span class="w"> </span>bfsdy12.c<span class="w"> </span>-lm<span class="w"> </span><span class="m">2</span>&gt;/dev/null
+<span class="k">for</span><span class="w"> </span>b<span class="w"> </span><span class="k">in</span><span class="w"> </span>fbp3<span class="w"> </span>fbp5<span class="w"> </span>fbp7<span class="w"> </span>bfsdy12<span class="p">;</span><span class="w"> </span><span class="k">do</span><span class="w"> </span>cmp<span class="w"> </span>-s<span class="w"> </span><span class="nv">$TMP</span>/<span class="nv">$b</span><span class="w"> </span>bin/<span class="nv">$b</span><span class="w"> </span><span class="o">||</span><span class="w"> </span><span class="o">{</span><span class="w"> </span><span class="nb">echo</span><span class="w"> </span><span class="s2">"pin18: bin/</span><span class="nv">$b</span><span class="s2"> differs from a rebuild of its source"</span><span class="w"> </span>&gt;<span class="p">&amp;</span><span class="m">2</span><span class="p">;</span><span class="w"> </span><span class="nb">exit</span><span class="w"> </span><span class="m">1</span><span class="p">;</span><span class="w"> </span><span class="o">}</span><span class="p">;</span><span class="w"> </span><span class="k">done</span>
+<span class="k">for</span><span class="w"> </span>out<span class="w"> </span><span class="k">in</span><span class="w"> </span>dev/synth18.out<span class="w"> </span>dev/dry18.out<span class="p">;</span><span class="w"> </span><span class="k">do</span>
+<span class="w">  </span><span class="nv">n</span><span class="o">=</span><span class="m">0</span>
+<span class="w">  </span><span class="k">while</span><span class="w"> </span><span class="nb">read</span><span class="w"> </span>-r<span class="w"> </span>tag<span class="w"> </span>f<span class="w"> </span>h<span class="p">;</span><span class="w"> </span><span class="k">do</span>
+<span class="w">    </span><span class="o">[</span><span class="w"> </span><span class="s2">"</span><span class="nv">$tag</span><span class="s2">"</span><span class="w"> </span><span class="o">=</span><span class="w"> </span>DIGEST<span class="w"> </span><span class="o">]</span><span class="w"> </span><span class="o">||</span><span class="w"> </span><span class="k">continue</span>
+<span class="w">    </span><span class="o">[</span><span class="w"> </span><span class="s2">"</span><span class="k">$(</span>sha256sum<span class="w"> </span><span class="s2">"</span><span class="nv">$f</span><span class="s2">"</span><span class="w"> </span><span class="p">|</span><span class="w"> </span>cut<span class="w"> </span>-d<span class="s1">' '</span><span class="w"> </span>-f1<span class="k">)</span><span class="s2">"</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"</span><span class="nv">$h</span><span class="s2">"</span><span class="w"> </span><span class="o">]</span><span class="w"> </span><span class="o">||</span><span class="w"> </span><span class="o">{</span><span class="w"> </span><span class="nb">echo</span><span class="w"> </span><span class="s2">"pin18: </span><span class="nv">$out</span><span class="s2"> was produced with another </span><span class="nv">$f</span><span class="s2">"</span><span class="w"> </span>&gt;<span class="p">&amp;</span><span class="m">2</span><span class="p">;</span><span class="w"> </span><span class="nb">exit</span><span class="w"> </span><span class="m">1</span><span class="p">;</span><span class="w"> </span><span class="o">}</span>
+<span class="w">    </span><span class="nv">n</span><span class="o">=</span><span class="k">$((</span><span class="nv">n</span><span class="o">+</span><span class="m">1</span><span class="k">))</span>
+<span class="w">  </span><span class="k">done</span><span class="w"> </span>&lt;<span class="w"> </span><span class="s2">"</span><span class="nv">$out</span><span class="s2">"</span>
+<span class="w">  </span><span class="o">[</span><span class="w"> </span><span class="nv">$n</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="m">10</span><span class="w"> </span><span class="o">]</span><span class="w"> </span><span class="o">||</span><span class="w"> </span><span class="o">{</span><span class="w"> </span><span class="nb">echo</span><span class="w"> </span><span class="s2">"pin18: </span><span class="nv">$out</span><span class="s2"> has </span><span class="nv">$n</span><span class="s2"> digest lines, expected 10"</span><span class="w"> </span>&gt;<span class="p">&amp;</span><span class="m">2</span><span class="p">;</span><span class="w"> </span><span class="nb">exit</span><span class="w"> </span><span class="m">1</span><span class="p">;</span><span class="w"> </span><span class="o">}</span>
+<span class="k">done</span>
+<span class="o">{</span>
+<span class="w">  </span><span class="nb">echo</span><span class="w"> </span><span class="s2">"python </span><span class="k">$(</span><span class="nv">$PY</span><span class="w"> </span>-c<span class="w"> </span><span class="s1">'import sys; print(sys.version.split()[0])'</span><span class="k">)</span><span class="s2">"</span>
+<span class="w">  </span><span class="nb">echo</span><span class="w"> </span><span class="s2">"numpy </span><span class="k">$(</span><span class="nv">$PY</span><span class="w"> </span>-c<span class="w"> </span><span class="s1">'import numpy; print(numpy.__version__)'</span><span class="k">)</span><span class="s2">"</span>
+<span class="w">  </span>gcc<span class="w"> </span>--version<span class="w"> </span><span class="p">|</span><span class="w"> </span>head<span class="w"> </span>-1
+<span class="w">  </span>uname<span class="w"> </span>-srm
+<span class="w">  </span><span class="nb">echo</span><span class="w"> </span><span class="s2">"cpus </span><span class="k">$(</span>nproc<span class="k">)</span><span class="s2">"</span>
+<span class="w">  </span><span class="nb">echo</span><span class="w"> </span><span class="s2">"compile: gcc -O2 -Wall -DP=&lt;p&gt; -o bin/fbp&lt;p&gt; fbp.c (p = 3, 5, 7); gcc -O2 -o bin/bfsdy12 bfsdy12.c -lm"</span>
+<span class="o">}</span><span class="w"> </span>&gt;<span class="w"> </span>env18.txt
+sha256sum<span class="w"> </span>PREREG_phase18.md<span class="w"> </span>env18.txt<span class="w"> </span>fbp.c<span class="w"> </span>lib18.py<span class="w"> </span>q18.py<span class="w"> </span>t18_synth.py<span class="w"> </span>t18_dry.sh<span class="w"> </span>run18.sh<span class="w"> </span>pin18.sh<span class="w"> </span>bfsdy12.c<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>inputs/s138_exact.txt<span class="w"> </span>inputs/s138_variantA_exact.txt<span class="w"> </span>inputs/s138_variantB_exact.txt<span class="w"> </span>inputs/hks_exp.jsonl<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>bin/fbp3<span class="w"> </span>bin/fbp5<span class="w"> </span>bin/fbp7<span class="w"> </span>bin/bfsdy12<span class="w"> </span>dev/synth18.out<span class="w"> </span>dev/dry18.out<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span><span class="nv">$ST</span>/R.txt<span class="w"> </span><span class="nv">$ST</span>/Smirnov.txt<span class="w"> </span><span class="nv">$ST</span>/LaneA.txt<span class="w"> </span><span class="nv">$ST</span>/C235e.txt<span class="w"> </span><span class="nv">$ST</span>/ClassD.txt<span class="w"> </span><span class="nv">$ST</span>/R_den8_cap142/dump.txt<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span><span class="nv">$T15</span>/campaign/phase10_search/s138_62_classes.json<span class="w"> </span>&gt;<span class="w"> </span>pinned18.sha256
+mkdir<span class="w"> </span>-p<span class="w"> </span>results
+<span class="nb">echo</span><span class="w"> </span><span class="s2">"files </span><span class="k">$(</span>wc<span class="w"> </span>-l<span class="w"> </span>&lt;<span class="w"> </span>pinned18.sha256<span class="k">)</span><span class="s2">"</span>
+<span class="nb">echo</span><span class="w"> </span><span class="s2">"pinned18.sha256 </span><span class="k">$(</span>sha256sum<span class="w"> </span>pinned18.sha256<span class="w"> </span><span class="p">|</span><span class="w"> </span>cut<span class="w"> </span>-d<span class="s1">' '</span><span class="w"> </span>-f1<span class="k">)</span><span class="s2">"</span>
+<span class="nb">echo</span><span class="w"> </span><span class="s2">"env18.txt </span><span class="k">$(</span>sha256sum<span class="w"> </span>env18.txt<span class="w"> </span><span class="p">|</span><span class="w"> </span>cut<span class="w"> </span>-d<span class="s1">' '</span><span class="w"> </span>-f1<span class="k">)</span><span class="s2">"</span>
+<span class="nb">echo</span><span class="w"> </span>PIN18_OK
+</pre></div>
+</div>
+</main>
+</div>
+<footer class="foot">
+<div class="foot-inner">
+<p>Built from commit <a href="https://github.com/sarang-kernel/mm3x3-sparse-schemes/tree/5148c82b0da3987cf98d650ec33b8c1ebc5b2d24"><code>5148c82b0da3</code></a> of <a href="https://github.com/sarang-kernel/mm3x3-sparse-schemes">sarang-kernel/mm3x3-sparse-schemes</a>, committed 16 December 2026, 05:33 UTC. Code is under the MIT licence; data, text and records are under CC BY 4.0. <a href="../../../cite.html">How to cite</a>.</p>
+</div>
+</footer>
+</body>
+</html>

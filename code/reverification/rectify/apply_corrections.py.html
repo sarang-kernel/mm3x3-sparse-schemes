@@ -1,0 +1,419 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>apply_corrections.py | Sparse rank-23 schemes</title>
+<meta name="description" content="Record of a computational search for sparse rank-23 schemes for 3x3 matrix multiplication: results, certificates, data and failures.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&family=Schibsted+Grotesk:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="../../../assets/site.css">
+<link rel="stylesheet" href="../../../assets/code.css">
+<script defer src="../../../assets/site.js"></script>
+</head>
+<body data-root="../../../">
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+<div class="top-inner">
+<a class="brand" href="../../../index.html">Sparse rank-23 schemes<span class="brand-sub"> for 3×3 matrix multiplication</span></a>
+<nav class="nav" aria-label="Site"><a href="../../../index.html">Overview</a><a href="../../../results.html">Results</a><a href="../../../paper.html">Paper</a><a href="../../../report/index.html">Report</a><a href="../../../phases.html">Phases</a><a href="../../../schemes.html">Schemes</a><a href="../../../ledger.html">Ledger</a><a href="../../../docs/index.html">Documents</a><a href="../../../files/index.html" aria-current="page">Files</a><a href="../../../figures.html">Figures</a><a href="../../../references.html">References</a><a href="../../../downloads.html">Downloads</a><a href="../../../search.html">Search</a></nav>
+</div>
+</header>
+<div class="frame no-side">
+
+<main id="main" class="main">
+<p class="crumbs"><a href="../../../files/index.html">repository</a> / <a href="../../../files/reverification/rectify/index.html">reverification/rectify</a></p><h1 class="file-h">apply_corrections.py</h1><p class="meta">384 lines, 27.5 KB. <a href="https://github.com/sarang-kernel/mm3x3-sparse-schemes/blob/5148c82b0da3987cf98d650ec33b8c1ebc5b2d24/reverification/rectify/apply_corrections.py">View on GitHub</a>, <a href="https://raw.githubusercontent.com/sarang-kernel/mm3x3-sparse-schemes/5148c82b0da3987cf98d650ec33b8c1ebc5b2d24/reverification/rectify/apply_corrections.py">raw file</a>.</p><div class="code wide"><div class="hl"><pre><span></span><span class="sd">"""reverification/rectify/apply_corrections.py</span>
+
+<span class="sd">Applies the corrections of 1 and 2 November 2026 to the documents of the study.  Two kinds of document are treated</span>
+<span class="sd">differently.</span>
+
+<span class="sd">Publication documents (the paper, its long form, the chapters it was assembled from, the blog and the release README)</span>
+<span class="sd">state results, so their wrong statements are rewritten and a new Section 16 reports the re-verification.</span>
+
+<span class="sd">Campaign records (the REPORT, the phase-8 result, the summary of all efforts, the campaign README and the blog part on</span>
+<span class="sd">phase 8) are dated records of what was concluded at the time, so their text is kept and a dated correction note is</span>
+<span class="sd">inserted after each affected passage, or appended to the affected table cell.</span>
+
+<span class="sd">Every replacement is an exact string that must occur the stated number of times in each file it is applied to; the</span>
+<span class="sd">script stops otherwise.  It writes corrections_log.json with the SHA-256 of every file before and after.</span>
+
+<span class="sd">Usage:  python apply_corrections.py [--dry-run]</span>
+<span class="sd">"""</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">hashlib</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">json</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">os</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">sys</span>
+
+<span class="n">HERE</span> <span class="o">=</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">dirname</span><span class="p">(</span><span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">abspath</span><span class="p">(</span><span class="vm">__file__</span><span class="p">))</span>
+<span class="n">PROJ</span> <span class="o">=</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">dirname</span><span class="p">(</span><span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">dirname</span><span class="p">(</span><span class="n">HERE</span><span class="p">))</span>
+<span class="n">ART</span> <span class="o">=</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">PROJ</span><span class="p">,</span> <span class="s2">"artifacts"</span><span class="p">)</span>
+<span class="n">ARCH</span> <span class="o">=</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">PROJ</span><span class="p">,</span> <span class="s2">"campaign"</span><span class="p">,</span> <span class="s2">"archive_work"</span><span class="p">,</span> <span class="s2">"mm3x3_campaign_archive"</span><span class="p">)</span>
+
+<span class="n">ERR</span> <span class="o">=</span> <span class="s2">"ERRATA.md"</span>
+
+<span class="c1"># ---------------------------------------------------------------------------------------------------------------------</span>
+<span class="c1"># Publication documents: rewrites.  Each entry: (label, old, new).  Applied to every publication file containing `old`.</span>
+<span class="c1"># ---------------------------------------------------------------------------------------------------------------------</span>
+<span class="n">PUB_PAIRS</span> <span class="o">=</span> <span class="p">[</span>
+    <span class="p">(</span><span class="s2">"title-12"</span><span class="p">,</span> <span class="s2">"the three 138s and their isolation"</span><span class="p">,</span> <span class="s2">"the support-138 schemes and their isolation"</span><span class="p">),</span>
+    <span class="p">(</span><span class="s2">"abstract-138"</span><span class="p">,</span>
+     <span class="s2">"A complete enumeration of all schemes with the 138's zero pattern and coefficients that are signed powers of two up "</span>
+     <span class="s2">"to 2^8 finds exactly three schemes, which are pairwise inequivalent under every basis change we tested; two of them "</span>
+     <span class="s2">"had been produced in Phase 5 and filed as copies of the first."</span><span class="p">,</span>
+     <span class="s2">"A complete enumeration of all schemes with the 138's zero pattern whose coefficients are signed powers of two finds "</span>
+     <span class="s2">"exactly three schemes, for every bound on the exponents; two of them had been produced in Phase 5 and filed as "</span>
+     <span class="s2">"copies of the first. These two are one scheme under a symmetry of the problem that our tests had not covered, so "</span>
+     <span class="s2">"the pattern carries two schemes up to symmetry, and these two are inequivalent under the full symmetry group "</span>
+     <span class="s2">"(Section 16)."</span><span class="p">),</span>
+    <span class="p">(</span><span class="s2">"abstract-lean"</span><span class="p">,</span>
+     <span class="s2">"The paper describes every experiment with the reason it was tried,"</span><span class="p">,</span>
+     <span class="s2">"A later re-verification in the Lean 4 proof assistant (Section 16) checked the main claims in its kernel or with "</span>
+     <span class="s2">"verified proof checkers and corrected two errors: the three exact support-138 schemes are two up to symmetry, and "</span>
+     <span class="s2">"the file distributed as Smirnov's 139 holds a different support-139 scheme.</span><span class="se">\n\n</span><span class="s2">The paper describes every experiment "</span>
+     <span class="s2">"with the reason it was tried,"</span><span class="p">),</span>
+    <span class="p">(</span><span class="s2">"toc-16"</span><span class="p">,</span> <span class="s2">"| 15 | Reproducibility |</span><span class="se">\n</span><span class="s2">"</span><span class="p">,</span> <span class="s2">"| 15 | Reproducibility |</span><span class="se">\n</span><span class="s2">| 16 | Re-verification and corrections |</span><span class="se">\n</span><span class="s2">"</span><span class="p">),</span>
+    <span class="p">(</span><span class="s2">"overview-16"</span><span class="p">,</span> <span class="s2">"and Section 15 explains how to reproduce them."</span><span class="p">,</span>
+     <span class="s2">"and Section 15 explains how to reproduce them. Section 16 reports the re-verification of the study in Lean 4 and "</span>
+     <span class="s2">"the corrections it produced."</span><span class="p">),</span>
+    <span class="p">(</span><span class="s2">"intro-138"</span><span class="p">,</span>
+     <span class="s2">"There are three exact ones: scheme R and two siblings with coefficients in Z[1/2], the ring of rational numbers "</span>
+     <span class="s2">"whose denominators are powers of 2. We call the siblings schemes A and B; they were found in Phase 5 and recognised "</span>
+     <span class="s2">"as distinct in Phase 8. The three are inequivalent under every gauge we tested, they are one scheme modulo 3, and "</span>
+     <span class="s2">"the count found nothing else on their support pattern with coefficients"</span><span class="p">,</span>
+     <span class="s2">"There are three exact files but two schemes up to symmetry: scheme R, and a scheme with coefficients in Z[1/2], "</span>
+     <span class="s2">"the ring of rational numbers whose denominators are powers of 2, that Phase 5 produced twice, as the files A and B. "</span>
+     <span class="s2">"Phase 8 counted A and B as two schemes; the re-verification of 1 and 2 November 2026 found a symmetry of the problem "</span>
+     <span class="s2">"that carries A onto B and showed that R is not equivalent to A under the full symmetry group (Section 16). The two "</span>
+     <span class="s2">"schemes are one scheme modulo 3, and the count found nothing else on their support pattern with coefficients"</span><span class="p">),</span>
+    <span class="p">(</span><span class="s2">"s12-table"</span><span class="p">,</span> <span class="s2">"The table shows that the exact files hold three different schemes."</span><span class="p">,</span>
+     <span class="s2">"The table shows that the exact files hold three different sets of products."</span><span class="p">),</span>
+    <span class="p">(</span><span class="s2">"s12-answer"</span><span class="p">,</span>
+     <span class="s2">"The answer is three exact 138s, R, A and B, pairwise inequivalent under every gauge tested below, and one scheme "</span>
+     <span class="s2">"modulo 3."</span><span class="p">,</span>
+     <span class="s2">"Phase 8 concluded that there are three exact 138s, R, A and B, pairwise inequivalent under every gauge tested "</span>
+     <span class="s2">"below, and one scheme modulo 3. The conclusion about A and B is wrong. The monomial test with slot permutations was "</span>
+     <span class="s2">"run only against R, and A was compared with B only under changes of basis that keep their common mod-3 pairing of "</span>
+     <span class="s2">"products. A slot permutation followed by permutation and diagonal matrices, which pairs the products differently, "</span>
+     <span class="s2">"carries A onto B product for product; the Lean re-verification checked this in the kernel (theorem A_equiv_B). The "</span>
+     <span class="s2">"corrected count is two exact 138s up to symmetry, R and A, with B a copy of A. R and A are inequivalent under the "</span>
+     <span class="s2">"full symmetry group (Section 16), and all three files are one scheme modulo 3."</span><span class="p">),</span>
+    <span class="p">(</span><span class="s2">"s12-reading"</span><span class="p">,</span>
+     <span class="s2">"The support-138 schemes we know are R and its two dyadic siblings A and B. All three have the same mod-3 image,"</span><span class="p">,</span>
+     <span class="s2">"The support-138 schemes we know are R and the dyadic scheme A, of which the file B holds a copy under a symmetry of "</span>
+     <span class="s2">"the problem. All three files have the same mod-3 image,"</span><span class="p">),</span>
+    <span class="p">(</span><span class="s2">"s13-phase8"</span><span class="p">,</span>
+     <span class="s2">"so a gauge inducing a different correspondence is not excluded."</span><span class="p">,</span>
+     <span class="s2">"so a gauge inducing a different correspondence is not excluded. The re-verification of 1 November 2026 showed that "</span>
+     <span class="s2">"the problem was larger than a missing caveat: A and B are the same scheme under a symmetry that pairs their products "</span>
+     <span class="s2">"differently from their common mod-3 image, exactly the case that the caveat left open (a slot permutation followed "</span>
+     <span class="s2">"by permutation and diagonal matrices), so the count of three was wrong and the correct count is two. It also showed that the file smirnov139_solution.json, listed in the handover as Smirnov's "</span>
+     <span class="s2">"139, holds the Lane A scheme, a different support-139 class, while smirnov.txt is Smirnov's published scheme. No "</span>
+     <span class="s2">"computed result used the mislabelled file, but the submission archive and the recommendation to submit Smirnov's "</span>
+     <span class="s2">"139 from it did (Section 16)."</span><span class="p">),</span>
+    <span class="p">(</span><span class="s2">"glossary-138"</span><span class="p">,</span>
+     <span class="s2">"Three exact schemes of support 138 are known: R and its two dyadic siblings A and B. They have the same support "</span>
+     <span class="s2">"pattern and the same reduction modulo 3, so they are one scheme modulo 3. They are pairwise inequivalent under every "</span>
+     <span class="s2">"gauge we tested; a gauge that induces a different correspondence between products is not excluded by the test "</span>
+     <span class="s2">"(results/RESULT_phase8.md)."</span><span class="p">,</span>
+     <span class="s2">"Two exact schemes of support 138 are known up to symmetry: R and the dyadic scheme A. A third file, B, holds a copy "</span>
+     <span class="s2">"of A under a symmetry of the problem. R, A and B have the same support pattern and the same reduction modulo 3, so "</span>
+     <span class="s2">"they are one scheme modulo 3. R and A are inequivalent under the full symmetry group, over the rationals and every "</span>
+     <span class="s2">"extension field (Section 16)."</span><span class="p">),</span>
+    <span class="p">(</span><span class="s2">"glossary-dyadic"</span><span class="p">,</span> <span class="s2">"and on this pattern only these three points of the families are dyadic."</span><span class="p">,</span>
+     <span class="s2">"and on this pattern only these three points of the families are dyadic, for every bound on the exponents "</span>
+     <span class="s2">"(Section 16)."</span><span class="p">),</span>
+    <span class="p">(</span><span class="s2">"conclusion-138"</span><span class="p">,</span>
+     <span class="s2">"The sparsest schemes we know are the three exact 138s, R, A and B, which are one scheme modulo 3,"</span><span class="p">,</span>
+     <span class="s2">"The sparsest schemes we know are two exact 138s up to symmetry, R and A (the file B holds a copy of A), which are "</span>
+     <span class="s2">"one scheme modulo 3,"</span><span class="p">),</span>
+    <span class="p">(</span><span class="s2">"repro-files"</span><span class="p">,</span> <span class="s2">"the three support-138 schemes were in addition checked"</span><span class="p">,</span>
+     <span class="s2">"the three support-138 files were in addition checked"</span><span class="p">),</span>
+    <span class="p">(</span><span class="s2">"status-files"</span><span class="p">,</span>
+     <span class="s2">"The three support-138 schemes are provided in the benchmark's JSON format (data/schemes/best138_solution.json, "</span>
+     <span class="s2">"s138_variantA_solution.json and s138_variantB_solution.json) and pass its format rules."</span><span class="p">,</span>
+     <span class="s2">"The three support-138 files are provided in the benchmark's JSON format (data/schemes/best138_solution.json, "</span>
+     <span class="s2">"s138_variantA_solution.json and s138_variantB_solution.json) and pass its format rules; they hold two schemes up to "</span>
+     <span class="s2">"symmetry, since B is a copy of A."</span><span class="p">),</span>
+    <span class="p">(</span><span class="s2">"handover-table"</span><span class="p">,</span> <span class="s2">"| data/smirnov139_solution.json (Smirnov's 139) |"</span><span class="p">,</span>
+     <span class="s2">"| data/smirnov139_solution.json (labelled Smirnov's 139; it holds the Lane A scheme, Section 16) |"</span><span class="p">),</span>
+    <span class="p">(</span><span class="s2">"bundle-3.1.2"</span><span class="p">,</span> <span class="s2">"and Smirnov's 139 (smirnov139_solution.json) as exact rational solutions;"</span><span class="p">,</span>
+     <span class="s2">"and a support-139 scheme labelled as Smirnov's (smirnov139_solution.json) as exact rational solutions (the "</span>
+     <span class="s2">"re-verification showed that this file holds the Lane A scheme; Smirnov's scheme is the one in smirnov.txt, "</span>
+     <span class="s2">"Section 16);"</span><span class="p">),</span>
+    <span class="p">(</span><span class="s2">"submission-files"</span><span class="p">,</span>
+     <span class="s2">"The two submission files best138_solution.json and smirnov139_solution.json verified exactly,"</span><span class="p">,</span>
+     <span class="s2">"The two submission files best138_solution.json and smirnov139_solution.json (the latter holding the Lane A scheme, "</span>
+     <span class="s2">"Section 16) verified exactly,"</span><span class="p">),</span>
+    <span class="p">(</span><span class="s2">"walk5s-seeds"</span><span class="p">,</span> <span class="s2">"| walk5s, core only, cap 137, seeds 30001 to 30033 | 0 of 33, best residual 1 |"</span><span class="p">,</span>
+     <span class="s2">"| walk5s, core only, cap 137, seeds 30001 to 30021, with 30001 to 30012 run twice | 0 of 33 runs, best residual 1 |"</span><span class="p">),</span>
+    <span class="p">(</span><span class="s2">"m63-count"</span><span class="p">,</span> <span class="s2">"m=4:31 neighbourhoods;"</span><span class="p">,</span> <span class="s2">"m=4:32 neighbourhoods;"</span><span class="p">),</span>
+    <span class="p">(</span><span class="s2">"guided-walks"</span><span class="p">,</span>
+     <span class="s2">"version 1 made 63 guided walks and version 2 made 41 guided walks, each of 20,000 steps, from Smirnov, Lane A and "</span>
+     <span class="s2">"Laderman."</span><span class="p">,</span>
+     <span class="s2">"version 1 made 63 guided walks and version 2 made 41 guided walks, each of at most 20,000 steps, from Smirnov, "</span>
+     <span class="s2">"Lane A and Laderman; the walks from Laderman's scheme ended at step 0."</span><span class="p">),</span>
+    <span class="p">(</span><span class="s2">"blog-files"</span><span class="p">,</span> <span class="s2">"The archive holds the three support-138 schemes in the benchmark's own format"</span><span class="p">,</span>
+     <span class="s2">"The archive holds the three support-138 files in the benchmark's own format (they hold two schemes up to symmetry, "</span>
+     <span class="s2">"as the errata explain)"</span><span class="p">),</span>
+    <span class="p">(</span><span class="s2">"release-version"</span><span class="p">,</span> <span class="s2">"Version 1.0, 30 October 2026."</span><span class="p">,</span>
+     <span class="s2">"Version 1.1, 2 November 2026; it corrects version 1.0 of 30 October 2026 as listed in ERRATA.md."</span><span class="p">),</span>
+    <span class="p">(</span><span class="s2">"release-files"</span><span class="p">,</span>
+     <span class="s2">"including the three support-138 schemes in the format of the public benchmark (best138_solution.json, "</span>
+     <span class="s2">"s138_variantA_solution.json and s138_variantB_solution.json) and Smirnov's support-139 scheme."</span><span class="p">,</span>
+     <span class="s2">"including the three support-138 files in the format of the public benchmark (best138_solution.json, "</span>
+     <span class="s2">"s138_variantA_solution.json and s138_variantB_solution.json), which hold two schemes up to symmetry since B is a "</span>
+     <span class="s2">"copy of A, and the support-139 file smirnov139_solution.json, which the inherited handover labelled as Smirnov's "</span>
+     <span class="s2">"scheme but which holds the Lane A scheme; Smirnov's scheme is smirnov.txt (ERRATA.md)."</span><span class="p">),</span>
+    <span class="p">(</span><span class="s2">"release-main"</span><span class="p">,</span>
+     <span class="s2">"and exactly three schemes share its zero pattern with coefficients that are signed powers of two up to 2^8, all of "</span>
+     <span class="s2">"support 138 and pairwise inequivalent under every basis change tested."</span><span class="p">,</span>
+     <span class="s2">"and exactly three schemes share its zero pattern with coefficients that are signed powers of two, for every bound "</span>
+     <span class="s2">"on the exponents; two of them are the same scheme under a symmetry of the problem, so the pattern carries two "</span>
+     <span class="s2">"schemes up to symmetry, and these are inequivalent under the full symmetry group."</span><span class="p">),</span>
+    <span class="p">(</span><span class="s2">"release-contents"</span><span class="p">,</span>
+     <span class="s2">"README.md is this file. REPRODUCE.md explains"</span><span class="p">,</span>
+     <span class="s2">"README.md is this file. ERRATA.md lists the corrections of version 1.1 and where each was made. The directory "</span>
+     <span class="s2">"verification holds the re-verification of 1 and 2 November 2026: the Lean 4 project with its results and the "</span>
+     <span class="s2">"scripts and results of the further checks (verification/README.md). REPRODUCE.md explains"</span><span class="p">),</span>
+    <span class="p">(</span><span class="s2">"cav-11.7"</span><span class="p">,</span>
+     <span class="s2">"A caveat remains: a mod-3 test cannot exclude equivalence over Q by a basis change whose denominators are divisible by 3."</span><span class="p">,</span>
+     <span class="s2">"A mod-3 test alone cannot exclude equivalence over Q by a basis change whose denominators are divisible by 3; the complete "</span>
+     <span class="s2">"test of Section 16.4 closes this gap, and the four classes are pairwise inequivalent over Q and over every extension field."</span><span class="p">),</span>
+    <span class="p">(</span><span class="s2">"row-139-equiv"</span><span class="p">,</span>
+     <span class="s2">"The four support-139 classes are pairwise inequivalent under $GL_3(F_3)^3 </span><span class="se">\\</span><span class="s2">rtimes S_3$; modulo 2 all four are Smirnov's F2 class | exact equivalence classification | 11, 12 |"</span><span class="p">,</span>
+     <span class="s2">"The four support-139 classes are pairwise inequivalent under $GL_3(F_3)^3 </span><span class="se">\\</span><span class="s2">rtimes S_3$ and, by the complete test of Section 16.4, over Q and every extension field; modulo 2 all four are Smirnov's F2 class | exact equivalence classification | 11, 12, 16 |"</span><span class="p">),</span>
+    <span class="p">(</span><span class="s2">"open-139"</span><span class="p">,</span>
+     <span class="s2">"whether they are equivalent under general basis changes is open; Section 11 returns to them as the four 139 classes."</span><span class="p">,</span>
+     <span class="s2">"whether they are equivalent under general basis changes was open at that stage; Section 11 returns to them as the four 139 "</span>
+     <span class="s2">"classes, and Section 16.4 shows that no basis change over any field relates them."</span><span class="p">),</span>
+    <span class="p">(</span><span class="s2">"release-dates"</span><span class="p">,</span>
+     <span class="s2">"verification holds the re-verification of 1 and 2 November 2026:"</span><span class="p">,</span>
+     <span class="s2">"verification holds the re-verification of 1 to 3 November 2026:"</span><span class="p">),</span>
+    <span class="p">(</span><span class="s2">"release-version-1.2"</span><span class="p">,</span>
+     <span class="s2">"Version 1.1, 2 November 2026; it corrects version 1.0 of 30 October 2026 as listed in ERRATA."</span><span class="p">,</span>
+     <span class="s2">"Version 1.2, 3 November 2026; it corrects version 1.0 of 30 October 2026 and version 1.1 of 2 November 2026 as listed in ERRATA."</span><span class="p">),</span>
+    <span class="p">(</span><span class="s2">"release-errata-versions"</span><span class="p">,</span>
+     <span class="s2">"ERRATA.md lists the corrections of version 1.1 and where each was made."</span><span class="p">,</span>
+     <span class="s2">"ERRATA.md lists the corrections of versions 1.1 and 1.2 and where each was made."</span><span class="p">),</span>
+<span class="p">]</span>
+
+<span class="c1"># Expected number of occurrences of each label in the two paper files (other publication files: whatever occurs).</span>
+<span class="n">PAPER_EXPECT</span> <span class="o">=</span> <span class="p">{</span><span class="s2">"title-12"</span><span class="p">:</span> <span class="mi">3</span><span class="p">,</span> <span class="s2">"abstract-138"</span><span class="p">:</span> <span class="mi">1</span><span class="p">,</span> <span class="s2">"abstract-lean"</span><span class="p">:</span> <span class="mi">1</span><span class="p">,</span> <span class="s2">"toc-16"</span><span class="p">:</span> <span class="mi">1</span><span class="p">,</span> <span class="s2">"overview-16"</span><span class="p">:</span> <span class="mi">1</span><span class="p">,</span> <span class="s2">"intro-138"</span><span class="p">:</span> <span class="mi">1</span><span class="p">,</span>
+                <span class="s2">"s12-table"</span><span class="p">:</span> <span class="mi">1</span><span class="p">,</span> <span class="s2">"s12-answer"</span><span class="p">:</span> <span class="mi">1</span><span class="p">,</span> <span class="s2">"s12-reading"</span><span class="p">:</span> <span class="mi">1</span><span class="p">,</span> <span class="s2">"s13-phase8"</span><span class="p">:</span> <span class="mi">1</span><span class="p">,</span> <span class="s2">"glossary-138"</span><span class="p">:</span> <span class="mi">1</span><span class="p">,</span>
+                <span class="s2">"glossary-dyadic"</span><span class="p">:</span> <span class="mi">1</span><span class="p">,</span> <span class="s2">"conclusion-138"</span><span class="p">:</span> <span class="mi">1</span><span class="p">,</span> <span class="s2">"repro-files"</span><span class="p">:</span> <span class="mi">1</span><span class="p">,</span> <span class="s2">"status-files"</span><span class="p">:</span> <span class="mi">1</span><span class="p">,</span> <span class="s2">"handover-table"</span><span class="p">:</span> <span class="mi">1</span><span class="p">,</span>
+                <span class="s2">"bundle-3.1.2"</span><span class="p">:</span> <span class="mi">1</span><span class="p">,</span> <span class="s2">"submission-files"</span><span class="p">:</span> <span class="mi">1</span><span class="p">,</span> <span class="s2">"walk5s-seeds"</span><span class="p">:</span> <span class="mi">1</span><span class="p">,</span> <span class="s2">"guided-walks"</span><span class="p">:</span> <span class="mi">1</span><span class="p">,</span>
+                <span class="s2">"cav-11.7"</span><span class="p">:</span> <span class="mi">1</span><span class="p">,</span> <span class="s2">"row-139-equiv"</span><span class="p">:</span> <span class="mi">1</span><span class="p">,</span> <span class="s2">"open-139"</span><span class="p">:</span> <span class="mi">1</span><span class="p">}</span>
+<span class="n">PUB_FILES</span> <span class="o">=</span> <span class="p">[</span><span class="s2">"PAPER.md"</span><span class="p">,</span> <span class="s2">"PAPER_with_appendices.md"</span><span class="p">,</span> <span class="s2">"ch01.md"</span><span class="p">,</span> <span class="s2">"ch02.md"</span><span class="p">,</span> <span class="s2">"ch06.md"</span><span class="p">,</span> <span class="s2">"ch09.md"</span><span class="p">,</span> <span class="s2">"ch10.md"</span><span class="p">,</span> <span class="s2">"ch11.md"</span><span class="p">,</span> <span class="s2">"ch12.md"</span><span class="p">,</span> <span class="s2">"ch13.md"</span><span class="p">,</span>
+             <span class="s2">"BLOG.md"</span><span class="p">,</span> <span class="s2">"RELEASE_README.md"</span><span class="p">]</span>
+
+<span class="c1"># ---------------------------------------------------------------------------------------------------------------------</span>
+<span class="c1"># Campaign records: dated notes.  (label, anchor, kind, text): kind "after_line" inserts a blockquote after the line that</span>
+<span class="c1"># contains the anchor; kind "cell" appends text to the anchor (used inside table rows).</span>
+<span class="c1"># ---------------------------------------------------------------------------------------------------------------------</span>
+<span class="n">NOTE_138</span> <span class="o">=</span> <span class="p">(</span><span class="s2">"&gt; Correction (1 and 2 November 2026). A and B are not two schemes: a symmetry of the problem that pairs their "</span>
+            <span class="s2">"products differently from their common mod-3 image, and so lies outside these tests (a slot permutation "</span>
+            <span class="s2">"followed by permutation and diagonal changes of basis), carries A onto B product for product (kernel-checked, theorem Mm3x3.Equivalence.A_equiv_B in "</span>
+            <span class="s2">"campaign/lean/mm3x3_lean_verification). The 138s in hand are two schemes up to symmetry, R and A, and R and A "</span>
+            <span class="s2">"are inequivalent under the full symmetry group over the rationals and every extension field "</span>
+            <span class="s2">"(reverification/gl_equivalence). On R's support pattern the dyadic schemes are exactly R, A and B for every "</span>
+            <span class="s2">"bound on the exponents (reverification/dyadic). See "</span> <span class="o">+</span> <span class="n">ERR</span> <span class="o">+</span> <span class="s2">"."</span><span class="p">)</span>
+<span class="n">NOTE_SUB</span> <span class="o">=</span> <span class="p">(</span><span class="s2">"&gt; Correction (1 and 2 November 2026). The folder mm3x3-submission-139-smirnov of the archive of 5 October "</span>
+            <span class="s2">"holds the Lane A scheme, not Smirnov's: the file smirnov139_solution.json, labelled as Smirnov's 139 in the "</span>
+            <span class="s2">"handover, is the Lane A scheme (Lean theorem smirnov_json_is_laneA). The corrected archive keeps that file "</span>
+            <span class="s2">"under mm3x3-submission-139-laneA and adds Smirnov's published scheme under mm3x3-submission-139-smirnov. "</span>
+            <span class="s2">"See "</span> <span class="o">+</span> <span class="n">ERR</span> <span class="o">+</span> <span class="s2">"."</span><span class="p">)</span>
+<span class="n">REC_NOTES</span> <span class="o">=</span> <span class="p">{</span>
+    <span class="s2">"README.md"</span><span class="p">:</span> <span class="p">[(</span><span class="s2">"readme-p8"</span><span class="p">,</span> <span class="s2">"Nothing has been submitted yet; see `reports/REPORT.md` §7.6."</span><span class="p">,</span> <span class="s2">"after_line"</span><span class="p">,</span> <span class="n">NOTE_138</span><span class="p">)],</span>
+    <span class="s2">"REPORT.md"</span><span class="p">:</span> <span class="p">[</span>
+        <span class="p">(</span><span class="s2">"report-abstract"</span><span class="p">,</span> <span class="s2">"Phase 8 (§17) counted the 138s"</span><span class="p">,</span> <span class="s2">"after_line"</span><span class="p">,</span> <span class="n">NOTE_138</span><span class="p">),</span>
+        <span class="p">(</span><span class="s2">"report-7.6"</span><span class="p">,</span> <span class="s2">"1. **Submit to the hill.** Smirnov's 139"</span><span class="p">,</span> <span class="s2">"after_line"</span><span class="p">,</span> <span class="n">NOTE_SUB</span><span class="p">),</span>
+        <span class="p">(</span><span class="s2">"report-17"</span><span class="p">,</span> <span class="s2">"- **Count.** Three exact 138s are in hand"</span><span class="p">,</span> <span class="s2">"after_line"</span><span class="p">,</span> <span class="n">NOTE_138</span><span class="p">),</span>
+        <span class="p">(</span><span class="s2">"report-S59"</span><span class="p">,</span> <span class="s2">"3 exact 138s (R, A, B), inequivalent under the gauges tested; 2 gate outputs are gauge copies of R"</span><span class="p">,</span>
+         <span class="s2">"cell"</span><span class="p">,</span> <span class="s2">" (corrected 1 November 2026: A and B are equivalent, so two schemes; see "</span> <span class="o">+</span> <span class="n">ERR</span> <span class="o">+</span> <span class="s2">")"</span><span class="p">),</span>
+        <span class="p">(</span><span class="s2">"report-appB"</span><span class="p">,</span> <span class="s2">"| `smirnov139_solution.json` | 23 | 139 | {-1, 1} | exact over Q"</span><span class="p">,</span>
+         <span class="s2">"cell"</span><span class="p">,</span> <span class="s2">"; holds the Lane A scheme, not Smirnov's (see "</span> <span class="o">+</span> <span class="n">ERR</span> <span class="o">+</span> <span class="s2">")"</span><span class="p">),</span>
+    <span class="p">],</span>
+    <span class="s2">"RESULT_phase8.md"</span><span class="p">:</span> <span class="p">[</span>
+        <span class="p">(</span><span class="s2">"p8-answer"</span><span class="p">,</span> <span class="s2">"**Answer: three exact 138s (R, A, B), pairwise inequivalent under every gauge tested below, one "</span>
+                      <span class="s2">"scheme mod 3.**"</span><span class="p">,</span> <span class="s2">"after_line"</span><span class="p">,</span> <span class="n">NOTE_138</span><span class="p">),</span>
+        <span class="p">(</span><span class="s2">"p8-reading"</span><span class="p">,</span> <span class="s2">"the support-138 schemes we know are R and its two dyadic siblings A and B"</span><span class="p">,</span> <span class="s2">"after_line"</span><span class="p">,</span>
+         <span class="s2">"&gt; Correction (1 and 2 November 2026): two schemes up to symmetry, R and A, with B a copy of A; see "</span> <span class="o">+</span> <span class="n">ERR</span> <span class="o">+</span> <span class="s2">"."</span><span class="p">),</span>
+    <span class="p">],</span>
+    <span class="s2">"ALL_EFFORTS_SUMMARY.md"</span><span class="p">:</span> <span class="p">[</span>
+        <span class="p">(</span><span class="s2">"summary-S59"</span><span class="p">,</span> <span class="s2">"three exact 138s (R, A, B), inequivalent under the gauges tested, one mod-3 scheme"</span><span class="p">,</span> <span class="s2">"cell"</span><span class="p">,</span>
+         <span class="s2">" (corrected 1 November 2026: A and B are equivalent, so two schemes; see "</span> <span class="o">+</span> <span class="n">ERR</span> <span class="o">+</span> <span class="s2">")"</span><span class="p">)],</span>
+    <span class="s2">"14_phase8.md"</span><span class="p">:</span> <span class="p">[(</span><span class="s2">"blog-p8"</span><span class="p">,</span> <span class="s2">"We started this phase by counting what we already had."</span><span class="p">,</span> <span class="s2">"after_line"</span><span class="p">,</span> <span class="n">NOTE_138</span><span class="p">)],</span>
+<span class="p">}</span>
+<span class="c1"># Campaign copies of the records (besides the copy in artifacts/).</span>
+<span class="n">REC_COPIES</span> <span class="o">=</span> <span class="p">{</span>
+    <span class="s2">"README.md"</span><span class="p">:</span> <span class="p">[</span><span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">ARCH</span><span class="p">,</span> <span class="s2">"README.md"</span><span class="p">)],</span>
+    <span class="s2">"REPORT.md"</span><span class="p">:</span> <span class="p">[</span><span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">ARCH</span><span class="p">,</span> <span class="s2">"reports"</span><span class="p">,</span> <span class="s2">"REPORT.md"</span><span class="p">)],</span>
+    <span class="s2">"RESULT_phase8.md"</span><span class="p">:</span> <span class="p">[</span><span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">ARCH</span><span class="p">,</span> <span class="s2">"results"</span><span class="p">,</span> <span class="s2">"RESULT_phase8.md"</span><span class="p">),</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">ARCH</span><span class="p">,</span> <span class="s2">"phase8"</span><span class="p">,</span> <span class="s2">"RESULT_phase8.md"</span><span class="p">),</span>
+                         <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">PROJ</span><span class="p">,</span> <span class="s2">"campaign"</span><span class="p">,</span> <span class="s2">"phase8"</span><span class="p">,</span> <span class="s2">"RESULT_phase8.md"</span><span class="p">)],</span>
+    <span class="s2">"ALL_EFFORTS_SUMMARY.md"</span><span class="p">:</span> <span class="p">[</span><span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">ARCH</span><span class="p">,</span> <span class="s2">"results"</span><span class="p">,</span> <span class="s2">"ALL_EFFORTS_SUMMARY.md"</span><span class="p">)],</span>
+    <span class="s2">"14_phase8.md"</span><span class="p">:</span> <span class="p">[</span><span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">ARCH</span><span class="p">,</span> <span class="s2">"blog"</span><span class="p">,</span> <span class="s2">"14_phase8.md"</span><span class="p">)],</span>
+<span class="p">}</span>
+
+
+<span class="c1"># Notes of 3 November 2026 for discrepancies reported by the reviews (ERRATA.md, Section 5).</span>
+<span class="n">D3</span> <span class="o">=</span> <span class="s2">"3 November 2026"</span>
+<span class="n">REC_NOTES</span><span class="o">.</span><span class="n">update</span><span class="p">({</span>
+    <span class="s2">"RESULT_phase3_trackP.md"</span><span class="p">:</span> <span class="p">[</span>
+        <span class="p">(</span><span class="s2">"fccd2d22-cubes"</span><span class="p">,</span> <span class="s2">"0 of the 6 cases were closed (all 511 cubes UNSAT)"</span><span class="p">,</span> <span class="s2">"after_line"</span><span class="p">,</span>
+         <span class="s2">"&gt; Correction ("</span> <span class="o">+</span> <span class="n">D3</span> <span class="o">+</span> <span class="s2">"). The parenthesis states the condition for closing a case, not a result: a case is closed only "</span>
+         <span class="s2">"when all 511 of its cubes are UNSAT. In this phase 74 cubes ran (44 UNSAT, 30 TIMEOUT, none SAT; see the table of Part 2), "</span>
+         <span class="s2">"so no case was closed."</span><span class="p">)],</span>
+    <span class="s2">"RESULT_phase4_trackA.md"</span><span class="p">:</span> <span class="p">[</span>
+        <span class="p">(</span><span class="s2">"5c541450-pairs"</span><span class="p">,</span> <span class="s2">"Seventeen of the eighteen (type, τ-class) pairs were decided by a plain run"</span><span class="p">,</span> <span class="s2">"after_line"</span><span class="p">,</span>
+         <span class="s2">"&gt; Correction ("</span> <span class="o">+</span> <span class="n">D3</span> <span class="o">+</span> <span class="s2">"). Eighteen orbit types and two τ-classes give thirty-six (type, τ-class) pairs, as the table "</span>
+         <span class="s2">"lists. Thirty-five were decided by a plain run and one, (12, 2, 0, 1) with τ-class 1, by the cube-and-conquer split. "</span>
+         <span class="s2">"The conclusion that every S3 orbit type with f = 16 is excluded is unchanged."</span><span class="p">)],</span>
+    <span class="s2">"RESULT_phase5_S1.md"</span><span class="p">:</span> <span class="p">[</span>
+        <span class="p">(</span><span class="s2">"0c243d20-m63"</span><span class="p">,</span> <span class="s2">"(83, 44, 31 neighbourhoods around Smirnov 139, every optimum &gt; 138)"</span><span class="p">,</span> <span class="s2">"cell"</span><span class="p">,</span>
+         <span class="s2">" [correction of "</span> <span class="o">+</span> <span class="n">D3</span> <span class="o">+</span> <span class="s2">": method 63 ran 32 neighbourhoods, as the method table and status.json of "</span>
+         <span class="s2">"m63_inc_smirnov_m4 record]"</span><span class="p">)],</span>
+    <span class="s2">"RESULT_phase5_S2.md"</span><span class="p">:</span> <span class="p">[</span>
+        <span class="p">(</span><span class="s2">"e630f09a-m11"</span><span class="p">,</span> <span class="s2">"139 exact in 8/8 seeds (Z[1/6]); histogram 139:8"</span><span class="p">,</span> <span class="s2">"cell"</span><span class="p">,</span>
+         <span class="s2">" [note of "</span> <span class="o">+</span> <span class="n">D3</span> <span class="o">+</span> <span class="s2">": this row was first written while seed 7 was running; the completed run "</span>
+         <span class="s2">"(runs/m11_Z16/stdout.log) ended all 8 seeds at support 139 after 1,204 s]"</span><span class="p">)],</span>
+    <span class="s2">"RESULT_phase5_S3.md"</span><span class="p">:</span> <span class="p">[</span>
+        <span class="p">(</span><span class="s2">"494f3850-plus94"</span><span class="p">,</span> <span class="s2">"laneA 139/139 (+94)"</span><span class="p">,</span> <span class="s2">"cell"</span><span class="p">,</span>
+         <span class="s2">" [note of "</span> <span class="o">+</span> <span class="n">D3</span> <span class="o">+</span> <span class="s2">": the session's output printed +97 for Lane A; not re-derived]"</span><span class="p">),</span>
+        <span class="p">(</span><span class="s2">"ff599f25-m87"</span><span class="p">,</span> <span class="s2">"Method 87 shows that every one of 47 verified rank-23 schemes"</span><span class="p">,</span> <span class="s2">"after_line"</span><span class="p">,</span>
+         <span class="s2">"&gt; Correction ("</span> <span class="o">+</span> <span class="n">D3</span> <span class="o">+</span> <span class="s2">"). The tangent-space table of method 87 also contains the rank-27 schoolbook scheme, as an "</span>
+         <span class="s2">"outlier; the 47 schemes counted here are those of rank 23."</span><span class="p">),</span>
+        <span class="p">(</span><span class="s2">"a65f2df0-accounts"</span><span class="p">,</span> <span class="s2">"7. **Deviations:** the machine was shared"</span><span class="p">,</span> <span class="s2">"after_line"</span><span class="p">,</span>
+         <span class="s2">"&gt; Correction ("</span> <span class="o">+</span> <span class="n">D3</span> <span class="o">+</span> <span class="s2">"). Items 3, 6 and 7 give counts that differ from the method table: 131 of 139 coordinates "</span>
+         <span class="s2">"of Smirnov's 139 and 113 or more of Lane A's for 24b, where the table gives 139 of 139; 8 restarts for method 84, "</span>
+         <span class="s2">"where the table gives 14; 193 restarts for method 91 at rank 22, where the table gives 194 (77 and 117). The paper "</span>
+         <span class="s2">"follows the method table. None of these methods produced a candidate, so no conclusion changes."</span><span class="p">)],</span>
+    <span class="s2">"RESULT_phase5_S4.md"</span><span class="p">:</span> <span class="p">[</span>
+        <span class="p">(</span><span class="s2">"c3ba5d9a-hensel"</span><span class="p">,</span> <span class="s2">"Denominator freedom (powers of 2) is already in hensel.py's rational reconstruction."</span><span class="p">,</span> <span class="s2">"after_line"</span><span class="p">,</span>
+         <span class="s2">"&gt; Correction ("</span> <span class="o">+</span> <span class="n">D3</span> <span class="o">+</span> <span class="s2">"). hensel.py is not in this slice's folder or code bundle; the program is "</span>
+         <span class="s2">"phase4/trackA/code/hensel.py (code/hensel.py of Phase 4 track A, and hpc/common/hensel.py in the shipped archive)."</span><span class="p">)],</span>
+    <span class="s2">"RESULT_phase5_S5.md"</span><span class="p">:</span> <span class="p">[</span>
+        <span class="p">(</span><span class="s2">"d04d44e6-wall"</span><span class="p">,</span> <span class="s2">"the slice's wall time was ~7.7 h."</span><span class="p">,</span> <span class="s2">"cell"</span><span class="p">,</span>
+         <span class="s2">" [note of "</span> <span class="o">+</span> <span class="n">D3</span> <span class="o">+</span> <span class="s2">": the measured wall time is 7.3 h, as stated at the top of this report; the paper uses 7.3 h]"</span><span class="p">)],</span>
+<span class="p">})</span>
+<span class="n">REC_NOTES</span><span class="p">[</span><span class="s2">"RESULT_phase8.md"</span><span class="p">]</span><span class="o">.</span><span class="n">append</span><span class="p">(</span>
+    <span class="p">(</span><span class="s2">"p8-bfs-reverified"</span><span class="p">,</span> <span class="s2">"Over F₃ the capped component grows only from 952 to 968 states between caps 156 and 158."</span><span class="p">,</span> <span class="s2">"after_line"</span><span class="p">,</span>
+     <span class="s2">"&gt; Re-verified ("</span> <span class="o">+</span> <span class="n">D3</span> <span class="o">+</span> <span class="s2">"). An independent implementation in compiled Lean (reverification/phase8_bfs in the repository) "</span>
+     <span class="s2">"reproduces every count of the Z[1/2] table above and of the excursion ladder, counter by counter, and Smirnov's component at "</span>
+     <span class="s2">"cap 144 of Phase 6. The runs dy138_cap138 to dy138_cap144 started from phase5/M5_dyadic/s138_exact.txt, which equals R row "</span>
+     <span class="s2">"for row; schemes/s138_num8.txt holds eight times the coefficients of R and is rejected by the program."</span><span class="p">))</span>
+<span class="n">_RB</span> <span class="o">=</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">PROJ</span><span class="p">,</span> <span class="s2">"scratch"</span><span class="p">,</span> <span class="s2">"release_build"</span><span class="p">,</span> <span class="s2">"mm3x3_sparse_schemes_release"</span><span class="p">)</span>
+<span class="n">_CP</span> <span class="o">=</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">PROJ</span><span class="p">,</span> <span class="s2">"campaign"</span><span class="p">)</span>
+<span class="k">for</span> <span class="n">_n</span><span class="p">,</span> <span class="n">_rel</span> <span class="ow">in</span> <span class="p">[(</span><span class="s2">"RESULT_phase3_trackP.md"</span><span class="p">,</span> <span class="p">[</span><span class="s2">"phase3/trackP"</span><span class="p">]),</span> <span class="p">(</span><span class="s2">"RESULT_phase4_trackA.md"</span><span class="p">,</span> <span class="p">[</span><span class="s2">"phase4/trackA"</span><span class="p">]),</span>
+                 <span class="p">(</span><span class="s2">"RESULT_phase5_S1.md"</span><span class="p">,</span> <span class="p">[</span><span class="s2">"phase5/S1_exact"</span><span class="p">]),</span> <span class="p">(</span><span class="s2">"RESULT_phase5_S2.md"</span><span class="p">,</span> <span class="p">[</span><span class="s2">"phase5/S2_metaheuristics_physics"</span><span class="p">]),</span>
+                 <span class="p">(</span><span class="s2">"RESULT_phase5_S3.md"</span><span class="p">,</span> <span class="p">[</span><span class="s2">"phase5/S3_continuous_bounds"</span><span class="p">]),</span> <span class="p">(</span><span class="s2">"RESULT_phase5_S4.md"</span><span class="p">,</span> <span class="p">[</span><span class="s2">"phase5/S4_algebra_combinatorics"</span><span class="p">]),</span>
+                 <span class="p">(</span><span class="s2">"RESULT_phase5_S5.md"</span><span class="p">,</span> <span class="p">[</span><span class="s2">"phase5/S5_ml_reformulations_process"</span><span class="p">])]:</span>
+    <span class="n">_rb</span> <span class="o">=</span> <span class="p">[</span><span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">_RB</span><span class="p">,</span> <span class="s2">"results"</span><span class="p">,</span> <span class="n">_n</span><span class="p">)]</span> <span class="o">+</span> <span class="p">[</span><span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">_RB</span><span class="p">,</span> <span class="o">*</span><span class="n">r</span><span class="o">.</span><span class="n">replace</span><span class="p">(</span><span class="s2">"phase4/trackA"</span><span class="p">,</span> <span class="s2">"phase4"</span><span class="p">)</span><span class="o">.</span><span class="n">split</span><span class="p">(</span><span class="s2">"/"</span><span class="p">),</span> <span class="n">_n</span><span class="p">)</span> <span class="k">for</span> <span class="n">r</span> <span class="ow">in</span> <span class="n">_rel</span> <span class="k">if</span> <span class="n">r</span><span class="o">.</span><span class="n">startswith</span><span class="p">(</span><span class="s2">"phase5"</span><span class="p">)]</span>
+    <span class="n">REC_COPIES</span><span class="p">[</span><span class="n">_n</span><span class="p">]</span> <span class="o">=</span> <span class="p">[</span><span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">_CP</span><span class="p">,</span> <span class="o">*</span><span class="n">r</span><span class="o">.</span><span class="n">split</span><span class="p">(</span><span class="s2">"/"</span><span class="p">),</span> <span class="n">_n</span><span class="p">)</span> <span class="k">for</span> <span class="n">r</span> <span class="ow">in</span> <span class="n">_rel</span><span class="p">]</span> <span class="o">+</span> <span class="n">_rb</span>
+<span class="n">REC_COPIES</span><span class="p">[</span><span class="s2">"RESULT_phase8.md"</span><span class="p">]</span> <span class="o">=</span> <span class="n">REC_COPIES</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"RESULT_phase8.md"</span><span class="p">,</span> <span class="p">[])</span> <span class="o">+</span> <span class="p">[</span><span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">_RB</span><span class="p">,</span> <span class="s2">"results"</span><span class="p">,</span> <span class="s2">"RESULT_phase8.md"</span><span class="p">),</span>
+                                                                           <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">_RB</span><span class="p">,</span> <span class="s2">"phase8"</span><span class="p">,</span> <span class="s2">"RESULT_phase8.md"</span><span class="p">)]</span>
+
+
+<span class="c1"># The living campaign archive (campaign/archive_work/mm3x3_campaign_archive) receives the same notes.</span>
+<span class="k">for</span> <span class="n">_n</span> <span class="ow">in</span> <span class="p">[</span><span class="s2">"RESULT_phase3_trackP.md"</span><span class="p">,</span> <span class="s2">"RESULT_phase4_trackA.md"</span><span class="p">,</span> <span class="s2">"RESULT_phase5_S1.md"</span><span class="p">,</span> <span class="s2">"RESULT_phase5_S2.md"</span><span class="p">,</span> <span class="s2">"RESULT_phase5_S3.md"</span><span class="p">,</span>
+           <span class="s2">"RESULT_phase5_S4.md"</span><span class="p">,</span> <span class="s2">"RESULT_phase5_S5.md"</span><span class="p">]:</span>
+    <span class="k">for</span> <span class="n">_r</span><span class="p">,</span> <span class="n">_ds</span><span class="p">,</span> <span class="n">_fs</span> <span class="ow">in</span> <span class="n">os</span><span class="o">.</span><span class="n">walk</span><span class="p">(</span><span class="n">ARCH</span><span class="p">):</span>
+        <span class="k">if</span> <span class="n">_n</span> <span class="ow">in</span> <span class="n">_fs</span><span class="p">:</span>
+            <span class="n">REC_COPIES</span><span class="p">[</span><span class="n">_n</span><span class="p">]</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">_r</span><span class="p">,</span> <span class="n">_n</span><span class="p">))</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">sha</span><span class="p">(</span><span class="n">path</span><span class="p">):</span>
+    <span class="k">return</span> <span class="n">hashlib</span><span class="o">.</span><span class="n">sha256</span><span class="p">(</span><span class="nb">open</span><span class="p">(</span><span class="n">path</span><span class="p">,</span> <span class="s2">"rb"</span><span class="p">)</span><span class="o">.</span><span class="n">read</span><span class="p">())</span><span class="o">.</span><span class="n">hexdigest</span><span class="p">()</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">apply_pub</span><span class="p">(</span><span class="n">path</span><span class="p">,</span> <span class="n">section16</span><span class="p">,</span> <span class="n">log</span><span class="p">,</span> <span class="n">dry</span><span class="p">):</span>
+    <span class="n">t</span> <span class="o">=</span> <span class="nb">open</span><span class="p">(</span><span class="n">path</span><span class="p">,</span> <span class="n">encoding</span><span class="o">=</span><span class="s2">"utf-8"</span><span class="p">)</span><span class="o">.</span><span class="n">read</span><span class="p">()</span>
+    <span class="n">before</span> <span class="o">=</span> <span class="n">sha</span><span class="p">(</span><span class="n">path</span><span class="p">)</span>
+    <span class="n">counts</span> <span class="o">=</span> <span class="p">{}</span>
+    <span class="k">for</span> <span class="n">label</span><span class="p">,</span> <span class="n">old</span><span class="p">,</span> <span class="n">new</span> <span class="ow">in</span> <span class="n">PUB_PAIRS</span><span class="p">:</span>
+        <span class="k">if</span> <span class="n">new</span> <span class="ow">in</span> <span class="n">t</span><span class="p">:</span>   <span class="c1"># already applied (some replacements contain their original text)</span>
+            <span class="k">continue</span>
+        <span class="n">n</span> <span class="o">=</span> <span class="n">t</span><span class="o">.</span><span class="n">count</span><span class="p">(</span><span class="n">old</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">n</span><span class="p">:</span>
+            <span class="n">counts</span><span class="p">[</span><span class="n">label</span><span class="p">]</span> <span class="o">=</span> <span class="n">n</span>
+            <span class="n">t</span> <span class="o">=</span> <span class="n">t</span><span class="o">.</span><span class="n">replace</span><span class="p">(</span><span class="n">old</span><span class="p">,</span> <span class="n">new</span><span class="p">)</span>
+    <span class="n">name</span> <span class="o">=</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">basename</span><span class="p">(</span><span class="n">path</span><span class="p">)</span>
+    <span class="k">if</span> <span class="n">name</span> <span class="ow">in</span> <span class="p">(</span><span class="s2">"PAPER.md"</span><span class="p">,</span> <span class="s2">"PAPER_with_appendices.md"</span><span class="p">):</span>
+        <span class="n">newtext</span> <span class="o">=</span> <span class="p">{</span><span class="n">label</span><span class="p">:</span> <span class="n">new</span> <span class="k">for</span> <span class="n">label</span><span class="p">,</span> <span class="n">old</span><span class="p">,</span> <span class="n">new</span> <span class="ow">in</span> <span class="n">PUB_PAIRS</span><span class="p">}</span>
+        <span class="k">for</span> <span class="n">label</span><span class="p">,</span> <span class="n">n</span> <span class="ow">in</span> <span class="n">PAPER_EXPECT</span><span class="o">.</span><span class="n">items</span><span class="p">():</span>
+            <span class="n">got</span> <span class="o">=</span> <span class="n">counts</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">label</span><span class="p">,</span> <span class="mi">0</span><span class="p">)</span>
+            <span class="k">if</span> <span class="n">got</span> <span class="o">!=</span> <span class="n">n</span> <span class="ow">and</span> <span class="ow">not</span> <span class="p">(</span><span class="n">got</span> <span class="o">==</span> <span class="mi">0</span> <span class="ow">and</span> <span class="n">newtext</span><span class="p">[</span><span class="n">label</span><span class="p">]</span> <span class="ow">in</span> <span class="n">t</span><span class="p">):</span>   <span class="c1"># 0 is fine when the pair was applied before</span>
+                <span class="k">raise</span> <span class="ne">SystemExit</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">name</span><span class="si">}</span><span class="s2">: </span><span class="si">{</span><span class="n">label</span><span class="si">}</span><span class="s2"> occurs </span><span class="si">{</span><span class="n">got</span><span class="si">}</span><span class="s2"> times, expected </span><span class="si">{</span><span class="n">n</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+        <span class="n">h16</span> <span class="o">=</span> <span class="s2">"## 16. Re-verification and corrections"</span>
+        <span class="k">if</span> <span class="n">h16</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">t</span><span class="p">:</span>
+            <span class="n">k</span> <span class="o">=</span> <span class="n">t</span><span class="o">.</span><span class="n">index</span><span class="p">(</span><span class="s2">"</span><span class="se">\n</span><span class="s2">## References"</span><span class="p">)</span>
+            <span class="n">t</span> <span class="o">=</span> <span class="n">t</span><span class="p">[:</span><span class="n">k</span><span class="p">]</span> <span class="o">+</span> <span class="s2">"</span><span class="se">\n</span><span class="s2">"</span> <span class="o">+</span> <span class="n">section16</span><span class="o">.</span><span class="n">rstrip</span><span class="p">()</span> <span class="o">+</span> <span class="s2">"</span><span class="se">\n</span><span class="s2">"</span> <span class="o">+</span> <span class="n">t</span><span class="p">[</span><span class="n">k</span><span class="p">:]</span>
+            <span class="n">counts</span><span class="p">[</span><span class="s2">"section16"</span><span class="p">]</span> <span class="o">=</span> <span class="mi">1</span>
+        <span class="k">else</span><span class="p">:</span>   <span class="c1"># replace the existing Section 16 by the current text of section16.md</span>
+            <span class="n">a</span> <span class="o">=</span> <span class="n">t</span><span class="o">.</span><span class="n">index</span><span class="p">(</span><span class="n">h16</span><span class="p">);</span> <span class="n">b</span> <span class="o">=</span> <span class="n">t</span><span class="o">.</span><span class="n">index</span><span class="p">(</span><span class="s2">"</span><span class="se">\n</span><span class="s2">## References"</span><span class="p">,</span> <span class="n">a</span><span class="p">)</span>
+            <span class="n">cur</span> <span class="o">=</span> <span class="n">t</span><span class="p">[</span><span class="n">a</span><span class="p">:</span><span class="n">b</span><span class="p">]</span><span class="o">.</span><span class="n">rstrip</span><span class="p">()</span> <span class="o">+</span> <span class="s2">"</span><span class="se">\n</span><span class="s2">"</span>
+            <span class="k">if</span> <span class="n">cur</span> <span class="o">!=</span> <span class="n">section16</span><span class="o">.</span><span class="n">rstrip</span><span class="p">()</span> <span class="o">+</span> <span class="s2">"</span><span class="se">\n</span><span class="s2">"</span><span class="p">:</span>
+                <span class="n">t</span> <span class="o">=</span> <span class="n">t</span><span class="p">[:</span><span class="n">a</span><span class="p">]</span> <span class="o">+</span> <span class="n">section16</span><span class="o">.</span><span class="n">rstrip</span><span class="p">()</span> <span class="o">+</span> <span class="s2">"</span><span class="se">\n</span><span class="s2">"</span> <span class="o">+</span> <span class="n">t</span><span class="p">[</span><span class="n">b</span><span class="p">:]</span>
+                <span class="n">counts</span><span class="p">[</span><span class="s2">"section16-updated"</span><span class="p">]</span> <span class="o">=</span> <span class="mi">1</span>
+    <span class="k">if</span> <span class="ow">not</span> <span class="n">dry</span><span class="p">:</span>
+        <span class="nb">open</span><span class="p">(</span><span class="n">path</span><span class="p">,</span> <span class="s2">"w"</span><span class="p">,</span> <span class="n">encoding</span><span class="o">=</span><span class="s2">"utf-8"</span><span class="p">,</span> <span class="n">newline</span><span class="o">=</span><span class="s2">"</span><span class="se">\n</span><span class="s2">"</span><span class="p">)</span><span class="o">.</span><span class="n">write</span><span class="p">(</span><span class="n">t</span><span class="p">)</span>
+    <span class="n">log</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="nb">dict</span><span class="p">(</span><span class="n">file</span><span class="o">=</span><span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">relpath</span><span class="p">(</span><span class="n">path</span><span class="p">,</span> <span class="n">PROJ</span><span class="p">),</span> <span class="n">kind</span><span class="o">=</span><span class="s2">"publication"</span><span class="p">,</span> <span class="n">replacements</span><span class="o">=</span><span class="n">counts</span><span class="p">,</span> <span class="n">sha256_before</span><span class="o">=</span><span class="n">before</span><span class="p">,</span>
+                    <span class="n">sha256_after</span><span class="o">=</span><span class="n">sha</span><span class="p">(</span><span class="n">path</span><span class="p">)</span> <span class="k">if</span> <span class="ow">not</span> <span class="n">dry</span> <span class="k">else</span> <span class="kc">None</span><span class="p">))</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">apply_rec</span><span class="p">(</span><span class="n">path</span><span class="p">,</span> <span class="n">notes</span><span class="p">,</span> <span class="n">log</span><span class="p">,</span> <span class="n">dry</span><span class="p">):</span>
+    <span class="n">t</span> <span class="o">=</span> <span class="nb">open</span><span class="p">(</span><span class="n">path</span><span class="p">,</span> <span class="n">encoding</span><span class="o">=</span><span class="s2">"utf-8"</span><span class="p">)</span><span class="o">.</span><span class="n">read</span><span class="p">()</span>
+    <span class="n">before</span> <span class="o">=</span> <span class="n">sha</span><span class="p">(</span><span class="n">path</span><span class="p">)</span>
+    <span class="n">done</span> <span class="o">=</span> <span class="p">{}</span>
+    <span class="k">for</span> <span class="n">label</span><span class="p">,</span> <span class="n">anchor</span><span class="p">,</span> <span class="n">kind</span><span class="p">,</span> <span class="n">text</span> <span class="ow">in</span> <span class="n">notes</span><span class="p">:</span>
+        <span class="n">marker</span> <span class="o">=</span> <span class="sa">f</span><span class="s2">"&lt;!-- correction </span><span class="si">{</span><span class="n">label</span><span class="si">}</span><span class="s2"> --&gt;"</span>
+        <span class="k">if</span> <span class="n">marker</span> <span class="ow">in</span> <span class="n">t</span><span class="p">:</span>
+            <span class="n">done</span><span class="p">[</span><span class="n">label</span><span class="p">]</span> <span class="o">=</span> <span class="s2">"already present"</span>
+            <span class="k">continue</span>
+        <span class="n">text</span> <span class="o">=</span> <span class="n">text</span> <span class="o">+</span> <span class="s2">" "</span> <span class="o">+</span> <span class="n">marker</span>
+        <span class="n">n</span> <span class="o">=</span> <span class="n">t</span><span class="o">.</span><span class="n">count</span><span class="p">(</span><span class="n">anchor</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">n</span> <span class="o">!=</span> <span class="mi">1</span><span class="p">:</span>
+            <span class="n">done</span><span class="p">[</span><span class="n">label</span><span class="p">]</span> <span class="o">=</span> <span class="sa">f</span><span class="s2">"anchor found </span><span class="si">{</span><span class="n">n</span><span class="si">}</span><span class="s2"> times; not applied"</span>
+            <span class="k">continue</span>
+        <span class="k">if</span> <span class="n">kind</span> <span class="o">==</span> <span class="s2">"cell"</span><span class="p">:</span>
+            <span class="n">t</span> <span class="o">=</span> <span class="n">t</span><span class="o">.</span><span class="n">replace</span><span class="p">(</span><span class="n">anchor</span><span class="p">,</span> <span class="n">anchor</span> <span class="o">+</span> <span class="n">text</span><span class="p">)</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="n">k</span> <span class="o">=</span> <span class="n">t</span><span class="o">.</span><span class="n">index</span><span class="p">(</span><span class="n">anchor</span><span class="p">)</span>
+            <span class="n">e</span> <span class="o">=</span> <span class="n">t</span><span class="o">.</span><span class="n">find</span><span class="p">(</span><span class="s2">"</span><span class="se">\n</span><span class="s2">"</span><span class="p">,</span> <span class="n">k</span><span class="p">)</span>
+            <span class="n">e</span> <span class="o">=</span> <span class="nb">len</span><span class="p">(</span><span class="n">t</span><span class="p">)</span> <span class="k">if</span> <span class="n">e</span> <span class="o">&lt;</span> <span class="mi">0</span> <span class="k">else</span> <span class="n">e</span>
+            <span class="n">t</span> <span class="o">=</span> <span class="n">t</span><span class="p">[:</span><span class="n">e</span><span class="p">]</span> <span class="o">+</span> <span class="s2">"</span><span class="se">\n\n</span><span class="s2">"</span> <span class="o">+</span> <span class="n">text</span> <span class="o">+</span> <span class="s2">"</span><span class="se">\n</span><span class="s2">"</span> <span class="o">+</span> <span class="n">t</span><span class="p">[</span><span class="n">e</span><span class="p">:]</span>
+        <span class="n">done</span><span class="p">[</span><span class="n">label</span><span class="p">]</span> <span class="o">=</span> <span class="s2">"applied"</span>
+    <span class="k">if</span> <span class="ow">not</span> <span class="n">dry</span><span class="p">:</span>
+        <span class="nb">open</span><span class="p">(</span><span class="n">path</span><span class="p">,</span> <span class="s2">"w"</span><span class="p">,</span> <span class="n">encoding</span><span class="o">=</span><span class="s2">"utf-8"</span><span class="p">,</span> <span class="n">newline</span><span class="o">=</span><span class="s2">"</span><span class="se">\n</span><span class="s2">"</span><span class="p">)</span><span class="o">.</span><span class="n">write</span><span class="p">(</span><span class="n">t</span><span class="p">)</span>
+    <span class="n">log</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="nb">dict</span><span class="p">(</span><span class="n">file</span><span class="o">=</span><span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">relpath</span><span class="p">(</span><span class="n">path</span><span class="p">,</span> <span class="n">PROJ</span><span class="p">),</span> <span class="n">kind</span><span class="o">=</span><span class="s2">"record"</span><span class="p">,</span> <span class="n">notes</span><span class="o">=</span><span class="n">done</span><span class="p">,</span> <span class="n">sha256_before</span><span class="o">=</span><span class="n">before</span><span class="p">,</span>
+                    <span class="n">sha256_after</span><span class="o">=</span><span class="n">sha</span><span class="p">(</span><span class="n">path</span><span class="p">)</span> <span class="k">if</span> <span class="ow">not</span> <span class="n">dry</span> <span class="k">else</span> <span class="kc">None</span><span class="p">))</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">main</span><span class="p">():</span>
+    <span class="n">dry</span> <span class="o">=</span> <span class="s2">"--dry-run"</span> <span class="ow">in</span> <span class="n">sys</span><span class="o">.</span><span class="n">argv</span>
+    <span class="n">section16</span> <span class="o">=</span> <span class="nb">open</span><span class="p">(</span><span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">HERE</span><span class="p">,</span> <span class="s2">"section16.md"</span><span class="p">),</span> <span class="n">encoding</span><span class="o">=</span><span class="s2">"utf-8"</span><span class="p">)</span><span class="o">.</span><span class="n">read</span><span class="p">()</span>
+    <span class="n">log</span> <span class="o">=</span> <span class="p">[]</span>
+    <span class="k">for</span> <span class="n">f</span> <span class="ow">in</span> <span class="n">PUB_FILES</span><span class="p">:</span>
+        <span class="n">apply_pub</span><span class="p">(</span><span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">ART</span><span class="p">,</span> <span class="n">f</span><span class="p">),</span> <span class="n">section16</span><span class="p">,</span> <span class="n">log</span><span class="p">,</span> <span class="n">dry</span><span class="p">)</span>
+    <span class="k">for</span> <span class="n">name</span><span class="p">,</span> <span class="n">notes</span> <span class="ow">in</span> <span class="n">REC_NOTES</span><span class="o">.</span><span class="n">items</span><span class="p">():</span>
+        <span class="k">for</span> <span class="n">p</span> <span class="ow">in</span> <span class="p">[</span><span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">ART</span><span class="p">,</span> <span class="n">name</span><span class="p">)]</span> <span class="o">+</span> <span class="n">REC_COPIES</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">name</span><span class="p">,</span> <span class="p">[]):</span>
+            <span class="k">if</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">exists</span><span class="p">(</span><span class="n">p</span><span class="p">):</span>
+                <span class="n">apply_rec</span><span class="p">(</span><span class="n">p</span><span class="p">,</span> <span class="n">notes</span><span class="p">,</span> <span class="n">log</span><span class="p">,</span> <span class="n">dry</span><span class="p">)</span>
+    <span class="n">json</span><span class="o">.</span><span class="n">dump</span><span class="p">(</span><span class="n">log</span><span class="p">,</span> <span class="nb">open</span><span class="p">(</span><span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">HERE</span><span class="p">,</span> <span class="s2">"corrections_log"</span> <span class="o">+</span> <span class="p">(</span><span class="s2">"_dry"</span> <span class="k">if</span> <span class="n">dry</span> <span class="k">else</span> <span class="s2">""</span><span class="p">)</span> <span class="o">+</span> <span class="s2">".json"</span><span class="p">),</span> <span class="s2">"w"</span><span class="p">),</span> <span class="n">indent</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span>
+    <span class="k">for</span> <span class="n">r</span> <span class="ow">in</span> <span class="n">log</span><span class="p">:</span>
+        <span class="nb">print</span><span class="p">(</span><span class="n">r</span><span class="p">[</span><span class="s2">"file"</span><span class="p">],</span> <span class="n">r</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"replacements"</span><span class="p">)</span> <span class="ow">or</span> <span class="n">r</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"notes"</span><span class="p">))</span>
+
+
+<span class="k">if</span> <span class="vm">__name__</span> <span class="o">==</span> <span class="s2">"__main__"</span><span class="p">:</span>
+    <span class="n">main</span><span class="p">()</span>
+</pre></div>
+</div>
+</main>
+</div>
+<footer class="foot">
+<div class="foot-inner">
+<p>Built from commit <a href="https://github.com/sarang-kernel/mm3x3-sparse-schemes/tree/5148c82b0da3987cf98d650ec33b8c1ebc5b2d24"><code>5148c82b0da3</code></a> of <a href="https://github.com/sarang-kernel/mm3x3-sparse-schemes">sarang-kernel/mm3x3-sparse-schemes</a>, committed 16 December 2026, 05:33 UTC. Code is under the MIT licence; data, text and records are under CC BY 4.0. <a href="../../../cite.html">How to cite</a>.</p>
+</div>
+</footer>
+</body>
+</html>

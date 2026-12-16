@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>summary.json | Sparse rank-23 schemes</title>
+<meta name="description" content="Record of a computational search for sparse rank-23 schemes for 3x3 matrix multiplication: results, certificates, data and failures.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&family=Schibsted+Grotesk:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="../../../../../../../../assets/site.css">
+<link rel="stylesheet" href="../../../../../../../../assets/code.css">
+<script defer src="../../../../../../../../assets/site.js"></script>
+</head>
+<body data-root="../../../../../../../../">
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+<div class="top-inner">
+<a class="brand" href="../../../../../../../../index.html">Sparse rank-23 schemes<span class="brand-sub"> for 3×3 matrix multiplication</span></a>
+<nav class="nav" aria-label="Site"><a href="../../../../../../../../index.html">Overview</a><a href="../../../../../../../../results.html">Results</a><a href="../../../../../../../../paper.html">Paper</a><a href="../../../../../../../../report/index.html">Report</a><a href="../../../../../../../../phases.html">Phases</a><a href="../../../../../../../../schemes.html">Schemes</a><a href="../../../../../../../../ledger.html">Ledger</a><a href="../../../../../../../../docs/index.html">Documents</a><a href="../../../../../../../../files/index.html" aria-current="page">Files</a><a href="../../../../../../../../figures.html">Figures</a><a href="../../../../../../../../references.html">References</a><a href="../../../../../../../../downloads.html">Downloads</a><a href="../../../../../../../../search.html">Search</a></nav>
+</div>
+</header>
+<div class="frame no-side">
+
+<main id="main" class="main">
+<p class="crumbs"><a href="../../../../../../../../files/index.html">repository</a> / <a href="../../../../../../../../files/campaign/phase13_patterns/results/Q5/P13Q5_u106-108_20261121T1219Z/B2/r3_u106/index.html">campaign/phase13_patterns/results/Q5/P13Q5_u106-108_20261121T1219Z/B2/r3_u106</a></p><h1 class="file-h">summary.json</h1><p class="meta">134 lines, 2.4 KB, shown pretty-printed. <a href="https://github.com/sarang-kernel/mm3x3-sparse-schemes/blob/5148c82b0da3987cf98d650ec33b8c1ebc5b2d24/campaign/phase13_patterns/results/Q5/P13Q5_u106-108_20261121T1219Z/B2/r3_u106/summary.json">View on GitHub</a>, <a href="https://raw.githubusercontent.com/sarang-kernel/mm3x3-sparse-schemes/5148c82b0da3987cf98d650ec33b8c1ebc5b2d24/campaign/phase13_patterns/results/Q5/P13Q5_u106-108_20261121T1219Z/B2/r3_u106/summary.json">raw file</a>.</p><div class="code wide"><div class="hl"><pre><span></span><span class="p">{</span>
+<span class="w"> </span><span class="nt">"args"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="nt">"starts"</span><span class="p">:</span><span class="w"> </span><span class="s2">"starts_strict_v2.npz"</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"p"</span><span class="p">:</span><span class="w"> </span><span class="mi">3</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"nwalk"</span><span class="p">:</span><span class="w"> </span><span class="mi">262144</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"steps"</span><span class="p">:</span><span class="w"> </span><span class="mi">2000</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"minutes"</span><span class="p">:</span><span class="w"> </span><span class="mf">180.0</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"tgt"</span><span class="p">:</span><span class="w"> </span><span class="mi">23</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"rank_cap"</span><span class="p">:</span><span class="w"> </span><span class="mi">24</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"cap"</span><span class="p">:</span><span class="w"> </span><span class="mi">165</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"cap_plus"</span><span class="p">:</span><span class="w"> </span><span class="mi">170</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"pplus"</span><span class="p">:</span><span class="w"> </span><span class="mf">0.0005</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"tmin"</span><span class="p">:</span><span class="w"> </span><span class="mf">0.5</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"tmax"</span><span class="p">:</span><span class="w"> </span><span class="mf">3.0</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"rec_thr"</span><span class="p">:</span><span class="w"> </span><span class="mi">138</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"rec_gap"</span><span class="p">:</span><span class="w"> </span><span class="mi">20000000</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"rec_cap"</span><span class="p">:</span><span class="w"> </span><span class="mi">200000</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"seed"</span><span class="p">:</span><span class="w"> </span><span class="mi">5406</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"scramble"</span><span class="p">:</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"scramble_t"</span><span class="p">:</span><span class="w"> </span><span class="mf">50.0</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"scramble_cap"</span><span class="p">:</span><span class="w"> </span><span class="mi">160</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"out"</span><span class="p">:</span><span class="w"> </span><span class="s2">"B2/r3_u106"</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"nbest"</span><span class="p">:</span><span class="w"> </span><span class="mi">2000</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"nverify"</span><span class="p">:</span><span class="w"> </span><span class="mi">4096</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"max_steps"</span><span class="p">:</span><span class="w"> </span><span class="mi">30000000</span>
+<span class="w"> </span><span class="p">},</span>
+<span class="w"> </span><span class="nt">"cuda_path"</span><span class="p">:</span><span class="w"> </span><span class="s2">"/ephemeral/sarang/envs/qc/lib/python3.12/site-packages/nvidia/cu13"</span><span class="p">,</span>
+<span class="w"> </span><span class="nt">"nwalk"</span><span class="p">:</span><span class="w"> </span><span class="mi">262144</span><span class="p">,</span>
+<span class="w"> </span><span class="nt">"launches"</span><span class="p">:</span><span class="w"> </span><span class="mi">15000</span><span class="p">,</span>
+<span class="w"> </span><span class="nt">"steps_per_walk"</span><span class="p">:</span><span class="w"> </span><span class="mi">30000000</span><span class="p">,</span>
+<span class="w"> </span><span class="nt">"walk_steps"</span><span class="p">:</span><span class="w"> </span><span class="mi">7864320000000</span><span class="p">,</span>
+<span class="w"> </span><span class="nt">"wall_s"</span><span class="p">:</span><span class="w"> </span><span class="mf">4096.8</span><span class="p">,</span>
+<span class="w"> </span><span class="nt">"busy_s"</span><span class="p">:</span><span class="w"> </span><span class="mf">3570.5</span><span class="p">,</span>
+<span class="w"> </span><span class="nt">"scramble_busy_s"</span><span class="p">:</span><span class="w"> </span><span class="mf">0.0</span><span class="p">,</span>
+<span class="w"> </span><span class="nt">"walk_steps_per_busy_s"</span><span class="p">:</span><span class="w"> </span><span class="mi">2202582452</span><span class="p">,</span>
+<span class="w"> </span><span class="nt">"min_recorded_rank"</span><span class="p">:</span><span class="w"> </span><span class="kc">null</span><span class="p">,</span>
+<span class="w"> </span><span class="nt">"scramble_min_best_support"</span><span class="p">:</span><span class="w"> </span><span class="kc">null</span><span class="p">,</span>
+<span class="w"> </span><span class="nt">"scramble_best_written"</span><span class="p">:</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span>
+<span class="w"> </span><span class="nt">"scramble_best_valid"</span><span class="p">:</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span>
+<span class="w"> </span><span class="nt">"reached_max_steps"</span><span class="p">:</span><span class="w"> </span><span class="kc">true</span><span class="p">,</span>
+<span class="w"> </span><span class="nt">"counters"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="nt">"flip_try"</span><span class="p">:</span><span class="w"> </span><span class="mi">7864302832098</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"no_partner"</span><span class="p">:</span><span class="w"> </span><span class="mi">5683063356583</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"accepted"</span><span class="p">:</span><span class="w"> </span><span class="mi">602892992022</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"rejected"</span><span class="p">:</span><span class="w"> </span><span class="mi">1578338128311</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"vanish"</span><span class="p">:</span><span class="w"> </span><span class="mi">8355182</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"merge"</span><span class="p">:</span><span class="w"> </span><span class="mi">7192891</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"plus"</span><span class="p">:</span><span class="w"> </span><span class="mi">15809927</span>
+<span class="w"> </span><span class="p">},</span>
+<span class="w"> </span><span class="nt">"rank_hist"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="nt">"23"</span><span class="p">:</span><span class="w"> </span><span class="mi">290</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"24"</span><span class="p">:</span><span class="w"> </span><span class="mi">261854</span>
+<span class="w"> </span><span class="p">},</span>
+<span class="w"> </span><span class="nt">"min_rank_now"</span><span class="p">:</span><span class="w"> </span><span class="mi">23</span><span class="p">,</span>
+<span class="w"> </span><span class="nt">"best_support_hist"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="nt">"139"</span><span class="p">:</span><span class="w"> </span><span class="mi">53026</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"140"</span><span class="p">:</span><span class="w"> </span><span class="mi">359</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"141"</span><span class="p">:</span><span class="w"> </span><span class="mi">5291</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"142"</span><span class="p">:</span><span class="w"> </span><span class="mi">31874</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"143"</span><span class="p">:</span><span class="w"> </span><span class="mi">5100</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"144"</span><span class="p">:</span><span class="w"> </span><span class="mi">24593</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"145"</span><span class="p">:</span><span class="w"> </span><span class="mi">10108</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"146"</span><span class="p">:</span><span class="w"> </span><span class="mi">10278</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"147"</span><span class="p">:</span><span class="w"> </span><span class="mi">21407</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"148"</span><span class="p">:</span><span class="w"> </span><span class="mi">14777</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"149"</span><span class="p">:</span><span class="w"> </span><span class="mi">31890</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"150"</span><span class="p">:</span><span class="w"> </span><span class="mi">17646</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"151"</span><span class="p">:</span><span class="w"> </span><span class="mi">1670</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"152"</span><span class="p">:</span><span class="w"> </span><span class="mi">7429</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"153"</span><span class="p">:</span><span class="w"> </span><span class="mi">23316</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"154"</span><span class="p">:</span><span class="w"> </span><span class="mi">985</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"155"</span><span class="p">:</span><span class="w"> </span><span class="mi">630</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"156"</span><span class="p">:</span><span class="w"> </span><span class="mi">423</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"157"</span><span class="p">:</span><span class="w"> </span><span class="mi">184</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"158"</span><span class="p">:</span><span class="w"> </span><span class="mi">110</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"159"</span><span class="p">:</span><span class="w"> </span><span class="mi">124</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"160"</span><span class="p">:</span><span class="w"> </span><span class="mi">18</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"161"</span><span class="p">:</span><span class="w"> </span><span class="mi">4</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"162"</span><span class="p">:</span><span class="w"> </span><span class="mi">10</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"163"</span><span class="p">:</span><span class="w"> </span><span class="mi">8</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"164"</span><span class="p">:</span><span class="w"> </span><span class="mi">2</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"165"</span><span class="p">:</span><span class="w"> </span><span class="mi">7</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"166"</span><span class="p">:</span><span class="w"> </span><span class="mi">1</span>
+<span class="w"> </span><span class="p">},</span>
+<span class="w"> </span><span class="nt">"walks_reaching_target"</span><span class="p">:</span><span class="w"> </span><span class="mi">261270</span><span class="p">,</span>
+<span class="w"> </span><span class="nt">"min_best_support"</span><span class="p">:</span><span class="w"> </span><span class="mi">139</span><span class="p">,</span>
+<span class="w"> </span><span class="nt">"records_total"</span><span class="p">:</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span>
+<span class="w"> </span><span class="nt">"records_distinct"</span><span class="p">:</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span>
+<span class="w"> </span><span class="nt">"records_dropped_buffer"</span><span class="p">:</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span>
+<span class="w"> </span><span class="nt">"records_dropped_low_rank"</span><span class="p">:</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span>
+<span class="w"> </span><span class="nt">"records_by_rank_support"</span><span class="p">:</span><span class="w"> </span><span class="p">[],</span>
+<span class="w"> </span><span class="nt">"verify"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="nt">"sample"</span><span class="p">:</span><span class="w"> </span><span class="mi">4096</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"current_valid"</span><span class="p">:</span><span class="w"> </span><span class="mi">4096</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"current_support_consistent"</span><span class="p">:</span><span class="w"> </span><span class="mi">4096</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"best_written"</span><span class="p">:</span><span class="w"> </span><span class="mi">2000</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"best_valid"</span><span class="p">:</span><span class="w"> </span><span class="mi">2000</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"records"</span><span class="p">:</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"records_valid"</span><span class="p">:</span><span class="w"> </span><span class="mi">0</span>
+<span class="w"> </span><span class="p">},</span>
+<span class="w"> </span><span class="nt">"starts"</span><span class="p">:</span><span class="w"> </span><span class="mi">17389</span><span class="p">,</span>
+<span class="w"> </span><span class="nt">"start_names"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
+<span class="w">  </span><span class="s2">"bilr_addtlone"</span><span class="p">,</span>
+<span class="w">  </span><span class="s2">"bilr_addtlthree"</span><span class="p">,</span>
+<span class="w">  </span><span class="s2">"bilr_addtltwo"</span><span class="p">,</span>
+<span class="w">  </span><span class="s2">"bilr_lad"</span><span class="p">,</span>
+<span class="w">  </span><span class="s2">"bilr_twofix"</span><span class="p">,</span>
+<span class="w">  </span><span class="s2">"bilr_zfzt"</span><span class="p">,</span>
+<span class="w">  </span><span class="s2">"c235e139"</span><span class="p">,</span>
+<span class="w">  </span><span class="s2">"classD139"</span><span class="p">,</span>
+<span class="w">  </span><span class="s2">"hks0"</span><span class="p">,</span>
+<span class="w">  </span><span class="s2">"hks1"</span><span class="p">,</span>
+<span class="w">  </span><span class="s2">"hks10"</span><span class="p">,</span>
+<span class="w">  </span><span class="s2">"hks100"</span><span class="p">,</span>
+<span class="w">  </span><span class="s2">"hks1000"</span><span class="p">,</span>
+<span class="w">  </span><span class="s2">"hks10000"</span><span class="p">,</span>
+<span class="w">  </span><span class="s2">"hks10001"</span><span class="p">,</span>
+<span class="w">  </span><span class="s2">"hks10002"</span><span class="p">,</span>
+<span class="w">  </span><span class="s2">"hks10003"</span><span class="p">,</span>
+<span class="w">  </span><span class="s2">"hks10004"</span><span class="p">,</span>
+<span class="w">  </span><span class="s2">"hks10005"</span><span class="p">,</span>
+<span class="w">  </span><span class="s2">"hks10006"</span><span class="p">,</span>
+<span class="w">  </span><span class="s2">"hks10007"</span><span class="p">,</span>
+<span class="w">  </span><span class="s2">"hks10008"</span><span class="p">,</span>
+<span class="w">  </span><span class="s2">"hks10009"</span><span class="p">,</span>
+<span class="w">  </span><span class="s2">"hks1001"</span><span class="p">,</span>
+<span class="w">  </span><span class="s2">"hks10010"</span><span class="p">,</span>
+<span class="w">  </span><span class="s2">"hks10011"</span><span class="p">,</span>
+<span class="w">  </span><span class="s2">"hks10012"</span><span class="p">,</span>
+<span class="w">  </span><span class="s2">"hks10013"</span><span class="p">,</span>
+<span class="w">  </span><span class="s2">"hks10014"</span><span class="p">,</span>
+<span class="w">  </span><span class="s2">"hks10015"</span>
+<span class="w"> </span><span class="p">]</span>
+<span class="p">}</span>
+</pre></div>
+</div>
+</main>
+</div>
+<footer class="foot">
+<div class="foot-inner">
+<p>Built from commit <a href="https://github.com/sarang-kernel/mm3x3-sparse-schemes/tree/5148c82b0da3987cf98d650ec33b8c1ebc5b2d24"><code>5148c82b0da3</code></a> of <a href="https://github.com/sarang-kernel/mm3x3-sparse-schemes">sarang-kernel/mm3x3-sparse-schemes</a>, committed 16 December 2026, 05:33 UTC. Code is under the MIT licence; data, text and records are under CC BY 4.0. <a href="../../../../../../../../cite.html">How to cite</a>.</p>
+</div>
+</footer>
+</body>
+</html>

@@ -1,0 +1,358 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>review_round5_findings.json | Sparse rank-23 schemes</title>
+<meta name="description" content="Record of a computational search for sparse rank-23 schemes for 3x3 matrix multiplication: results, certificates, data and failures.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&family=Schibsted+Grotesk:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="../../../../assets/site.css">
+<link rel="stylesheet" href="../../../../assets/code.css">
+<script defer src="../../../../assets/site.js"></script>
+</head>
+<body data-root="../../../../">
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+<div class="top-inner">
+<a class="brand" href="../../../../index.html">Sparse rank-23 schemes<span class="brand-sub"> for 3×3 matrix multiplication</span></a>
+<nav class="nav" aria-label="Site"><a href="../../../../index.html">Overview</a><a href="../../../../results.html">Results</a><a href="../../../../paper.html">Paper</a><a href="../../../../report/index.html">Report</a><a href="../../../../phases.html">Phases</a><a href="../../../../schemes.html">Schemes</a><a href="../../../../ledger.html">Ledger</a><a href="../../../../docs/index.html">Documents</a><a href="../../../../files/index.html" aria-current="page">Files</a><a href="../../../../figures.html">Figures</a><a href="../../../../references.html">References</a><a href="../../../../downloads.html">Downloads</a><a href="../../../../search.html">Search</a></nav>
+</div>
+</header>
+<div class="frame no-side">
+
+<main id="main" class="main">
+<p class="crumbs"><a href="../../../../files/index.html">repository</a> / <a href="../../../../files/campaign/phase13_patterns/results/index.html">campaign/phase13_patterns/results</a></p><h1 class="file-h">review_round5_findings.json</h1><p class="meta">322 lines, 28.6 KB, shown pretty-printed. <a href="https://github.com/sarang-kernel/mm3x3-sparse-schemes/blob/5148c82b0da3987cf98d650ec33b8c1ebc5b2d24/campaign/phase13_patterns/results/review_round5_findings.json">View on GitHub</a>, <a href="https://raw.githubusercontent.com/sarang-kernel/mm3x3-sparse-schemes/5148c82b0da3987cf98d650ec33b8c1ebc5b2d24/campaign/phase13_patterns/results/review_round5_findings.json">raw file</a>.</p><div class="code wide"><div class="hl"><pre><span></span><span class="p">{</span>
+<span class="w"> </span><span class="nt">"A"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="nt">"verdict"</span><span class="p">:</span><span class="w"> </span><span class="s2">"APPROVE"</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"score"</span><span class="p">:</span><span class="w"> </span><span class="mi">9</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"round4"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
+<span class="w">   </span><span class="p">{</span>
+<span class="w">    </span><span class="nt">"id"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Y1"</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"state"</span><span class="p">:</span><span class="w"> </span><span class="s2">"resolved"</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"note"</span><span class="p">:</span><span class="w"> </span><span class="s2">"In close_set, an r17 time-out or no_output now stores r17_child and r17_note and continues to the ps step, within the remaining set budget; an r17 child exception returns verdict open and also reaches ps. Section 3 states this. Two optional parts were not done: cert_s and qbar_s for c1 and c9 are not in controls.json, and there is no control for the time-out-then-ps path (see new Y1)."</span>
+<span class="w">   </span><span class="p">},</span>
+<span class="w">   </span><span class="p">{</span>
+<span class="w">    </span><span class="nt">"id"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Y2"</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"state"</span><span class="p">:</span><span class="w"> </span><span class="s2">"resolved"</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"note"</span><span class="p">:</span><span class="w"> </span><span class="s2">"block() takes errs and counts an ERROR row only when errs &gt;= 2. summarize lets the latest ERROR or INTERRUPTED row replace an earlier open row. c16_error asserts processed == 2. A single ERROR followed by a successful retry is replaced by the final row, which is correct."</span>
+<span class="w">   </span><span class="p">},</span>
+<span class="w">   </span><span class="p">{</span>
+<span class="w">    </span><span class="nt">"id"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Y3"</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"state"</span><span class="p">:</span><span class="w"> </span><span class="s2">"resolved"</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"note"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Every distinct xcheck value is counted, including NO_OUTPUT. Trivial UNSAT sets are not sampled. wall_s and cpu_s are set after the check. A residual tally gap is in new Y2."</span>
+<span class="w">   </span><span class="p">},</span>
+<span class="w">   </span><span class="p">{</span>
+<span class="w">    </span><span class="nt">"id"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Y4"</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"state"</span><span class="p">:</span><span class="w"> </span><span class="s2">"resolved"</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"note"</span><span class="p">:</span><span class="w"> </span><span class="s2">"c13 records the grandchild pid and checks it is gone or a zombie. c17 reads the shard's direct children with pgrep -P before the kill and checks only those pids afterwards; controls.json shows 1 child before the kill and 0 left. The child_main comment is corrected."</span>
+<span class="w">   </span><span class="p">},</span>
+<span class="w">   </span><span class="p">{</span>
+<span class="w">    </span><span class="nt">"id"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Y5"</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"state"</span><span class="p">:</span><span class="w"> </span><span class="s2">"resolved"</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"note"</span><span class="p">:</span><span class="w"> </span><span class="s2">"controls.json matches the current code: the output keys c6_ps, c16_monitor_failsafe, the c13 pid and the c17 counts match control(), and 22 of 22 checks pass. A stale wall-time sentence remains (new Y4)."</span>
+<span class="w">   </span><span class="p">},</span>
+<span class="w">   </span><span class="p">{</span>
+<span class="w">    </span><span class="nt">"id"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Y6"</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"state"</span><span class="p">:</span><span class="w"> </span><span class="s2">"open"</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"note"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Declined by the authors and kept as a nit. Coverage still rests on the hand-kept INSTRUMENT list. The SymPy version is now checked by the gate against controls.json, but it is not in the shard header, and resume does not compare python or pysat versions."</span>
+<span class="w">   </span><span class="p">},</span>
+<span class="w">   </span><span class="p">{</span>
+<span class="w">    </span><span class="nt">"id"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Y7"</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"state"</span><span class="p">:</span><span class="w"> </span><span class="s2">"resolved"</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"note"</span><span class="p">:</span><span class="w"> </span><span class="s2">"child_cpu_s is now the difference of os.times() children fields around the wait or reap, so it includes a killed child once p.wait() has reaped it."</span>
+<span class="w">   </span><span class="p">}</span>
+<span class="w">  </span><span class="p">],</span>
+<span class="w">  </span><span class="nt">"findings"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
+<span class="w">   </span><span class="p">{</span>
+<span class="w">    </span><span class="nt">"id"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Y1"</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"severity"</span><span class="p">:</span><span class="w"> </span><span class="s2">"nit"</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"location"</span><span class="p">:</span><span class="w"> </span><span class="s2">"r14x.py close_set (r17 time-out branch, d.update for both steps); controls"</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"claim"</span><span class="p">:</span><span class="w"> </span><span class="s2">"The new fallback path, an r17 time-out or failure followed by the pattern solver, has no positive control. When both children run, the ps result overwrites the r17 child's child_wall_s and child_cpu_s."</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"evidence"</span><span class="p">:</span><span class="w"> </span><span class="s2">"No control forces an r17 time-out. d.update(r) is called for the r17 result and then for the ps result with the same meta keys. controls.json has no cert_s or qbar_s for c1 or c9."</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"fix"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Add a control-flag override of the r17 limit (e.g. 0.01 s) and run close_set on c1. Require SOLVED with r17_note == 'r17_timeout'. Store the meta of each step under its own key (r17_meta, ps_meta). Report cert_s and qbar_s for c1 and c9."</span>
+<span class="w">   </span><span class="p">},</span>
+<span class="w">   </span><span class="p">{</span>
+<span class="w">    </span><span class="nt">"id"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Y2"</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"severity"</span><span class="p">:</span><span class="w"> </span><span class="s2">"nit"</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"location"</span><span class="p">:</span><span class="w"> </span><span class="s2">"summarize13 'xchecks'; r14x.py attempt and xcheck"</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"claim"</span><span class="p">:</span><span class="w"> </span><span class="s2">"A second-solver disagreement can vanish from the tally. The immediate retry can end UNSAT with a TIMEOUT xcheck, and the tally counts only final rows. Also, a timed-out xcheck child's wall and CPU are discarded, and the sampling wiring in attempt() is never exercised by a control."</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"evidence"</span><span class="p">:</span><span class="w"> </span><span class="s2">"xchecks iterates over 'final', where a later UNSAT row replaces the ERROR row whose error is 'second solver disagrees'. xcheck() returns why.upper() and drops the meta. The 41 sets of c16 almost surely contain no sampled set (1 in 100)."</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"fix"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Tally xcheck outcomes over all rows, or make a disagreement sticky: report every set that ever had SAT. Store the xcheck child meta. Add a control-flag XCHECK_MOD = 1 run in c16 that checks the xcheck field and the forced-disagreement ERROR path."</span>
+<span class="w">   </span><span class="p">},</span>
+<span class="w">   </span><span class="p">{</span>
+<span class="w">    </span><span class="nt">"id"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Y3"</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"severity"</span><span class="p">:</span><span class="w"> </span><span class="s2">"nit"</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"location"</span><span class="p">:</span><span class="w"> </span><span class="s2">"summarize13.monitor; PREREG Section 4 (STOP and resume rule)"</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"claim"</span><span class="p">:</span><span class="w"> </span><span class="s2">"The monitor does not detect a missing CPU file, although its docstring says it does. The registered rule does not say what happens after a STOP written by a monitor failure rather than by the cap."</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"evidence"</span><span class="p">:</span><span class="w"> </span><span class="s2">"glob simply finds fewer files, so a missing file is never an error. The rule says that when a cap was reached the STOP file stays and no resume pass is made. A failure STOP also blocks every later run, and the rule for that case is not stated."</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"fix"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Compare the number of cpu files with the header's nshards once every shard has written one, or drop 'missing' from the docstring. State in Section 4 that a STOP whose text is 'monitor failed' or 'could not read' is investigated, removed and followed by a resume pass, and that this is logged."</span>
+<span class="w">   </span><span class="p">},</span>
+<span class="w">   </span><span class="p">{</span>
+<span class="w">    </span><span class="nt">"id"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Y4"</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"severity"</span><span class="p">:</span><span class="w"> </span><span class="s2">"nit"</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"location"</span><span class="p">:</span><span class="w"> </span><span class="s2">"PREREG Section 3 (controls paragraph)"</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"claim"</span><span class="p">:</span><span class="w"> </span><span class="s2">"The stated control duration refers to the round-3 run, not to the attached run."</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"evidence"</span><span class="p">:</span><span class="w"> </span><span class="s2">"control_dir is ctl_20261120T220819Z and 'at' is 22:11:49Z, which is about 3.5 minutes for the round-4 files."</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"fix"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Write 'measured wall time of the control run whose controls.json is in the ledger: about 3.5 minutes'."</span>
+<span class="w">   </span><span class="p">},</span>
+<span class="w">   </span><span class="p">{</span>
+<span class="w">    </span><span class="nt">"id"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Y5"</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"severity"</span><span class="p">:</span><span class="w"> </span><span class="s2">"nit"</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"location"</span><span class="p">:</span><span class="w"> </span><span class="s2">"r14x.py child_main except branch; close_set final verdict"</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"claim"</span><span class="p">:</span><span class="w"> </span><span class="s2">"An exception inside the ps child gives a pattern 'undecided' with no reason, so the open list shows reason null."</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"evidence"</span><span class="p">:</span><span class="w"> </span><span class="s2">"child_main returns {'verdict': 'undecided', 'error': ...}. d.update copies it. The reason is filled in only when the verdict is None or 'open'."</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"fix"</span><span class="p">:</span><span class="w"> </span><span class="s2">"In child_main set reason 'ps_error' (and 'r17_error' for r17), or in close_set set reason from 'error' when the verdict is undecided and no reason is present."</span>
+<span class="w">   </span><span class="p">},</span>
+<span class="w">   </span><span class="p">{</span>
+<span class="w">    </span><span class="nt">"id"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Y6"</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"severity"</span><span class="p">:</span><span class="w"> </span><span class="s2">"nit"</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"location"</span><span class="p">:</span><span class="w"> </span><span class="s2">"r14x.py control c13 gone(); c16_error"</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"claim"</span><span class="p">:</span><span class="w"> </span><span class="s2">"There are two small control weaknesses. gone() raises PermissionError if a pid is reused by another user's process. c16_error counts the two ERROR rows after two passes, so it does not show that both came in one pass, which is what Section 3 states."</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"evidence"</span><span class="p">:</span><span class="w"> </span><span class="s2">"os.kill(pid, 0) handles only ProcessLookupError. errs is read after the second run() call."</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"fix"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Treat PermissionError as gone, or compare the process start time. Count the ERROR rows after the first run() call and assert that the second call adds none."</span>
+<span class="w">   </span><span class="p">}</span>
+<span class="w">  </span><span class="p">],</span>
+<span class="w">  </span><span class="nt">"summary"</span><span class="p">:</span><span class="w"> </span><span class="s2">"All of my round-4 findings are resolved except Y6, which the authors declined and which remains a nit. The R17 time-out now falls through to the pattern solver. The processed predicate is the same in every block, and the latest open row is kept. The second-solver tally counts every outcome. c13 and c17 observe real pids. Child CPU is taken from os.times around the wait. controls.json is consistent with the current control code and passes 22 of 22 checks. I checked the new code afresh and found no blocker or should-level problem: incremental enumeration with lex order and no-goods (c8: 16 sorted, 96 unsorted, equal to the sum of orderings), the gcd rule (it excepts exactly the primes dividing every D), the ERROR retry and its predicate, the resume header check including code_sha256, the prefix m, the fail-safe CPU monitor and the run_q.sh gate. The remaining nits are: no control for the new r17-time-out-to-ps path; a disagreement that can vanish from the xcheck tally after a retry; the monitor's 'missing file' claim and the unstated rule after a failure STOP; a stale wall-time sentence; a missing reason on ps-child errors; and two small control weaknesses."</span>
+<span class="w"> </span><span class="p">},</span>
+<span class="w"> </span><span class="nt">"B"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="nt">"verdict"</span><span class="p">:</span><span class="w"> </span><span class="s2">"APPROVE"</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"score"</span><span class="p">:</span><span class="w"> </span><span class="mi">8</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"round4"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
+<span class="w">   </span><span class="p">{</span>
+<span class="w">    </span><span class="nt">"id"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Y1"</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"state"</span><span class="p">:</span><span class="w"> </span><span class="s2">"resolved"</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"note"</span><span class="p">:</span><span class="w"> </span><span class="s2">"close_set now stores r17_child and r17_note on an R17 time-out or missing output and continues to the ps child within the set budget; Section 3 step 2 says so. The control I asked for (short R17 limit, set must still end SOLVED) was not added; carried as nit Y1 below."</span>
+<span class="w">   </span><span class="p">},</span>
+<span class="w">   </span><span class="p">{</span>
+<span class="w">    </span><span class="nt">"id"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Y2"</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"state"</span><span class="p">:</span><span class="w"> </span><span class="s2">"resolved"</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"note"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Section 5 limits the statement of Q0 and Q3a to the listed freed sets and ties Q3a to verdicts that cover characteristic 3."</span>
+<span class="w">   </span><span class="p">},</span>
+<span class="w">   </span><span class="p">{</span>
+<span class="w">    </span><span class="nt">"id"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Y3"</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"state"</span><span class="p">:</span><span class="w"> </span><span class="s2">"open"</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"note"</span><span class="p">:</span><span class="w"> </span><span class="s2">"(a) and (b) resolved: the latest ERROR/INTERRUPTED row replaces an earlier one, and block() uses the same processed predicate as the prefix. (c) open as a nit: OPEN still contains SOLVED, so a SOLVED set is counted as decided and also listed as open, while Section 5 names only four open statuses. See Y5 below."</span>
+<span class="w">   </span><span class="p">},</span>
+<span class="w">   </span><span class="p">{</span>
+<span class="w">    </span><span class="nt">"id"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Y4"</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"state"</span><span class="p">:</span><span class="w"> </span><span class="s2">"resolved"</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"note"</span><span class="p">:</span><span class="w"> </span><span class="s2">"run() writes the first ERROR row, retries at once and writes the second row. The c16_error control cannot tell this from one failure per pass; see Y3 below."</span>
+<span class="w">   </span><span class="p">},</span>
+<span class="w">   </span><span class="p">{</span>
+<span class="w">    </span><span class="nt">"id"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Y5"</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"state"</span><span class="p">:</span><span class="w"> </span><span class="s2">"open"</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"note"</span><span class="p">:</span><span class="w"> </span><span class="s2">"(c) resolved: c17 requires a child seen by pgrep before the kill. (a), (b) and (d) not addressed and absent from the disposition table: no recorded run of run_q.sh; no resume after INTERRUPTED and no SOLVED row through run() and summarize; the xcheck branch of attempt() is exercised only by chance. Nits Y2 and Y4 below."</span>
+<span class="w">   </span><span class="p">},</span>
+<span class="w">   </span><span class="p">{</span>
+<span class="w">    </span><span class="nt">"id"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Y6"</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"state"</span><span class="p">:</span><span class="w"> </span><span class="s2">"resolved"</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"note"</span><span class="p">:</span><span class="w"> </span><span class="s2">"c6_ps runs the pattern solver on the c6 pattern (infeasible_Q in controls.json); a non-integer D empties the D set; c11 wording is 'listed in step 2'; Section 3 names the file and function. The ps run on a c7 pattern was not added; accepted."</span>
+<span class="w">   </span><span class="p">},</span>
+<span class="w">   </span><span class="p">{</span>
+<span class="w">    </span><span class="nt">"id"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Y7"</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"state"</span><span class="p">:</span><span class="w"> </span><span class="s2">"resolved"</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"note"</span><span class="p">:</span><span class="w"> </span><span class="s2">"xchecks counts every outcome value, including NO_OUTPUT and TIMEOUT; Section 5 quotes confirmations, disagreements, time-outs and failures; the 3,600 s limit is in Section 3 step 4; c10 wording corrected."</span>
+<span class="w">   </span><span class="p">},</span>
+<span class="w">   </span><span class="p">{</span>
+<span class="w">    </span><span class="nt">"id"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Y8"</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"state"</span><span class="p">:</span><span class="w"> </span><span class="s2">"resolved"</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"note"</span><span class="p">:</span><span class="w"> </span><span class="s2">"The monitor loop sleeps in 10 s steps; the failure hook needs R14X_CONTROL=1; timezone-aware datetime; the text claims parent-death only for the child, and c13 and c17 cover the process group and the child."</span>
+<span class="w">   </span><span class="p">},</span>
+<span class="w">   </span><span class="p">{</span>
+<span class="w">    </span><span class="nt">"id"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Y9"</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"state"</span><span class="p">:</span><span class="w"> </span><span class="s2">"resolved"</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"note"</span><span class="p">:</span><span class="w"> </span><span class="s2">"The two items I can check from the fix text are present: the seeded-order sentence in Section 5 and the 'UNSAT at once' sentence in Section 3 step 1. Text and code mismatches found in this round are listed in Y8 below."</span>
+<span class="w">   </span><span class="p">}</span>
+<span class="w">  </span><span class="p">],</span>
+<span class="w">  </span><span class="nt">"findings"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
+<span class="w">   </span><span class="p">{</span>
+<span class="w">    </span><span class="nt">"id"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Y1"</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"severity"</span><span class="p">:</span><span class="w"> </span><span class="s2">"nit"</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"location"</span><span class="p">:</span><span class="w"> </span><span class="s2">"r14x.py close_set (branch 'if step == \"r17\"' after a time-out or no_output) and control(); PREREG Section 3 step 2"</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"claim"</span><span class="p">:</span><span class="w"> </span><span class="s2">"'if the first child times out or fails, the second child runs the exact pattern solver ... so a feasible pattern always reaches the step that can solve it'"</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"evidence"</span><span class="p">:</span><span class="w"> </span><span class="s2">"No control enters this branch. DECIDE_TIMEOUT is a module constant, and in c1, c7 and c9 the R17 child ends normally. The branch is correct by reading only. A defect there would give undecided, not a wrong verdict."</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"fix"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Add a control: under R14X_CONTROL=1 let an environment value shorten the R17 limit to about 0.5 s, run the c9 set (S139, products 0, 7, 15, budget 139), and require status SOLVED with r17_note = r17_timeout in the detail."</span>
+<span class="w">   </span><span class="p">},</span>
+<span class="w">   </span><span class="p">{</span>
+<span class="w">    </span><span class="nt">"id"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Y2"</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"severity"</span><span class="p">:</span><span class="w"> </span><span class="s2">"nit"</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"location"</span><span class="p">:</span><span class="w"> </span><span class="s2">"run_q.sh (gate, lock, monitor loop); r14x.py control c16"</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"claim"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Every instrument has a positive control; run_q.sh refuses without valid controls and its monitor enforces the CPU cap."</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"evidence"</span><span class="p">:</span><span class="w"> </span><span class="s2">"No control and no recorded run executes run_q.sh. c16 calls 'summarize13.py --monitor' directly, so the shell loop, the STOP on a monitor failure, the gate comparison and the flock are unexercised. The script reads correctly: quoting, 'for _ in $(seq 60)', the lock held through fd 9 by the shards, the final wait. PY is 'command -v python' while controls.json records /usr/bin/python3.12; if the node has no 'python' on PATH the gate exits 3 with no clear message. That fails safe."</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"fix"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Before the first scored run, record one dry run in the ledger: (i) a controls.json with a wrong code_sha256 gives exit 3; (ii) a scratch question (the c17 set, W = 2, CPU cap 0.001) gives a STOP file at the first monitor check and an 'end' line in run.log; (iii) a second start while it runs gives exit 4. Print a message when python is not found."</span>
+<span class="w">   </span><span class="p">},</span>
+<span class="w">   </span><span class="p">{</span>
+<span class="w">    </span><span class="nt">"id"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Y3"</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"severity"</span><span class="p">:</span><span class="w"> </span><span class="s2">"nit"</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"location"</span><span class="p">:</span><span class="w"> </span><span class="s2">"r14x.py control c16_error; PREREG Section 3 (c16 text)"</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"claim"</span><span class="p">:</span><span class="w"> </span><span class="s2">"'an injected failure ... gives exactly two ERROR rows in one pass'"</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"evidence"</span><span class="p">:</span><span class="w"> </span><span class="s2">"The control calls run() twice and counts the ERROR rows afterwards (errs == 2). One ERROR row per pass, the round-4 behaviour, would give the same count, so the check does not show that the retry is in the same pass."</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"fix"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Count the ERROR rows after the first run() (require 2) and again after the second (still 2)."</span>
+<span class="w">   </span><span class="p">},</span>
+<span class="w">   </span><span class="p">{</span>
+<span class="w">    </span><span class="nt">"id"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Y4"</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"severity"</span><span class="p">:</span><span class="w"> </span><span class="s2">"nit"</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"location"</span><span class="p">:</span><span class="w"> </span><span class="s2">"r14x.py attempt (xcheck branch), run (resume after INTERRUPTED); summarize13.py (hits, xchecks); control c16"</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"claim"</span><span class="p">:</span><span class="w"> </span><span class="s2">"The second-solver sampling, the resume of an interrupted set, and the reporting of a hit are covered by controls."</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"evidence"</span><span class="p">:</span><span class="w"> </span><span class="s2">"(a) c16_run has 40 UNSAT sets and a 1-in-100 hash selection, so there is about a one-in-three chance that any set is sampled; controls.json reports no xcheck count. The branch in attempt() and the 'xchecks' block of the summary may never have run. (b) After c16_stop the STOP file is removed only to test the monitor; no run then finishes the INTERRUPTED set. (c) No SOLVED row goes through run() and summarize(): c1 and c9 call close_set directly. So 'hits', 'complete' false and the SOLVED entry in the open list are checked by reading only."</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"fix"</span><span class="p">:</span><span class="w"> </span><span class="s2">"(a) Under R14X_CONTROL=1 allow the modulus to be set to 1 for the c16 sets and require xchecks = {UNSAT: 40} in the summary. (b) After removing STOP, run a short sets file with one earlier INTERRUPTED row and require a final row and a complete summary. (c) Run S139 with [0, 7, 15] at budget 139 through run() with a sets file and require one hit, one HIT file and complete false."</span>
+<span class="w">   </span><span class="p">},</span>
+<span class="w">   </span><span class="p">{</span>
+<span class="w">    </span><span class="nt">"id"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Y5"</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"severity"</span><span class="p">:</span><span class="w"> </span><span class="s2">"nit"</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"location"</span><span class="p">:</span><span class="w"> </span><span class="s2">"summarize13.py OPEN and block(); PREREG Section 5 (last sentence of the first paragraph)"</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"claim"</span><span class="p">:</span><span class="w"> </span><span class="s2">"'UNDECIDED, NOT_EXHAUSTED, ERROR and INTERRUPTED freed sets are listed and leave the statement open.'"</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"evidence"</span><span class="p">:</span><span class="w"> </span><span class="s2">"OPEN also contains SOLVED, and 'decided' counts SOLVED. A SOLVED set is therefore both decided and in the open list, which the text does not say."</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"fix"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Remove SOLVED from OPEN, since hits are listed under 'hits'. Or add to Section 5 that SOLVED sets are listed with the open sets because they prevent the statement."</span>
+<span class="w">   </span><span class="p">},</span>
+<span class="w">   </span><span class="p">{</span>
+<span class="w">    </span><span class="nt">"id"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Y6"</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"severity"</span><span class="p">:</span><span class="w"> </span><span class="s2">"nit"</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"location"</span><span class="p">:</span><span class="w"> </span><span class="s2">"PREREG Section 3 step 4 and Section 5; r14x.py attempt"</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"claim"</span><span class="p">:</span><span class="w"> </span><span class="s2">"The statement rests on uncertified UNSAT answers of one solver, 'with the numbers of second-solver confirmations'."</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"evidence"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Only sets with status UNSAT are sampled. The last UNSAT answer of an enumeration, which makes a set ALL_REFUTED, is never given to the second solver. Q0, which decides the erratum for entry 449, consists only of such sets. For {3, 8, 16, 22} the count of 16 agrees with the pilot, which is separate evidence, but the report template does not separate the two kinds of UNSAT answer."</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"fix"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Either say in Section 5 that the exhaustion of ALL_REFUTED sets is not covered by the second-solver sample, or re-solve ALL_REFUTED sets with glucose4 on sat_rebuild.cnf_for with the found patterns as no-goods and require UNSAT. That is 4 sets in Q0 and few elsewhere."</span>
+<span class="w">   </span><span class="p">},</span>
+<span class="w">   </span><span class="p">{</span>
+<span class="w">    </span><span class="nt">"id"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Y7"</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"severity"</span><span class="p">:</span><span class="w"> </span><span class="s2">"nit"</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"location"</span><span class="p">:</span><span class="w"> </span><span class="s2">"PREREG Section 4 (STOP and resume pass); summarize13.py monitor docstring"</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"claim"</span><span class="p">:</span><span class="w"> </span><span class="s2">"'when a cap was reached, the STOP file stays and no resume pass is made'; 'a missing or unreadable file ... also writes STOP'."</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"evidence"</span><span class="p">:</span><span class="w"> </span><span class="s2">"(a) STOP is also written when the monitor fails or cannot read a CPU file. Section 4 gives no rule for that case, so it would be decided by hand during a scored run. (b) A missing cpu_&lt;i&gt;.json is not detected: the monitor sums the files that glob finds and never compares their number with nshards. This is harmless in practice, because every working shard writes its file within the first set or 30 s of child time."</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"fix"</span><span class="p">:</span><span class="w"> </span><span class="s2">"(a) Register the rule, for example: a STOP written by a monitor failure is recorded in the ledger and removed, and the question is resumed with the same cap. (b) Correct the docstring, or after the first check compare the number of files with the number of shards."</span>
+<span class="w">   </span><span class="p">},</span>
+<span class="w">   </span><span class="p">{</span>
+<span class="w">    </span><span class="nt">"id"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Y8"</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"severity"</span><span class="p">:</span><span class="w"> </span><span class="s2">"nit"</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"location"</span><span class="p">:</span><span class="w"> </span><span class="s2">"r14x.py docstring; PREREG Sections 3, 4 and 5"</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"claim"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Text matches code."</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"evidence"</span><span class="p">:</span><span class="w"> </span><span class="s2">"(a) The r14x.py docstring says STOP is checked 'between SAT calls and between patterns'; the enumeration is now in a child and STOP is polled every 2 s by the parent. (b) Section 3 gives the 'measured wall time of the round-3 run'; the attached controls ran from 22:08:19 to 22:11:49 on the present files. (c) The control list has no c4. (d) Step 4 does not say that trivially UNSAT sets are not sampled; none can occur in the registered questions. (e) Section 4 says the resume pass 'retries ERROR and INTERRUPTED sets'; a set with two ERROR rows is not retried. (f) Section 5 has two parentheses in a row in the Q3 and Q4 sentence, and '(every position below m processed)' appears twice. (g) 50,601 x 198 s is 2,783 CPU-h, not 2,784, unless the mean is unrounded. (h) 'A larger W' must be fixed before a question starts, because nshards is in the header and the table commands fix 32."</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"fix"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Correct the eight texts."</span>
+<span class="w">   </span><span class="p">},</span>
+<span class="w">   </span><span class="p">{</span>
+<span class="w">    </span><span class="nt">"id"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Y9"</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"severity"</span><span class="p">:</span><span class="w"> </span><span class="s2">"nit"</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"location"</span><span class="p">:</span><span class="w"> </span><span class="s2">"r14x.py run (params and header), close_set (d.update)"</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"claim"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Header checks on resume guard against a changed environment; the rows keep the timings of every child."</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"evidence"</span><span class="p">:</span><span class="w"> </span><span class="s2">"(a) python and pysat versions are in the header but not in the compared params, and sympy is not recorded. A resume after an upgrade and a control rerun would pass the header check. (b) When the ps child runs, d.update(r) overwrites the child_wall_s and child_cpu_s of the R17 child. An 'error' key from a failed R17 step also stays in the pattern record beside a later ps verdict."</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"fix"</span><span class="p">:</span><span class="w"> </span><span class="s2">"(a) Add the three versions to params. (b) Store the R17 child's times and error under r17_ names."</span>
+<span class="w">   </span><span class="p">},</span>
+<span class="w">   </span><span class="p">{</span>
+<span class="w">    </span><span class="nt">"id"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Y10"</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"severity"</span><span class="p">:</span><span class="w"> </span><span class="s2">"nit"</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"location"</span><span class="p">:</span><span class="w"> </span><span class="s2">"PREREG Section 3 ('What counts'); r14x.py close_set (HIT file), control c1"</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"claim"</span><span class="p">:</span><span class="w"> </span><span class="s2">"A hit 'is written at once to a HIT file, checked with verify.py and classified with classify_hits.py'."</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"evidence"</span><span class="p">:</span><span class="w"> </span><span class="s2">"The HIT file is a JSON-lines record with a 'scheme' key. verify.py and classify_hits.py take a scheme file, and only the control code extracts it (hit_scheme.json). For a scored hit the extraction would be done by hand."</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"fix"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Give the exact command in Section 3, or add a small subcommand (r14x.py hitcheck HIT_file) that runs the same three steps as c1."</span>
+<span class="w">   </span><span class="p">}</span>
+<span class="w">  </span><span class="p">],</span>
+<span class="w">  </span><span class="nt">"summary"</span><span class="p">:</span><span class="w"> </span><span class="s2">"All should-level findings of round 4 are resolved in the revised files, and I found no blocker or should-level problem in the new code. Ten nits remain.\n\nWhat I checked by reading the code and the attached controls.json (22 of 22 checks true, on the hashes stated):\n- **Incremental enumeration:** the no-good covers all freed-row variables, and CAP is reported only when a further solution exists.\n- **Child decisions:** hard limits and process-group kill work as described; after an R17 time-out or failure the pattern solver still runs within the set budget.\n- **gcd rule:** zeros are ignored, a non-integer D gives no verdict, and the excepted primes are those of the gcd. The field-class order in the summary takes the weakest verdict and the union of excepted primes.\n- **ERROR handling:** the retry is in the same pass, and a twice-failed set is processed and open under one predicate in every block.\n- **Header check on resume:** covers parameters, the set and order hashes and the code hash.\n- **Prefix m:** computed from processed positions only.\n- **CPU monitor:** reads only the CPU files and writes STOP on any error.\n- **Gate in run_q.sh:** compares all_ok, the code hash, the resolved interpreter and the three versions, and fails closed.\n- **Numbers in the text:** the representative counts, the Burnside example and the CPU estimates recompute, except one rounding (Y8g).\n\nThe nits are mostly controls that do not reach a branch: the R17 fall-through, run_q.sh itself, the retry within one pass, and the xcheck, resume and hit paths through run() and the summary. The rest are one unregistered case (a STOP from a monitor failure) and wording.\n\nNot re-verified this round: r17_decide.py, pattern_solver.py, verify.py and classify_hits.py were not attached, so what I say about them rests on the quoted text and the control results."</span>
+<span class="w"> </span><span class="p">},</span>
+<span class="w"> </span><span class="nt">"C"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="nt">"verdict"</span><span class="p">:</span><span class="w"> </span><span class="s2">"APPROVE"</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"score"</span><span class="p">:</span><span class="w"> </span><span class="mi">8</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"round4"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
+<span class="w">   </span><span class="p">{</span>
+<span class="w">    </span><span class="nt">"id"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Y1"</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"state"</span><span class="p">:</span><span class="w"> </span><span class="s2">"resolved"</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"note"</span><span class="p">:</span><span class="w"> </span><span class="s2">"In close_set an R17 timeout or no_output records r17_note and continues to the ps child. The set budget still applies, and the PREREG §3 item 2 text matches. No control forces this path (see Y14)."</span>
+<span class="w">   </span><span class="p">},</span>
+<span class="w">   </span><span class="p">{</span>
+<span class="w">    </span><span class="nt">"id"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Y2"</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"state"</span><span class="p">:</span><span class="w"> </span><span class="s2">"resolved"</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"note"</span><span class="p">:</span><span class="w"> </span><span class="s2">"monitor() reads only cpu_*.json and writes STOP on any exception or unreadable file. run_q.sh adds a fallback STOP if the monitor process itself fails. c16_monitor_failsafe injects a corrupt cpu file and passes in controls.json. ERROR rows now carry wall_s and cpu_s. One deviation from my fix: a failure caught inside monitor() reaches monitor.log and the STOP file but not run.log (see Y12)."</span>
+<span class="w">   </span><span class="p">},</span>
+<span class="w">   </span><span class="p">{</span>
+<span class="w">    </span><span class="nt">"id"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Y3"</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"state"</span><span class="p">:</span><span class="w"> </span><span class="s2">"resolved"</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"note"</span><span class="p">:</span><span class="w"> </span><span class="s2">"c13 has the sleeper write the grandchild's PID to a file, a 5 s limit, and checks that this PID is gone. c17 requires at least one child of the shard (pgrep -P) before the kill and checks those exact PIDs afterwards. controls.json shows grandchild_pid 1802065 gone and children_before_kill 1, children_left 0. c13 does not check that the grandchild was alive just before the kill; the grandchild sleeps 120 s, so this is theoretical only."</span>
+<span class="w">   </span><span class="p">},</span>
+<span class="w">   </span><span class="p">{</span>
+<span class="w">    </span><span class="nt">"id"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Y4"</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"state"</span><span class="p">:</span><span class="w"> </span><span class="s2">"resolved"</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"note"</span><span class="p">:</span><span class="w"> </span><span class="s2">"block() and processed() use the same predicate: a set is processed when its status is not ERROR/INTERRUPTED, or when it has ERROR with at least 2 failures. The latest open row is kept."</span>
+<span class="w">   </span><span class="p">},</span>
+<span class="w">   </span><span class="p">{</span>
+<span class="w">    </span><span class="nt">"id"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Y5"</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"state"</span><span class="p">:</span><span class="w"> </span><span class="s2">"resolved"</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"note"</span><span class="p">:</span><span class="w"> </span><span class="s2">"classify_hits.py is in INSTRUMENT. c1 runs CH.classify on the HIT scheme and requires valid and on_R_pattern, and controls.json shows on_R_pattern true. The step that turns a HIT file into a scheme file is not documented (see Y10)."</span>
+<span class="w">   </span><span class="p">},</span>
+<span class="w">   </span><span class="p">{</span>
+<span class="w">    </span><span class="nt">"id"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Y6"</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"state"</span><span class="p">:</span><span class="w"> </span><span class="s2">"resolved"</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"note"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Every xcheck outcome is counted, trivial UNSAT sets are not sampled, and CPU is taken after the check. A set whose check timed out is not retried in the resume pass. The PREREG says only that it is recorded, which is consistent."</span>
+<span class="w">   </span><span class="p">},</span>
+<span class="w">   </span><span class="p">{</span>
+<span class="w">    </span><span class="nt">"id"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Y7"</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"state"</span><span class="p">:</span><span class="w"> </span><span class="s2">"resolved"</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"note"</span><span class="p">:</span><span class="w"> </span><span class="s2">"All table commands are written in full with seed and CPU cap. Only the table header ('W = 32') is inconsistent for Q0 (W=1) and Q3a (W=5) (see Y11)."</span>
+<span class="w">   </span><span class="p">},</span>
+<span class="w">   </span><span class="p">{</span>
+<span class="w">    </span><span class="nt">"id"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Y8"</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"state"</span><span class="p">:</span><span class="w"> </span><span class="s2">"resolved"</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"note"</span><span class="p">:</span><span class="w"> </span><span class="s2">"r17_decide.py is hashed, and the PREREG names the function and docstring. step_r17 gives no certificate verdict when a D value is not an exact integer. The PREREG states that no |D|&gt;1 certificate is known, and the gcd mapping is tested on fixed inputs (c11). The semantics are cited rather than quoted verbatim, which is acceptable because the file is hashed."</span>
+<span class="w">   </span><span class="p">},</span>
+<span class="w">   </span><span class="p">{</span>
+<span class="w">    </span><span class="nt">"id"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Y9"</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"state"</span><span class="p">:</span><span class="w"> </span><span class="s2">"resolved"</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"note"</span><span class="p">:</span><span class="w"> </span><span class="s2">"controls.json carries r14x_sha256 0439f9ec…, which matches the header note, and all_ok is true with 22 checks. The monitor now sleeps in 10 s steps and checks that the shards are alive. The PREREG still labels the control time 'round-3 run' (see Y11)."</span>
+<span class="w">   </span><span class="p">}</span>
+<span class="w">  </span><span class="p">],</span>
+<span class="w">  </span><span class="nt">"findings"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
+<span class="w">   </span><span class="p">{</span>
+<span class="w">    </span><span class="nt">"id"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Y10"</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"severity"</span><span class="p">:</span><span class="w"> </span><span class="s2">"nit"</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"location"</span><span class="p">:</span><span class="w"> </span><span class="s2">"PREREG 'What counts'; r14x.control c1"</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"claim"</span><span class="p">:</span><span class="w"> </span><span class="s2">"The documented HIT-file path is not the one the control runs."</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"evidence"</span><span class="p">:</span><span class="w"> </span><span class="s2">"close_set appends JSON lines holding freed, budget and scheme to HIT_&lt;freed&gt;.json. c1 extracts hit[0]['scheme'] into hit_scheme.json before calling verify.check and classify. The PREREG says only that the HIT file is 'checked with verify.py and classified'. A second pattern solved for the same set, or a resume after INTERRUPTED, appends another line to the same file."</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"fix"</span><span class="p">:</span><span class="w"> </span><span class="s2">"State in the PREREG the extraction step (one line, key 'scheme'). Alternatively write each hit as its own scheme file. Make c1 use exactly that step."</span>
+<span class="w">   </span><span class="p">},</span>
+<span class="w">   </span><span class="p">{</span>
+<span class="w">    </span><span class="nt">"id"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Y11"</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"severity"</span><span class="p">:</span><span class="w"> </span><span class="s2">"nit"</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"location"</span><span class="p">:</span><span class="w"> </span><span class="s2">"PREREG §3 Controls and §4 table header"</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"claim"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Some text is stale or inconsistent."</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"evidence"</span><span class="p">:</span><span class="w"> </span><span class="s2">"'measured wall time of the round-3 run about 4 minutes' refers to an old run, while controls.json shows about 3.5 minutes (22:08:19 to 22:11:49). The table header says 'W = 32' but Q0 uses W=1 and Q3a uses W=5. Section 2 attributes equal fixed-set counts to 'Burnside's count'. The counts do check out (31, 75, 145, 255 fixed sets for an involution with 3 fixed points), but Burnside's lemma only gives the orbit count, not equality."</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"fix"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Say 'measured on the frozen files: about 3.5 min'. Write W per row. Say that the counts were computed for both patterns, or that the involutions have the same cycle type."</span>
+<span class="w">   </span><span class="p">},</span>
+<span class="w">   </span><span class="p">{</span>
+<span class="w">    </span><span class="nt">"id"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Y12"</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"severity"</span><span class="p">:</span><span class="w"> </span><span class="s2">"nit"</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"location"</span><span class="p">:</span><span class="w"> </span><span class="s2">"summarize13.monitor; run_q.sh; PREREG §4"</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"claim"</span><span class="p">:</span><span class="w"> </span><span class="s2">"A monitor failure that is caught inside the monitor does not reach run.log, and a missing cpu file is not treated as a failure."</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"evidence"</span><span class="p">:</span><span class="w"> </span><span class="s2">"monitor() catches every exception and exits 0, so the '|| { echo ... run.log ...}' branch in run_q.sh runs only when the process itself cannot start. glob returning no cpu files gives total 0 with no STOP, so a shard that never writes its file leaves the cap unenforced."</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"fix"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Have monitor() also append a line to run.log, or return a nonzero exit code after writing STOP. After the first interval, write STOP if fewer than W cpu files exist and any shard is alive."</span>
+<span class="w">   </span><span class="p">},</span>
+<span class="w">   </span><span class="p">{</span>
+<span class="w">    </span><span class="nt">"id"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Y13"</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"severity"</span><span class="p">:</span><span class="w"> </span><span class="s2">"nit"</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"location"</span><span class="p">:</span><span class="w"> </span><span class="s2">"PREREG §4 estimates"</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"claim"</span><span class="p">:</span><span class="w"> </span><span class="s2">"The planning estimates omit the second-solver cost."</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"evidence"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Every 100th UNSAT set is re-solved with glucose4 on the encoding without redundant clauses, with a hard limit of 3,600 s. For Q3 that is up to about 500 checks, which is at most about 500 CPU-h of the 2,500 CPU-h cap. The caps still bound it. The estimate rows count only first answers plus decisions."</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"fix"</span><span class="p">:</span><span class="w"> </span><span class="s2">"State the second-solver cost range, or measure it on a few sets and add it to the estimates."</span>
+<span class="w">   </span><span class="p">},</span>
+<span class="w">   </span><span class="p">{</span>
+<span class="w">    </span><span class="nt">"id"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Y14"</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"severity"</span><span class="p">:</span><span class="w"> </span><span class="s2">"nit"</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"location"</span><span class="p">:</span><span class="w"> </span><span class="s2">"r14x.control c16_stop, c13, the r17 fall-through"</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"claim"</span><span class="p">:</span><span class="w"> </span><span class="s2">"A few paths are less tightly controlled than the PREREG wording implies."</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"evidence"</span><span class="p">:</span><span class="w"> </span><span class="s2">"c16_stop sleeps 20 s and requires an INTERRUPTED row, but does not show that the STOP arrived during the enumeration child, as the PREREG says; it also depends on the set lasting longer than 20 s under load. No control forces an R17 timeout and checks that the ps child still runs. The R14X_CONTROL failure hook sits in the production path (gated by an environment variable). The children's own children (for example from qbar) have no parent-death signal, and only the timeout kill covers them via killpg."</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"fix"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Reword the PREREG to 'during a child' or observe the child step. Add a control that makes the r17 step give a timeout or open result and checks that ps runs, for example with a test-only step name. Document the grandchild limitation."</span>
+<span class="w">   </span><span class="p">}</span>
+<span class="w">  </span><span class="p">],</span>
+<span class="w">  </span><span class="nt">"summary"</span><span class="p">:</span><span class="w"> </span><span class="s2">"All nine of my round-4 findings are resolved in the revised files, and controls.json (22 of 22 checks) is from the frozen files. The new code holds up on review: incremental enumeration with a no-good per solution, child processes with hard wall limits and group kill, the gcd rule, the ERROR retry in the same pass, the header check on resume, the prefix m, and the fail-safe monitor. Orbit counts, estimates and the 16-pattern control are consistent. No blocker or should-level problem remains. The nits cover the undocumented HIT-file extraction step, stale wording in the control-time and W lines, the monitor's run.log and missing-file behaviour, the uncosted second-solver check, and controls that are slightly weaker than their descriptions."</span>
+<span class="w"> </span><span class="p">}</span>
+<span class="p">}</span>
+</pre></div>
+</div>
+</main>
+</div>
+<footer class="foot">
+<div class="foot-inner">
+<p>Built from commit <a href="https://github.com/sarang-kernel/mm3x3-sparse-schemes/tree/5148c82b0da3987cf98d650ec33b8c1ebc5b2d24"><code>5148c82b0da3</code></a> of <a href="https://github.com/sarang-kernel/mm3x3-sparse-schemes">sarang-kernel/mm3x3-sparse-schemes</a>, committed 16 December 2026, 05:33 UTC. Code is under the MIT licence; data, text and records are under CC BY 4.0. <a href="../../../../cite.html">How to cite</a>.</p>
+</div>
+</footer>
+</body>
+</html>

@@ -9,6 +9,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&family=Schibsted+Grotesk:wght@400;500;600&display=swap">
 <link rel="stylesheet" href="../../assets/site.css">
+
 <script defer src="../../assets/site.js"></script>
 </head>
 <body data-root="../../">
@@ -22,7 +23,7 @@
 <div class="frame no-side">
 
 <main id="main" class="main">
-<p class="crumbs"><a href="../index.html">Documents</a> / <a href="../../files/artifacts/index.html">artifacts</a> / LANE_B_REPORT.md</p><p class="meta">10.7 KB. <a href="https://github.com/sarang-kernel/mm3x3-sparse-schemes/blob/678567e161aca89afc6cfd34ccd9b21a44031e35/artifacts/LANE_B_REPORT.md">View on GitHub</a>, <a href="https://raw.githubusercontent.com/sarang-kernel/mm3x3-sparse-schemes/678567e161aca89afc6cfd34ccd9b21a44031e35/artifacts/LANE_B_REPORT.md">raw Markdown</a>.</p><article class="doc"><h1 id="lane-b-report--3x3-matrix-multiplication-support-137-hunt">Lane B report — 3x3 matrix multiplication, support 137 hunt</h1>
+<p class="crumbs"><a href="../index.html">Documents</a> / <a href="../../files/artifacts/index.html">artifacts</a> / LANE_B_REPORT.md</p><p class="meta">10.7 KB. <a href="https://github.com/sarang-kernel/mm3x3-sparse-schemes/blob/5148c82b0da3987cf98d650ec33b8c1ebc5b2d24/artifacts/LANE_B_REPORT.md">View on GitHub</a>, <a href="https://raw.githubusercontent.com/sarang-kernel/mm3x3-sparse-schemes/5148c82b0da3987cf98d650ec33b8c1ebc5b2d24/artifacts/LANE_B_REPORT.md">raw Markdown</a>.</p><article class="doc"><h1 id="lane-b-report--3x3-matrix-multiplication-support-137-hunt">Lane B report — 3x3 matrix multiplication, support 137 hunt</h1>
 <p>Session scope: Lane B (section 7 of HANDOVER.md). All walks used seeds &gt;= 10000.
 No 137 was found. Two structural findings and one methodological bug are below; the bug
 invalidates a class of experiments that are easy to run by accident, so it is the most
@@ -232,12 +233,12 @@ experiments. Any mod-p run must use <code>plant=given</code> with a core carryin
 160 seeds of cap-137-near-138 at p=5,7,11,13. They are not evidence of anything.</p>
 <h2 id="4-new-tools-calibrated">4. New tools, calibrated</h2>
 <ul>
-<li><strong><a class="path" href="https://github.com/sarang-kernel/mm3x3-sparse-schemes/blob/678567e161aca89afc6cfd34ccd9b21a44031e35/artifacts/walk6.c"><code>walk6.c</code></a></strong> -- <code>walk4</code> (general p, init scheme, mfree) merged with <code>walk5</code> (every move
+<li><strong><a class="path" href="../../code/artifacts/walk6.c.html"><code>walk6.c</code></a></strong> -- <code>walk4</code> (general p, init scheme, mfree) merged with <code>walk5</code> (every move
 mirrored). The slot involution is derived from <code>mirror_map.txt</code>, so no <code>pi.txt</code> is
 needed and the free-term set is always mirror-closed. RNG seeding copied from <code>walk5</code>,
 so at p=3 it must reproduce <code>walk5</code> exactly. <strong>It does: identical 4 hits at identical
 iteration counts (seed 13 @976086, 15 @35618, 18 @108217, 19 @61389).</strong></li>
-<li><strong><a class="path" href="https://github.com/sarang-kernel/mm3x3-sparse-schemes/blob/678567e161aca89afc6cfd34ccd9b21a44031e35/artifacts/walk7.c"><code>walk7.c</code></a></strong> -- <code>walk6</code> plus the scaled mirror, reading a 621-entry multiplier table and
+<li><strong><a class="path" href="../../code/artifacts/walk7.c.html"><code>walk7.c</code></a></strong> -- <code>walk6</code> plus the scaled mirror, reading a 621-entry multiplier table and
 refusing to start unless <code>lambda(p)*lambda(mirror(p)) == 1 (mod p)</code> everywhere. A
 mirror-fixed position with lambda != 1 is pinned to zero (does not occur for this
 lambda: it is 1 on all 9). At p=3 the table is all ones and walk7 reproduces walk5
@@ -370,19 +371,19 @@ at p != 3 have never been run because the correct symmetry was not known.</li>
 </ol>
 <h2 id="files">Files</h2>
 <ul>
-<li><a class="path" href="https://github.com/sarang-kernel/mm3x3-sparse-schemes/blob/678567e161aca89afc6cfd34ccd9b21a44031e35/artifacts/walk6.c"><code>walk6.c</code></a>, <a class="path" href="https://github.com/sarang-kernel/mm3x3-sparse-schemes/blob/678567e161aca89afc6cfd34ccd9b21a44031e35/artifacts/walk7.c"><code>walk7.c</code></a> -- new tools (build: <code>gcc -O3 -o walk7 walk7.c -lm</code>)</li>
+<li><a class="path" href="../../code/artifacts/walk6.c.html"><code>walk6.c</code></a>, <a class="path" href="../../code/artifacts/walk7.c.html"><code>walk7.c</code></a> -- new tools (build: <code>gcc -O3 -o walk7 walk7.c -lm</code>)</li>
 <li><code>mirror_lambda_p{3,5,7,11,13}.txt</code> -- the scaled-mirror multiplier tables</li>
 <li><code>core_mod{3,5,7,11,13}.txt</code> -- Smirnov's core with true residues, for <code>plant=given</code></li>
 <li><code>ours138_mod{5,7,11,13}.txt</code> -- the 138 reduced to each prime (support 138, verified)</li>
 <li><code>altmirrors/</code> -- the 16 alternative configurations (<code>mirror_map.txt</code>, <code>pi.txt</code>, <code>core.txt</code>)</li>
-<li><a class="path" href="https://github.com/sarang-kernel/mm3x3-sparse-schemes/blob/678567e161aca89afc6cfd34ccd9b21a44031e35/artifacts/mirror_scaling.png"><code>mirror_scaling.png</code></a> -- the lambda structure and its mod-3 collapse</li>
+<li><a class="path" href="https://github.com/sarang-kernel/mm3x3-sparse-schemes/blob/5148c82b0da3987cf98d650ec33b8c1ebc5b2d24/artifacts/mirror_scaling.png"><code>mirror_scaling.png</code></a> -- the lambda structure and its mod-3 collapse</li>
 </ul>
 </article>
 </main>
 </div>
 <footer class="foot">
 <div class="foot-inner">
-<p>Built from commit <a href="https://github.com/sarang-kernel/mm3x3-sparse-schemes/tree/678567e161aca89afc6cfd34ccd9b21a44031e35"><code>678567e161ac</code></a> of <a href="https://github.com/sarang-kernel/mm3x3-sparse-schemes">sarang-kernel/mm3x3-sparse-schemes</a>, committed 16 December 2026, 04:39 UTC. Code is under the MIT licence; data, text and records are under CC BY 4.0. <a href="../../cite.html">How to cite</a>.</p>
+<p>Built from commit <a href="https://github.com/sarang-kernel/mm3x3-sparse-schemes/tree/5148c82b0da3987cf98d650ec33b8c1ebc5b2d24"><code>5148c82b0da3</code></a> of <a href="https://github.com/sarang-kernel/mm3x3-sparse-schemes">sarang-kernel/mm3x3-sparse-schemes</a>, committed 16 December 2026, 05:33 UTC. Code is under the MIT licence; data, text and records are under CC BY 4.0. <a href="../../cite.html">How to cite</a>.</p>
 </div>
 </footer>
 </body>

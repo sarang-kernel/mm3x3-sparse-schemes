@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>push_pages.py | Sparse rank-23 schemes</title>
+<meta name="description" content="Record of a computational search for sparse rank-23 schemes for 3x3 matrix multiplication: results, certificates, data and failures.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&family=Schibsted+Grotesk:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="../../assets/site.css">
+<link rel="stylesheet" href="../../assets/code.css">
+<script defer src="../../assets/site.js"></script>
+</head>
+<body data-root="../../">
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+<div class="top-inner">
+<a class="brand" href="../../index.html">Sparse rank-23 schemes<span class="brand-sub"> for 3×3 matrix multiplication</span></a>
+<nav class="nav" aria-label="Site"><a href="../../index.html">Overview</a><a href="../../results.html">Results</a><a href="../../paper.html">Paper</a><a href="../../report/index.html">Report</a><a href="../../phases.html">Phases</a><a href="../../schemes.html">Schemes</a><a href="../../ledger.html">Ledger</a><a href="../../docs/index.html">Documents</a><a href="../../files/index.html" aria-current="page">Files</a><a href="../../figures.html">Figures</a><a href="../../references.html">References</a><a href="../../downloads.html">Downloads</a><a href="../../search.html">Search</a></nav>
+</div>
+</header>
+<div class="frame no-side">
+
+<main id="main" class="main">
+<p class="crumbs"><a href="../../files/index.html">repository</a> / <a href="../../files/repo_tools/index.html">repo_tools</a></p><h1 class="file-h">push_pages.py</h1><p class="meta">83 lines, 2.9 KB. <a href="https://github.com/sarang-kernel/mm3x3-sparse-schemes/blob/5148c82b0da3987cf98d650ec33b8c1ebc5b2d24/repo_tools/push_pages.py">View on GitHub</a>, <a href="https://raw.githubusercontent.com/sarang-kernel/mm3x3-sparse-schemes/5148c82b0da3987cf98d650ec33b8c1ebc5b2d24/repo_tools/push_pages.py">raw file</a>.</p><div class="code wide"><div class="hl"><pre><span></span><span class="sd">"""Publish a built site folder as the gh-pages branch of the hosted repository (no git executable needed).</span>
+
+<span class="sd">Usage: python push_pages.py SITE_DIR "commit message" [--dry]</span>
+<span class="sd">Every file of SITE_DIR becomes a blob of one tree; the commit's parent is the hosted gh-pages head when this</span>
+<span class="sd">store has it, otherwise the commit is a root commit. Reads the token from GITHUB_TOKEN.</span>
+<span class="sd">"""</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">json</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">os</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">sys</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">time</span>
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">dulwich.client</span><span class="w"> </span><span class="kn">import</span> <span class="n">get_transport_and_path</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">dulwich.index</span><span class="w"> </span><span class="kn">import</span> <span class="n">commit_tree</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">dulwich.objects</span><span class="w"> </span><span class="kn">import</span> <span class="n">Blob</span><span class="p">,</span> <span class="n">Commit</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">dulwich.repo</span><span class="w"> </span><span class="kn">import</span> <span class="n">Repo</span>
+
+<span class="n">BASE</span> <span class="o">=</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">abspath</span><span class="p">(</span><span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">dirname</span><span class="p">(</span><span class="vm">__file__</span><span class="p">))</span>
+<span class="n">URL</span> <span class="o">=</span> <span class="s1">'https://github.com/sarang-kernel/mm3x3-sparse-schemes.git'</span>
+<span class="n">REF</span> <span class="o">=</span> <span class="sa">b</span><span class="s1">'refs/heads/gh-pages'</span>
+<span class="n">NAME</span> <span class="o">=</span> <span class="sa">b</span><span class="s1">'mm3x3 project &lt;mm3x3-project@localhost&gt;'</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">main</span><span class="p">():</span>
+    <span class="n">site</span><span class="p">,</span> <span class="n">msg</span> <span class="o">=</span> <span class="n">sys</span><span class="o">.</span><span class="n">argv</span><span class="p">[</span><span class="mi">1</span><span class="p">],</span> <span class="n">sys</span><span class="o">.</span><span class="n">argv</span><span class="p">[</span><span class="mi">2</span><span class="p">]</span>
+    <span class="n">dry</span> <span class="o">=</span> <span class="s1">'--dry'</span> <span class="ow">in</span> <span class="n">sys</span><span class="o">.</span><span class="n">argv</span>
+    <span class="n">repo</span> <span class="o">=</span> <span class="n">Repo</span><span class="p">(</span><span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">BASE</span><span class="p">,</span> <span class="s1">'repo.git'</span><span class="p">))</span>
+    <span class="n">store</span> <span class="o">=</span> <span class="n">repo</span><span class="o">.</span><span class="n">object_store</span>
+    <span class="n">tok</span> <span class="o">=</span> <span class="n">os</span><span class="o">.</span><span class="n">environ</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s1">'GITHUB_TOKEN'</span><span class="p">)</span>
+    <span class="n">client</span><span class="p">,</span> <span class="n">path</span> <span class="o">=</span> <span class="n">get_transport_and_path</span><span class="p">(</span><span class="n">URL</span><span class="p">,</span> <span class="n">username</span><span class="o">=</span><span class="s1">'x-access-token'</span><span class="p">,</span> <span class="n">password</span><span class="o">=</span><span class="n">tok</span><span class="p">)</span>
+    <span class="n">remote</span> <span class="o">=</span> <span class="n">client</span><span class="o">.</span><span class="n">get_refs</span><span class="p">(</span><span class="n">path</span><span class="p">)</span>
+    <span class="n">remote</span> <span class="o">=</span> <span class="nb">getattr</span><span class="p">(</span><span class="n">remote</span><span class="p">,</span> <span class="s1">'refs'</span><span class="p">,</span> <span class="n">remote</span><span class="p">)</span>
+    <span class="n">parent</span> <span class="o">=</span> <span class="n">remote</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">REF</span><span class="p">)</span>
+    <span class="n">objs</span><span class="p">,</span> <span class="n">entries</span><span class="p">,</span> <span class="n">total</span> <span class="o">=</span> <span class="p">[],</span> <span class="p">[],</span> <span class="mi">0</span>
+    <span class="n">seen</span> <span class="o">=</span> <span class="nb">set</span><span class="p">()</span>
+    <span class="n">site_abs</span> <span class="o">=</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">abspath</span><span class="p">(</span><span class="n">site</span><span class="p">)</span>
+    <span class="k">if</span> <span class="n">os</span><span class="o">.</span><span class="n">name</span> <span class="o">==</span> <span class="s1">'nt'</span><span class="p">:</span>
+        <span class="n">site_abs</span> <span class="o">=</span> <span class="s1">'</span><span class="se">\\\\</span><span class="s1">?</span><span class="se">\\</span><span class="s1">'</span> <span class="o">+</span> <span class="n">site_abs</span>
+    <span class="k">for</span> <span class="n">dp</span><span class="p">,</span> <span class="n">dn</span><span class="p">,</span> <span class="n">fn</span> <span class="ow">in</span> <span class="n">os</span><span class="o">.</span><span class="n">walk</span><span class="p">(</span><span class="n">site_abs</span><span class="p">):</span>
+        <span class="k">for</span> <span class="n">f</span> <span class="ow">in</span> <span class="n">fn</span><span class="p">:</span>
+            <span class="n">full</span> <span class="o">=</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">dp</span><span class="p">,</span> <span class="n">f</span><span class="p">)</span>
+            <span class="n">rel</span> <span class="o">=</span> <span class="n">full</span><span class="p">[</span><span class="nb">len</span><span class="p">(</span><span class="n">site_abs</span><span class="p">):]</span><span class="o">.</span><span class="n">lstrip</span><span class="p">(</span><span class="s1">'</span><span class="se">\\</span><span class="s1">/'</span><span class="p">)</span><span class="o">.</span><span class="n">replace</span><span class="p">(</span><span class="n">os</span><span class="o">.</span><span class="n">sep</span><span class="p">,</span> <span class="s1">'/'</span><span class="p">)</span>
+            <span class="n">data</span> <span class="o">=</span> <span class="nb">open</span><span class="p">(</span><span class="n">full</span><span class="p">,</span> <span class="s1">'rb'</span><span class="p">)</span><span class="o">.</span><span class="n">read</span><span class="p">()</span>
+            <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">data</span><span class="p">)</span> <span class="o">&gt;</span> <span class="mi">95</span> <span class="o">*</span> <span class="mi">2</span> <span class="o">**</span> <span class="mi">20</span><span class="p">:</span>
+                <span class="n">sys</span><span class="o">.</span><span class="n">exit</span><span class="p">(</span><span class="s1">'file too large for GitHub: </span><span class="si">%s</span><span class="s1">'</span> <span class="o">%</span> <span class="n">rel</span><span class="p">)</span>
+            <span class="n">b</span> <span class="o">=</span> <span class="n">Blob</span><span class="o">.</span><span class="n">from_string</span><span class="p">(</span><span class="n">data</span><span class="p">)</span>
+            <span class="n">total</span> <span class="o">+=</span> <span class="nb">len</span><span class="p">(</span><span class="n">data</span><span class="p">)</span>
+            <span class="k">if</span> <span class="n">b</span><span class="o">.</span><span class="n">id</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">seen</span> <span class="ow">and</span> <span class="n">b</span><span class="o">.</span><span class="n">id</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">store</span><span class="p">:</span>
+                <span class="n">objs</span><span class="o">.</span><span class="n">append</span><span class="p">((</span><span class="n">b</span><span class="p">,</span> <span class="kc">None</span><span class="p">))</span>
+                <span class="n">seen</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="n">b</span><span class="o">.</span><span class="n">id</span><span class="p">)</span>
+            <span class="n">entries</span><span class="o">.</span><span class="n">append</span><span class="p">((</span><span class="n">rel</span><span class="o">.</span><span class="n">encode</span><span class="p">(</span><span class="s1">'utf-8'</span><span class="p">),</span> <span class="n">b</span><span class="o">.</span><span class="n">id</span><span class="p">,</span> <span class="mo">0o100644</span><span class="p">))</span>
+    <span class="k">if</span> <span class="n">objs</span><span class="p">:</span>
+        <span class="n">store</span><span class="o">.</span><span class="n">add_objects</span><span class="p">(</span><span class="n">objs</span><span class="p">)</span>
+    <span class="n">tree</span> <span class="o">=</span> <span class="n">commit_tree</span><span class="p">(</span><span class="n">store</span><span class="p">,</span> <span class="n">entries</span><span class="p">)</span>
+    <span class="n">c</span> <span class="o">=</span> <span class="n">Commit</span><span class="p">()</span>
+    <span class="n">c</span><span class="o">.</span><span class="n">tree</span> <span class="o">=</span> <span class="n">tree</span>
+    <span class="n">c</span><span class="o">.</span><span class="n">parents</span> <span class="o">=</span> <span class="p">[</span><span class="n">parent</span><span class="p">]</span> <span class="k">if</span> <span class="p">(</span><span class="n">parent</span> <span class="ow">and</span> <span class="n">parent</span> <span class="ow">in</span> <span class="n">store</span><span class="p">)</span> <span class="k">else</span> <span class="p">[]</span>
+    <span class="n">c</span><span class="o">.</span><span class="n">author</span> <span class="o">=</span> <span class="n">c</span><span class="o">.</span><span class="n">committer</span> <span class="o">=</span> <span class="n">NAME</span>
+    <span class="n">c</span><span class="o">.</span><span class="n">author_time</span> <span class="o">=</span> <span class="n">c</span><span class="o">.</span><span class="n">commit_time</span> <span class="o">=</span> <span class="nb">int</span><span class="p">(</span><span class="n">time</span><span class="o">.</span><span class="n">time</span><span class="p">())</span>
+    <span class="n">c</span><span class="o">.</span><span class="n">author_timezone</span> <span class="o">=</span> <span class="n">c</span><span class="o">.</span><span class="n">commit_timezone</span> <span class="o">=</span> <span class="mi">0</span>
+    <span class="n">c</span><span class="o">.</span><span class="n">encoding</span> <span class="o">=</span> <span class="sa">b</span><span class="s1">'UTF-8'</span>
+    <span class="n">c</span><span class="o">.</span><span class="n">message</span> <span class="o">=</span> <span class="n">msg</span><span class="o">.</span><span class="n">encode</span><span class="p">(</span><span class="s1">'utf-8'</span><span class="p">)</span>
+    <span class="n">store</span><span class="o">.</span><span class="n">add_object</span><span class="p">(</span><span class="n">c</span><span class="p">)</span>
+    <span class="n">out</span> <span class="o">=</span> <span class="nb">dict</span><span class="p">(</span><span class="n">commit</span><span class="o">=</span><span class="n">c</span><span class="o">.</span><span class="n">id</span><span class="o">.</span><span class="n">decode</span><span class="p">(),</span> <span class="n">parent</span><span class="o">=</span><span class="n">parent</span><span class="o">.</span><span class="n">decode</span><span class="p">()</span> <span class="k">if</span> <span class="n">parent</span> <span class="k">else</span> <span class="kc">None</span><span class="p">,</span> <span class="n">files</span><span class="o">=</span><span class="nb">len</span><span class="p">(</span><span class="n">entries</span><span class="p">),</span> <span class="nb">bytes</span><span class="o">=</span><span class="n">total</span><span class="p">,</span>
+               <span class="n">new_blobs</span><span class="o">=</span><span class="nb">len</span><span class="p">(</span><span class="n">objs</span><span class="p">))</span>
+    <span class="k">if</span> <span class="n">dry</span><span class="p">:</span>
+        <span class="nb">print</span><span class="p">(</span><span class="n">json</span><span class="o">.</span><span class="n">dumps</span><span class="p">(</span><span class="nb">dict</span><span class="p">(</span><span class="n">out</span><span class="p">,</span> <span class="n">dry</span><span class="o">=</span><span class="kc">True</span><span class="p">)))</span>
+        <span class="k">return</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">upd</span><span class="p">(</span><span class="n">refs</span><span class="p">):</span>
+        <span class="n">new</span> <span class="o">=</span> <span class="nb">dict</span><span class="p">(</span><span class="n">refs</span><span class="p">)</span>
+        <span class="n">new</span><span class="p">[</span><span class="n">REF</span><span class="p">]</span> <span class="o">=</span> <span class="n">c</span><span class="o">.</span><span class="n">id</span>
+        <span class="k">return</span> <span class="n">new</span>
+    <span class="n">res</span> <span class="o">=</span> <span class="n">client</span><span class="o">.</span><span class="n">send_pack</span><span class="p">(</span><span class="n">path</span><span class="p">,</span> <span class="n">upd</span><span class="p">,</span> <span class="n">generate_pack_data</span><span class="o">=</span><span class="n">repo</span><span class="o">.</span><span class="n">generate_pack_data</span><span class="p">)</span>
+    <span class="n">status</span> <span class="o">=</span> <span class="nb">getattr</span><span class="p">(</span><span class="n">res</span><span class="p">,</span> <span class="s1">'ref_status'</span><span class="p">,</span> <span class="kc">None</span><span class="p">)</span> <span class="ow">or</span> <span class="p">{}</span>
+    <span class="k">if</span> <span class="n">status</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">REF</span><span class="p">)</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="n">sys</span><span class="o">.</span><span class="n">exit</span><span class="p">(</span><span class="s1">'ref update refused: </span><span class="si">%s</span><span class="s1">'</span> <span class="o">%</span> <span class="n">status</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">REF</span><span class="p">))</span>
+    <span class="n">json</span><span class="o">.</span><span class="n">dump</span><span class="p">(</span><span class="n">out</span><span class="p">,</span> <span class="nb">open</span><span class="p">(</span><span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">BASE</span><span class="p">,</span> <span class="s1">'pages_last.json'</span><span class="p">),</span> <span class="s1">'w'</span><span class="p">),</span> <span class="n">indent</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span>
+    <span class="nb">print</span><span class="p">(</span><span class="n">json</span><span class="o">.</span><span class="n">dumps</span><span class="p">(</span><span class="n">out</span><span class="p">))</span>
+
+
+<span class="k">if</span> <span class="vm">__name__</span> <span class="o">==</span> <span class="s1">'__main__'</span><span class="p">:</span>
+    <span class="n">main</span><span class="p">()</span>
+</pre></div>
+</div>
+</main>
+</div>
+<footer class="foot">
+<div class="foot-inner">
+<p>Built from commit <a href="https://github.com/sarang-kernel/mm3x3-sparse-schemes/tree/5148c82b0da3987cf98d650ec33b8c1ebc5b2d24"><code>5148c82b0da3</code></a> of <a href="https://github.com/sarang-kernel/mm3x3-sparse-schemes">sarang-kernel/mm3x3-sparse-schemes</a>, committed 16 December 2026, 05:33 UTC. Code is under the MIT licence; data, text and records are under CC BY 4.0. <a href="../../cite.html">How to cite</a>.</p>
+</div>
+</footer>
+</body>
+</html>

@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>c3.py | Sparse rank-23 schemes</title>
+<meta name="description" content="Record of a computational search for sparse rank-23 schemes for 3x3 matrix multiplication: results, certificates, data and failures.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&family=Schibsted+Grotesk:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="../../../../assets/site.css">
+<link rel="stylesheet" href="../../../../assets/code.css">
+<script defer src="../../../../assets/site.js"></script>
+</head>
+<body data-root="../../../../">
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+<div class="top-inner">
+<a class="brand" href="../../../../index.html">Sparse rank-23 schemes<span class="brand-sub"> for 3×3 matrix multiplication</span></a>
+<nav class="nav" aria-label="Site"><a href="../../../../index.html">Overview</a><a href="../../../../results.html">Results</a><a href="../../../../paper.html">Paper</a><a href="../../../../report/index.html">Report</a><a href="../../../../phases.html">Phases</a><a href="../../../../schemes.html">Schemes</a><a href="../../../../ledger.html">Ledger</a><a href="../../../../docs/index.html">Documents</a><a href="../../../../files/index.html" aria-current="page">Files</a><a href="../../../../figures.html">Figures</a><a href="../../../../references.html">References</a><a href="../../../../downloads.html">Downloads</a><a href="../../../../search.html">Search</a></nav>
+</div>
+</header>
+<div class="frame no-side">
+
+<main id="main" class="main">
+<p class="crumbs"><a href="../../../../files/index.html">repository</a> / <a href="../../../../files/campaign/phase11_methods/track3b/index.html">campaign/phase11_methods/track3b</a></p><h1 class="file-h">c3.py</h1><p class="meta">53 lines, 1.7 KB. <a href="https://github.com/sarang-kernel/mm3x3-sparse-schemes/blob/5148c82b0da3987cf98d650ec33b8c1ebc5b2d24/campaign/phase11_methods/track3b/c3.py">View on GitHub</a>, <a href="https://raw.githubusercontent.com/sarang-kernel/mm3x3-sparse-schemes/5148c82b0da3987cf98d650ec33b8c1ebc5b2d24/campaign/phase11_methods/track3b/c3.py">raw file</a>.</p><div class="code wide"><div class="hl"><pre><span></span><span class="sd">"""c3.py -- shared helpers of track 3b (sub-method configurations of the strict algorithms T11..T20, Phase 11).</span>
+
+<span class="sd">Imports the slice-1 code (P11/slice1: common.py, patip.py, tXX_*.py) unchanged and redirects its logs to</span>
+<span class="sd">track3b/out and its scheme files to P11/schemes/&lt;method_id&gt;_&lt;n&gt;.json, where method_id is the configuration id</span>
+<span class="sd">(e.g. T12.c1); positive-control re-finds go to track3b/out/controls/&lt;method_id&gt;_ctrl_&lt;n&gt;.json.</span>
+<span class="sd">Only allowed inputs are read (P11/starts, hks_all.npy, random states); nothing of R.</span>
+<span class="sd">"""</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">json</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">os</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">sys</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">time</span>
+
+<span class="n">HERE</span> <span class="o">=</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">dirname</span><span class="p">(</span><span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">abspath</span><span class="p">(</span><span class="vm">__file__</span><span class="p">))</span>
+<span class="n">P11</span> <span class="o">=</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">abspath</span><span class="p">(</span><span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">HERE</span><span class="p">,</span> <span class="s2">".."</span><span class="p">))</span>
+<span class="n">SLICE1</span> <span class="o">=</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">P11</span><span class="p">,</span> <span class="s2">"slice1"</span><span class="p">)</span>
+<span class="n">OUT3</span> <span class="o">=</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">HERE</span><span class="p">,</span> <span class="s2">"out"</span><span class="p">)</span>
+<span class="n">FRAG</span> <span class="o">=</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">P11</span><span class="p">,</span> <span class="s2">"fragments"</span><span class="p">,</span> <span class="s2">"track3_T11_T20.jsonl"</span><span class="p">)</span>
+<span class="n">os</span><span class="o">.</span><span class="n">makedirs</span><span class="p">(</span><span class="n">OUT3</span><span class="p">,</span> <span class="n">exist_ok</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+<span class="k">if</span> <span class="n">SLICE1</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">sys</span><span class="o">.</span><span class="n">path</span><span class="p">:</span>
+    <span class="n">sys</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">insert</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="n">SLICE1</span><span class="p">)</span>
+<span class="k">if</span> <span class="n">HERE</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">sys</span><span class="o">.</span><span class="n">path</span><span class="p">:</span>
+    <span class="n">sys</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">insert</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="n">HERE</span><span class="p">)</span>
+
+<span class="kn">import</span><span class="w"> </span><span class="nn">common</span>  <span class="c1"># noqa: E402</span>
+
+<span class="n">common</span><span class="o">.</span><span class="n">OUT</span> <span class="o">=</span> <span class="n">OUT3</span>          <span class="c1"># Log() and control re-finds now go to track3b/out</span>
+
+<span class="n">_orig_save</span> <span class="o">=</span> <span class="n">common</span><span class="o">.</span><span class="n">save_scheme</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">make_saver</span><span class="p">(</span><span class="n">mid</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""a save_scheme replacement that writes P11/schemes/&lt;mid&gt;_&lt;n&gt;.json (never overwrites) and verifies it."""</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">save</span><span class="p">(</span><span class="n">_method_id</span><span class="p">,</span> <span class="n">s</span><span class="p">,</span> <span class="n">tag</span><span class="o">=</span><span class="s2">""</span><span class="p">,</span> <span class="n">control</span><span class="o">=</span><span class="kc">False</span><span class="p">):</span>
+        <span class="k">return</span> <span class="n">_orig_save</span><span class="p">(</span><span class="n">mid</span><span class="p">,</span> <span class="n">s</span><span class="p">,</span> <span class="n">tag</span><span class="p">,</span> <span class="n">control</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">save</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">patch</span><span class="p">(</span><span class="n">module</span><span class="p">,</span> <span class="n">mid</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""make a slice-1 module save under the configuration id."""</span>
+    <span class="n">module</span><span class="o">.</span><span class="n">save_scheme</span> <span class="o">=</span> <span class="n">make_saver</span><span class="p">(</span><span class="n">mid</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">module</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">frag_append</span><span class="p">(</span><span class="n">rec</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""append one JSON line to the track-3b fragment (UTF-8, no byte-order mark, LF)."""</span>
+    <span class="n">line</span> <span class="o">=</span> <span class="n">json</span><span class="o">.</span><span class="n">dumps</span><span class="p">(</span><span class="n">rec</span><span class="p">,</span> <span class="n">ensure_ascii</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+    <span class="k">with</span> <span class="nb">open</span><span class="p">(</span><span class="n">FRAG</span><span class="p">,</span> <span class="s2">"ab"</span><span class="p">)</span> <span class="k">as</span> <span class="n">f</span><span class="p">:</span>
+        <span class="n">f</span><span class="o">.</span><span class="n">write</span><span class="p">((</span><span class="n">line</span> <span class="o">+</span> <span class="s2">"</span><span class="se">\n</span><span class="s2">"</span><span class="p">)</span><span class="o">.</span><span class="n">encode</span><span class="p">(</span><span class="s2">"utf-8"</span><span class="p">))</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">cpu</span><span class="p">():</span>
+    <span class="k">return</span> <span class="n">common</span><span class="o">.</span><span class="n">cpu_seconds</span><span class="p">()</span>
+</pre></div>
+</div>
+</main>
+</div>
+<footer class="foot">
+<div class="foot-inner">
+<p>Built from commit <a href="https://github.com/sarang-kernel/mm3x3-sparse-schemes/tree/5148c82b0da3987cf98d650ec33b8c1ebc5b2d24"><code>5148c82b0da3</code></a> of <a href="https://github.com/sarang-kernel/mm3x3-sparse-schemes">sarang-kernel/mm3x3-sparse-schemes</a>, committed 16 December 2026, 05:33 UTC. Code is under the MIT licence; data, text and records are under CC BY 4.0. <a href="../../../../cite.html">How to cite</a>.</p>
+</div>
+</footer>
+</body>
+</html>

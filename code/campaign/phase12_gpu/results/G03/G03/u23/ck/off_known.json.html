@@ -1,0 +1,1830 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>off_known.json | Sparse rank-23 schemes</title>
+<meta name="description" content="Record of a computational search for sparse rank-23 schemes for 3x3 matrix multiplication: results, certificates, data and failures.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&family=Schibsted+Grotesk:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="../../../../../../../../assets/site.css">
+<link rel="stylesheet" href="../../../../../../../../assets/code.css">
+<script defer src="../../../../../../../../assets/site.js"></script>
+</head>
+<body data-root="../../../../../../../../">
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+<div class="top-inner">
+<a class="brand" href="../../../../../../../../index.html">Sparse rank-23 schemes<span class="brand-sub"> for 3×3 matrix multiplication</span></a>
+<nav class="nav" aria-label="Site"><a href="../../../../../../../../index.html">Overview</a><a href="../../../../../../../../results.html">Results</a><a href="../../../../../../../../paper.html">Paper</a><a href="../../../../../../../../report/index.html">Report</a><a href="../../../../../../../../phases.html">Phases</a><a href="../../../../../../../../schemes.html">Schemes</a><a href="../../../../../../../../ledger.html">Ledger</a><a href="../../../../../../../../docs/index.html">Documents</a><a href="../../../../../../../../files/index.html" aria-current="page">Files</a><a href="../../../../../../../../figures.html">Figures</a><a href="../../../../../../../../references.html">References</a><a href="../../../../../../../../downloads.html">Downloads</a><a href="../../../../../../../../search.html">Search</a></nav>
+</div>
+</header>
+<div class="frame no-side">
+
+<main id="main" class="main">
+<p class="crumbs"><a href="../../../../../../../../files/index.html">repository</a> / <a href="../../../../../../../../files/campaign/phase12_gpu/results/G03/G03/u23/ck/index.html">campaign/phase12_gpu/results/G03/G03/u23/ck</a></p><h1 class="file-h">off_known.json</h1><p class="meta">1,794 lines, 16.7 KB, shown pretty-printed. <a href="https://github.com/sarang-kernel/mm3x3-sparse-schemes/blob/5148c82b0da3987cf98d650ec33b8c1ebc5b2d24/campaign/phase12_gpu/results/G03/G03/u23/ck/off_known.json">View on GitHub</a>, <a href="https://raw.githubusercontent.com/sarang-kernel/mm3x3-sparse-schemes/5148c82b0da3987cf98d650ec33b8c1ebc5b2d24/campaign/phase12_gpu/results/G03/G03/u23/ck/off_known.json">raw file</a>.</p><div class="code wide"><div class="hl"><pre><span></span><span class="p">[</span>
+<span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="nt">"set"</span><span class="p">:</span><span class="w"> </span><span class="s2">"current"</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"support"</span><span class="p">:</span><span class="w"> </span><span class="mi">140</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"count"</span><span class="p">:</span><span class="w"> </span><span class="mi">32</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"walk"</span><span class="p">:</span><span class="w"> </span><span class="mi">758</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"raw_key"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
+<span class="w">   </span><span class="mi">1278244</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">1343492</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">1610272</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">2100809</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">2359809</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">4727336</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">5317216</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">6301256</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">11608256</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">12657728</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">18876423</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">33583250</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">33820674</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">34091056</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">34746528</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">35661962</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">38281240</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">50350082</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">68354436</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">69273796</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">75563456</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">84019204</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">100812928</span>
+<span class="w">  </span><span class="p">],</span>
+<span class="w">  </span><span class="nt">"canon_key"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
+<span class="w">   </span><span class="mi">262659</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">553104</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">1585794</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">1872386</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">2098433</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">2195716</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">4423968</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">4743194</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">7381250</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">9445824</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">14755072</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">16779273</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">16941092</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">19169286</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">21544994</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">38289456</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">54673448</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">67112520</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">67658376</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">68166336</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">71443720</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">75507008</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">117590024</span>
+<span class="w">  </span><span class="p">]</span>
+<span class="w"> </span><span class="p">},</span>
+<span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="nt">"set"</span><span class="p">:</span><span class="w"> </span><span class="s2">"current"</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"support"</span><span class="p">:</span><span class="w"> </span><span class="mi">140</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"count"</span><span class="p">:</span><span class="w"> </span><span class="mi">25</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"walk"</span><span class="p">:</span><span class="w"> </span><span class="mi">1803</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"raw_key"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
+<span class="w">   </span><span class="mi">1278244</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">1343492</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">1610272</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">2100809</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">2359809</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">4719144</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">5317216</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">6301256</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">11608256</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">12657728</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">18876423</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">33583250</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">34082866</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">34344962</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">34746528</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">35661962</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">37756984</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">50350082</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">68354436</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">69273796</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">75563456</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">84019204</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">100812928</span>
+<span class="w">  </span><span class="p">],</span>
+<span class="w">  </span><span class="nt">"canon_key"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
+<span class="w">   </span><span class="mi">262659</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">553104</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">1585794</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">1872386</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">2098437</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">2196740</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">4423968</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">4743194</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">7381250</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">14755072</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">16779273</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">16941092</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">19169286</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">21544994</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">38289456</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">54673448</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">67112520</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">67658376</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">68158144</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">71443720</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">75498816</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">76554624</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">117590024</span>
+<span class="w">  </span><span class="p">]</span>
+<span class="w"> </span><span class="p">},</span>
+<span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="nt">"set"</span><span class="p">:</span><span class="w"> </span><span class="s2">"current"</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"support"</span><span class="p">:</span><span class="w"> </span><span class="mi">139</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"count"</span><span class="p">:</span><span class="w"> </span><span class="mi">66</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"walk"</span><span class="p">:</span><span class="w"> </span><span class="mi">2661</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"raw_key"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
+<span class="w">   </span><span class="mi">1278244</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">1343492</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">1610272</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">2100809</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">2359809</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">4719144</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">5317216</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">6301256</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">11608256</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">12657728</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">17043458</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">18876423</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">33583250</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">34082864</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">34746528</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">35661962</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">37756984</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">50354178</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">68354436</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">69273796</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">75563456</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">84019204</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">100812928</span>
+<span class="w">  </span><span class="p">],</span>
+<span class="w">  </span><span class="nt">"canon_key"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
+<span class="w">   </span><span class="mi">262659</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">274962</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">1077392</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">1872400</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">2098181</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">5546004</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">8618272</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">9601348</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">12682276</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">14754820</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">16779329</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">16801922</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">19144710</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">26353796</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">33558088</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">34079256</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">34652752</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">37749800</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">38305840</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">42108000</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">76677504</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">85082304</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">117590080</span>
+<span class="w">  </span><span class="p">]</span>
+<span class="w"> </span><span class="p">},</span>
+<span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="nt">"set"</span><span class="p">:</span><span class="w"> </span><span class="s2">"current"</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"support"</span><span class="p">:</span><span class="w"> </span><span class="mi">141</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"count"</span><span class="p">:</span><span class="w"> </span><span class="mi">7</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"walk"</span><span class="p">:</span><span class="w"> </span><span class="mi">3694</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"raw_key"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
+<span class="w">   </span><span class="mi">1278244</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">1343492</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">1610272</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">2100809</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">2359809</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">4719144</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">5317216</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">6301256</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">11608256</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">12657728</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">17567746</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">18876423</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">33583250</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">34082866</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">34746528</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">35661962</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">37756984</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">50354178</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">68354436</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">69273796</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">75563456</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">84019204</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">100812928</span>
+<span class="w">  </span><span class="p">],</span>
+<span class="w">  </span><span class="nt">"canon_key"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
+<span class="w">   </span><span class="mi">262659</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">553104</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">1585794</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">1872386</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">2098245</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">2196740</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">4423968</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">4743194</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">7381250</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">14755072</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">16779273</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">16941092</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">19169286</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">21544994</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">38289456</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">54673448</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">67112520</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">67658376</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">68158144</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">71443720</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">76554624</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">77595968</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">117590024</span>
+<span class="w">  </span><span class="p">]</span>
+<span class="w"> </span><span class="p">},</span>
+<span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="nt">"set"</span><span class="p">:</span><span class="w"> </span><span class="s2">"current"</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"support"</span><span class="p">:</span><span class="w"> </span><span class="mi">139</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"count"</span><span class="p">:</span><span class="w"> </span><span class="mi">48</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"walk"</span><span class="p">:</span><span class="w"> </span><span class="mi">11452</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"raw_key"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
+<span class="w">   </span><span class="mi">790530</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">1278244</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">1343492</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">1610272</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">2100809</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">2359809</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">4719144</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">5317216</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">6301256</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">11608256</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">12657728</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">18876423</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">33583250</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">34082866</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">34746528</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">35661962</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">37756984</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">50350082</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">68354436</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">69273796</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">75563456</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">84019204</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">100812928</span>
+<span class="w">  </span><span class="p">],</span>
+<span class="w">  </span><span class="nt">"canon_key"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
+<span class="w">   </span><span class="mi">262659</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">274962</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">1077392</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">1872400</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">2098181</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">5546004</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">8618272</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">9601348</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">12682276</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">14754820</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">16779329</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">16801922</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">19144710</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">26353796</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">33558088</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">34079256</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">34652752</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">37749800</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">38305840</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">42108000</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">76677504</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">85082304</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">117590080</span>
+<span class="w">  </span><span class="p">]</span>
+<span class="w"> </span><span class="p">},</span>
+<span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="nt">"set"</span><span class="p">:</span><span class="w"> </span><span class="s2">"current"</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"support"</span><span class="p">:</span><span class="w"> </span><span class="mi">141</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"count"</span><span class="p">:</span><span class="w"> </span><span class="mi">14</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"walk"</span><span class="p">:</span><span class="w"> </span><span class="mi">14072</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"raw_key"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
+<span class="w">   </span><span class="mi">1278244</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">1343492</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">1610272</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">2100809</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">2359809</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">4719144</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">5317216</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">6301256</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">11608256</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">12657728</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">18876423</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">33583250</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">33820674</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">34082864</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">34746528</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">35661962</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">37756984</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">50350086</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">68354436</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">69273796</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">75563456</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">100812932</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">117587972</span>
+<span class="w">  </span><span class="p">],</span>
+<span class="w">  </span><span class="nt">"canon_key"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
+<span class="w">   </span><span class="mi">262659</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">553104</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">1585794</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">1872386</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">2098433</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">2195716</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">4423968</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">4743194</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">7381250</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">9438144</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">14755072</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">16779273</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">16941092</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">19169286</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">21544994</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">38289456</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">54673448</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">67112520</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">67658376</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">71443720</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">75499328</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">76555136</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">117590024</span>
+<span class="w">  </span><span class="p">]</span>
+<span class="w"> </span><span class="p">},</span>
+<span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="nt">"set"</span><span class="p">:</span><span class="w"> </span><span class="s2">"current"</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"support"</span><span class="p">:</span><span class="w"> </span><span class="mi">140</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"count"</span><span class="p">:</span><span class="w"> </span><span class="mi">23</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"walk"</span><span class="p">:</span><span class="w"> </span><span class="mi">15160</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"raw_key"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
+<span class="w">   </span><span class="mi">1278244</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">1343492</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">1610272</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">2100809</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">2359809</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">4719144</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">5317216</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">6301256</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">11608256</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">12657728</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">17057794</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">18876423</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">33583250</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">33839106</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">34082864</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">34746528</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">35661962</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">37756984</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">68354436</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">69273796</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">75563456</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">84019204</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">100812928</span>
+<span class="w">  </span><span class="p">],</span>
+<span class="w">  </span><span class="nt">"canon_key"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
+<span class="w">   </span><span class="mi">262659</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">553104</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">1585794</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">1872386</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">2195461</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">2196737</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">4423968</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">4743194</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">7381250</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">14755072</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">16779273</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">16941092</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">19169286</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">21544994</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">38289456</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">54673448</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">67112520</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">67658376</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">68158144</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">71443720</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">75498816</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">76554624</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">117590024</span>
+<span class="w">  </span><span class="p">]</span>
+<span class="w"> </span><span class="p">},</span>
+<span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="nt">"set"</span><span class="p">:</span><span class="w"> </span><span class="s2">"current"</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"support"</span><span class="p">:</span><span class="w"> </span><span class="mi">140</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"count"</span><span class="p">:</span><span class="w"> </span><span class="mi">33</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"walk"</span><span class="p">:</span><span class="w"> </span><span class="mi">17024</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"raw_key"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
+<span class="w">   </span><span class="mi">1278244</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">1343492</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">1610272</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">2100809</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">2359809</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">4719144</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">5317216</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">6301256</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">11608256</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">12657728</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">18876423</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">33583250</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">33820674</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">34082864</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">34746528</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">35661962</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">37756984</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">50350210</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">68354436</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">69273796</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">75563456</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">84019332</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">117588096</span>
+<span class="w">  </span><span class="p">],</span>
+<span class="w">  </span><span class="nt">"canon_key"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
+<span class="w">   </span><span class="mi">262659</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">553104</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">1585794</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">1872386</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">2098433</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">2195716</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">4423968</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">4743194</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">7381250</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">9445824</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">14755072</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">16779273</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">16941092</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">19169286</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">21544994</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">38289456</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">54673448</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">67112520</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">67658376</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">68166336</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">71443720</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">75507008</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">117590024</span>
+<span class="w">  </span><span class="p">]</span>
+<span class="w"> </span><span class="p">},</span>
+<span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="nt">"set"</span><span class="p">:</span><span class="w"> </span><span class="s2">"current"</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"support"</span><span class="p">:</span><span class="w"> </span><span class="mi">141</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"count"</span><span class="p">:</span><span class="w"> </span><span class="mi">9</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"walk"</span><span class="p">:</span><span class="w"> </span><span class="mi">18298</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"raw_key"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
+<span class="w">   </span><span class="mi">1278244</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">1343492</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">1610272</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">2100809</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">2359809</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">4719144</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">5317216</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">6301256</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">11608256</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">12657728</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">18876423</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">33583250</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">33839106</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">34082864</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">34746528</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">35661962</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">37756984</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">50612226</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">68354436</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">69273796</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">75563456</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">84019204</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">100812928</span>
+<span class="w">  </span><span class="p">],</span>
+<span class="w">  </span><span class="nt">"canon_key"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
+<span class="w">   </span><span class="mi">262659</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">553104</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">1585794</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">1872386</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">2195716</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">4423968</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">4743194</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">7381250</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">14755072</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">16779273</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">16941092</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">19169286</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">21544994</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">38289456</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">54673448</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">67112520</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">67658376</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">68158144</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">71443720</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">75498817</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">76554624</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">77595905</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">117590024</span>
+<span class="w">  </span><span class="p">]</span>
+<span class="w"> </span><span class="p">},</span>
+<span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="nt">"set"</span><span class="p">:</span><span class="w"> </span><span class="s2">"current"</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"support"</span><span class="p">:</span><span class="w"> </span><span class="mi">140</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"count"</span><span class="p">:</span><span class="w"> </span><span class="mi">22</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"walk"</span><span class="p">:</span><span class="w"> </span><span class="mi">18847</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"raw_key"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
+<span class="w">   </span><span class="mi">1278244</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">1343492</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">1610272</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">2100809</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">2359809</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">4719144</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">5317216</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">6301256</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">11608256</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">12657728</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">18876423</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">33583250</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">34082864</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">34746528</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">35661962</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">37756984</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">50354178</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">50597890</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">68354436</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">69273796</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">75563456</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">84019204</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">100812928</span>
+<span class="w">  </span><span class="p">],</span>
+<span class="w">  </span><span class="nt">"canon_key"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
+<span class="w">   </span><span class="mi">262659</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">553104</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">1585794</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">1872386</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">2098437</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">2196740</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">4423968</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">4743194</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">7381250</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">14755072</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">16779273</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">16941092</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">19169286</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">21544994</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">38289456</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">54673448</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">67112520</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">67658376</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">68158144</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">71443720</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">75498816</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">76554624</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">117590024</span>
+<span class="w">  </span><span class="p">]</span>
+<span class="w"> </span><span class="p">},</span>
+<span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="nt">"set"</span><span class="p">:</span><span class="w"> </span><span class="s2">"current"</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"support"</span><span class="p">:</span><span class="w"> </span><span class="mi">141</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"count"</span><span class="p">:</span><span class="w"> </span><span class="mi">14</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"walk"</span><span class="p">:</span><span class="w"> </span><span class="mi">20073</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"raw_key"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
+<span class="w">   </span><span class="mi">1278244</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">1610272</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">2100809</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">2359809</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">4719144</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">5317216</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">6301256</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">11608256</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">12657728</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">18876423</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">33583250</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">33820674</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">34082864</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">34746528</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">35661962</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">37756984</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">50350082</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">68354436</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">69273796</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">75563456</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">84051972</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">85229572</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">100812928</span>
+<span class="w">  </span><span class="p">],</span>
+<span class="w">  </span><span class="nt">"canon_key"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
+<span class="w">   </span><span class="mi">262659</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">553104</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">1585794</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">1872386</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">2098433</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">2195716</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">4423968</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">4743194</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">7381250</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">14755072</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">16779309</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">16943140</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">19169286</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">21544994</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">38289456</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">54673448</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">67112520</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">67658376</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">68158144</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">71443720</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">75498816</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">76554624</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">117590024</span>
+<span class="w">  </span><span class="p">]</span>
+<span class="w"> </span><span class="p">},</span>
+<span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="nt">"set"</span><span class="p">:</span><span class="w"> </span><span class="s2">"current"</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"support"</span><span class="p">:</span><span class="w"> </span><span class="mi">141</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"count"</span><span class="p">:</span><span class="w"> </span><span class="mi">12</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"walk"</span><span class="p">:</span><span class="w"> </span><span class="mi">22037</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"raw_key"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
+<span class="w">   </span><span class="mi">1278244</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">1343492</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">1610272</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">2100809</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">2359809</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">4727336</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">5317216</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">6301256</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">11608256</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">12657728</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">17043458</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">18876423</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">33583250</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">34091056</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">34746528</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">35661962</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">38281240</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">50354178</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">68354436</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">69273796</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">75563456</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">84019204</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">100812928</span>
+<span class="w">  </span><span class="p">],</span>
+<span class="w">  </span><span class="nt">"canon_key"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
+<span class="w">   </span><span class="mi">262659</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">274962</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">1077392</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">1872400</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">2098181</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">4751416</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">5546004</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">8618272</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">9601348</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">12682276</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">14754820</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">16779329</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">16801922</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">19144710</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">26353796</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">33558088</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">34112024</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">34652752</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">37782568</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">42108000</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">76677504</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">85082304</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">117590080</span>
+<span class="w">  </span><span class="p">]</span>
+<span class="w"> </span><span class="p">},</span>
+<span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="nt">"set"</span><span class="p">:</span><span class="w"> </span><span class="s2">"current"</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"support"</span><span class="p">:</span><span class="w"> </span><span class="mi">141</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"count"</span><span class="p">:</span><span class="w"> </span><span class="mi">22</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"walk"</span><span class="p">:</span><span class="w"> </span><span class="mi">23674</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"raw_key"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
+<span class="w">   </span><span class="mi">1278244</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">1343492</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">1610272</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">2100809</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">2359809</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">4723240</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">5317216</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">6301256</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">11608256</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">12657728</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">18876423</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">33583250</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">33820674</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">34746528</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">35661962</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">37761080</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">38277144</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">50350082</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">68354436</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">69273796</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">75563456</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">84019204</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">100812928</span>
+<span class="w">  </span><span class="p">],</span>
+<span class="w">  </span><span class="nt">"canon_key"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
+<span class="w">   </span><span class="mi">262659</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">553104</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">1585794</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">1872386</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">2098433</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">2195716</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">4423968</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">4743194</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">7381250</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">9438656</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">14755072</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">16779273</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">16941092</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">19169286</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">21544994</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">38289456</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">54673448</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">67112520</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">67658376</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">68159168</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">71443720</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">76555648</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">117590024</span>
+<span class="w">  </span><span class="p">]</span>
+<span class="w"> </span><span class="p">},</span>
+<span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="nt">"set"</span><span class="p">:</span><span class="w"> </span><span class="s2">"current"</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"support"</span><span class="p">:</span><span class="w"> </span><span class="mi">141</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"count"</span><span class="p">:</span><span class="w"> </span><span class="mi">15</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"walk"</span><span class="p">:</span><span class="w"> </span><span class="mi">26788</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"raw_key"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
+<span class="w">   </span><span class="mi">1278244</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">1343492</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">1610272</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">2100809</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">2359809</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">4719144</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">5317216</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">6301256</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">11608256</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">12657728</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">18876423</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">33583250</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">33820722</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">34345008</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">34746528</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">35661962</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">37756984</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">50350082</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">68354436</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">69273796</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">75563456</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">84019204</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">100812928</span>
+<span class="w">  </span><span class="p">],</span>
+<span class="w">  </span><span class="nt">"canon_key"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
+<span class="w">   </span><span class="mi">262659</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">553104</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">1585794</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">1872386</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">2195716</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">4423968</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">4743194</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">7381250</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">14755072</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">16779273</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">16941092</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">19169286</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">21544994</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">38289456</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">54673448</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">67112520</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">67658376</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">68158144</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">71443720</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">75498817</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">76554624</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">77595905</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">117590024</span>
+<span class="w">  </span><span class="p">]</span>
+<span class="w"> </span><span class="p">},</span>
+<span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="nt">"set"</span><span class="p">:</span><span class="w"> </span><span class="s2">"current"</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"support"</span><span class="p">:</span><span class="w"> </span><span class="mi">141</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"count"</span><span class="p">:</span><span class="w"> </span><span class="mi">14</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"walk"</span><span class="p">:</span><span class="w"> </span><span class="mi">27119</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"raw_key"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
+<span class="w">   </span><span class="mi">1278244</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">1343492</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">1610272</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">2100809</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">2359809</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">4719144</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">5317216</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">6301256</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">11608256</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">12657728</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">18876423</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">33583250</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">33820674</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">34082864</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">34746528</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">35661962</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">37756984</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">68354436</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">69273796</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">75563456</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">84019206</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">100812930</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">117587970</span>
+<span class="w">  </span><span class="p">],</span>
+<span class="w">  </span><span class="nt">"canon_key"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
+<span class="w">   </span><span class="mi">262659</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">553104</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">1585794</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">1872386</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">2098433</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">2195716</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">4423968</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">4743194</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">7381250</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">9438656</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">14755072</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">16779273</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">16941092</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">19169286</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">21544994</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">38289456</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">54673448</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">67112520</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">67658376</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">68159168</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">71443720</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">76555648</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">117590024</span>
+<span class="w">  </span><span class="p">]</span>
+<span class="w"> </span><span class="p">},</span>
+<span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="nt">"set"</span><span class="p">:</span><span class="w"> </span><span class="s2">"current"</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"support"</span><span class="p">:</span><span class="w"> </span><span class="mi">141</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"count"</span><span class="p">:</span><span class="w"> </span><span class="mi">9</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"walk"</span><span class="p">:</span><span class="w"> </span><span class="mi">38665</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"raw_key"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
+<span class="w">   </span><span class="mi">1278244</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">1343492</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">1610272</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">2100809</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">4719145</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">5317216</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">6301256</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">7078401</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">11608256</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">12657728</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">18876423</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">33583250</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">33820674</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">34082864</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">34746528</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">35661962</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">37756984</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">50350082</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">68354436</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">69273796</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">75563456</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">84019204</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">100812928</span>
+<span class="w">  </span><span class="p">],</span>
+<span class="w">  </span><span class="nt">"canon_key"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
+<span class="w">   </span><span class="mi">262659</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">553104</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">1585794</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">1872386</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">2098433</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">2195716</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">4423968</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">4743194</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">7381250</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">14755072</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">16779309</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">16943140</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">19169286</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">21544994</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">38289456</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">54673448</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">67112520</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">67658376</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">68158144</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">71443720</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">75498816</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">76554624</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">117590024</span>
+<span class="w">  </span><span class="p">]</span>
+<span class="w"> </span><span class="p">},</span>
+<span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="nt">"set"</span><span class="p">:</span><span class="w"> </span><span class="s2">"current"</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"support"</span><span class="p">:</span><span class="w"> </span><span class="mi">140</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"count"</span><span class="p">:</span><span class="w"> </span><span class="mi">29</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"walk"</span><span class="p">:</span><span class="w"> </span><span class="mi">39412</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"raw_key"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
+<span class="w">   </span><span class="mi">790576</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">1278244</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">1343492</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">1610272</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">2100809</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">2359809</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">4719144</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">5317216</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">6301256</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">11608256</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">12657728</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">18876423</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">33583250</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">33820722</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">34746528</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">35661962</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">37756984</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">50350082</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">68354436</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">69273796</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">75563456</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">84019204</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">100812928</span>
+<span class="w">  </span><span class="p">],</span>
+<span class="w">  </span><span class="nt">"canon_key"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
+<span class="w">   </span><span class="mi">262659</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">553104</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">1585794</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">1872386</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">2195461</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">2196737</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">4423968</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">4743194</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">7381250</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">14755072</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">16779273</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">16941092</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">19169286</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">21544994</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">38289456</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">54673448</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">67112520</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">67658376</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">68158144</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">71443720</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">75498816</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">76554624</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">117590024</span>
+<span class="w">  </span><span class="p">]</span>
+<span class="w"> </span><span class="p">},</span>
+<span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="nt">"set"</span><span class="p">:</span><span class="w"> </span><span class="s2">"current"</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"support"</span><span class="p">:</span><span class="w"> </span><span class="mi">141</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"count"</span><span class="p">:</span><span class="w"> </span><span class="mi">4</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"walk"</span><span class="p">:</span><span class="w"> </span><span class="mi">44928</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"raw_key"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
+<span class="w">   </span><span class="mi">790530</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">1278244</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">1343492</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">1610272</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">2100809</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">2359809</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">4719144</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">5317216</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">6301256</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">11608256</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">12657728</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">18876423</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">33583250</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">34082866</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">34746528</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">35661962</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">37756984</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">50350210</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">68354436</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">69273796</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">75563456</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">84019332</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">117588096</span>
+<span class="w">  </span><span class="p">],</span>
+<span class="w">  </span><span class="nt">"canon_key"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
+<span class="w">   </span><span class="mi">262659</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">274962</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">1077392</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">1872400</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">2098181</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">4751416</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">5546004</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">8618272</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">9601348</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">12682276</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">14754820</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">16779329</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">16801922</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">19144710</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">26353796</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">33558088</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">34112024</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">34652752</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">37782568</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">42108000</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">76677504</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">85082304</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">117590080</span>
+<span class="w">  </span><span class="p">]</span>
+<span class="w"> </span><span class="p">},</span>
+<span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="nt">"set"</span><span class="p">:</span><span class="w"> </span><span class="s2">"current"</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"support"</span><span class="p">:</span><span class="w"> </span><span class="mi">141</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"count"</span><span class="p">:</span><span class="w"> </span><span class="mi">10</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"walk"</span><span class="p">:</span><span class="w"> </span><span class="mi">96157</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"raw_key"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
+<span class="w">   </span><span class="mi">1278244</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">1343492</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">1610272</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">2100809</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">2359809</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">5317216</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">6301256</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">11608256</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">12657728</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">18876423</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">33583250</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">33820674</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">34083376</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">34746528</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">35661962</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">37757496</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">38273560</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">50350082</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">68354436</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">69273796</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">75563456</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">84019204</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">100812928</span>
+<span class="w">  </span><span class="p">],</span>
+<span class="w">  </span><span class="nt">"canon_key"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
+<span class="w">   </span><span class="mi">262659</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">553104</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">1585794</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">1872386</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">2098433</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">2195716</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">4423968</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">4743194</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">7381250</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">9438144</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">14755072</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">16779273</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">16941092</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">19169286</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">21544994</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">38289456</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">54673448</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">67112520</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">67658376</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">71443720</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">75499328</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">76555136</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">117590024</span>
+<span class="w">  </span><span class="p">]</span>
+<span class="w"> </span><span class="p">},</span>
+<span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="nt">"set"</span><span class="p">:</span><span class="w"> </span><span class="s2">"best"</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"support"</span><span class="p">:</span><span class="w"> </span><span class="mi">139</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"count"</span><span class="p">:</span><span class="w"> </span><span class="mi">45</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"walk"</span><span class="p">:</span><span class="w"> </span><span class="mi">912</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"raw_key"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
+<span class="w">   </span><span class="mi">1278244</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">1343492</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">1610272</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">2100809</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">2359809</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">4719144</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">5317216</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">6301256</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">11608256</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">12657728</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">17043458</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">18876423</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">33583250</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">34082864</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">34746528</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">35661962</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">37756984</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">50354178</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">68354436</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">69273796</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">75563456</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">84019204</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">100812928</span>
+<span class="w">  </span><span class="p">],</span>
+<span class="w">  </span><span class="nt">"canon_key"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
+<span class="w">   </span><span class="mi">262659</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">274962</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">1077392</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">1872400</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">2098181</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">5546004</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">8618272</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">9601348</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">12682276</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">14754820</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">16779329</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">16801922</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">19144710</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">26353796</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">33558088</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">34079256</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">34652752</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">37749800</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">38305840</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">42108000</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">76677504</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">85082304</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">117590080</span>
+<span class="w">  </span><span class="p">]</span>
+<span class="w"> </span><span class="p">},</span>
+<span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="nt">"set"</span><span class="p">:</span><span class="w"> </span><span class="s2">"best"</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"support"</span><span class="p">:</span><span class="w"> </span><span class="mi">141</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"count"</span><span class="p">:</span><span class="w"> </span><span class="mi">30</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"walk"</span><span class="p">:</span><span class="w"> </span><span class="mi">2114</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"raw_key"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
+<span class="w">   </span><span class="mi">1278244</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">1610272</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">2100809</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">2359809</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">4719144</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">5317216</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">6301256</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">11608256</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">12657728</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">18876423</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">33583250</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">33820674</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">34082864</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">34746528</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">35661962</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">37756984</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">50350082</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">68354436</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">69273796</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">75563456</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">84051972</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">85229572</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">100812928</span>
+<span class="w">  </span><span class="p">],</span>
+<span class="w">  </span><span class="nt">"canon_key"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
+<span class="w">   </span><span class="mi">262659</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">553104</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">1585794</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">1872386</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">2098433</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">2195716</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">4423968</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">4743194</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">7381250</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">14755072</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">16779309</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">16943140</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">19169286</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">21544994</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">38289456</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">54673448</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">67112520</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">67658376</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">68158144</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">71443720</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">75498816</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">76554624</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">117590024</span>
+<span class="w">  </span><span class="p">]</span>
+<span class="w"> </span><span class="p">},</span>
+<span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="nt">"set"</span><span class="p">:</span><span class="w"> </span><span class="s2">"best"</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"support"</span><span class="p">:</span><span class="w"> </span><span class="mi">141</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"count"</span><span class="p">:</span><span class="w"> </span><span class="mi">39</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"walk"</span><span class="p">:</span><span class="w"> </span><span class="mi">2345</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"raw_key"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
+<span class="w">   </span><span class="mi">1278244</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">1343492</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">1610272</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">2100809</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">4719145</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">5317216</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">6301256</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">7078401</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">11608256</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">12657728</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">18876423</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">33583250</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">33820674</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">34082864</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">34746528</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">35661962</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">37756984</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">50350082</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">68354436</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">69273796</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">75563456</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">84019204</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">100812928</span>
+<span class="w">  </span><span class="p">],</span>
+<span class="w">  </span><span class="nt">"canon_key"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
+<span class="w">   </span><span class="mi">262659</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">553104</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">1585794</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">1872386</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">2098433</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">2195716</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">4423968</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">4743194</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">7381250</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">14755072</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">16779309</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">16943140</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">19169286</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">21544994</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">38289456</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">54673448</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">67112520</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">67658376</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">68158144</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">71443720</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">75498816</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">76554624</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">117590024</span>
+<span class="w">  </span><span class="p">]</span>
+<span class="w"> </span><span class="p">},</span>
+<span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="nt">"set"</span><span class="p">:</span><span class="w"> </span><span class="s2">"best"</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"support"</span><span class="p">:</span><span class="w"> </span><span class="mi">140</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"count"</span><span class="p">:</span><span class="w"> </span><span class="mi">18</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"walk"</span><span class="p">:</span><span class="w"> </span><span class="mi">3265</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"raw_key"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
+<span class="w">   </span><span class="mi">1278244</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">1343492</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">1610272</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">2100809</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">2359809</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">4719144</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">5317216</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">6301256</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">11608256</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">12657728</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">18876423</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">33583250</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">34082866</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">34344962</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">34746528</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">35661962</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">37756984</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">50350082</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">68354436</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">69273796</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">75563456</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">84019204</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">100812928</span>
+<span class="w">  </span><span class="p">],</span>
+<span class="w">  </span><span class="nt">"canon_key"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
+<span class="w">   </span><span class="mi">262659</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">553104</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">1585794</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">1872386</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">2098437</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">2196740</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">4423968</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">4743194</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">7381250</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">14755072</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">16779273</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">16941092</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">19169286</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">21544994</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">38289456</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">54673448</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">67112520</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">67658376</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">68158144</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">71443720</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">75498816</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">76554624</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">117590024</span>
+<span class="w">  </span><span class="p">]</span>
+<span class="w"> </span><span class="p">},</span>
+<span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="nt">"set"</span><span class="p">:</span><span class="w"> </span><span class="s2">"best"</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"support"</span><span class="p">:</span><span class="w"> </span><span class="mi">140</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"count"</span><span class="p">:</span><span class="w"> </span><span class="mi">12</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"walk"</span><span class="p">:</span><span class="w"> </span><span class="mi">5774</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"raw_key"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
+<span class="w">   </span><span class="mi">1278244</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">1343492</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">1610272</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">2100809</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">2359809</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">4719144</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">5317216</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">6301256</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">11608256</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">12657728</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">18876423</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">33583250</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">34082864</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">34746528</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">35661962</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">37756984</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">50354178</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">50597890</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">68354436</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">69273796</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">75563456</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">84019204</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">100812928</span>
+<span class="w">  </span><span class="p">],</span>
+<span class="w">  </span><span class="nt">"canon_key"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
+<span class="w">   </span><span class="mi">262659</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">553104</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">1585794</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">1872386</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">2098437</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">2196740</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">4423968</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">4743194</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">7381250</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">14755072</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">16779273</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">16941092</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">19169286</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">21544994</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">38289456</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">54673448</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">67112520</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">67658376</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">68158144</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">71443720</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">75498816</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">76554624</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">117590024</span>
+<span class="w">  </span><span class="p">]</span>
+<span class="w"> </span><span class="p">},</span>
+<span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="nt">"set"</span><span class="p">:</span><span class="w"> </span><span class="s2">"best"</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"support"</span><span class="p">:</span><span class="w"> </span><span class="mi">139</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"count"</span><span class="p">:</span><span class="w"> </span><span class="mi">36</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"walk"</span><span class="p">:</span><span class="w"> </span><span class="mi">8028</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"raw_key"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
+<span class="w">   </span><span class="mi">790530</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">1278244</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">1343492</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">1610272</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">2100809</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">2359809</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">4719144</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">5317216</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">6301256</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">11608256</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">12657728</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">18876423</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">33583250</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">34082866</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">34746528</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">35661962</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">37756984</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">50350082</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">68354436</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">69273796</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">75563456</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">84019204</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">100812928</span>
+<span class="w">  </span><span class="p">],</span>
+<span class="w">  </span><span class="nt">"canon_key"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
+<span class="w">   </span><span class="mi">262659</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">274962</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">1077392</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">1872400</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">2098181</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">5546004</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">8618272</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">9601348</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">12682276</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">14754820</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">16779329</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">16801922</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">19144710</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">26353796</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">33558088</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">34079256</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">34652752</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">37749800</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">38305840</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">42108000</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">76677504</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">85082304</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">117590080</span>
+<span class="w">  </span><span class="p">]</span>
+<span class="w"> </span><span class="p">},</span>
+<span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="nt">"set"</span><span class="p">:</span><span class="w"> </span><span class="s2">"best"</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"support"</span><span class="p">:</span><span class="w"> </span><span class="mi">141</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"count"</span><span class="p">:</span><span class="w"> </span><span class="mi">12</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"walk"</span><span class="p">:</span><span class="w"> </span><span class="mi">15563</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"raw_key"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
+<span class="w">   </span><span class="mi">1278244</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">1343492</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">1610272</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">2100809</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">2359809</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">4719144</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">5317216</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">6301256</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">11608256</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">12657728</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">17567746</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">18876423</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">33583250</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">34082866</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">34746528</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">35661962</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">37756984</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">50354178</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">68354436</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">69273796</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">75563456</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">84019204</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">100812928</span>
+<span class="w">  </span><span class="p">],</span>
+<span class="w">  </span><span class="nt">"canon_key"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
+<span class="w">   </span><span class="mi">262659</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">553104</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">1585794</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">1872386</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">2098245</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">2196740</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">4423968</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">4743194</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">7381250</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">14755072</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">16779273</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">16941092</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">19169286</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">21544994</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">38289456</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">54673448</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">67112520</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">67658376</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">68158144</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">71443720</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">76554624</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">77595968</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">117590024</span>
+<span class="w">  </span><span class="p">]</span>
+<span class="w"> </span><span class="p">},</span>
+<span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="nt">"set"</span><span class="p">:</span><span class="w"> </span><span class="s2">"best"</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"support"</span><span class="p">:</span><span class="w"> </span><span class="mi">140</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"count"</span><span class="p">:</span><span class="w"> </span><span class="mi">5</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"walk"</span><span class="p">:</span><span class="w"> </span><span class="mi">42877</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"raw_key"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
+<span class="w">   </span><span class="mi">790576</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">1278244</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">1343492</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">1610272</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">2100809</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">2359809</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">4719144</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">5317216</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">6301256</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">11608256</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">12657728</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">18876423</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">33583250</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">33820722</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">34746528</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">35661962</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">37756984</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">50350082</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">68354436</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">69273796</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">75563456</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">84019204</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">100812928</span>
+<span class="w">  </span><span class="p">],</span>
+<span class="w">  </span><span class="nt">"canon_key"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
+<span class="w">   </span><span class="mi">262659</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">553104</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">1585794</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">1872386</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">2195461</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">2196737</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">4423968</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">4743194</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">7381250</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">14755072</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">16779273</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">16941092</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">19169286</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">21544994</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">38289456</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">54673448</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">67112520</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">67658376</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">68158144</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">71443720</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">75498816</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">76554624</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">117590024</span>
+<span class="w">  </span><span class="p">]</span>
+<span class="w"> </span><span class="p">},</span>
+<span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="nt">"set"</span><span class="p">:</span><span class="w"> </span><span class="s2">"best"</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"support"</span><span class="p">:</span><span class="w"> </span><span class="mi">140</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"count"</span><span class="p">:</span><span class="w"> </span><span class="mi">2</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"walk"</span><span class="p">:</span><span class="w"> </span><span class="mi">48039</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"raw_key"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
+<span class="w">   </span><span class="mi">1278244</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">1343492</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">1610272</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">2100809</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">2359809</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">4727336</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">5317216</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">6301256</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">11608256</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">12657728</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">18876423</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">33583250</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">33820674</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">34091056</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">34746528</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">35661962</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">38281240</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">50350082</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">68354436</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">69273796</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">75563456</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">84019204</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">100812928</span>
+<span class="w">  </span><span class="p">],</span>
+<span class="w">  </span><span class="nt">"canon_key"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
+<span class="w">   </span><span class="mi">262659</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">553104</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">1585794</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">1872386</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">2098433</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">2195716</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">4423968</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">4743194</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">7381250</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">9445824</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">14755072</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">16779273</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">16941092</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">19169286</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">21544994</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">38289456</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">54673448</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">67112520</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">67658376</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">68166336</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">71443720</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">75507008</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">117590024</span>
+<span class="w">  </span><span class="p">]</span>
+<span class="w"> </span><span class="p">},</span>
+<span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="nt">"set"</span><span class="p">:</span><span class="w"> </span><span class="s2">"best"</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"support"</span><span class="p">:</span><span class="w"> </span><span class="mi">140</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"count"</span><span class="p">:</span><span class="w"> </span><span class="mi">5</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"walk"</span><span class="p">:</span><span class="w"> </span><span class="mi">55700</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"raw_key"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
+<span class="w">   </span><span class="mi">1278244</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">1343492</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">1610272</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">2100809</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">2359809</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">4719144</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">5317216</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">6301256</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">11608256</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">12657728</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">17057794</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">18876423</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">33583250</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">33839106</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">34082864</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">34746528</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">35661962</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">37756984</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">68354436</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">69273796</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">75563456</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">84019204</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">100812928</span>
+<span class="w">  </span><span class="p">],</span>
+<span class="w">  </span><span class="nt">"canon_key"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
+<span class="w">   </span><span class="mi">262659</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">553104</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">1585794</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">1872386</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">2195461</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">2196737</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">4423968</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">4743194</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">7381250</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">14755072</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">16779273</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">16941092</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">19169286</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">21544994</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">38289456</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">54673448</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">67112520</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">67658376</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">68158144</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">71443720</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">75498816</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">76554624</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">117590024</span>
+<span class="w">  </span><span class="p">]</span>
+<span class="w"> </span><span class="p">},</span>
+<span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="nt">"set"</span><span class="p">:</span><span class="w"> </span><span class="s2">"best"</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"support"</span><span class="p">:</span><span class="w"> </span><span class="mi">140</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"count"</span><span class="p">:</span><span class="w"> </span><span class="mi">3</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"walk"</span><span class="p">:</span><span class="w"> </span><span class="mi">57538</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"raw_key"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
+<span class="w">   </span><span class="mi">1278244</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">1343492</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">1610272</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">2100809</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">2359809</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">4719144</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">5317216</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">6301256</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">11608256</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">12657728</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">18876423</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">33583250</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">33820674</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">34082864</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">34746528</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">35661962</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">37756984</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">50350210</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">68354436</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">69273796</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">75563456</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">84019332</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">117588096</span>
+<span class="w">  </span><span class="p">],</span>
+<span class="w">  </span><span class="nt">"canon_key"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
+<span class="w">   </span><span class="mi">262659</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">553104</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">1585794</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">1872386</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">2098433</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">2195716</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">4423968</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">4743194</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">7381250</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">9445824</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">14755072</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">16779273</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">16941092</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">19169286</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">21544994</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">38289456</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">54673448</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">67112520</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">67658376</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">68166336</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">71443720</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">75507008</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">117590024</span>
+<span class="w">  </span><span class="p">]</span>
+<span class="w"> </span><span class="p">},</span>
+<span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="nt">"set"</span><span class="p">:</span><span class="w"> </span><span class="s2">"best"</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"support"</span><span class="p">:</span><span class="w"> </span><span class="mi">141</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"count"</span><span class="p">:</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"walk"</span><span class="p">:</span><span class="w"> </span><span class="mi">84604</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"raw_key"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
+<span class="w">   </span><span class="mi">1278244</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">1343492</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">1610272</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">2100809</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">2359809</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">4719144</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">5317216</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">6301256</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">11608256</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">12657728</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">18876423</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">33583250</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">33820722</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">34345008</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">34746528</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">35661962</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">37756984</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">50350082</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">68354436</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">69273796</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">75563456</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">84019204</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">100812928</span>
+<span class="w">  </span><span class="p">],</span>
+<span class="w">  </span><span class="nt">"canon_key"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
+<span class="w">   </span><span class="mi">262659</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">553104</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">1585794</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">1872386</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">2195716</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">4423968</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">4743194</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">7381250</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">14755072</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">16779273</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">16941092</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">19169286</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">21544994</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">38289456</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">54673448</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">67112520</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">67658376</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">68158144</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">71443720</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">75498817</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">76554624</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">77595905</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">117590024</span>
+<span class="w">  </span><span class="p">]</span>
+<span class="w"> </span><span class="p">},</span>
+<span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="nt">"set"</span><span class="p">:</span><span class="w"> </span><span class="s2">"best"</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"support"</span><span class="p">:</span><span class="w"> </span><span class="mi">141</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"count"</span><span class="p">:</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"walk"</span><span class="p">:</span><span class="w"> </span><span class="mi">91711</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"raw_key"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
+<span class="w">   </span><span class="mi">1278244</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">1343492</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">1610272</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">2100809</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">2359809</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">4719144</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">5317216</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">6301256</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">11608256</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">12657728</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">18876423</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">33583250</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">33820674</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">34082864</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">34746528</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">35661962</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">37756984</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">50350086</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">68354436</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">69273796</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">75563456</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">100812932</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">117587972</span>
+<span class="w">  </span><span class="p">],</span>
+<span class="w">  </span><span class="nt">"canon_key"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
+<span class="w">   </span><span class="mi">262659</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">553104</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">1585794</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">1872386</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">2098433</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">2195716</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">4423968</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">4743194</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">7381250</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">9438144</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">14755072</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">16779273</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">16941092</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">19169286</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">21544994</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">38289456</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">54673448</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">67112520</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">67658376</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">71443720</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">75499328</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">76555136</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">117590024</span>
+<span class="w">  </span><span class="p">]</span>
+<span class="w"> </span><span class="p">}</span>
+<span class="p">]</span>
+</pre></div>
+</div>
+</main>
+</div>
+<footer class="foot">
+<div class="foot-inner">
+<p>Built from commit <a href="https://github.com/sarang-kernel/mm3x3-sparse-schemes/tree/5148c82b0da3987cf98d650ec33b8c1ebc5b2d24"><code>5148c82b0da3</code></a> of <a href="https://github.com/sarang-kernel/mm3x3-sparse-schemes">sarang-kernel/mm3x3-sparse-schemes</a>, committed 16 December 2026, 05:33 UTC. Code is under the MIT licence; data, text and records are under CC BY 4.0. <a href="../../../../../../../../cite.html">How to cite</a>.</p>
+</div>
+</footer>
+</body>
+</html>

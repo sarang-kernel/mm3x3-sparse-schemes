@@ -9,6 +9,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&family=Schibsted+Grotesk:wght@400;500;600&display=swap">
 <link rel="stylesheet" href="../../assets/site.css">
+
 <script defer src="../../assets/site.js"></script>
 </head>
 <body data-root="../../">
@@ -22,7 +23,7 @@
 <div class="frame no-side">
 
 <main id="main" class="main">
-<p class="crumbs"><a href="../index.html">Documents</a> / <a href="../../files/artifacts/index.html">artifacts</a> / FLIPGRAPH_RESULTS.md</p><p class="meta">4.2 KB. <a href="https://github.com/sarang-kernel/mm3x3-sparse-schemes/blob/678567e161aca89afc6cfd34ccd9b21a44031e35/artifacts/FLIPGRAPH_RESULTS.md">View on GitHub</a>, <a href="https://raw.githubusercontent.com/sarang-kernel/mm3x3-sparse-schemes/678567e161aca89afc6cfd34ccd9b21a44031e35/artifacts/FLIPGRAPH_RESULTS.md">raw Markdown</a>.</p><article class="doc"><h1 id="a-core-free-search-the-mod-3-flip-graph-results">A core-free search: the mod-3 flip graph (results)</h1>
+<p class="crumbs"><a href="../index.html">Documents</a> / <a href="../../files/artifacts/index.html">artifacts</a> / FLIPGRAPH_RESULTS.md</p><p class="meta">4.2 KB. <a href="https://github.com/sarang-kernel/mm3x3-sparse-schemes/blob/5148c82b0da3987cf98d650ec33b8c1ebc5b2d24/artifacts/FLIPGRAPH_RESULTS.md">View on GitHub</a>, <a href="https://raw.githubusercontent.com/sarang-kernel/mm3x3-sparse-schemes/5148c82b0da3987cf98d650ec33b8c1ebc5b2d24/artifacts/FLIPGRAPH_RESULTS.md">raw Markdown</a>.</p><article class="doc"><h1 id="a-core-free-search-the-mod-3-flip-graph-results">A core-free search: the mod-3 flip graph (results)</h1>
 <p>Goal: search for sparse rank-23 schemes without Smirnov's planted core or any imposed symmetry, i.e. outside the
 framework every previous success used.</p>
 <h2 id="what-was-built-all-new-to-this-project">What was built (all new to this project)</h2>
@@ -36,12 +37,12 @@ framework every previous success used.</p>
 </thead>
 <tbody>
 <tr>
-<td><a class="path" href="https://github.com/sarang-kernel/mm3x3-sparse-schemes/blob/678567e161aca89afc6cfd34ccd9b21a44031e35/artifacts/flipgf3.c"><code>flipgf3.c</code></a></td>
+<td><a class="path" href="../../code/artifacts/flipgf3.c.html"><code>flipgf3.c</code></a></td>
 <td>flip-graph walk over GF(3): flips (rank kept), reductions (rank -1), plus moves (rank +1); every state is an exact valid scheme</td>
 <td>CHECK mode re-verifies all 729 identities after <strong>every</strong> move; no failures</td>
 </tr>
 <tr>
-<td>basis descent (in <a class="path" href="https://github.com/sarang-kernel/mm3x3-sparse-schemes/blob/678567e161aca89afc6cfd34ccd9b21a44031e35/artifacts/flipgf3.c"><code>flipgf3.c</code></a>)</td>
+<td>basis descent (in <a class="path" href="../../code/artifacts/flipgf3.c.html"><code>flipgf3.c</code></a>)</td>
 <td>cyclic single-sided basis change over GL3(F3) (11,232 matrices per side), derived from A-&gt;XAY^-1, B-&gt;YBZ^-1</td>
 <td>reproduces the project's own Python sweep exactly (313 -&gt; 250 -&gt; 204 -&gt; 169); 138/139/153 are local minima, as previously proven; validity kept under 20 random basis changes</td>
 </tr>
@@ -56,7 +57,7 @@ framework every previous success used.</p>
 <td>as above</td>
 </tr>
 <tr>
-<td><a class="path" href="https://github.com/sarang-kernel/mm3x3-sparse-schemes/blob/678567e161aca89afc6cfd34ccd9b21a44031e35/artifacts/lnsdescent.py"><code>lnsdescent.py</code></a></td>
+<td><a class="path" href="../../code/artifacts/lnsdescent.py.html"><code>lnsdescent.py</code></a></td>
 <td>exact rebuild descent (symmetry-broken SAT) from any start</td>
 <td>each step independently re-validated</td>
 </tr>
@@ -113,7 +114,7 @@ lifting mod-p schemes to Q.</p>
 </div>
 <footer class="foot">
 <div class="foot-inner">
-<p>Built from commit <a href="https://github.com/sarang-kernel/mm3x3-sparse-schemes/tree/678567e161aca89afc6cfd34ccd9b21a44031e35"><code>678567e161ac</code></a> of <a href="https://github.com/sarang-kernel/mm3x3-sparse-schemes">sarang-kernel/mm3x3-sparse-schemes</a>, committed 16 December 2026, 04:39 UTC. Code is under the MIT licence; data, text and records are under CC BY 4.0. <a href="../../cite.html">How to cite</a>.</p>
+<p>Built from commit <a href="https://github.com/sarang-kernel/mm3x3-sparse-schemes/tree/5148c82b0da3987cf98d650ec33b8c1ebc5b2d24"><code>5148c82b0da3</code></a> of <a href="https://github.com/sarang-kernel/mm3x3-sparse-schemes">sarang-kernel/mm3x3-sparse-schemes</a>, committed 16 December 2026, 05:33 UTC. Code is under the MIT licence; data, text and records are under CC BY 4.0. <a href="../../cite.html">How to cite</a>.</p>
 </div>
 </footer>
 </body>

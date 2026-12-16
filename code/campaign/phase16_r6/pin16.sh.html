@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>pin16.sh | Sparse rank-23 schemes</title>
+<meta name="description" content="Record of a computational search for sparse rank-23 schemes for 3x3 matrix multiplication: results, certificates, data and failures.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&family=Schibsted+Grotesk:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="../../../assets/site.css">
+<link rel="stylesheet" href="../../../assets/code.css">
+<script defer src="../../../assets/site.js"></script>
+</head>
+<body data-root="../../../">
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+<div class="top-inner">
+<a class="brand" href="../../../index.html">Sparse rank-23 schemes<span class="brand-sub"> for 3×3 matrix multiplication</span></a>
+<nav class="nav" aria-label="Site"><a href="../../../index.html">Overview</a><a href="../../../results.html">Results</a><a href="../../../paper.html">Paper</a><a href="../../../report/index.html">Report</a><a href="../../../phases.html">Phases</a><a href="../../../schemes.html">Schemes</a><a href="../../../ledger.html">Ledger</a><a href="../../../docs/index.html">Documents</a><a href="../../../files/index.html" aria-current="page">Files</a><a href="../../../figures.html">Figures</a><a href="../../../references.html">References</a><a href="../../../downloads.html">Downloads</a><a href="../../../search.html">Search</a></nav>
+</div>
+</header>
+<div class="frame no-side">
+
+<main id="main" class="main">
+<p class="crumbs"><a href="../../../files/index.html">repository</a> / <a href="../../../files/campaign/phase16_r6/index.html">campaign/phase16_r6</a></p><h1 class="file-h">pin16.sh</h1><p class="meta">32 lines, 2.2 KB. <a href="https://github.com/sarang-kernel/mm3x3-sparse-schemes/blob/5148c82b0da3987cf98d650ec33b8c1ebc5b2d24/campaign/phase16_r6/pin16.sh">View on GitHub</a>, <a href="https://raw.githubusercontent.com/sarang-kernel/mm3x3-sparse-schemes/5148c82b0da3987cf98d650ec33b8c1ebc5b2d24/campaign/phase16_r6/pin16.sh">raw file</a>.</p><div class="code wide"><div class="hl"><pre><span></span><span class="ch">#!/bin/bash</span>
+<span class="c1"># pin16.sh -- writes pinned16.sha256 (paths relative to campaign/phase16_r6 of the Phase 15 tree; the Phase 13 copy of</span>
+<span class="c1"># r14x.py by its absolute path) and checks it.  Run once at the pin, before the driver starts.</span>
+<span class="nb">set</span><span class="w"> </span>-eu
+<span class="nb">cd</span><span class="w"> </span><span class="s2">"</span><span class="k">$(</span>dirname<span class="w"> </span><span class="s2">"</span><span class="nv">$0</span><span class="s2">"</span><span class="k">)</span><span class="s2">"</span>
+<span class="nv">P13RUN</span><span class="o">=</span>/data/ruchita-v2/runs/P13_patterns_20261120/campaign/phase13_patterns
+<span class="o">[</span><span class="w"> </span>!<span class="w"> </span>-e<span class="w"> </span>pinned16.sha256<span class="w"> </span><span class="o">]</span><span class="w"> </span><span class="o">||</span><span class="w"> </span><span class="o">{</span><span class="w"> </span><span class="nb">echo</span><span class="w"> </span><span class="s2">"pinned16.sha256 exists"</span><span class="p">;</span><span class="w"> </span><span class="nb">exit</span><span class="w"> </span><span class="m">1</span><span class="p">;</span><span class="w"> </span><span class="o">}</span>
+<span class="o">{</span>
+<span class="w">  </span><span class="k">for</span><span class="w"> </span>f<span class="w"> </span><span class="k">in</span><span class="w"> </span>PREREG_phase16.md<span class="w"> </span>p16_driver.sh<span class="w"> </span>summarize16.py<span class="w"> </span>make_sets16.py<span class="w"> </span>snapshot16.py<span class="w"> </span>t16_synth.py<span class="w"> </span>t16_dry.sh<span class="w"> </span>t16_yield.sh<span class="w"> </span><span class="se">\</span>
+<span class="w">           </span>results/dev/t16_synth.out<span class="w"> </span>results/dev/t16_dry.out<span class="w"> </span>results/dev/t16_yield.out<span class="w"> </span><span class="se">\</span>
+<span class="w">           </span>../phase14_cores/r14c.py<span class="w"> </span>../phase13_patterns/r14x.py<span class="w"> </span>../phase14_cores/core_nogoods.py<span class="w"> </span>../phase14_cores/run_q14.sh<span class="w"> </span><span class="se">\</span>
+<span class="w">           </span>../phase13_patterns/summarize13.py<span class="w"> </span>../phase14_cores/summarize14.py<span class="w"> </span>../phase15_lib/summarize15.py<span class="w"> </span><span class="se">\</span>
+<span class="w">           </span>../phase10_search/rebuild/R.txt<span class="w"> </span>../phase14_cores/controls.json<span class="p">;</span><span class="w"> </span><span class="k">do</span>
+<span class="w">    </span>sha256sum<span class="w"> </span><span class="s2">"</span><span class="nv">$f</span><span class="s2">"</span>
+<span class="w">  </span><span class="k">done</span>
+<span class="w">  </span>find<span class="w"> </span>../phase14_cores/library<span class="w"> </span>-type<span class="w"> </span>f<span class="w"> </span><span class="p">|</span><span class="w"> </span><span class="nv">LC_ALL</span><span class="o">=</span>C<span class="w"> </span>sort<span class="w"> </span><span class="p">|</span><span class="w"> </span>xargs<span class="w"> </span>sha256sum
+<span class="w">  </span>sha256sum<span class="w"> </span><span class="s2">"</span><span class="nv">$P13RUN</span><span class="s2">/r14x.py"</span>
+<span class="o">}</span><span class="w">  </span>&gt;<span class="w"> </span>pinned16.sha256.tmp
+mv<span class="w"> </span>pinned16.sha256.tmp<span class="w"> </span>pinned16.sha256
+sha256sum<span class="w"> </span>-c<span class="w"> </span>--quiet<span class="w"> </span>pinned16.sha256<span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="nb">echo</span><span class="w"> </span><span class="s2">"PIN16_OK </span><span class="k">$(</span>wc<span class="w"> </span>-l<span class="w"> </span>&lt;<span class="w"> </span>pinned16.sha256<span class="k">)</span><span class="s2"> files, </span><span class="k">$(</span>sha256sum<span class="w"> </span>pinned16.sha256<span class="w"> </span><span class="p">|</span><span class="w"> </span>cut<span class="w"> </span>-c1-64<span class="k">)</span><span class="s2">"</span>
+<span class="c1"># environment record (not checked by the driver; its digest goes into the ledger pin entry)</span>
+<span class="o">{</span>
+<span class="w">  </span><span class="nb">echo</span><span class="w"> </span><span class="s2">"env.sh </span><span class="k">$(</span>sha256sum<span class="w"> </span>/ephemeral/sarang/env.sh<span class="w"> </span><span class="p">|</span><span class="w"> </span>cut<span class="w"> </span>-c1-64<span class="k">)</span><span class="s2">"</span>
+<span class="w">  </span><span class="nb">echo</span><span class="w"> </span><span class="s2">"python </span><span class="k">$(</span><span class="nb">command</span><span class="w"> </span>-v<span class="w"> </span>python3<span class="k">)</span><span class="s2"> </span><span class="k">$(</span>python3<span class="w"> </span>--version<span class="w"> </span><span class="m">2</span>&gt;<span class="p">&amp;</span><span class="m">1</span><span class="k">)</span><span class="s2">"</span>
+<span class="w">  </span><span class="nb">echo</span><span class="w"> </span><span class="s2">"satlib </span><span class="k">$(</span>find<span class="w"> </span>/ephemeral/sarang/envs/satlib<span class="w"> </span>-type<span class="w"> </span>f<span class="w"> </span><span class="p">|</span><span class="w"> </span><span class="nv">LC_ALL</span><span class="o">=</span>C<span class="w"> </span>sort<span class="w"> </span><span class="p">|</span><span class="w"> </span>xargs<span class="w"> </span>sha256sum<span class="w"> </span><span class="p">|</span><span class="w"> </span>sha256sum<span class="w"> </span><span class="p">|</span><span class="w"> </span>cut<span class="w"> </span>-c1-64<span class="k">)</span><span class="s2"> (</span><span class="k">$(</span>find<span class="w"> </span>/ephemeral/sarang/envs/satlib<span class="w"> </span>-type<span class="w"> </span>f<span class="w"> </span><span class="p">|</span><span class="w"> </span>wc<span class="w"> </span>-l<span class="k">)</span><span class="s2"> files)"</span>
+<span class="w">  </span><span class="nb">echo</span><span class="w"> </span><span class="s2">"pysat </span><span class="k">$(</span><span class="nv">PYTHONPATH</span><span class="o">=</span>/ephemeral/sarang/envs/satlib<span class="w"> </span>python3<span class="w"> </span>-c<span class="w"> </span><span class="s1">'import pysat; print(pysat.__version__)'</span><span class="w"> </span><span class="m">2</span>&gt;<span class="p">&amp;</span><span class="m">1</span><span class="k">)</span><span class="s2">"</span>
+<span class="w">  </span><span class="nb">echo</span><span class="w"> </span><span class="s2">"python on PATH after env.sh: </span><span class="k">$(</span>bash<span class="w"> </span>-c<span class="w"> </span><span class="s1">'source /ephemeral/sarang/env.sh &gt; /dev/null 2&gt;&amp;1; command -v python; python --version'</span><span class="w"> </span><span class="m">2</span>&gt;<span class="p">&amp;</span><span class="m">1</span><span class="w"> </span><span class="p">|</span><span class="w"> </span>tr<span class="w"> </span><span class="s1">'\n'</span><span class="w"> </span><span class="s1">' '</span><span class="k">)</span><span class="s2">"</span>
+<span class="w">  </span><span class="nb">echo</span><span class="w"> </span><span class="s2">"qc python </span><span class="k">$(</span>/ephemeral/sarang/envs/qc/bin/python<span class="w"> </span>--version<span class="w"> </span><span class="m">2</span>&gt;<span class="p">&amp;</span><span class="m">1</span><span class="k">)</span><span class="s2">; its pysat </span><span class="k">$(</span><span class="nv">PYTHONPATH</span><span class="o">=</span>/ephemeral/sarang/envs/satlib<span class="w"> </span>/ephemeral/sarang/envs/qc/bin/python<span class="w"> </span>-c<span class="w"> </span><span class="s1">'import pysat; print(pysat.__version__, pysat.__file__)'</span><span class="w"> </span><span class="m">2</span>&gt;<span class="p">&amp;</span><span class="m">1</span><span class="k">)</span><span class="s2">"</span>
+<span class="w">  </span><span class="nb">echo</span><span class="w"> </span><span class="s2">"pin16.sh </span><span class="k">$(</span>sha256sum<span class="w"> </span>pin16.sh<span class="w"> </span><span class="p">|</span><span class="w"> </span>cut<span class="w"> </span>-c1-64<span class="k">)</span><span class="s2">"</span>
+<span class="o">}</span><span class="w"> </span>&gt;<span class="w"> </span>env16.txt
+cat<span class="w"> </span>env16.txt
+</pre></div>
+</div>
+</main>
+</div>
+<footer class="foot">
+<div class="foot-inner">
+<p>Built from commit <a href="https://github.com/sarang-kernel/mm3x3-sparse-schemes/tree/5148c82b0da3987cf98d650ec33b8c1ebc5b2d24"><code>5148c82b0da3</code></a> of <a href="https://github.com/sarang-kernel/mm3x3-sparse-schemes">sarang-kernel/mm3x3-sparse-schemes</a>, committed 16 December 2026, 05:33 UTC. Code is under the MIT licence; data, text and records are under CC BY 4.0. <a href="../../../cite.html">How to cite</a>.</p>
+</div>
+</footer>
+</body>
+</html>

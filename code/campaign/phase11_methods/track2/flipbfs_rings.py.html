@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>flipbfs_rings.py | Sparse rank-23 schemes</title>
+<meta name="description" content="Record of a computational search for sparse rank-23 schemes for 3x3 matrix multiplication: results, certificates, data and failures.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&family=Schibsted+Grotesk:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="../../../../assets/site.css">
+<link rel="stylesheet" href="../../../../assets/code.css">
+<script defer src="../../../../assets/site.js"></script>
+</head>
+<body data-root="../../../../">
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+<div class="top-inner">
+<a class="brand" href="../../../../index.html">Sparse rank-23 schemes<span class="brand-sub"> for 3×3 matrix multiplication</span></a>
+<nav class="nav" aria-label="Site"><a href="../../../../index.html">Overview</a><a href="../../../../results.html">Results</a><a href="../../../../paper.html">Paper</a><a href="../../../../report/index.html">Report</a><a href="../../../../phases.html">Phases</a><a href="../../../../schemes.html">Schemes</a><a href="../../../../ledger.html">Ledger</a><a href="../../../../docs/index.html">Documents</a><a href="../../../../files/index.html" aria-current="page">Files</a><a href="../../../../figures.html">Figures</a><a href="../../../../references.html">References</a><a href="../../../../downloads.html">Downloads</a><a href="../../../../search.html">Search</a></nav>
+</div>
+</header>
+<div class="frame no-side">
+
+<main id="main" class="main">
+<p class="crumbs"><a href="../../../../files/index.html">repository</a> / <a href="../../../../files/campaign/phase11_methods/track2/index.html">campaign/phase11_methods/track2</a></p><h1 class="file-h">flipbfs_rings.py</h1><p class="meta">120 lines, 4.5 KB. <a href="https://github.com/sarang-kernel/mm3x3-sparse-schemes/blob/5148c82b0da3987cf98d650ec33b8c1ebc5b2d24/campaign/phase11_methods/track2/flipbfs_rings.py">View on GitHub</a>, <a href="https://raw.githubusercontent.com/sarang-kernel/mm3x3-sparse-schemes/5148c82b0da3987cf98d650ec33b8c1ebc5b2d24/campaign/phase11_methods/track2/flipbfs_rings.py">raw file</a>.</p><div class="code wide"><div class="hl"><pre><span></span><span class="sd">"""flipbfs_rings.py -- way R11: rational flip components of family members whose coefficients involve 5, 7 or 11, with</span>
+<span class="sd">exact degeneration limits on every state.</span>
+
+<span class="sd">Breadth-first search over flips (Phase 9 flipq.neighbours: cancellation parameters plus a multiplier set) from a member</span>
+<span class="sd">S(v) with v = 5/2, 7/2 or 11/2 (coefficients in rings with 5, 7, 11), multipliers extended to +-1, 2, 3, 4, 5, 7, 11 and</span>
+<span class="sd">their inverses, coefficient height &lt;= 121, under a support cap.  Every state of support &lt;= 138 other than the start is</span>
+<span class="sd">re-verified and classified (pattern canon, j); on every state the toric degeneration LP of Phase 10 (pv_tools.degeneration)</span>
+<span class="sd">looks for directions sending coefficients to zero, and the limit is checked exactly.</span>
+<span class="sd">Usage: python flipbfs_rings.py control | run START.json CAP MAXSTATES WALL OUT.json</span>
+<span class="sd">"""</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">json</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">os</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">sys</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">time</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">collections</span><span class="w"> </span><span class="kn">import</span> <span class="n">deque</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">fractions</span><span class="w"> </span><span class="kn">import</span> <span class="n">Fraction</span> <span class="k">as</span> <span class="n">F</span>
+
+<span class="n">HERE</span> <span class="o">=</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">dirname</span><span class="p">(</span><span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">abspath</span><span class="p">(</span><span class="vm">__file__</span><span class="p">))</span>
+<span class="n">sys</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">insert</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="n">HERE</span><span class="p">)</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">t2core</span><span class="w"> </span><span class="kn">import</span> <span class="o">*</span>  <span class="c1"># noqa</span>
+<span class="n">sys</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">insert</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="n">P9</span><span class="p">)</span>
+<span class="n">sys</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">insert</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="n">P10</span><span class="p">)</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">flipq</span>  <span class="c1"># noqa</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">pv_tools</span>  <span class="c1"># noqa</span>
+
+<span class="n">flipq</span><span class="o">.</span><span class="n">MULTS</span> <span class="o">=</span> <span class="nb">sorted</span><span class="p">({</span><span class="n">F</span><span class="p">(</span><span class="n">s</span> <span class="o">*</span> <span class="n">a</span><span class="p">,</span> <span class="n">b</span><span class="p">)</span> <span class="k">for</span> <span class="n">s</span> <span class="ow">in</span> <span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="o">-</span><span class="mi">1</span><span class="p">)</span> <span class="k">for</span> <span class="n">a</span><span class="p">,</span> <span class="n">b</span> <span class="ow">in</span> <span class="p">[(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">1</span><span class="p">),</span> <span class="p">(</span><span class="mi">2</span><span class="p">,</span> <span class="mi">1</span><span class="p">),</span> <span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">),</span> <span class="p">(</span><span class="mi">3</span><span class="p">,</span> <span class="mi">1</span><span class="p">),</span> <span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">3</span><span class="p">),</span> <span class="p">(</span><span class="mi">4</span><span class="p">,</span> <span class="mi">1</span><span class="p">),</span> <span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">4</span><span class="p">),</span> <span class="p">(</span><span class="mi">5</span><span class="p">,</span> <span class="mi">1</span><span class="p">),</span> <span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">5</span><span class="p">),</span>
+                                                             <span class="p">(</span><span class="mi">7</span><span class="p">,</span> <span class="mi">1</span><span class="p">),</span> <span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">7</span><span class="p">),</span> <span class="p">(</span><span class="mi">11</span><span class="p">,</span> <span class="mi">1</span><span class="p">),</span> <span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">11</span><span class="p">)]})</span>
+<span class="n">flipq</span><span class="o">.</span><span class="n">HMAX</span> <span class="o">=</span> <span class="mi">121</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">rows_of</span><span class="p">(</span><span class="n">s</span><span class="p">):</span>
+    <span class="k">return</span> <span class="p">[</span><span class="nb">list</span><span class="p">(</span><span class="n">p</span><span class="p">[</span><span class="mi">0</span><span class="p">])</span> <span class="o">+</span> <span class="nb">list</span><span class="p">(</span><span class="n">p</span><span class="p">[</span><span class="mi">1</span><span class="p">])</span> <span class="o">+</span> <span class="nb">list</span><span class="p">(</span><span class="n">p</span><span class="p">[</span><span class="mi">2</span><span class="p">])</span> <span class="k">for</span> <span class="n">p</span> <span class="ow">in</span> <span class="n">s</span><span class="p">]</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">bfs</span><span class="p">(</span><span class="n">s0</span><span class="p">,</span> <span class="n">cap</span><span class="p">,</span> <span class="n">maxst</span><span class="p">,</span> <span class="n">wall</span><span class="p">,</span> <span class="n">degen</span><span class="o">=</span><span class="kc">True</span><span class="p">):</span>
+    <span class="n">t0</span> <span class="o">=</span> <span class="n">time</span><span class="o">.</span><span class="n">time</span><span class="p">()</span>
+    <span class="n">seen</span> <span class="o">=</span> <span class="p">{</span><span class="n">flipq</span><span class="o">.</span><span class="n">key_of</span><span class="p">(</span><span class="n">s0</span><span class="p">)}</span>
+    <span class="n">Q</span> <span class="o">=</span> <span class="n">deque</span><span class="p">([</span><span class="n">s0</span><span class="p">])</span>
+    <span class="n">hist</span><span class="p">,</span> <span class="n">found</span><span class="p">,</span> <span class="n">lowrank</span> <span class="o">=</span> <span class="p">{},</span> <span class="p">[],</span> <span class="mi">0</span>
+    <span class="n">lim_best</span><span class="p">,</span> <span class="n">lim_n</span><span class="p">,</span> <span class="n">nstates</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">1</span>
+    <span class="n">status</span> <span class="o">=</span> <span class="s2">"closed"</span>
+    <span class="n">states</span> <span class="o">=</span> <span class="p">[</span><span class="n">s0</span><span class="p">]</span>
+    <span class="k">while</span> <span class="n">Q</span><span class="p">:</span>
+        <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">seen</span><span class="p">)</span> <span class="o">&gt;=</span> <span class="n">maxst</span><span class="p">:</span>
+            <span class="n">status</span> <span class="o">=</span> <span class="s2">"state_limit"</span><span class="p">;</span> <span class="k">break</span>
+        <span class="k">if</span> <span class="n">time</span><span class="o">.</span><span class="n">time</span><span class="p">()</span> <span class="o">-</span> <span class="n">t0</span> <span class="o">&gt;</span> <span class="n">wall</span><span class="p">:</span>
+            <span class="n">status</span> <span class="o">=</span> <span class="s2">"wall_limit"</span><span class="p">;</span> <span class="k">break</span>
+        <span class="n">s</span> <span class="o">=</span> <span class="n">Q</span><span class="o">.</span><span class="n">popleft</span><span class="p">()</span>
+        <span class="k">for</span> <span class="n">nb</span> <span class="ow">in</span> <span class="n">flipq</span><span class="o">.</span><span class="n">neighbours</span><span class="p">(</span><span class="n">s</span><span class="p">,</span> <span class="n">cap</span><span class="p">):</span>
+            <span class="n">k</span> <span class="o">=</span> <span class="n">flipq</span><span class="o">.</span><span class="n">key_of</span><span class="p">(</span><span class="n">nb</span><span class="p">)</span>
+            <span class="k">if</span> <span class="n">k</span> <span class="ow">in</span> <span class="n">seen</span><span class="p">:</span>
+                <span class="k">continue</span>
+            <span class="n">seen</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="n">k</span><span class="p">)</span>
+            <span class="n">sp</span> <span class="o">=</span> <span class="n">flipq</span><span class="o">.</span><span class="n">supp</span><span class="p">(</span><span class="n">nb</span><span class="p">)</span>
+            <span class="n">hist</span><span class="p">[</span><span class="n">sp</span><span class="p">]</span> <span class="o">=</span> <span class="n">hist</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">sp</span><span class="p">,</span> <span class="mi">0</span><span class="p">)</span> <span class="o">+</span> <span class="mi">1</span>
+            <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">nb</span><span class="p">)</span> <span class="o">&lt;</span> <span class="mi">23</span><span class="p">:</span>
+                <span class="n">lowrank</span> <span class="o">+=</span> <span class="mi">1</span>
+            <span class="k">elif</span> <span class="n">sp</span> <span class="o">&lt;=</span> <span class="mi">138</span><span class="p">:</span>
+                <span class="n">found</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">nb</span><span class="p">)</span>
+            <span class="n">Q</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">nb</span><span class="p">)</span>
+            <span class="n">states</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">nb</span><span class="p">)</span>
+    <span class="n">dres</span> <span class="o">=</span> <span class="nb">dict</span><span class="p">(</span><span class="n">states</span><span class="o">=</span><span class="mi">0</span><span class="p">,</span> <span class="n">valid_limits</span><span class="o">=</span><span class="mi">0</span><span class="p">,</span> <span class="n">lowest</span><span class="o">=</span><span class="kc">None</span><span class="p">)</span>
+    <span class="k">if</span> <span class="n">degen</span><span class="p">:</span>
+        <span class="k">for</span> <span class="n">s</span> <span class="ow">in</span> <span class="n">states</span><span class="p">:</span>
+            <span class="k">if</span> <span class="n">time</span><span class="o">.</span><span class="n">time</span><span class="p">()</span> <span class="o">-</span> <span class="n">t0</span> <span class="o">&gt;</span> <span class="mi">2</span> <span class="o">*</span> <span class="n">wall</span><span class="p">:</span>
+                <span class="k">break</span>
+            <span class="n">sc</span> <span class="o">=</span> <span class="n">rows_of</span><span class="p">(</span><span class="n">s</span><span class="p">)</span>
+            <span class="k">try</span><span class="p">:</span>
+                <span class="n">r</span> <span class="o">=</span> <span class="n">pv_tools</span><span class="o">.</span><span class="n">degeneration</span><span class="p">(</span><span class="n">sc</span><span class="p">)</span>
+            <span class="k">except</span> <span class="ne">Exception</span><span class="p">:</span>
+                <span class="k">continue</span>
+            <span class="n">dres</span><span class="p">[</span><span class="s2">"states"</span><span class="p">]</span> <span class="o">+=</span> <span class="mi">1</span>
+            <span class="k">if</span> <span class="n">r</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"status"</span><span class="p">)</span> <span class="o">==</span> <span class="mi">0</span> <span class="ow">and</span> <span class="n">r</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"vanish"</span><span class="p">)</span> <span class="ow">and</span> <span class="n">r</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"limit_valid"</span><span class="p">):</span>
+                <span class="n">dres</span><span class="p">[</span><span class="s2">"valid_limits"</span><span class="p">]</span> <span class="o">+=</span> <span class="mi">1</span>
+                <span class="n">ls</span> <span class="o">=</span> <span class="n">r</span><span class="p">[</span><span class="s2">"limit_support"</span><span class="p">]</span>
+                <span class="k">if</span> <span class="n">dres</span><span class="p">[</span><span class="s2">"lowest"</span><span class="p">]</span> <span class="ow">is</span> <span class="kc">None</span> <span class="ow">or</span> <span class="n">ls</span> <span class="o">&lt;</span> <span class="n">dres</span><span class="p">[</span><span class="s2">"lowest"</span><span class="p">]:</span>
+                    <span class="n">dres</span><span class="p">[</span><span class="s2">"lowest"</span><span class="p">]</span> <span class="o">=</span> <span class="n">ls</span>
+                    <span class="n">dres</span><span class="p">[</span><span class="s2">"lowest_limit"</span><span class="p">]</span> <span class="o">=</span> <span class="nb">dict</span><span class="p">(</span><span class="n">support</span><span class="o">=</span><span class="n">ls</span><span class="p">,</span> <span class="n">rank</span><span class="o">=</span><span class="n">r</span><span class="p">[</span><span class="s2">"limit_rank"</span><span class="p">],</span> <span class="n">vanish</span><span class="o">=</span><span class="n">r</span><span class="p">[</span><span class="s2">"vanish"</span><span class="p">])</span>
+    <span class="k">return</span> <span class="nb">dict</span><span class="p">(</span><span class="n">status</span><span class="o">=</span><span class="n">status</span><span class="p">,</span> <span class="n">states</span><span class="o">=</span><span class="nb">len</span><span class="p">(</span><span class="n">seen</span><span class="p">),</span> <span class="n">support_hist</span><span class="o">=</span><span class="p">{</span><span class="nb">str</span><span class="p">(</span><span class="n">k</span><span class="p">):</span> <span class="n">v</span> <span class="k">for</span> <span class="n">k</span><span class="p">,</span> <span class="n">v</span> <span class="ow">in</span> <span class="nb">sorted</span><span class="p">(</span><span class="n">hist</span><span class="o">.</span><span class="n">items</span><span class="p">())},</span> <span class="n">rank_reductions</span><span class="o">=</span><span class="n">lowrank</span><span class="p">,</span>
+                <span class="n">found</span><span class="o">=</span><span class="n">found</span><span class="p">,</span> <span class="n">degeneration</span><span class="o">=</span><span class="n">dres</span><span class="p">,</span> <span class="n">seconds</span><span class="o">=</span><span class="nb">round</span><span class="p">(</span><span class="n">time</span><span class="o">.</span><span class="n">time</span><span class="p">()</span> <span class="o">-</span> <span class="n">t0</span><span class="p">,</span> <span class="mi">1</span><span class="p">))</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">control</span><span class="p">():</span>
+    <span class="n">R</span> <span class="o">=</span> <span class="n">load_R</span><span class="p">()</span>
+    <span class="n">s139</span> <span class="o">=</span> <span class="n">load_txt</span><span class="p">(</span><span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">P10</span><span class="p">,</span> <span class="s2">"states"</span><span class="p">,</span> <span class="s2">"R_den8_cap142"</span><span class="p">,</span> <span class="s2">"minsup_cap142_s139.txt"</span><span class="p">))</span>
+    <span class="n">s0</span> <span class="o">=</span> <span class="p">[(</span><span class="nb">tuple</span><span class="p">(</span><span class="n">r</span><span class="p">[:</span><span class="mi">9</span><span class="p">]),</span> <span class="nb">tuple</span><span class="p">(</span><span class="n">r</span><span class="p">[</span><span class="mi">9</span><span class="p">:</span><span class="mi">18</span><span class="p">]),</span> <span class="nb">tuple</span><span class="p">(</span><span class="n">r</span><span class="p">[</span><span class="mi">18</span><span class="p">:]))</span> <span class="k">for</span> <span class="n">r</span> <span class="ow">in</span> <span class="n">s139</span><span class="p">]</span>
+    <span class="n">out</span> <span class="o">=</span> <span class="n">bfs</span><span class="p">(</span><span class="n">s0</span><span class="p">,</span> <span class="mi">139</span><span class="p">,</span> <span class="mi">200</span><span class="p">,</span> <span class="mi">120</span><span class="p">,</span> <span class="n">degen</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
+    <span class="n">f</span> <span class="o">=</span> <span class="n">out</span><span class="o">.</span><span class="n">pop</span><span class="p">(</span><span class="s2">"found"</span><span class="p">)</span>
+    <span class="n">out</span><span class="p">[</span><span class="s2">"found138"</span><span class="p">]</span> <span class="o">=</span> <span class="nb">len</span><span class="p">(</span><span class="n">f</span><span class="p">)</span>
+    <span class="n">out</span><span class="p">[</span><span class="s2">"found_valid"</span><span class="p">]</span> <span class="o">=</span> <span class="p">[</span><span class="n">flipq</span><span class="o">.</span><span class="n">valid</span><span class="p">(</span><span class="n">s</span><span class="p">)</span> <span class="k">for</span> <span class="n">s</span> <span class="ow">in</span> <span class="n">f</span><span class="p">]</span>
+    <span class="n">out</span><span class="p">[</span><span class="s2">"found_is_R_pattern"</span><span class="p">]</span> <span class="o">=</span> <span class="p">[</span><span class="n">canon_key</span><span class="p">(</span><span class="n">pattern</span><span class="p">(</span><span class="n">rows_of</span><span class="p">(</span><span class="n">s</span><span class="p">)))</span> <span class="o">==</span> <span class="n">canon_key</span><span class="p">(</span><span class="n">pattern</span><span class="p">(</span><span class="n">R</span><span class="p">))</span> <span class="k">for</span> <span class="n">s</span> <span class="ow">in</span> <span class="n">f</span><span class="p">]</span>
+    <span class="nb">print</span><span class="p">(</span><span class="n">json</span><span class="o">.</span><span class="n">dumps</span><span class="p">(</span><span class="n">out</span><span class="p">))</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">runb</span><span class="p">(</span><span class="n">start</span><span class="p">,</span> <span class="n">cap</span><span class="p">,</span> <span class="n">maxst</span><span class="p">,</span> <span class="n">wall</span><span class="p">,</span> <span class="n">outp</span><span class="p">):</span>
+    <span class="n">s0</span> <span class="o">=</span> <span class="n">flipq</span><span class="o">.</span><span class="n">load_hill</span><span class="p">(</span><span class="n">start</span><span class="p">)</span>
+    <span class="k">assert</span> <span class="n">flipq</span><span class="o">.</span><span class="n">valid</span><span class="p">(</span><span class="n">s0</span><span class="p">)</span>
+    <span class="n">R</span> <span class="o">=</span> <span class="n">load_R</span><span class="p">()</span>
+    <span class="n">cR</span> <span class="o">=</span> <span class="n">canon_key</span><span class="p">(</span><span class="n">pattern</span><span class="p">(</span><span class="n">R</span><span class="p">))</span>
+    <span class="n">out</span> <span class="o">=</span> <span class="n">bfs</span><span class="p">(</span><span class="n">s0</span><span class="p">,</span> <span class="n">cap</span><span class="p">,</span> <span class="n">maxst</span><span class="p">,</span> <span class="n">wall</span><span class="p">)</span>
+    <span class="n">f</span> <span class="o">=</span> <span class="n">out</span><span class="o">.</span><span class="n">pop</span><span class="p">(</span><span class="s2">"found"</span><span class="p">)</span>
+    <span class="n">res</span> <span class="o">=</span> <span class="p">[]</span>
+    <span class="k">for</span> <span class="n">s</span> <span class="ow">in</span> <span class="n">f</span><span class="p">:</span>
+        <span class="n">sc</span> <span class="o">=</span> <span class="n">rows_of</span><span class="p">(</span><span class="n">s</span><span class="p">)</span>
+        <span class="n">ok</span> <span class="o">=</span> <span class="n">valid_exact</span><span class="p">(</span><span class="n">sc</span><span class="p">)</span>
+        <span class="n">j</span><span class="p">,</span> <span class="n">_</span> <span class="o">=</span> <span class="n">j_from_traces</span><span class="p">(</span><span class="n">sc</span><span class="p">)</span> <span class="k">if</span> <span class="n">ok</span> <span class="k">else</span> <span class="p">(</span><span class="kc">None</span><span class="p">,</span> <span class="kc">None</span><span class="p">)</span>
+        <span class="n">res</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="nb">dict</span><span class="p">(</span><span class="n">valid</span><span class="o">=</span><span class="n">ok</span><span class="p">,</span> <span class="n">support</span><span class="o">=</span><span class="n">support</span><span class="p">(</span><span class="n">sc</span><span class="p">),</span> <span class="n">canon_is_R</span><span class="o">=</span><span class="p">(</span><span class="n">canon_key</span><span class="p">(</span><span class="n">pattern</span><span class="p">(</span><span class="n">sc</span><span class="p">))</span> <span class="o">==</span> <span class="n">cR</span><span class="p">),</span> <span class="n">j</span><span class="o">=</span><span class="nb">str</span><span class="p">(</span><span class="n">j</span><span class="p">),</span> <span class="n">scheme</span><span class="o">=</span><span class="n">to_hill</span><span class="p">(</span><span class="n">sc</span><span class="p">)))</span>
+    <span class="n">out</span><span class="p">[</span><span class="s2">"support138"</span><span class="p">]</span> <span class="o">=</span> <span class="n">res</span>
+    <span class="n">out</span><span class="p">[</span><span class="s2">"start"</span><span class="p">]</span> <span class="o">=</span> <span class="n">start</span>
+    <span class="n">json</span><span class="o">.</span><span class="n">dump</span><span class="p">(</span><span class="n">out</span><span class="p">,</span> <span class="nb">open</span><span class="p">(</span><span class="n">outp</span><span class="p">,</span> <span class="s2">"w"</span><span class="p">))</span>
+    <span class="nb">print</span><span class="p">(</span><span class="n">json</span><span class="o">.</span><span class="n">dumps</span><span class="p">({</span><span class="n">k</span><span class="p">:</span> <span class="n">v</span> <span class="k">for</span> <span class="n">k</span><span class="p">,</span> <span class="n">v</span> <span class="ow">in</span> <span class="n">out</span><span class="o">.</span><span class="n">items</span><span class="p">()</span> <span class="k">if</span> <span class="n">k</span> <span class="o">!=</span> <span class="s2">"support138"</span><span class="p">}),</span> <span class="nb">len</span><span class="p">(</span><span class="n">res</span><span class="p">))</span>
+
+
+<span class="k">if</span> <span class="vm">__name__</span> <span class="o">==</span> <span class="s2">"__main__"</span><span class="p">:</span>
+    <span class="k">if</span> <span class="n">sys</span><span class="o">.</span><span class="n">argv</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span> <span class="o">==</span> <span class="s2">"control"</span><span class="p">:</span>
+        <span class="n">control</span><span class="p">()</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="n">a</span> <span class="o">=</span> <span class="n">sys</span><span class="o">.</span><span class="n">argv</span>
+        <span class="n">runb</span><span class="p">(</span><span class="n">a</span><span class="p">[</span><span class="mi">2</span><span class="p">],</span> <span class="nb">int</span><span class="p">(</span><span class="n">a</span><span class="p">[</span><span class="mi">3</span><span class="p">]),</span> <span class="nb">int</span><span class="p">(</span><span class="n">a</span><span class="p">[</span><span class="mi">4</span><span class="p">]),</span> <span class="nb">float</span><span class="p">(</span><span class="n">a</span><span class="p">[</span><span class="mi">5</span><span class="p">]),</span> <span class="n">a</span><span class="p">[</span><span class="mi">6</span><span class="p">])</span>
+</pre></div>
+</div>
+</main>
+</div>
+<footer class="foot">
+<div class="foot-inner">
+<p>Built from commit <a href="https://github.com/sarang-kernel/mm3x3-sparse-schemes/tree/5148c82b0da3987cf98d650ec33b8c1ebc5b2d24"><code>5148c82b0da3</code></a> of <a href="https://github.com/sarang-kernel/mm3x3-sparse-schemes">sarang-kernel/mm3x3-sparse-schemes</a>, committed 16 December 2026, 05:33 UTC. Code is under the MIT licence; data, text and records are under CC BY 4.0. <a href="../../../../cite.html">How to cite</a>.</p>
+</div>
+</footer>
+</body>
+</html>

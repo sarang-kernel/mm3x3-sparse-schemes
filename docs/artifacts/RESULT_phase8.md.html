@@ -9,6 +9,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&family=Schibsted+Grotesk:wght@400;500;600&display=swap">
 <link rel="stylesheet" href="../../assets/site.css">
+
 <script defer src="../../assets/site.js"></script>
 </head>
 <body data-root="../../">
@@ -22,11 +23,11 @@
 <div class="frame no-side">
 
 <main id="main" class="main">
-<p class="crumbs"><a href="../index.html">Documents</a> / <a href="../../files/artifacts/index.html">artifacts</a> / RESULT_phase8.md</p><p class="meta">9.9 KB. <a href="https://github.com/sarang-kernel/mm3x3-sparse-schemes/blob/678567e161aca89afc6cfd34ccd9b21a44031e35/artifacts/RESULT_phase8.md">View on GitHub</a>, <a href="https://raw.githubusercontent.com/sarang-kernel/mm3x3-sparse-schemes/678567e161aca89afc6cfd34ccd9b21a44031e35/artifacts/RESULT_phase8.md">raw Markdown</a>.</p><article class="doc"><h1 id="result--phase-8-28-october-2026-how-many-138s-there-are-and-how-isolated-the-138-is">RESULT — Phase 8 (28 October 2026): how many 138s there are, and how isolated the 138 is</h1>
+<p class="crumbs"><a href="../index.html">Documents</a> / <a href="../../files/artifacts/index.html">artifacts</a> / RESULT_phase8.md</p><p class="meta">9.9 KB. <a href="https://github.com/sarang-kernel/mm3x3-sparse-schemes/blob/5148c82b0da3987cf98d650ec33b8c1ebc5b2d24/artifacts/RESULT_phase8.md">View on GitHub</a>, <a href="https://raw.githubusercontent.com/sarang-kernel/mm3x3-sparse-schemes/5148c82b0da3987cf98d650ec33b8c1ebc5b2d24/artifacts/RESULT_phase8.md">raw Markdown</a>.</p><article class="doc"><h1 id="result--phase-8-28-october-2026-how-many-138s-there-are-and-how-isolated-the-138-is">RESULT — Phase 8 (28 October 2026): how many 138s there are, and how isolated the 138 is</h1>
 <p>&lt;!-- phase8-2026-10-28 --&gt;</p>
 <p>Code <a class="path" href="../../files/campaign/phase8/code/index.html"><code>phase8/code/</code></a>, outputs <a class="path" href="../../files/campaign/phase8/results/index.html"><code>phase8/results/</code></a> (<code>phase8_summary.json</code>, <code>inventory138.json</code>, <code>isolation_series.json</code>,
-<code>f3orbit_*.json</code>), run folders <a class="path" href="../../files/campaign/phase8/runs/index.html"><code>phase8/runs/</code></a>, logs <a class="path" href="../../files/campaign/phase8/logs/index.html"><code>phase8/logs/</code></a>. New scheme files: <a class="path" href="https://github.com/sarang-kernel/mm3x3-sparse-schemes/blob/678567e161aca89afc6cfd34ccd9b21a44031e35/campaign/archive_work/mm3x3_campaign_archive/data/schemes/s138_variantA_exact.txt"><code>data/schemes/s138_variantA_exact.txt</code></a>,
-<a class="path" href="https://github.com/sarang-kernel/mm3x3-sparse-schemes/blob/678567e161aca89afc6cfd34ccd9b21a44031e35/artifacts/s138_variantB_exact.txt"><code>s138_variantB_exact.txt</code></a> (+ hill-format <code>*_solution.json</code>), each verified against all 729 Brent identities over Q.</p>
+<code>f3orbit_*.json</code>), run folders <a class="path" href="../../files/campaign/phase8/runs/index.html"><code>phase8/runs/</code></a>, logs <a class="path" href="../../files/campaign/phase8/logs/index.html"><code>phase8/logs/</code></a>. New scheme files: <a class="path" href="https://github.com/sarang-kernel/mm3x3-sparse-schemes/blob/5148c82b0da3987cf98d650ec33b8c1ebc5b2d24/campaign/archive_work/mm3x3_campaign_archive/data/schemes/s138_variantA_exact.txt"><code>data/schemes/s138_variantA_exact.txt</code></a>,
+<a class="path" href="https://github.com/sarang-kernel/mm3x3-sparse-schemes/blob/5148c82b0da3987cf98d650ec33b8c1ebc5b2d24/artifacts/s138_variantB_exact.txt"><code>s138_variantB_exact.txt</code></a> (+ hill-format <code>*_solution.json</code>), each verified against all 729 Brent identities over Q.</p>
 <h2 id="1-how-many-138s-we-hold">1. How many 138s we hold</h2>
 <p>A scan of every scheme-like file under <code>Documents/mm3x3-sweeps</code> (5,879 candidates, 1,533 distinct
 contents) found 71 files with support ≤ 138: 25 exact rank-23 files, 22 mod-3, 16 mod-5 and 1 mod-7 files (the rest are the rank-27 schoolbook).  Nothing has support ≤ 137.</p>
@@ -232,7 +233,7 @@ contents) found 71 files with support ≤ 138: 25 exact rank-23 files, 22 mod-3,
 </tr>
 </tbody>
 </table>
-<p>Over F₃ the capped component grows only from 952 to 968 states between caps 156 and 158.  A and B have their own exact components (closed at cap 143: 62,833 and 53,821 states), each again with a single 138.  Rank-24 excursions (<a class="path" href="https://github.com/sarang-kernel/mm3x3-sparse-schemes/blob/678567e161aca89afc6cfd34ccd9b21a44031e35/artifacts/flipbfs_exc.c"><code>flipbfs_exc.c</code></a>, depth 1) from R mod 3 enlarge the home set only to 1,951 states at caps 158/156 (1.66·10⁸ excursions at the top cap): still one 138, nothing ≤ 137.  The four 139 classes have identical mod-5 and mod-7 component sizes and histograms (221 / 4,805 and 409 / 14,817 at caps 143 / 147), one 139 each.</p>
+<p>Over F₃ the capped component grows only from 952 to 968 states between caps 156 and 158.  A and B have their own exact components (closed at cap 143: 62,833 and 53,821 states), each again with a single 138.  Rank-24 excursions (<a class="path" href="../../code/artifacts/flipbfs_exc.c.html"><code>flipbfs_exc.c</code></a>, depth 1) from R mod 3 enlarge the home set only to 1,951 states at caps 158/156 (1.66·10⁸ excursions at the top cap): still one 138, nothing ≤ 137.  The four 139 classes have identical mod-5 and mod-7 component sizes and histograms (221 / 4,805 and 409 / 14,817 at caps 143 / 147), one 139 each.</p>
 <blockquote>
 <p>Re-verified (3 November 2026). An independent implementation in compiled Lean (reverification/phase8_bfs in the repository) reproduces every count of the Z[1/2] table above and of the excursion ladder, counter by counter, and Smirnov's component at cap 144 of Phase 6. The runs dy138_cap138 to dy138_cap144 started from phase5/M5_dyadic/s138_exact.txt, which equals R row for row; schemes/s138_num8.txt holds eight times the coefficients of R and is rejected by the program. &lt;!-- correction p8-bfs-reverified --&gt;</p>
 </blockquote>
@@ -319,7 +320,7 @@ contents) found 71 files with support ≤ 138: 25 exact rank-23 files, 22 mod-3,
 </div>
 <footer class="foot">
 <div class="foot-inner">
-<p>Built from commit <a href="https://github.com/sarang-kernel/mm3x3-sparse-schemes/tree/678567e161aca89afc6cfd34ccd9b21a44031e35"><code>678567e161ac</code></a> of <a href="https://github.com/sarang-kernel/mm3x3-sparse-schemes">sarang-kernel/mm3x3-sparse-schemes</a>, committed 16 December 2026, 04:39 UTC. Code is under the MIT licence; data, text and records are under CC BY 4.0. <a href="../../cite.html">How to cite</a>.</p>
+<p>Built from commit <a href="https://github.com/sarang-kernel/mm3x3-sparse-schemes/tree/5148c82b0da3987cf98d650ec33b8c1ebc5b2d24"><code>5148c82b0da3</code></a> of <a href="https://github.com/sarang-kernel/mm3x3-sparse-schemes">sarang-kernel/mm3x3-sparse-schemes</a>, committed 16 December 2026, 05:33 UTC. Code is under the MIT licence; data, text and records are under CC BY 4.0. <a href="../../cite.html">How to cite</a>.</p>
 </div>
 </footer>
 </body>

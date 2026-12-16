@@ -9,6 +9,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&family=Schibsted+Grotesk:wght@400;500;600&display=swap">
 <link rel="stylesheet" href="../../assets/site.css">
+
 <script defer src="../../assets/site.js"></script>
 </head>
 <body data-root="../../">
@@ -22,7 +23,7 @@
 <div class="frame no-side">
 
 <main id="main" class="main">
-<p class="crumbs"><a href="../index.html">Documents</a> / <a href="../../files/artifacts/index.html">artifacts</a> / REPRODUCE.md</p><p class="meta">4.1 KB. <a href="https://github.com/sarang-kernel/mm3x3-sparse-schemes/blob/678567e161aca89afc6cfd34ccd9b21a44031e35/artifacts/REPRODUCE.md">View on GitHub</a>, <a href="https://raw.githubusercontent.com/sarang-kernel/mm3x3-sparse-schemes/678567e161aca89afc6cfd34ccd9b21a44031e35/artifacts/REPRODUCE.md">raw Markdown</a>.</p><article class="doc"><h1 id="reproducing-the-results">Reproducing the results</h1>
+<p class="crumbs"><a href="../index.html">Documents</a> / <a href="../../files/artifacts/index.html">artifacts</a> / REPRODUCE.md</p><p class="meta">4.1 KB. <a href="https://github.com/sarang-kernel/mm3x3-sparse-schemes/blob/5148c82b0da3987cf98d650ec33b8c1ebc5b2d24/artifacts/REPRODUCE.md">View on GitHub</a>, <a href="https://raw.githubusercontent.com/sarang-kernel/mm3x3-sparse-schemes/5148c82b0da3987cf98d650ec33b8c1ebc5b2d24/artifacts/REPRODUCE.md">raw Markdown</a>.</p><article class="doc"><h1 id="reproducing-the-results">Reproducing the results</h1>
 <h2 id="software">Software</h2>
 <p>The programs are written in Python 3.11 and in C. A Python installation with numpy, scipy and sympy covers the verification programs, the lifting programs and most drivers. The exact rebuild searches need python-sat (the package name on PyPI is python-sat) with its bundled CaDiCaL 1.5.3 and glucose 4 back ends. The constraint-programming and integer-programming searches of Phases 5 and 8 need OR-Tools 9.15 (package ortools). The DRAT proof checks of Phase 3 need drat-trim, whose patched source is included under phase3. The C programs compile with any C99 compiler; on the machine used for the study they were compiled with gcc from the MinGW-w64 distribution shipped with GNU Octave 10.3, usually with the command gcc -O2 -o NAME NAME.c, and some walkers read their parameters from environment variables named in their header. No program needs a network connection. One exception is described in Section 10 of the paper: the generation step of method 112 called a generator service to propose scoring heuristics; the heuristic it produced is stored in phase5/S5_ml_reformulations_process/runs_112/best.py, so the scored run can be repeated without that service.</p>
 <h2 id="checking-a-scheme">Checking a scheme</h2>
@@ -39,7 +40,7 @@
 </div>
 <footer class="foot">
 <div class="foot-inner">
-<p>Built from commit <a href="https://github.com/sarang-kernel/mm3x3-sparse-schemes/tree/678567e161aca89afc6cfd34ccd9b21a44031e35"><code>678567e161ac</code></a> of <a href="https://github.com/sarang-kernel/mm3x3-sparse-schemes">sarang-kernel/mm3x3-sparse-schemes</a>, committed 16 December 2026, 04:39 UTC. Code is under the MIT licence; data, text and records are under CC BY 4.0. <a href="../../cite.html">How to cite</a>.</p>
+<p>Built from commit <a href="https://github.com/sarang-kernel/mm3x3-sparse-schemes/tree/5148c82b0da3987cf98d650ec33b8c1ebc5b2d24"><code>5148c82b0da3</code></a> of <a href="https://github.com/sarang-kernel/mm3x3-sparse-schemes">sarang-kernel/mm3x3-sparse-schemes</a>, committed 16 December 2026, 05:33 UTC. Code is under the MIT licence; data, text and records are under CC BY 4.0. <a href="../../cite.html">How to cite</a>.</p>
 </div>
 </footer>
 </body>

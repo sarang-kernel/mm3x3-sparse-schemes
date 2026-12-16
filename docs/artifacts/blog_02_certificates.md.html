@@ -9,6 +9,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&family=Schibsted+Grotesk:wght@400;500;600&display=swap">
 <link rel="stylesheet" href="../../assets/site.css">
+
 <script defer src="../../assets/site.js"></script>
 </head>
 <body data-root="../../">
@@ -22,7 +23,7 @@
 <div class="frame no-side">
 
 <main id="main" class="main">
-<p class="crumbs"><a href="../index.html">Documents</a> / <a href="../../files/artifacts/index.html">artifacts</a> / blog_02_certificates.md</p><p class="meta">3.4 KB. <a href="https://github.com/sarang-kernel/mm3x3-sparse-schemes/blob/678567e161aca89afc6cfd34ccd9b21a44031e35/artifacts/blog_02_certificates.md">View on GitHub</a>, <a href="https://raw.githubusercontent.com/sarang-kernel/mm3x3-sparse-schemes/678567e161aca89afc6cfd34ccd9b21a44031e35/artifacts/blog_02_certificates.md">raw Markdown</a>.</p><article class="doc"><h1 id="part-2--certificates-proving-there-is-nothing-nearby">Part 2 — Certificates: proving there is nothing nearby</h1>
+<p class="crumbs"><a href="../index.html">Documents</a> / <a href="../../files/artifacts/index.html">artifacts</a> / blog_02_certificates.md</p><p class="meta">3.4 KB. <a href="https://github.com/sarang-kernel/mm3x3-sparse-schemes/blob/5148c82b0da3987cf98d650ec33b8c1ebc5b2d24/artifacts/blog_02_certificates.md">View on GitHub</a>, <a href="https://raw.githubusercontent.com/sarang-kernel/mm3x3-sparse-schemes/5148c82b0da3987cf98d650ec33b8c1ebc5b2d24/artifacts/blog_02_certificates.md">raw Markdown</a>.</p><article class="doc"><h1 id="part-2--certificates-proving-there-is-nothing-nearby">Part 2 — Certificates: proving there is nothing nearby</h1>
 <p>Local search tells you where it got stuck. Exact search can tell you that nothing better exists within a stated distance. We used a SAT solver for the latter: fix most of a scheme's 23 products, free a few, and ask whether the freed ones can be rebuilt with fewer nonzeros in total, modulo a prime. UNSAT is a theorem about that neighbourhood.</p>
 <h2 id="pre-registration-and-gates">Pre-registration and gates</h2>
 <p>Every sweep was pre-registered: the instance set, the limits, the stop rules, and what each outcome would mean, written and saved before launch. Every sweep had gates: rebuild random subsets back to the scheme's own support (must succeed), confirm UNSAT on cases independently known to be UNSAT, and, from the 139-sweep onward, recover a <em>known improvement</em> — a copy of the scheme deliberately made worse by one flip must be repaired to a lower support. Timeouts were never counted as UNSAT; they were finished in declared resumption launches or reported as unresolved.</p>
@@ -91,13 +92,13 @@
 <p><img src="%7B%7Bartifact:art_1e87cf3a-2f66-41ed-9453-c76909f1794b%7D%7D" alt="Speed-up" /></p>
 <h2 id="what-the-certificates-do-not-say">What the certificates do not say</h2>
 <p>They say nothing about schemes with thirds beyond radius 4, nothing about changes of six or more products, and nothing about schemes far from every known one. Part 4 explains why that last gap is the one that matters.</p>
-<p><a href="03_search.md">Next: Part 3 — Searching without a map</a></p>
+<p><a href="https://github.com/sarang-kernel/mm3x3-sparse-schemes/tree/5148c82b0da3987cf98d650ec33b8c1ebc5b2d24/artifacts">Next: Part 3 — Searching without a map</a></p>
 </article>
 </main>
 </div>
 <footer class="foot">
 <div class="foot-inner">
-<p>Built from commit <a href="https://github.com/sarang-kernel/mm3x3-sparse-schemes/tree/678567e161aca89afc6cfd34ccd9b21a44031e35"><code>678567e161ac</code></a> of <a href="https://github.com/sarang-kernel/mm3x3-sparse-schemes">sarang-kernel/mm3x3-sparse-schemes</a>, committed 16 December 2026, 04:39 UTC. Code is under the MIT licence; data, text and records are under CC BY 4.0. <a href="../../cite.html">How to cite</a>.</p>
+<p>Built from commit <a href="https://github.com/sarang-kernel/mm3x3-sparse-schemes/tree/5148c82b0da3987cf98d650ec33b8c1ebc5b2d24"><code>5148c82b0da3</code></a> of <a href="https://github.com/sarang-kernel/mm3x3-sparse-schemes">sarang-kernel/mm3x3-sparse-schemes</a>, committed 16 December 2026, 05:33 UTC. Code is under the MIT licence; data, text and records are under CC BY 4.0. <a href="../../cite.html">How to cite</a>.</p>
 </div>
 </footer>
 </body>

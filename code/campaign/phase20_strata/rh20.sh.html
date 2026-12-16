@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>rh20.sh | Sparse rank-23 schemes</title>
+<meta name="description" content="Record of a computational search for sparse rank-23 schemes for 3x3 matrix multiplication: results, certificates, data and failures.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&family=Schibsted+Grotesk:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="../../../assets/site.css">
+<link rel="stylesheet" href="../../../assets/code.css">
+<script defer src="../../../assets/site.js"></script>
+</head>
+<body data-root="../../../">
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+<div class="top-inner">
+<a class="brand" href="../../../index.html">Sparse rank-23 schemes<span class="brand-sub"> for 3×3 matrix multiplication</span></a>
+<nav class="nav" aria-label="Site"><a href="../../../index.html">Overview</a><a href="../../../results.html">Results</a><a href="../../../paper.html">Paper</a><a href="../../../report/index.html">Report</a><a href="../../../phases.html">Phases</a><a href="../../../schemes.html">Schemes</a><a href="../../../ledger.html">Ledger</a><a href="../../../docs/index.html">Documents</a><a href="../../../files/index.html" aria-current="page">Files</a><a href="../../../figures.html">Figures</a><a href="../../../references.html">References</a><a href="../../../downloads.html">Downloads</a><a href="../../../search.html">Search</a></nav>
+</div>
+</header>
+<div class="frame no-side">
+
+<main id="main" class="main">
+<p class="crumbs"><a href="../../../files/index.html">repository</a> / <a href="../../../files/campaign/phase20_strata/index.html">campaign/phase20_strata</a></p><h1 class="file-h">rh20.sh</h1><p class="meta">116 lines, 7.1 KB. <a href="https://github.com/sarang-kernel/mm3x3-sparse-schemes/blob/5148c82b0da3987cf98d650ec33b8c1ebc5b2d24/campaign/phase20_strata/rh20.sh">View on GitHub</a>, <a href="https://raw.githubusercontent.com/sarang-kernel/mm3x3-sparse-schemes/5148c82b0da3987cf98d650ec33b8c1ebc5b2d24/campaign/phase20_strata/rh20.sh">raw file</a>.</p><div class="code wide"><div class="hl"><pre><span></span><span class="ch">#!/bin/bash</span>
+<span class="c1"># rh20.sh -- the rehearsal of Phase 20 (PREREG_phase20.md Section 9; rows not credited; at most 120 CPU-h, counted in</span>
+<span class="c1"># "used").  Runs in ../phase20_rehearsal (a copy made by make_cores20.sh with its own controls), never in ../phase20_cores.</span>
+<span class="c1">#   1. check_cores20.sh on the rehearsal copy; the set files of make_sets20.py written into rh/sets (the same files the</span>
+<span class="c1">#      driver writes at its first start: E20_RH.json, five sets: the two costliest credited Q3 sets of S42, one V1 set of</span>
+<span class="c1">#      the cegar class, a credited set with at least 400 Q3 patterns, the longest E17_T closure; E20_RH_TC.json, a TC set of</span>
+<span class="c1">#      s = 42 at budget 138).</span>
+<span class="c1">#   2. E20_RH_TC (W 1, budget 138, CPU cap 20 h) and E20_RH (W 5, budget 137, CPU cap 100 h) run at the same time with</span>
+<span class="c1">#      run_q14.sh; every 30 s the resident memory of each worker's process tree (an "r14c.py run" process and its</span>
+<span class="c1">#      descendants: the cegar and xcore children) is sampled into rh/mem.tsv.</span>
+<span class="c1">#   3. rh/rehearsal20.json: the rows (status, cpu_s, cegar_s, time after the cegar step), the TC check (SOLVED with a valid</span>
+<span class="c1">#      support-138 scheme on R's pattern), the longest E17_T closure's status against E17_T's, the code SHA-256 of the</span>
+<span class="c1">#      headers against CODE20, the CPU used, the peak memory of a worker tree and W20 = min(64, floor(460 GiB / (1.5 x</span>
+<span class="c1">#      peak))); rh/w20 holds W20 (read by p20_driver.sh; pinned).  Exit 0 if every check passes, 1 otherwise.</span>
+<span class="c1"># Usage (from campaign/phase20_strata): bash rh20.sh   (one run; refuses to start if rh/ exists)</span>
+<span class="nb">set</span><span class="w"> </span>-u
+<span class="nv">HERE</span><span class="o">=</span><span class="k">$(</span><span class="nb">cd</span><span class="w"> </span><span class="s2">"</span><span class="k">$(</span>dirname<span class="w"> </span><span class="s2">"</span><span class="nv">$0</span><span class="s2">"</span><span class="k">)</span><span class="s2">"</span><span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="nb">pwd</span><span class="w"> </span>-P<span class="k">)</span>
+<span class="nv">RHD</span><span class="o">=</span><span class="k">$(</span><span class="nb">cd</span><span class="w"> </span><span class="s2">"</span><span class="nv">$HERE</span><span class="s2">/../phase20_rehearsal"</span><span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="nb">pwd</span><span class="w"> </span>-P<span class="k">)</span><span class="w"> </span><span class="o">||</span><span class="w"> </span><span class="o">{</span><span class="w"> </span><span class="nb">echo</span><span class="w"> </span><span class="s2">"no ../phase20_rehearsal"</span><span class="p">;</span><span class="w"> </span><span class="nb">exit</span><span class="w"> </span><span class="m">1</span><span class="p">;</span><span class="w"> </span><span class="o">}</span>
+<span class="nv">OUT</span><span class="o">=</span><span class="s2">"</span><span class="nv">$HERE</span><span class="s2">/rh"</span>
+<span class="o">[</span><span class="w"> </span>!<span class="w"> </span>-e<span class="w"> </span><span class="s2">"</span><span class="nv">$OUT</span><span class="s2">"</span><span class="w"> </span><span class="o">]</span><span class="w"> </span><span class="o">||</span><span class="w"> </span><span class="o">{</span><span class="w"> </span><span class="nb">echo</span><span class="w"> </span><span class="s2">"</span><span class="nv">$OUT</span><span class="s2"> exists"</span><span class="p">;</span><span class="w"> </span><span class="nb">exit</span><span class="w"> </span><span class="m">1</span><span class="p">;</span><span class="w"> </span><span class="o">}</span>
+<span class="nb">set</span><span class="w"> </span>+u<span class="p">;</span><span class="w"> </span><span class="nb">source</span><span class="w"> </span><span class="s2">"</span><span class="si">${</span><span class="nv">P20_ENV</span><span class="k">:-</span><span class="p">/ephemeral/sarang/env.sh</span><span class="si">}</span><span class="s2">"</span><span class="p">;</span><span class="w"> </span><span class="nb">set</span><span class="w"> </span>-u
+<span class="nb">export</span><span class="w"> </span><span class="nv">PYTHONPATH</span><span class="o">=</span><span class="si">${</span><span class="nv">P20_PYTHONPATH</span><span class="k">:-</span><span class="p">/ephemeral/sarang/envs/satlib</span><span class="si">}</span>
+<span class="nb">export</span><span class="w"> </span><span class="nv">OPENBLAS_NUM_THREADS</span><span class="o">=</span><span class="m">1</span><span class="w"> </span><span class="nv">OMP_NUM_THREADS</span><span class="o">=</span><span class="m">1</span><span class="w"> </span><span class="nv">MKL_NUM_THREADS</span><span class="o">=</span><span class="m">1</span><span class="w"> </span><span class="nv">NUMEXPR_NUM_THREADS</span><span class="o">=</span><span class="m">1</span><span class="w"> </span><span class="nv">VECLIB_MAXIMUM_THREADS</span><span class="o">=</span><span class="m">1</span><span class="w"> </span><span class="nv">GOTO_NUM_THREADS</span><span class="o">=</span><span class="m">1</span>
+<span class="nv">P14RUN</span><span class="o">=</span><span class="si">${</span><span class="nv">P20_P14RUN</span><span class="k">:-</span><span class="p">/data/ruchita-v2/runs/P14_cores_20261121/campaign/phase14_cores</span><span class="si">}</span>
+mkdir<span class="w"> </span>-p<span class="w"> </span><span class="s2">"</span><span class="nv">$OUT</span><span class="s2">/sets"</span>
+<span class="nv">LOG</span><span class="o">=</span><span class="s2">"</span><span class="nv">$OUT</span><span class="s2">/rh20.log"</span>
+say<span class="o">()</span><span class="w"> </span><span class="o">{</span><span class="w"> </span><span class="nb">echo</span><span class="w"> </span><span class="s2">"</span><span class="k">$(</span>date<span class="w"> </span>-u<span class="w"> </span>+%FT%TZ<span class="k">)</span><span class="s2"> </span><span class="nv">$*</span><span class="s2">"</span><span class="w"> </span><span class="p">|</span><span class="w"> </span>tee<span class="w"> </span>-a<span class="w"> </span><span class="s2">"</span><span class="nv">$LOG</span><span class="s2">"</span><span class="p">;</span><span class="w"> </span><span class="o">}</span>
+bash<span class="w"> </span><span class="s2">"</span><span class="nv">$HERE</span><span class="s2">/check_cores20.sh"</span><span class="w"> </span><span class="s2">"</span><span class="nv">$RHD</span><span class="s2">"</span><span class="w"> </span>&gt;&gt;<span class="w"> </span><span class="s2">"</span><span class="nv">$LOG</span><span class="s2">"</span><span class="w"> </span><span class="m">2</span>&gt;<span class="p">&amp;</span><span class="m">1</span><span class="w"> </span><span class="o">||</span><span class="w"> </span><span class="o">{</span><span class="w"> </span>say<span class="w"> </span><span class="s2">"the rehearsal copy fails check_cores20.sh"</span><span class="p">;</span><span class="w"> </span><span class="nb">exit</span><span class="w"> </span><span class="m">1</span><span class="p">;</span><span class="w"> </span><span class="o">}</span>
+<span class="o">[</span><span class="w"> </span>-f<span class="w"> </span><span class="s2">"</span><span class="nv">$RHD</span><span class="s2">/controls.json"</span><span class="w"> </span><span class="o">]</span><span class="w"> </span><span class="o">||</span><span class="w"> </span><span class="o">{</span><span class="w"> </span>say<span class="w"> </span><span class="s2">"the rehearsal copy has no controls.json"</span><span class="p">;</span><span class="w"> </span><span class="nb">exit</span><span class="w"> </span><span class="m">1</span><span class="p">;</span><span class="w"> </span><span class="o">}</span>
+python<span class="w"> </span><span class="s2">"</span><span class="nv">$HERE</span><span class="s2">/make_sets20.py"</span><span class="w"> </span><span class="s2">"</span><span class="nv">$HERE</span><span class="s2">/../phase14_cores"</span><span class="w"> </span><span class="s2">"</span><span class="nv">$HERE</span><span class="s2">/../phase17_cores"</span><span class="w"> </span><span class="s2">"</span><span class="nv">$HERE</span><span class="s2">/../phase16_r6"</span><span class="w"> </span><span class="s2">"</span><span class="nv">$HERE</span><span class="s2">/../phase17_closure"</span><span class="w"> </span><span class="se">\</span>
+<span class="w">  </span><span class="s2">"</span><span class="nv">$P14RUN</span><span class="s2">/C2_Q3"</span><span class="w"> </span><span class="s2">"</span><span class="nv">$OUT</span><span class="s2">/sets"</span><span class="w"> </span>&gt;&gt;<span class="w"> </span><span class="s2">"</span><span class="nv">$LOG</span><span class="s2">"</span><span class="w"> </span><span class="m">2</span>&gt;<span class="p">&amp;</span><span class="m">1</span><span class="w"> </span><span class="o">||</span><span class="w"> </span><span class="o">{</span><span class="w"> </span>say<span class="w"> </span><span class="s2">"make_sets20.py failed"</span><span class="p">;</span><span class="w"> </span><span class="nb">exit</span><span class="w"> </span><span class="m">1</span><span class="p">;</span><span class="w"> </span><span class="o">}</span>
+<span class="o">(</span><span class="w"> </span><span class="nb">cd</span><span class="w"> </span><span class="s2">"</span><span class="nv">$OUT</span><span class="s2">/sets"</span><span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span>sha256sum<span class="w"> </span>*.json<span class="w"> </span>&gt;<span class="w"> </span>../sets.sha256<span class="w"> </span><span class="o">)</span>
+sampler<span class="o">()</span><span class="w"> </span><span class="o">{</span><span class="w">  </span><span class="c1"># every 30 s: one line per worker tree: time, worker pid, summed RSS (KiB) of the tree, processes in the tree</span>
+<span class="w">  </span><span class="k">while</span><span class="w"> </span>true<span class="p">;</span><span class="w"> </span><span class="k">do</span>
+<span class="w">    </span>ps<span class="w"> </span>-ww<span class="w"> </span>-u<span class="w"> </span><span class="s2">"</span><span class="k">$(</span>id<span class="w"> </span>-u<span class="k">)</span><span class="s2">"</span><span class="w"> </span>-o<span class="w"> </span><span class="nv">pid</span><span class="o">=</span>,ppid<span class="o">=</span>,rss<span class="o">=</span>,args<span class="o">=</span><span class="w"> </span><span class="p">|</span><span class="w"> </span>python3<span class="w"> </span>-c<span class="w"> </span><span class="s1">'</span>
+<span class="s1">import os, sys, time</span>
+<span class="s1">rhd = sys.argv[1]; P = {}</span>
+<span class="s1">for l in sys.stdin:</span>
+<span class="s1">    f = l.split(None, 3)</span>
+<span class="s1">    if len(f) &lt; 4:</span>
+<span class="s1">        continue</span>
+<span class="s1">    P[int(f[0])] = (int(f[1]), int(f[2]), f[3])</span>
+<span class="s1">def cwd(p):</span>
+<span class="s1">    try:</span>
+<span class="s1">        return os.path.realpath("/proc/%d/cwd" % p)</span>
+<span class="s1">    except OSError:</span>
+<span class="s1">        return ""</span>
+<span class="s1">roots = [p for p, (pp, r, a) in P.items() if "r14c.py run" in a and cwd(p).startswith(rhd)]</span>
+<span class="s1">kids = {}</span>
+<span class="s1">for p, (pp, r, a) in P.items():</span>
+<span class="s1">    kids.setdefault(pp, []).append(p)</span>
+<span class="s1">t = time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())</span>
+<span class="s1">for w in roots:</span>
+<span class="s1">    st, tot, n = [w], 0, 0</span>
+<span class="s1">    while st:</span>
+<span class="s1">        p = st.pop(); tot += P[p][1]; n += 1; st += kids.get(p, [])</span>
+<span class="s1">    print("%s\t%d\t%d\t%d" % (t, w, tot, n))</span>
+<span class="s1">'</span><span class="w"> </span><span class="s2">"</span><span class="nv">$RHD</span><span class="s2">"</span><span class="w"> </span>&gt;&gt;<span class="w"> </span><span class="s2">"</span><span class="nv">$OUT</span><span class="s2">/mem.tsv"</span>
+<span class="w">    </span>sleep<span class="w"> </span><span class="m">30</span>
+<span class="w">  </span><span class="k">done</span>
+<span class="o">}</span>
+sampler<span class="w"> </span><span class="p">&amp;</span><span class="w"> </span><span class="nv">spid</span><span class="o">=</span><span class="nv">$!</span>
+<span class="nb">trap</span><span class="w"> </span><span class="s1">'kill "$spid" 2&gt; /dev/null'</span><span class="w"> </span>EXIT
+say<span class="w"> </span><span class="s2">"start: E20_RH_TC (W 1, budget 138, cap 20 h) and E20_RH (W 5, budget 137, cap 100 h) in </span><span class="nv">$RHD</span><span class="s2">"</span>
+<span class="o">(</span><span class="w"> </span><span class="nb">cd</span><span class="w"> </span><span class="s2">"</span><span class="nv">$RHD</span><span class="s2">"</span><span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span>bash<span class="w"> </span>run_q14.sh<span class="w"> </span>E20_RH_TC<span class="w"> </span>R<span class="w"> </span><span class="m">6</span><span class="w"> </span><span class="m">138</span><span class="w"> </span><span class="m">1</span><span class="w"> </span><span class="m">5000</span><span class="w"> </span>-<span class="w"> </span><span class="m">226</span><span class="w"> </span><span class="m">20</span><span class="w"> </span><span class="s2">"</span><span class="nv">$OUT</span><span class="s2">/sets/E20_RH_TC.json"</span><span class="w"> </span><span class="o">)</span><span class="w"> </span>&gt;<span class="w"> </span><span class="s2">"</span><span class="nv">$OUT</span><span class="s2">/run_tc.out"</span><span class="w"> </span><span class="m">2</span>&gt;<span class="p">&amp;</span><span class="m">1</span><span class="w"> </span><span class="p">&amp;</span><span class="w"> </span><span class="nv">p1</span><span class="o">=</span><span class="nv">$!</span>
+<span class="o">(</span><span class="w"> </span><span class="nb">cd</span><span class="w"> </span><span class="s2">"</span><span class="nv">$RHD</span><span class="s2">"</span><span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span>bash<span class="w"> </span>run_q14.sh<span class="w"> </span>E20_RH<span class="w"> </span>R<span class="w"> </span><span class="m">6</span><span class="w"> </span><span class="m">137</span><span class="w"> </span><span class="m">5</span><span class="w"> </span><span class="m">5000</span><span class="w"> </span>-<span class="w"> </span><span class="m">225</span><span class="w"> </span><span class="m">100</span><span class="w"> </span><span class="s2">"</span><span class="nv">$OUT</span><span class="s2">/sets/E20_RH.json"</span><span class="w"> </span><span class="o">)</span><span class="w"> </span>&gt;<span class="w"> </span><span class="s2">"</span><span class="nv">$OUT</span><span class="s2">/run_rh.out"</span><span class="w"> </span><span class="m">2</span>&gt;<span class="p">&amp;</span><span class="m">1</span><span class="w"> </span><span class="p">&amp;</span><span class="w"> </span><span class="nv">p2</span><span class="o">=</span><span class="nv">$!</span>
+<span class="nb">wait</span><span class="w"> </span><span class="nv">$p1</span><span class="p">;</span><span class="w"> </span><span class="nv">r1</span><span class="o">=</span><span class="nv">$?</span><span class="p">;</span><span class="w"> </span><span class="nb">wait</span><span class="w"> </span><span class="nv">$p2</span><span class="p">;</span><span class="w"> </span><span class="nv">r2</span><span class="o">=</span><span class="nv">$?</span>
+<span class="nb">kill</span><span class="w"> </span><span class="s2">"</span><span class="nv">$spid</span><span class="s2">"</span><span class="w"> </span><span class="m">2</span>&gt;<span class="w"> </span>/dev/null<span class="p">;</span><span class="w"> </span><span class="nb">trap</span><span class="w"> </span>-<span class="w"> </span>EXIT
+say<span class="w"> </span><span class="s2">"run_q14.sh exits: E20_RH_TC </span><span class="nv">$r1</span><span class="s2">, E20_RH </span><span class="nv">$r2</span><span class="s2">"</span>
+python<span class="w"> </span>-<span class="w"> </span><span class="s2">"</span><span class="nv">$HERE</span><span class="s2">"</span><span class="w"> </span><span class="s2">"</span><span class="nv">$RHD</span><span class="s2">"</span><span class="w"> </span><span class="s2">"</span><span class="nv">$OUT</span><span class="s2">"</span><span class="w"> </span><span class="s2">"</span><span class="nv">$r1</span><span class="s2">"</span><span class="w"> </span><span class="s2">"</span><span class="nv">$r2</span><span class="s2">"</span><span class="w"> </span><span class="s">&lt;&lt;'EOF' | tee -a "$LOG"</span>
+<span class="s">import glob, json, math, os, sys</span>
+<span class="s">here, rhd, out, r1, r2 = sys.argv[1], sys.argv[2], sys.argv[3], int(sys.argv[4]), int(sys.argv[5])</span>
+<span class="s">sys.path.insert(0, here)</span>
+<span class="s">import summarize20 as S</span>
+<span class="s">m = json.load(open(os.path.join(out, "sets", "manifest20.json")))</span>
+<span class="s">res = dict(exits=dict(E20_RH_TC=r1, E20_RH=r2), checks={}, rows={})</span>
+<span class="s">cpu = 0.0</span>
+<span class="s">for name in ("E20_RH_TC", "E20_RH"):</span>
+<span class="s">    q = os.path.join(rhd, name)</span>
+<span class="s">    cpu += sum(json.load(open(f))["cpu_s"] for f in glob.glob(os.path.join(q, "cpu_*.json")))</span>
+<span class="s">    hdrs, by, _ = S.S14.final_rows(q)</span>
+<span class="s">    res["checks"][name + "_code_sha256"] = bool(hdrs) and all(h.get("code_sha256") == S.CODE20 for h in hdrs)</span>
+<span class="s">    res["checks"][name + "_all_sets_have_rows"] = sorted(map(list, by)) == sorted(json.load(open(os.path.join(out, "sets", name + ".json"))))</span>
+<span class="s">    for F, r in sorted(by.items()):</span>
+<span class="s">        res["rows"][S.key(F)] = dict(qdir=name, status=r["status"], reason=S.S17.reason_of(r), cpu_s=r.get("cpu_s"), cegar_s=r.get("cegar_s"),</span>
+<span class="s">                                    after_cegar_s=S.time_after_cegar(r), classes=S.classes_of(r), patterns=r.get("patterns"),</span>
+<span class="s">                                    kinds=[list(k) for k in S.S16.solved_kinds(r)] if r["status"] == "SOLVED" else [])</span>
+<span class="s">tc = [v for v in res["rows"].values() if v["qdir"] == "E20_RH_TC"]</span>
+<span class="s">res["checks"]["tc_solved_R_138"] = len(tc) == 1 and any(k[0] == "R" and k[1] == 138 and k[2] for k in tc[0]["kinds"])</span>
+<span class="s">res["checks"]["no_support_137"] = not any(k[1] &lt;= 137 and k[2] for v in res["rows"].values() for k in v["kinds"])</span>
+<span class="s">if not res["checks"]["no_support_137"] or glob.glob(os.path.join(rhd, "E20_RH", "HIT_*.json")):</span>
+<span class="s">    json.dump(res["rows"], open(os.path.join(out, "ALERT_RH_HIT.json"), "w"), indent=1)     # a hit in the rehearsal: alert</span>
+<span class="s">    print("ALERT: a SOLVED row of support &lt;= 137 or a HIT file in the rehearsal (rh/ALERT_RH_HIT.json)")</span>
+<span class="s">lf = S.key(m["rehearsal"]["e17t_longest"])</span>
+<span class="s">e17t = S.S14.final_rows(os.path.join(here, "..", "phase17_cores", "E17_T"))[1]</span>
+<span class="s">want = e17t[S.unkey(lf)]["status"]</span>
+<span class="s">assert want == m["rehearsal"]["e17t_longest_status"], (want, m["rehearsal"]["e17t_longest_status"])</span>
+<span class="s">got = res["rows"].get(lf, {}).get("status")</span>
+<span class="s">res["checks"]["longest_E17_T_closure_status"] = got == want</span>
+<span class="s">res["longest_E17_T_closure"] = dict(freed=lf, phase17=want, rehearsal=got)</span>
+<span class="s">res["cpu_h"] = round(cpu / 3600, 2)</span>
+<span class="s">res["checks"]["cpu_within_120_h"] = res["cpu_h"] &lt;= 120.0</span>
+<span class="s">peak = 0</span>
+<span class="s">for l in open(os.path.join(out, "mem.tsv")) if os.path.exists(os.path.join(out, "mem.tsv")) else []:</span>
+<span class="s">    f = l.split("\t")</span>
+<span class="s">    peak = max(peak, int(f[2]))</span>
+<span class="s">res["peak_worker_tree_rss_gib"] = round(peak / 2 ** 20, 2)</span>
+<span class="s">res["w20"] = min(64, int(460 / (1.5 * peak / 2 ** 20))) if peak else 64</span>
+<span class="s">res["checks"]["memory_sampled"] = peak &gt; 0</span>
+<span class="s">res["ok"] = all(res["checks"].values()) and r1 == 0 and r2 == 0</span>
+<span class="s">json.dump(res, open(os.path.join(out, "rehearsal20.json"), "w"), indent=1)</span>
+<span class="s">open(os.path.join(out, "w20"), "w").write("%d\n" % res["w20"])</span>
+<span class="s">print(json.dumps(dict(ok=res["ok"], checks=res["checks"], cpu_h=res["cpu_h"], peak_gib=res["peak_worker_tree_rss_gib"], w20=res["w20"])))</span>
+<span class="s">sys.exit(0 if res["ok"] else 1)</span>
+<span class="s">EOF</span>
+</pre></div>
+</div>
+</main>
+</div>
+<footer class="foot">
+<div class="foot-inner">
+<p>Built from commit <a href="https://github.com/sarang-kernel/mm3x3-sparse-schemes/tree/5148c82b0da3987cf98d650ec33b8c1ebc5b2d24"><code>5148c82b0da3</code></a> of <a href="https://github.com/sarang-kernel/mm3x3-sparse-schemes">sarang-kernel/mm3x3-sparse-schemes</a>, committed 16 December 2026, 05:33 UTC. Code is under the MIT licence; data, text and records are under CC BY 4.0. <a href="../../../cite.html">How to cite</a>.</p>
+</div>
+</footer>
+</body>
+</html>

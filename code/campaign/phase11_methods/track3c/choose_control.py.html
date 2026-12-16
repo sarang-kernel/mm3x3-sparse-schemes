@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>choose_control.py | Sparse rank-23 schemes</title>
+<meta name="description" content="Record of a computational search for sparse rank-23 schemes for 3x3 matrix multiplication: results, certificates, data and failures.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&family=Schibsted+Grotesk:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="../../../../assets/site.css">
+<link rel="stylesheet" href="../../../../assets/code.css">
+<script defer src="../../../../assets/site.js"></script>
+</head>
+<body data-root="../../../../">
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+<div class="top-inner">
+<a class="brand" href="../../../../index.html">Sparse rank-23 schemes<span class="brand-sub"> for 3×3 matrix multiplication</span></a>
+<nav class="nav" aria-label="Site"><a href="../../../../index.html">Overview</a><a href="../../../../results.html">Results</a><a href="../../../../paper.html">Paper</a><a href="../../../../report/index.html">Report</a><a href="../../../../phases.html">Phases</a><a href="../../../../schemes.html">Schemes</a><a href="../../../../ledger.html">Ledger</a><a href="../../../../docs/index.html">Documents</a><a href="../../../../files/index.html" aria-current="page">Files</a><a href="../../../../figures.html">Figures</a><a href="../../../../references.html">References</a><a href="../../../../downloads.html">Downloads</a><a href="../../../../search.html">Search</a></nav>
+</div>
+</header>
+<div class="frame no-side">
+
+<main id="main" class="main">
+<p class="crumbs"><a href="../../../../files/index.html">repository</a> / <a href="../../../../files/campaign/phase11_methods/track3c/index.html">campaign/phase11_methods/track3c</a></p><h1 class="file-h">choose_control.py</h1><p class="meta">79 lines, 3.3 KB. <a href="https://github.com/sarang-kernel/mm3x3-sparse-schemes/blob/5148c82b0da3987cf98d650ec33b8c1ebc5b2d24/campaign/phase11_methods/track3c/choose_control.py">View on GitHub</a>, <a href="https://raw.githubusercontent.com/sarang-kernel/mm3x3-sparse-schemes/5148c82b0da3987cf98d650ec33b8c1ebc5b2d24/campaign/phase11_methods/track3c/choose_control.py">raw file</a>.</p><div class="code wide"><div class="hl"><pre><span></span><span class="sd">"""choose_control.py -- builds the shared stronger positive control C2 for the T31-T40 sub-methods (run once, before any</span>
+<span class="sd">configuration).  Rule (declared before running): draw 8 integer-collection schemes of support 144-150 (seed 20261104,</span>
+<span class="sd">allowed starts); run the greedy+plateau baseline (run_config.baseline_greedy, integer flips |entry| &lt;= 2, t = +-1) for 15 s on</span>
+<span class="sd">each; on the schemes it does NOT bring to &lt;= 139, run two reference searches (parent GWW T40 config and STUN with the corrected</span>
+<span class="sd">temperature feedback, 30 s each); the control set is the first 4 schemes that the baseline fails on and a reference search</span>
+<span class="sd">brings to &lt;= 139 (reachability shown by a run, never told to the configurations).  If fewer than 4 qualify, the set is filled</span>
+<span class="sd">with baseline-failed schemes whose best reference value is lowest, and the target of those is that value.</span>
+<span class="sd">Output: track3c/control_set.json (selection log in logs/choose_control.jsonl)."""</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">json</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">os</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">random</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">sys</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">time</span>
+
+<span class="n">HERE</span> <span class="o">=</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">dirname</span><span class="p">(</span><span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">abspath</span><span class="p">(</span><span class="vm">__file__</span><span class="p">))</span>
+<span class="n">sys</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">insert</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="n">HERE</span><span class="p">)</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">run_config</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">RC</span>  <span class="c1"># noqa: E402  (installs the track3c engine as 'flipcore')</span>
+<span class="n">fc</span> <span class="o">=</span> <span class="n">RC</span><span class="o">.</span><span class="n">fc</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">log</span><span class="p">(</span><span class="o">**</span><span class="n">kw</span><span class="p">):</span>
+    <span class="n">kw</span><span class="p">[</span><span class="s2">"time"</span><span class="p">]</span> <span class="o">=</span> <span class="n">time</span><span class="o">.</span><span class="n">strftime</span><span class="p">(</span><span class="s2">"%Y-%m-</span><span class="si">%d</span><span class="s2"> %H:%M:%S"</span><span class="p">)</span>
+    <span class="k">with</span> <span class="nb">open</span><span class="p">(</span><span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">HERE</span><span class="p">,</span> <span class="s2">"logs"</span><span class="p">,</span> <span class="s2">"choose_control.jsonl"</span><span class="p">),</span> <span class="s2">"a"</span><span class="p">)</span> <span class="k">as</span> <span class="n">f</span><span class="p">:</span>
+        <span class="n">f</span><span class="o">.</span><span class="n">write</span><span class="p">(</span><span class="n">json</span><span class="o">.</span><span class="n">dumps</span><span class="p">(</span><span class="n">kw</span><span class="p">,</span> <span class="n">default</span><span class="o">=</span><span class="nb">str</span><span class="p">)</span> <span class="o">+</span> <span class="s2">"</span><span class="se">\n</span><span class="s2">"</span><span class="p">)</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">run</span><span class="p">(</span><span class="n">core</span><span class="p">,</span> <span class="n">M</span><span class="p">,</span> <span class="n">prods</span><span class="p">,</span> <span class="n">secs</span><span class="p">,</span> <span class="n">seed</span><span class="p">):</span>
+    <span class="n">fc</span><span class="o">.</span><span class="n">configure</span><span class="p">(</span><span class="n">RC</span><span class="o">.</span><span class="n">BASE</span><span class="p">)</span>
+    <span class="n">rng</span> <span class="o">=</span> <span class="n">random</span><span class="o">.</span><span class="n">Random</span><span class="p">(</span><span class="n">seed</span><span class="p">)</span>
+    <span class="n">rec</span> <span class="o">=</span> <span class="n">fc</span><span class="o">.</span><span class="n">Recorder</span><span class="p">(</span><span class="s2">"cc"</span><span class="p">)</span>
+    <span class="n">st</span> <span class="o">=</span> <span class="n">fc</span><span class="o">.</span><span class="n">State</span><span class="p">(</span><span class="n">prods</span><span class="p">)</span>
+    <span class="n">RC</span><span class="o">.</span><span class="n">call_core</span><span class="p">(</span><span class="n">M</span><span class="p">,</span> <span class="nb">dict</span><span class="p">(</span><span class="n">core</span><span class="o">=</span><span class="n">core</span><span class="p">),</span> <span class="n">st</span><span class="p">,</span> <span class="n">rec</span><span class="p">,</span> <span class="n">time</span><span class="o">.</span><span class="n">time</span><span class="p">()</span> <span class="o">+</span> <span class="n">secs</span><span class="p">,</span> <span class="n">rng</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">rec</span><span class="o">.</span><span class="n">best</span><span class="p">,</span> <span class="n">rec</span><span class="o">.</span><span class="n">best_time</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">main</span><span class="p">():</span>
+    <span class="n">fc</span><span class="o">.</span><span class="n">configure</span><span class="p">(</span><span class="n">RC</span><span class="o">.</span><span class="n">BASE</span><span class="p">)</span>
+    <span class="n">sup</span> <span class="o">=</span> <span class="n">fc</span><span class="o">.</span><span class="n">hks_supports</span><span class="p">()</span>
+    <span class="n">pool</span> <span class="o">=</span> <span class="n">RC</span><span class="o">.</span><span class="n">harness</span><span class="o">.</span><span class="n">hks_pool</span><span class="p">(</span><span class="mi">144</span><span class="p">,</span> <span class="mi">150</span><span class="p">)</span>
+    <span class="n">rng</span> <span class="o">=</span> <span class="n">random</span><span class="o">.</span><span class="n">Random</span><span class="p">(</span><span class="mi">20261104</span><span class="p">)</span>
+    <span class="n">cand</span> <span class="o">=</span> <span class="n">rng</span><span class="o">.</span><span class="n">sample</span><span class="p">(</span><span class="n">pool</span><span class="p">,</span> <span class="mi">8</span><span class="p">)</span>
+    <span class="n">T40</span> <span class="o">=</span> <span class="n">RC</span><span class="o">.</span><span class="n">load_module</span><span class="p">(</span><span class="s2">"t40_gww.py"</span><span class="p">)</span>
+    <span class="n">T38</span> <span class="o">=</span> <span class="n">RC</span><span class="o">.</span><span class="n">load_module</span><span class="p">(</span><span class="s2">"track3c/t38x.py"</span><span class="p">)</span>
+    <span class="n">T38</span><span class="o">.</span><span class="n">FEEDBACK</span> <span class="o">=</span> <span class="s2">"corrected"</span>
+    <span class="n">chosen</span><span class="p">,</span> <span class="n">fallback</span> <span class="o">=</span> <span class="p">[],</span> <span class="p">[]</span>
+    <span class="k">for</span> <span class="n">q</span><span class="p">,</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="n">cand</span><span class="p">):</span>
+        <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">chosen</span><span class="p">)</span> <span class="o">&gt;=</span> <span class="mi">4</span><span class="p">:</span>
+            <span class="k">break</span>
+        <span class="n">prods</span> <span class="o">=</span> <span class="n">fc</span><span class="o">.</span><span class="n">hks_scheme</span><span class="p">(</span><span class="n">i</span><span class="p">)</span>
+        <span class="n">b0</span><span class="p">,</span> <span class="n">_</span> <span class="o">=</span> <span class="n">run</span><span class="p">(</span><span class="s2">"baseline"</span><span class="p">,</span> <span class="kc">None</span><span class="p">,</span> <span class="n">prods</span><span class="p">,</span> <span class="mi">15</span><span class="p">,</span> <span class="mi">100</span> <span class="o">+</span> <span class="n">q</span><span class="p">)</span>
+        <span class="n">rec</span> <span class="o">=</span> <span class="nb">dict</span><span class="p">(</span><span class="n">hks</span><span class="o">=</span><span class="nb">int</span><span class="p">(</span><span class="n">i</span><span class="p">),</span> <span class="n">support</span><span class="o">=</span><span class="nb">int</span><span class="p">(</span><span class="n">sup</span><span class="p">[</span><span class="n">i</span><span class="p">]),</span> <span class="n">baseline_best</span><span class="o">=</span><span class="n">b0</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">b0</span> <span class="o">&lt;=</span> <span class="mi">139</span><span class="p">:</span>
+            <span class="n">rec</span><span class="p">[</span><span class="s2">"status"</span><span class="p">]</span> <span class="o">=</span> <span class="s2">"baseline_reaches_139"</span>
+            <span class="n">log</span><span class="p">(</span><span class="o">**</span><span class="n">rec</span><span class="p">)</span>
+            <span class="k">continue</span>
+        <span class="n">b1</span><span class="p">,</span> <span class="n">t1</span> <span class="o">=</span> <span class="n">run</span><span class="p">(</span><span class="s2">"gww"</span><span class="p">,</span> <span class="n">T40</span><span class="p">,</span> <span class="n">prods</span><span class="p">,</span> <span class="mi">30</span><span class="p">,</span> <span class="mi">200</span> <span class="o">+</span> <span class="n">q</span><span class="p">)</span>
+        <span class="n">b2</span><span class="p">,</span> <span class="n">t2</span> <span class="o">=</span> <span class="n">run</span><span class="p">(</span><span class="s2">"stun"</span><span class="p">,</span> <span class="n">T38</span><span class="p">,</span> <span class="n">prods</span><span class="p">,</span> <span class="mi">30</span><span class="p">,</span> <span class="mi">300</span> <span class="o">+</span> <span class="n">q</span><span class="p">)</span>
+        <span class="n">rec</span><span class="o">.</span><span class="n">update</span><span class="p">(</span><span class="n">gww_best</span><span class="o">=</span><span class="n">b1</span><span class="p">,</span> <span class="n">gww_time</span><span class="o">=</span><span class="n">t1</span><span class="p">,</span> <span class="n">stun_best</span><span class="o">=</span><span class="n">b2</span><span class="p">,</span> <span class="n">stun_time</span><span class="o">=</span><span class="n">t2</span><span class="p">)</span>
+        <span class="n">ref</span> <span class="o">=</span> <span class="nb">min</span><span class="p">(</span><span class="n">b1</span><span class="p">,</span> <span class="n">b2</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">ref</span> <span class="o">&lt;=</span> <span class="mi">139</span><span class="p">:</span>
+            <span class="n">rec</span><span class="p">[</span><span class="s2">"status"</span><span class="p">]</span> <span class="o">=</span> <span class="s2">"chosen"</span>
+            <span class="n">chosen</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="nb">dict</span><span class="p">(</span><span class="n">kind</span><span class="o">=</span><span class="s2">"hksidx"</span><span class="p">,</span> <span class="n">hks</span><span class="o">=</span><span class="nb">int</span><span class="p">(</span><span class="n">i</span><span class="p">),</span> <span class="n">target</span><span class="o">=</span><span class="mi">139</span><span class="p">,</span> <span class="n">support</span><span class="o">=</span><span class="nb">int</span><span class="p">(</span><span class="n">sup</span><span class="p">[</span><span class="n">i</span><span class="p">]),</span> <span class="n">baseline_best</span><span class="o">=</span><span class="n">b0</span><span class="p">,</span> <span class="n">ref_best</span><span class="o">=</span><span class="n">ref</span><span class="p">))</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="n">rec</span><span class="p">[</span><span class="s2">"status"</span><span class="p">]</span> <span class="o">=</span> <span class="s2">"fallback_candidate"</span>
+            <span class="k">if</span> <span class="n">ref</span> <span class="o">&lt;</span> <span class="n">b0</span><span class="p">:</span>
+                <span class="n">fallback</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="nb">dict</span><span class="p">(</span><span class="n">kind</span><span class="o">=</span><span class="s2">"hksidx"</span><span class="p">,</span> <span class="n">hks</span><span class="o">=</span><span class="nb">int</span><span class="p">(</span><span class="n">i</span><span class="p">),</span> <span class="n">target</span><span class="o">=</span><span class="nb">int</span><span class="p">(</span><span class="n">ref</span><span class="p">),</span> <span class="n">support</span><span class="o">=</span><span class="nb">int</span><span class="p">(</span><span class="n">sup</span><span class="p">[</span><span class="n">i</span><span class="p">]),</span> <span class="n">baseline_best</span><span class="o">=</span><span class="n">b0</span><span class="p">,</span>
+                                     <span class="n">ref_best</span><span class="o">=</span><span class="n">ref</span><span class="p">))</span>
+        <span class="n">log</span><span class="p">(</span><span class="o">**</span><span class="n">rec</span><span class="p">)</span>
+    <span class="n">fallback</span><span class="o">.</span><span class="n">sort</span><span class="p">(</span><span class="n">key</span><span class="o">=</span><span class="k">lambda</span> <span class="n">x</span><span class="p">:</span> <span class="n">x</span><span class="p">[</span><span class="s2">"ref_best"</span><span class="p">])</span>
+    <span class="k">while</span> <span class="nb">len</span><span class="p">(</span><span class="n">chosen</span><span class="p">)</span> <span class="o">&lt;</span> <span class="mi">4</span> <span class="ow">and</span> <span class="n">fallback</span><span class="p">:</span>
+        <span class="n">chosen</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">fallback</span><span class="o">.</span><span class="n">pop</span><span class="p">(</span><span class="mi">0</span><span class="p">))</span>
+    <span class="n">out</span> <span class="o">=</span> <span class="nb">dict</span><span class="p">(</span><span class="n">rule</span><span class="o">=</span><span class="vm">__doc__</span><span class="p">,</span> <span class="n">instances</span><span class="o">=</span><span class="n">chosen</span><span class="p">,</span> <span class="n">created</span><span class="o">=</span><span class="n">time</span><span class="o">.</span><span class="n">strftime</span><span class="p">(</span><span class="s2">"%Y-%m-</span><span class="si">%d</span><span class="s2"> %H:%M:%S"</span><span class="p">))</span>
+    <span class="n">json</span><span class="o">.</span><span class="n">dump</span><span class="p">(</span><span class="n">out</span><span class="p">,</span> <span class="nb">open</span><span class="p">(</span><span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">HERE</span><span class="p">,</span> <span class="s2">"control_set.json"</span><span class="p">),</span> <span class="s2">"w"</span><span class="p">),</span> <span class="n">indent</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span>
+    <span class="n">log</span><span class="p">(</span><span class="n">event</span><span class="o">=</span><span class="s2">"done"</span><span class="p">,</span> <span class="n">n</span><span class="o">=</span><span class="nb">len</span><span class="p">(</span><span class="n">chosen</span><span class="p">))</span>
+
+
+<span class="k">if</span> <span class="vm">__name__</span> <span class="o">==</span> <span class="s2">"__main__"</span><span class="p">:</span>
+    <span class="n">main</span><span class="p">()</span>
+</pre></div>
+</div>
+</main>
+</div>
+<footer class="foot">
+<div class="foot-inner">
+<p>Built from commit <a href="https://github.com/sarang-kernel/mm3x3-sparse-schemes/tree/5148c82b0da3987cf98d650ec33b8c1ebc5b2d24"><code>5148c82b0da3</code></a> of <a href="https://github.com/sarang-kernel/mm3x3-sparse-schemes">sarang-kernel/mm3x3-sparse-schemes</a>, committed 16 December 2026, 05:33 UTC. Code is under the MIT licence; data, text and records are under CC BY 4.0. <a href="../../../../cite.html">How to cite</a>.</p>
+</div>
+</footer>
+</body>
+</html>

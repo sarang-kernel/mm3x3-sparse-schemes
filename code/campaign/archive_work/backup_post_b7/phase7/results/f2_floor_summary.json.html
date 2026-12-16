@@ -1,0 +1,322 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>f2_floor_summary.json | Sparse rank-23 schemes</title>
+<meta name="description" content="Record of a computational search for sparse rank-23 schemes for 3x3 matrix multiplication: results, certificates, data and failures.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&family=Schibsted+Grotesk:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="../../../../../../assets/site.css">
+<link rel="stylesheet" href="../../../../../../assets/code.css">
+<script defer src="../../../../../../assets/site.js"></script>
+</head>
+<body data-root="../../../../../../">
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+<div class="top-inner">
+<a class="brand" href="../../../../../../index.html">Sparse rank-23 schemes<span class="brand-sub"> for 3×3 matrix multiplication</span></a>
+<nav class="nav" aria-label="Site"><a href="../../../../../../index.html">Overview</a><a href="../../../../../../results.html">Results</a><a href="../../../../../../paper.html">Paper</a><a href="../../../../../../report/index.html">Report</a><a href="../../../../../../phases.html">Phases</a><a href="../../../../../../schemes.html">Schemes</a><a href="../../../../../../ledger.html">Ledger</a><a href="../../../../../../docs/index.html">Documents</a><a href="../../../../../../files/index.html" aria-current="page">Files</a><a href="../../../../../../figures.html">Figures</a><a href="../../../../../../references.html">References</a><a href="../../../../../../downloads.html">Downloads</a><a href="../../../../../../search.html">Search</a></nav>
+</div>
+</header>
+<div class="frame no-side">
+
+<main id="main" class="main">
+<p class="crumbs"><a href="../../../../../../files/index.html">repository</a> / <a href="../../../../../../files/campaign/archive_work/backup_post_b7/phase7/results/index.html">campaign/archive_work/backup_post_b7/phase7/results</a></p><h1 class="file-h">f2_floor_summary.json</h1><p class="meta">286 lines, 3.5 KB, shown pretty-printed. <a href="https://github.com/sarang-kernel/mm3x3-sparse-schemes/blob/5148c82b0da3987cf98d650ec33b8c1ebc5b2d24/campaign/archive_work/backup_post_b7/phase7/results/f2_floor_summary.json">View on GitHub</a>, <a href="https://raw.githubusercontent.com/sarang-kernel/mm3x3-sparse-schemes/5148c82b0da3987cf98d650ec33b8c1ebc5b2d24/campaign/archive_work/backup_post_b7/phase7/results/f2_floor_summary.json">raw file</a>.</p><div class="code wide"><div class="hl"><pre><span></span><span class="p">{</span>
+<span class="w"> </span><span class="nt">"n_schemes"</span><span class="p">:</span><span class="w"> </span><span class="mi">62230</span><span class="p">,</span>
+<span class="w"> </span><span class="nt">"histogram"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
+<span class="w">  </span><span class="p">[</span>
+<span class="w">   </span><span class="mi">139</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">1</span>
+<span class="w">  </span><span class="p">],</span>
+<span class="w">  </span><span class="p">[</span>
+<span class="w">   </span><span class="mi">140</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">2</span>
+<span class="w">  </span><span class="p">],</span>
+<span class="w">  </span><span class="p">[</span>
+<span class="w">   </span><span class="mi">141</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">6</span>
+<span class="w">  </span><span class="p">],</span>
+<span class="w">  </span><span class="p">[</span>
+<span class="w">   </span><span class="mi">142</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">10</span>
+<span class="w">  </span><span class="p">],</span>
+<span class="w">  </span><span class="p">[</span>
+<span class="w">   </span><span class="mi">143</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">22</span>
+<span class="w">  </span><span class="p">],</span>
+<span class="w">  </span><span class="p">[</span>
+<span class="w">   </span><span class="mi">144</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">53</span>
+<span class="w">  </span><span class="p">],</span>
+<span class="w">  </span><span class="p">[</span>
+<span class="w">   </span><span class="mi">145</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">107</span>
+<span class="w">  </span><span class="p">],</span>
+<span class="w">  </span><span class="p">[</span>
+<span class="w">   </span><span class="mi">146</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">170</span>
+<span class="w">  </span><span class="p">],</span>
+<span class="w">  </span><span class="p">[</span>
+<span class="w">   </span><span class="mi">147</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">288</span>
+<span class="w">  </span><span class="p">],</span>
+<span class="w">  </span><span class="p">[</span>
+<span class="w">   </span><span class="mi">148</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">477</span>
+<span class="w">  </span><span class="p">],</span>
+<span class="w">  </span><span class="p">[</span>
+<span class="w">   </span><span class="mi">149</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">655</span>
+<span class="w">  </span><span class="p">],</span>
+<span class="w">  </span><span class="p">[</span>
+<span class="w">   </span><span class="mi">150</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">956</span>
+<span class="w">  </span><span class="p">],</span>
+<span class="w">  </span><span class="p">[</span>
+<span class="w">   </span><span class="mi">151</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">1350</span>
+<span class="w">  </span><span class="p">],</span>
+<span class="w">  </span><span class="p">[</span>
+<span class="w">   </span><span class="mi">152</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">1762</span>
+<span class="w">  </span><span class="p">],</span>
+<span class="w">  </span><span class="p">[</span>
+<span class="w">   </span><span class="mi">153</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">2243</span>
+<span class="w">  </span><span class="p">],</span>
+<span class="w">  </span><span class="p">[</span>
+<span class="w">   </span><span class="mi">154</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">2691</span>
+<span class="w">  </span><span class="p">],</span>
+<span class="w">  </span><span class="p">[</span>
+<span class="w">   </span><span class="mi">155</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">3353</span>
+<span class="w">  </span><span class="p">],</span>
+<span class="w">  </span><span class="p">[</span>
+<span class="w">   </span><span class="mi">156</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">3624</span>
+<span class="w">  </span><span class="p">],</span>
+<span class="w">  </span><span class="p">[</span>
+<span class="w">   </span><span class="mi">157</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">4085</span>
+<span class="w">  </span><span class="p">],</span>
+<span class="w">  </span><span class="p">[</span>
+<span class="w">   </span><span class="mi">158</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">4412</span>
+<span class="w">  </span><span class="p">],</span>
+<span class="w">  </span><span class="p">[</span>
+<span class="w">   </span><span class="mi">159</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">4506</span>
+<span class="w">  </span><span class="p">],</span>
+<span class="w">  </span><span class="p">[</span>
+<span class="w">   </span><span class="mi">160</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">4470</span>
+<span class="w">  </span><span class="p">],</span>
+<span class="w">  </span><span class="p">[</span>
+<span class="w">   </span><span class="mi">161</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">4463</span>
+<span class="w">  </span><span class="p">],</span>
+<span class="w">  </span><span class="p">[</span>
+<span class="w">   </span><span class="mi">162</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">4019</span>
+<span class="w">  </span><span class="p">],</span>
+<span class="w">  </span><span class="p">[</span>
+<span class="w">   </span><span class="mi">163</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">3610</span>
+<span class="w">  </span><span class="p">],</span>
+<span class="w">  </span><span class="p">[</span>
+<span class="w">   </span><span class="mi">164</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">3245</span>
+<span class="w">  </span><span class="p">],</span>
+<span class="w">  </span><span class="p">[</span>
+<span class="w">   </span><span class="mi">165</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">2626</span>
+<span class="w">  </span><span class="p">],</span>
+<span class="w">  </span><span class="p">[</span>
+<span class="w">   </span><span class="mi">166</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">2142</span>
+<span class="w">  </span><span class="p">],</span>
+<span class="w">  </span><span class="p">[</span>
+<span class="w">   </span><span class="mi">167</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">1707</span>
+<span class="w">  </span><span class="p">],</span>
+<span class="w">  </span><span class="p">[</span>
+<span class="w">   </span><span class="mi">168</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">1277</span>
+<span class="w">  </span><span class="p">],</span>
+<span class="w">  </span><span class="p">[</span>
+<span class="w">   </span><span class="mi">169</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">1004</span>
+<span class="w">  </span><span class="p">],</span>
+<span class="w">  </span><span class="p">[</span>
+<span class="w">   </span><span class="mi">170</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">742</span>
+<span class="w">  </span><span class="p">],</span>
+<span class="w">  </span><span class="p">[</span>
+<span class="w">   </span><span class="mi">171</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">519</span>
+<span class="w">  </span><span class="p">],</span>
+<span class="w">  </span><span class="p">[</span>
+<span class="w">   </span><span class="mi">172</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">443</span>
+<span class="w">  </span><span class="p">],</span>
+<span class="w">  </span><span class="p">[</span>
+<span class="w">   </span><span class="mi">173</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">320</span>
+<span class="w">  </span><span class="p">],</span>
+<span class="w">  </span><span class="p">[</span>
+<span class="w">   </span><span class="mi">174</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">235</span>
+<span class="w">  </span><span class="p">],</span>
+<span class="w">  </span><span class="p">[</span>
+<span class="w">   </span><span class="mi">175</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">170</span>
+<span class="w">  </span><span class="p">],</span>
+<span class="w">  </span><span class="p">[</span>
+<span class="w">   </span><span class="mi">176</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">143</span>
+<span class="w">  </span><span class="p">],</span>
+<span class="w">  </span><span class="p">[</span>
+<span class="w">   </span><span class="mi">177</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">125</span>
+<span class="w">  </span><span class="p">],</span>
+<span class="w">  </span><span class="p">[</span>
+<span class="w">   </span><span class="mi">178</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">75</span>
+<span class="w">  </span><span class="p">],</span>
+<span class="w">  </span><span class="p">[</span>
+<span class="w">   </span><span class="mi">179</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">45</span>
+<span class="w">  </span><span class="p">],</span>
+<span class="w">  </span><span class="p">[</span>
+<span class="w">   </span><span class="mi">180</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">41</span>
+<span class="w">  </span><span class="p">],</span>
+<span class="w">  </span><span class="p">[</span>
+<span class="w">   </span><span class="mi">181</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">21</span>
+<span class="w">  </span><span class="p">],</span>
+<span class="w">  </span><span class="p">[</span>
+<span class="w">   </span><span class="mi">182</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">9</span>
+<span class="w">  </span><span class="p">],</span>
+<span class="w">  </span><span class="p">[</span>
+<span class="w">   </span><span class="mi">183</span><span class="p">,</span>
+<span class="w">   </span><span class="mi">6</span>
+<span class="w">  </span><span class="p">]</span>
+<span class="w"> </span><span class="p">],</span>
+<span class="w"> </span><span class="nt">"min"</span><span class="p">:</span><span class="w"> </span><span class="mi">139</span><span class="p">,</span>
+<span class="w"> </span><span class="nt">"argmin_file"</span><span class="p">:</span><span class="w"> </span><span class="s2">"canonic/20x2+49x+4y6+8y4+11y3+2z30+z29/01b5c275.exp"</span><span class="p">,</span>
+<span class="w"> </span><span class="nt">"n_at_min"</span><span class="p">:</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span>
+<span class="w"> </span><span class="nt">"n_le_138"</span><span class="p">:</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span>
+<span class="w"> </span><span class="nt">"median"</span><span class="p">:</span><span class="w"> </span><span class="mf">160.0</span><span class="p">,</span>
+<span class="w"> </span><span class="nt">"max"</span><span class="p">:</span><span class="w"> </span><span class="mi">183</span><span class="p">,</span>
+<span class="w"> </span><span class="nt">"spot_checks_pass"</span><span class="p">:</span><span class="w"> </span><span class="kc">true</span><span class="p">,</span>
+<span class="w"> </span><span class="nt">"n_spot"</span><span class="p">:</span><span class="w"> </span><span class="mi">21</span><span class="p">,</span>
+<span class="w"> </span><span class="nt">"n_argmin_reps_min_class"</span><span class="p">:</span><span class="w"> </span><span class="mi">648</span><span class="p">,</span>
+<span class="w"> </span><span class="nt">"named"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="nt">"laderman.txt"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">   </span><span class="nt">"orbit_min_support"</span><span class="p">:</span><span class="w"> </span><span class="mi">153</span><span class="p">,</span>
+<span class="w">   </span><span class="nt">"in_min_class"</span><span class="p">:</span><span class="w"> </span><span class="kc">false</span>
+<span class="w">  </span><span class="p">},</span>
+<span class="w">  </span><span class="nt">"moon.txt"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">   </span><span class="nt">"orbit_min_support"</span><span class="p">:</span><span class="w"> </span><span class="mi">152</span><span class="p">,</span>
+<span class="w">   </span><span class="nt">"in_min_class"</span><span class="p">:</span><span class="w"> </span><span class="kc">false</span>
+<span class="w">  </span><span class="p">},</span>
+<span class="w">  </span><span class="nt">"heule1.txt"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">   </span><span class="nt">"orbit_min_support"</span><span class="p">:</span><span class="w"> </span><span class="mi">158</span><span class="p">,</span>
+<span class="w">   </span><span class="nt">"in_min_class"</span><span class="p">:</span><span class="w"> </span><span class="kc">false</span>
+<span class="w">  </span><span class="p">},</span>
+<span class="w">  </span><span class="nt">"heule6.txt"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">   </span><span class="nt">"orbit_min_support"</span><span class="p">:</span><span class="w"> </span><span class="mi">140</span><span class="p">,</span>
+<span class="w">   </span><span class="nt">"in_min_class"</span><span class="p">:</span><span class="w"> </span><span class="kc">false</span>
+<span class="w">  </span><span class="p">},</span>
+<span class="w">  </span><span class="nt">"heule4.txt"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">   </span><span class="nt">"orbit_min_support"</span><span class="p">:</span><span class="w"> </span><span class="mi">140</span><span class="p">,</span>
+<span class="w">   </span><span class="nt">"in_min_class"</span><span class="p">:</span><span class="w"> </span><span class="kc">false</span>
+<span class="w">  </span><span class="p">},</span>
+<span class="w">  </span><span class="nt">"heule2.txt"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">   </span><span class="nt">"orbit_min_support"</span><span class="p">:</span><span class="w"> </span><span class="mi">155</span><span class="p">,</span>
+<span class="w">   </span><span class="nt">"in_min_class"</span><span class="p">:</span><span class="w"> </span><span class="kc">false</span>
+<span class="w">  </span><span class="p">},</span>
+<span class="w">  </span><span class="nt">"heule3.txt"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">   </span><span class="nt">"orbit_min_support"</span><span class="p">:</span><span class="w"> </span><span class="mi">144</span><span class="p">,</span>
+<span class="w">   </span><span class="nt">"in_min_class"</span><span class="p">:</span><span class="w"> </span><span class="kc">false</span>
+<span class="w">  </span><span class="p">},</span>
+<span class="w">  </span><span class="nt">"courtois.txt"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">   </span><span class="nt">"orbit_min_support"</span><span class="p">:</span><span class="w"> </span><span class="mi">162</span><span class="p">,</span>
+<span class="w">   </span><span class="nt">"in_min_class"</span><span class="p">:</span><span class="w"> </span><span class="kc">false</span>
+<span class="w">  </span><span class="p">},</span>
+<span class="w">  </span><span class="nt">"smirnov.txt"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">   </span><span class="nt">"orbit_min_support"</span><span class="p">:</span><span class="w"> </span><span class="mi">139</span><span class="p">,</span>
+<span class="w">   </span><span class="nt">"in_min_class"</span><span class="p">:</span><span class="w"> </span><span class="kc">true</span>
+<span class="w">  </span><span class="p">}</span>
+<span class="w"> </span><span class="p">},</span>
+<span class="w"> </span><span class="nt">"our_139_classes"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="nt">"smirnov.txt"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">   </span><span class="nt">"integer_support"</span><span class="p">:</span><span class="w"> </span><span class="mi">139</span><span class="p">,</span>
+<span class="w">   </span><span class="nt">"orbit_min_support_mod2"</span><span class="p">:</span><span class="w"> </span><span class="mi">139</span><span class="p">,</span>
+<span class="w">   </span><span class="nt">"in_min_class"</span><span class="p">:</span><span class="w"> </span><span class="kc">true</span>
+<span class="w">  </span><span class="p">},</span>
+<span class="w">  </span><span class="nt">"laneA_139.txt"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">   </span><span class="nt">"integer_support"</span><span class="p">:</span><span class="w"> </span><span class="mi">139</span><span class="p">,</span>
+<span class="w">   </span><span class="nt">"orbit_min_support_mod2"</span><span class="p">:</span><span class="w"> </span><span class="mi">139</span><span class="p">,</span>
+<span class="w">   </span><span class="nt">"in_min_class"</span><span class="p">:</span><span class="w"> </span><span class="kc">true</span>
+<span class="w">  </span><span class="p">},</span>
+<span class="w">  </span><span class="nt">"new139b_eq_HKS_i41w163c235e.txt"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">   </span><span class="nt">"integer_support"</span><span class="p">:</span><span class="w"> </span><span class="mi">139</span><span class="p">,</span>
+<span class="w">   </span><span class="nt">"orbit_min_support_mod2"</span><span class="p">:</span><span class="w"> </span><span class="mi">139</span><span class="p">,</span>
+<span class="w">   </span><span class="nt">"in_min_class"</span><span class="p">:</span><span class="w"> </span><span class="kc">true</span>
+<span class="w">  </span><span class="p">},</span>
+<span class="w">  </span><span class="nt">"new139_classD_flip_of_hks_10a4b4dj4n.txt"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">   </span><span class="nt">"integer_support"</span><span class="p">:</span><span class="w"> </span><span class="mi">139</span><span class="p">,</span>
+<span class="w">   </span><span class="nt">"orbit_min_support_mod2"</span><span class="p">:</span><span class="w"> </span><span class="mi">139</span><span class="p">,</span>
+<span class="w">   </span><span class="nt">"in_min_class"</span><span class="p">:</span><span class="w"> </span><span class="kc">true</span>
+<span class="w">  </span><span class="p">}</span>
+<span class="w"> </span><span class="p">},</span>
+<span class="w"> </span><span class="nt">"fast_matmul"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="nt">"grey333-23-142.txt"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">   </span><span class="nt">"integer_support"</span><span class="p">:</span><span class="w"> </span><span class="mi">142</span><span class="p">,</span>
+<span class="w">   </span><span class="nt">"orbit_min_support_mod2"</span><span class="p">:</span><span class="w"> </span><span class="mi">142</span><span class="p">,</span>
+<span class="w">   </span><span class="nt">"in_min_class"</span><span class="p">:</span><span class="w"> </span><span class="kc">false</span>
+<span class="w">  </span><span class="p">},</span>
+<span class="w">  </span><span class="nt">"grey333-23-143.txt"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">   </span><span class="nt">"integer_support"</span><span class="p">:</span><span class="w"> </span><span class="mi">143</span><span class="p">,</span>
+<span class="w">   </span><span class="nt">"orbit_min_support_mod2"</span><span class="p">:</span><span class="w"> </span><span class="mi">143</span><span class="p">,</span>
+<span class="w">   </span><span class="nt">"in_min_class"</span><span class="p">:</span><span class="w"> </span><span class="kc">false</span>
+<span class="w">  </span><span class="p">},</span>
+<span class="w">  </span><span class="nt">"grey333-23-144.txt"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">   </span><span class="nt">"integer_support"</span><span class="p">:</span><span class="w"> </span><span class="mi">144</span><span class="p">,</span>
+<span class="w">   </span><span class="nt">"orbit_min_support_mod2"</span><span class="p">:</span><span class="w"> </span><span class="mi">140</span><span class="p">,</span>
+<span class="w">   </span><span class="nt">"in_min_class"</span><span class="p">:</span><span class="w"> </span><span class="kc">false</span>
+<span class="w">  </span><span class="p">},</span>
+<span class="w">  </span><span class="nt">"grey333-23-152.txt"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">   </span><span class="nt">"integer_support"</span><span class="p">:</span><span class="w"> </span><span class="mi">152</span><span class="p">,</span>
+<span class="w">   </span><span class="nt">"orbit_min_support_mod2"</span><span class="p">:</span><span class="w"> </span><span class="mi">149</span><span class="p">,</span>
+<span class="w">   </span><span class="nt">"in_min_class"</span><span class="p">:</span><span class="w"> </span><span class="kc">false</span>
+<span class="w">  </span><span class="p">},</span>
+<span class="w">  </span><span class="nt">"grey333-23-221.txt"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">   </span><span class="nt">"integer_support"</span><span class="p">:</span><span class="w"> </span><span class="mi">221</span><span class="p">,</span>
+<span class="w">   </span><span class="nt">"orbit_min_support_mod2"</span><span class="p">:</span><span class="w"> </span><span class="mi">156</span><span class="p">,</span>
+<span class="w">   </span><span class="nt">"in_min_class"</span><span class="p">:</span><span class="w"> </span><span class="kc">false</span>
+<span class="w">  </span><span class="p">},</span>
+<span class="w">  </span><span class="nt">"smirnov333-23-139.txt"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">   </span><span class="nt">"integer_support"</span><span class="p">:</span><span class="w"> </span><span class="mi">139</span><span class="p">,</span>
+<span class="w">   </span><span class="nt">"orbit_min_support_mod2"</span><span class="p">:</span><span class="w"> </span><span class="mi">139</span><span class="p">,</span>
+<span class="w">   </span><span class="nt">"in_min_class"</span><span class="p">:</span><span class="w"> </span><span class="kc">true</span>
+<span class="w">  </span><span class="p">}</span>
+<span class="w"> </span><span class="p">}</span>
+<span class="p">}</span>
+</pre></div>
+</div>
+</main>
+</div>
+<footer class="foot">
+<div class="foot-inner">
+<p>Built from commit <a href="https://github.com/sarang-kernel/mm3x3-sparse-schemes/tree/5148c82b0da3987cf98d650ec33b8c1ebc5b2d24"><code>5148c82b0da3</code></a> of <a href="https://github.com/sarang-kernel/mm3x3-sparse-schemes">sarang-kernel/mm3x3-sparse-schemes</a>, committed 16 December 2026, 05:33 UTC. Code is under the MIT licence; data, text and records are under CC BY 4.0. <a href="../../../../../../cite.html">How to cite</a>.</p>
+</div>
+</footer>
+</body>
+</html>
