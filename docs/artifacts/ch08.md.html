@@ -23,7 +23,7 @@
 <div class="frame no-side">
 
 <main id="main" class="main">
-<p class="crumbs"><a href="../index.html">Documents</a> / <a href="../../files/artifacts/index.html">artifacts</a> / ch08.md</p><p class="meta">93.0 KB. <a href="https://github.com/sarang-kernel/mm3x3-sparse-schemes/blob/5148c82b0da3987cf98d650ec33b8c1ebc5b2d24/artifacts/ch08.md">View on GitHub</a>, <a href="https://raw.githubusercontent.com/sarang-kernel/mm3x3-sparse-schemes/5148c82b0da3987cf98d650ec33b8c1ebc5b2d24/artifacts/ch08.md">raw Markdown</a>.</p><article class="doc"><h2 id="9-phase-5-part-one-the-scored-sweep-of-untried-methods-design-exact-methods-metaheuristic-and-physics-inspired-methods">9. Phase 5, part one: the scored sweep of untried methods (design, exact methods, metaheuristic and physics-inspired methods)</h2>
+<p class="crumbs"><a href="../index.html">Documents</a> / <a href="../../files/artifacts/index.html">artifacts</a> / ch08.md</p><p class="meta">93.0 KB. <a href="https://github.com/sarang-kernel/mm3x3-sparse-schemes/blob/8ca745ab15cf83da6acc03a0d02b44e91a723188/artifacts/ch08.md">View on GitHub</a>, <a href="https://raw.githubusercontent.com/sarang-kernel/mm3x3-sparse-schemes/8ca745ab15cf83da6acc03a0d02b44e91a723188/artifacts/ch08.md">raw Markdown</a>.</p><article class="doc"><h2 id="9-phase-5-part-one-the-scored-sweep-of-untried-methods-design-exact-methods-metaheuristic-and-physics-inspired-methods">9. Phase 5, part one: the scored sweep of untried methods (design, exact methods, metaheuristic and physics-inspired methods)</h2>
 <p>Phase 5 ran on 19 and 20 October 2026. Phases 1 to 4 had each followed one line of attack, chosen from the results of the phase before. Phase 5 was built differently. We listed every method we could name that had not yet been run on this problem, gave each one a calibration test and a fixed budget, and scored all of them under one rule that was written down before the first scored run. This section covers the design of that sweep and the first two of its five slices. Section 9.1 gives the reasons for the sweep, Section 9.2 explains how the pool of 122 methods was assembled and filtered, Section 9.3 states the scoring rule and its pre-registration, and Section 9.4 describes how the runs were executed and counted. Section 9.5 treats the seven methods that were run outside the slices, Section 9.6 slice S1 (exact methods) and Section 9.7 slice S2 (metaheuristic and physics-inspired methods). Section 9.8 gives a table of every method of this part, and Section 9.9 states what part one shows and what it does not show. Slices S3 to S5 are the subject of Section 10.</p>
 <h3 id="91-why-a-scored-sweep-of-untried-methods">9.1 Why a scored sweep of untried methods</h3>
 <p>At the end of Phase 4 the position was this. The best exact rank-23 scheme we held was still the inherited scheme R of support 138 (the 138). The next best were the support-139 schemes, among them Smirnov's 139 (Smirnov 2013). The public baseline was Laderman's scheme of support 153 (Laderman 1976). Phase 4 (Section 8) had searched for rank 22 and found none. Its flip-graph walks modulo 3, 5 and 7 started from 17,390 schemes, made 18,239 walks and 5,331,200,000 moves, and never went below rank 23. Its rank-rigidity certificates showed that no rank-22 scheme lies within 3 products over C, or within 4 products mod 3, of 15 known schemes. Its 2-adic analysis showed that a rational rank-22 scheme would need even denominators, because the rank over F2 and over the integers is 23 (Tomar 2026).</p>
@@ -31,7 +31,7 @@
 <p>The second observation concerned the 138. In the whole campaign no finder had reached support 138 from a start outside the 138's own flip component, the set of schemes that can be reached from it by flips (Section 2). The inherited parallel lanes reported a single 138 in a 6,000-seed campaign of shape-capped flip engines, and reported that belief propagation, parallel tempering, population annealing and genetic algorithms had all converged to pseudo-solutions (phase5/PREREG_phase5.md). So the 138 had been found once. We wanted to know whether this was a property of the methods tried or of the problem. A sweep answers that question in either direction. If any untried method, with a passing calibration test, found a 138 or better from an independent start, it would become the natural instrument for the search for support 137. If all of them failed while passing their calibration tests, the obstacle would not lie in the choice of method, and each failure would come with the test that makes it believable. Scoring was the device that kept the sweep honest: a point is a verified scheme, not a judgement.</p>
 <h3 id="92-the-catalogue-of-approaches-and-the-pool-of-122-untried-methods">9.2 The catalogue of approaches and the pool of 122 untried methods</h3>
 <p>The pool was built in two steps. First we compiled a catalogue, dated 20 October 2026, of 119 approaches to rank 22 or support 137, drawn from every field we could name (results/100_WAYS.md). Each row gives a field, the approach, its mechanism in one line, a status, a feasibility grade for one 8-core desktop (H, M or L for high, medium or low), and a promise score from 0 to 5. The status is TRIED-HERE if the approach had been run in this campaign, LITERATURE if others had done it or we could assess it from published work, and UNTRIED if, as far as we knew, nobody had run it. The promise score is our judgement of the chance that the approach changes the answer, not of how interesting it is. Table 9.1 gives the counts by field.</p>
-<table>
+<div class="tbl-scroll wide"><table class="data md">
 <thead>
 <tr>
 <th>field</th>
@@ -120,11 +120,11 @@
 <td>56</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <p>Table 9.1 shows that 56 of the 119 catalogued approaches had, to our knowledge, never been run by anyone, and that machine learning was the field with the largest share of untried items.</p>
 <p>Promise scores above 3 were rare on purpose. Only four approaches scored 4: flip graphs computed directly over Z[1/2], SMT solving with integer theory over Z[1/2], a Tomar-style first-factor enumeration over F3, and cluster compute for that enumeration. The catalogue ranks a shortlist of 12 approaches by promise and then by feasibility. We meant the shortlist to be the set of experiments whose failure would be new information, for example an exclusion over Z[1/2] rather than over F3, and whose success, however unlikely, would be exact and verifiable. The phase report describes the catalogue as holding 131 methods (reports/REPORT.md); that figure is the number of method lines later logged by the five slices, and the catalogue file itself has 119 rows.</p>
 <p>Second, we extracted the pool of untried methods that the sweep would score (results/UNTRIED_methods.md). The pool admits only methods that had not been run in this campaign and were not reported in the literature or in the archives of the parallel lanes. This filter removed two of the 56 untried catalogue items: parallel tempering and genetic algorithms, because the archives of the inherited lanes laneB1 and laneB2 (Section 3) report that both converged to invalid pseudo-solutions. Rows 1 to 54 of the pool are the remaining untried catalogue items. Rows 55 to 122 add further untried methods. Many of them are finer variants of a catalogue entry, for example tabu search with aspiration (row 68) beside plain tabu search (row 12), or core-guided MaxSAT (row 62) beside MaxSAT (row 3). They also include the two batch-1 methods that had already been designed in detail, the dyadic CP-SAT finder (row 55) and Levenberg-Marquardt descent with lattice rounding (row 81). Each row carries a mechanism, a feasibility grade, a promise score and a note. Table 9.2 gives the pool by field.</p>
-<table>
+<div class="tbl-scroll wide"><table class="data md">
 <thead>
 <tr>
 <th>field</th>
@@ -177,7 +177,7 @@
 <td>122</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <p>Table 9.2 shows that exact search, local search and continuous optimisation together supply 62 of the 122 pool methods, so the pool leans towards methods that can be run and checked on a desktop.</p>
 <p>The pool was divided into five disjoint slices, each run as a separate work stream with 1 to 2 cores (reports/REPORT.md). Slice S1 took exact search and logic (pool rows 1 to 9 and 55 to 67). Slice S2 took metaheuristics and physics-inspired search (rows 10 to 16, 36 to 38, 68 to 80 and 107 to 111). Slice S3 took continuous methods and bounds, S4 algebra and combinatorics, and S5 machine learning, reformulations and process. This section covers S1 and S2; Section 10 covers S3 to S5.</p>
 <h3 id="93-the-scoring-rule-and-its-pre-registration">9.3 The scoring rule and its pre-registration</h3>
@@ -190,7 +190,7 @@
 <h3 id="94-execution-machine-load-and-bookkeeping">9.4 Execution, machine load and bookkeeping</h3>
 <p>The pre-registration named a first batch of four methods (M1 to M4), each with about 1 h of wall time and at most 6 cores in total. Three further methods (M5 to M7) were also run centrally, and the slices marked all seven as already run. The slices ran in parallel, each with 1 to 2 cores, on one Windows desktop with 8 cores and 15.8 GB of RAM. The machine ran 7 to 8 busy cores throughout; one load check before a launch reported 8.1 busy cores and no free core, and slice S2 started with 0.2 free cores. The declared 20-minute budgets therefore bought only a fraction of an idle core's work. One S1 run used 521 s of wall time for 72 s of CPU time. The S2 walkers made 5 to 10 thousand steps per second instead of about 77 thousand on an idle core, so a 20-minute budget bought about 10^7 moves, the work of 2 to 3 minutes of an idle core. All budgets were kept at their declared values, and every slice report states the load. On this host the interrupt call of the SAT library did not work, so every wall-clock limit was enforced by running solvers as detached processes and killing them at the limit; conflict budgets were capped at 2e9.</p>
 <p>Table 9.3 is the master scoreboard (results/RESULT_phase5.md). A method line is one logged method or one separately declared extra run; &quot;not runnable&quot; means that the method was decided without a run, with the reason logged; &quot;same as M1 to M7&quot; counts slice methods that were identical to one of M1 to M7 and were not repeated.</p>
-<table>
+<div class="tbl-scroll wide"><table class="data md">
 <thead>
 <tr>
 <th>slice</th>
@@ -267,7 +267,7 @@
 <td>about 51</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <p>Table 9.3 shows that 138 method lines were logged, 93 were run, 36 were decided without a run, 8 duplicated a method of M1 to M7, about 51 CPU hours were spent, and no line scored a point. The reasons logged for the 36 lines not run were that the method had been closed by Tomar's theorem, that it needed data or software not available offline, or that an exact result had already decided it.</p>
 <p>The first version of this table was wrong, and the way it was wrong is instructive. The script that built it classified a method as run if the string &quot;RUN&quot; occurred in its decision field. The string &quot;NOT-RUNNABLE&quot; contains &quot;RUN&quot;, so every method that was not runnable was also counted as run. The per-slice run counts came out as 23, 23, 23, 25 and 29, which with the 6 runs of M1 to M7 sum to 129, while the total row said 93; for S1 the table claimed 23 run, 10 not runnable and 1 already run as M1, 34 in all, against 24 logged. The inconsistency between rows and total exposed the error. We rewrote the classifier so that the category for methods already run as M1 to M7 is tested first, then the negative category, then &quot;run&quot;, and recomputed the counts from the master scoreboard file: 13, 21, 17, 17 and 19 run, 87 in the slices and 93 with M1 to M7, and 10, 2, 6, 8 and 10 not runnable, 36 in all. The rule we adopted is to test specific and negative categories before general ones, or to use exact matches, whenever status strings are classified.</p>
 <p>The counts of Table 9.3 refer to method lines. For S1 they differ from the slice's own table in Section 9.6, which lists 22 methods; the extra scored runs of S1 were logged as separate lines, as the pre-registration requires.</p>
@@ -283,7 +283,7 @@
 <p>The catalogue ranked this walker first: &quot;the 138 lives here; reductions need exact proportionality&quot;. A mod-3 walker sees only the shadow of a scheme. Two products may be proportional mod 3 without being proportional over Q, so a mod-3 move need not exist over Q, and a walk that stays in Z[1/2] needs no lifting at all. We wrote the walker flipdy.c, which performs flips and reductions in exact dyadic arithmetic. A short timing run from Smirnov's scheme with 2e5 proposed steps took 11 s of wall time and 1.8 s of CPU time on the loaded machine, with 37,404 accepted flips and 162,596 failed proposals. The gate passed 6 out of 6: from planted starts of support 149 to 156 inside the 138's component, the walker returned to the 138. The scored seeds ended at 139 in 8 cases and at 153 in 2 cases, the supports of Smirnov's scheme and of Laderman's scheme, and M5 scored 0 (reports/REPORT.md). The result shows that the exact walker finds the 138 from inside its component and not from the allowed starts. Because the exact flip graph around Smirnov's scheme is much larger than the mod-3 one (method 111, Section 9.7.6), this is a statement about the seeds that were run, not a proof.</p>
 <h4 id="955-m7-pool-method-75-a-restart-portfolio-over-48-hks-classes">9.5.5 M7 (pool method 75): a restart portfolio over 48 HKS classes</h4>
 <p>If the floor a walk reaches depends on its starting class, then many short runs from many classes can do better than long runs from one start. The HKS collection offers 17,376 schemes, and pool row 75 proposed to &quot;seed from each HKS class, short runs, keep the best classes&quot;. If some class had a floor below 139 that walks from Smirnov's scheme could not reach, such a portfolio would find it. We ran short mod-3 walks from 48 HKS classes. Table 9.4 gives the best support of each run.</p>
-<table>
+<div class="tbl-scroll wide"><table class="data md">
 <thead>
 <tr>
 <th>best support</th>
@@ -348,7 +348,7 @@
 <td>2</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <p>Table 9.4 shows that no class of the 48 led below 139, and that most classes stopped between 143 and 149 (results/RESULT_phase5.md). The phase report attributes the best value, 139, to Smirnov's class. M7 scored 0. The portfolio sampled 48 classes with short runs; the complete enumeration of the flip basins of 318 starting schemes in Phase 6 (Section 11) later settled the same question for those starts.</p>
 <h4 id="956-pool-method-122-and-the-note-to-other-groups">9.5.6 Pool method 122 and the note to other groups</h4>
 <p>Tomar-style enumeration is the only method that has ever closed a case of this problem, and pool row 52 proposed to scale it to F3 on a cluster. The pool's own guess of the cost was 10^5 to 10^6 CPU hours, and its note for row 122 was to estimate CPU hours &quot;before anyone pays for them&quot;. The cost model (results/COST_MODEL_F3_enumeration.md) estimated an exhaustive rank-22 enumeration over F3 at 10^9 vCPU hours or more, from two facts: the computation over F2 took about 478,000 vCPU hours, and F3 has 3/2 raised to the number of free coordinates more schemes per class. That made the enumeration a research project, not an experiment, and it moved row 52 from a costly run to one beyond the reach of this campaign. In Phase 7 the estimate was recomputed from Tomar's published node counts and per-node times (results/COST_MODEL_F3_addendum.md); the optimistic projection fell to about 10^7.4 CPU hours, conditional on F3 capacity tables that do not yet exist (Section 12). Several pool methods also needed data that we did not have, for example a border-rank-20 algorithm. We therefore drafted a note to the authors of the border-rank-20 and F2 results (results/OUTREACH_note.md) that lists the exact questions whose answers would change the campaign: the 2-adic structure of their constructions and the equivalence of the three known 139s. These two items score nothing under the protocol and were not meant to.</p>
@@ -392,7 +392,7 @@
 <p>Method 55, the dyadic CP-SAT finder, was M1 (Section 9.5.1), and its failed gate stands for the slice.</p>
 <h4 id="9613-the-neighbourhoods-decided-in-s1">9.6.13 The neighbourhoods decided in S1</h4>
 <p>Table 9.5 collects the scored neighbourhood runs of S1. The column &quot;closed, no solution&quot; counts neighbourhoods proved to contain no scheme at the budget (138, or the start's support minus 1 in the descent runs).</p>
-<table>
+<div class="tbl-scroll wide"><table class="data md">
 <thead>
 <tr>
 <th>method</th>
@@ -527,7 +527,7 @@
 <td>0</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <p>Table 9.5 shows that every neighbourhood a solver closed was closed without a solution, that the only undecided cases were the 4 timeouts of method 1 and the 4 unknowns of method 59, and that no run from an allowed start found a scheme better than its start.</p>
 <h4 id="9614-errors-found-and-corrected-in-s1">9.6.14 Errors found and corrected in S1</h4>
 <p>Three errors in the slice's reporting were found by cross-checking the written summaries against the raw solver output, and each led to a rule. First, the slice's reading at first gave &quot;12+20&quot; exact UNSAT answers for method 1. The raw status records were 12 tried with 10 UNSAT and 2 unknown from Smirnov's 139, and 20 tried with 18 UNSAT and 2 unknown from Lane A's 139; the number of neighbourhoods tried had been written as the number proved UNSAT, which overstated the decided cases by 4. The text was corrected to &quot;10+18 (1; a further 2+2 neighbourhoods timed out)&quot;. Second, a summary note of the slice said that all exact scored neighbourhoods around the two 139s at budget 138 were UNSAT, dropping the qualifier about timeouts. It was corrected to say that every neighbourhood a solver closed was UNSAT (method 56: 33 of 33; method 1: 28 of 32, with 4 timeouts; method 58: 8 of 8) and that SCIP closed none (4 unknown). The rule from both cases is to report SAT, UNSAT and unknown counts separately and never to merge a total into a count of proofs. Third, the archive of the slice's code and logs was annotated as containing no schemes of support 139 or less from the 138's component, but it held 8 scheme files of rank 23 and support 138. These were the outputs of the re-completion gates, which start from the 138 by design. We repackaged the archive without scheme files, leaving 117 files. The rule is to list the contents of an archive and check them against its description before writing the description. The two crashes of the slice, the clingo option and the coercion of fractions in the Gröbner routine, are described with methods 58 and 66.</p>
@@ -572,7 +572,7 @@
 <p>The result is a theorem by complete enumeration. Mod 3 and under flips and reductions, Smirnov's 139 lies in a finite component of exactly 26,244 states and 489,888 edges. It contains exactly one state of support 139, Smirnov's own, and none below. The support counts rise from 139: 1, 140: 4, 141: 12, 142: 22 and 143: 42 to a peak of 2,016 states at support 158 and end with 4 states at support 175. With cap 150 the component has 2,563 states and 28,700 edges. The logged maximum number of products shared with the 138 by any state was 0. The 138's own mod-3 component closes at 972 states and 12,960 edges, with one state of support 138 and two of support 139, and it is disjoint from Smirnov's. Lane A's 139 and the HKS scheme c235e have components with the same size, edge count and support histogram (26,244 states and 489,888 edges). At the time we read this as strong evidence that the three 139s are one scheme up to a change of basis. That reading was wrong. The exact test under GL3(F3)^3 ⋊ S3 in Phase 6 (Section 11) showed that the three 139s are pairwise inequivalent and lie in three disjoint components of identical shape, and the slice report and the phase result now carry an erratum dated 21 October 2026. The lesson is that equal statistics of components are not evidence of equivalence; only a direct test is.</p>
 <p>Over Z[1/2] the flip graph is much larger. Exact BFS from Smirnov's 139, with coefficients of absolute value at most 8 and flip multipliers L in {±1, ±2, ±1/2, ±4, ±1/4}, closed at cap 141 with 249 states and 2,224 edges in 1 s, and at cap 143 with 30,387 states and 483,398 edges in 148 s. In both runs the reported minimum support was 140, and the 138 was not reached. The reported minimum refers to the states reached from the start, not to the start itself, as the mod-3 runs show: at cap 141 the mod-3 component closed at 17 states with support counts 139: 1, 140: 4 and 141: 12 and was also reported with minimum 140. The run at cap 145 was not closed: after 393,216 visited and 531,967 frontier states it hit its wall limit of 1,680 s and was killed before writing its summary, so its figures come from progress lines; its minimum stayed at 140. The 138's own exact component at cap 145 exceeds 200,000 states and was not closed either.</p>
 <p>Method 110 (results/RESULT_phase5_S2.md) treated the flip graph as a Markov chain and measured the spectral gap of each component, with the pool's aim of targeting poorly mixed components. If walkers stalled because they mix slowly, longer or better-tuned runs would help; if the components mix fast, the stall must be due to what they contain. A lazy random walk stays put with a fixed probability at each step and otherwise moves to a random neighbour; its spectral gap is the distance between the largest eigenvalue of its transition matrix, 1, and the next one, and a small gap means slow mixing. We computed the gap with a sparse eigenvalue solver for 10 closed capped components of Smirnov's 139, in 90 s; the enumerator was the gated one of method 111. Table 9.6 combines the two methods.</p>
-<table>
+<div class="tbl-scroll wide"><table class="data md">
 <thead>
 <tr>
 <th>support cap</th>
@@ -655,7 +655,7 @@
 <td>not computed</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <p>Table 9.6 shows that Smirnov's mod-3 component is finite and small at every cap, and that it mixes in 15 to 287 steps, far fewer than any walk of this slice made. Poor mixing is therefore not why the walkers stall; the components simply contain no state below 139, and the &quot;poorly mixed components&quot; that method 110 meant to target do not exist. Methods 110 and 111 score 0 because they output no scheme.</p>
 <p>The consequences of method 111 are exact. Every flip-only mod-3 walker started from Smirnov's 139, in this slice (methods 15, 16, 72 and 74, and the second round of 69) and outside it (M3, M4 and M6, which ran flipgf3 variants without plus transitions), was provably unable to reach a 138, whatever its schedule or budget; their 139 results are structural, not statistical. The same holds for walks from Lane A's 139 and c235e, whose components were also enumerated. Methods 69 (first round) and 73 used plus-kicks, did leave the component, and found nothing below 139 within their budgets; that is a sampling result. Over Z[1/2], Smirnov's exact component below cap 143 contains no 138, and at least 925 thousand states below cap 145 were enumerated without reaching it; beyond that the dyadic picture is open.</p>
 <h4 id="977-errors-deviations-and-corrections-in-s2">9.7.7 Errors, deviations and corrections in S2</h4>
@@ -667,7 +667,7 @@
 <p>Three computations would change this reading, and the slice report names them. The first is an exhaustive BFS of the plus-augmented graph (with rank-24 excursions) from Smirnov's scheme under a support cap; the mod-3 BFS tool handles about 1 million states per gigabyte of RAM, so caps up to about 150 are feasible on this desktop. The second is an exact Z[1/2] BFS from Smirnov's scheme at caps 145 to 150 on a larger machine, at about 2.6 KB per state. The third was a GL3(F3)^3 equivalence test of the three 139s, whose outcome the identical component statistics seemed to predict; Phase 6 ran it and found the three schemes pairwise inequivalent (Section 11).</p>
 <h3 id="98-all-methods-of-part-one">9.8 All methods of part one</h3>
 <p>Table 9.7 lists every method of this part by its pool number, with its outcome. Methods M1 to M7 appear under their pool numbers; pool method 81 (M2) belongs to slice S3 and pool method 122 to slice S5, and both are included because they were run outside the slices. No method scored a point.</p>
-<table>
+<div class="tbl-scroll wide"><table class="data md">
 <thead>
 <tr>
 <th>number</th>
@@ -937,7 +937,7 @@
 <td>at least 10^9 vCPU hours (about 10^7.4 after the Phase 7 revision); no run</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <p>Table 9.7 shows that, of the 52 methods of this part, none reached support 138 or less from an allowed start, and that the outcomes fall into four groups: exact proofs about neighbourhoods or components, searches that returned to their start, instruments that failed their gates, and methods that could not be run on this host or could not output a scheme.</p>
 <h3 id="99-what-part-one-shows">9.9 What part one shows</h3>
 <p>Part one of Phase 5 ran or decided 52 pool methods, 50 of them in slices S1 and S2 and two outside the slices, and scored 0 points. The same is true of the whole sweep, as Table 9.3 shows. We separate what was proved from what was merely not found.</p>
@@ -949,7 +949,7 @@
 </div>
 <footer class="foot">
 <div class="foot-inner">
-<p>Built from commit <a href="https://github.com/sarang-kernel/mm3x3-sparse-schemes/tree/5148c82b0da3987cf98d650ec33b8c1ebc5b2d24"><code>5148c82b0da3</code></a> of <a href="https://github.com/sarang-kernel/mm3x3-sparse-schemes">sarang-kernel/mm3x3-sparse-schemes</a>, committed 16 December 2026, 05:33 UTC. Code is under the MIT licence; data, text and records are under CC BY 4.0. <a href="../../cite.html">How to cite</a>.</p>
+<p>Built from commit <a href="https://github.com/sarang-kernel/mm3x3-sparse-schemes/tree/8ca745ab15cf83da6acc03a0d02b44e91a723188"><code>8ca745ab15cf</code></a> of <a href="https://github.com/sarang-kernel/mm3x3-sparse-schemes">sarang-kernel/mm3x3-sparse-schemes</a>, committed 16 December 2026, 06:34 UTC. Code is under the MIT licence; data, text and records are under CC BY 4.0. <a href="../../cite.html">How to cite</a>.</p>
 </div>
 </footer>
 </body>

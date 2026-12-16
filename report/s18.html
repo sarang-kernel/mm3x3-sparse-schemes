@@ -64,7 +64,7 @@
 <li><a href="appendix-f.html" data-slug="appendix-f">Appendix F. Scheme files and programs</a></li>
 </ol></aside>
 <main id="main" class="main">
-<p class="crumbs"><a href="index.html">Campaign report, version 1.4.1</a> / 18. Phase 14: certificate cores, the open sets of Phase 13, and rebuilds of a library of 142 patterns. Source: <a href="https://github.com/sarang-kernel/mm3x3-sparse-schemes/blob/5148c82b0da3987cf98d650ec33b8c1ebc5b2d24/campaign/phase12_gpu/paper/PAPER.md">campaign/phase12_gpu/paper/PAPER.md</a></p><details class="onpage" open><summary>In this section</summary><ol><li><a href="#sec-18-1">18.1 Why this phase</a></li><li><a href="#sec-18-2">18.2 Core no-goods</a></li><li><a href="#sec-18-3">18.3 The library</a></li><li><a href="#sec-18-4">18.4 Controls and compute</a></li><li><a href="#sec-18-5">18.5 Registration and review</a></li><li><a href="#sec-18-6">18.6 Results: the open sets of Phase 13</a></li><li><a href="#sec-18-7">18.7 Results: rebuilds of the library patterns</a></li><li><a href="#sec-18-8">18.8 What Phase 14 establishes, and what it does not</a></li><li><a href="#sec-18-9">18.9 Failures, errors and corrections</a></li><li><a href="#sec-18-10">18.10 How Phase 14 led to Phase 15</a></li></ol></details><h2 id="sec-18">18. Phase 14: certificate cores, the open sets of Phase 13, and rebuilds of a library of 142 patterns</h2>
+<p class="crumbs"><a href="index.html">Campaign report, version 1.4.1</a> / 18. Phase 14: certificate cores, the open sets of Phase 13, and rebuilds of a library of 142 patterns. Source: <a href="https://github.com/sarang-kernel/mm3x3-sparse-schemes/blob/8ca745ab15cf83da6acc03a0d02b44e91a723188/campaign/phase12_gpu/paper/PAPER.md">campaign/phase12_gpu/paper/PAPER.md</a></p><details class="onpage" open><summary>In this section</summary><ol><li><a href="#sec-18-1">18.1 Why this phase</a></li><li><a href="#sec-18-2">18.2 Core no-goods</a></li><li><a href="#sec-18-3">18.3 The library</a></li><li><a href="#sec-18-4">18.4 Controls and compute</a></li><li><a href="#sec-18-5">18.5 Registration and review</a></li><li><a href="#sec-18-6">18.6 Results: the open sets of Phase 13</a></li><li><a href="#sec-18-7">18.7 Results: rebuilds of the library patterns</a></li><li><a href="#sec-18-8">18.8 What Phase 14 establishes, and what it does not</a></li><li><a href="#sec-18-9">18.9 Failures, errors and corrections</a></li><li><a href="#sec-18-10">18.10 How Phase 14 led to Phase 15</a></li></ol></details><h2 id="sec-18">18. Phase 14: certificate cores, the open sets of Phase 13, and rebuilds of a library of 142 patterns</h2>
 <p>Phase 14 was registered on 21 November 2026 and ran on the shared node from 21 to 26 November 2026, beside Phase 13. It added one device to the instrument of Phase 13, the core no-good, and used it for two purposes: to close the freed sets that Phase 13 had left open, and to run rebuilds with three and four freed products on 142 further support patterns of low support. The registration is campaign/phase14_cores/PREREG_phase14.md, pinned in ledger entry 597; the results are entries 599 to 605, 618 and 619; the review record is process/REVIEW_phase14.md. Paths in this section are relative to campaign/phase14_cores.</p>
 <h3 id="sec-18-1">18.1 Why this phase</h3>
 <p>Phase 13 enumerated the admissible patterns of a freed set one at a time and excluded each refuted pattern by its own clause. In six freed sets of five products, four of R and two of the support-139 pattern, the enumeration reached its cap of 1,000 patterns with every pattern refuted over every field (Section <a class="xref" href="s17.html#sec-17-6">17.6</a>). The first of them, {3, 8, 9, 16, 22}, reached the cap after 1,629 s. The refutations in such a set tend to use the same few cells. If one refutation could exclude every pattern that agrees with the refuted one on those cells, a set with many admissible patterns might close with a few clauses. Q3 and Q4 had also left open rows (120 and 68), and these needed the same device.</p>
@@ -77,7 +77,7 @@
 <p>The new instrument is <a class="path" href="../code/campaign/phase14_cores/r14c.py.html"><code>r14c.py</code></a> with <a class="path" href="../code/campaign/phase14_cores/core_nogoods.py.html"><code>core_nogoods.py</code></a> on top of the frozen Phase 13 file <a class="path" href="../code/campaign/phase13_patterns/r14x.py.html"><code>r14x.py</code></a>. At start it checks the hashes of <a class="path" href="../code/campaign/phase13_patterns/r14x.py.html"><code>r14x.py</code></a> and <a class="path" href="../code/campaign/phase13_patterns/summarize13.py.html"><code>summarize13.py</code></a> and the code SHA-256 of Phase 13's controls, and it then replaces three things in the imported module: the procedure that closes a freed set, the table of schemes (the library patterns are added under the names L000 to L141), and the list of instrument files, so that the gate and the headers cover the new files. In the new procedure the enumeration child runs a loop that the records call the cegar step: find an admissible pattern; compute its R17 certificate in the child (at most 900 s per pattern and none after 7,000 s); if a certificate cell has <span class="math-i">\(D = \pm 1\)</span>, add the core no-good of the smallest such core; otherwise keep the pattern as residual with a plain no-good. The loop ends when the encoding is UNSAT, or at 1,000 residual patterns or 20,000 patterns seen (NOT_EXHAUSTED), or at its own limit of 6,000 s (UNDECIDED; the hard limit is 7,200 s). Residual patterns are decided as in Phase 13. Every freed set closed with at least one core is solved again by glucose4, with all its core clauses and residual no-goods rebuilt, in a child with a hard limit of 3,600 s. A SAT answer there makes the set an ERROR and halts the driver; a time-out makes the set UNDECIDED. This re-solve checks the exhaustion answer of the first solver, but it uses the same clause construction.</p>
 <h3 id="sec-18-3">18.3 The library</h3>
 <p>The library holds 142 support patterns, L000 to L141, written by <a class="path" href="../code/campaign/phase14_cores/build_library.py.html"><code>build_library.py</code></a> from 370 candidates (library/library.json). The candidates came from three sources: 222 patterns of support at most 145 in the exact flip components of Phase 10 (of R, Smirnov, Lane A, c235e, class D and of collection schemes); 121 published schemes of the collection with support at most 145; and 27 canonical patterns of support 139 to 141 off the known patterns that the GPU walks of Phase 12 met (the censuses kept the patterns of these mod-3 states, not their coefficients). All 343 candidates from dumps and from the collection were checked to be exact schemes over Q. Patterns were identified up to the pattern maps, and R's pattern and the support-139 pattern were excluded (12 candidates), because Phase 13 covers them. Table 18.1 gives the supports.</p>
-<table>
+<div class="tbl-scroll wide"><table class="data md">
 <thead>
 <tr>
 <th>support</th>
@@ -102,7 +102,7 @@
 <td>55</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <p>Table 18.1 shows that most library patterns have support 144 or 145, and that 27 have support 139 to 141.</p>
 <p>Of the 142 patterns, 138 have a trivial automorphism group and 4 have two maps. In all there are 248,002 orbit representatives of freed triples and 1,239,850 of freed quadruples. A pattern file was written from an exact scheme of its class where one exists, for 130 patterns. The other 12 (L003, L006, L007 and L008 of support 140; L010, L012, L016, L017 and L023 to L026 of support 141) are GPU patterns without an exact scheme. The statements of this phase are statements about patterns and remain valid for these 12.</p>
 <h3 id="sec-18-4">18.4 Controls and compute</h3>
@@ -115,7 +115,7 @@
 <p>One event weakens the independence of the round-4 review. Before Reviewer B had finished, we told Reviewer B the verdicts of Reviewers A and C and asked for a conclusion within about 15 minutes, because our access to the node was about to close. Reviewer B then stopped the local reproduction after two of the seven k5 sets, and said so in the report (entry 597).</p>
 <h3 id="sec-18-6">18.6 Results: the open sets of Phase 13</h3>
 <p>The driver started at 15:22:22Z on 21 November. Table 18.2 gives the outcome of the C questions.</p>
-<table>
+<div class="tbl-scroll wide"><table class="data md">
 <thead>
 <tr>
 <th>question</th>
@@ -168,13 +168,13 @@
 <td>619</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <p>Table 18.2 shows that the six open five-product sets of Phase 13 closed in minutes, and that the open rows of the six-product questions closed only in part.</p>
 <p>C1 closed the four open sets of Q1: {3, 8, 9, 16, 22} with 7 patterns and 7 cores in 167 s, {3, 8, 11, 16, 22} with 10 and 10 in 131 s, {3, 8, 14, 16, 22} with 9 and 9 in 168 s, and {3, 8, 16, 20, 22} with 12 and 12 in 265 s. No residual pattern was left, glucose4 answered UNSAT on every set with its cores, and there were no certificate errors and no time-outs. The merge report finds a final deciding row for all 16,897 representatives, 16,893 from Phase 13 and 4 from C1, with no conflicting duplicate. Hence no scheme of rank at most 23 and support at most 137 over any field keeps the supports of any 18 of the 23 products of R (entry 599). C2_Q2k5 closed {2, 3, 4, 18, 20} with 9 cores in 40 s and {2, 4, 13, 18, 20} with 22 cores in 58 s. Hence no such scheme keeps the supports of any 18 of the 23 products of the support-139 pattern (entry 600). The merge checks confirmed the complete statements of Q2k3, Q2k4 and Q3a without change (entries 601 to 603).</p>
 <p>C2_Q3 ran on 26 November from 08:27:48Z to 14:05:25Z with 64 workers, after Q3 and Q4 had ended. Of its 120 sets (Q3's 55 NOT_EXHAUSTED, 33 UNDECIDED and 32 INTERRUPTED rows) it decided 36 and left 84 UNDECIDED: 52 at the second-solver limit of 3,600 s and 32 at the cegar limit of 7,200 s. The removed support of a freed set is the sum of the supports in R of its products. The 8 undecided sets with removed support at most 37 (2 at 36 and 6 at 37) are all second-solver time-outs, and the 32 cegar time-outs have removed support 39 to 42. With 14,585 representatives decided in Phase 13 and 36 here, 35,980 have no deciding row, so Q3 remains incomplete (entry 618). C2_Q4 ran from 14:05:32Z to 17:27:27Z. Of its 68 sets (Q4's 22 NOT_EXHAUSTED, 14 UNDECIDED and 32 INTERRUPTED rows) it decided 41, 37 UNSAT and 4 ALL_REFUTED with 28 patterns, and left 27 UNDECIDED: 24 at the second-solver limit and 3 at the cegar limit. With 10,413 representatives decided in Phase 13 and 41 here, 40,147 have no deciding row (entry 619). Every row refuted with cores was re-solved UNSAT by the second solver (entries 618 and 619), and no hit and no conflicting duplicate occurred.</p>
 <h3 id="sec-18-7">18.7 Results: rebuilds of the library patterns</h3>
 <p>L3 ran from 15:28:27Z to 17:04:58Z on 21 November, and L4 from 17:05:03Z on 21 November to 00:07:19Z on 22 November, each with 64 workers. Table 18.3 gives the outcome.</p>
-<table>
+<div class="tbl-scroll wide"><table class="data md">
 <thead>
 <tr>
 <th>question</th>
@@ -212,7 +212,7 @@
 <td>605</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <p>Table 18.3 shows that every freed set of every library pattern was decided with three and with four freed products, with no residual pattern, no certificate error, no certificate time-out, no hit and no open set.</p>
 <p>Both questions are complete for all 142 patterns, with field class every field for each. For each library pattern P, no scheme of rank at most 23 (freed products may vanish) and support at most 137 over any field keeps the supports of any 20 products of P (L3), or of any 19 products of P (L4). The 71 cores of L4 lie on the patterns L000 to L011, L013, L019 to L022, L027 to L029, L042 to L045, L047 and L134. Both questions used more than their planning lower bounds: 71.161 CPU-h against 41 for L3, and 413.512 CPU-h against 345 for L4.</p>
 <h3 id="sec-18-8">18.8 What Phase 14 establishes, and what it does not</h3>
@@ -228,7 +228,7 @@
 </div>
 <footer class="foot">
 <div class="foot-inner">
-<p>Built from commit <a href="https://github.com/sarang-kernel/mm3x3-sparse-schemes/tree/5148c82b0da3987cf98d650ec33b8c1ebc5b2d24"><code>5148c82b0da3</code></a> of <a href="https://github.com/sarang-kernel/mm3x3-sparse-schemes">sarang-kernel/mm3x3-sparse-schemes</a>, committed 16 December 2026, 05:33 UTC. Code is under the MIT licence; data, text and records are under CC BY 4.0. <a href="../cite.html">How to cite</a>.</p>
+<p>Built from commit <a href="https://github.com/sarang-kernel/mm3x3-sparse-schemes/tree/8ca745ab15cf83da6acc03a0d02b44e91a723188"><code>8ca745ab15cf</code></a> of <a href="https://github.com/sarang-kernel/mm3x3-sparse-schemes">sarang-kernel/mm3x3-sparse-schemes</a>, committed 16 December 2026, 06:34 UTC. Code is under the MIT licence; data, text and records are under CC BY 4.0. <a href="../cite.html">How to cite</a>.</p>
 </div>
 </footer>
 </body>

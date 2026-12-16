@@ -26,7 +26,7 @@
 <div class="frame no-side">
 
 <main id="main" class="main">
-<p class="crumbs"><a href="../../../../../../index.html">Documents</a> / <a href="../../../../../../../files/campaign/index.html">campaign</a> / <a href="../../../../../../../files/campaign/phase5/index.html">phase5</a> / <a href="../../../../../../../files/campaign/phase5/S4_algebra_combinatorics/index.html">S4_algebra_combinatorics</a> / <a href="../../../../../../../files/campaign/phase5/S4_algebra_combinatorics/archive/index.html">archive</a> / <a href="../../../../../../../files/campaign/phase5/S4_algebra_combinatorics/archive/mm3x3_campaign_archive/index.html">mm3x3_campaign_archive</a> / <a href="../../../../../../../files/campaign/phase5/S4_algebra_combinatorics/archive/mm3x3_campaign_archive/inputs/index.html">inputs</a> / HANDOVER.md</p><p class="meta">12.5 KB. <a href="https://github.com/sarang-kernel/mm3x3-sparse-schemes/blob/5148c82b0da3987cf98d650ec33b8c1ebc5b2d24/campaign/phase5/S4_algebra_combinatorics/archive/mm3x3_campaign_archive/inputs/HANDOVER.md">View on GitHub</a>, <a href="https://raw.githubusercontent.com/sarang-kernel/mm3x3-sparse-schemes/5148c82b0da3987cf98d650ec33b8c1ebc5b2d24/campaign/phase5/S4_algebra_combinatorics/archive/mm3x3_campaign_archive/inputs/HANDOVER.md">raw Markdown</a>.</p><article class="doc"><h1 id="handover-sparsest-33-matrix-multiplication-with-23-products-target-support-137">Handover: sparsest 3×3 matrix multiplication with 23 products (target: support 137)</h1>
+<p class="crumbs"><a href="../../../../../../index.html">Documents</a> / <a href="../../../../../../../files/campaign/index.html">campaign</a> / <a href="../../../../../../../files/campaign/phase5/index.html">phase5</a> / <a href="../../../../../../../files/campaign/phase5/S4_algebra_combinatorics/index.html">S4_algebra_combinatorics</a> / <a href="../../../../../../../files/campaign/phase5/S4_algebra_combinatorics/archive/index.html">archive</a> / <a href="../../../../../../../files/campaign/phase5/S4_algebra_combinatorics/archive/mm3x3_campaign_archive/index.html">mm3x3_campaign_archive</a> / <a href="../../../../../../../files/campaign/phase5/S4_algebra_combinatorics/archive/mm3x3_campaign_archive/inputs/index.html">inputs</a> / HANDOVER.md</p><p class="meta">12.5 KB. <a href="https://github.com/sarang-kernel/mm3x3-sparse-schemes/blob/8ca745ab15cf83da6acc03a0d02b44e91a723188/campaign/phase5/S4_algebra_combinatorics/archive/mm3x3_campaign_archive/inputs/HANDOVER.md">View on GitHub</a>, <a href="https://raw.githubusercontent.com/sarang-kernel/mm3x3-sparse-schemes/8ca745ab15cf83da6acc03a0d02b44e91a723188/campaign/phase5/S4_algebra_combinatorics/archive/mm3x3_campaign_archive/inputs/HANDOVER.md">raw Markdown</a>.</p><article class="doc"><h1 id="handover-sparsest-33-matrix-multiplication-with-23-products-target-support-137">Handover: sparsest 3×3 matrix multiplication with 23 products (target: support 137)</h1>
 <p>You are joining a running hunt as a <strong>parallel worker</strong>. Another session (Lane A) keeps working in its
 own environment; you own <strong>Lane B</strong> (section 7). Nothing is shared automatically between you: the human relays
 results. Read sections 1–3, then <strong>write down five ideas of your own before you read section 4</strong> (section 9
@@ -47,7 +47,7 @@ better. Naive additions = support − 55.</li>
 with den &gt; 0; |num|, den ≤ 1,000,000.</li>
 </ul>
 <h2 id="2-where-things-stand-as-of-2026-10-01">2. Where things stand (as of 2026-10-01)</h2>
-<table>
+<div class="tbl-scroll wide"><table class="data md">
 <thead>
 <tr>
 <th>Scheme</th>
@@ -82,7 +82,7 @@ with den &gt; 0; |num|, den ≤ 1,000,000.</li>
 <td>—</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <p><strong>Goal: support 137 (or lower), rank 23, exact rationals.</strong> Rank 22 is a famous open problem; don't expect it.</p>
 <h2 id="3-verified-facts-you-can-build-on">3. Verified facts you can build on</h2>
 <ol>
@@ -118,7 +118,7 @@ genuine zero-preserving deformation direction (Smirnov's 139 had 3); pushing any
 makes others blow up (a degeneration, not a scheme).</li>
 </ol>
 <h2 id="4-already-tried-do-not-repeat-without-a-new-twist-details-the-edisons-diary-doc-48-entries">4. Already tried: do not repeat without a new twist (details: the &quot;Edison's Diary&quot; doc, 48 entries)</h2>
-<table>
+<div class="tbl-scroll wide"><table class="data md">
 <thead>
 <tr>
 <th>Approach</th>
@@ -171,11 +171,11 @@ makes others blow up (a degeneration, not a scheme).</li>
 <td>All failed (see diary)</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <h2 id="5-toolbox-code-data-in-data">5. Toolbox (<code>code/</code>, data in <code>data/</code>)</h2>
 <p>Setup: <code>pip install python-sat pycryptosat ortools sympy numpy scipy</code>; put <code>code/*</code> and <code>data/*</code> in one
 working directory; <code>gcc -O3 -march=native -o walk3 walk3.c -lm</code> (same for <code>walk4</code>, <code>walk5</code>, <code>flip3</code>).</p>
-<table>
+<div class="tbl-scroll wide"><table class="data md">
 <thead>
 <tr>
 <th>File</th>
@@ -235,7 +235,7 @@ working directory; <code>gcc -O3 -march=native -o walk3 walk3.c -lm</code> (same
 <td>—</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <p>Scheme text format (<code>*.txt</code>): first line <code>23</code>, then 23 lines of 27 integers (u, v, w); mod-3 files use −1 for 2.</p>
 <h2 id="6-standard-for-claiming-a-result">6. Standard for claiming a result</h2>
 <p>A candidate counts only when: valid mod p → lifted (<code>gfplift.py</code>) → <strong>all 729 identities exact over Q</strong> →
@@ -296,7 +296,7 @@ Write each as a concrete, testable hypothesis.</li>
 </div>
 <footer class="foot">
 <div class="foot-inner">
-<p>Built from commit <a href="https://github.com/sarang-kernel/mm3x3-sparse-schemes/tree/5148c82b0da3987cf98d650ec33b8c1ebc5b2d24"><code>5148c82b0da3</code></a> of <a href="https://github.com/sarang-kernel/mm3x3-sparse-schemes">sarang-kernel/mm3x3-sparse-schemes</a>, committed 16 December 2026, 05:33 UTC. Code is under the MIT licence; data, text and records are under CC BY 4.0. <a href="../../../../../../../cite.html">How to cite</a>.</p>
+<p>Built from commit <a href="https://github.com/sarang-kernel/mm3x3-sparse-schemes/tree/8ca745ab15cf83da6acc03a0d02b44e91a723188"><code>8ca745ab15cf</code></a> of <a href="https://github.com/sarang-kernel/mm3x3-sparse-schemes">sarang-kernel/mm3x3-sparse-schemes</a>, committed 16 December 2026, 06:34 UTC. Code is under the MIT licence; data, text and records are under CC BY 4.0. <a href="../../../../../../../cite.html">How to cite</a>.</p>
 </div>
 </footer>
 </body>

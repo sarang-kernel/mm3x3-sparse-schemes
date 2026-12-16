@@ -23,7 +23,7 @@
 <div class="frame no-side">
 
 <main id="main" class="main">
-<p class="crumbs"><a href="../../../index.html">Documents</a> / <a href="../../../../files/campaign/index.html">campaign</a> / <a href="../../../../files/campaign/lean/index.html">lean</a> / <a href="../../../../files/campaign/lean/mm3x3_lean_verification/index.html">mm3x3_lean_verification</a> / VERIFICATION_REPORT.md</p><p class="meta">33.5 KB. <a href="https://github.com/sarang-kernel/mm3x3-sparse-schemes/blob/5148c82b0da3987cf98d650ec33b8c1ebc5b2d24/campaign/lean/mm3x3_lean_verification/VERIFICATION_REPORT.md">View on GitHub</a>, <a href="https://raw.githubusercontent.com/sarang-kernel/mm3x3-sparse-schemes/5148c82b0da3987cf98d650ec33b8c1ebc5b2d24/campaign/lean/mm3x3_lean_verification/VERIFICATION_REPORT.md">raw Markdown</a>.</p><article class="doc"><h1 id="re-verification-of-the-sparse-rank-23-scheme-study-in-lean-4">Re-verification of the sparse rank-23 scheme study in Lean 4</h1>
+<p class="crumbs"><a href="../../../index.html">Documents</a> / <a href="../../../../files/campaign/index.html">campaign</a> / <a href="../../../../files/campaign/lean/index.html">lean</a> / <a href="../../../../files/campaign/lean/mm3x3_lean_verification/index.html">mm3x3_lean_verification</a> / VERIFICATION_REPORT.md</p><p class="meta">33.5 KB. <a href="https://github.com/sarang-kernel/mm3x3-sparse-schemes/blob/8ca745ab15cf83da6acc03a0d02b44e91a723188/campaign/lean/mm3x3_lean_verification/VERIFICATION_REPORT.md">View on GitHub</a>, <a href="https://raw.githubusercontent.com/sarang-kernel/mm3x3-sparse-schemes/8ca745ab15cf83da6acc03a0d02b44e91a723188/campaign/lean/mm3x3_lean_verification/VERIFICATION_REPORT.md">raw Markdown</a>.</p><article class="doc"><h1 id="re-verification-of-the-sparse-rank-23-scheme-study-in-lean-4">Re-verification of the sparse rank-23 scheme study in Lean 4</h1>
 <h2 id="abstract">Abstract</h2>
 <p>This package re-checks the computational results of the study of sparse rank-23 schemes for 3 by 3 matrix
 multiplication with programs and proofs written in Lean 4 (version 4.35.0, core library only, no Mathlib).  The
@@ -140,7 +140,7 @@ evaluation; it contains 0 uses of sorry and 0 uses of native_decide.  The axioms
 are listed in results/axioms.txt; each depends on propext, Classical.choice and Quot.sound only.  The build checks every
 one of these theorems, so the success of <code>lake build</code> is the verification of level K.</p>
 <p>Table 1. Lean modules, lines and theorems.</p>
-<table>
+<div class="tbl-scroll wide"><table class="data md">
 <thead>
 <tr>
 <th>module</th>
@@ -223,7 +223,7 @@ one of these theorems, so the success of <code>lake build</code> is the verifica
 <td>27</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <p>All 70 schemes are valid in their rings at run time as well (70 of 70), and the ranks and supports
 computed by Lean agree with an independent count in Python for every file.  The provenance check read the Benson and
 Ballard file with the Lean parser: the three blocks are identical to the embedded matrices, and the scheme they define has
@@ -244,7 +244,7 @@ Y = diag(4, 4, 4) and Z = diag(4, 4, 1), carry R onto itself
 and exchanges A and B, so the three exact points form two orbits.  The controls behave as expected: the two gate outputs
 known to be diagonal changes of basis of R are found, and every scheme is found equivalent to itself.</p>
 <p>Table 2. Monomial equivalence search (6 slot maps times 216 permutation triples).</p>
-<table>
+<div class="tbl-scroll wide"><table class="data md">
 <thead>
 <tr>
 <th>from</th>
@@ -312,7 +312,7 @@ known to be diagonal changes of basis of R are found, and every scheme is found 
 <td>2</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <h3 id="43-flip-graph-components">4.3 Flip-graph components</h3>
 <p>All 93 component computations agree with the values printed by bfsp.c in all six quantities.  Together the
 components contain 794,061 states and 42,561,120 edges; the largest is the component of the 138 modulo
@@ -324,7 +324,7 @@ computation.  Appendix A gives every row.</p>
 exactly the monomial frames; for each support-139 class every frame of support at most 141 has support 139 and is
 monomial.  The scans agree with the Phase 8 scans in the minimum and in the full histogram (5 of 5).</p>
 <p>Table 3. Exhaustive PGL3(F3)^3 orbit scans.</p>
-<table>
+<div class="tbl-scroll wide"><table class="data md">
 <thead>
 <tr>
 <th>scheme</th>
@@ -389,7 +389,7 @@ monomial.  The scans agree with the Phase 8 scans in the minimum and in the full
 <td>yes</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <h3 id="45-tangent-space-and-linear-conditions">4.5 Tangent space and linear conditions</h3>
 <p>Table 4 gives the Jacobian ranks; they agree with Phase 8 for all four schemes.  Table 5 gives the linear conditions on a
 change of basis under the correspondence of products defined by the common reduction modulo 3.  With the rank-one
@@ -399,7 +399,7 @@ versions give dimension 0 for Y, which was the Phase 8 argument, and both give d
 controls, which are diagonal changes of basis of R.  The test covers only the identity slot map and this one
 correspondence, which is why it could not detect the equivalence of A and B found in Section 4.2.</p>
 <p>Table 4. Jacobian of the Brent identities at the scheme.</p>
-<table>
+<div class="tbl-scroll wide"><table class="data md">
 <thead>
 <tr>
 <th>scheme</th>
@@ -444,9 +444,9 @@ correspondence, which is why it could not detect the equivalence of A and B foun
 <td>84, 52, 3</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <p>Table 5. Dimensions of the solution spaces for (X, Y, Z).</p>
-<table>
+<div class="tbl-scroll wide"><table class="data md">
 <thead>
 <tr>
 <th>from</th>
@@ -493,7 +493,7 @@ correspondence, which is why it could not detect the equivalence of A and B foun
 <td>1, 1, 1</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <h3 id="46-sat-certificates">4.6 SAT certificates</h3>
 <p>Table 6 gives the sample of rebuild instances drawn with seed 2026: for each scheme, 12 random choices of four freed
 products at the budget of the study's claim and two positive controls at the scheme's own support.  Every UNSAT answer
@@ -502,7 +502,7 @@ satisfies all clauses and decodes to a valid scheme within the budget.  The thre
 rejected.  The CaDiCaL proofs have between 138,360 and 234,493 steps; solving took
 445 s and checking 84 s in total.</p>
 <p>Table 6. Certified rebuild instances (four freed products, modulo 3).</p>
-<table>
+<div class="tbl-scroll wide"><table class="data md">
 <thead>
 <tr>
 <th>scheme</th>
@@ -552,9 +552,9 @@ rejected.  The CaDiCaL proofs have between 138,360 and 234,493 steps; solving to
 <td>138,360 to 220,818</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <p>Table 7. Negative controls of the LRAT checker.</p>
-<table>
+<div class="tbl-scroll wide"><table class="data md">
 <thead>
 <tr>
 <th>control</th>
@@ -575,7 +575,7 @@ rejected.  The CaDiCaL proofs have between 138,360 and 234,493 steps; solving to
 <td>no</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <p>The full set of 8,855 four-product rebuilds of the 138 at budget 137, which the study reported as UNSAT in Phase 1, was then certified by the same pipeline (tools/run_lrat.py all-R138). Every one of the 8,855 instances (all choices of four products out of 23) was answered UNSAT by CaDiCaL, and every proof was accepted by the Lean checker.  The proofs have between 28,358 and 261,976 steps and 62.9 GB in total; they were deleted after checking and their SHA-256 digests are kept in results/lrat_all-R138.jsonl together with the digests of the formulas.  Solving took 37.5 CPU hours and checking 7.6 CPU hours.  The twelve instances of the sample that belong to this set produced formulas with the same digests in both runs.  The Phase 1 statement, that no rebuild of at most four products of the 138 modulo 3 reaches support 137, therefore rests on certificates checked by a verified checker, under the assumption that the encoder is correct.</p>
 <h3 id="47-a-second-type-checker">4.7 A second type checker</h3>
 <p>The theorems of level K were accepted by the Lean kernel during the build.  To make them independent of that kernel,
@@ -586,7 +586,7 @@ would have been rejected.  Table 8 gives the outcome.  In addition, leanchecker 
 Mm3x3Verify.Basic, Mm3x3Verify.Certificates, Mm3x3Verify.Relations, Mm3x3Verify.Provenance, Mm3x3Verify.Equivalence from the compiled files through the same Lean kernel and reported success in 1073 s.
 This replay is not an independent check of the proofs; it shows that the compiled files contain what the kernel accepts.</p>
 <p>Table 8. Theorems checked by nanoda.</p>
-<table>
+<div class="tbl-scroll wide"><table class="data md">
 <thead>
 <tr>
 <th>theorem</th>
@@ -657,7 +657,7 @@ This replay is not an independent check of the proofs; it shows that the compile
 <td>15.3</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <h2 id="5-differences-from-the-original-study">5. Differences from the original study</h2>
 <p>The first difference concerns the two variants A and B of the 138.  The paper of the research release (PAPER.md) states in Section 12.2.1 that R, A and B
 are three exact support-138 schemes, pairwise inequivalent under every gauge tested, and Section 14 repeats that three
@@ -692,7 +692,7 @@ every theorem, and <code>python tools/run_all.py</code>, which runs all checks o
 The full sweep of Section 4.6 is started with <code>python tools/run_all.py --full-lrat</code> or <code>python tools/run_lrat.py all-R138 W</code> with W workers.  The documents are rebuilt with <code>python tools/build_report.py</code>.  The Python scripts need python-sat
 (for the original encoder), numpy and sympy.</p>
 <h2 id="appendix-a-flip-graph-components">Appendix A. Flip-graph components</h2>
-<table>
+<div class="tbl-scroll wide"><table class="data md">
 <thead>
 <tr>
 <th>run</th>
@@ -1731,7 +1731,7 @@ The full sweep of Section 4.6 is started with <code>python tools/run_all.py --fu
 <td>yes</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <h2 id="appendix-b-axioms-of-the-main-theorems">Appendix B. Axioms of the main theorems</h2>
 <pre><code>'Mm3x3.correct' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Mm3x3.correct_mod' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -1751,7 +1751,7 @@ The full sweep of Section 4.6 is started with <code>python tools/run_all.py --fu
 </div>
 <footer class="foot">
 <div class="foot-inner">
-<p>Built from commit <a href="https://github.com/sarang-kernel/mm3x3-sparse-schemes/tree/5148c82b0da3987cf98d650ec33b8c1ebc5b2d24"><code>5148c82b0da3</code></a> of <a href="https://github.com/sarang-kernel/mm3x3-sparse-schemes">sarang-kernel/mm3x3-sparse-schemes</a>, committed 16 December 2026, 05:33 UTC. Code is under the MIT licence; data, text and records are under CC BY 4.0. <a href="../../../../cite.html">How to cite</a>.</p>
+<p>Built from commit <a href="https://github.com/sarang-kernel/mm3x3-sparse-schemes/tree/8ca745ab15cf83da6acc03a0d02b44e91a723188"><code>8ca745ab15cf</code></a> of <a href="https://github.com/sarang-kernel/mm3x3-sparse-schemes">sarang-kernel/mm3x3-sparse-schemes</a>, committed 16 December 2026, 06:34 UTC. Code is under the MIT licence; data, text and records are under CC BY 4.0. <a href="../../../../cite.html">How to cite</a>.</p>
 </div>
 </footer>
 </body>

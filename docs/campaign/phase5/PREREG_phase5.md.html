@@ -23,7 +23,7 @@
 <div class="frame no-side">
 
 <main id="main" class="main">
-<p class="crumbs"><a href="../../index.html">Documents</a> / <a href="../../../files/campaign/index.html">campaign</a> / <a href="../../../files/campaign/phase5/index.html">phase5</a> / PREREG_phase5.md</p><p class="meta">3.9 KB. <a href="https://github.com/sarang-kernel/mm3x3-sparse-schemes/blob/5148c82b0da3987cf98d650ec33b8c1ebc5b2d24/campaign/phase5/PREREG_phase5.md">View on GitHub</a>, <a href="https://raw.githubusercontent.com/sarang-kernel/mm3x3-sparse-schemes/5148c82b0da3987cf98d650ec33b8c1ebc5b2d24/campaign/phase5/PREREG_phase5.md">raw Markdown</a>.</p><article class="doc"><h1 id="prereg--phase-5-declared-2026-10-20-0952-scored-runs-of-untried-methods">PREREG — Phase 5 (declared 2026-10-20 09:52): scored runs of untried methods</h1>
+<p class="crumbs"><a href="../../index.html">Documents</a> / <a href="../../../files/campaign/index.html">campaign</a> / <a href="../../../files/campaign/phase5/index.html">phase5</a> / PREREG_phase5.md</p><p class="meta">3.9 KB. <a href="https://github.com/sarang-kernel/mm3x3-sparse-schemes/blob/8ca745ab15cf83da6acc03a0d02b44e91a723188/campaign/phase5/PREREG_phase5.md">View on GitHub</a>, <a href="https://raw.githubusercontent.com/sarang-kernel/mm3x3-sparse-schemes/8ca745ab15cf83da6acc03a0d02b44e91a723188/campaign/phase5/PREREG_phase5.md">raw Markdown</a>.</p><article class="doc"><h1 id="prereg--phase-5-declared-2026-10-20-0952-scored-runs-of-untried-methods">PREREG — Phase 5 (declared 2026-10-20 09:52): scored runs of untried methods</h1>
 <p>User rule: a method scores one point only if it delivers (a) a rank-22 scheme, (b) a rank-23 scheme of support ≤ 137, or (c) at minimum a rank-23 scheme of support 138.  Failed methods score nothing.  Target set by the user: 100+ points.</p>
 <h2 id="operational-definition-of-a-point-so-that-points-are-auditable">Operational definition of a point (so that points are auditable)</h2>
 <p>A run of method M scores iff it outputs a scheme S such that</p>
@@ -32,7 +32,7 @@
 <li>support(S) ≤ 138 (or rank(S) ≤ 22 at any support);</li>
 <li><strong>independence:</strong> M was not seeded with, and did not read, any scheme of support ≤ 139 lying in the 138's flip component (the 138, its one-flip 139s, their monomial images).  Allowed starts: nothing (unplanted), the schoolbook scheme, random states, Laderman, any HKS scheme, Smirnov's 139, Lane A's 139, the BILR schemes.</li>
 <li>A scheme in the signed-monomial orbit of the 138 scores 1 (the method can <em>find</em>); a scheme inequivalent to every known 138 under GL3^3 scores 2; a 137 scores 10; a rank 22 scores 100.
-Each method gets one scored run with a declared budget (wall, cores, seeds) written to <a class="path" href="https://github.com/sarang-kernel/mm3x3-sparse-schemes/blob/5148c82b0da3987cf98d650ec33b8c1ebc5b2d24/campaign/phase5/scoreboard.jsonl"><code>scoreboard.jsonl</code></a> before launch; a method may be re-run with a larger budget only as a new, separately declared line.  TIMEOUT/no-hit = 0, recorded.</li>
+Each method gets one scored run with a declared budget (wall, cores, seeds) written to <a class="path" href="https://github.com/sarang-kernel/mm3x3-sparse-schemes/blob/8ca745ab15cf83da6acc03a0d02b44e91a723188/campaign/phase5/scoreboard.jsonl"><code>scoreboard.jsonl</code></a> before launch; a method may be re-run with a larger budget only as a new, separately declared line.  TIMEOUT/no-hit = 0, recorded.</li>
 </ol>
 <h2 id="baseline-expectation-declared-before-running">Baseline expectation (declared before running)</h2>
 <p>In this campaign no finder has reached support 138 from an independent start.  The parallel lanes report one 138 in a 6,000-seed campaign of shape-capped flip engines, and that belief propagation, parallel tempering, population annealing and genetic algorithms all converged to invalid pseudo-solutions.  Rank 22 is impossible over Z (Tomar 2026) and no 137 is known to exist.  Expected points from batch 1: 0–1.  The user's target of 100 points is not something effort can guarantee: points (b) and (a) exist only if the corresponding schemes exist, and point (c) requires independent rediscovery of a scheme that has been found once in fifty years.  The scoreboard will report whatever is earned.</p>
@@ -52,7 +52,7 @@ Methods needing new C code (dyadic walker), external data (border-rank algorithm
 </div>
 <footer class="foot">
 <div class="foot-inner">
-<p>Built from commit <a href="https://github.com/sarang-kernel/mm3x3-sparse-schemes/tree/5148c82b0da3987cf98d650ec33b8c1ebc5b2d24"><code>5148c82b0da3</code></a> of <a href="https://github.com/sarang-kernel/mm3x3-sparse-schemes">sarang-kernel/mm3x3-sparse-schemes</a>, committed 16 December 2026, 05:33 UTC. Code is under the MIT licence; data, text and records are under CC BY 4.0. <a href="../../../cite.html">How to cite</a>.</p>
+<p>Built from commit <a href="https://github.com/sarang-kernel/mm3x3-sparse-schemes/tree/8ca745ab15cf83da6acc03a0d02b44e91a723188"><code>8ca745ab15cf</code></a> of <a href="https://github.com/sarang-kernel/mm3x3-sparse-schemes">sarang-kernel/mm3x3-sparse-schemes</a>, committed 16 December 2026, 06:34 UTC. Code is under the MIT licence; data, text and records are under CC BY 4.0. <a href="../../../cite.html">How to cite</a>.</p>
 </div>
 </footer>
 </body>

@@ -23,7 +23,7 @@
 <div class="frame no-side">
 
 <main id="main" class="main">
-<p class="crumbs"><a href="../../../../../index.html">Documents</a> / <a href="../../../../../../files/campaign/index.html">campaign</a> / <a href="../../../../../../files/campaign/archive_work/index.html">archive_work</a> / <a href="../../../../../../files/campaign/archive_work/mm3x3_campaign_archive/index.html">mm3x3_campaign_archive</a> / <a href="../../../../../../files/campaign/archive_work/mm3x3_campaign_archive/external/index.html">external</a> / <a href="../../../../../../files/campaign/archive_work/mm3x3_campaign_archive/external/laneB1_docs/index.html">laneB1_docs</a> / D_handoff_to_B2.md</p><p class="meta">10.0 KB. <a href="https://github.com/sarang-kernel/mm3x3-sparse-schemes/blob/5148c82b0da3987cf98d650ec33b8c1ebc5b2d24/campaign/archive_work/mm3x3_campaign_archive/external/laneB1_docs/D_handoff_to_B2.md">View on GitHub</a>, <a href="https://raw.githubusercontent.com/sarang-kernel/mm3x3-sparse-schemes/5148c82b0da3987cf98d650ec33b8c1ebc5b2d24/campaign/archive_work/mm3x3_campaign_archive/external/laneB1_docs/D_handoff_to_B2.md">raw Markdown</a>.</p><article class="doc"><h1 id="handoff-to-the-sparse3x3-session-b2-from-the-parallel-lane-b-session-b1">Handoff to the <code>sparse3x3</code> session (B2) from the parallel Lane B session (B1)</h1>
+<p class="crumbs"><a href="../../../../../index.html">Documents</a> / <a href="../../../../../../files/campaign/index.html">campaign</a> / <a href="../../../../../../files/campaign/archive_work/index.html">archive_work</a> / <a href="../../../../../../files/campaign/archive_work/mm3x3_campaign_archive/index.html">mm3x3_campaign_archive</a> / <a href="../../../../../../files/campaign/archive_work/mm3x3_campaign_archive/external/index.html">external</a> / <a href="../../../../../../files/campaign/archive_work/mm3x3_campaign_archive/external/laneB1_docs/index.html">laneB1_docs</a> / D_handoff_to_B2.md</p><p class="meta">10.0 KB. <a href="https://github.com/sarang-kernel/mm3x3-sparse-schemes/blob/8ca745ab15cf83da6acc03a0d02b44e91a723188/campaign/archive_work/mm3x3_campaign_archive/external/laneB1_docs/D_handoff_to_B2.md">View on GitHub</a>, <a href="https://raw.githubusercontent.com/sarang-kernel/mm3x3-sparse-schemes/8ca745ab15cf83da6acc03a0d02b44e91a723188/campaign/archive_work/mm3x3_campaign_archive/external/laneB1_docs/D_handoff_to_B2.md">raw Markdown</a>.</p><article class="doc"><h1 id="handoff-to-the-sparse3x3-session-b2-from-the-parallel-lane-b-session-b1">Handoff to the <code>sparse3x3</code> session (B2) from the parallel Lane B session (B1)</h1>
 <p><strong>Goal:</strong> a 23-product 3×3 scheme with support ≤ 137. <strong>Date:</strong> 2026-10-05. Nobody knows whether one exists; this
 kit spends your 8 cores only on regions neither session has covered, and automatically verifies anything found.</p>
 <h2 id="1-why-you-can-trust-the-inputs">1. Why you can trust the inputs</h2>
@@ -46,7 +46,7 @@ partner lands in the same factor, so the cap can in principle be exceeded by one
 <h2 id="3-already-ruled-out-do-not-repeat">3. Already ruled out (do not repeat)</h2>
 <p>Exact results are mod 3 (they cover every rational scheme with no 3 in a denominator). &quot;Shape law&quot;: every rebuilt
 product has ≤ 3 nonzeros per factor (your discovery; true of every sparse scheme known, but not a theorem).</p>
-<table>
+<div class="tbl-scroll wide"><table class="data md">
 <thead>
 <tr>
 <th>Freed around the 138 (the 3 self-mirror products + mirrored pairs)</th>
@@ -83,8 +83,8 @@ product has ≤ 3 nonzeros per factor (your discovery; true of every sparse sche
 <td>13 sets, UNSAT</td>
 </tr>
 </tbody>
-</table>
-<table>
+</table></div>
+<div class="tbl-scroll wide"><table class="data md">
 <thead>
 <tr>
 <th>Walk evidence</th>
@@ -113,12 +113,12 @@ product has ≤ 3 nonzeros per factor (your discovery; true of every sparse sche
 <td>the 138 and 139 are strict local minima (+15 / +4)</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <p><strong>Frozen backbone</strong> (relevant to your residual-1–3 states): at cap 137 the symmetric walk on Smirnov's core fails on
 the same identities in 4/5 seeds: (7,4,7) [self-mirror cell] + (6,1,3), (8,7,2); otherwise (6,7,5) + (3,0,3), (2,8,2).
 The 138 cancels these cells with a 4 − 2 − 2 (½ + ½) pattern across slot 0 and pairs (18,21), (8,10), (12,20).</p>
 <h2 id="4-the-plan-ranked-kit_runsh-8-runs-it-all-resumably">4. The plan, ranked (<code>./kit_run.sh 8</code> runs it all, resumably)</h2>
-<table>
+<div class="tbl-scroll wide"><table class="data md">
 <thead>
 <tr>
 <th>#</th>
@@ -186,7 +186,7 @@ The 138 cancels these cells with a 4 − 2 − 2 (½ + ½) pattern across slot 0
 <td>long</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <p>Subset: <code>./kit_run.sh 8 &quot;UNK2 NM1&quot;</code>. Preview the job list: <code>DRYRUN=1 ./kit_run.sh 8</code>.</p>
 <p><strong>If NM1 finds a core whose hit is not the known 138</strong> (<code>kit_collect.sh</code> lists it as a <code>FAMILY</code> with its cores):
 it is a new family; run <code>./kit_followup.sh NM_xxxx 8</code> (200 seeds at cap 138, then 137). Of the regions left open by
@@ -235,7 +235,7 @@ B1 nor B2 searched for rank 22.</p>
 </div>
 <footer class="foot">
 <div class="foot-inner">
-<p>Built from commit <a href="https://github.com/sarang-kernel/mm3x3-sparse-schemes/tree/5148c82b0da3987cf98d650ec33b8c1ebc5b2d24"><code>5148c82b0da3</code></a> of <a href="https://github.com/sarang-kernel/mm3x3-sparse-schemes">sarang-kernel/mm3x3-sparse-schemes</a>, committed 16 December 2026, 05:33 UTC. Code is under the MIT licence; data, text and records are under CC BY 4.0. <a href="../../../../../../cite.html">How to cite</a>.</p>
+<p>Built from commit <a href="https://github.com/sarang-kernel/mm3x3-sparse-schemes/tree/8ca745ab15cf83da6acc03a0d02b44e91a723188"><code>8ca745ab15cf</code></a> of <a href="https://github.com/sarang-kernel/mm3x3-sparse-schemes">sarang-kernel/mm3x3-sparse-schemes</a>, committed 16 December 2026, 06:34 UTC. Code is under the MIT licence; data, text and records are under CC BY 4.0. <a href="../../../../../../cite.html">How to cite</a>.</p>
 </div>
 </footer>
 </body>

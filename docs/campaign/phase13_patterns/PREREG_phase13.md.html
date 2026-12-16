@@ -23,7 +23,7 @@
 <div class="frame no-side">
 
 <main id="main" class="main">
-<p class="crumbs"><a href="../../index.html">Documents</a> / <a href="../../../files/campaign/index.html">campaign</a> / <a href="../../../files/campaign/phase13_patterns/index.html">phase13_patterns</a> / PREREG_phase13.md</p><p class="meta">22.1 KB. <a href="https://github.com/sarang-kernel/mm3x3-sparse-schemes/blob/5148c82b0da3987cf98d650ec33b8c1ebc5b2d24/campaign/phase13_patterns/PREREG_phase13.md">View on GitHub</a>, <a href="https://raw.githubusercontent.com/sarang-kernel/mm3x3-sparse-schemes/5148c82b0da3987cf98d650ec33b8c1ebc5b2d24/campaign/phase13_patterns/PREREG_phase13.md">raw Markdown</a>.</p><article class="doc"><h1 id="phase-13-pre-registration-pattern-level-rebuilds-with-every-admissible-pattern-decided-20-november-2026">Phase 13 pre-registration: pattern-level rebuilds with every admissible pattern decided (20 November 2026)</h1>
+<p class="crumbs"><a href="../../index.html">Documents</a> / <a href="../../../files/campaign/index.html">campaign</a> / <a href="../../../files/campaign/phase13_patterns/index.html">phase13_patterns</a> / PREREG_phase13.md</p><p class="meta">22.1 KB. <a href="https://github.com/sarang-kernel/mm3x3-sparse-schemes/blob/8ca745ab15cf83da6acc03a0d02b44e91a723188/campaign/phase13_patterns/PREREG_phase13.md">View on GitHub</a>, <a href="https://raw.githubusercontent.com/sarang-kernel/mm3x3-sparse-schemes/8ca745ab15cf83da6acc03a0d02b44e91a723188/campaign/phase13_patterns/PREREG_phase13.md">raw Markdown</a>.</p><article class="doc"><h1 id="phase-13-pre-registration-pattern-level-rebuilds-with-every-admissible-pattern-decided-20-november-2026">Phase 13 pre-registration: pattern-level rebuilds with every admissible pattern decided (20 November 2026)</h1>
 <p>Registered before any scored run of this phase. Results are appended to this campaign's records and never replace them.
 The planning pilots named below were run before this text was written; they are not scored and are kept in
 <a class="path" href="../../../files/campaign/phase13_patterns/results/pilot/index.html"><code>results/pilot/</code></a>. This text was revised after review rounds 1 to 4 (process/REVIEW_phase13.md) before any scored run.</p>
@@ -39,7 +39,7 @@ representatives that were SAT were decided by the integer certificate of way R17
 <ol>
 <li>In budget mode <code>sat_rebuild.decide</code> returns the first admissible pattern of a freed set, and <a class="path" href="../../../code/campaign/phase11_methods/track2/r14_continue.py.html"><code>r14_continue.py</code></a> decided
 only that pattern. A freed set is excluded only when every admissible pattern is refuted. The planning pilot counted
-the admissible patterns of the four SAT freed sets by no-goods, with the freed rows in lexicographic order (<a class="path" href="https://github.com/sarang-kernel/mm3x3-sparse-schemes/blob/5148c82b0da3987cf98d650ec33b8c1ebc5b2d24/campaign/phase13_patterns/results/pilot/pilot2.jsonl"><code>results/pilot/pilot2.jsonl</code></a>): {3, 8, 11, 16},
+the admissible patterns of the four SAT freed sets by no-goods, with the freed rows in lexicographic order (<a class="path" href="https://github.com/sarang-kernel/mm3x3-sparse-schemes/blob/8ca745ab15cf83da6acc03a0d02b44e91a723188/campaign/phase13_patterns/results/pilot/pilot2.jsonl"><code>results/pilot/pilot2.jsonl</code></a>): {3, 8, 11, 16},
 {3, 8, 16, 20} and {8, 16, 20, 22} have exactly one, so their decisions stand; {3, 8, 16, 22} has 16, of which one
 was decided. The statement of entry 449 (&quot;no scheme over any field with support at most 137 keeps the supports of
 any 19 of the 23 products of R&quot;) is therefore open for 15 patterns until question Q0 below is answered. The other
@@ -57,7 +57,7 @@ would in the same way cover the mod-3 six-product strata 0 and 1, which were not
 <p>The four support-139 classes share one support pattern (Phase 10; checked again by <code>class_check</code> before Q2 and Q4 start,
 which stop if it fails); its pattern-level rebuilds at budget 137 were not run beyond 2 freed products.</p>
 <h2 id="2-questions-in-run-order">2. Questions, in run order</h2>
-<table>
+<div class="tbl-scroll wide"><table class="data md">
 <thead>
 <tr>
 <th>id</th>
@@ -126,10 +126,10 @@ which stop if it fails); its pattern-level rebuilds at budget 137 were not run b
 <td>these settings not rerun with fixed walk length</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <p>Representatives are taken up to the automorphisms of the pattern (<code>sat_rebuild.automorphisms</code>, checked to be a group
 of permutations; 2 maps for R and 2 for Smirnov's pattern). The counts for Smirnov's pattern were computed on that
-pattern (header of <a class="path" href="https://github.com/sarang-kernel/mm3x3-sparse-schemes/blob/5148c82b0da3987cf98d650ec33b8c1ebc5b2d24/campaign/phase13_patterns/results/pilot/pilot2.jsonl"><code>results/pilot/pilot2.jsonl</code></a>) and are equal to those of R (by Burnside's count each nontrivial
+pattern (header of <a class="path" href="https://github.com/sarang-kernel/mm3x3-sparse-schemes/blob/8ca745ab15cf83da6acc03a0d02b44e91a723188/campaign/phase13_patterns/results/pilot/pilot2.jsonl"><code>results/pilot/pilot2.jsonl</code></a>) and are equal to those of R (by Burnside's count each nontrivial
 automorphism fixes the same number of freed sets, for example 145 five-sets). A rank question without a support bound is not registered:
 with no bound and 3 or more freed products, two freed rows with all 27 entries give every cell two terms, so every
 freed set is admissible by construction (the pilot found 16 of 16 at each k). Rank 22 or below within the budget is
@@ -191,12 +191,12 @@ is written at once to <code>QDIR/HIT_&lt;freed&gt;.json</code> (one JSON line pe
 line is written to a scheme file, checked with <code>verify.check</code> of <code>verify.py</code> (as control c1 does) and classified with
 <a class="path" href="../../../code/campaign/phase11_methods/audit/classify_hits.py.html"><code>classify_hits.py</code></a>, and reported as hit137
 or hit_rank22 as in <code>PREREG_phase12.md</code> ('What counts'). Nothing stops on a hit; the other questions continue.</p>
-<p>Controls (gated: <a class="path" href="../../../code/campaign/phase13_patterns/run_q.sh.html"><code>run_q.sh</code></a> refuses to start unless <a class="path" href="https://github.com/sarang-kernel/mm3x3-sparse-schemes/blob/5148c82b0da3987cf98d650ec33b8c1ebc5b2d24/campaign/phase13_patterns/controls.json"><code>controls.json</code></a> has all_ok, the code SHA-256 of the current
+<p>Controls (gated: <a class="path" href="../../../code/campaign/phase13_patterns/run_q.sh.html"><code>run_q.sh</code></a> refuses to start unless <a class="path" href="https://github.com/sarang-kernel/mm3x3-sparse-schemes/blob/8ca745ab15cf83da6acc03a0d02b44e91a723188/campaign/phase13_patterns/controls.json"><code>controls.json</code></a> has all_ok, the code SHA-256 of the current
 instrument files (<a class="path" href="../../../code/campaign/phase13_patterns/r14x.py.html"><code>r14x.py</code></a>, <a class="path" href="../../../code/campaign/phase13_patterns/run_q.sh.html"><code>run_q.sh</code></a>, <a class="path" href="../../../code/campaign/phase13_patterns/summarize13.py.html"><code>summarize13.py</code></a>, the R14, R17, Phase 10 and Phase 9 modules it imports,
 <code>verify.py</code>, <a class="path" href="../../../code/campaign/phase11_methods/audit/classify_hits.py.html"><code>classify_hits.py</code></a>) and scheme files, the same interpreter (resolved path) and the same Python, SymPy and PySAT versions;
-measured wall time of the control run whose <a class="path" href="https://github.com/sarang-kernel/mm3x3-sparse-schemes/blob/5148c82b0da3987cf98d650ec33b8c1ebc5b2d24/campaign/phase13_patterns/controls.json"><code>controls.json</code></a> is pinned in the ledger: about 3.5 minutes on the node, 22:08:19Z to
+measured wall time of the control run whose <a class="path" href="https://github.com/sarang-kernel/mm3x3-sparse-schemes/blob/8ca745ab15cf83da6acc03a0d02b44e91a723188/campaign/phase13_patterns/controls.json"><code>controls.json</code></a> is pinned in the ledger: about 3.5 minutes on the node, 22:08:19Z to
 22:11:49Z on 20 November):
-c1, the support-139 state of R's dyadic component (<a class="path" href="https://github.com/sarang-kernel/mm3x3-sparse-schemes/blob/5148c82b0da3987cf98d650ec33b8c1ebc5b2d24/campaign/phase10_search/states/R_den8_cap142/minsup_cap142_s139.txt"><code>R_den8_cap142/minsup_cap142_s139.txt</code></a>) with products 1, 2, 9 freed
+c1, the support-139 state of R's dyadic component (<a class="path" href="https://github.com/sarang-kernel/mm3x3-sparse-schemes/blob/8ca745ab15cf83da6acc03a0d02b44e91a723188/campaign/phase10_search/states/R_den8_cap142/minsup_cap142_s139.txt"><code>R_den8_cap142/minsup_cap142_s139.txt</code></a>) with products 1, 2, 9 freed
 at budget 138 has exactly one admissible pattern up to row order, SOLVED on R's pattern, its HIT file is written,
 passes <code>verify.py</code> and is on R's pattern by <a class="path" href="../../../code/campaign/phase11_methods/audit/classify_hits.py.html"><code>classify_hits.py</code></a>, and there are 6 = 3! ordered solutions without the row order (R08's control in entry 258 reports the
 first 5 of these, its cap being 5); c2, R with 5 and with 6 freed products at budget 138 is admissible (cap 0 reports the
@@ -232,7 +232,7 @@ failed or could not read a CPU file) is recorded in the ledger with its cause; t
 question resumed with the same arguments and cap. The monitor does not notice a CPU file that was never written (its
 docstring says it does; the code is frozen and this text governs); the ledger entry of each question states the number
 of CPU files found against W.</p>
-<table>
+<div class="tbl-scroll wide"><table class="data md">
 <thead>
 <tr>
 <th>id</th>
@@ -285,12 +285,12 @@ of CPU files found against W.</p>
 <td>after the long run and its futility check</td>
 </tr>
 </tbody>
-</table>
-<p><a class="path" href="https://github.com/sarang-kernel/mm3x3-sparse-schemes/blob/5148c82b0da3987cf98d650ec33b8c1ebc5b2d24/campaign/phase13_patterns/Q0_sets.json"><code>Q0_sets.json</code></a> holds the four freed sets of entries 417 and 449, <a class="path" href="https://github.com/sarang-kernel/mm3x3-sparse-schemes/blob/5148c82b0da3987cf98d650ec33b8c1ebc5b2d24/campaign/phase13_patterns/Q3a_sets.json"><code>Q3a_sets.json</code></a> the five TIMEOUT sets of entry 559 (<code>ours138_mod3.txt</code> of that sweep has the product order and the supports of <code>R.txt</code>, checked 20 November);
+</table></div>
+<p><a class="path" href="https://github.com/sarang-kernel/mm3x3-sparse-schemes/blob/8ca745ab15cf83da6acc03a0d02b44e91a723188/campaign/phase13_patterns/Q0_sets.json"><code>Q0_sets.json</code></a> holds the four freed sets of entries 417 and 449, <a class="path" href="https://github.com/sarang-kernel/mm3x3-sparse-schemes/blob/8ca745ab15cf83da6acc03a0d02b44e91a723188/campaign/phase13_patterns/Q3a_sets.json"><code>Q3a_sets.json</code></a> the five TIMEOUT sets of entry 559 (<code>ours138_mod3.txt</code> of that sweep has the product order and the supports of <code>R.txt</code>, checked 20 November);
 their SHA-256 values are appended to the ledger with the others. Estimates: first answers only, from
-<a class="path" href="https://github.com/sarang-kernel/mm3x3-sparse-schemes/blob/5148c82b0da3987cf98d650ec33b8c1ebc5b2d24/campaign/phase13_patterns/results/pilot/r14_pilot.jsonl"><code>results/pilot/r14_pilot.jsonl</code></a> (R at budget 137: 48 five-product rows, mean 7.2 s, none admissible; 24 six-product rows,
+<a class="path" href="https://github.com/sarang-kernel/mm3x3-sparse-schemes/blob/8ca745ab15cf83da6acc03a0d02b44e91a723188/campaign/phase13_patterns/results/pilot/r14_pilot.jsonl"><code>results/pilot/r14_pilot.jsonl</code></a> (R at budget 137: 48 five-product rows, mean 7.2 s, none admissible; 24 six-product rows,
 mean 339 s, median 196 s, maximum 895 s, one admissible with one pattern; all 72 sampled rows finished) and from the
-'first' rows of <a class="path" href="https://github.com/sarang-kernel/mm3x3-sparse-schemes/blob/5148c82b0da3987cf98d650ec33b8c1ebc5b2d24/campaign/phase13_patterns/results/pilot/pilot2.jsonl"><code>results/pilot/pilot2.jsonl</code></a> for Smirnov's pattern (12 rows at k = 3, 4 and 5, 8 at k = 6); the
+'first' rows of <a class="path" href="https://github.com/sarang-kernel/mm3x3-sparse-schemes/blob/8ca745ab15cf83da6acc03a0d02b44e91a723188/campaign/phase13_patterns/results/pilot/pilot2.jsonl"><code>results/pilot/pilot2.jsonl</code></a> for Smirnov's pattern (12 rows at k = 3, 4 and 5, 8 at k = 6); the
 rank-mode rows of that file are not used. Admissible sets add the enumeration and the decisions: with 1 of 12 admissible
 at k = 5 on Smirnov's pattern, about 1,400 sets of Q2 k = 5 need them; with none of 48 for Q1, up to about 6% (95%
 bound) might. The caps bound the total in either case.</p>
@@ -298,9 +298,9 @@ bound) might. The caps bound the total in either case.</p>
 counts'. They differ from the long-run units of Block 2 in two parameters and the seeds: T 0.5 to 3.0 (long run 0.3 to
 2.0) and plus probability 0.0005 (long run 0.002); seeds 5400 to 5408. All else is as in the long run: p 3, 262,144
 walks, 2,000 steps per launch, exactly 30,000,000 steps per walk, target rank 23, rank cap 24, cap 165, plus cap 170,
-record threshold 138, record gap 20,000,000, nbest 2,000, no scramble, <a class="path" href="https://github.com/sarang-kernel/mm3x3-sparse-schemes/blob/5148c82b0da3987cf98d650ec33b8c1ebc5b2d24/campaign/phase12_gpu/starts/starts_strict_v2.npz"><code>starts_strict_v2.npz</code></a>. Of G02 (ledger 556) the
+record threshold 138, record gap 20,000,000, nbest 2,000, no scramble, <a class="path" href="https://github.com/sarang-kernel/mm3x3-sparse-schemes/blob/8ca745ab15cf83da6acc03a0d02b44e91a723188/campaign/phase12_gpu/starts/starts_strict_v2.npz"><code>starts_strict_v2.npz</code></a>. Of G02 (ledger 556) the
 units keep the temperature range, the caps and the plus probability; they differ from G02 in the start file (G02 used
-<a class="path" href="https://github.com/sarang-kernel/mm3x3-sparse-schemes/blob/5148c82b0da3987cf98d650ec33b8c1ebc5b2d24/campaign/phase12_gpu/starts/starts_strict.npz"><code>starts_strict.npz</code></a>, whose three immobile cyclic starts took 11.5% of the walks), the fixed walk length (G02 was
+<a class="path" href="https://github.com/sarang-kernel/mm3x3-sparse-schemes/blob/8ca745ab15cf83da6acc03a0d02b44e91a723188/campaign/phase12_gpu/starts/starts_strict.npz"><code>starts_strict.npz</code></a>, whose three immobile cyclic starts took 11.5% of the walks), the fixed walk length (G02 was
 wall-limited and stopped by the watchdog) and the record gap. The job script changes only by taking the T range as a
 parameter; it goes through a code review loop, and its SHA-256 is appended to the ledger before Q5 starts. The units are
 reported descriptively (events, N138, D139, N140); there is no decision rule. A support-138 walk lifted to a known class
@@ -327,8 +327,8 @@ be a rate over orbit representatives, not over freed sets. UNDECIDED, NOT_EXHAUS
 listed and leave the statement open. SOLVED sets are listed among the open sets of the summary as well as under hits,
 since they also prevent the statement.</p>
 <p>The ledger gets one entry per question and one for Q5, written from the summaries. Before the first scored run, the
-SHA-256 values of this file, <a class="path" href="../../../code/campaign/phase13_patterns/r14x.py.html"><code>r14x.py</code></a>, <a class="path" href="../../../code/campaign/phase13_patterns/run_q.sh.html"><code>run_q.sh</code></a>, <a class="path" href="../../../code/campaign/phase13_patterns/summarize13.py.html"><code>summarize13.py</code></a>, <a class="path" href="https://github.com/sarang-kernel/mm3x3-sparse-schemes/blob/5148c82b0da3987cf98d650ec33b8c1ebc5b2d24/campaign/phase13_patterns/controls.json"><code>controls.json</code></a>, <a class="path" href="https://github.com/sarang-kernel/mm3x3-sparse-schemes/blob/5148c82b0da3987cf98d650ec33b8c1ebc5b2d24/campaign/phase13_patterns/Q0_sets.json"><code>Q0_sets.json</code></a>, <a class="path" href="https://github.com/sarang-kernel/mm3x3-sparse-schemes/blob/5148c82b0da3987cf98d650ec33b8c1ebc5b2d24/campaign/phase13_patterns/Q3a_sets.json"><code>Q3a_sets.json</code></a>
-and the code SHA-256 of <a class="path" href="https://github.com/sarang-kernel/mm3x3-sparse-schemes/blob/5148c82b0da3987cf98d650ec33b8c1ebc5b2d24/campaign/phase13_patterns/controls.json"><code>controls.json</code></a> are appended to the ledger. Entry 449 stands as written only if Q0 refutes all
+SHA-256 values of this file, <a class="path" href="../../../code/campaign/phase13_patterns/r14x.py.html"><code>r14x.py</code></a>, <a class="path" href="../../../code/campaign/phase13_patterns/run_q.sh.html"><code>run_q.sh</code></a>, <a class="path" href="../../../code/campaign/phase13_patterns/summarize13.py.html"><code>summarize13.py</code></a>, <a class="path" href="https://github.com/sarang-kernel/mm3x3-sparse-schemes/blob/8ca745ab15cf83da6acc03a0d02b44e91a723188/campaign/phase13_patterns/controls.json"><code>controls.json</code></a>, <a class="path" href="https://github.com/sarang-kernel/mm3x3-sparse-schemes/blob/8ca745ab15cf83da6acc03a0d02b44e91a723188/campaign/phase13_patterns/Q0_sets.json"><code>Q0_sets.json</code></a>, <a class="path" href="https://github.com/sarang-kernel/mm3x3-sparse-schemes/blob/8ca745ab15cf83da6acc03a0d02b44e91a723188/campaign/phase13_patterns/Q3a_sets.json"><code>Q3a_sets.json</code></a>
+and the code SHA-256 of <a class="path" href="https://github.com/sarang-kernel/mm3x3-sparse-schemes/blob/8ca745ab15cf83da6acc03a0d02b44e91a723188/campaign/phase13_patterns/controls.json"><code>controls.json</code></a> are appended to the ledger. Entry 449 stands as written only if Q0 refutes all
 19 patterns with verdict <code>infeasible_all_fields</code>; an erratum records in any case that it rested on one pattern of
 {3, 8, 16, 22} until this phase, and narrows it to the field class of Q0 if that class is smaller, or withdraws it if
 Q0 leaves a pattern open or SOLVED. Section 18.6 of the paper is corrected in the same erratum: the mod-7 four-product
@@ -344,7 +344,7 @@ and F9; the mod-7 four-product sweep, if Q0 does not cover characteristic 7.</p>
 </div>
 <footer class="foot">
 <div class="foot-inner">
-<p>Built from commit <a href="https://github.com/sarang-kernel/mm3x3-sparse-schemes/tree/5148c82b0da3987cf98d650ec33b8c1ebc5b2d24"><code>5148c82b0da3</code></a> of <a href="https://github.com/sarang-kernel/mm3x3-sparse-schemes">sarang-kernel/mm3x3-sparse-schemes</a>, committed 16 December 2026, 05:33 UTC. Code is under the MIT licence; data, text and records are under CC BY 4.0. <a href="../../../cite.html">How to cite</a>.</p>
+<p>Built from commit <a href="https://github.com/sarang-kernel/mm3x3-sparse-schemes/tree/8ca745ab15cf83da6acc03a0d02b44e91a723188"><code>8ca745ab15cf</code></a> of <a href="https://github.com/sarang-kernel/mm3x3-sparse-schemes">sarang-kernel/mm3x3-sparse-schemes</a>, committed 16 December 2026, 06:34 UTC. Code is under the MIT licence; data, text and records are under CC BY 4.0. <a href="../../../cite.html">How to cite</a>.</p>
 </div>
 </footer>
 </body>

@@ -64,7 +64,7 @@
 <li><a href="appendix-f.html" data-slug="appendix-f">Appendix F. Scheme files and programs</a></li>
 </ol></aside>
 <main id="main" class="main">
-<p class="crumbs"><a href="index.html">Campaign report, version 1.4.1</a> / 23. Phase 19: excursions through rank 24 modulo p. Source: <a href="https://github.com/sarang-kernel/mm3x3-sparse-schemes/blob/5148c82b0da3987cf98d650ec33b8c1ebc5b2d24/campaign/phase12_gpu/paper/PAPER.md">campaign/phase12_gpu/paper/PAPER.md</a></p><details class="onpage" open><summary>In this section</summary><ol><li><a href="#sec-23-1">23.1 Why this phase</a></li><li><a href="#sec-23-2">23.2 Plus moves, excursions and the home set</a></li><li><a href="#sec-23-3">23.3 Theorem 19 and the non-unit gap</a></li><li><a href="#sec-23-4">23.4 Instruments, the ladder and controls</a></li><li><a href="#sec-23-5">23.5 Registration and review</a></li><li><a href="#sec-23-6">23.6 Results: the ladder</a></li><li><a href="#sec-23-7">23.7 Results: the sizing probe and the integer-side check</a></li><li><a href="#sec-23-8">23.8 What Phase 19 establishes, and what it does not</a></li><li><a href="#sec-23-9">23.9 Failures, errors and corrections</a></li><li><a href="#sec-23-10">23.10 What follows</a></li></ol></details><h2 id="sec-23">23. Phase 19: excursions through rank 24 modulo p</h2>
+<p class="crumbs"><a href="index.html">Campaign report, version 1.4.1</a> / 23. Phase 19: excursions through rank 24 modulo p. Source: <a href="https://github.com/sarang-kernel/mm3x3-sparse-schemes/blob/8ca745ab15cf83da6acc03a0d02b44e91a723188/campaign/phase12_gpu/paper/PAPER.md">campaign/phase12_gpu/paper/PAPER.md</a></p><details class="onpage" open><summary>In this section</summary><ol><li><a href="#sec-23-1">23.1 Why this phase</a></li><li><a href="#sec-23-2">23.2 Plus moves, excursions and the home set</a></li><li><a href="#sec-23-3">23.3 Theorem 19 and the non-unit gap</a></li><li><a href="#sec-23-4">23.4 Instruments, the ladder and controls</a></li><li><a href="#sec-23-5">23.5 Registration and review</a></li><li><a href="#sec-23-6">23.6 Results: the ladder</a></li><li><a href="#sec-23-7">23.7 Results: the sizing probe and the integer-side check</a></li><li><a href="#sec-23-8">23.8 What Phase 19 establishes, and what it does not</a></li><li><a href="#sec-23-9">23.9 Failures, errors and corrections</a></li><li><a href="#sec-23-10">23.10 What follows</a></li></ol></details><h2 id="sec-23">23. Phase 19: excursions through rank 24 modulo p</h2>
 <p>Phase 19 was registered on 28 November 2026 and ran on the same day on the shared node, beside Phases 17 and 18. It extended Theorem 18 from flip paths at rank 23 to paths that leave rank 23 by a plus move, make a bounded number of flips at rank 24 and return. The mod-<span class="math-i">\(p\)</span> side of such paths is a finite closure, the home set, which was computed exactly for the known schemes of low support on a ladder of depths and caps. The registration is campaign/phase19_excursion/PREREG_phase19.md, pinned in ledger entry 626; the results are entries 628 to 630 and RESULT_phase19.md; the review record is process/REVIEW_phase19.md. Paths in this section are relative to campaign/phase19_excursion.</p>
 <h3 id="sec-23-1">23.1 Why this phase</h3>
 <p>Theorem 18 bounds every flip path at rank 23, and its scope excludes every step through rank 24 (Section <a class="xref" href="s22.html#sec-22-3">22.3</a>). The only flip-graph walks of the campaign with no planted core that reached the 138 from starts that do not derive from R used plus transitions: one walk of G02, one of the long run of Block 2, and one of Phase 13's Q5, each from a different collection scheme (Sections <a class="xref" href="s16.html#sec-16-2-1">16.2.1</a>, <a class="xref" href="s16.html#sec-16-3">16.3</a> and <a class="xref" href="s17.html#sec-17-7">17.7</a>). The census of Phase 18 found no closed mod-3 flip component of a collection scheme with a minimum below 139 (Section <a class="xref" href="s22.html#sec-22-8">22.8</a>). So plus transitions are the move that carried walks from collection schemes to the 138. A bound on R's neighbourhood that ignores them leaves out the moves that have been shown to work. The question was whether excursions through rank 24 can take R, or one of the support-139 schemes, below its support, and whether this can be decided exactly modulo <span class="math-i">\(p\)</span> for registered depths and caps.</p>
@@ -88,7 +88,7 @@
 <p>The plan was reviewed in four rounds (process/REVIEW_phase19.md). In round 1, on 27 November, the three reviewers ranked first the exact excursion search modulo 3 in the restricted form in which every state on the integer path is <span class="math-i">\(p\)</span>-primitive. Round 2, on draft 1 of the registration, asked for changes, with scores of 7.5, 7 and 7; besides the non-unit gap of Section <a class="xref" href="s23.html#sec-23-3">23.3</a> it asked for a definition of depth, the integer-side check, the reproduction of a whole closure in Python, the partial order of rungs, process limits, re-expansion in the driver, memory sizing and the scope sentence. Round 3, on draft 2, approved with conditions (8.5 from Reviewer A, 9 from Reviewer B, 8.5 from Reviewer C): minimum counts in the integer-side check, all rungs with <span class="math-i">\(f\)</span> at most 2 first, controls split per lane, the classes run rung by rung, and flags for controls that did not run. Round 4 approved draft 3 with 9.5, 9.5 and 9. The code reviewer reviewed the programs in four rounds: CHANGES (U1 to U10), CHANGES (U11 to U18), CHANGES (U19, the propagation of a control flag through inheritance, and three nits), and APPROVE with nits U23 to U25, applied before the pin. The code reviewer read the code and did not compile or run it; the tests were run on the node. The phase was pinned at about 03:40Z on 28 November with 29 files, the three binaries rebuilt byte-identically, and the lanes started at 03:47:56Z and 03:49:03Z, beside 17 Phase 17 workers and 16 Phase 18 workers (entry 626).</p>
 <h3 id="sec-23-6">23.6 Results: the ladder</h3>
 <p>Entry 628 counts these final statuses: 88 CLOSED, 118 INHERITED, 15 BUDGET, 18 SAME_AS_PARENT and 60 SKIPPED_DOMINATED. There was no lead, no rank drop and no halt. The phase used 161.8 CPU-h (lane A 228,274 s and lane B 354,251.4 s), within its cap (entry 628). Table 23.1 gives R's home sets at <span class="math-i">\(p\)</span> = 3.</p>
-<table>
+<div class="tbl-scroll wide"><table class="data md">
 <thead>
 <tr>
 <th>rung <span class="math-i">\((f, c_{24})\)</span></th>
@@ -123,8 +123,8 @@
 <td>5,560</td>
 </tr>
 </tbody>
-</table>
-<table>
+</table></div>
+<div class="tbl-scroll wide"><table class="data md">
 <thead>
 <tr>
 <th>rung <span class="math-i">\((f, c_{24})\)</span></th>
@@ -159,10 +159,10 @@
 <td>55,604</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <p>Table 23.1 shows that R's home set closed at all 14 rungs with minimum 138, growing from its flip component of 972 states to 3,056 states at (3, 158); no added state has support below 138.</p>
 <p>Table 23.2 gives the maximal rungs with a statement for every start.</p>
-<table>
+<div class="tbl-scroll wide"><table class="data md">
 <thead>
 <tr>
 <th>start</th>
@@ -231,7 +231,7 @@
 <td>BUDGET or same as parent above these</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <p>Table 23.2 shows that every statement has minimum 138 for R and the support-138 classes and 139 for the four support-139 schemes, and that the support-139 schemes have fewer rungs with a statement: their home sets at <span class="math-i">\(f\)</span> = 3 are much larger, and several of their rungs ended at the CPU allowance. The classes have fewer rungs than R for another reason. They shared one allowance of 15 CPU-h, which they used in full (54,094 CPU-s, entry 628), so their higher rungs ended when the shared allowance ran out, not because their home sets were large. For example, c62_R_rescaled_height2 stopped at (3, 154) after 200 CPU-s, where R needed 14,316 CPU-s to close.</p>
 <p>At <span class="math-i">\(p\)</span> = 5, R's home set has 60,976 states at (1, 146) and (2, 146) and 72,332 at (1, 150). Smirnov's home set equals its flip component of 26,244 states up to (2, 158), and grows to 419,904 states at (3, 146) and 435,456 at (3, 150). Lane A and class D behave alike up to (3, 146); c235e inherits its two rungs at <span class="math-i">\(f\)</span> = 3 from Smirnov's home sets, which contain its image. Of the 16 classes, 2 (c62_A_variantA and c62_S138_v7_4) lie in R's mod-3 flip component and inherit all of R's rungs. The other 14 lie in four other components of 972 states, which were run as their own instances (c62_R_rescaled_height2, c62_S138_v4_1, c62_S138_vm11_4 and c62_S138_vm1_8); where they closed, their home sets have R's sizes. The theorem entry gives the statements in the form of Theorem 19 (entry 630).</p>
 <h3 id="sec-23-7">23.7 Results: the sizing probe and the integer-side check</h3>
@@ -250,7 +250,7 @@
 </div>
 <footer class="foot">
 <div class="foot-inner">
-<p>Built from commit <a href="https://github.com/sarang-kernel/mm3x3-sparse-schemes/tree/5148c82b0da3987cf98d650ec33b8c1ebc5b2d24"><code>5148c82b0da3</code></a> of <a href="https://github.com/sarang-kernel/mm3x3-sparse-schemes">sarang-kernel/mm3x3-sparse-schemes</a>, committed 16 December 2026, 05:33 UTC. Code is under the MIT licence; data, text and records are under CC BY 4.0. <a href="../cite.html">How to cite</a>.</p>
+<p>Built from commit <a href="https://github.com/sarang-kernel/mm3x3-sparse-schemes/tree/8ca745ab15cf83da6acc03a0d02b44e91a723188"><code>8ca745ab15cf</code></a> of <a href="https://github.com/sarang-kernel/mm3x3-sparse-schemes">sarang-kernel/mm3x3-sparse-schemes</a>, committed 16 December 2026, 06:34 UTC. Code is under the MIT licence; data, text and records are under CC BY 4.0. <a href="../cite.html">How to cite</a>.</p>
 </div>
 </footer>
 </body>

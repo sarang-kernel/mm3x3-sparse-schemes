@@ -23,12 +23,12 @@
 <div class="frame no-side">
 
 <main id="main" class="main">
-<p class="crumbs"><a href="../../../../index.html">Documents</a> / <a href="../../../../../files/campaign/index.html">campaign</a> / <a href="../../../../../files/campaign/archive_work/index.html">archive_work</a> / <a href="../../../../../files/campaign/archive_work/mm3x3_campaign_archive/index.html">mm3x3_campaign_archive</a> / <a href="../../../../../files/campaign/archive_work/mm3x3_campaign_archive/results/index.html">results</a> / RESULT_components.md</p><p class="meta">3.4 KB. <a href="https://github.com/sarang-kernel/mm3x3-sparse-schemes/blob/5148c82b0da3987cf98d650ec33b8c1ebc5b2d24/campaign/archive_work/mm3x3_campaign_archive/results/RESULT_components.md">View on GitHub</a>, <a href="https://raw.githubusercontent.com/sarang-kernel/mm3x3-sparse-schemes/5148c82b0da3987cf98d650ec33b8c1ebc5b2d24/campaign/archive_work/mm3x3_campaign_archive/results/RESULT_components.md">raw Markdown</a>.</p><article class="doc"><h1 id="result-post-phase-2-connectivity-of-the-low-support-flip-graph-between-the-known-schemes">RESULT (post-phase-2): connectivity of the low-support flip graph between the known schemes</h1>
+<p class="crumbs"><a href="../../../../index.html">Documents</a> / <a href="../../../../../files/campaign/index.html">campaign</a> / <a href="../../../../../files/campaign/archive_work/index.html">archive_work</a> / <a href="../../../../../files/campaign/archive_work/mm3x3_campaign_archive/index.html">mm3x3_campaign_archive</a> / <a href="../../../../../files/campaign/archive_work/mm3x3_campaign_archive/results/index.html">results</a> / RESULT_components.md</p><p class="meta">3.4 KB. <a href="https://github.com/sarang-kernel/mm3x3-sparse-schemes/blob/8ca745ab15cf83da6acc03a0d02b44e91a723188/campaign/archive_work/mm3x3_campaign_archive/results/RESULT_components.md">View on GitHub</a>, <a href="https://raw.githubusercontent.com/sarang-kernel/mm3x3-sparse-schemes/8ca745ab15cf83da6acc03a0d02b44e91a723188/campaign/archive_work/mm3x3_campaign_archive/results/RESULT_components.md">raw Markdown</a>.</p><article class="doc"><h1 id="result-post-phase-2-connectivity-of-the-low-support-flip-graph-between-the-known-schemes">RESULT (post-phase-2): connectivity of the low-support flip graph between the known schemes</h1>
 <p>Prompted by the &quot;dancing topologically&quot; discussion: instead of searching for a 137, ask which known low-support schemes lie in the same connected component of the mod-3 flip graph when support is capped.  Run folder: <code>Documents\mm3x3-sweeps\phase2\components\</code> (<code>capwalk.c</code> = <code>routewalk.c</code> with a hard support cap, <code>run_pairs.py</code>, <code>alignment_shared.json</code>, <code>pair_walks_cap150.json</code>, <code>out/</code>).</p>
 <h2 id="method">Method</h2>
 <p>Five schemes, mod 3: the 138; <code>flip139</code> (the 138 after one flip, from the B2 harvest; positive control); Smirnov's 139; Lane A's 139; the HKS scheme <code>11a3b3d2j4n/i41w163c235e-000</code> (= B2's &quot;new139b&quot;).  For each pair, the source was aligned to the target over all 663,552 signed-monomial symmetries (maximising shared rank-one terms); then a flip walk (flips, reductions, plus-excursions; rank fixed at 23) annealed on E = support − 4·(shared terms with the target), <strong>never accepting a state with support &gt; 150</strong>; 4·10^6 steps, one seed, both directions (20 runs).  A walk that reaches 23 shared terms is a certificate that the two schemes are connected through valid schemes of support ≤ 150; failure is evidence only.</p>
 <h2 id="results">Results</h2>
-<table>
+<div class="tbl-scroll wide"><table class="data md">
 <thead>
 <tr>
 <th>source → target</th>
@@ -138,8 +138,8 @@
 <td>3</td>
 </tr>
 </tbody>
-</table>
-<p>The endpoint of the hks139_c235e → smirnov139 walk was re-checked: valid mod 3, support 139, identical term for term to the walk's target, Smirnov's scheme in the c235e frame (<a class="path" href="https://github.com/sarang-kernel/mm3x3-sparse-schemes/blob/5148c82b0da3987cf98d650ec33b8c1ebc5b2d24/campaign/phase2/components/smirnov139__in_frame_of__hks139_c235e.txt"><code>smirnov139__in_frame_of__hks139_c235e.txt</code></a>): True.</p>
+</table></div>
+<p>The endpoint of the hks139_c235e → smirnov139 walk was re-checked: valid mod 3, support 139, identical term for term to the walk's target, Smirnov's scheme in the c235e frame (<a class="path" href="https://github.com/sarang-kernel/mm3x3-sparse-schemes/blob/8ca745ab15cf83da6acc03a0d02b44e91a723188/campaign/phase2/components/smirnov139__in_frame_of__hks139_c235e.txt"><code>smirnov139__in_frame_of__hks139_c235e.txt</code></a>): True.</p>
 <h2 id="reading">Reading</h2>
 <ul>
 <li><strong>Proven connections (support ≤ 150):</strong> 138 ↔ flip139 (control, both directions); <strong>HKS c235e → Smirnov's 139</strong> (one direction, after the shared count first rose from 17 to 18 at support 139).  So B2's &quot;new139b&quot; is not only monomially equivalent to a published scheme, it is flip-connected to Smirnov's 139 at low support — the HKS collection was itself generated by flip graphs, which makes this expected.</li>
@@ -151,7 +151,7 @@
 </div>
 <footer class="foot">
 <div class="foot-inner">
-<p>Built from commit <a href="https://github.com/sarang-kernel/mm3x3-sparse-schemes/tree/5148c82b0da3987cf98d650ec33b8c1ebc5b2d24"><code>5148c82b0da3</code></a> of <a href="https://github.com/sarang-kernel/mm3x3-sparse-schemes">sarang-kernel/mm3x3-sparse-schemes</a>, committed 16 December 2026, 05:33 UTC. Code is under the MIT licence; data, text and records are under CC BY 4.0. <a href="../../../../../cite.html">How to cite</a>.</p>
+<p>Built from commit <a href="https://github.com/sarang-kernel/mm3x3-sparse-schemes/tree/8ca745ab15cf83da6acc03a0d02b44e91a723188"><code>8ca745ab15cf</code></a> of <a href="https://github.com/sarang-kernel/mm3x3-sparse-schemes">sarang-kernel/mm3x3-sparse-schemes</a>, committed 16 December 2026, 06:34 UTC. Code is under the MIT licence; data, text and records are under CC BY 4.0. <a href="../../../../../cite.html">How to cite</a>.</p>
 </div>
 </footer>
 </body>

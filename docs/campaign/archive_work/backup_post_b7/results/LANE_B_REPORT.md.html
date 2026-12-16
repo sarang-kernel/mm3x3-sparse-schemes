@@ -23,7 +23,7 @@
 <div class="frame no-side">
 
 <main id="main" class="main">
-<p class="crumbs"><a href="../../../../index.html">Documents</a> / <a href="../../../../../files/campaign/index.html">campaign</a> / <a href="../../../../../files/campaign/archive_work/index.html">archive_work</a> / <a href="../../../../../files/campaign/archive_work/backup_post_b7/index.html">backup_post_b7</a> / <a href="../../../../../files/campaign/archive_work/backup_post_b7/results/index.html">results</a> / LANE_B_REPORT.md</p><p class="meta">10.7 KB. <a href="https://github.com/sarang-kernel/mm3x3-sparse-schemes/blob/5148c82b0da3987cf98d650ec33b8c1ebc5b2d24/campaign/archive_work/backup_post_b7/results/LANE_B_REPORT.md">View on GitHub</a>, <a href="https://raw.githubusercontent.com/sarang-kernel/mm3x3-sparse-schemes/5148c82b0da3987cf98d650ec33b8c1ebc5b2d24/campaign/archive_work/backup_post_b7/results/LANE_B_REPORT.md">raw Markdown</a>.</p><article class="doc"><h1 id="lane-b-report--3x3-matrix-multiplication-support-137-hunt">Lane B report — 3x3 matrix multiplication, support 137 hunt</h1>
+<p class="crumbs"><a href="../../../../index.html">Documents</a> / <a href="../../../../../files/campaign/index.html">campaign</a> / <a href="../../../../../files/campaign/archive_work/index.html">archive_work</a> / <a href="../../../../../files/campaign/archive_work/backup_post_b7/index.html">backup_post_b7</a> / <a href="../../../../../files/campaign/archive_work/backup_post_b7/results/index.html">results</a> / LANE_B_REPORT.md</p><p class="meta">10.7 KB. <a href="https://github.com/sarang-kernel/mm3x3-sparse-schemes/blob/8ca745ab15cf83da6acc03a0d02b44e91a723188/campaign/archive_work/backup_post_b7/results/LANE_B_REPORT.md">View on GitHub</a>, <a href="https://raw.githubusercontent.com/sarang-kernel/mm3x3-sparse-schemes/8ca745ab15cf83da6acc03a0d02b44e91a723188/campaign/archive_work/backup_post_b7/results/LANE_B_REPORT.md">raw Markdown</a>.</p><article class="doc"><h1 id="lane-b-report--3x3-matrix-multiplication-support-137-hunt">Lane B report — 3x3 matrix multiplication, support 137 hunt</h1>
 <p>Session scope: Lane B (section 7 of HANDOVER.md). All walks used seeds &gt;= 10000.
 No 137 was found. Two structural findings and one methodological bug are below; the bug
 invalidates a class of experiments that are easy to run by accident, so it is the most
@@ -31,7 +31,7 @@ immediately actionable item.</p>
 <h2 id="0-bundle-verification-independent">0. Bundle verification (independent)</h2>
 <p>All 7 bundled schemes were re-derived from scratch and verified <strong>exactly over Q</strong> --
 0 of 729 Brent identities fail in every case. Reproduced independently:</p>
-<table>
+<div class="tbl-scroll wide"><table class="data md">
 <thead>
 <tr>
 <th>file</th>
@@ -78,7 +78,7 @@ immediately actionable item.</p>
 <td>+/-1</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <p>Facts 4-7 all reproduce: the 138 is mirror-symmetric in <strong>values</strong> mod 3; parity law
 138 = 4 + 2<em>67; cancellation spectrum 65 pairs + 4 triples (169 = 27 + 2</em>65 + 3<em>4);
 Smirnov's 139 is 68 pairs + 0 triples (163 = 27 + 2</em>68). The mirror fixes exactly 9 of
@@ -93,7 +93,7 @@ X, Y, Z, together with the role permutations that preserve the triangle structur
 order <strong>1296</strong>. It contains <strong>135 non-identity involutions in 5 conjugacy classes</strong>.
 Conjugation is by position permutations, so it preserves support: one representative per
 class suffices.</p>
-<table>
+<div class="tbl-scroll wide"><table class="data md">
 <thead>
 <tr>
 <th>class</th>
@@ -140,14 +140,14 @@ class suffices.</p>
 <td>9</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <p>Smirnov's mirror lies in class 0. <code>make_mirror(g, pi)</code> rebuilds <code>mirror_map.txt</code>
 bit-for-bit from the class-0 element plus <code>pi.txt</code>, and Smirnov's core is confirmed
 equivariant (<code>phi(g.c) == pi(phi(c))</code>) with the 19x1 + 4x2 profile.</p>
 <p>Total mirror-fixed positions = (fixed positions per self-mirror slot) x (number of
 pi-fixed slots F). Enumerating the core structures compatible with the 19x1 + 4x2 profile
 gives, for each class, several admissible F:</p>
-<table>
+<div class="tbl-scroll wide"><table class="data md">
 <thead>
 <tr>
 <th>class</th>
@@ -176,7 +176,7 @@ gives, for each class, several admissible F:</p>
 <td>F=9 -&gt; <strong>135</strong>, F=11 -&gt; 165, F=13 -&gt; 195</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <p><strong>Consequence for fact 5.</strong> The parity law is support = f + 2*(mirrored pairs), where f
 counts nonzeros on the mirror-fixed positions. Fact 5's conclusion -- that a symmetric 137
 needs an odd f among only 9 positions, hence must touch slots 0, 2 or 22 -- is a
@@ -247,7 +247,7 @@ Usage: <code>walk7 p core plant(ones|given) init|none mfree cap s0 s1 n1 n2 T ou
 </ul>
 <p>Calibration, the only reason the negatives below mean anything -- wipe 14 of 23 products
 from the 138 and ask for cap 138 back (the <code>walk4</code> 20/20 protocol):</p>
-<table>
+<div class="tbl-scroll wide"><table class="data md">
 <thead>
 <tr>
 <th>p</th>
@@ -276,13 +276,13 @@ from the 138 and ask for cap 138 back (the <code>walk4</code> 20/20 protocol):</
 <td><strong>20/20</strong></td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <p>With <code>plant=ones</code> a sweep of mfree = 2,4,6,8,10 at p=5 and p=7 also gives 0/20 throughout
 -- failing to repair even 2 freed products is what exposed the bug.</p>
 <h2 id="5-calibrated-negative-results-at-cap-137">5. Calibrated negative results at cap 137</h2>
 <p>All with the scaled mirror, <code>plant=given</code>, Smirnov's class-0 F=3 configuration,
 seeds from 10000, n1=n2=200000, T=1.5:</p>
-<table>
+<div class="tbl-scroll wide"><table class="data md">
 <thead>
 <tr>
 <th>run</th>
@@ -350,7 +350,7 @@ seeds from 10000, n1=n2=200000, T=1.5:</p>
 <td>0</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <p><strong>720 calibrated seeds at cap 137 across p = 3, 5, 7, 11, 13: 0 hits.</strong> Nothing is
 <em>proven</em> here -- these are searches, not certificates -- but unlike the discarded runs the
 target was reachable in every one of these spaces.</p>
@@ -383,7 +383,7 @@ at p != 3 have never been run because the correct symmetry was not known.</li>
 </div>
 <footer class="foot">
 <div class="foot-inner">
-<p>Built from commit <a href="https://github.com/sarang-kernel/mm3x3-sparse-schemes/tree/5148c82b0da3987cf98d650ec33b8c1ebc5b2d24"><code>5148c82b0da3</code></a> of <a href="https://github.com/sarang-kernel/mm3x3-sparse-schemes">sarang-kernel/mm3x3-sparse-schemes</a>, committed 16 December 2026, 05:33 UTC. Code is under the MIT licence; data, text and records are under CC BY 4.0. <a href="../../../../../cite.html">How to cite</a>.</p>
+<p>Built from commit <a href="https://github.com/sarang-kernel/mm3x3-sparse-schemes/tree/8ca745ab15cf83da6acc03a0d02b44e91a723188"><code>8ca745ab15cf</code></a> of <a href="https://github.com/sarang-kernel/mm3x3-sparse-schemes">sarang-kernel/mm3x3-sparse-schemes</a>, committed 16 December 2026, 06:34 UTC. Code is under the MIT licence; data, text and records are under CC BY 4.0. <a href="../../../../../cite.html">How to cite</a>.</p>
 </div>
 </footer>
 </body>

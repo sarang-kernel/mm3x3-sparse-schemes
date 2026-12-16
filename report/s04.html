@@ -64,7 +64,7 @@
 <li><a href="appendix-f.html" data-slug="appendix-f">Appendix F. Scheme files and programs</a></li>
 </ol></aside>
 <main id="main" class="main">
-<p class="crumbs"><a href="index.html">Campaign report, version 1.4.1</a> / 4. Methods, instruments and conventions. Source: <a href="https://github.com/sarang-kernel/mm3x3-sparse-schemes/blob/5148c82b0da3987cf98d650ec33b8c1ebc5b2d24/campaign/phase12_gpu/paper/PAPER.md">campaign/phase12_gpu/paper/PAPER.md</a></p><details class="onpage" open><summary>In this section</summary><ol><li><a href="#sec-4-1">4.1 The problem as the instruments see it</a></li><li><a href="#sec-4-2">4.2 Four conventions</a></li><li><a href="#sec-4-3">4.3 Exact rebuild by SAT modulo p</a></li><li><a href="#sec-4-4">4.4 Making the rebuild sweeps cheaper</a></li><li><a href="#sec-4-5">4.5 Flip-graph walkers</a></li><li><a href="#sec-4-6">4.6 Structure and diversity</a></li><li><a href="#sec-4-7">4.7 Two further exact instruments</a></li><li><a href="#sec-4-8">4.8 Verification and run infrastructure</a></li><li><a href="#sec-4-9">4.9 The mod-7 correction</a></li></ol></details><h2 id="sec-4">4. Methods, instruments and conventions</h2>
+<p class="crumbs"><a href="index.html">Campaign report, version 1.4.1</a> / 4. Methods, instruments and conventions. Source: <a href="https://github.com/sarang-kernel/mm3x3-sparse-schemes/blob/8ca745ab15cf83da6acc03a0d02b44e91a723188/campaign/phase12_gpu/paper/PAPER.md">campaign/phase12_gpu/paper/PAPER.md</a></p><details class="onpage" open><summary>In this section</summary><ol><li><a href="#sec-4-1">4.1 The problem as the instruments see it</a></li><li><a href="#sec-4-2">4.2 Four conventions</a></li><li><a href="#sec-4-3">4.3 Exact rebuild by SAT modulo p</a></li><li><a href="#sec-4-4">4.4 Making the rebuild sweeps cheaper</a></li><li><a href="#sec-4-5">4.5 Flip-graph walkers</a></li><li><a href="#sec-4-6">4.6 Structure and diversity</a></li><li><a href="#sec-4-7">4.7 Two further exact instruments</a></li><li><a href="#sec-4-8">4.8 Verification and run infrastructure</a></li><li><a href="#sec-4-9">4.9 The mod-7 correction</a></li></ol></details><h2 id="sec-4">4. Methods, instruments and conventions</h2>
 <p>This section describes every instrument used in the campaign and the four rules that governed how we read their outputs. The later sections report what the instruments found. Here we say what each instrument computes, why it fits the problem, and how we checked that it works before we trusted it. All programs named below are kept in the <code>code/</code> folder of the archive. The C sources compile with <code>gcc -O3 -march=native</code>, and the Python programs need the packages <code>python-sat</code>, <code>numpy</code> and <code>scipy</code> (reports/REPORT.md). Every computation of Phases 1 to 11 ran on one Windows machine with 8 logical cores and 16 GiB of RAM, with no GPU and no remote compute. This limit shaped the design. Phase 12 is the exception: its walks ran on one GPU at a time of a shared Linux node with eight GPUs, and its exact computations on up to 16 cores of that node (Section <a class="xref" href="s16.html#sec-16-1">16.1</a>). An exhaustive sweep is only useful if it finishes on this machine, so a large part of this section is about making exact sweeps cheaper.</p>
 <h3 id="sec-4-1">4.1 The problem as the instruments see it</h3>
 <p>We recall the objects of Section <a class="xref" href="s02.html#sec-2">2</a>. <span class="math-i">\(T\)</span> is the 3x3 matrix multiplication tensor, <span class="math-i">\(T = \sum_{x,y,z} A[x,y]\,B[y,z]\,C[x,z]\)</span>. A scheme of rank <span class="math-i">\(r\)</span> is a list of <span class="math-i">\(r\)</span> products. Each product is a triple <span class="math-i">\((u, v, w)\)</span> of coefficient vectors of length 9, and it stands for the rank-one tensor <span class="math-i">\(u \otimes v \otimes w\)</span>. A scheme is valid when the sum of its <span class="math-i">\(r\)</span> rank-one tensors equals <span class="math-i">\(T\)</span>. Written out coordinate by coordinate, this is one polynomial identity for each choice of a position in <span class="math-i">\(u\)</span>, a position in <span class="math-i">\(v\)</span> and a position in <span class="math-i">\(w\)</span>, so there are <span class="math-i">\(9 \cdot 9 \cdot 9 = 729\)</span> identities. These are the Brent equations. Each identity is a sum of terms of the form <span class="math-i">\(u_a v_b w_c\)</span>, with one unknown from each factor; equations of this shape are called trilinear. The support of a scheme is the number of nonzero coefficients in all <span class="math-i">\(u\)</span>, <span class="math-i">\(v\)</span> and <span class="math-i">\(w\)</span> together. We store schemes in the hill layout: <span class="math-i">\(u\)</span> is indexed <span class="math-i">\(3 \cdot \mathrm{row} + \mathrm{col}\)</span> of <span class="math-i">\(A\)</span>, <span class="math-i">\(v\)</span> is indexed <span class="math-i">\(3 \cdot \mathrm{row} + \mathrm{col}\)</span> of <span class="math-i">\(B\)</span>, and <span class="math-i">\(w\)</span> is indexed <span class="math-i">\(3 \cdot \mathrm{col} + \mathrm{row}\)</span> of <span class="math-i">\(C\)</span>. The score is rank first, then support, and smaller is better in both. The public baseline is Laderman's scheme of rank 23 and support 153. The best scheme we inherited is the 138 (scheme R), an exact rank-23 scheme of support 138 whose coefficients are <span class="math-i">\(\pm 2^k\)</span> with <span class="math-i">\(k\)</span> from -3 to 3. Smirnov's 139 is Smirnov's rank-23 scheme of support 139 with coefficients <span class="math-i">\(\pm 1\)</span>. Most experiments in this paper address one of two questions: is there a rank-23 scheme of support 137 or less, and is there a scheme of rank 22.</p>
@@ -93,7 +93,7 @@
 <h3 id="sec-4-4">4.4 Making the rebuild sweeps cheaper</h3>
 <p>The cost of the rebuild solver decides which neighbourhoods can be checked completely on one machine. For the 138, the 5-product neighbourhood has 33,649 subsets and had been judged infeasible locally. We therefore measured where the time went and which changes reduce it, on 8 October 2026 (results/OPTIMIZATION.md).</p>
 <p>The measurement used the 4-product sweep of C01, a rank-23 scheme of support 144 kept in the <code>data/</code> folder. This sweep had 8,855 instances and used 33.4 solver CPU-hours. Python process startup took 4.3% of the wall time. Building the CNF formula and loading the solver took about 0.4 s of an instance that ran 2 to 12 s. Between 85% and 95% of the time was the SAT search itself. Instance cost was uniform: the slowest 10% of instances accounted for only 18% of the time. These numbers ruled out two kinds of saving. Engineering around the solver could save little, since the solver itself used most of the time, and there was no small set of hard instances to treat separately. The gains had to come from making fewer SAT calls or easier ones.</p>
-<table>
+<div class="tbl-scroll wide"><table class="data md">
 <thead>
 <tr>
 <th>lever</th>
@@ -128,10 +128,10 @@
 <td>shrinks the candidate set of each factor</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <p>The table lists the five changes we measured and their gains on the rebuild sweeps; only the last two give large gains, and both are exact.</p>
 <p>The first lever was an incremental solver. It keeps one CNF formula and passes the choice of freed subset and the support bound as assumptions, so that clauses learned on one subset could help on the next. It was correct: it agreed on 3 of 3 calibration SAT instances and on 6 of 6 UNSAT instances. It gained only about 6%, because few learned clauses carry across subsets. The second lever was the choice of SAT backend. We benchmarked the backends in isolated processes on 8 fixed UNSAT instances (<code>bench_sat.py</code>).</p>
-<table>
+<div class="tbl-scroll wide"><table class="data md">
 <thead>
 <tr>
 <th>backend</th>
@@ -176,9 +176,9 @@
 <td>crash (access violation)</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <p>The table shows that moving from cadical153, the CaDiCaL 1.5.3 backend used by default, to the fastest backend, glucose4, gains 12%; kissat 4.0.4 and CaDiCaL 3.0 crash with an access violation in this Windows build of PySAT. The third lever was parallelism.</p>
-<table>
+<div class="tbl-scroll wide"><table class="data md">
 <thead>
 <tr>
 <th>workers</th>
@@ -199,12 +199,12 @@
 <td>1,317</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <p>The table shows that throughput grows up to 6 workers and does not grow beyond that on the 8-core machine, so more than 6 workers bring nothing.</p>
 <h4 id="sec-4-4-1">4.4.1 Kruskal pre-filter</h4>
 <p>The pre-filter rests on a theorem. Put the <span class="math-i">\(u\)</span> vectors of the freed products side by side as the columns of a matrix <span class="math-i">\(U\)</span>, and likewise form <span class="math-i">\(V\)</span> and <span class="math-i">\(W\)</span>. The k-rank of a matrix is the largest <span class="math-i">\(k\)</span> such that every set of <span class="math-i">\(k\)</span> of its columns is linearly independent. Kruskal's theorem states that if <span class="math-i">\(k_U + k_V + k_W \ge 2m + 2\)</span>, then the sum of the <span class="math-i">\(m\)</span> freed products has rank <span class="math-i">\(m\)</span> and a unique decomposition into <span class="math-i">\(m\)</span> rank-one tensors, up to scaling and order. The theorem holds over any field, including F3. Any rebuild must replace the freed products by <span class="math-i">\(m\)</span> new products with the same sum, since the fixed products do not change. By uniqueness the new products are the old ones up to scaling, and scaling by nonzero numbers does not change support. So the instance is UNSAT at budget <span class="math-i">\(-1\)</span>, and no SAT call is needed. The k-ranks are computed by exhaustive search over F3 in microseconds.</p>
 <p>We audited the filter empirically. Every Kruskal-certified instance that we also ran through the solver returned UNSAT: 6 of 6, 6 of 6, 6 of 6 and 2 of 2 across runs (reports/REPORT.md). The share of instances the filter certifies is large.</p>
-<table>
+<div class="tbl-scroll wide"><table class="data md">
 <thead>
 <tr>
 <th>neighbourhood</th>
@@ -234,12 +234,12 @@
 <td>72.4%</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <p>The table shows that between 72.4% and 90.1% of the rebuild instances are settled by linear algebra alone; for the 5-product neighbourhood of the 138 this leaves 6,111 instances for the solver. In the C01 sweep the certified instances had used 29.2 of the 33.4 solver CPU-hours, so 87% of that sweep was spent on instances that microsecond linear algebra settles. The instances the filter cannot certify are dominated by the k-rank profile <span class="math-i">\((1, m, m)\)</span>. A k-rank of 1 means that two freed products share a factor up to scale, and this is exactly where flips act (Section <a class="xref" href="s04.html#sec-4-5">4.5</a>). The two instruments therefore cover complementary ground: the filter removes the subsets where nothing can change, and what remains is mostly the kind of subset a flip can alter.</p>
 <h4 id="sec-4-4-2">4.4.2 Span restriction</h4>
 <p>The span restriction (<a class="path" href="../code/campaign/phase12_gpu/w3/m6_estimate/gf3lns_span.py.html"><code>gf3lns_span.py</code></a>) shrinks the search on the instances the filter leaves. Call the sum of the freed products the residual tensor. A flattening of the residual is the residual written as a matrix, for example a 9 by 81 matrix whose rows are indexed by the <span class="math-i">\(u\)</span> position and whose columns by the pair of <span class="math-i">\(v\)</span> and <span class="math-i">\(w\)</span> positions. If the residual is a sum of <span class="math-i">\(m\)</span> products, the column space of this flattening lies inside the span of their <span class="math-i">\(u\)</span> vectors, which has dimension at most <span class="math-i">\(m\)</span>. So if the flattening has rank exactly <span class="math-i">\(m\)</span>, the two spaces are equal, and every new <span class="math-i">\(u\)</span> vector of a rebuild must lie in this <span class="math-i">\(m\)</span>-dimensional column space. The same argument applies to the <span class="math-i">\(v\)</span> and <span class="math-i">\(w\)</span> roles. Over F3 this leaves <span class="math-i">\(3^m\)</span> candidate vectors for a restricted factor instead of <span class="math-i">\(3^9\)</span>. We encode it as <span class="math-i">\(x = \sum_q c_q b_q \pmod 3\)</span>, where the <span class="math-i">\(b_q\)</span> form a basis of the column space and the <span class="math-i">\(c_q\)</span> are new variables, with mod-3 counters. The restriction is a necessary condition, so it is sound: no solution is lost.</p>
 <p>It was calibrated on both sides. It returned SAT in 7 of 7 cases at the current support with valid schemes (gate A), and it agreed on 4 of 4 known-UNSAT 4-product instances (gate B). On 4-product instances it took 12.5 s against 38.1 s for the base solver. The decisive test used 6 uncertified 5-product instances of the 138 at budget 137, run 6 in parallel.</p>
-<table>
+<div class="tbl-scroll wide"><table class="data md">
 <thead>
 <tr>
 <th>instance</th>
@@ -274,7 +274,7 @@
 <td>53</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <p>The table shows that the span restriction cut the mean time per instance from 133 s to 53 s on this sample. When two factor roles were restricted the gain was 10 to 15 times; with one role it was 1.2 to 3.5 times.</p>
 <p>The two speed-ups changed what was feasible. Before them, all 33,649 subsets at about 133 s each with 6 workers would have needed about 208 h of wall time. After them, 6,111 uncertified subsets at about 53 s each with 6 workers would need about 15 h. Halving the work with the orbit reduction of the mirror involution would give about 8 h. The estimate rests on a sample of 6 instances with a heavy tail (one instance took 200 s), so we expected roughly 10 to 30 h of wall time. The 5-product rebuild of the 138 thus moved from infeasible to feasible on this machine.</p>
 <h3 id="sec-4-5">4.5 Flip-graph walkers</h3>
@@ -285,7 +285,7 @@
 <p>Two instrument faults were caught during development, before they became results. Laderman's scheme has no pair of products that share a factor modulo 3, so it is an isolated vertex of the flip graph. The first runs reported support 153 on every seed because the walker started there never moved. A walker that never moves still reproduces its own start, which is why gate C requires an improvement (Section <a class="xref" href="s04.html#sec-4-2-2">4.2.2</a>). The second fault was in sampling. Random sampling of flip partners failed in about 28% of steps, and each failure fired a plus move, which pinned the rank at the ceiling. We fixed it by enumerating the sharing pairs exactly.</p>
 <p>The first use of the walker served both as a test and as an experiment. From the 27-product schoolbook scheme, 16 of 28 seeds walked down to rank 23 by flips and reductions alone, and 12 stalled at rank 24 to 25 within 4 million flips. After flip and basis annealing, the best supports of the 16 seeds were 143, 144, 147, 148, 148, 149, 150, 150, 151, 152, 157, 159, 162, 169, 169 and 172. Ten of the sixteen beat Laderman's 153. The 144 has Smirnov's fingerprint. The 143 has a different fingerprint, but its core, which records which product computes which needed term (Section <a class="xref" href="s04.html#sec-4-6-1">4.6.1</a>), is Smirnov's core up to the 1,296-element symmetry group. The 143 lifts to an exact rational scheme with coefficients <span class="math-i">\(\pm 1\)</span>, support 143 and 0/729 failures over the rationals.</p>
 <p>The walker did not pass the improvement test on its own. From the 144 and the 143 it could not reach 139 or 138. Seven annealing runs of 30 million steps gave no improvement. Four hundred random basis restarts showed that the 144 and the 143 are already basis-optimal, so the 144 is not Smirnov's 139 in another basis. About 100 exact random 4-product rebuilds of each, plus a few 5-product rebuilds, gave no improvement. We then planted the 143's core in the capped mod-3 walk, a walk that keeps the planted core fixed and counts a run as a hit when it reaches the support cap.</p>
-<table>
+<div class="tbl-scroll wide"><table class="data md">
 <thead>
 <tr>
 <th>support cap</th>
@@ -306,7 +306,7 @@
 <td>0/28</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <p>The table shows that, with the 143's core planted, the capped walk reached caps 143 to 139 but never 138; the cap-143 runs are the calibration. The runs produced 13 distinct files at support 139. All 13 have Smirnov's fingerprint and lift to exact <span class="math-i">\(\pm 1\)</span> schemes. This is consistent with Smirnov's 139 in a rotated frame, and it is not new, because the core is Smirnov's.</p>
 <p>These results say what the flip graph is good for. It is a working explorer that needs no core, and the hybrid with basis search is essential: basis search alone took a scheme from 313 to 169. At this budget it is not a search engine for the record region. They also give evidence, though not proof, that Smirnov's structure dominates the low-support region modulo 3 at rank 23, because an unbiased walk from the schoolbook scheme moved to Smirnov's core and fingerprint by itself. This supports, rather than undermines, the campaign's anchoring on that structure.</p>
 <p>A general-prime version of the walker exists (<code>flipgfp.c</code>). At <span class="math-i">\(p = 5\)</span> proportional factors are too rare for rank reduction from scratch (reports/REPORT.md). A separate capped symmetric walk at <span class="math-i">\(p = 7\)</span> (<code>walk7.c</code>) is the subject of Section <a class="xref" href="s04.html#sec-4-9">4.9</a>.</p>
@@ -332,12 +332,12 @@
 <p>The order matters. A mod-p scheme that does not lift is not a result, and a lifted scheme that is a known scheme in other coordinates is not new. Lifting was exercised on the flip-graph results of Section <a class="xref" href="s04.html#sec-4-5">4.5</a>: the 143 lifted to an exact <span class="math-i">\(\pm 1\)</span> scheme with 0/729 failures, and the 13 support-139 files lifted to exact <span class="math-i">\(\pm 1\)</span> schemes and were then recognised as Smirnov's. The pre-registration of Section <a class="xref" href="s04.html#sec-4-2-1">4.2.1</a> required this pipeline, run with independent code, before any claim.</p>
 <h4 id="sec-4-8-2">4.8.2 Run infrastructure</h4>
 <p>The exact sweeps run for hours; the 5-product estimate in Section <a class="xref" href="s04.html#sec-4-4">4.4</a> was 10 to 30 h of wall time. A crash, a reboot or a pause must not lose finished work, and the record of a run must be the evidence for its result. All long runs therefore executed as detached processes. Each run wrote append-only JSON logs to its own folder on the local disk (<code>Documents\mm3x3-sweeps\&lt;run&gt;\</code>). A run could resume from its log, and it could be paused by creating a file named <code>STOP</code> (reports/REPORT.md). Because the logs are append-only, a result once written is never overwritten. Resumptions were declared in the run folder's <code>LAUNCHES.md</code> (Section <a class="xref" href="s04.html#sec-4-2-3">4.2.3</a>). The conflict-budget workers of Section <a class="xref" href="s04.html#sec-4-3">4.3</a> ran one instance per process, so a solver crash cost one instance and not the sweep. Throughput saturates at 6 parallel workers (Section <a class="xref" href="s04.html#sec-4-4">4.4</a>).</p>
-<p>The archive keeps the same structure. The <code>logs/</code> folder holds one JSON line per solver instance for every exhaustive sweep, with the subset, the budget, the status and the seconds used. The <code>prereg/</code> folder holds the pre-registrations, <code>results/</code> the result document of every experiment, and <code>data/</code> the schemes, among them the 138 modulo 3, Smirnov's 139, the C01 144, both published 142s, the six cyclic schemes, the MAP-Elites archive, the HKS census (Heule, Kauers and Seidl 2019) and the mirror involution <a class="path" href="https://github.com/sarang-kernel/mm3x3-sparse-schemes/blob/5148c82b0da3987cf98d650ec33b8c1ebc5b2d24/campaign/phase12_gpu/w3/m6_estimate/pi.txt"><code>pi.txt</code></a>. The exact 138 is stored as <code>best138_solution.json</code> in <code>inputs/</code>. Scheme text files contain <span class="math-i">\(n\)</span> followed by <span class="math-i">\(n\)</span> lines of 27 integers, namely <span class="math-i">\(u[0..8]\)</span>, <span class="math-i">\(v[0..8]\)</span> and <span class="math-i">\(w[0..8]\)</span>, and in mod-3 files the value 2 means -1.</p>
+<p>The archive keeps the same structure. The <code>logs/</code> folder holds one JSON line per solver instance for every exhaustive sweep, with the subset, the budget, the status and the seconds used. The <code>prereg/</code> folder holds the pre-registrations, <code>results/</code> the result document of every experiment, and <code>data/</code> the schemes, among them the 138 modulo 3, Smirnov's 139, the C01 144, both published 142s, the six cyclic schemes, the MAP-Elites archive, the HKS census (Heule, Kauers and Seidl 2019) and the mirror involution <a class="path" href="https://github.com/sarang-kernel/mm3x3-sparse-schemes/blob/8ca745ab15cf83da6acc03a0d02b44e91a723188/campaign/phase12_gpu/w3/m6_estimate/pi.txt"><code>pi.txt</code></a>. The exact 138 is stored as <code>best138_solution.json</code> in <code>inputs/</code>. Scheme text files contain <span class="math-i">\(n\)</span> followed by <span class="math-i">\(n\)</span> lines of 27 integers, namely <span class="math-i">\(u[0..8]\)</span>, <span class="math-i">\(v[0..8]\)</span> and <span class="math-i">\(w[0..8]\)</span>, and in mod-3 files the value 2 means -1.</p>
 <h3 id="sec-4-9">4.9 The mod-7 correction</h3>
 <p>This correction concerns a negative result that was wrong for a reason the gates of Section <a class="xref" href="s04.html#sec-4-2-2">4.2.2</a> are designed to catch (results/MOD7_CORRECTION.md). The campaign report recorded, for search lane B, that a symmetric walk modulo 7 at cap 138 on Smirnov's core found nothing in 12 of 12 runs, and the lead was dropped. The walk was worth running because the 138 is a valid mod-7 scheme with full support: its coefficients <span class="math-i">\(\pm 2^k\)</span> are all nonzero modulo 7, so a mod-7 walk at cap 138 should be able to reach it. Modulo 3 the values 2 and -1 coincide; modulo 7 they do not, so the mod-7 walk explores a different space. The claim table listed the result as empirical (0/12), and an addendum stated it more strongly.</p>
 <p>The conclusion rested on a search space that provably did not contain the target. Two independent encoding faults were present, and either one alone was enough. The first fault was the core planting. At the 81 core positions (27 needed terms, three factors each) the 138's values are 1 in all 81 cases modulo 3, but only in 49 of 81 at <span class="math-i">\(p = 5\)</span>, 7, 11 and 13. Planting ones at <span class="math-i">\(p = 7\)</span> pins 32 coefficients to values the target does not have. The second fault was the mirror. As Section <a class="xref" href="s04.html#sec-4-3">4.3</a> explains, the 138's mirror symmetry over the rationals is scaled, <span class="math-i">\(x[\mathrm{mirror}(q)] = \lambda(q)\,x[q]\)</span> with <span class="math-i">\(\lambda(q) = (-2)^k\)</span>. Because <span class="math-i">\(-2 \equiv 1 \pmod 3\)</span>, the multiplier is identically 1 modulo 3 and nowhere else. Enforcing the plain relation <span class="math-i">\(x[\mathrm{mirror}(q)] = x[q]\)</span> at <span class="math-i">\(p = 7\)</span> excludes the 138.</p>
 <p>We separated the instrument from the result with a two-by-two design plus a control. All runs used Smirnov's mirror map, cap 138 and the same program (<code>walk7</code>), at <span class="math-i">\(p = 7\)</span> unless stated. A from-scratch run does not start from the 138. A repair run wipes 14 of the 23 products of the 138 and freezes the rest of the scheme at its correct values; the answer is then nine products away.</p>
-<table>
+<div class="tbl-scroll wide"><table class="data md">
 <thead>
 <tr>
 <th>run</th>
@@ -384,9 +384,9 @@
 <td>4/10</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <p>The table shows that the encoding, not the prime, decides the repair task: with the correct encoding the repair succeeds in 20 of 20 runs, and with the encoding actually used it succeeds in none. Run A reproduces the reported 0/12. Run D is the diagnosis. The repair task is easy for a correct instrument, as run C shows, and the configuration that had been used solved it 0 times out of 20, so it was broken. Run D plays the role of gate A for this walker: it requires the instrument to recover a known answer from close by. Run B adds the second half of the picture. With the encoding fixed, the from-scratch mod-7 walk still scores 0/12. Compared with run E, 4/10 at <span class="math-i">\(p = 3\)</span>, this says that the capped walk weakens as <span class="math-i">\(p\)</span> grows, because the move set offers <span class="math-i">\(p - 1\)</span> values per position instead of 2. This matches the inherited note that walks modulo 5 were too weak from scratch. The reported number was therefore reproducible, but for a reason unrelated to the one assumed.</p>
-<table>
+<div class="tbl-scroll wide"><table class="data md">
 <thead>
 <tr>
 <th>claim</th>
@@ -416,7 +416,7 @@
 <td>empirical (20/20), 14 of 23 products freed</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <p>The table shows the corrected claim rows: two old claims are withdrawn and two new, narrower claims replace them.</p>
 <p>The cost of the fault was a lead closed on wrong evidence. The useful searches for support 137 are run in repair mode around the 138, not from scratch, and repair mode is exactly where the mod-7 symmetric walk works once the encoding is fixed. The lead was closed on evidence from the one mode in which it could never have been informative. The fix was to plant true residues instead of ones and to enforce the scaled mirror at every prime. The multiplier tables (<code>mirror_lambda_p{3,5,7,11,13}.txt</code>), the true-residue cores (<code>core_mod{p}.txt</code>) and the solver (<code>walk7.c</code>) are kept in <code>lane_b_handover.tgz</code>. The rule that followed is that the same correction applies to every mod-p experiment in the corpus that used <code>smirnov_core.txt</code> with <code>plant=ones</code>, or that enforced the plain mirror at a prime other than 3. In the terms of Section <a class="xref" href="s04.html#sec-4-2-2">4.2.2</a>, the lesson is that an instrument has to recover a known answer at the prime it actually uses before its silence is read. Section <a class="xref" href="s26.html#sec-26">26</a> returns to this correction together with the other failures of the campaign.</p>
 <nav class="pn" aria-label="Previous and next section"><a rel="prev" href="s03.html">Previous: 3. Inherited material and earlier search lanes</a><a rel="next" href="s05.html">Next: 5. Phase 1: exhaustive rebuilds, census and walks</a></nav>
@@ -424,7 +424,7 @@
 </div>
 <footer class="foot">
 <div class="foot-inner">
-<p>Built from commit <a href="https://github.com/sarang-kernel/mm3x3-sparse-schemes/tree/5148c82b0da3987cf98d650ec33b8c1ebc5b2d24"><code>5148c82b0da3</code></a> of <a href="https://github.com/sarang-kernel/mm3x3-sparse-schemes">sarang-kernel/mm3x3-sparse-schemes</a>, committed 16 December 2026, 05:33 UTC. Code is under the MIT licence; data, text and records are under CC BY 4.0. <a href="../cite.html">How to cite</a>.</p>
+<p>Built from commit <a href="https://github.com/sarang-kernel/mm3x3-sparse-schemes/tree/8ca745ab15cf83da6acc03a0d02b44e91a723188"><code>8ca745ab15cf</code></a> of <a href="https://github.com/sarang-kernel/mm3x3-sparse-schemes">sarang-kernel/mm3x3-sparse-schemes</a>, committed 16 December 2026, 06:34 UTC. Code is under the MIT licence; data, text and records are under CC BY 4.0. <a href="../cite.html">How to cite</a>.</p>
 </div>
 </footer>
 </body>

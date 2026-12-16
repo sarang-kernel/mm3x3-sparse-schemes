@@ -23,12 +23,12 @@
 <div class="frame no-side">
 
 <main id="main" class="main">
-<p class="crumbs"><a href="../../../../../../index.html">Documents</a> / <a href="../../../../../../../files/campaign/index.html">campaign</a> / <a href="../../../../../../../files/campaign/phase5/index.html">phase5</a> / <a href="../../../../../../../files/campaign/phase5/S2_metaheuristics_physics/index.html">S2_metaheuristics_physics</a> / <a href="../../../../../../../files/campaign/phase5/S2_metaheuristics_physics/archive/index.html">archive</a> / <a href="../../../../../../../files/campaign/phase5/S2_metaheuristics_physics/archive/mm3x3_campaign_archive/index.html">mm3x3_campaign_archive</a> / <a href="../../../../../../../files/campaign/phase5/S2_metaheuristics_physics/archive/mm3x3_campaign_archive/blog/index.html">blog</a> / 02_certificates.md</p><p class="meta">3.4 KB. <a href="https://github.com/sarang-kernel/mm3x3-sparse-schemes/blob/5148c82b0da3987cf98d650ec33b8c1ebc5b2d24/campaign/phase5/S2_metaheuristics_physics/archive/mm3x3_campaign_archive/blog/02_certificates.md">View on GitHub</a>, <a href="https://raw.githubusercontent.com/sarang-kernel/mm3x3-sparse-schemes/5148c82b0da3987cf98d650ec33b8c1ebc5b2d24/campaign/phase5/S2_metaheuristics_physics/archive/mm3x3_campaign_archive/blog/02_certificates.md">raw Markdown</a>.</p><article class="doc"><h1 id="part-2--certificates-proving-there-is-nothing-nearby">Part 2 — Certificates: proving there is nothing nearby</h1>
+<p class="crumbs"><a href="../../../../../../index.html">Documents</a> / <a href="../../../../../../../files/campaign/index.html">campaign</a> / <a href="../../../../../../../files/campaign/phase5/index.html">phase5</a> / <a href="../../../../../../../files/campaign/phase5/S2_metaheuristics_physics/index.html">S2_metaheuristics_physics</a> / <a href="../../../../../../../files/campaign/phase5/S2_metaheuristics_physics/archive/index.html">archive</a> / <a href="../../../../../../../files/campaign/phase5/S2_metaheuristics_physics/archive/mm3x3_campaign_archive/index.html">mm3x3_campaign_archive</a> / <a href="../../../../../../../files/campaign/phase5/S2_metaheuristics_physics/archive/mm3x3_campaign_archive/blog/index.html">blog</a> / 02_certificates.md</p><p class="meta">3.4 KB. <a href="https://github.com/sarang-kernel/mm3x3-sparse-schemes/blob/8ca745ab15cf83da6acc03a0d02b44e91a723188/campaign/phase5/S2_metaheuristics_physics/archive/mm3x3_campaign_archive/blog/02_certificates.md">View on GitHub</a>, <a href="https://raw.githubusercontent.com/sarang-kernel/mm3x3-sparse-schemes/8ca745ab15cf83da6acc03a0d02b44e91a723188/campaign/phase5/S2_metaheuristics_physics/archive/mm3x3_campaign_archive/blog/02_certificates.md">raw Markdown</a>.</p><article class="doc"><h1 id="part-2--certificates-proving-there-is-nothing-nearby">Part 2 — Certificates: proving there is nothing nearby</h1>
 <p>Local search tells you where it got stuck. Exact search can tell you that nothing better exists within a stated distance. We used a SAT solver for the latter: fix most of a scheme's 23 products, free a few, and ask whether the freed ones can be rebuilt with fewer nonzeros in total, modulo a prime. UNSAT is a theorem about that neighbourhood.</p>
 <h2 id="pre-registration-and-gates">Pre-registration and gates</h2>
 <p>Every sweep was pre-registered: the instance set, the limits, the stop rules, and what each outcome would mean, written and saved before launch. Every sweep had gates: rebuild random subsets back to the scheme's own support (must succeed), confirm UNSAT on cases independently known to be UNSAT, and, from the 139-sweep onward, recover a <em>known improvement</em> — a copy of the scheme deliberately made worse by one flip must be repaired to a lower support. Timeouts were never counted as UNSAT; they were finished in declared resumption launches or reported as unresolved.</p>
 <h2 id="what-was-proved">What was proved</h2>
-<table>
+<div class="tbl-scroll wide"><table class="data md">
 <thead>
 <tr>
 <th>Scheme</th>
@@ -81,7 +81,7 @@
 <td>all UNSAT</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <p>So: no rational scheme with support ≤ 137 whose coefficients avoid the prime 3 (which includes every ±2^k scheme, like the 138 itself) differs from the 138 in five or fewer products. Changing four products also fails if the coefficients avoid 5 (which includes thirds). A 137 within four products of the 138 would need coefficients divisible by both 3 and 5 — something like 1/15.</p>
 <p><img src="../../../../../../../figures/campaign/phase5/S2_metaheuristics_physics/archive/mm3x3_campaign_archive/figures/fig2_certificates.png" alt="Certificates" /></p>
 <h2 id="making-it-affordable">Making it affordable</h2>
@@ -98,7 +98,7 @@
 </div>
 <footer class="foot">
 <div class="foot-inner">
-<p>Built from commit <a href="https://github.com/sarang-kernel/mm3x3-sparse-schemes/tree/5148c82b0da3987cf98d650ec33b8c1ebc5b2d24"><code>5148c82b0da3</code></a> of <a href="https://github.com/sarang-kernel/mm3x3-sparse-schemes">sarang-kernel/mm3x3-sparse-schemes</a>, committed 16 December 2026, 05:33 UTC. Code is under the MIT licence; data, text and records are under CC BY 4.0. <a href="../../../../../../../cite.html">How to cite</a>.</p>
+<p>Built from commit <a href="https://github.com/sarang-kernel/mm3x3-sparse-schemes/tree/8ca745ab15cf83da6acc03a0d02b44e91a723188"><code>8ca745ab15cf</code></a> of <a href="https://github.com/sarang-kernel/mm3x3-sparse-schemes">sarang-kernel/mm3x3-sparse-schemes</a>, committed 16 December 2026, 06:34 UTC. Code is under the MIT licence; data, text and records are under CC BY 4.0. <a href="../../../../../../../cite.html">How to cite</a>.</p>
 </div>
 </footer>
 </body>

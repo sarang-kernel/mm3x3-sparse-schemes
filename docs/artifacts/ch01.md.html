@@ -26,7 +26,7 @@
 <div class="frame no-side">
 
 <main id="main" class="main">
-<p class="crumbs"><a href="../index.html">Documents</a> / <a href="../../files/artifacts/index.html">artifacts</a> / ch01.md</p><p class="meta">46.0 KB. <a href="https://github.com/sarang-kernel/mm3x3-sparse-schemes/blob/5148c82b0da3987cf98d650ec33b8c1ebc5b2d24/artifacts/ch01.md">View on GitHub</a>, <a href="https://raw.githubusercontent.com/sarang-kernel/mm3x3-sparse-schemes/5148c82b0da3987cf98d650ec33b8c1ebc5b2d24/artifacts/ch01.md">raw Markdown</a>.</p><article class="doc"><h2 id="1-introduction">1. Introduction</h2>
+<p class="crumbs"><a href="../index.html">Documents</a> / <a href="../../files/artifacts/index.html">artifacts</a> / ch01.md</p><p class="meta">46.0 KB. <a href="https://github.com/sarang-kernel/mm3x3-sparse-schemes/blob/8ca745ab15cf83da6acc03a0d02b44e91a723188/artifacts/ch01.md">View on GitHub</a>, <a href="https://raw.githubusercontent.com/sarang-kernel/mm3x3-sparse-schemes/8ca745ab15cf83da6acc03a0d02b44e91a723188/artifacts/ch01.md">raw Markdown</a>.</p><article class="doc"><h2 id="1-introduction">1. Introduction</h2>
 <h3 id="11-the-problem">1.1 The problem</h3>
 <p>The product <span class="math-i">\(C = AB\)</span> of two 3x3 matrices has nine entries. Each entry is a sum of three products of an entry of A with an entry of B, so the schoolbook method uses 27 multiplications. Laderman showed that 23 multiplications suffice (Laderman 1976). His method, like every method in this paper, is a bilinear scheme. Each multiplication in a bilinear scheme multiplies a linear combination of the entries of A by a linear combination of the entries of B, and each entry of C is then obtained as a linear combination of these products. The number of products is the rank of the scheme. Section 2 gives the precise definitions.</p>
 <p>Rank 23 has not been improved in fifty years. In 2026 a series of lower bounds settled the question over the field with two elements, F2: the rank of 3x3 matrix multiplication over F2 is 23, and as a consequence no scheme of rank 22 with integer coefficients exists (Tomar 2026; Section 2.8). Rank 22 is still open over F3, over the rational numbers Q and over the complex numbers C. For schemes with integer coefficients the rank therefore cannot be improved, and the remaining questions about a rank-23 scheme concern its other costs. This paper is about one of them, the support. The support of a scheme is the total number of nonzero coefficients it uses.</p>
@@ -46,7 +46,7 @@
 <p>The work ran in eight phases between 4 and 28 October 2026. Phase 1 (4 to 12 October) consisted of exhaustive rebuilds, a census and walks. Phase 2 (13 to 18 October) went to deeper neighbourhoods and added symmetry and deformation methods. Phase 3 (18 to 19 October) produced independently checkable proofs and tried structurally different attacks. Phase 4 (19 to 20 October) addressed the fourth question, the search for rank 22. Phase 5 (19 to 20 October) was a scored sweep of methods that had not yet been tried on this problem, which served the third question. Phase 6 (20 to 21 October) looked for clues in other fields, studied the barriers that the searches had met, and classified the schemes of support 139. Phase 7 (23 October) answered open questions from public data and audited every citation. Phase 8 (23 to 28 October) counted the schemes of support 138 and tested their isolation, and Phases 7 and 8 together prepared computations for a cluster. We call the work done before Phase 1 by the earlier search lanes inherited work.</p>
 <h3 id="15-what-we-found">1.5 What we found</h3>
 <p>The central certificates are local. They state that no sparser scheme can be reached from the best known schemes by changing a few products. Table 1 lists those for the 138 and for Smirnov's 139.</p>
-<table>
+<div class="tbl-scroll wide"><table class="data md">
 <thead>
 <tr>
 <th>reference scheme</th>
@@ -83,7 +83,7 @@
 <td>no scheme of support at most 138</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <p>Each row of Table 1 is a proof for the stated field. The first row says that no rank-23 scheme valid modulo 3 with support at most 137 differs from the 138 in at most 5 of its 23 products. By the fact about primes, it excludes every rational scheme of that kind whose coefficients have no factor 3, and nothing more. The same 4-product rigidity holds for the three best schemes we know outside Smirnov's class, with supports 142, 142 and 144; for each of the two 142s all 8,855 four-product rebuilds are UNSAT. Phases 2 and 3 added a five-product certificate modulo 5 and a route theorem about the neighbourhood of Smirnov's 139 (Sections 6 and 7).</p>
 <p>These certificates are local, so we also measured how far a real improvement travels. The only known improvement in this regime, from the 139 to the 138, changes 19 of the 23 products once the two schemes are optimally aligned. A step of that size is far outside the reach of every exact local method available to us. The certificates therefore show that the best known schemes are locally rigid. They do not show that no sparser scheme exists.</p>
 <p>Two algorithmic contributions made the certificates affordable. The first is a pre-filter based on Kruskal's theorem on the uniqueness of decompositions of three-way arrays (Kruskal 1977). It settles 72 to 90% of rebuild instances with no solver call. The second is a span restriction on the SAT encoding, which gives a further speed-up by a factor of 2 to 15. Together they reduced the five-product sweep from an estimated 208 hours to 5.7 hours, a factor of about 36 (Section 4). To guard against solver errors, we produced DRAT proofs, which are step-by-step records of a solver's reasoning (Wetzler, Heule and Hunt 2014), for a sample of the UNSAT answers; the program drat-trim checked 102 of 103 sampled certificates (Section 7). Phases 2 and 3 also gave an analytic lower bound of 87 on the support of any rank-23 scheme over any field. This bound is far below 137 and does not decide our question, but we found no earlier study of the minimum support.</p>
@@ -95,7 +95,7 @@
 <p>Rank 22 is open over F3, and imposing a symmetry reduces the number of unknowns, which brings exact solving over F3 within reach. The search for rank 22 in Phase 4, continued in Phase 6, therefore excluded several symmetric forms of a rank-22 scheme over F3: families with a cyclic symmetry of order 3, a mirror symmetry, symmetries by transvections, and the symmetry groups A4 and S3 (Sections 8 and 11). The method is that of Jason Yang (2024), who used it over F2 for rank at most 21; the F3 instances are new. Phase 6 proved, by an elementary argument based on orbit equations together with Bläser's lower bound of 19, that no decomposition of rank less than 26 over F3 has a symmetry of order 13. To understand why local walks end where they do, Phase 6 also ran a census, modulo 3, of 318 schemes and the basins they fall into under flips with a support cap, measured the barriers between these basins, computed the exact closure over Z[1/2] at support cap 144, and classified the schemes of support 139 into four inequivalent integer classes over F3: Smirnov's class, Lane A, c235e and class D. Two of these classes are not in the collection of Heule, Kauers and Seidl. All four reduce modulo 2 to Smirnov's class over F2, so they are new only as integer or F3 classes. After the continuous methods of Phase 5, Phase 6 measured how a known obstruction from border rank (Section 2.8) affects continuous relaxations of the problem. One item of the scored sweep of Phase 5 examined the group-theoretic approach of Cohn and Umans (2003). That this approach cannot give rank 23 or less for 3x3 matrices is an elementary consequence of their framework, and we do not claim it as new.</p>
 <p>Failures received the same care as results (Section 13). Three instruments failed their positive controls and were therefore not used as evidence. The two inherited tools with hidden mod-3 assumptions had silently produced empty searches in earlier work. The citation audit also qualified a claim of ours that the flip-graph move set is provably incomplete. That claim is true only for the moves we ran, since Kauers and Moosbauer proved that the full flip graph, in which the rank may rise, is weakly connected (Kauers and Moosbauer 2023). The audit also corrected a cost projection for an F3 analogue of Tomar's enumeration, which had been scaled from the 478,000 vCPU-hours of Lean machine time rather than from the much smaller time of the compiled checks.</p>
 <p>Table 2 states, for each result, the closest prior work we found and what we claim. &quot;Not found&quot; in this table means not found in the sources we searched, and it is not a proof of novelty.</p>
-<table>
+<div class="tbl-scroll wide"><table class="data md">
 <thead>
 <tr>
 <th>result</th>
@@ -170,7 +170,7 @@
 <td>our measurement only</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <p>Table 2 shows that the new material of this study is a set of certificates, measurements and small theorems; it contains no new scheme.</p>
 <p>The results leave the main question open. No scheme of support 137 or less was found, but no proof rules one out either. Every certificate is local and holds only for its field, and every search that found nothing is a search, not a proof.</p>
 <h3 id="16-outline-of-the-paper">1.6 Outline of the paper</h3>
@@ -197,7 +197,7 @@
 <p>A rebuild of <span class="math-i">\(k\)</span> products starts from a scheme of rank 23, chooses <span class="math-i">\(k\)</span> of its products, keeps the other <span class="math-i">\(23 - k\)</span>, and decides whether <span class="math-i">\(k\)</span> new products exist that complete a valid scheme of support at most a given cap. Over a finite field a rebuild instance is a SAT problem. If the solver reports UNSAT, no such completion exists. A sweep runs one instance for every choice of <span class="math-i">\(k\)</span> products: there are 33,649 choices for <span class="math-i">\(k = 5\)</span> and 8,855 for <span class="math-i">\(k = 4\)</span>. We call a scheme <span class="math-i">\(k\)</span>-product rigid, for a given field and cap, if every rebuild of <span class="math-i">\(k\)</span> of its products is UNSAT. Kruskal's theorem gives conditions under which a decomposition of a three-way array is unique (Kruskal 1977); we use it in the pre-filter described in Section 4.</p>
 <h3 id="26-known-rank-23-schemes-and-support-records">2.6 Known rank-23 schemes and support records</h3>
 <p>Strassen showed that the usual method of multiplying matrices is not optimal (Strassen 1969). The study of the number of multiplications needed for small formats followed (Hopcroft and Kerr 1971; Winograd 1971). For 3x3 matrices, Laderman gave the first scheme of rank 23 (Laderman 1976), and Courtois, Bard and Hulme later described another way to multiply 3x3 matrices with 23 multiplications (Courtois, Bard and Hulme 2011). Smirnov published a rank-23 scheme with support 139 and coefficients in <span class="math-i">\(\{-1, 0, 1\}\)</span> (Smirnov 2013); it is the best published support. Heule, Kauers and Seidl found a large number of rank-23 schemes by local search and SAT solving (Heule, Kauers and Seidl 2019) and published a collection of 17,376 of them with coefficients in <span class="math-i">\(\{-1, 0, 1\}\)</span> (Heule, Kauers and Seidl 2021). The collection is presented as pairwise inequivalent, and none of its schemes has support below 139 as published. In Phase 7 we found that two pairs coincide, so the collection has 17,375 classes up to permutation and 17,374 up to signed permutation (Section 12). Kauers also maintains a collection of rank-23 decompositions over F2 with 64,159 files and 62,239 decompositions over F2 (Kauers, online collection), and Kauers and Moosbauer (2022) gave a normal form for matrix multiplication schemes. Ballard, Ikenmeyer, Landsberg and Ryder found rank-23 decompositions with cyclic symmetry (Ballard, Ikenmeyer, Landsberg and Ryder 2019). Sedoglavic maintains an online catalogue of fast matrix multiplication algorithms, which we consulted on 23 October 2026 (Sedoglavic, online catalogue).</p>
-<table>
+<div class="tbl-scroll wide"><table class="data md">
 <thead>
 <tr>
 <th>scheme or collection</th>
@@ -237,7 +237,7 @@
 <td>138</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <p>Table 3 lists the rank-23 schemes that fix the support values used in this paper. The published record is Smirnov's 139; the supports of the cyclic and low-addition schemes are our own measurements, and the 138 is not published.</p>
 <p>A separate line of work minimises the number of additions of a rank-23 scheme after common subexpressions are shared. The count fell from 60 (Stapleton 2025) to 59 (Mårtensson, Stankovski Wagner and Stapleton 2025), 58 (Perminov 2025a), 56 (Sun 2026), 55 (Karunaratne and Idamekorala 2026) and 52 (Nielsen 2026); see also Karstadt and Schwartz (2020). This is a different measure from support. As Table 3 shows, the schemes we rebuilt from this line have supports between 149 and 177.</p>
 <h3 id="27-search-methods-in-the-literature">2.7 Search methods in the literature</h3>
@@ -246,7 +246,7 @@
 <p>Other approaches use learning and program search. Fawzi et al. (2022) found matrix multiplication algorithms with reinforcement learning, Novikov et al. (2025) described an evolutionary program search for scientific and algorithmic discovery, and Andreini et al. (2026) trained neural networks to learn fast matrix multiplication algorithms. Benson and Ballard (2015) built a framework for practical parallel fast matrix multiplication, and Solomonik and Bläser (2026) studied simultaneous matrix multiplication by tensor contraction aggregation. On the theoretical side, Cohn and Umans (2003) proposed a group-theoretic approach to fast matrix multiplication, and Grochow and Moore (2016) obtained matrix multiplication algorithms from group orbits.</p>
 <h3 id="28-lower-bounds-symmetry-and-border-rank">2.8 Lower bounds, symmetry and border rank</h3>
 <p>The general lower bound on the rank of T is 19 (Bläser 2003). In 2026 the bounds over F2 rose quickly, as Table 4 shows.</p>
-<table>
+<div class="tbl-scroll wide"><table class="data md">
 <thead>
 <tr>
 <th>bound</th>
@@ -286,7 +286,7 @@
 <td>Conner, Harper and Landsberg 2019</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <p>Table 4 shows that rank 22 was excluded over F2 and over the integers during 2026, while for F3, Q and C the best rank bound remains 19.</p>
 <p>Tomar's result appeared on 8 October 2026, during Phase 1 of this study. It comes with programs and a Lean formalisation. The figure of 478,000 vCPU-hours associated with it is the Lean machine time for the proof with compiled checks; the compiled checks themselves take of the order of <span class="math-i">\(10^3\)</span> to <span class="math-i">\(10^4\)</span> CPU-hours. The matrix module of Wang's published code is specific to F2 (Wang, code repository). D'Ambrosio (2026) determined the exact rank over F2 of a related format, 2x3 by 3x4 matrix multiplication.</p>
 <p>The step from F2 to the integers is the reduction law of Section 2.4. An integer scheme of rank 22 would reduce modulo 2 to a scheme over F2 of rank at most 22, which Tomar's theorem excludes. The same argument applies to a rational scheme whose denominators are all odd. A rational scheme of rank 22 must therefore have an even denominator somewhere. This is an immediate corollary of Tomar (2026); Moran, Schwartz and Yuan (2026) study the related passage from complex to rational schemes. We found no earlier lower bound on the support of a rank-23 scheme; our bound of 87 (Section 1.5) is elementary.</p>
@@ -299,7 +299,7 @@
 </div>
 <footer class="foot">
 <div class="foot-inner">
-<p>Built from commit <a href="https://github.com/sarang-kernel/mm3x3-sparse-schemes/tree/5148c82b0da3987cf98d650ec33b8c1ebc5b2d24"><code>5148c82b0da3</code></a> of <a href="https://github.com/sarang-kernel/mm3x3-sparse-schemes">sarang-kernel/mm3x3-sparse-schemes</a>, committed 16 December 2026, 05:33 UTC. Code is under the MIT licence; data, text and records are under CC BY 4.0. <a href="../../cite.html">How to cite</a>.</p>
+<p>Built from commit <a href="https://github.com/sarang-kernel/mm3x3-sparse-schemes/tree/8ca745ab15cf83da6acc03a0d02b44e91a723188"><code>8ca745ab15cf</code></a> of <a href="https://github.com/sarang-kernel/mm3x3-sparse-schemes">sarang-kernel/mm3x3-sparse-schemes</a>, committed 16 December 2026, 06:34 UTC. Code is under the MIT licence; data, text and records are under CC BY 4.0. <a href="../../cite.html">How to cite</a>.</p>
 </div>
 </footer>
 </body>

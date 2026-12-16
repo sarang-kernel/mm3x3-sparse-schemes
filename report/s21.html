@@ -64,14 +64,14 @@
 <li><a href="appendix-f.html" data-slug="appendix-f">Appendix F. Scheme files and programs</a></li>
 </ol></aside>
 <main id="main" class="main">
-<p class="crumbs"><a href="index.html">Campaign report, version 1.4.1</a> / 21. Phase 17: closure of Phase 16&#x27;s time-outs at raised limits. Source: <a href="https://github.com/sarang-kernel/mm3x3-sparse-schemes/blob/5148c82b0da3987cf98d650ec33b8c1ebc5b2d24/campaign/phase12_gpu/paper/PAPER.md">campaign/phase12_gpu/paper/PAPER.md</a></p><details class="onpage" open><summary>In this section</summary><ol><li><a href="#sec-21-1">21.1 Why this phase</a></li><li><a href="#sec-21-2">21.2 Instrument: a copy with four raised limits</a></li><li><a href="#sec-21-3">21.3 Questions, statements and the programme rule</a></li><li><a href="#sec-21-4">21.4 Driver, rehearsals and cost</a></li><li><a href="#sec-21-5">21.5 Registration and review</a></li><li><a href="#sec-21-6">21.6 Results</a></li><li><a href="#sec-21-7">21.7 What Phase 17 establishes, and what it does not</a></li><li><a href="#sec-21-8">21.8 Failures, errors and corrections</a></li><li><a href="#sec-21-9">21.9 How Phase 17 led to Phases 20 and 21</a></li></ol></details><h2 id="sec-21">21. Phase 17: closure of Phase 16's time-outs at raised limits</h2>
+<p class="crumbs"><a href="index.html">Campaign report, version 1.4.1</a> / 21. Phase 17: closure of Phase 16&#x27;s time-outs at raised limits. Source: <a href="https://github.com/sarang-kernel/mm3x3-sparse-schemes/blob/8ca745ab15cf83da6acc03a0d02b44e91a723188/campaign/phase12_gpu/paper/PAPER.md">campaign/phase12_gpu/paper/PAPER.md</a></p><details class="onpage" open><summary>In this section</summary><ol><li><a href="#sec-21-1">21.1 Why this phase</a></li><li><a href="#sec-21-2">21.2 Instrument: a copy with four raised limits</a></li><li><a href="#sec-21-3">21.3 Questions, statements and the programme rule</a></li><li><a href="#sec-21-4">21.4 Driver, rehearsals and cost</a></li><li><a href="#sec-21-5">21.5 Registration and review</a></li><li><a href="#sec-21-6">21.6 Results</a></li><li><a href="#sec-21-7">21.7 What Phase 17 establishes, and what it does not</a></li><li><a href="#sec-21-8">21.8 Failures, errors and corrections</a></li><li><a href="#sec-21-9">21.9 How Phase 17 led to Phases 20 and 21</a></li></ol></details><h2 id="sec-21">21. Phase 17: closure of Phase 16's time-outs at raised limits</h2>
 <p>Phase 17 was planned on 25 November 2026, registered on 27 November and run on 27 and 28 November 2026 on the shared node. It reran, with four raised time limits in a copy of the Phase 14 instrument, exactly the freed sets that Phase 16 had left undecided at those limits, and it issued its own statements for block T and the strata. The brief is brief17.md; the registration is campaign/phase17_closure/PREREG_phase17.md, pinned in ledger entry 620; the result is entry 627 and campaign/phase17_closure/RESULT_phase17.md; the review record is process/REVIEW_phase17.md. Paths in this section are relative to campaign/phase17_closure.</p>
 <h3 id="sec-21-1">21.1 Why this phase</h3>
 <p>Phase 16 left T and the strata 35 and 36 incomplete for one reason only: 86 sets of T and 34 sets of S35 and S36 had stopped at the second-solver limit of 3,600 s, and the closure passes of Phase 16 kept that limit (Section <a class="xref" href="s20.html#sec-20-7">20.7</a>). Their share grew with removed support: in T it was 0 percent of the sets for <span class="math-i">\(s\)</span> at most 34, 0.7 percent at 35 (11 of 1,571), 3.1 percent at 36 (38 of 1,216) and 9.6 percent at 37 (37 of 387). A pilot with the limit at 14,400 s had closed three of these sets, of <span class="math-i">\(s\)</span> = 35, 36 and 37, each as ALL_REFUTED with the second solver's UNSAT, with 1, 4 and 1 patterns; the time after the cegar step, mostly the second solver's re-solve, was 3,495, 12,395 and 13,691 s, and the CPU 1.3, 4.3 and 4.5 h per set (pilot/E17_P_rows.jsonl). A closure with raised limits was therefore likely to complete T and the strata 35 and 36 at a cost of a few hundred CPU-hours, and it would test whether the programme rule of Phase 16 could be met.</p>
 <p>The brief weighed three alternatives (brief17.md, Section <a class="xref" href="s07.html#sec-7">7</a>). The first was to accept the incomplete blocks and report the undecided sets by reason, which was Phase 16's default. The second, proposed by Reviewer C, was to raise only the second-solver limit, with a later stage for time-outs of the cegar step; it was not taken, because one rule now is simpler and a raised limit changes nothing for a set that never reached it. The third was to replace the second-solver re-solve by a checked proof certificate of the core-closed formula. That is stronger, but it is a new instrument with its own controls, and it was kept for sets that would still be undecided after this phase.</p>
 <h3 id="sec-21-2">21.2 Instrument: a copy with four raised limits</h3>
 <p>The instrument is campaign/phase17_cores, written by <a class="path" href="../code/campaign/phase17_closure/make_cores17.sh.html"><code>make_cores17.sh</code></a> as a copy of the Phase 14 instrument files pinned for Phase 16. It is byte-identical to them except four constants of <a class="path" href="../code/campaign/phase14_cores/r14c.py.html"><code>r14c.py</code></a>, given in Table 21.1.</p>
-<table>
+<div class="tbl-scroll wide"><table class="data md">
 <thead>
 <tr>
 <th>constant</th>
@@ -106,14 +106,14 @@
 <td>43,200 s</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <p>Table 21.1 shows that the second-solver and cegar limits were raised to about 12 hours each.</p>
 <p>The copy is a sibling of the Phase 14 folder, so its relative paths resolve as before, and it keeps the file names, so every worker count and <code>run_q14.sh</code> work unchanged. At every start the driver checks with <a class="path" href="../code/campaign/phase17_closure/check_cores17.sh.html"><code>check_cores17.sh</code></a> that the copy equals the pinned files except in exactly these four lines, and that no other file lies at its top level, since a stray module could shadow an import. The four constants are used only as time limits, which was checked by reading every use. The copy's code SHA-256 begins with d173a4bf. Other limits were not raised: 900 s per decision step of a residual pattern, 14,400 s of residual decisions per set, 900 s per certificate, 3,600 s for the 1-in-100 sample check, the pattern cap of 5,000 and the address-space limit of 32 GB per child. A set that reaches one of these is listed by reason and not escalated again. One set can take up to about 28 hours of wall time: 12 hours of cegar step, 12 hours of second solver and 4 hours of residual decisions.</p>
 <h3 id="sec-21-3">21.3 Questions, statements and the programme rule</h3>
 <p>All questions ran on R with six freed products, budget 137 and pattern cap 5,000. Their set files were written once, at the driver's first start, from Phase 16's final rows, and their digests were recorded.</p>
 <p>V2, the gate before any closure, holds the 10 decided ALL_REFUTED rows of Phase 16 with cores, the second solver's UNSAT and a recorded cegar time, whose time after the cegar step is the largest below 3,600 s. Rerun at the raised limits, each decided row must have Phase 16's status; pattern and core counts are reported but not compared, because with CERT_END raised a pattern can move between cores and residual patterns. V2 passes if no row disagrees, there is no hit, the folder is clean, every set has a row and at least 8 of the 10 are decided.</p>
 <p>V1 holds the sets of G0 that Phase 16 left undecided, 11 in all, and compares them with Q3 by G0's rule. Table 21.2 lists them with their Q3 rows. The registered list, sets17/E17_V1.json, was written at the driver's first start from Phase 16's final rows; it holds exactly the 11 sets of the dry run of 26 November that the registration reports (PREREG_phase17.md, Section <a class="xref" href="s01.html#sec-1">1</a>), from which the Phase 16 reasons and Q3 rows of the table are taken.</p>
-<table>
+<div class="tbl-scroll wide"><table class="data md">
 <thead>
 <tr>
 <th>freed set</th>
@@ -190,7 +190,7 @@
 <td>ALL_REFUTED, 522, 2.3</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <p>Table 21.2 shows that V1's sets have removed support 39 to 42 and up to 538 patterns in Q3, so they are harder than the closure sets, which have <span class="math-i">\(s\)</span> at most 37.</p>
 <p>V1 checks the raised limits on sets whose answer is known from Q3. It ran in the background beside the closure, with its own cap of 400 CPU-h. It fails only on a disagreement with Q3, a recorded second-solver disagreement, a hit or an unclean folder; a set that stays undecided at 12 hours is not a failure. A class of closures counts as checked if enough V1 sets of that class are decided and agree: at least 5 of the 7 second-solver sets, and at least 2 of the 4 cegar sets. A closure of an unchecked class keeps its statement, but the statement says so with the number of such sets.</p>
 <p>C17, the closure, holds every orbit representative with <span class="math-i">\(s\)</span> at most 37 that no Phase 16 row and no credited Q3 row decides and whose latest finished Phase 16 row is UNDECIDED for one of the three time-out reasons (the second-solver limit or one of the two cegar limits). It goes to E17_T if it is in T's list and to E17_S<span class="math-i">\(s\)</span> otherwise. Each set is run once. Every other undecided representative is listed in the manifest by reason and not run.</p>
@@ -206,7 +206,7 @@
 <p>The driver started on the node at 07:04:48Z on 27 November, after the files had been pinned (process/REVIEW_phase17.md), and waited for Phase 16's driver, which ended at 14:25:51Z; V2 ran after that. V2 passed: all 10 sets were decided at the raised limits with Phase 16's status and equal counts, and none disagreed. The closure ran 120 sets: 86 in E17_T, 1 in E17_S35 and 33 in E17_S36. All 120 were decided ALL_REFUTED, with every pattern infeasible over every field. There was no hit, no SOLVED row and no conflict. The CPU was 427.6 h: E17_T 214.262, E17_S35 1.17, E17_S36 65.12, V1 137.724 and V2 9.316 (entry 627; results/strata17_20261128T065654Z.json, written after V1's evaluation).</p>
 <p>V1 passed, with no disagreement, but it decided only 4 of its 7 second-solver sets, all 4 agreeing with Q3, where 5 were needed, and none of its 4 cegar sets. The other 7 sets ended UNDECIDED at the second-solver limit of 43,200 s. Neither class is therefore checked.</p>
 <p>Table 21.3 gives the combined status of block T and of the strata after Phase 17.</p>
-<table>
+<div class="tbl-scroll wide"><table class="data md">
 <thead>
 <tr>
 <th>block</th>
@@ -373,7 +373,7 @@
 <td>no</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <p>Table 21.3 shows that block T and the strata 27 to 36 are complete, and that the strata 37 to 42 are not; their undecided sets have no row in this phase. The 86 closures of T lie in the strata 35 to 37, so the closures are counted once in T and once in their strata.</p>
 <p>Block T has 3,409 representatives decided by Q3, 8,311 by Phase 16 and 86 by Phase 17. Hence no scheme of rank at most 23 (freed products may vanish) and support at most 137 over any field keeps exactly the supports of the 17 products of R outside any freed sextuple whose orbit contains a sextuple containing one of the seven replaced sets, and for each <span class="math-i">\(s\)</span> from 27 to 36 none keeps exactly the supports of the 17 products of R outside any freed sextuple whose supports in R sum to <span class="math-i">\(s\)</span>. The statements of T and of the strata 35 and 36 use 86, 12 and 71 closures of the second-solver class, which V1 did not check, and they say so in their text. Phase 17's programme rule is therefore not met. As registered, this is read as a capacity limit of V1, not as a fault of the closures (RESULT_phase17.md).</p>
 <h3 id="sec-21-7">21.7 What Phase 17 establishes, and what it does not</h3>
@@ -389,7 +389,7 @@
 </div>
 <footer class="foot">
 <div class="foot-inner">
-<p>Built from commit <a href="https://github.com/sarang-kernel/mm3x3-sparse-schemes/tree/5148c82b0da3987cf98d650ec33b8c1ebc5b2d24"><code>5148c82b0da3</code></a> of <a href="https://github.com/sarang-kernel/mm3x3-sparse-schemes">sarang-kernel/mm3x3-sparse-schemes</a>, committed 16 December 2026, 05:33 UTC. Code is under the MIT licence; data, text and records are under CC BY 4.0. <a href="../cite.html">How to cite</a>.</p>
+<p>Built from commit <a href="https://github.com/sarang-kernel/mm3x3-sparse-schemes/tree/8ca745ab15cf83da6acc03a0d02b44e91a723188"><code>8ca745ab15cf</code></a> of <a href="https://github.com/sarang-kernel/mm3x3-sparse-schemes">sarang-kernel/mm3x3-sparse-schemes</a>, committed 16 December 2026, 06:34 UTC. Code is under the MIT licence; data, text and records are under CC BY 4.0. <a href="../cite.html">How to cite</a>.</p>
 </div>
 </footer>
 </body>

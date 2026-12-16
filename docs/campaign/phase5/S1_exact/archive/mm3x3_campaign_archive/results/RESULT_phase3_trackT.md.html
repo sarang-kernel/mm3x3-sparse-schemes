@@ -23,7 +23,7 @@
 <div class="frame no-side">
 
 <main id="main" class="main">
-<p class="crumbs"><a href="../../../../../../index.html">Documents</a> / <a href="../../../../../../../files/campaign/index.html">campaign</a> / <a href="../../../../../../../files/campaign/phase5/index.html">phase5</a> / <a href="../../../../../../../files/campaign/phase5/S1_exact/index.html">S1_exact</a> / <a href="../../../../../../../files/campaign/phase5/S1_exact/archive/index.html">archive</a> / <a href="../../../../../../../files/campaign/phase5/S1_exact/archive/mm3x3_campaign_archive/index.html">mm3x3_campaign_archive</a> / <a href="../../../../../../../files/campaign/phase5/S1_exact/archive/mm3x3_campaign_archive/results/index.html">results</a> / RESULT_phase3_trackT.md</p><p class="meta">3.7 KB. <a href="https://github.com/sarang-kernel/mm3x3-sparse-schemes/blob/5148c82b0da3987cf98d650ec33b8c1ebc5b2d24/campaign/phase5/S1_exact/archive/mm3x3_campaign_archive/results/RESULT_phase3_trackT.md">View on GitHub</a>, <a href="https://raw.githubusercontent.com/sarang-kernel/mm3x3-sparse-schemes/5148c82b0da3987cf98d650ec33b8c1ebc5b2d24/campaign/phase5/S1_exact/archive/mm3x3_campaign_archive/results/RESULT_phase3_trackT.md">raw Markdown</a>.</p><article class="doc"><h1 id="result-phase-3-track-t-a-lower-bound-on-the-support-of-any-rank-23-scheme">RESULT (phase 3, track T): a lower bound on the support of any rank-23 scheme</h1>
+<p class="crumbs"><a href="../../../../../../index.html">Documents</a> / <a href="../../../../../../../files/campaign/index.html">campaign</a> / <a href="../../../../../../../files/campaign/phase5/index.html">phase5</a> / <a href="../../../../../../../files/campaign/phase5/S1_exact/index.html">S1_exact</a> / <a href="../../../../../../../files/campaign/phase5/S1_exact/archive/index.html">archive</a> / <a href="../../../../../../../files/campaign/phase5/S1_exact/archive/mm3x3_campaign_archive/index.html">mm3x3_campaign_archive</a> / <a href="../../../../../../../files/campaign/phase5/S1_exact/archive/mm3x3_campaign_archive/results/index.html">results</a> / RESULT_phase3_trackT.md</p><p class="meta">3.7 KB. <a href="https://github.com/sarang-kernel/mm3x3-sparse-schemes/blob/8ca745ab15cf83da6acc03a0d02b44e91a723188/campaign/phase5/S1_exact/archive/mm3x3_campaign_archive/results/RESULT_phase3_trackT.md">View on GitHub</a>, <a href="https://raw.githubusercontent.com/sarang-kernel/mm3x3-sparse-schemes/8ca745ab15cf83da6acc03a0d02b44e91a723188/campaign/phase5/S1_exact/archive/mm3x3_campaign_archive/results/RESULT_phase3_trackT.md">raw Markdown</a>.</p><article class="doc"><h1 id="result-phase-3-track-t-a-lower-bound-on-the-support-of-any-rank-23-scheme">RESULT (phase 3, track T): a lower bound on the support of any rank-23 scheme</h1>
 <p>Analytic; checks in the session kernel (0 violations of the structural step in all known schemes).  Companion to the computational lower bounds of track G.</p>
 <h2 id="setting">Setting</h2>
 <p>A scheme is Σ_{r=1}^{23} u_r ⊗ v_r ⊗ w_r = T over a field F, with u_r ∈ F^9 indexed by A-entries (x,y), v_r by B-entries (y,z), w_r by C-entries (x,z).  Support = Σ_r (|u_r| + |v_r| + |w_r|) where |·| counts nonzeros.  For an A-coordinate i = (x,y) let n_i = #{r : u_r[i] ≠ 0} and let M_i = Σ_r u_r[i] v_r ⊗ w_r be the slice of T at i: M_i = Σ_z e_{(y,z)} ⊗ e_{(x,z)}, a 9×9 matrix of rank 3 whose column space is span{e_{(y,z)}}<em>z (row y of B) and whose row space is span{e</em>{(x,z)}}_z (row x of C).</p>
@@ -34,7 +34,7 @@ Corollary: if n_i = n_{i'} = 3 with i ≠ i', no product has both u_r[i] ≠ 0 a
 <h2 id="theorem--for-any-rank-r-scheme-over-any-field-u-v-w--36--r3-hence-support--108--3r3--for-r--23-u-v-w--29-and-support--87">Theorem.  For any rank-r scheme over any field, |U|, |V|, |W| ≥ 36 − ⌊r/3⌋, hence support ≥ 108 − 3⌊r/3⌋.  For r = 23: <strong>|U|, |V|, |W| ≥ 29 and support ≥ 87</strong>.</h2>
 <p>Proof: let Z = {i : n_i = 3}, z = |Z|.  By the corollary the 3z products touching Z are pairwise distinct, so 3z ≤ r and z ≤ ⌊r/3⌋.  Then |U| = Σ_i n_i ≥ 3z + 4(9 − z) = 36 − z ≥ 36 − ⌊r/3⌋.  Apply the same to V (slices at B-coordinates) and W.  ∎</p>
 <h2 id="how-the-known-schemes-compare">How the known schemes compare</h2>
-<table>
+<div class="tbl-scroll wide"><table class="data md">
 <thead>
 <tr>
 <th>scheme</th>
@@ -95,7 +95,7 @@ Corollary: if n_i = n_{i'} = 3 with i ≠ i', no product has both u_r[i] ≠ 0 a
 <td>1/1/1</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <p>Every known rank-23 scheme has per-slot support 44–51, far above the bound of 29, and only 2–4 coordinates per slot at the minimum n_i = 3 (the theorem allows up to 7).  The structural step of Lemma 2 holds in every one of them (checked: 0 violations).</p>
 <h2 id="honest-assessment">Honest assessment</h2>
 <ul>
@@ -109,7 +109,7 @@ Corollary: if n_i = n_{i'} = 3 with i ≠ i', no product has both u_r[i] ≠ 0 a
 </div>
 <footer class="foot">
 <div class="foot-inner">
-<p>Built from commit <a href="https://github.com/sarang-kernel/mm3x3-sparse-schemes/tree/5148c82b0da3987cf98d650ec33b8c1ebc5b2d24"><code>5148c82b0da3</code></a> of <a href="https://github.com/sarang-kernel/mm3x3-sparse-schemes">sarang-kernel/mm3x3-sparse-schemes</a>, committed 16 December 2026, 05:33 UTC. Code is under the MIT licence; data, text and records are under CC BY 4.0. <a href="../../../../../../../cite.html">How to cite</a>.</p>
+<p>Built from commit <a href="https://github.com/sarang-kernel/mm3x3-sparse-schemes/tree/8ca745ab15cf83da6acc03a0d02b44e91a723188"><code>8ca745ab15cf</code></a> of <a href="https://github.com/sarang-kernel/mm3x3-sparse-schemes">sarang-kernel/mm3x3-sparse-schemes</a>, committed 16 December 2026, 06:34 UTC. Code is under the MIT licence; data, text and records are under CC BY 4.0. <a href="../../../../../../../cite.html">How to cite</a>.</p>
 </div>
 </footer>
 </body>

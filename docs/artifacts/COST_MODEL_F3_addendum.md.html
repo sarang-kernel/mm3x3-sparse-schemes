@@ -23,10 +23,10 @@
 <div class="frame no-side">
 
 <main id="main" class="main">
-<p class="crumbs"><a href="../index.html">Documents</a> / <a href="../../files/artifacts/index.html">artifacts</a> / COST_MODEL_F3_addendum.md</p><p class="meta">2.3 KB. <a href="https://github.com/sarang-kernel/mm3x3-sparse-schemes/blob/5148c82b0da3987cf98d650ec33b8c1ebc5b2d24/artifacts/COST_MODEL_F3_addendum.md">View on GitHub</a>, <a href="https://raw.githubusercontent.com/sarang-kernel/mm3x3-sparse-schemes/5148c82b0da3987cf98d650ec33b8c1ebc5b2d24/artifacts/COST_MODEL_F3_addendum.md">raw Markdown</a>.</p><article class="doc"><h1 id="addendum-to-cost_model_f3_enumerationmd-23-october-2026">Addendum to COST_MODEL_F3_enumeration.md (23 October 2026)</h1>
+<p class="crumbs"><a href="../index.html">Documents</a> / <a href="../../files/artifacts/index.html">artifacts</a> / COST_MODEL_F3_addendum.md</p><p class="meta">2.3 KB. <a href="https://github.com/sarang-kernel/mm3x3-sparse-schemes/blob/8ca745ab15cf83da6acc03a0d02b44e91a723188/artifacts/COST_MODEL_F3_addendum.md">View on GitHub</a>, <a href="https://raw.githubusercontent.com/sarang-kernel/mm3x3-sparse-schemes/8ca745ab15cf83da6acc03a0d02b44e91a723188/artifacts/COST_MODEL_F3_addendum.md">raw Markdown</a>.</p><article class="doc"><h1 id="addendum-to-cost_model_f3_enumerationmd-23-october-2026">Addendum to COST_MODEL_F3_enumeration.md (23 October 2026)</h1>
 <p>&lt;!-- phase7-2026-10-23 --&gt;</p>
 <p>The phase-5 model scaled from Tomar's total of ≈478,000 vCPU-h. His paper (arXiv 2610.11823, §8.4) separates the costs: the compiled checkers take 1–2 ms per node of the rank-22 search, 0.004–0.03 ms per node of an enumeration and ≈0.02 ms per leaf, and the 478,000 vCPU-h is the Lean machine time for the proof with compiled checks (the kernel-only proof took ≈530,000 vCPU-h to build).</p>
-<table>
+<div class="tbl-scroll wide"><table class="data md">
 <thead>
 <tr>
 <th>item (Tomar's counts)</th>
@@ -67,9 +67,9 @@
 <td>1,931–7,455</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <p>So the computation that decides F₂ is ≈2,874 CPU-h or more of compiled checking (other enumerations are not itemised in the paper); 478,000 vCPU-h is an upper bound that includes verification. Re-basing model B on this range:</p>
-<table>
+<div class="tbl-scroll wide"><table class="data md">
 <thead>
 <tr>
 <th>model B depth</th>
@@ -104,7 +104,7 @@
 <td>10^13.4</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <p>For comparison, the unpruned count of the analogue of Tomar's smallest enumeration (20 coset representatives out of 3,280 projective cosets of a rank-one point over F₃, stabiliser order 373,248, against 255 and 1,152 over F₂) is 10^20.0 times larger. Pruning has to absorb almost all of that.</p>
 <p>Conclusion (replaces the phase-5 one): the optimistic projection is ~10^7.4 CPU-h rather than ~10⁹. That is still a large-allocation project, and it is only meaningful if F₃ capacity bounds prune like the F₂ ones. Nobody knows whether they do until F₃ tables of R(S) exist. The tractable first step is to port the matrix module of Wang's framework (MIT; currently F₂-only) to F₃ and compute R(S) bounds for the low-dimensional subspace classes; that alone could raise the F₃ lower bound above Bläser's 19.</p>
 </article>
@@ -112,7 +112,7 @@
 </div>
 <footer class="foot">
 <div class="foot-inner">
-<p>Built from commit <a href="https://github.com/sarang-kernel/mm3x3-sparse-schemes/tree/5148c82b0da3987cf98d650ec33b8c1ebc5b2d24"><code>5148c82b0da3</code></a> of <a href="https://github.com/sarang-kernel/mm3x3-sparse-schemes">sarang-kernel/mm3x3-sparse-schemes</a>, committed 16 December 2026, 05:33 UTC. Code is under the MIT licence; data, text and records are under CC BY 4.0. <a href="../../cite.html">How to cite</a>.</p>
+<p>Built from commit <a href="https://github.com/sarang-kernel/mm3x3-sparse-schemes/tree/8ca745ab15cf83da6acc03a0d02b44e91a723188"><code>8ca745ab15cf</code></a> of <a href="https://github.com/sarang-kernel/mm3x3-sparse-schemes">sarang-kernel/mm3x3-sparse-schemes</a>, committed 16 December 2026, 06:34 UTC. Code is under the MIT licence; data, text and records are under CC BY 4.0. <a href="../../cite.html">How to cite</a>.</p>
 </div>
 </footer>
 </body>

@@ -23,7 +23,7 @@
 <div class="frame no-side">
 
 <main id="main" class="main">
-<p class="crumbs"><a href="../../../../index.html">Documents</a> / <a href="../../../../../files/campaign/index.html">campaign</a> / <a href="../../../../../files/campaign/archive_work/index.html">archive_work</a> / <a href="../../../../../files/campaign/archive_work/mm3x3_campaign_archive/index.html">mm3x3_campaign_archive</a> / <a href="../../../../../files/campaign/archive_work/mm3x3_campaign_archive/hpc/index.html">hpc</a> / README_HPC.md</p><p class="meta">3.8 KB. <a href="https://github.com/sarang-kernel/mm3x3-sparse-schemes/blob/5148c82b0da3987cf98d650ec33b8c1ebc5b2d24/campaign/archive_work/mm3x3_campaign_archive/hpc/README_HPC.md">View on GitHub</a>, <a href="https://raw.githubusercontent.com/sarang-kernel/mm3x3-sparse-schemes/5148c82b0da3987cf98d650ec33b8c1ebc5b2d24/campaign/archive_work/mm3x3_campaign_archive/hpc/README_HPC.md">raw Markdown</a>.</p><article class="doc"><h1 id="hpc-package--everything-the-campaign-could-not-finish-on-one-desktop-ready-to-run">HPC package — everything the campaign could not finish on one desktop, ready to run</h1>
+<p class="crumbs"><a href="../../../../index.html">Documents</a> / <a href="../../../../../files/campaign/index.html">campaign</a> / <a href="../../../../../files/campaign/archive_work/index.html">archive_work</a> / <a href="../../../../../files/campaign/archive_work/mm3x3_campaign_archive/index.html">mm3x3_campaign_archive</a> / <a href="../../../../../files/campaign/archive_work/mm3x3_campaign_archive/hpc/index.html">hpc</a> / README_HPC.md</p><p class="meta">3.8 KB. <a href="https://github.com/sarang-kernel/mm3x3-sparse-schemes/blob/8ca745ab15cf83da6acc03a0d02b44e91a723188/campaign/archive_work/mm3x3_campaign_archive/hpc/README_HPC.md">View on GitHub</a>, <a href="https://raw.githubusercontent.com/sarang-kernel/mm3x3-sparse-schemes/8ca745ab15cf83da6acc03a0d02b44e91a723188/campaign/archive_work/mm3x3_campaign_archive/hpc/README_HPC.md">raw Markdown</a>.</p><article class="doc"><h1 id="hpc-package--everything-the-campaign-could-not-finish-on-one-desktop-ready-to-run">HPC package — everything the campaign could not finish on one desktop, ready to run</h1>
 <p>This folder makes every open computation of the 3×3 matrix-multiplication campaign runnable on a cluster: code (<a class="path" href="../../../../../files/campaign/archive_work/mm3x3_campaign_archive/hpc/common/index.html"><code>common/</code></a>, <code>bin/</code> after
 <a class="path" href="../../../../../code/campaign/archive_work/mm3x3_campaign_archive/hpc/env/build.sh.html"><code>env/build.sh</code></a>), data (<a class="path" href="../../../../../files/campaign/archive_work/mm3x3_campaign_archive/hpc/data/index.html"><code>data/</code></a>), one directory per job family (<code>jobs/J1…J9</code>, each with a README, job generator and SLURM template) and the
 open-problem list (<a class="path" href="docs/OPEN_PROBLEMS.md.html"><code>docs/OPEN_PROBLEMS.md</code></a>).  Everything was developed and run on Windows with MinGW gcc and PySAT; the C tools are plain C99 and the
@@ -35,7 +35,7 @@ python tools/verify_scheme.py data/schemes/laneA_139.txt          # (any scheme 
 cd jobs/J2_dyadic_bfs_closure &amp;&amp; sbatch run.sbatch                 # edit partition/account/memory first
 </code></pre>
 <h2 id="job-families-by-value-per-core-hour">Job families, by value per core-hour</h2>
-<table>
+<div class="tbl-scroll wide"><table class="data md">
 <thead>
 <tr>
 <th>job</th>
@@ -110,7 +110,7 @@ cd jobs/J2_dyadic_bfs_closure &amp;&amp; sbatch run.sbatch                 # edi
 <td>bookkeeping; new 139 classes</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <h2 id="verification-discipline-unchanged-from-the-campaign">Verification discipline (unchanged from the campaign)</h2>
 <p>Every SAT output is re-verified by <a class="path" href="../../../../../code/campaign/archive_work/mm3x3_campaign_archive/hpc/tools/verify_scheme.py.html"><code>tools/verify_scheme.py</code></a> (729 Brent identities, exact over Q or mod p) before it is reported; every UNSAT instance
 family is run behind a planted gate (each job README names its gate); TIMEOUT is never read as UNSAT; results are logged as JSONL next to the job.
@@ -125,7 +125,7 @@ Generated 2026-10-22 by build_hpc.py.</p>
 </div>
 <footer class="foot">
 <div class="foot-inner">
-<p>Built from commit <a href="https://github.com/sarang-kernel/mm3x3-sparse-schemes/tree/5148c82b0da3987cf98d650ec33b8c1ebc5b2d24"><code>5148c82b0da3</code></a> of <a href="https://github.com/sarang-kernel/mm3x3-sparse-schemes">sarang-kernel/mm3x3-sparse-schemes</a>, committed 16 December 2026, 05:33 UTC. Code is under the MIT licence; data, text and records are under CC BY 4.0. <a href="../../../../../cite.html">How to cite</a>.</p>
+<p>Built from commit <a href="https://github.com/sarang-kernel/mm3x3-sparse-schemes/tree/8ca745ab15cf83da6acc03a0d02b44e91a723188"><code>8ca745ab15cf</code></a> of <a href="https://github.com/sarang-kernel/mm3x3-sparse-schemes">sarang-kernel/mm3x3-sparse-schemes</a>, committed 16 December 2026, 06:34 UTC. Code is under the MIT licence; data, text and records are under CC BY 4.0. <a href="../../../../../cite.html">How to cite</a>.</p>
 </div>
 </footer>
 </body>

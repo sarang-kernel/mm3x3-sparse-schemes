@@ -23,13 +23,13 @@
 <div class="frame no-side">
 
 <main id="main" class="main">
-<p class="crumbs"><a href="../../index.html">Documents</a> / <a href="../../../files/campaign/index.html">campaign</a> / <a href="../../../files/campaign/phase5/index.html">phase5</a> / RESULT_phase5.md</p><p class="meta">6.4 KB. <a href="https://github.com/sarang-kernel/mm3x3-sparse-schemes/blob/5148c82b0da3987cf98d650ec33b8c1ebc5b2d24/campaign/phase5/RESULT_phase5.md">View on GitHub</a>, <a href="https://raw.githubusercontent.com/sarang-kernel/mm3x3-sparse-schemes/5148c82b0da3987cf98d650ec33b8c1ebc5b2d24/campaign/phase5/RESULT_phase5.md">raw Markdown</a>.</p><article class="doc"><blockquote>
+<p class="crumbs"><a href="../../index.html">Documents</a> / <a href="../../../files/campaign/index.html">campaign</a> / <a href="../../../files/campaign/phase5/index.html">phase5</a> / RESULT_phase5.md</p><p class="meta">6.4 KB. <a href="https://github.com/sarang-kernel/mm3x3-sparse-schemes/blob/8ca745ab15cf83da6acc03a0d02b44e91a723188/campaign/phase5/RESULT_phase5.md">View on GitHub</a>, <a href="https://raw.githubusercontent.com/sarang-kernel/mm3x3-sparse-schemes/8ca745ab15cf83da6acc03a0d02b44e91a723188/campaign/phase5/RESULT_phase5.md">raw Markdown</a>.</p><article class="doc"><blockquote>
 <p><strong>Erratum (21 Oct 2026):</strong> this document's remark that Lane A's 139 and HKS c235e are &quot;very likely the same scheme up to basis change&quot; (inferred from identical flip-component statistics) is wrong: the exact GL3(F3)^3 ⋊ S3 test in <code>RESULT_phase6.md</code> §5 shows the three 139s are pairwise inequivalent and lie in three disjoint components of identical shape.</p>
 </blockquote>
 <h1 id="result-phase-5-the-scored-sweep-of-the-untried-pool--131-method-lines-across-five-slices-plus-7-lead-methods-0-points">RESULT (phase 5): the scored sweep of the untried pool — 131 method-lines across five slices plus 7 lead methods; <strong>0 points</strong></h1>
 <p>Protocol: <a class="path" href="PREREG_phase5.md.html"><code>PREREG_phase5.md</code></a> (a point = an independently verified exact rank-23 scheme of support ≤ 138, or any rank ≤ 22, reached without seeding from the 138's flip component).  Pool: <a class="path" href="UNTRIED_methods.md.html"><code>UNTRIED_methods.md</code></a> (122 methods).  Execution: 19–20 Oct 2026, five worker slices (S1 exact search, S2 metaheuristics/physics, S3 continuous/bounds, S4 algebra/combinatorics, S5 ML/reformulations/process) with 1–2 cores each plus 7 lead methods; the machine ran at 7–8 busy cores throughout, so declared 20-minute budgets bought a fraction of an idle core's work (declared in every slice).</p>
 <h2 id="scoreboard">Scoreboard</h2>
-<table>
+<div class="tbl-scroll wide"><table class="data md">
 <thead>
 <tr>
 <th>slice</th>
@@ -106,7 +106,7 @@
 <td><strong>≈51</strong></td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <p>Lead methods: M1 dyadic CP-SAT (gate failed); M2 LM + dyadic rounding (dense generic solutions only); M3 novelty, M4 late-acceptance, M6 tabu, M7 48-class restart portfolio (mod 3): best supports [139, 139, 139, 139, 139, 153], [139, 139, 139, 139, 139, 153], [139, 139], [139, 139, 139, 141, 141, 142, 142, 143, 143, 143, 143, 143, 143, 143, 144, 144, 144, 144, 144, 144, 144, 145, 146, 146, 146, 146, 147, 147, 147, 148, 148, 148, 148, 148, 148, 149, 149, 149, 149, 149, 152, 152, 152, 154, 154, 155, 156, 156]; M5 exact dyadic walker over Z[1/2] (gate passed 6/6; scored seeds [139, 139, 139, 139, 139, 139, 139, 139, 153, 153]).</p>
 <h2 id="why-the-score-is-zero--the-structural-results-that-came-out-of-the-sweep">Why the score is zero — the structural results that came out of the sweep</h2>
 <ol>
@@ -118,13 +118,13 @@
 <h2 id="honest-reading">Honest reading</h2>
 <p>The user's rule asked for 100 points.  The sweep ran or decided 93 methods and found none that produces a ≤ 138 from an independent start, and the structural results explain why the earlier negatives were not bad luck: the known schemes sit in closed, small flip components with no better state inside, and continuous relaxations have no sparse exact points to converge to.  The one instrument class that <em>can</em> find a 138 — exact SAT rebuild of ≥ 6 products or an exact dyadic walk — does so only when started inside the 138's own component, which the independence rule forbids and which is the point.  Whether a 137 or a rational 22 exists is unchanged by this phase; what changed is that the cheap end of the method space is now exhausted and documented.</p>
 <h2 id="files">Files</h2>
-<p>Slice reports: <a class="path" href="S1_exact/RESULT_phase5_S1.md.html"><code>RESULT_phase5_S1.md</code></a> … <a class="path" href="S5_ml_reformulations_process/RESULT_phase5_S5.md.html"><code>RESULT_phase5_S5.md</code></a>; slice scoreboards <code>scoreboard_S1…S5.jsonl</code>; master <a class="path" href="https://github.com/sarang-kernel/mm3x3-sparse-schemes/blob/5148c82b0da3987cf98d650ec33b8c1ebc5b2d24/campaign/phase5/scoreboard_phase5_master.jsonl"><code>scoreboard_phase5_master.jsonl</code></a>; code bundles per slice (artifacts listed in each report); lead code <code>flipdy.c</code>, <code>flipgf3_{nov,la,tabu}.c</code>, <a class="path" href="../../../code/campaign/phase5/M1_cpsat/cpsat_dyadic.py.html"><code>cpsat_dyadic.py</code></a>, <a class="path" href="../../../code/campaign/phase5/M2_lm/lm_round.py.html"><code>lm_round.py</code></a>.</p>
+<p>Slice reports: <a class="path" href="S1_exact/RESULT_phase5_S1.md.html"><code>RESULT_phase5_S1.md</code></a> … <a class="path" href="S5_ml_reformulations_process/RESULT_phase5_S5.md.html"><code>RESULT_phase5_S5.md</code></a>; slice scoreboards <code>scoreboard_S1…S5.jsonl</code>; master <a class="path" href="https://github.com/sarang-kernel/mm3x3-sparse-schemes/blob/8ca745ab15cf83da6acc03a0d02b44e91a723188/campaign/phase5/scoreboard_phase5_master.jsonl"><code>scoreboard_phase5_master.jsonl</code></a>; code bundles per slice (artifacts listed in each report); lead code <code>flipdy.c</code>, <code>flipgf3_{nov,la,tabu}.c</code>, <a class="path" href="../../../code/campaign/phase5/M1_cpsat/cpsat_dyadic.py.html"><code>cpsat_dyadic.py</code></a>, <a class="path" href="../../../code/campaign/phase5/M2_lm/lm_round.py.html"><code>lm_round.py</code></a>.</p>
 </article>
 </main>
 </div>
 <footer class="foot">
 <div class="foot-inner">
-<p>Built from commit <a href="https://github.com/sarang-kernel/mm3x3-sparse-schemes/tree/5148c82b0da3987cf98d650ec33b8c1ebc5b2d24"><code>5148c82b0da3</code></a> of <a href="https://github.com/sarang-kernel/mm3x3-sparse-schemes">sarang-kernel/mm3x3-sparse-schemes</a>, committed 16 December 2026, 05:33 UTC. Code is under the MIT licence; data, text and records are under CC BY 4.0. <a href="../../../cite.html">How to cite</a>.</p>
+<p>Built from commit <a href="https://github.com/sarang-kernel/mm3x3-sparse-schemes/tree/8ca745ab15cf83da6acc03a0d02b44e91a723188"><code>8ca745ab15cf</code></a> of <a href="https://github.com/sarang-kernel/mm3x3-sparse-schemes">sarang-kernel/mm3x3-sparse-schemes</a>, committed 16 December 2026, 06:34 UTC. Code is under the MIT licence; data, text and records are under CC BY 4.0. <a href="../../../cite.html">How to cite</a>.</p>
 </div>
 </footer>
 </body>

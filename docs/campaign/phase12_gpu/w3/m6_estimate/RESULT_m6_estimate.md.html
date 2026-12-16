@@ -23,12 +23,12 @@
 <div class="frame no-side">
 
 <main id="main" class="main">
-<p class="crumbs"><a href="../../../../index.html">Documents</a> / <a href="../../../../../files/campaign/index.html">campaign</a> / <a href="../../../../../files/campaign/phase12_gpu/index.html">phase12_gpu</a> / <a href="../../../../../files/campaign/phase12_gpu/w3/index.html">w3</a> / <a href="../../../../../files/campaign/phase12_gpu/w3/m6_estimate/index.html">m6_estimate</a> / RESULT_m6_estimate.md</p><p class="meta">7.4 KB. <a href="https://github.com/sarang-kernel/mm3x3-sparse-schemes/blob/5148c82b0da3987cf98d650ec33b8c1ebc5b2d24/campaign/phase12_gpu/w3/m6_estimate/RESULT_m6_estimate.md">View on GitHub</a>, <a href="https://raw.githubusercontent.com/sarang-kernel/mm3x3-sparse-schemes/5148c82b0da3987cf98d650ec33b8c1ebc5b2d24/campaign/phase12_gpu/w3/m6_estimate/RESULT_m6_estimate.md">raw Markdown</a>.</p><article class="doc"><h1 id="result-cost-of-a-complete-six-product-rebuild-sweep-of-the-138-mod-3-at-budget-137-measured-estimate-sweep-not-run">RESULT: cost of a complete six-product rebuild sweep of the 138 mod 3 at budget 137 (measured estimate; sweep not run)</h1>
+<p class="crumbs"><a href="../../../../index.html">Documents</a> / <a href="../../../../../files/campaign/index.html">campaign</a> / <a href="../../../../../files/campaign/phase12_gpu/index.html">phase12_gpu</a> / <a href="../../../../../files/campaign/phase12_gpu/w3/index.html">w3</a> / <a href="../../../../../files/campaign/phase12_gpu/w3/m6_estimate/index.html">m6_estimate</a> / RESULT_m6_estimate.md</p><p class="meta">7.4 KB. <a href="https://github.com/sarang-kernel/mm3x3-sparse-schemes/blob/8ca745ab15cf83da6acc03a0d02b44e91a723188/campaign/phase12_gpu/w3/m6_estimate/RESULT_m6_estimate.md">View on GitHub</a>, <a href="https://raw.githubusercontent.com/sarang-kernel/mm3x3-sparse-schemes/8ca745ab15cf83da6acc03a0d02b44e91a723188/campaign/phase12_gpu/w3/m6_estimate/RESULT_m6_estimate.md">raw Markdown</a>.</p><article class="doc"><h1 id="result-cost-of-a-complete-six-product-rebuild-sweep-of-the-138-mod-3-at-budget-137-measured-estimate-sweep-not-run">RESULT: cost of a complete six-product rebuild sweep of the 138 mod 3 at budget 137 (measured estimate; sweep not run)</h1>
 <p>Phase 12 W3, 14 Nov 2026.  <strong>No budget-137 instance answered SAT</strong> (5 UNSAT, 5 TIMEOUT, 14 not started).  All numbers
 below that rest on the timing sample are <strong>provisional</strong>: 10 of the 24 drawn instances ran, and 5 of those 10 hit the
 1,800 s limit.</p>
 <h2 id="1-instances-exact-from-the-m5mod3-construction">1. Instances (exact, from the m5mod3 construction)</h2>
-<table>
+<div class="tbl-scroll wide"><table class="data md">
 <thead>
 <tr>
 <th>k</th>
@@ -65,7 +65,7 @@ below that rest on the timing sample are <strong>provisional</strong>: 10 of the
 <td><strong>16,359</strong></td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <ul>
 <li>Construction as in campaign/m5_138: Kruskal filter k_U + k_V + k_W &gt;= 2k + 2 (14 for k = 6) over F_3 with the
 krank code of reverification/kruskal_orbits/check_kruskal_orbits.py (verbatim; a cached version agrees with it on
@@ -98,7 +98,7 @@ the known solution; the solver just does not find it unaided within 30 minutes.<
 cadical153 with 6 workers in October).  Python start-up adds ~5-12 s per instance under this load.</li>
 </ul>
 <h2 id="3-timing-sample-seed-20261114-randomrandomseedsample-over-the-16359-reps-24-drawn-run-in-draw-order">3. Timing sample (seed 20261114, random.Random(seed).sample over the 16,359 reps, 24 drawn, run in draw order)</h2>
-<table>
+<div class="tbl-scroll wide"><table class="data md">
 <thead>
 <tr>
 <th>order</th>
@@ -213,7 +213,7 @@ cadical153 with 6 workers in October).  Python start-up adds ~5-12 s per instanc
 <td>-</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <p>Not started (start deadline 1.25 h of the second launch reached): orders 10-23
 (14 instances).  Draw order is random, so the 10 that ran are a random sample of the reps.
 Span-slot counts of the 10 that ran: 0 slots 1, 1 slot 5, 2 slots 4 (timeouts: slots of orders 0, 5, 7, 8, 9 =
@@ -221,7 +221,7 @@ Span-slot counts of the 10 that ran: 0 slots 1, 1 slot 5, 2 slots 4 (timeouts: s
 <p>By stratum: 2 restricted slots 4/4 UNSAT, 105.4, 178.1, 330.9, 479.9 s (mean 274 s);
 0-1 restricted slots 1/6 UNSAT (346 s), 5/6 TIMEOUT.</p>
 <h2 id="4-projection-of-the-full-sweep-16359-instances">4. Projection of the full sweep (16,359 instances)</h2>
-<table>
+<div class="tbl-scroll wide"><table class="data md">
 <thead>
 <tr>
 <th>estimator</th>
@@ -266,7 +266,7 @@ Span-slot counts of the 10 that ran: 0 slots 1, 1 slot 5, 2 slots 4 (timeouts: s
 <td>lower bound only</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <ul>
 <li>Headline: the full six-product sweep costs <strong>at least ~4,744 CPU-h</strong> (about 32.9
 days wall at 6 workers, 98.8 days at 2), i.e. &gt;= 142x the
@@ -297,7 +297,7 @@ pi.txt (copies), m5_138_log.jsonl (copy of campaign/m5_138's log).</p>
 </div>
 <footer class="foot">
 <div class="foot-inner">
-<p>Built from commit <a href="https://github.com/sarang-kernel/mm3x3-sparse-schemes/tree/5148c82b0da3987cf98d650ec33b8c1ebc5b2d24"><code>5148c82b0da3</code></a> of <a href="https://github.com/sarang-kernel/mm3x3-sparse-schemes">sarang-kernel/mm3x3-sparse-schemes</a>, committed 16 December 2026, 05:33 UTC. Code is under the MIT licence; data, text and records are under CC BY 4.0. <a href="../../../../../cite.html">How to cite</a>.</p>
+<p>Built from commit <a href="https://github.com/sarang-kernel/mm3x3-sparse-schemes/tree/8ca745ab15cf83da6acc03a0d02b44e91a723188"><code>8ca745ab15cf</code></a> of <a href="https://github.com/sarang-kernel/mm3x3-sparse-schemes">sarang-kernel/mm3x3-sparse-schemes</a>, committed 16 December 2026, 06:34 UTC. Code is under the MIT licence; data, text and records are under CC BY 4.0. <a href="../../../../../cite.html">How to cite</a>.</p>
 </div>
 </footer>
 </body>

@@ -23,7 +23,7 @@
 <div class="frame no-side">
 
 <main id="main" class="main">
-<p class="crumbs"><a href="../../index.html">Documents</a> / <a href="../../../files/campaign/index.html">campaign</a> / <a href="../../../files/campaign/phase15_lib/index.html">phase15_lib</a> / PREREG_phase15.md</p><p class="meta">16.0 KB. <a href="https://github.com/sarang-kernel/mm3x3-sparse-schemes/blob/5148c82b0da3987cf98d650ec33b8c1ebc5b2d24/campaign/phase15_lib/PREREG_phase15.md">View on GitHub</a>, <a href="https://raw.githubusercontent.com/sarang-kernel/mm3x3-sparse-schemes/5148c82b0da3987cf98d650ec33b8c1ebc5b2d24/campaign/phase15_lib/PREREG_phase15.md">raw Markdown</a>.</p><article class="doc"><h1 id="phase-15-pre-registration-support-138-schemes-off-rs-pattern-near-the-library-and-five-product-rebuilds-of-the-low-support-library-patterns-22-november-2026">Phase 15 pre-registration: support-138 schemes off R's pattern near the library, and five-product rebuilds of the low-support library patterns (22 November 2026)</h1>
+<p class="crumbs"><a href="../../index.html">Documents</a> / <a href="../../../files/campaign/index.html">campaign</a> / <a href="../../../files/campaign/phase15_lib/index.html">phase15_lib</a> / PREREG_phase15.md</p><p class="meta">16.0 KB. <a href="https://github.com/sarang-kernel/mm3x3-sparse-schemes/blob/8ca745ab15cf83da6acc03a0d02b44e91a723188/campaign/phase15_lib/PREREG_phase15.md">View on GitHub</a>, <a href="https://raw.githubusercontent.com/sarang-kernel/mm3x3-sparse-schemes/8ca745ab15cf83da6acc03a0d02b44e91a723188/campaign/phase15_lib/PREREG_phase15.md">raw Markdown</a>.</p><article class="doc"><h1 id="phase-15-pre-registration-support-138-schemes-off-rs-pattern-near-the-library-and-five-product-rebuilds-of-the-low-support-library-patterns-22-november-2026">Phase 15 pre-registration: support-138 schemes off R's pattern near the library, and five-product rebuilds of the low-support library patterns (22 November 2026)</h1>
 <p>Registered before any scored run of this phase. Results are appended to this campaign's records and never replace them.
 The planning pilots named below were run before this text was written and are not results.</p>
 <h2 id="1-background">1. Background</h2>
@@ -54,24 +54,24 @@ by tripling one entry, and an undecided extra pattern, and one HIT file with an 
 report: not B-complete, 16 'R only', 1 new, 1 capped, 4 open, 3 contradictions, exit 2, and exit 3 of the per-pattern
 check; on an unchanged copy with a dummy key in place of R's (a stand-in for a genuine support-138 hit off R's pattern)
 it gave 21 new hits, no contradiction, not B-complete and exit 4 of the per-pattern check
-(<a class="path" href="https://github.com/sarang-kernel/mm3x3-sparse-schemes/blob/5148c82b0da3987cf98d650ec33b8c1ebc5b2d24/campaign/phase15_lib/results/dev/t15_synth_run2.out"><code>results/dev/t15_synth_run2.out</code></a>). A rehearsal of the yield path (<a class="path" href="../../../code/campaign/phase15_lib/rehearse15.sh.html"><code>rehearse15.sh</code></a>, question folder rehearse15_B3_L141,
+(<a class="path" href="https://github.com/sarang-kernel/mm3x3-sparse-schemes/blob/8ca745ab15cf83da6acc03a0d02b44e91a723188/campaign/phase15_lib/results/dev/t15_synth_run2.out"><code>results/dev/t15_synth_run2.out</code></a>). A rehearsal of the yield path (<a class="path" href="../../../code/campaign/phase15_lib/rehearse15.sh.html"><code>rehearse15.sh</code></a>, question folder rehearse15_B3_L141,
 W = 8, B3's settings on L141, 07:28:19Z to 07:31:52Z): a yield STOP written by hand after the sampling loop (41 s after
 the start) ended the shards 1 s later and run_q14.sh 10 s later, with 352 sets done (all UNSAT); after the STOP file was
 renamed, the second pass completed the question (1,771 UNSAT, summarize13 complete, no missing set, no conflicting
 duplicate, 0.427 CPU-h in all); of 100 samples of the shard count during the first pass, 97 gave 40 (32 of Phase 13 and
 8) and the 3 taken before the shards started gave 32, with the parent filter and with a plain pgrep alike
-(<a class="path" href="https://github.com/sarang-kernel/mm3x3-sparse-schemes/blob/5148c82b0da3987cf98d650ec33b8c1ebc5b2d24/campaign/phase15_lib/results/dev/rehearse15.out"><code>results/dev/rehearse15.out</code></a>, <a class="path" href="https://github.com/sarang-kernel/mm3x3-sparse-schemes/blob/5148c82b0da3987cf98d650ec33b8c1ebc5b2d24/campaign/phase15_lib/results/dev/rehearse15_counts.txt"><code>rehearse15_counts.txt</code></a>). The rehearsal wrote and renamed the STOP by hand; the driver's
+(<a class="path" href="https://github.com/sarang-kernel/mm3x3-sparse-schemes/blob/8ca745ab15cf83da6acc03a0d02b44e91a723188/campaign/phase15_lib/results/dev/rehearse15.out"><code>results/dev/rehearse15.out</code></a>, <a class="path" href="https://github.com/sarang-kernel/mm3x3-sparse-schemes/blob/8ca745ab15cf83da6acc03a0d02b44e91a723188/campaign/phase15_lib/results/dev/rehearse15_counts.txt"><code>rehearse15_counts.txt</code></a>). The rehearsal wrote and renamed the STOP by hand; the driver's
 own code for these steps (q, watch_yield, wait_slots, alert_l5, taken unchanged from <a class="path" href="../../../code/campaign/phase15_lib/p15_driver.sh.html"><code>p15_driver.sh</code></a>) was run by
 <a class="path" href="../../../code/campaign/phase15_lib/t15_yield.sh.html"><code>t15_yield.sh</code></a> with stubs for the detectors, the instrument and the summary: a yield during a pass, the rename and a
 second pass; one short excess over the bound (no STOP) and a lasting one (STOP after three checks); a CPU-cap STOP; a
-STOP of another kind (exit 5); one resume pass; ALERT_L5 files only when the list grows (<a class="path" href="https://github.com/sarang-kernel/mm3x3-sparse-schemes/blob/5148c82b0da3987cf98d650ec33b8c1ebc5b2d24/campaign/phase15_lib/results/dev/t15_yield.out"><code>results/dev/t15_yield.out</code></a>).
+STOP of another kind (exit 5); one resume pass; ALERT_L5 files only when the list grows (<a class="path" href="https://github.com/sarang-kernel/mm3x3-sparse-schemes/blob/8ca745ab15cf83da6acc03a0d02b44e91a723188/campaign/phase15_lib/results/dev/t15_yield.out"><code>results/dev/t15_yield.out</code></a>).
 The B statements of <code>summarize15.py hits</code> were produced with the final files for both kinds on complete planning folders
 ('R only' on pilot15_B3_L000 and L003; 'no scheme' on L030, L100 and rehearse15_B3_L141), and the per-pattern check gave
-exit 0 on pilot15_B3_L000 and rehearse15_B3_L141 (<a class="path" href="https://github.com/sarang-kernel/mm3x3-sparse-schemes/blob/5148c82b0da3987cf98d650ec33b8c1ebc5b2d24/campaign/phase15_lib/results/dev/t15_branches.out"><code>results/dev/t15_branches.out</code></a>). A further planning pilot on the
+exit 0 on pilot15_B3_L000 and rehearse15_B3_L141 (<a class="path" href="https://github.com/sarang-kernel/mm3x3-sparse-schemes/blob/8ca745ab15cf83da6acc03a0d02b44e91a723188/campaign/phase15_lib/results/dev/t15_branches.out"><code>results/dev/t15_branches.out</code></a>). A further planning pilot on the
 desktop (not on these questions): a focused local search on the Brent equations modulo 3 found no valid rank-23 scheme
 from random starts even without a support cap (<a class="path" href="pilots/sls/README.md.html"><code>pilots/sls/README.md</code></a>); no GPU question is registered here.</p>
 <h2 id="2-questions-in-run-order">2. Questions, in run order</h2>
-<table>
+<div class="tbl-scroll wide"><table class="data md">
 <thead>
 <tr>
 <th>id</th>
@@ -104,7 +104,7 @@ from random starts even without a support cap (<a class="path" href="pilots/sls/
 <td>all orbit representatives (1,239,850)</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <p>Each asks, for library pattern P: is there a scheme of rank at most 23 (freed products may vanish) and support at most
 the budget that keeps the supports of 23 - k products of P? L5 has 33,649 representatives for each pattern with a
 trivial automorphism group (one of the 27, L014, has two maps).</p>
@@ -152,7 +152,7 @@ second-solver disagreement, an error of the CPU sum, a failed per-pattern B chec
 budget-138 report. After a contradiction or a failed B check this phase ends until a new registration. It never starts
 or stops the drivers of Phases 13 and 14. To stop the driver cleanly, a STOP file is written into the running question
 by hand (its signal traps act only after the running pass).</p>
-<table>
+<div class="tbl-scroll wide"><table class="data md">
 <thead>
 <tr>
 <th>id</th>
@@ -181,7 +181,7 @@ by hand (its signal traps act only after the running pass).</p>
 <td>cap 40 CPU-h per pattern; no pattern starts once the CPU files of B4 sum to 900 CPU-h</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <p>The L5 figure is a lower bound: the 128 sampled sets were all UNSAT, and sets with admissible patterns cost more (Phase
 14's pilots: 48 s to 1,629 s). B4 has no pilot: L4 used 413.5 CPU-h at budget 137, the B3 pilot ran at 0.92 s per set
 against L3's mean of 1.03 s, and in the B3 pilot folders of L000 and L003 a SOLVED set cost 3.5 s on average against
@@ -223,7 +223,7 @@ goes on; the lead verifies the scheme with the campaign's
 exact verifier and with the hill's scoring before any claim, and reports it at once.</p>
 <p>The ledger gets one entry per question (B3, L5, B4), written from these reports; the pin entry before the first scored
 run gives the SHA-256 values of this file, <a class="path" href="../../../code/campaign/phase15_lib/p15_driver.sh.html"><code>p15_driver.sh</code></a>, <a class="path" href="../../../code/campaign/phase15_lib/summarize15.py.html"><code>summarize15.py</code></a>, <a class="path" href="../../../code/campaign/phase15_lib/t15_synth.py.html"><code>t15_synth.py</code></a> and its outputs,
-<a class="path" href="../../../code/campaign/phase15_lib/rehearse15.sh.html"><code>rehearse15.sh</code></a> and its outputs, <a class="path" href="../../../code/campaign/phase15_lib/t15_yield.sh.html"><code>t15_yield.sh</code></a> and its output, <a class="path" href="https://github.com/sarang-kernel/mm3x3-sparse-schemes/blob/5148c82b0da3987cf98d650ec33b8c1ebc5b2d24/campaign/phase15_lib/results/dev/t15_branches.out"><code>results/dev/t15_branches.out</code></a>, the two pilot sets
+<a class="path" href="../../../code/campaign/phase15_lib/rehearse15.sh.html"><code>rehearse15.sh</code></a> and its outputs, <a class="path" href="../../../code/campaign/phase15_lib/t15_yield.sh.html"><code>t15_yield.sh</code></a> and its output, <a class="path" href="https://github.com/sarang-kernel/mm3x3-sparse-schemes/blob/8ca745ab15cf83da6acc03a0d02b44e91a723188/campaign/phase15_lib/results/dev/t15_branches.out"><code>results/dev/t15_branches.out</code></a>, the two pilot sets
 files, the new <a class="path" href="../../../code/campaign/phase15_lib/results/controls/controls.json.html"><code>controls.json</code></a> (with its two parts and log) and its code SHA-256, the planning pilot outputs, the
 interpreter (the driver's <code>python</code> resolves to the one recorded in <a class="path" href="../../../code/campaign/phase15_lib/results/controls/controls.json.html"><code>controls.json</code></a>, which run_q14.sh checks), and the
 allowance of 96 workers.</p>
@@ -235,7 +235,7 @@ of support 146 or more; a GPU question; follow-ups of new hits.</p>
 </div>
 <footer class="foot">
 <div class="foot-inner">
-<p>Built from commit <a href="https://github.com/sarang-kernel/mm3x3-sparse-schemes/tree/5148c82b0da3987cf98d650ec33b8c1ebc5b2d24"><code>5148c82b0da3</code></a> of <a href="https://github.com/sarang-kernel/mm3x3-sparse-schemes">sarang-kernel/mm3x3-sparse-schemes</a>, committed 16 December 2026, 05:33 UTC. Code is under the MIT licence; data, text and records are under CC BY 4.0. <a href="../../../cite.html">How to cite</a>.</p>
+<p>Built from commit <a href="https://github.com/sarang-kernel/mm3x3-sparse-schemes/tree/8ca745ab15cf83da6acc03a0d02b44e91a723188"><code>8ca745ab15cf</code></a> of <a href="https://github.com/sarang-kernel/mm3x3-sparse-schemes">sarang-kernel/mm3x3-sparse-schemes</a>, committed 16 December 2026, 06:34 UTC. Code is under the MIT licence; data, text and records are under CC BY 4.0. <a href="../../../cite.html">How to cite</a>.</p>
 </div>
 </footer>
 </body>

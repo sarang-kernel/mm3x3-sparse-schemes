@@ -23,7 +23,7 @@
 <div class="frame no-side">
 
 <main id="main" class="main">
-<p class="crumbs"><a href="../../../index.html">Documents</a> / <a href="../../../../files/campaign/index.html">campaign</a> / <a href="../../../../files/campaign/archive_work/index.html">archive_work</a> / <a href="../../../../files/campaign/archive_work/backup_post_b7/index.html">backup_post_b7</a> / README.md</p><p class="meta">9.7 KB. <a href="https://github.com/sarang-kernel/mm3x3-sparse-schemes/blob/5148c82b0da3987cf98d650ec33b8c1ebc5b2d24/campaign/archive_work/backup_post_b7/README.md">View on GitHub</a>, <a href="https://raw.githubusercontent.com/sarang-kernel/mm3x3-sparse-schemes/5148c82b0da3987cf98d650ec33b8c1ebc5b2d24/campaign/archive_work/backup_post_b7/README.md">raw Markdown</a>.</p><article class="doc"><h1 id="33-matrix-multiplication-at-rank-23-the-search-for-support-137--campaign-archive">3×3 matrix multiplication at rank 23: the search for support 137 — campaign archive</h1>
+<p class="crumbs"><a href="../../../index.html">Documents</a> / <a href="../../../../files/campaign/index.html">campaign</a> / <a href="../../../../files/campaign/archive_work/index.html">archive_work</a> / <a href="../../../../files/campaign/archive_work/backup_post_b7/index.html">backup_post_b7</a> / README.md</p><p class="meta">9.7 KB. <a href="https://github.com/sarang-kernel/mm3x3-sparse-schemes/blob/8ca745ab15cf83da6acc03a0d02b44e91a723188/campaign/archive_work/backup_post_b7/README.md">View on GitHub</a>, <a href="https://raw.githubusercontent.com/sarang-kernel/mm3x3-sparse-schemes/8ca745ab15cf83da6acc03a0d02b44e91a723188/campaign/archive_work/backup_post_b7/README.md">raw Markdown</a>.</p><article class="doc"><h1 id="33-matrix-multiplication-at-rank-23-the-search-for-support-137--campaign-archive">3×3 matrix multiplication at rank 23: the search for support 137 — campaign archive</h1>
 <p>Target: the hill <code>alejandrozu/matrix-multiplication-tensor-3x3</code> (rank first, then support; baseline Laderman 153).
 Outcome (six phases, 4–21 October 2026, ≈1,960 logged CPU-hours): no scheme below support 138 was found; exhaustive certificates, instrument calibrations, a landscape census, a set of speed-ups, an analytic support lower bound of 87 for any rank-23 scheme, drat-trim-checked proofs for a sample of the certificates, and (phase 4) exact exclusions for rank 22 over F_3 and near the known schemes are documented.  Rank 22 is impossible over F_2 and Z (Tomar, Oct 2026); it remains open over F_3, Q, C.  Phase 5 ran a pre-registered, scored sweep of 138 untried methods (0 points) and phase 6 closed the continuous/SDP direction on principle (border rank) and censused every known scheme's flip basin.  Phase 7 answered most outreach questions from public data (every one of the 62,239 published F₂ decompositions has orbit-minimum support ≥ 139; Smirnov's ε-algorithm gives no route to rank 22) and audited every citation (<a class="path" href="results/CITATION_AUDIT.md.html"><code>results/CITATION_AUDIT.md</code></a>, <a class="path" href="results/NOVELTY_AUDIT.md.html"><code>results/NOVELTY_AUDIT.md</code></a>). &lt;!-- phase7-2026-10-23 --&gt;  Nothing has been submitted yet; see <a class="path" href="reports/REPORT.md.html"><code>reports/REPORT.md</code></a> §7.6.</p>
 <h2 id="start-here">Start here</h2>
@@ -42,7 +42,7 @@ Outcome (six phases, 4–21 October 2026, ≈1,960 logged CPU-hours): no scheme 
 <li><strong><a class="path" href="../../../../files/campaign/archive_work/backup_post_b7/hpc/index.html"><code>hpc/</code></a> — every open computation packaged for a cluster</strong>: <code>README_HPC.md</code> (runbook, estimates), <code>docs/OPEN_PROBLEMS.md</code>, <code>common/</code> (all solvers and encoders), <code>tools/</code> (CNF export shim, model decoder, independent verifier), <code>jobs/J1…J9</code> (job generators + SLURM templates: symmetric rank-22 instances, exact Z[1/2] closures, barrier ladder, 7-product neighbourhoods, rank rigidity m ≥ 5, phase-2 leftovers, global rank-22 CNFs, dyadic census, HKS classes).</li>
 </ul>
 <h2 id="layout">Layout</h2>
-<table>
+<div class="tbl-scroll wide"><table class="data md">
 <thead>
 <tr>
 <th>folder</th>
@@ -111,7 +111,7 @@ Outcome (six phases, 4–21 October 2026, ≈1,960 logged CPU-hours): no scheme 
 <td>file list with sizes and sha256 prefixes</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <h2 id="verifying-a-scheme">Verifying a scheme</h2>
 <pre><code>python code/verify_candidate.py &lt;solution.json&gt;      # exact check of all 729 Brent identities, reports rank and support
 </code></pre>
@@ -139,7 +139,7 @@ Outcome (six phases, 4–21 October 2026, ≈1,960 logged CPU-hours): no scheme 
 </div>
 <footer class="foot">
 <div class="foot-inner">
-<p>Built from commit <a href="https://github.com/sarang-kernel/mm3x3-sparse-schemes/tree/5148c82b0da3987cf98d650ec33b8c1ebc5b2d24"><code>5148c82b0da3</code></a> of <a href="https://github.com/sarang-kernel/mm3x3-sparse-schemes">sarang-kernel/mm3x3-sparse-schemes</a>, committed 16 December 2026, 05:33 UTC. Code is under the MIT licence; data, text and records are under CC BY 4.0. <a href="../../../../cite.html">How to cite</a>.</p>
+<p>Built from commit <a href="https://github.com/sarang-kernel/mm3x3-sparse-schemes/tree/8ca745ab15cf83da6acc03a0d02b44e91a723188"><code>8ca745ab15cf</code></a> of <a href="https://github.com/sarang-kernel/mm3x3-sparse-schemes">sarang-kernel/mm3x3-sparse-schemes</a>, committed 16 December 2026, 06:34 UTC. Code is under the MIT licence; data, text and records are under CC BY 4.0. <a href="../../../../cite.html">How to cite</a>.</p>
 </div>
 </footer>
 </body>

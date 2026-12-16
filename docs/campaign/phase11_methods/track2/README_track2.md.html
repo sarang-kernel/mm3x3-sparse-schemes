@@ -23,15 +23,15 @@
 <div class="frame no-side">
 
 <main id="main" class="main">
-<p class="crumbs"><a href="../../../index.html">Documents</a> / <a href="../../../../files/campaign/index.html">campaign</a> / <a href="../../../../files/campaign/phase11_methods/index.html">phase11_methods</a> / <a href="../../../../files/campaign/phase11_methods/track2/index.html">track2</a> / README_track2.md</p><p class="meta">7.6 KB. <a href="https://github.com/sarang-kernel/mm3x3-sparse-schemes/blob/5148c82b0da3987cf98d650ec33b8c1ebc5b2d24/campaign/phase11_methods/track2/README_track2.md">View on GitHub</a>, <a href="https://raw.githubusercontent.com/sarang-kernel/mm3x3-sparse-schemes/5148c82b0da3987cf98d650ec33b8c1ebc5b2d24/campaign/phase11_methods/track2/README_track2.md">raw Markdown</a>.</p><article class="doc"><h1 id="phase-11-track-2-r-allowed-ways-r07-to-r13-4-november-2026">Phase 11, track 2 (R-allowed ways R07 to R13), 4 November 2026</h1>
-<p>Fragment: <a class="path" href="https://github.com/sarang-kernel/mm3x3-sparse-schemes/blob/5148c82b0da3987cf98d650ec33b8c1ebc5b2d24/campaign/phase11_methods/fragments/track2.jsonl"><code>phase11_methods/fragments/track2.jsonl</code></a> (registration line before every run, result line after; corrections are
+<p class="crumbs"><a href="../../../index.html">Documents</a> / <a href="../../../../files/campaign/index.html">campaign</a> / <a href="../../../../files/campaign/phase11_methods/index.html">phase11_methods</a> / <a href="../../../../files/campaign/phase11_methods/track2/index.html">track2</a> / README_track2.md</p><p class="meta">7.6 KB. <a href="https://github.com/sarang-kernel/mm3x3-sparse-schemes/blob/8ca745ab15cf83da6acc03a0d02b44e91a723188/campaign/phase11_methods/track2/README_track2.md">View on GitHub</a>, <a href="https://raw.githubusercontent.com/sarang-kernel/mm3x3-sparse-schemes/8ca745ab15cf83da6acc03a0d02b44e91a723188/campaign/phase11_methods/track2/README_track2.md">raw Markdown</a>.</p><article class="doc"><h1 id="phase-11-track-2-r-allowed-ways-r07-to-r13-4-november-2026">Phase 11, track 2 (R-allowed ways R07 to R13), 4 November 2026</h1>
+<p>Fragment: <a class="path" href="https://github.com/sarang-kernel/mm3x3-sparse-schemes/blob/8ca745ab15cf83da6acc03a0d02b44e91a723188/campaign/phase11_methods/fragments/track2.jsonl"><code>phase11_methods/fragments/track2.jsonl</code></a> (registration line before every run, result line after; corrections are
 new lines). Schemes: <code>phase11_methods/schemes/R07_*.json</code> ... <code>R13_*.json</code>, each checked with <a class="path" href="../../../../code/campaign/phase11_methods/verify.py.html"><code>phase11_methods/verify.py</code></a>
 (all <code>&quot;valid&quot;: true</code>, rank 23, support 138). Logs of every run: <code>track2/logs/</code>.</p>
 <p>Every rational scheme on R's support pattern is a member S(v) of the Phase 9 family, so a &quot;new class&quot; here is a new value
 of the invariant j = v^2/(2v-1), computed independently of the parametrisation from the length-2 traces (<code>t2core.j_from_traces</code>,
 checked on all 62 known classes: 62 of 62 correct). All 19 new j values satisfy j^2 - j = rational square, i.e. they come from a
 rational v, as the classification requires. What is new in each way is the derivation route, not the pattern.</p>
-<table>
+<div class="tbl-scroll wide"><table class="data md">
 <thead>
 <tr>
 <th>way</th>
@@ -92,7 +92,7 @@ rational v, as the classification requires. What is new in each way is the deriv
 <td>5</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <p>New j values: {&quot;R07&quot;: [&quot;-1/360&quot;, &quot;-1225/144&quot;, &quot;-10491121/12960&quot;, &quot;144/119&quot;, &quot;3025/624&quot;, &quot;-1/8300160&quot;, &quot;-4826809/199755&quot;, &quot;-625/8993376&quot;], &quot;R09&quot;: [&quot;104329/103488&quot;, &quot;818589321/808786160&quot;, &quot;1611139321/1606161960&quot;, &quot;68960335609/66694290000&quot;, &quot;27008809/26389440&quot;, &quot;6561/6272&quot;], &quot;R10&quot;: [], &quot;R12&quot;: [], &quot;R13&quot;: [&quot;421201/2592&quot;, &quot;-2209/192&quot;, &quot;-49/576&quot;, &quot;-10201/13824&quot;, &quot;3025/216&quot;]}</p>
 <p>Nothing of support &lt;= 137 and nothing of rank 22 was found. The main negative result is R08's: no scheme over any field with
 support &lt;= 137 keeps the supports of any 20 of R's 23 products.</p>
@@ -108,10 +108,10 @@ Run with the <code>python</code> conda env; when launching that interpreter with
 <h2 id="caveats">Caveats</h2>
 <p>The sandboxed shells did not start for the first part of the session, so the runs were driven from the control-plane kernel in a
 private working copy and the fragment was kept there (same append-only discipline, timestamps in every line) and copied to
-<a class="path" href="https://github.com/sarang-kernel/mm3x3-sparse-schemes/blob/5148c82b0da3987cf98d650ec33b8c1ebc5b2d24/campaign/phase11_methods/fragments/track2.jsonl"><code>fragments/track2.jsonl</code></a> when the shells became available; the order of registration and result lines is the order of the runs.
+<a class="path" href="https://github.com/sarang-kernel/mm3x3-sparse-schemes/blob/8ca745ab15cf83da6acc03a0d02b44e91a723188/campaign/phase11_methods/fragments/track2.jsonl"><code>fragments/track2.jsonl</code></a> when the shells became available; the order of registration and result lines is the order of the runs.
 R08 ran in the background while the other ways ran, so two single-threaded processes were active at a time for most of the session.</p>
 <h2 id="round-2-ways-r14-to-r16-4-november-2026-1545-to-1930">Round 2 (ways R14 to R16), 4 November 2026, 15:45 to 19:30</h2>
-<table>
+<div class="tbl-scroll wide"><table class="data md">
 <thead>
 <tr>
 <th>way</th>
@@ -144,7 +144,7 @@ R08 ran in the background while the other ways ran, so two single-threaded proce
 <td>5</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <p>New j values in round 2: 169/144, 49/45, 225/176 (R15); 64/55, 81/77, 100/91, 121/105, 64/63 (R16). All satisfy j^2 - j = rational square and are
 outside the 62 known, the 19 of round 1 and the audit rows. R16 also produced j = 49/45 again (counted once, under R15).</p>
 <p>Files: <a class="path" href="../../../../code/campaign/phase11_methods/track2/sat_rebuild.py.html"><code>sat_rebuild.py</code></a> (R14), <a class="path" href="../../../../code/campaign/phase11_methods/track2/solve_k4_sat.py.html"><code>solve_k4_sat.py</code></a> and <a class="path" href="../../../../code/campaign/phase11_methods/track2/probe_k4_sat.py.html"><code>probe_k4_sat.py</code></a> (exact and numerical checks of the three admissible k=4 patterns),
@@ -155,7 +155,7 @@ on 30 subsets and was 8 times slower; it was not used.</p>
 every field. For freed {3,8,11,16}, {3,8,16,20}, {3,8,16,22} and (continuation) {8,16,20,22}, 20/24, 21/25, 24/26 and 23/27 of the multi-term
 cells reduce, through integer combinations of the binomial cells, to +-1 = 0 or +-1 * monomial = 0 (all D = +-1). For the first three the binomial
 lattices are saturated and a Groebner basis over QQ with a Rabinowitsch variable is {1} already on two constant cells. Certificates:
-<code>logs/R17_&lt;n&gt;_certificate.json</code>; summary <a class="path" href="https://github.com/sarang-kernel/mm3x3-sparse-schemes/blob/5148c82b0da3987cf98d650ec33b8c1ebc5b2d24/campaign/phase11_methods/track2/logs/R17_results.json"><code>logs/R17_results.json</code></a>. Control: R's pattern gives no certificate and a basis different from {1}; R's pattern
+<code>logs/R17_&lt;n&gt;_certificate.json</code>; summary <a class="path" href="https://github.com/sarang-kernel/mm3x3-sparse-schemes/blob/8ca745ab15cf83da6acc03a0d02b44e91a723188/campaign/phase11_methods/track2/logs/R17_results.json"><code>logs/R17_results.json</code></a>. Control: R's pattern gives no certificate and a basis different from {1}; R's pattern
 minus one coefficient gives a certificate.</p>
 <p>R14 continuation (<a class="path" href="../../../../code/campaign/phase11_methods/track2/r14_continue.py.html"><code>r14_continue.py</code></a>): representatives 2936..4464 decided (1528 UNSAT, 1 SAT, decided by R17). All 4465 representatives of the
 four-subsets are now decided: no scheme over any field with support &lt;= 137 keeps the supports of any 19 of R's 23 products (freed products may vanish).</p>
@@ -164,7 +164,7 @@ four-subsets are now decided: no scheme over any field with support &lt;= 137 ke
 </div>
 <footer class="foot">
 <div class="foot-inner">
-<p>Built from commit <a href="https://github.com/sarang-kernel/mm3x3-sparse-schemes/tree/5148c82b0da3987cf98d650ec33b8c1ebc5b2d24"><code>5148c82b0da3</code></a> of <a href="https://github.com/sarang-kernel/mm3x3-sparse-schemes">sarang-kernel/mm3x3-sparse-schemes</a>, committed 16 December 2026, 05:33 UTC. Code is under the MIT licence; data, text and records are under CC BY 4.0. <a href="../../../../cite.html">How to cite</a>.</p>
+<p>Built from commit <a href="https://github.com/sarang-kernel/mm3x3-sparse-schemes/tree/8ca745ab15cf83da6acc03a0d02b44e91a723188"><code>8ca745ab15cf</code></a> of <a href="https://github.com/sarang-kernel/mm3x3-sparse-schemes">sarang-kernel/mm3x3-sparse-schemes</a>, committed 16 December 2026, 06:34 UTC. Code is under the MIT licence; data, text and records are under CC BY 4.0. <a href="../../../../cite.html">How to cite</a>.</p>
 </div>
 </footer>
 </body>

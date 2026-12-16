@@ -23,7 +23,7 @@
 <div class="frame no-side">
 
 <main id="main" class="main">
-<p class="crumbs"><a href="../../../../../../index.html">Documents</a> / <a href="../../../../../../../files/campaign/index.html">campaign</a> / <a href="../../../../../../../files/campaign/phase5/index.html">phase5</a> / <a href="../../../../../../../files/campaign/phase5/S4_algebra_combinatorics/index.html">S4_algebra_combinatorics</a> / <a href="../../../../../../../files/campaign/phase5/S4_algebra_combinatorics/archive/index.html">archive</a> / <a href="../../../../../../../files/campaign/phase5/S4_algebra_combinatorics/archive/mm3x3_campaign_archive/index.html">mm3x3_campaign_archive</a> / <a href="../../../../../../../files/campaign/phase5/S4_algebra_combinatorics/archive/mm3x3_campaign_archive/results/index.html">results</a> / RESULT_phase4_trackA.md</p><p class="meta">30.1 KB. <a href="https://github.com/sarang-kernel/mm3x3-sparse-schemes/blob/5148c82b0da3987cf98d650ec33b8c1ebc5b2d24/campaign/phase5/S4_algebra_combinatorics/archive/mm3x3_campaign_archive/results/RESULT_phase4_trackA.md">View on GitHub</a>, <a href="https://raw.githubusercontent.com/sarang-kernel/mm3x3-sparse-schemes/5148c82b0da3987cf98d650ec33b8c1ebc5b2d24/campaign/phase5/S4_algebra_combinatorics/archive/mm3x3_campaign_archive/results/RESULT_phase4_trackA.md">raw Markdown</a>.</p><article class="doc"><h1 id="result--phase-4-track-a-exact-symmetric-sat-search-for-rank-22-schemes-over-f_3-and-f_5">RESULT — Phase 4, Track A: exact symmetric SAT search for rank-22 schemes over F_3 and F_5</h1>
+<p class="crumbs"><a href="../../../../../../index.html">Documents</a> / <a href="../../../../../../../files/campaign/index.html">campaign</a> / <a href="../../../../../../../files/campaign/phase5/index.html">phase5</a> / <a href="../../../../../../../files/campaign/phase5/S4_algebra_combinatorics/index.html">S4_algebra_combinatorics</a> / <a href="../../../../../../../files/campaign/phase5/S4_algebra_combinatorics/archive/index.html">archive</a> / <a href="../../../../../../../files/campaign/phase5/S4_algebra_combinatorics/archive/mm3x3_campaign_archive/index.html">mm3x3_campaign_archive</a> / <a href="../../../../../../../files/campaign/phase5/S4_algebra_combinatorics/archive/mm3x3_campaign_archive/results/index.html">results</a> / RESULT_phase4_trackA.md</p><p class="meta">30.1 KB. <a href="https://github.com/sarang-kernel/mm3x3-sparse-schemes/blob/8ca745ab15cf83da6acc03a0d02b44e91a723188/campaign/phase5/S4_algebra_combinatorics/archive/mm3x3_campaign_archive/results/RESULT_phase4_trackA.md">View on GitHub</a>, <a href="https://raw.githubusercontent.com/sarang-kernel/mm3x3-sparse-schemes/8ca745ab15cf83da6acc03a0d02b44e91a723188/campaign/phase5/S4_algebra_combinatorics/archive/mm3x3_campaign_archive/results/RESULT_phase4_trackA.md">raw Markdown</a>.</p><article class="doc"><h1 id="result--phase-4-track-a-exact-symmetric-sat-search-for-rank-22-schemes-over-f_3-and-f_5">RESULT — Phase 4, Track A: exact symmetric SAT search for rank-22 schemes over F_3 and F_5</h1>
 <p>Generated 2026-10-20 05:31 from <code>runs/main/log.jsonl</code> (604 records); campaign clock started 2026-10-19 20:34; document written at 8h56m23s after start.</p>
 <h2 id="method">Method</h2>
 <p><strong>Instrument.</strong> <a class="path" href="../../../../../../../code/campaign/phase4/trackA/code/symsat.py.html"><code>code/symsat.py</code></a> (new, this track) generalises <code>cyc3sat.py</code> to any rank r, any prime p and any orbit structure, with no support budget.  Coefficients are one-hot over F_p (p literals per coordinate, literal 0 = zero), each product's contribution to a Brent identity is a one-hot value over F_p (product table clauses), and each identity is a mod-p counter chain over the r products — the encoding family of <code>gf3lns_sb.py</code> / <code>gfplns_sb.py</code>.  Symmetry is imposed structurally: a scheme is described by generator products x (27 coordinates each), coset representatives g whose images g·x (y[PI_g[c]] = x[c]) form the orbit, and stabiliser generators h with h·x = (λ_u, λ_v, λ_w)·x, λ_uλ_vλ_w = 1, where the block scalars λ_u, λ_v ∈ F_p^* are <strong>chosen by the solver</strong> (λ_w follows).  This is the complete description of a rank-one tensor fixed by h, so it covers every &quot;scaled mirror&quot; (λ = 1 at p = 3 for transpose-type involutions, all λ ∈ F_5^* at p = 5, and also the sign patterns (±1, ±1, ±1) that role-preserving involutions admit at every odd p).  Paired products need no scalar: the partner is taken to be exactly g·x (its own rescaling is irrelevant).  Cyclic-fixed products are encoded as literal cubes (u,u,u): for p ∈ {3,5} cubing is a bijection of F_p^*, so every tensor c·u⊗u⊗u is a literal cube.</p>
@@ -32,7 +32,7 @@
 <p><strong>Loss-free symmetry breaking only.</strong> First nonzero entry of u and of v equals 1 for every non-cube generator (per-product rescaling; the stabiliser scalars absorb it); generators of the same kind are ordered by the index of the first nonzero u entry.  Cubes carry no rescaling gauge (u ↦ cu changes the tensor by c³).</p>
 <p><strong>Execution.</strong> Every instance is a detached worker process (<code>symworker.py</code>) launched by a file-queue driver (<code>driver.py</code>; ≤ 3 workers; kill at wall + 150 s grace → TIMEOUT).  Solver: CaDiCaL 1.5.3 via PySAT.  TIMEOUT is never read as UNSAT.  Every SAT answer is re-verified inside the worker by <code>verify_scheme.py</code>, which recomputes the 729 Brent identities from the matrix-product definition and multiplies 200 random matrix pairs through the scheme, without importing the encoder.  Hensel lifting (<code>hensel.py</code>: pattern-restricted Newton steps to Z/p^40, rational reconstruction with denominators restricted to powers of 2, exact check over Q) was validated on the 138: from both <code>ours138_mod3.txt</code> and <code>ours138_mod5.txt</code> it recovers an exact Z[1/2] rank-23 scheme of support 138 with coefficients ±2^k, k ∈ {−3,…,3}.</p>
 <h2 id="pre-registered-gates-run-first">Pre-registered gates (run first)</h2>
-<table>
+<div class="tbl-scroll wide"><table class="data md">
 <thead>
 <tr>
 <th>gate</th>
@@ -109,9 +109,9 @@
 <td></td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <p>S3 constructor check (standard algorithm, rank 27, is S3-invariant; planted and partially freed):</p>
-<table>
+<div class="tbl-scroll wide"><table class="data md">
 <thead>
 <tr>
 <th>instance</th>
@@ -179,13 +179,13 @@
 <td>0 Brent failures</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <p><strong>Gate verdicts.</strong> (a) The unplanted rank-23 cyclic f = 2 instance at p = 3 was <strong>not</strong> solved in 2 h (TIMEOUT), so the fallback applies: with all nine generators fixed to a BILR cyclic scheme (twofix, F = 2; also lad with two orbits freed) the encoder accepts the scheme at p = 3 and at p = 5, and the decoded schemes pass the independent verifier.  (b) The 138 planted under its own mirror (class 4, s = 3, ten pairs) is accepted and reproduced with support 138; the unplanted rank-23 find was <strong>not</strong> achieved in 2 h (TIMEOUT).  (c) The literal pre-registered soundness instance — one flipped target bit, rank 23, nothing planted — is a global rank-23 decision problem and was <strong>not decided</strong> in 2 h (TIMEOUT).  The soundness evidence therefore rests on (c′): with the 138 planted except two freed mirror pairs, the flipped-bit instance is UNSAT in seconds, while the same instance with the correct target is SAT; and on the eight planted/partially-freed S3 checks against the (S3-invariant) standard algorithm, all SAT with independently verified schemes (one p = 5 freed check hit its 10-min wall).  Per the pre-registration, the instrument is classified <strong>&quot;unable to find&quot; at rank 23 within 2 h</strong>; its UNSAT verdicts stand on the planted checks and (c′), not on (c).  The reader should weigh this: (c) as written was not passed, it was left undecided.</p>
-<p>Kernel smoke tests before the queue was started (not logged as jobs): planted twofix at p = 3 with symmetry breaking on — SAT in 0.3 s; twofix with two and with three orbits freed — SAT; planted 138 and the 138 with one self-mapped generator freed plus a flipped bit — SAT / UNSAT.  Incident: the driver and its first three gate workers were lost when a stuck kernel process was force-killed about 25 min after launch; the gates were restarted from scratch and the three driver-generated placeholder records were removed from the log (recorded in <a class="path" href="https://github.com/sarang-kernel/mm3x3-sparse-schemes/blob/5148c82b0da3987cf98d650ec33b8c1ebc5b2d24/campaign/phase4/trackA/logs/incidents.jsonl"><code>logs/incidents.jsonl</code></a>).</p>
+<p>Kernel smoke tests before the queue was started (not logged as jobs): planted twofix at p = 3 with symmetry breaking on — SAT in 0.3 s; twofix with two and with three orbits freed — SAT; planted 138 and the 138 with one self-mapped generator freed plus a flipped bit — SAT / UNSAT.  Incident: the driver and its first three gate workers were lost when a stuck kernel process was force-killed about 25 min after launch; the gates were restarted from scratch and the three driver-generated placeholder records were removed from the log (recorded in <a class="path" href="https://github.com/sarang-kernel/mm3x3-sparse-schemes/blob/8ca745ab15cf83da6acc03a0d02b44e91a723188/campaign/phase4/trackA/logs/incidents.jsonl"><code>logs/incidents.jsonl</code></a>).</p>
 <h2 id="rank-22-instances">Rank-22 instances</h2>
 <p>Walls: 30 min for the cyclic and mirror instances at p = 3 and the first p = 5 instances (as pre-registered); 15 min for the S3 instances and the later p = 5 instances (a budget-driven reduction, declared below).  Encoding sizes of instances killed at the wall were recomputed from the same specification (identical construction, deterministic).  Every S3-symmetric scheme is Z3-cyclic with f = n1 + 2 n2 fixed products, so S3 types whose f is already excluded by a cyclic UNSAT at the same prime were not run.  One S3 instance that timed out at 15 min while all of its siblings were decided within minutes was re-run with a 30-min wall and with glucose4, then split into the pre-registered 511 cubes on the nonzero pattern of its first generator's u factor (5-min wall per cube); the cube table reports UNSAT / TIMEOUT / total.</p>
 <h3 id="i-z3-cyclic-p--3">(i) Z3-cyclic, p = 3</h3>
-<table>
+<div class="tbl-scroll wide"><table class="data md">
 <thead>
 <tr>
 <th>p</th>
@@ -271,9 +271,9 @@
 <td>—</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <h3 id="i-z3-cyclic-p--5">(i) Z3-cyclic, p = 5</h3>
-<table>
+<div class="tbl-scroll wide"><table class="data md">
 <thead>
 <tr>
 <th>p</th>
@@ -305,9 +305,9 @@
 <td>—</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <h3 id="ii-scaled-mirror-involution-p--3">(ii) scaled-mirror involution, p = 3</h3>
-<table>
+<div class="tbl-scroll wide"><table class="data md">
 <thead>
 <tr>
 <th>p</th>
@@ -366,11 +366,11 @@
 <td>—</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <h3 id="ii-scaled-mirror-involution-p--5">(ii) scaled-mirror involution, p = 5</h3>
 <p><em>No instance of this family was run within the budget.</em></p>
 <h3 id="iii-s3-orbit-types-p--3">(iii) S3 orbit types, p = 3</h3>
-<table>
+<div class="tbl-scroll wide"><table class="data md">
 <thead>
 <tr>
 <th>p</th>
@@ -870,9 +870,9 @@
 <td>—</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <h3 id="iii-s3-orbit-types-p--5">(iii) S3 orbit types, p = 5</h3>
-<table>
+<div class="tbl-scroll wide"><table class="data md">
 <thead>
 <tr>
 <th>p</th>
@@ -940,7 +940,7 @@
 <td>—</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <h2 id="counts">Counts</h2>
 <ul>
 <li>Rank-22 plain instance runs: 75 (73 distinct (p, class parameters); the difference is re-runs of one instance) — TIMEOUT: 37, UNSAT: 38.</li>
@@ -1013,13 +1013,13 @@
 <li>The pysat/CaDiCaL <code>interrupt()</code> wall timer does not work on this host; wall limits were enforced by the driver killing the worker (status TIMEOUT), so TIMEOUT rows show wall + ≤150 s grace.</li>
 </ul>
 <h2 id="files">Files</h2>
-<p><a class="path" href="../../../../../../../code/campaign/phase4/trackA/code/mm3group.py.html"><code>code/mm3group.py</code></a>, <a class="path" href="../../../../../../../code/campaign/phase4/trackA/code/symsat.py.html"><code>code/symsat.py</code></a>, <a class="path" href="../../../../../../../code/campaign/phase4/trackA/code/symworker.py.html"><code>code/symworker.py</code></a>, <a class="path" href="../../../../../../../code/campaign/phase4/trackA/code/driver.py.html"><code>code/driver.py</code></a>, <a class="path" href="../../../../../../../code/campaign/phase4/trackA/code/verify_scheme.py.html"><code>code/verify_scheme.py</code></a>, <a class="path" href="../../../../../../../code/campaign/phase4/trackA/code/hensel.py.html"><code>code/hensel.py</code></a>, <code>code/make_result.py</code>; <code>runs/main/log.jsonl</code> (all records), <code>runs/main/out/</code> (per-job JSON, planted-check schemes), <code>runs/plant/</code> (generator files and the 138 lift controls), <a class="path" href="https://github.com/sarang-kernel/mm3x3-sparse-schemes/blob/5148c82b0da3987cf98d650ec33b8c1ebc5b2d24/campaign/phase4/trackA/logs/incidents.jsonl"><code>logs/incidents.jsonl</code></a>.</p>
+<p><a class="path" href="../../../../../../../code/campaign/phase4/trackA/code/mm3group.py.html"><code>code/mm3group.py</code></a>, <a class="path" href="../../../../../../../code/campaign/phase4/trackA/code/symsat.py.html"><code>code/symsat.py</code></a>, <a class="path" href="../../../../../../../code/campaign/phase4/trackA/code/symworker.py.html"><code>code/symworker.py</code></a>, <a class="path" href="../../../../../../../code/campaign/phase4/trackA/code/driver.py.html"><code>code/driver.py</code></a>, <a class="path" href="../../../../../../../code/campaign/phase4/trackA/code/verify_scheme.py.html"><code>code/verify_scheme.py</code></a>, <a class="path" href="../../../../../../../code/campaign/phase4/trackA/code/hensel.py.html"><code>code/hensel.py</code></a>, <code>code/make_result.py</code>; <code>runs/main/log.jsonl</code> (all records), <code>runs/main/out/</code> (per-job JSON, planted-check schemes), <code>runs/plant/</code> (generator files and the 138 lift controls), <a class="path" href="https://github.com/sarang-kernel/mm3x3-sparse-schemes/blob/8ca745ab15cf83da6acc03a0d02b44e91a723188/campaign/phase4/trackA/logs/incidents.jsonl"><code>logs/incidents.jsonl</code></a>.</p>
 </article>
 </main>
 </div>
 <footer class="foot">
 <div class="foot-inner">
-<p>Built from commit <a href="https://github.com/sarang-kernel/mm3x3-sparse-schemes/tree/5148c82b0da3987cf98d650ec33b8c1ebc5b2d24"><code>5148c82b0da3</code></a> of <a href="https://github.com/sarang-kernel/mm3x3-sparse-schemes">sarang-kernel/mm3x3-sparse-schemes</a>, committed 16 December 2026, 05:33 UTC. Code is under the MIT licence; data, text and records are under CC BY 4.0. <a href="../../../../../../../cite.html">How to cite</a>.</p>
+<p>Built from commit <a href="https://github.com/sarang-kernel/mm3x3-sparse-schemes/tree/8ca745ab15cf83da6acc03a0d02b44e91a723188"><code>8ca745ab15cf</code></a> of <a href="https://github.com/sarang-kernel/mm3x3-sparse-schemes">sarang-kernel/mm3x3-sparse-schemes</a>, committed 16 December 2026, 06:34 UTC. Code is under the MIT licence; data, text and records are under CC BY 4.0. <a href="../../../../../../../cite.html">How to cite</a>.</p>
 </div>
 </footer>
 </body>

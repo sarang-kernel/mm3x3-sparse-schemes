@@ -26,12 +26,12 @@
 <div class="frame no-side">
 
 <main id="main" class="main">
-<p class="crumbs"><a href="../index.html">Documents</a> / <a href="../../files/artifacts/index.html">artifacts</a> / p1__04db60de.md</p><p class="meta">39.0 KB. <a href="https://github.com/sarang-kernel/mm3x3-sparse-schemes/blob/5148c82b0da3987cf98d650ec33b8c1ebc5b2d24/artifacts/p1__04db60de.md">View on GitHub</a>, <a href="https://raw.githubusercontent.com/sarang-kernel/mm3x3-sparse-schemes/5148c82b0da3987cf98d650ec33b8c1ebc5b2d24/artifacts/p1__04db60de.md">raw Markdown</a>.</p><article class="doc"><h2 id="10-phase-5-part-two-continuous-and-bound-methods-algebra-and-combinatorics-learning-and-reformulation-methods">10. Phase 5, part two: continuous and bound methods, algebra and combinatorics, learning and reformulation methods</h2>
+<p class="crumbs"><a href="../index.html">Documents</a> / <a href="../../files/artifacts/index.html">artifacts</a> / p1__04db60de.md</p><p class="meta">39.0 KB. <a href="https://github.com/sarang-kernel/mm3x3-sparse-schemes/blob/8ca745ab15cf83da6acc03a0d02b44e91a723188/artifacts/p1__04db60de.md">View on GitHub</a>, <a href="https://raw.githubusercontent.com/sarang-kernel/mm3x3-sparse-schemes/8ca745ab15cf83da6acc03a0d02b44e91a723188/artifacts/p1__04db60de.md">raw Markdown</a>.</p><article class="doc"><h2 id="10-phase-5-part-two-continuous-and-bound-methods-algebra-and-combinatorics-learning-and-reformulation-methods">10. Phase 5, part two: continuous and bound methods, algebra and combinatorics, learning and reformulation methods</h2>
 <h3 id="101-scope-scoring-rule-and-working-conditions">10.1 Scope, scoring rule and working conditions</h3>
 <p>This section reports the second half of the Phase 5 sweep (19 to 20 October 2026). Section 9 described why the sweep was set up, how the pool of untried methods was assembled, and what happened in the exact-search slice S1, the metaheuristic slice S2 and the lead methods M1 to M7. Here we report the other three slices: S3 (continuous optimisation, numerical algebraic geometry and lower bounds), S4 (algebra, representation theory, number theory and combinatorial designs) and S5 (machine learning, reformulations of the problem, and process items such as cost estimates and contact with other groups). We close with the outcome of Phase 5 as a whole. The evidence for every slice is held in its own result file, which we cite at the start of each subsection, and the phase summary is in the main report (reports/REPORT.md).</p>
 <p>The scoring rule was fixed before any slice started (prereg/PREREG_phase5.md). A method earned a point only if it produced an exact rational scheme that passed an independent verifier and that either had rank 23 and support at most 138 or had rank at most 22. The scheme also had to be reached from an allowed start: no method could seed from the 138 or from any scheme in the 138's flip component, including its one-flip neighbour of support 139. The point values were 1 for a 138 in the orbit of the known one, 2 for an inequivalent 138, 10 for a 137 and 100 for any rank-22 scheme. Every method had a gate, which is a planted or known instance the method must recover before its scored runs count, and a declared budget. A TIMEOUT, a solver stopping at its time limit, decides nothing and was never read as UNSAT; the same holds for a LIMIT, a solver stopping at its cap on conflicts. Each slice wrote its own exact verifier from the definition of matrix multiplication, so that a bug in the campaign's shared code could not make a wrong scheme pass.</p>
 <p>The three slices started together at 13:26 on 20 October 2026, while S1 and S2 were still running. All five slices shared one desktop machine with 8 cores and 16 GB of memory. Each slice was limited to at most 2 cores at a time (S5 used one core as its rule), and long runs were launched as detached processes whose wall-clock limits were enforced by killing the process, because the interrupt call of the SAT library did not work on this machine. The machine reported 7 to 8 busy cores for most of the sweep, and at one check 8.1 busy cores and 0 free cores. A declared budget of 20 minutes therefore bought much less than 20 minutes of an idle core. Every slice report declares this, and we repeat it wherever it limits a result.</p>
-<table>
+<div class="tbl-scroll wide"><table class="data md">
 <thead>
 <tr>
 <th>slice</th>
@@ -76,7 +76,7 @@
 <td>6.65</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <p>The table shows the bookkeeping of the three slices reported here, as recorded in the phase summary; none of them scored a point. In S5 the 30 lines include re-runs of the same method, so S5 covers 23 distinct methods.</p>
 <h3 id="102-slice-s3-continuous-methods-and-bounds">10.2 Slice S3: continuous methods and bounds</h3>
 <p>The evidence for every S3 method is in the slice result file (results/RESULT_phase5_S3.md), which also holds the tangent-space table and the characteristic-zero certificates as appendices. The slice ran for 6.9 h of wall time and used 10.2 CPU-h, all in single-threaded detached processes with at most 2 running at once.</p>
@@ -90,7 +90,7 @@
 <p>Method. The Jacobian of the Brent equations at a scheme describes all first-order deformations. Its nullity (the dimension of its kernel) is the dimension of the tangent space of the solution set at that point. It is an upper bound on the true dimension, because a tangent direction need not extend to an actual curve of solutions. From the nullity we subtract 46 trivial directions, the independent rescalings of the three factors of each of the 23 products, and call the result the full first-order family dimension. We also computed the dimension of the family that keeps the same zero pattern, so that only the nonzero coefficients may move, again with the trivial directions removed; we call this the support-preserving family dimension. Method 87 did this for the known schemes from allowed sources; method 117 did it for the 138, for analysis only, with no scored search.</p>
 <p>Check. The structured <span class="math-i">\(J^T J\)</span> was cross-checked against the dense Jacobian to 1e-13, and the nullity at Laderman agreed between the two.</p>
 <p>Result. The slice table counts 47 schemes: 11 files of the archive, 6 cyclic BILR schemes and 30 schemes of the HKS collection (Heule, Kauers and Seidl 2019). The full first-order family dimension ranged from 30 (Laderman) to 48 (the BILR scheme addtlthree). The support-preserving family dimension was between 6 and 13 at every rank-23 scheme: 12 for Laderman, 9 for Smirnov, Lane A and the archive's own 139, and 7 to 13 for the HKS schemes. No rank-23 scheme was isolated, even to first order inside its own zero pattern. For the 138 (method 117) the full first-order family dimension was 45 and the support-preserving dimension was 7. The archive group also contains the schoolbook scheme of rank 27, whose support-preserving dimension is 0, so the computation does return zero when a pattern is rigid. The full table is in Appendix A of the slice file and in analysis_87_117.json. A selection follows.</p>
-<table>
+<div class="tbl-scroll wide"><table class="data md">
 <thead>
 <tr>
 <th>scheme</th>
@@ -161,7 +161,7 @@
 <td>7</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <p>The table shows that every rank-23 scheme we hold sits on a family of positive dimension, even when its zero pattern is kept fixed, while the rank-27 schoolbook scheme is rigid within its pattern.</p>
 <p>Reading. This is the measured reason why least-squares methods end at dense irrational points: they converge to a generic point of a family of dimension 30 to 48. It also shows that a first-order argument cannot prove that the 138 is isolated at support 138. A proof would need a second-order (obstruction) analysis of its 7 pattern-preserving directions. This agrees with the Phase 2 finding (Section 6) that the deformation family of the 138 never reaches a finite 137. The dimensions are first-order upper bounds, not exact dimensions.</p>
 <h4 id="1023-method-22-with-method-81-numerical-solving-followed-by-a-lattice-lift">10.2.3 Method 22, with method 81: numerical solving followed by a lattice lift</h4>
@@ -224,7 +224,7 @@
 <p>Method. For residuals of this size an exact algebraic test plays the role of a Nullstellensatz certificate. Each residual is a concise <span class="math-i">\(3 \times 3 \times 3\)</span> tensor, meaning it does not fit in a smaller format, and a concise tensor of this format has rank 3 only if its three slices, viewed as a pencil of matrices, can be diagonalised simultaneously. The test checks this in exact arithmetic over <span class="math-i">\(\mathbb{Q}\)</span> with a computer algebra library.</p>
 <p>Check. Three gates were run: a generic sum of 3 rank-one tensors returned &quot;rank 3&quot;; a pencil containing a Jordan block returned &quot;rank at least 4&quot;; and a commuting pencil with irrational eigenvalues returned &quot;rank 3 over <span class="math-i">\(\mathbb{C}\)</span>, not over <span class="math-i">\(\mathbb{Q}\)</span>&quot;. A fourth example, a companion matrix with characteristic polynomial <span class="math-i">\(x^3 - 2\)</span>, also returned rank at least 4. Two small failures occurred while rerunning the gates (test tensors used before being defined, and a script fragment that relied on its own file name when run from a string); both were fixed by defining every input explicitly.</p>
 <p>Result. All 18 survivors (4 of the 138, 1 of C01, 5 of the flip-graph scheme 143, 3 of BILR addtlthree, 3 of BILR twofix and 2 of BILR zfzt) have residual pencils that are not simultaneously diagonalisable. Each residual therefore has rank at least 4 over every field of characteristic 0, and no rank-22 scheme over <span class="math-i">\(\mathbb{Q}\)</span> or <span class="math-i">\(\mathbb{C}\)</span> shares 19 products with any of these schemes. The computation took 13 s (charzero_116.json). The flattening ranks and concise dimensions were [3, 3, 3] in every case.</p>
-<table>
+<div class="tbl-scroll wide"><table class="data md">
 <thead>
 <tr>
 <th>scheme</th>
@@ -257,14 +257,14 @@
 <td>2</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <p>The table lists, for each scheme, how many of the 18 four-product subsets that survived track R were refuted over every field of characteristic 0.</p>
 <p>Reading. This is a proof, and it upgrades the modular statements of track R to characteristic 0 for <span class="math-i">\(m = 4\)</span>. It is still a negative result and scores 0 points. Method 46 was answered through the same computation for <span class="math-i">\(m = 4\)</span> only. The <span class="math-i">\(m = 5\)</span> systems (147, 124, 48 and more survivors, with residual dimensions up to 4) were not attempted: they need a rank decision for <span class="math-i">\(4 \times 4 \times 4\)</span> tensors of rank at most 4, for which there is no closed criterion, and degree-1 certificates would need exact sparse linear systems with about 1e5 unknowns per instance, with no known degree bound. Any future negative claim for method 46 must state that only <span class="math-i">\(m = 4\)</span> was covered.</p>
 <h4 id="10215-methods-that-could-not-be-run-18-20-45-and-90">10.2.15 Methods that could not be run: 18, 20, 45 and 90</h4>
 <p>Homotopy continuation of the full Brent system (method 18) was a reasonable idea because it can in principle find all isolated solutions of a polynomial system. It was not runnable for two reasons. No Julia installation was present and the standard packages could not be installed with the Python package manager. More basically, the Brent system is overdetermined (729 equations in 621 unknowns) and its solution sets are positive-dimensional (full nullity 91 at the 138 and 76 at Laderman), so the standard homotopies have no square start system. The symmetric variant of the idea is covered by methods 91 and 86. Lasserre or sum-of-squares lower bounds on rank (method 20) would give a proof if they worked, but no semidefinite solver was installed, and even with one the order-2 moment matrix for 594 unknowns (rank 22) has side about <span class="math-i">\(\binom{596}{2} \approx 1.8 \times 10^5\)</span>, far beyond 16 GB, while order 1 is vacuous for cubic constraints. Semidefinite lower bounds on sparse rank (method 90) failed for the same reasons at 621 variables. A Lean formalisation of our exclusions (method 45) would make the proofs machine-checked, but no Lean toolchain was available and installing one from source was not allowed. Methods 20, 45 and 90 can only give lower bounds or formal proofs, so they cannot score by construction.</p>
 <h4 id="10216-process-failure-in-s3-summary-table-and-reading">10.2.16 Process failure in S3, summary table and reading</h4>
 <p>The slice fell behind. After about 4.5 h it had logged only 5 methods (4 not runnable and 1 run by the lead), while the sibling slices had logged 20 to 50 entries each. Most of the time had gone into one method, the coordinate-vanishing continuation from Smirnov. We detected this by counting the lines of each slice's scoreboard file, and the slice was switched to a coverage mode: at most 15 minutes of working time per remaining method, a default solver budget of 10 minutes, every method logged (run or not runnable, with a reason), and no new runs after 9 h from the slice start. The slice then completed all 24 methods. The rule we drew is to monitor coverage per slice early and to time-box any single method. Separately, the loaded machine cut the number of effective restarts of the random-start methods 22, 17 and 84 below plan. Lingering worker processes from method 24c were found and killed before the next batch, to respect the limit of 2 concurrent processes.</p>
-<table>
+<div class="tbl-scroll wide"><table class="data md">
 <thead>
 <tr>
 <th>method</th>
@@ -444,7 +444,7 @@
 <td>dimension 7 within pattern; not isolated</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <p>The table lists the 24 methods of slice S3 with their decision, budget and best result; none earned a point.</p>
 <p>The reading of the slice is short. No method produced an exact rational scheme with support at most 138 or any rank-22 scheme, and nothing even approached a finite point with support at most 138 numerically from an allowed start. The reason is measured, not assumed: every known scheme lies on a positive-dimensional family even inside its own zero pattern, so least-squares, Riemannian, deflated, reweighted and penalised descents converge to generic irrational points (support 621, or 579 to 621 after polishing), and rounding methods never regain feasibility. On the exact solution set, coordinates vanish only through a border-rank-type degeneration. On the lower-bound side the slice proved one new exact statement, the characteristic-zero refutation of the 18 survivors of track R.</p>
 </article>
@@ -452,7 +452,7 @@
 </div>
 <footer class="foot">
 <div class="foot-inner">
-<p>Built from commit <a href="https://github.com/sarang-kernel/mm3x3-sparse-schemes/tree/5148c82b0da3987cf98d650ec33b8c1ebc5b2d24"><code>5148c82b0da3</code></a> of <a href="https://github.com/sarang-kernel/mm3x3-sparse-schemes">sarang-kernel/mm3x3-sparse-schemes</a>, committed 16 December 2026, 05:33 UTC. Code is under the MIT licence; data, text and records are under CC BY 4.0. <a href="../../cite.html">How to cite</a>.</p>
+<p>Built from commit <a href="https://github.com/sarang-kernel/mm3x3-sparse-schemes/tree/8ca745ab15cf83da6acc03a0d02b44e91a723188"><code>8ca745ab15cf</code></a> of <a href="https://github.com/sarang-kernel/mm3x3-sparse-schemes">sarang-kernel/mm3x3-sparse-schemes</a>, committed 16 December 2026, 06:34 UTC. Code is under the MIT licence; data, text and records are under CC BY 4.0. <a href="../../cite.html">How to cite</a>.</p>
 </div>
 </footer>
 </body>

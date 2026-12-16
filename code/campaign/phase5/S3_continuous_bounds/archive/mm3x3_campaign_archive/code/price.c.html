@@ -23,7 +23,7 @@
 <div class="frame no-side">
 
 <main id="main" class="main">
-<p class="crumbs"><a href="../../../../../../../files/index.html">repository</a> / <a href="../../../../../../../files/campaign/phase5/S3_continuous_bounds/archive/mm3x3_campaign_archive/code/index.html">campaign/phase5/S3_continuous_bounds/archive/mm3x3_campaign_archive/code</a></p><h1 class="file-h">price.c</h1><p class="meta">61 lines, 3.8 KB. <a href="https://github.com/sarang-kernel/mm3x3-sparse-schemes/blob/5148c82b0da3987cf98d650ec33b8c1ebc5b2d24/campaign/phase5/S3_continuous_bounds/archive/mm3x3_campaign_archive/code/price.c">View on GitHub</a>, <a href="https://raw.githubusercontent.com/sarang-kernel/mm3x3-sparse-schemes/5148c82b0da3987cf98d650ec33b8c1ebc5b2d24/campaign/phase5/S3_continuous_bounds/archive/mm3x3_campaign_archive/code/price.c">raw file</a>.</p><div class="code wide"><div class="hl"><pre><span></span><span class="c1">// Exact pricing over ALL ternary rank-1 products u(x)v(x)w, u,v,w in {-1,0,1}^9 (u,v sign-normalised: first nonzero = +1).</span>
+<p class="crumbs"><a href="../../../../../../../files/index.html">repository</a> / <a href="../../../../../../../files/campaign/phase5/S3_continuous_bounds/archive/mm3x3_campaign_archive/code/index.html">campaign/phase5/S3_continuous_bounds/archive/mm3x3_campaign_archive/code</a></p><h1 class="file-h">price.c</h1><p class="meta">61 lines, 3.8 KB. <a href="https://github.com/sarang-kernel/mm3x3-sparse-schemes/blob/8ca745ab15cf83da6acc03a0d02b44e91a723188/campaign/phase5/S3_continuous_bounds/archive/mm3x3_campaign_archive/code/price.c">View on GitHub</a>, <a href="https://raw.githubusercontent.com/sarang-kernel/mm3x3-sparse-schemes/8ca745ab15cf83da6acc03a0d02b44e91a723188/campaign/phase5/S3_continuous_bounds/archive/mm3x3_campaign_archive/code/price.c">raw file</a>.</p><div class="code wide"><div class="hl"><pre><span></span><span class="c1">// Exact pricing over ALL ternary rank-1 products u(x)v(x)w, u,v,w in {-1,0,1}^9 (u,v sign-normalised: first nonzero = +1).</span>
 <span class="c1">// Reduced cost of column (u,v,w):  base(u,v) + OFF + sum_k [w_k!=0]*(ALPHA - w_k*g_k),  g_k = sum_{i,j} u_i v_j y[81i+9j+k]</span>
 <span class="c1">// For fixed (u,v) the optimal w is w_k = sign(g_k) if |g_k| &gt; ALPHA (else 0)  -&gt; exact minimum over w.</span>
 <span class="c1">//   mode "rank":    base = 1,                    ALPHA = 0   (column cost 1)</span>
@@ -89,7 +89,7 @@
 </div>
 <footer class="foot">
 <div class="foot-inner">
-<p>Built from commit <a href="https://github.com/sarang-kernel/mm3x3-sparse-schemes/tree/5148c82b0da3987cf98d650ec33b8c1ebc5b2d24"><code>5148c82b0da3</code></a> of <a href="https://github.com/sarang-kernel/mm3x3-sparse-schemes">sarang-kernel/mm3x3-sparse-schemes</a>, committed 16 December 2026, 05:33 UTC. Code is under the MIT licence; data, text and records are under CC BY 4.0. <a href="../../../../../../../cite.html">How to cite</a>.</p>
+<p>Built from commit <a href="https://github.com/sarang-kernel/mm3x3-sparse-schemes/tree/8ca745ab15cf83da6acc03a0d02b44e91a723188"><code>8ca745ab15cf</code></a> of <a href="https://github.com/sarang-kernel/mm3x3-sparse-schemes">sarang-kernel/mm3x3-sparse-schemes</a>, committed 16 December 2026, 06:34 UTC. Code is under the MIT licence; data, text and records are under CC BY 4.0. <a href="../../../../../../../cite.html">How to cite</a>.</p>
 </div>
 </footer>
 </body>

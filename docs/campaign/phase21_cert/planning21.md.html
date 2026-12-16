@@ -23,9 +23,9 @@
 <div class="frame no-side">
 
 <main id="main" class="main">
-<p class="crumbs"><a href="../../index.html">Documents</a> / <a href="../../../files/campaign/index.html">campaign</a> / <a href="../../../files/campaign/phase21_cert/index.html">phase21_cert</a> / planning21.md</p><p class="meta">7.0 KB. <a href="https://github.com/sarang-kernel/mm3x3-sparse-schemes/blob/5148c82b0da3987cf98d650ec33b8c1ebc5b2d24/campaign/phase21_cert/planning21.md">View on GitHub</a>, <a href="https://raw.githubusercontent.com/sarang-kernel/mm3x3-sparse-schemes/5148c82b0da3987cf98d650ec33b8c1ebc5b2d24/campaign/phase21_cert/planning21.md">raw Markdown</a>.</p><article class="doc"><h1 id="phase-21-planning-data-node-2-december-2026">Phase 21 planning data (node, 2 December 2026)</h1>
+<p class="crumbs"><a href="../../index.html">Documents</a> / <a href="../../../files/campaign/index.html">campaign</a> / <a href="../../../files/campaign/phase21_cert/index.html">phase21_cert</a> / planning21.md</p><p class="meta">7.0 KB. <a href="https://github.com/sarang-kernel/mm3x3-sparse-schemes/blob/8ca745ab15cf83da6acc03a0d02b44e91a723188/campaign/phase21_cert/planning21.md">View on GitHub</a>, <a href="https://raw.githubusercontent.com/sarang-kernel/mm3x3-sparse-schemes/8ca745ab15cf83da6acc03a0d02b44e91a723188/campaign/phase21_cert/planning21.md">raw Markdown</a>.</p><article class="doc"><h1 id="phase-21-planning-data-node-2-december-2026">Phase 21 planning data (node, 2 December 2026)</h1>
 <h2 id="q3-rows-at-s--39-to-42-phase-13-instrument-pattern-cap-1000-from-planning20md">Q3 rows at s = 39 to 42 (Phase 13 instrument, pattern cap 1,000; from planning20.md)</h2>
-<table>
+<div class="tbl-scroll wide"><table class="data md">
 <thead>
 <tr>
 <th>s</th>
@@ -65,7 +65,7 @@
 <td>4831.2/8950.8/8950.8</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <h2 id="known-hard-sets-of-s--39-to-42-manifest20json-by-q3-status-c2_q3-status">Known-hard sets of s = 39 to 42 (manifest20.json), by (Q3 status, C2_Q3 status)</h2>
 <ul>
 <li>s = 39 (22): (INTERRUPTED, ALL_REFUTED) 1, (INTERRUPTED, UNSAT) 6, (NOT_EXHAUSTED, ALL_REFUTED) 1, (NOT_EXHAUSTED, UNDECIDED) 9,
@@ -99,7 +99,7 @@ lrat-check, ...), counted once per process-tree root among them.</li>
 cores and no residual patterns.</li>
 </ul>
 <h2 id="projection-at-draft-1-registered-fallbacks-only-q3-shares-mu--14-x-q3s-unsat-mean-ma--275-x-q3s-all_refuted-mean-t--43200-s">Projection at draft 1 (registered fallbacks only: Q3 shares, mU = 1.4 x Q3's UNSAT mean, mA = 2.75 x Q3's ALL_REFUTED mean, T = 43,200 s)</h2>
-<table>
+<div class="tbl-scroll wide"><table class="data md">
 <thead>
 <tr>
 <th>block</th>
@@ -158,7 +158,7 @@ cores and no residual patterns.</li>
 <td>1,020 (85 x 12 h)</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <p>Total of these 7,008 CPU-h; with E21_TC and E21_CTL (about 100), the audit (at most 200), the earlier closures (at most 400),
 the rehearsal (at most 80) and E21_P20 (unknown; Phase 20's u = 0.75 % gives about 75 sets) the total is about 7,900 CPU-h
 against the cap of 8,000. Bracket: if undecided sets cost 3 h (the pilot's figure) instead of 12 h, E21_H is 255 instead of 1,020
@@ -167,7 +167,7 @@ of 12 h the bulk is about 4,121. Reserve at W = 24 with the 4 h and 2 h floors: 
 <h2 id="measurements-before-the-registration-p21pre-unscored-counted-in-used-started-1923z">Measurements before the registration (p21pre, unscored, counted in &quot;used&quot;; started 19:23Z)</h2>
 <p>On /ephemeral/sarang/p21pre, CaDiCaL 3.1.0 (--lrat=true --binary=false -q) and lrat-check under /usr/bin/time -v, six jobs at once
 on a node with Phase 20's 64 shards running:</p>
-<table>
+<div class="tbl-scroll wide"><table class="data md">
 <thead>
 <tr>
 <th>job</th>
@@ -235,7 +235,7 @@ on a node with Phase 20's 64 shards running:</p>
 <td>59 MB / 58 MB</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <p>The pilot's solve of 0,1,9,11,14,18 took 745 s; 925.7 s here (the node is loaded by Phase 20). lrat-check's memory stays near
 40 MB on a 2.5 GB proof (it streams the proof). The same four sets' E20_CAL rows (Phase 20, same cegar code, UNSAT, 0 patterns) took 1,319.4, 715.1, 1,127.6 and 1,410.8 CPU s,
 so the audit's ratio r = (solve + check) / row CPU is 1.22 (s = 39), 0.97 (40), 1.00 (41) and 1.32 (42), mean 1.13: a checked
@@ -249,7 +249,7 @@ The big job's solve took 2 h 15 min wall; lrat-check verified its 14.8 GB proof 
 </div>
 <footer class="foot">
 <div class="foot-inner">
-<p>Built from commit <a href="https://github.com/sarang-kernel/mm3x3-sparse-schemes/tree/5148c82b0da3987cf98d650ec33b8c1ebc5b2d24"><code>5148c82b0da3</code></a> of <a href="https://github.com/sarang-kernel/mm3x3-sparse-schemes">sarang-kernel/mm3x3-sparse-schemes</a>, committed 16 December 2026, 05:33 UTC. Code is under the MIT licence; data, text and records are under CC BY 4.0. <a href="../../../cite.html">How to cite</a>.</p>
+<p>Built from commit <a href="https://github.com/sarang-kernel/mm3x3-sparse-schemes/tree/8ca745ab15cf83da6acc03a0d02b44e91a723188"><code>8ca745ab15cf</code></a> of <a href="https://github.com/sarang-kernel/mm3x3-sparse-schemes">sarang-kernel/mm3x3-sparse-schemes</a>, committed 16 December 2026, 06:34 UTC. Code is under the MIT licence; data, text and records are under CC BY 4.0. <a href="../../../cite.html">How to cite</a>.</p>
 </div>
 </footer>
 </body>

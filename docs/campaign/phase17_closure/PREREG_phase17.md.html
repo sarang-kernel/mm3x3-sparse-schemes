@@ -23,7 +23,7 @@
 <div class="frame no-side">
 
 <main id="main" class="main">
-<p class="crumbs"><a href="../../index.html">Documents</a> / <a href="../../../files/campaign/index.html">campaign</a> / <a href="../../../files/campaign/phase17_closure/index.html">phase17_closure</a> / PREREG_phase17.md</p><p class="meta">35.1 KB. <a href="https://github.com/sarang-kernel/mm3x3-sparse-schemes/blob/5148c82b0da3987cf98d650ec33b8c1ebc5b2d24/campaign/phase17_closure/PREREG_phase17.md">View on GitHub</a>, <a href="https://raw.githubusercontent.com/sarang-kernel/mm3x3-sparse-schemes/5148c82b0da3987cf98d650ec33b8c1ebc5b2d24/campaign/phase17_closure/PREREG_phase17.md">raw Markdown</a>.</p><article class="doc"><h1 id="phase-17-pre-registration-closure-of-phase-16s-time-outs-with-raised-limits">Phase 17 pre-registration: closure of Phase 16's time-outs with raised limits</h1>
+<p class="crumbs"><a href="../../index.html">Documents</a> / <a href="../../../files/campaign/index.html">campaign</a> / <a href="../../../files/campaign/phase17_closure/index.html">phase17_closure</a> / PREREG_phase17.md</p><p class="meta">35.1 KB. <a href="https://github.com/sarang-kernel/mm3x3-sparse-schemes/blob/8ca745ab15cf83da6acc03a0d02b44e91a723188/campaign/phase17_closure/PREREG_phase17.md">View on GitHub</a>, <a href="https://raw.githubusercontent.com/sarang-kernel/mm3x3-sparse-schemes/8ca745ab15cf83da6acc03a0d02b44e91a723188/campaign/phase17_closure/PREREG_phase17.md">raw Markdown</a>.</p><article class="doc"><h1 id="phase-17-pre-registration-closure-of-phase-16s-time-outs-with-raised-limits">Phase 17 pre-registration: closure of Phase 16's time-outs with raised limits</h1>
 <p>Draft 5, 27 November 2026 (Phase 16 data of 26 November 15:37 UTC; rehearsals of 26 November), after pre-registration
 review rounds 1 (A 8.5, B 8, C 8) and 2 (A 8.5, B 8.5, C 8.5), each APPROVE with conditions, round 3 (A 9 and C 9 APPROVE
 with conditions, B 9 APPROVE with one fix) and round 4 (A 9.5, B 9, C 9, each APPROVE with no blocker), and code review
@@ -59,7 +59,7 @@ lists; repeated with draft 3's rules at 16:10 UTC on 26 November): E17_T 86 sets
 V1 11 sets, V2 10 sets (time after the cegar step 3,273 to 3,525 s; 5 from E16_T, 3 from E16_XT, 2 from E16_S35). The
 registered lists are written at the first start of the driver from Phase 16's final rows.</p>
 <p>V1's sets are harder than the C17 sets (Q3 rows, dry run):</p>
-<table>
+<div class="tbl-scroll wide"><table class="data md">
 <thead>
 <tr>
 <th>set</th>
@@ -136,7 +136,7 @@ registered lists are written at the first start of the driver from Phase 16's fi
 <td>ALL_REFUTED, 522, 2.3</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <p>The C17 sets have s &lt;= 37, and the pilot's needed 1 to 4 patterns and at most 13,691 s after the cegar step. A V1 set that
 stays undecided at 12 h is therefore not evidence of a fault; V1 fails only on a disagreement with Q3, a recorded
 second-solver disagreement, a hit or an unclean folder (Section 2).</p>
@@ -199,7 +199,7 @@ phase10_search resolve as before: written by make_cores17.sh as a copy of the Ph
 phase16_r6/pinned16.sha256 (r14c.py, core_nogoods.py, run_q14.sh, summarize14.py and the 144 library files), with
 c_sets.py, p14_driver.sh and results/k5_counts.json (hashed by the code SHA-256, not pinned by Phase 16) equal to Phase
 14's, byte-identical except four constants of r14c.py, whose comments are unchanged:</p>
-<table>
+<div class="tbl-scroll wide"><table class="data md">
 <thead>
 <tr>
 <th>constant</th>
@@ -229,7 +229,7 @@ c_sets.py, p14_driver.sh and results/k5_counts.json (hashed by the code SHA-256,
 <td>43,200 s</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <p>The file keeps its name, so every worker count (command lines with 'r14c.py run ') and run_q14.sh are unchanged; r14x.py
 is imported from the tree's phase13_patterns as before. check_cores17.sh checks at every driver start that the copy has
 the pinned digests except r14c.py, which must differ from its pinned bytes in exactly those four lines (the words before
@@ -467,7 +467,7 @@ rehearsal results and the council's and the code reviewer's verdicts.</p>
 </div>
 <footer class="foot">
 <div class="foot-inner">
-<p>Built from commit <a href="https://github.com/sarang-kernel/mm3x3-sparse-schemes/tree/5148c82b0da3987cf98d650ec33b8c1ebc5b2d24"><code>5148c82b0da3</code></a> of <a href="https://github.com/sarang-kernel/mm3x3-sparse-schemes">sarang-kernel/mm3x3-sparse-schemes</a>, committed 16 December 2026, 05:33 UTC. Code is under the MIT licence; data, text and records are under CC BY 4.0. <a href="../../../cite.html">How to cite</a>.</p>
+<p>Built from commit <a href="https://github.com/sarang-kernel/mm3x3-sparse-schemes/tree/8ca745ab15cf83da6acc03a0d02b44e91a723188"><code>8ca745ab15cf</code></a> of <a href="https://github.com/sarang-kernel/mm3x3-sparse-schemes">sarang-kernel/mm3x3-sparse-schemes</a>, committed 16 December 2026, 06:34 UTC. Code is under the MIT licence; data, text and records are under CC BY 4.0. <a href="../../../cite.html">How to cite</a>.</p>
 </div>
 </footer>
 </body>

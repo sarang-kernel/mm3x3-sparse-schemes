@@ -64,10 +64,10 @@
 <li><a href="appendix-f.html" data-slug="appendix-f">Appendix F. Scheme files and programs</a></li>
 </ol></aside>
 <main id="main" class="main">
-<p class="crumbs"><a href="index.html">Campaign report, version 1.4.1</a> / 14. Phase 10: more members of the family, and searches that can go below 138. Source: <a href="https://github.com/sarang-kernel/mm3x3-sparse-schemes/blob/5148c82b0da3987cf98d650ec33b8c1ebc5b2d24/campaign/phase12_gpu/paper/PAPER.md">campaign/phase12_gpu/paper/PAPER.md</a></p><details class="onpage" open><summary>In this section</summary><ol><li><a href="#sec-14-1">14.1 Forty further members, and the patterns of all known 138s</a></li><li><a href="#sec-14-2">14.2 Instruments and their controls</a></li><li><a href="#sec-14-3">14.3 Screens of the flip components and of the integer collection</a></li><li><a href="#sec-14-4">14.4 Pattern rebuilds over Q</a></li><li><a href="#sec-14-5">14.5 Rank 22</a></li><li><a href="#sec-14-6">14.6 What is not covered, and what Phase 10 changes</a></li></ol></details><h2 id="sec-14">14. Phase 10: more members of the family, and searches that can go below 138</h2>
+<p class="crumbs"><a href="index.html">Campaign report, version 1.4.1</a> / 14. Phase 10: more members of the family, and searches that can go below 138. Source: <a href="https://github.com/sarang-kernel/mm3x3-sparse-schemes/blob/8ca745ab15cf83da6acc03a0d02b44e91a723188/campaign/phase12_gpu/paper/PAPER.md">campaign/phase12_gpu/paper/PAPER.md</a></p><details class="onpage" open><summary>In this section</summary><ol><li><a href="#sec-14-1">14.1 Forty further members, and the patterns of all known 138s</a></li><li><a href="#sec-14-2">14.2 Instruments and their controls</a></li><li><a href="#sec-14-3">14.3 Screens of the flip components and of the integer collection</a></li><li><a href="#sec-14-4">14.4 Pattern rebuilds over Q</a></li><li><a href="#sec-14-5">14.5 Rank 22</a></li><li><a href="#sec-14-6">14.6 What is not covered, and what Phase 10 changes</a></li></ol></details><h2 id="sec-14">14. Phase 10: more members of the family, and searches that can go below 138</h2>
 <p>Phase 10 (3 and 4 November 2026) had two aims (phase10_search/RESULT_phase10_search.md; code and outputs in phase10_search/). The first was to write out more members of the family <span class="math-i">\(S(v)\)</span> and to test whether every support-138 scheme the campaign had produced, over any field, lies on the pattern of R. The second was to search for schemes of support at most 138, and for schemes of rank 22, with methods most of which act on support patterns and on solution tori of the kind described in Section <a class="xref" href="s13.html#sec-13-1">13.1</a>, not on single schemes. Thirteen methods were built and run, each with positive controls where one could be constructed. None produced a scheme of support below 138, a support-138 scheme on a new pattern, or a scheme of rank 22. Several of the negative results are proofs over every field for the configurations they cover; the others are searches whose scope is stated below (RESULT_phase10_search.md, Section <a class="xref" href="s01.html#sec-1">1</a>).</p>
 <p>Most of the proofs rest on one necessary condition. A support pattern is admissible if every target cell keeps a term and no zero cell keeps exactly one term. A scheme over any field has an admissible pattern: a target cell without a term would give 0 instead of 1, and a zero cell with exactly one term would make a product of nonzero coefficients vanish. An integer program that finds no admissible pattern in a set of patterns therefore proves that no scheme over any field has a pattern in that set. The Phase 10 records were transcribed into the Phase 11 ledger: the 40 new members are entries 161 to 200, the methods run from starts that do not derive from R are entries 201 to 210 (T01 to T10 of the strict track of Section <a class="xref" href="s15.html#sec-15">15</a>), and the methods run on R and its family are entries 211 to 215 (R02 to R06).</p>
-<table>
+<div class="tbl-scroll wide"><table class="data md">
 <thead>
 <tr>
 <th>method</th>
@@ -142,7 +142,7 @@
 <td>no reducible subset</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <p>Table 14.1 shows the thirteen methods of Phase 10 with their inputs and outcomes. The rows that end in an infeasible integer program are statements over every field for the stated inputs; the descents are heuristics.</p>
 <h3 id="sec-14-1">14.1 Forty further members, and the patterns of all known 138s</h3>
 <p>For <span class="math-i">\(v = p/q\)</span> with <span class="math-i">\(|p|\)</span> and <span class="math-i">\(|q|\)</span> at most 12, the 115 classes not yet distributed were brought to small coefficients by trivial moves, and the 40 of smallest height were kept (height at most 13). Every one was checked to have rank 23, support 138 and no zero factor. Together with R, A and the twenty members of Phase 9 they make 62 schemes, distributed in s138_62_classes.json. The 62 schemes have 62 distinct values of the class invariant <span class="math-i">\(j\)</span>, so the classification of Section <a class="xref" href="s13.html#sec-13-2">13.2</a> proves them pairwise inequivalent, and each was verified exactly from the distributed file. Two examples are <span class="math-i">\(v = -6\)</span> with <span class="math-i">\(j = -36/13\)</span> and <span class="math-i">\(v = -11/4\)</span> with <span class="math-i">\(j = -121/104\)</span> (ledger entries 199 and 200). The family has infinitely many classes, so 62 is the number written out, not a limit; phase10_search/family_more.py produces more (RESULT_phase10_search.md, Section <a class="xref" href="s02.html#sec-2">2</a>).</p>
@@ -155,7 +155,7 @@
 <p>Descent (descent.py, descent2.py) applies exact degenerations repeatedly, calls the sub-pattern solver when they stall, and in its second form also takes flips at special points. Local rank test (rank_deficiency.py). If <span class="math-i">\(K\)</span> products could be replaced by <span class="math-i">\(K - 1\)</span>, their sum would have all three flattenings of rank at most <span class="math-i">\(K - 1\)</span>. Every subset of <span class="math-i">\(K \le 5\)</span> products is tested in floating point, the subsets that pass are tested exactly, and a core of full multilinear rank <span class="math-i">\(K - 1\)</span> is decided exactly: it has rank <span class="math-i">\(K - 1\)</span> if and only if the slice quotients commute and are diagonalisable. The control: a scheme with one product split into two halves gives exactly that pair at <span class="math-i">\(K = 2\)</span> and the triples containing it at <span class="math-i">\(K = 3\)</span>, all decided as reducible (RESULT_phase10_search.md, Section <a class="xref" href="s03.html#sec-3">3</a>).</p>
 <h3 id="sec-14-3">14.3 Screens of the flip components and of the integer collection</h3>
 <p>The screens took dumped flip components of R and of the four 139 classes, and the integer collection of Heule, Kauers and Seidl in order of support (RESULT_phase10_search.md, Section <a class="xref" href="s04.html#sec-4">4</a>).</p>
-<table>
+<div class="tbl-scroll wide"><table class="data md">
 <thead>
 <tr>
 <th>input</th>
@@ -226,7 +226,7 @@
 <td>3771 (141)</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <p>Table 14.2 shows that admissible sub-patterns of at most 138 coefficients occur only in R's components, and only with 138 coefficients. In R's components the 4 distinct admissible sub-patterns of at most 138 coefficients are R's pattern under the symmetries (4 of 4). The report labels the patterns of the valid limits there as R neighbour [0, 1] and R pattern. The 94 directions in which a product vanishes give 5 distinct candidate patterns for rank 22, and all 5 were decided infeasible.</p>
 <p>In the support-139 components and in the screened part of the integer collection no state has an admissible sub-pattern of at most 138 coefficients. Hence no scheme over any field with support at most 138 has a pattern contained in the pattern of any of the 996 states of the support-139 components or of the 8822 screened collection schemes. For the four 139 classes themselves the question had been asked twice before: by the dyadic sub-pattern search of Section <a class="xref" href="s12.html#sec-12-3-4">12.3.4</a>, which left Lane A undecided at 400 s, and by the certificate over every field of Section <a class="xref" href="s29.html#sec-29-4">29.4</a>, which settled it. Phase 10 extends the statement to every state of their flip components over Z[1/2] at cap 141. No merge exists on any screened torus.</p>
 <p>Special points. In R's components 94 candidates were solved on the full variety, and all 94 are infeasible. In the integer collection 206 candidates were solved, and the flips opened at the solved points, 25849 schemes explored, reached no scheme of support at most 138 (0). The 372 candidates found in the denser part of the collection were not solved.</p>
@@ -234,7 +234,7 @@
 <p>Two comparisons with earlier sections are not resolved by the files. First, Section <a class="xref" href="s12.html#sec-12-2-3">12.2.3</a> enumerated the dyadic schemes on each of the four 139 patterns separately and found different counts, 1400, 1624, 1624 and 824 with <span class="math-i">\(k\)</span> from <span class="math-i">\(-3\)</span> to 3; the Phase 10 report states that the four classes share one pattern under the symmetries and does not relate it to these counts. Second, Table 13.2 gives 1040 states for R's rescaled representative at cap 141 on the grid of denominator 24, while Table 14.2 screens a component of R labelled Z[1/24] at cap 141 with 872 states. Neither report states whether these are the same computation.</p>
 <h3 id="sec-14-4">14.4 Pattern rebuilds over Q</h3>
 <p>The pattern rebuild freed two products of each 139 class, all 253 pairs, at budget 138, and two products of R and of each 139 class with one of them forced to vanish, all 253 pairs, as a test of rank 22. Three freed products were run on a sample of 20 triples for each 139 class at budget 138 (RESULT_phase10_search.md, Section <a class="xref" href="s04.html#sec-4">4</a>).</p>
-<table>
+<div class="tbl-scroll wide"><table class="data md">
 <thead>
 <tr>
 <th>start</th>
@@ -267,12 +267,12 @@
 <td>infeasible, 20 of 20 each</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <p>Table 14.3 shows that no rebuild reached the pattern solver: every integer program was infeasible, so no admissible pattern existed to be decided. For the four 139 classes, freeing any two products and allowing any supports for them leaves no admissible pattern of support at most 138, and for R and the four 139 classes no admissible pattern of rank 22 exists with two freed products. These statements hold over every field. The three-product rows are samples. The neighbourhood here differs from that of the rebuild certificates of Table 1: the kept products keep their supports but not their values, and the freed products are arbitrary. The hybrid dyadic rebuild of Section <a class="xref" href="s12.html#sec-12-3-5">12.3.5</a>, which ended UNKNOWN at 120 s with one freed product at budget 137, asked a related question with dyadic values on the kept pattern.</p>
 <h3 id="sec-14-5">14.5 Rank 22</h3>
 <p>Four of the methods addressed rank 22 directly. No merge of two products at a special point exists on any screened torus (0 merges). Forcing a product to vanish gave 94 directions in R's component over Z[1/2] and none elsewhere, and none of them has a valid limit (0 valid). The pattern rebuild with one freed product forced to vanish is infeasible for all 253 pairs of R and of each 139 class (Table 14.3; ledger entry 215 for R).</p>
 <p>The local rank test asks whether some <span class="math-i">\(K\)</span> products of a scheme have a sum of rank at most <span class="math-i">\(K - 1\)</span>, which would turn the scheme into one of rank 22. Table 14.4 gives the counts.</p>
-<table>
+<div class="tbl-scroll wide"><table class="data md">
 <thead>
 <tr>
 <th>input</th>
@@ -333,7 +333,7 @@
 <td></td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <p>Table 14.4 shows that every subset that passed the floating-point test was decided exactly to have rank at least <span class="math-i">\(K\)</span>. No subset of at most 5 products of the 62 classes, and no subset of at most 3 products of the 4,000 sparsest collection schemes, was found reducible; the first stage of the test is in floating point (ledger entries 213 and 210).</p>
 <h3 id="sec-14-6">14.6 What is not covered, and what Phase 10 changes</h3>
 <p>The integer collection has 17,376 schemes. The screen covered the 4,000 sparsest and 4822 of the remaining 13,376 when the run was stopped. Patterns of rank-22 rebuilds with three freed products have dozens of moduli and are not decided by the solver; only the two-product case is settled. The descents are heuristics: they show what these moves reach, not what exists. The flip components were screened up to the caps stated, Z[1/2] at cap 142 and Z[1/24] at cap 141 for R, and Z[1/2] at cap 141 for the 139 classes (RESULT_phase10_search.md, Section <a class="xref" href="s05.html#sec-5">5</a>).</p>
@@ -344,7 +344,7 @@
 </div>
 <footer class="foot">
 <div class="foot-inner">
-<p>Built from commit <a href="https://github.com/sarang-kernel/mm3x3-sparse-schemes/tree/5148c82b0da3987cf98d650ec33b8c1ebc5b2d24"><code>5148c82b0da3</code></a> of <a href="https://github.com/sarang-kernel/mm3x3-sparse-schemes">sarang-kernel/mm3x3-sparse-schemes</a>, committed 16 December 2026, 05:33 UTC. Code is under the MIT licence; data, text and records are under CC BY 4.0. <a href="../cite.html">How to cite</a>.</p>
+<p>Built from commit <a href="https://github.com/sarang-kernel/mm3x3-sparse-schemes/tree/8ca745ab15cf83da6acc03a0d02b44e91a723188"><code>8ca745ab15cf</code></a> of <a href="https://github.com/sarang-kernel/mm3x3-sparse-schemes">sarang-kernel/mm3x3-sparse-schemes</a>, committed 16 December 2026, 06:34 UTC. Code is under the MIT licence; data, text and records are under CC BY 4.0. <a href="../cite.html">How to cite</a>.</p>
 </div>
 </footer>
 </body>

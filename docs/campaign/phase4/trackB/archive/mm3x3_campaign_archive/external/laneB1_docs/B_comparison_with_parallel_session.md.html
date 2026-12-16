@@ -23,7 +23,7 @@
 <div class="frame no-side">
 
 <main id="main" class="main">
-<p class="crumbs"><a href="../../../../../../../index.html">Documents</a> / <a href="../../../../../../../../files/campaign/index.html">campaign</a> / <a href="../../../../../../../../files/campaign/phase4/index.html">phase4</a> / <a href="../../../../../../../../files/campaign/phase4/trackB/index.html">trackB</a> / <a href="../../../../../../../../files/campaign/phase4/trackB/archive/index.html">archive</a> / <a href="../../../../../../../../files/campaign/phase4/trackB/archive/mm3x3_campaign_archive/index.html">mm3x3_campaign_archive</a> / <a href="../../../../../../../../files/campaign/phase4/trackB/archive/mm3x3_campaign_archive/external/index.html">external</a> / <a href="../../../../../../../../files/campaign/phase4/trackB/archive/mm3x3_campaign_archive/external/laneB1_docs/index.html">laneB1_docs</a> / B_comparison_with_parallel_session.md</p><p class="meta">7.4 KB. <a href="https://github.com/sarang-kernel/mm3x3-sparse-schemes/blob/5148c82b0da3987cf98d650ec33b8c1ebc5b2d24/campaign/phase4/trackB/archive/mm3x3_campaign_archive/external/laneB1_docs/B_comparison_with_parallel_session.md">View on GitHub</a>, <a href="https://raw.githubusercontent.com/sarang-kernel/mm3x3-sparse-schemes/5148c82b0da3987cf98d650ec33b8c1ebc5b2d24/campaign/phase4/trackB/archive/mm3x3_campaign_archive/external/laneB1_docs/B_comparison_with_parallel_session.md">raw Markdown</a>.</p><article class="doc"><h1 id="comparison-with-the-parallel-sessions-codebase-sparse3x3_codebasezip-v10-2026-10-04">Comparison with the parallel session's codebase (<code>sparse3x3_codebase.zip</code>, v1.0, 2026-10-04)</h1>
+<p class="crumbs"><a href="../../../../../../../index.html">Documents</a> / <a href="../../../../../../../../files/campaign/index.html">campaign</a> / <a href="../../../../../../../../files/campaign/phase4/index.html">phase4</a> / <a href="../../../../../../../../files/campaign/phase4/trackB/index.html">trackB</a> / <a href="../../../../../../../../files/campaign/phase4/trackB/archive/index.html">archive</a> / <a href="../../../../../../../../files/campaign/phase4/trackB/archive/mm3x3_campaign_archive/index.html">mm3x3_campaign_archive</a> / <a href="../../../../../../../../files/campaign/phase4/trackB/archive/mm3x3_campaign_archive/external/index.html">external</a> / <a href="../../../../../../../../files/campaign/phase4/trackB/archive/mm3x3_campaign_archive/external/laneB1_docs/index.html">laneB1_docs</a> / B_comparison_with_parallel_session.md</p><p class="meta">7.4 KB. <a href="https://github.com/sarang-kernel/mm3x3-sparse-schemes/blob/8ca745ab15cf83da6acc03a0d02b44e91a723188/campaign/phase4/trackB/archive/mm3x3_campaign_archive/external/laneB1_docs/B_comparison_with_parallel_session.md">View on GitHub</a>, <a href="https://raw.githubusercontent.com/sarang-kernel/mm3x3-sparse-schemes/8ca745ab15cf83da6acc03a0d02b44e91a723188/campaign/phase4/trackB/archive/mm3x3_campaign_archive/external/laneB1_docs/B_comparison_with_parallel_session.md">raw Markdown</a>.</p><article class="doc"><h1 id="comparison-with-the-parallel-sessions-codebase-sparse3x3_codebasezip-v10-2026-10-04">Comparison with the parallel session's codebase (<code>sparse3x3_codebase.zip</code>, v1.0, 2026-10-04)</h1>
 <p>Reviewed 2026-10-04/05. Review scripts: <code>src/audit.py</code>, <code>src/what139.py</code>; logs in <code>review/</code>.</p>
 <h2 id="1-what-the-other-codebase-is">1. What the other codebase is</h2>
 <p>A second, independent &quot;Lane B&quot; session ran Oct 2–4 in its own sandbox and on the user's 8-core machine. Its
@@ -36,7 +36,7 @@ into the walks as <code>MAXSHAPE=3</code> (<code>walk4s.c</code>, <code>walk5s.c
 and a cap-139 harvest (111 schemes); belief propagation and a battery of 26 methods, all converging to
 &quot;pseudo-solutions&quot;; a three-sided basis-change descent mod 3 and annealing mod 5/7; Jacobian kernel and flip walks.</p>
 <h2 id="2-independent-verification-of-their-claims-our-code-their-files">2. Independent verification of their claims (our code, their files)</h2>
-<table>
+<div class="tbl-scroll wide"><table class="data md">
 <thead>
 <tr>
 <th>Claim</th>
@@ -76,7 +76,7 @@ and a cap-139 harvest (111 schemes); belief propagation and a battery of 26 meth
 <td><strong>Confirmed: 9/10</strong></td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <h2 id="3-corrections-to-their-report">3. Corrections to their report</h2>
 <ol>
 <li><strong>The two &quot;new 139 classes&quot; are one class.</strong> 139b is literally the mirror image of 139a (<code>what139.py</code>).</li>
@@ -101,7 +101,7 @@ informative only together with a dump of the stuck identities.</li>
 evidence for &quot;no 137 in Smirnov's basin&quot; is theirs.</li>
 </ol>
 <h2 id="5-side-by-side">5. Side-by-side</h2>
-<table>
+<div class="tbl-scroll wide"><table class="data md">
 <thead>
 <tr>
 <th>Topic</th>
@@ -166,7 +166,7 @@ evidence for &quot;no 137 in Smirnov's basin&quot; is theirs.</li>
 <td>Not done</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <h2 id="6-new-experiments-run-during-the-review-combining-both">6. New experiments run during the review (combining both)</h2>
 <ul>
 <li><code>walk6s.c</code> (our <code>walk6</code> + orbit-aware <code>MAXSHAPE</code>): Smirnov core, cap 138, seeds 11–16: <strong>5/6</strong> (uncapped 2/6).</li>
@@ -197,7 +197,7 @@ with an engine that can recover Laderman; unrestricted (non-symmetric) k=2/k=3; 
 </div>
 <footer class="foot">
 <div class="foot-inner">
-<p>Built from commit <a href="https://github.com/sarang-kernel/mm3x3-sparse-schemes/tree/5148c82b0da3987cf98d650ec33b8c1ebc5b2d24"><code>5148c82b0da3</code></a> of <a href="https://github.com/sarang-kernel/mm3x3-sparse-schemes">sarang-kernel/mm3x3-sparse-schemes</a>, committed 16 December 2026, 05:33 UTC. Code is under the MIT licence; data, text and records are under CC BY 4.0. <a href="../../../../../../../../cite.html">How to cite</a>.</p>
+<p>Built from commit <a href="https://github.com/sarang-kernel/mm3x3-sparse-schemes/tree/8ca745ab15cf83da6acc03a0d02b44e91a723188"><code>8ca745ab15cf</code></a> of <a href="https://github.com/sarang-kernel/mm3x3-sparse-schemes">sarang-kernel/mm3x3-sparse-schemes</a>, committed 16 December 2026, 06:34 UTC. Code is under the MIT licence; data, text and records are under CC BY 4.0. <a href="../../../../../../../../cite.html">How to cite</a>.</p>
 </div>
 </footer>
 </body>

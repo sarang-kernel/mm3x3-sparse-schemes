@@ -23,7 +23,7 @@
 <div class="frame no-side">
 
 <main id="main" class="main">
-<p class="crumbs"><a href="../../../../index.html">Documents</a> / <a href="../../../../../files/campaign/index.html">campaign</a> / <a href="../../../../../files/campaign/phase12_gpu/index.html">phase12_gpu</a> / <a href="../../../../../files/campaign/phase12_gpu/paper/index.html">paper</a> / <a href="../../../../../files/campaign/phase12_gpu/paper/review/index.html">review</a> / PAPER_v9_phase12_excerpt.md</p><p class="meta">62.5 KB. <a href="https://github.com/sarang-kernel/mm3x3-sparse-schemes/blob/5148c82b0da3987cf98d650ec33b8c1ebc5b2d24/campaign/phase12_gpu/paper/review/PAPER_v9_phase12_excerpt.md">View on GitHub</a>, <a href="https://raw.githubusercontent.com/sarang-kernel/mm3x3-sparse-schemes/5148c82b0da3987cf98d650ec33b8c1ebc5b2d24/campaign/phase12_gpu/paper/review/PAPER_v9_phase12_excerpt.md">raw Markdown</a>.</p><article class="doc"><h1 id="paper-version-13-draft-the-parts-that-concern-phase-12-review-excerpt-generated-from-paperpapermd-and-paperbuild_logjson">Paper version 1.3 (draft): the parts that concern Phase 12 (review excerpt, generated from paper/PAPER.md and paper/build_log.json)</h1>
+<p class="crumbs"><a href="../../../../index.html">Documents</a> / <a href="../../../../../files/campaign/index.html">campaign</a> / <a href="../../../../../files/campaign/phase12_gpu/index.html">phase12_gpu</a> / <a href="../../../../../files/campaign/phase12_gpu/paper/index.html">paper</a> / <a href="../../../../../files/campaign/phase12_gpu/paper/review/index.html">review</a> / PAPER_v9_phase12_excerpt.md</p><p class="meta">62.5 KB. <a href="https://github.com/sarang-kernel/mm3x3-sparse-schemes/blob/8ca745ab15cf83da6acc03a0d02b44e91a723188/campaign/phase12_gpu/paper/review/PAPER_v9_phase12_excerpt.md">View on GitHub</a>, <a href="https://raw.githubusercontent.com/sarang-kernel/mm3x3-sparse-schemes/8ca745ab15cf83da6acc03a0d02b44e91a723188/campaign/phase12_gpu/paper/review/PAPER_v9_phase12_excerpt.md">raw Markdown</a>.</p><article class="doc"><h1 id="paper-version-13-draft-the-parts-that-concern-phase-12-review-excerpt-generated-from-paperpapermd-and-paperbuild_logjson">Paper version 1.3 (draft): the parts that concern Phase 12 (review excerpt, generated from paper/PAPER.md and paper/build_log.json)</h1>
 <p>Part A lists the 60 statements that the build changed or added outside Section 16 (old text at the anchor, then the new text, with the section in which it stands). Part B is Section 16 in full (the Phase 12 report with section and table references renumbered).</p>
 <h2 id="part-a-statements-changed-or-added-outside-section-16">Part A: statements changed or added outside Section 16</h2>
 <h3 id="a1-in-searching-for-sparser-rank-23-schemes-for-3x3-matrix-multiplication-a-record-of-methods-certificates-and-failures">A1. In: Searching for sparser rank-23 schemes for 3x3 matrix multiplication: a record of methods, certificates and failures</h3>
@@ -219,7 +219,7 @@
 <p>Hardware. The walks ran on one GPU at a time of a shared node with eight NVIDIA H100 GPUs (GPU 1 for G00 to G02; from G03 on a GPU chosen by free memory, Section 16.5), one job at a time, under a wrapper of the node whose watchdog stops a job when its GPU has less than 6 GB of memory free. Busy time is the time the GPU kernel runs; the driver sleeps between launches so that busy time is a fixed share of wall time, the duty (0.5 for G00 to G02, 0.9 from G03 on; Section 16.5). The exact computations beside the walks used up to 16 CPU cores of the same node, and part of the six-product sweep ran on the local desktop.</p>
 <p>Starts. The strict start file (starts/starts_strict.npz) holds 17,389 rank-23 schemes: the 17,376 schemes of the collection of Heule, Kauers and Seidl, which share 50 percent of the walks, and 13 named schemes with 3.85 percent of the walks each: the four support-139 schemes (Smirnov's, Lane A, c235e and class D), two collection schemes in the bases in which their support is 142 (hks142_C01 and hks142_nonperfect; Section 5.6.2), Laderman's scheme and six cyclic schemes (bilr). None derives from R; all are starts allowed by the independence rule of Section 9.3. Among the named starts is Smirnov's 139, whose planted core gave the 138 in the inherited work (Section 3.3.6); the start of the walk that reached 138 in Phase 12 lies outside Smirnov's core class (Section 16.2.1). Most walks from a 139 seed have best support 139, so counts at 139 are split by start category in Section 16.2. Three of the cyclic schemes (bilr_addtlone, bilr_addtltwo, bilr_zfzt; supports 186, 186 and 201, PREREG_phase12.md) lie above every cap: their walks take only flips that do not raise the support, cannot take a plus transition and stay above the caps. They hold 11.5 percent of the walks of G01 and G02. This was found by council round 1 after G01 had run. The second version of the file (starts_strict_v2.npz and its F2 copy), used by G04 and by every Block 2 unit, gives these three weight 0, the other ten named schemes 4.35 percent each and the collection 56.5 percent. The R track starts from 18 schemes of the family of R (starts/starts_R.npz).</p>
 <p>Controls. Table 16.1 gives the controls of job 8fa52158 (PREREG_phase12.md); every exact check passed. In the R family control 260,353 walks have best support 138; the last column counts walks with at least one accepted move at rank 23, not walks that reached a given support.</p>
-<table>
+<div class="tbl-scroll wide"><table class="data md">
 <thead>
 <tr>
 <th>run</th>
@@ -264,10 +264,10 @@
 <td>250,764</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <h3 id="162-block-1">16.2 Block 1</h3>
 <p>Block 1 is four registered runs: two strict runs over F3 (G01, G02), restarts from the family of R (G03) and one strict pilot over F2 (G04). Table 16.2 gives each run's registered configuration, its depth and its outcome. The shares of accepted flips and of flip tries that found no partner are given with the walk steps, because most steps are tries that do not move the walk.</p>
-<table>
+<div class="tbl-scroll wide"><table class="data md">
 <thead>
 <tr>
 <th>run</th>
@@ -362,10 +362,10 @@
 <td>all passed</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <p>The shares of tries and the rank-24 shares of Table 16.2 are taken over all walks. In G01 about 30,247 walks (by the start weights) belong to the three starts above the caps; they cannot take a plus transition and stay at rank 23. Among the other walks of G01 about 99.7 percent were at rank 24 at the end, as in G04, whose start file leaves these starts out.</p>
 <p>Table 16.3 splits the first-best states of the strict runs by start category (a walk's first-best state is the first state at which it reached its lowest support at rank 23). Most best states at 139 belong to walks that started at a 139 seed.</p>
-<table>
+<div class="tbl-scroll wide"><table class="data md">
 <thead>
 <tr>
 <th>run</th>
@@ -402,7 +402,7 @@
 <td>8,357</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <h4 id="1621-support-138-on-the-strict-track-g02">16.2.1 Support 138 on the strict track (G02)</h4>
 <p>One walk of the 262,144 in G02 (walk 17629) reached rank 23 at support 138 modulo 3. Its start, by the start field of its records, is hks142_nonperfect: the collection scheme 12a3b2djm4n/i49w199c23ci-000 in the basis of Section 5.6.2, in which its support is 142. The run wrote 257 distinct coefficient arrays of this walk, all at rank 23 and support 138 and all on one raw support pattern, which is the pattern of R up to the slot and basis permutations of the census (results/G02/rc/census.json: 1 raw pattern, 0 off R by canonical key). Each was re-checked modulo 3 without the engine (audit/verify_modp.py), Hensel-lifted to an exact scheme and checked with verify.py: 257 lifted, 257 verified. A direct test shows that the walk reached the scheme of R modulo 3 (audit/g02_vs_R.py, results/G02/lc/vs_R_mod3.json): up to the order and scaling of products the arrays are 2 schemes (231 and 26 arrays), and each is the image of R modulo 3 under one of the 1,296 slot and basis permutations combined with diagonal sign changes. By trace fingerprint 40 lifts lie in the class of R (j = 1) and 217 in the class of A. R and A are one scheme modulo 3 (Section 12.2.1), and lifts of the same group of arrays fall into both classes (194 in the class of A and 37 in the class of R among the 231; 23 in the class of A and 3 in the class of R among the 26), so the class of a lift is fixed by the choices of the lifting, not by the walk.</p>
 <p>Scope. The start is allowed by the independence rule (Section 9.3) and lies outside the core class of Smirnov's scheme (Section 5.6.2). It is one of the 318 starts of the Phase 6 basin census, whose pure-flip basins at a cap of the start support plus 8 have floors of 139 or more outside the basin of the 138 (Section 11.5), and one of the two collection schemes of support 142 for which every four-product rebuild modulo 3 at budget 141 is UNSAT (Section 5.6.2). The walk used plus transitions and a cap of 165/170, outside the move set of the census. The certificate concerns only schemes that differ from the start in at most four products, so it implies that the 138 differs from this start in at least five. Both results stand as stated; the walk shows concretely what they do not bound. The 138 itself had been reached before without starting from R, by the inherited walks with Smirnov's core planted, which were rerun as gates in Phase 1 (Sections 3.3.6 and 5.1.1). What is new is the route: a flip-graph walk with no planted core, from a collection scheme outside Smirnov's core class. In the scored sweeps of Phases 5 and 11, which used the independence rule, no method reached support 138. In the registration's terms the outcome is known138: a known scheme found again.</p>
@@ -410,7 +410,7 @@
 <p>What the stop means. The host watchdog stopped G02 after 10.8 of its 11.7 wall hours (ledger 556). Its end-of-run checks did not run: the sample of 4,096 walk states and the best states were not checked, and its step and move counters and its busy time were lost, so its depth is not known; at duty 0.5 the wall time bounds the busy time by 5.4 hours. The statement that G02 recorded nothing at support 137 or below and nothing at rank below 23 rests on its records file up to the stop and on the census of its last checkpoint (16:35Z): 59,086 first-best states at support 139 or below, 1 at 138 on the pattern of R and 59,085 at 139 on the known 139 pattern. For the nine minutes between that checkpoint and the stop the statement rests on the records alone; the driver writes at most one record per walk per 500 steps, so a state below 138 that lasted less than that could have gone unrecorded there.</p>
 <h4 id="1622-the-r-track-g03">16.2.2 The R track (G03)</h4>
 <p>G03 ran 34 restarts of 20 wall minutes from the R family, cycling three caps and three plus probabilities (results/G03). No restart reached support 137 or rank 22; every first-best state at 138 lies on R's pattern. Sampled support 138 records: u00: 70,999 records, 3 raw patterns, 0 off R's pattern; u04: 57,039 records, 3 raw patterns, 0 off R's pattern; u08: 76,524 records, 3 raw patterns, 0 off R's pattern. New support 138 patterns were therefore not observed in first-best, final and sampled states, and the Block 2 condition for R-track hours is not met. Table 16.4 gives the nine cells of cap by plus probability.</p>
-<table>
+<div class="tbl-scroll wide"><table class="data md">
 <thead>
 <tr>
 <th>cap / plus probability</th>
@@ -525,7 +525,7 @@
 <td>all passed</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <h4 id="1623-six-product-rebuilds-of-r-at-budget-137-modulo-3-stratum-2">16.2.3 Six-product rebuilds of R at budget 137 modulo 3 (stratum 2)</h4>
 <p>A six-product rebuild frees six of the 23 products of R, keeps the other 17 and asks a SAT solver for a scheme modulo 3 of support at most 137. Of the 100,947 subsets of six products, 68,285 are settled by the Kruskal filter, and the rest reduce under the mirror symmetry to 16,359 orbit representatives (w3/m6_estimate/RESULT_m6_estimate.md). These fall into three strata by the number of freed slots to which the span restriction of Section 4.4.2 applies: 1,308 with none (stratum 0), 7,832 with one (stratum 1) and 7,219 with two (stratum 2). Only stratum 2 was run; the 9,140 representatives of strata 0 and 1 were not. Every one of the 7,219 representatives of stratum 2 was run on the shared node with cadical153 and a wall limit of 1,800 s: 7,214 are UNSAT (without certificate), 5 reached the limit and are undecided, 0 are SAT, and none was left unreached. The undecided sets of freed products are (0, 1, 2, 8, 17, 18); (1, 2, 8, 17, 18, 20); (0, 1, 2, 8, 9, 17); (0, 1, 2, 8, 16, 18); (0, 1, 2, 3, 9, 17) (ledger 559; entries 566 and 568 correct its wording). A second run with glucose4 on the local machine covered 1,328 of the same instances: 1,212 are UNSAT on both machines, 116 timed out locally and are UNSAT on the node, and no answer disagrees.</p>
 <p>Controls. No solver-run positive control passed. The control specified for the cost estimate, the instance at budget 138 with freed products (0, 1, 2, 18, 19, 20), whose solution R is known (an instance of stratum 1), ran once with glucose4 on the local machine and timed out at 1,800 s; it was not repeated with cadical153 on the node or on an instance of stratum 2. Neither solver was therefore shown to find a known six-product solution unaided. Two weaker controls passed: with the six freed products of R given as assumptions the budget-138 instance is satisfiable and decodes to R, and a five-product instance of the certified sweep was reproduced as UNSAT (results/m6/m6_ctl_assume.out, m6_ctl_m5_unsat.out). The result is therefore a search result for one of three strata, with 7,214 uncertified UNSAT answers and 5 open instances, and not a certificate. The estimate for the full sweep of all 16,359 representatives is about 4,744 to 38,151 CPU hours (same file; provisional).</p>
@@ -536,7 +536,7 @@
 <h3 id="163-block-2">16.3 Block 2</h3>
 <p>Definitions (PREREG_phase12.md, 'Block 2 decision rules'). A unit is one run of 262,144 walks for exactly 30,000,000 steps per walk from the strict starts (second version), over F3, at T 0.3 to 2.0. Configurations are compared on the first-best states of mobile walks that did not start from a 139 seed, at five levels in this order: (1) candidates or verified results; (2) N138, walks at support 138 or below; (3) N139, distinct canonical support patterns off the known ones at support 139 or below; (4) D139, distinct non-seed starts whose walks reach support 139 or below; (5) N140, distinct canonical patterns off the known ones at support 140 or below. A raw pattern is the set of nonzero positions of a state, the canonical pattern its representative under the symmetries used by the census, and the known patterns are that of R at 138 and the one shared by the four 139 classes. One configuration ranks above another at a level when its lowest seed exceeds the other's highest seed there, and the first level that separates two configurations decides. A unit is ranked when it completed its 30,000,000 steps, its exact checks hold and its census shows no support mismatch; all 15 ladder units are ranked.</p>
 <p>The ladder ran 15 units. In every unit the levels above D139 were zero: no candidate, no walk at support 138 or below, no state of rank below 23, and no canonical pattern off the known ones at support 139 or below among first-best states. Table 16.5 gives the levels that varied; the other columns are descriptive.</p>
-<table>
+<div class="tbl-scroll wide"><table class="data md">
 <thead>
 <tr>
 <th>unit</th>
@@ -781,7 +781,7 @@
 <td>yes</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <p>Rung 2 ran on GPUs that showed 73 to 98 percent utilisation by other users' jobs when its units started (GPUs 4, 7, 1 of the node; ledger 564 and results/B2/rung2/B2_units.log, one reading per unit; 0 percent at every start of rung 1), which lengthens its busy time, so busy minutes and D139 per busy hour cannot be compared between the rungs.</p>
 <p>Plus moves. A plus transition is tried with the plus probability p at each step at which a walk is at rank 23, so the steps spent at rank 23 are, in expectation, at least the number of accepted plus moves divided by p. Across the nine rung-1 units p varies twentyfold, yet the number of accepted plus moves per unit varies only from 9,822,098 to 9,950,806. By the bound the walks spent at least 0.06 percent of their steps at rank 23 at p = 0.002, 0.25 percent at p = 0.0005 and 1.26 percent at p = 0.0001 (means over three seeds). The bound grows as p falls, which is consistent with a lower plus probability buying more steps at rank 23 for about the same number of excursions to rank 24; the bound alone does not prove it, because no counter of the time at each rank was recorded. The share of walks at rank 23 at the end of a unit is a snapshot and not a time share. At the lowest p it is below the bound also over all walks (0.42 to 0.45 percent against 1.26), because the walks are not in a steady state: by the first checkpoint of a unit, at 4.8 to 8.0 million of the 30 million steps per walk, 88 to 94 percent of the unit's plus moves have been made (progress.jsonl of the 15 ladder units), and the share of walks at rank 23 falls from then on (at the lowest p from 0.70 to 0.73 percent at the first checkpoint to 0.42 to 0.45 at the end). Most later steps of a unit are spent at rank 24 with few returns to rank 23; at the end of every ladder unit at least 96.1 percent of all walks were at rank 24. Each unit restarts its walks, so a block of units repeats this early phase once per unit.</p>
 <p>Rung 1 (plus probability at cap 155/160). Pairwise outcomes of the plus probabilities under the registered rule: 0.0001 against 0.0005: no separation at any level; 0.0001 against 0.002: 0.0001 ranks above at D139; 0.0005 against 0.002: 0.0005 ranks above at D139. The rule's outcome: plus probability 0.002 at cap 155/160 (no configuration ranks above every other: reference carried forward). The margins are small: the lowest seed at 0.0005 exceeds the highest seed of the reference by 2 starts (1,694 against 1,692), and the lowest seed at 0.0001 by 23. Disclosure: both lower plus probabilities ranked above the reference 0.002 at D139 and did not separate from each other, so the registered default, not the evidence, selected the reference; the default was written for the case where nothing separates and did not foresee a reference ranked below both others. The choice was kept, because changing it after the data were read would be a rule written afterwards. With three seeds each the one-sided rule has a chance rate of 1/20 per comparison at one level and in one direction; the registration puts it at about 0.2 over the ladder. D139 is a breadth measure (distinct starts whose walks reach 139); it partly reflects how long walks stay at rank 23, and it has no measured relation to reaching support 138.</p>
@@ -809,7 +809,7 @@
 <h3 id="166-reviews-of-the-plan-the-tools-and-the-write-up">16.6 Reviews of the plan, the tools and the write-up</h3>
 <p>The plan, the Block 2 decisions and this write-up were reviewed by a council of three independent read-only reviewers, and the code by a read-only review loop. A council score is one reviewer's rating out of 10 of what that round reviewed (COUNCIL_LEDGER.md gives the subject, the findings and the dispositions of each round). The identifiers are session identifiers in the project's records.</p>
 <p>Table 16.6 gives the council scores (three independent read-only reviewers per round; scores out of 10).</p>
-<table>
+<div class="tbl-scroll wide"><table class="data md">
 <thead>
 <tr>
 <th>Delegate</th>
@@ -850,9 +850,9 @@
 <td>9/10</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <p>Table 16.7 lists the rounds of the code reviews (read-only review loop, one reviewer).</p>
-<table>
+<div class="tbl-scroll wide"><table class="data md">
 <thead>
 <tr>
 <th>ledger</th>
@@ -969,7 +969,7 @@
 <td>APPROVE</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <h3 id="167-what-phase-12-changes">16.7 What Phase 12 changes</h3>
 <p>A flip-graph walk without a planted core has reached support 138 from an allowed start. Before Phase 12, in the records of this campaign and of the lanes it inherited, the 138 had been reached only from R or schemes in its flip component, and by the walks with Smirnov's core planted (the inherited walkers, rerun as gates in Phase 1; Sections 3.3.6 and 5.1.1); in the scored sweeps of Phases 5 and 11 no method from a start allowed by the independence rule (Section 9.3) reached it. One walk of G02, from the collection scheme hks142_nonperfect (support 142 after a change of basis), reached the scheme of R modulo 3 (tested directly, Section 16.2.1), and its 257 recorded states lift to exact schemes in the classes of R and A. Earlier statements that independent starts reach 139 at best hold for Phases 1 to 11. It happened in one walk of one run, the schemes are known, and the end-of-run checks of that run did not run (Section 16.2.1).</p>
 <p>The earlier censuses and certificates are statements about their own move sets and neighbourhoods. The start of that walk is one of the 318 starts of the Phase 6 basin census and one of the two collection schemes of support 142 that are four-product rigid at budget 141; the walk reached the 138 from it with plus transitions at a higher cap. Those results are not contradicted: the census does not bound walks with plus transitions at higher caps, and the certificate concerns only schemes within four products of the start.</p>
@@ -982,7 +982,7 @@
 </div>
 <footer class="foot">
 <div class="foot-inner">
-<p>Built from commit <a href="https://github.com/sarang-kernel/mm3x3-sparse-schemes/tree/5148c82b0da3987cf98d650ec33b8c1ebc5b2d24"><code>5148c82b0da3</code></a> of <a href="https://github.com/sarang-kernel/mm3x3-sparse-schemes">sarang-kernel/mm3x3-sparse-schemes</a>, committed 16 December 2026, 05:33 UTC. Code is under the MIT licence; data, text and records are under CC BY 4.0. <a href="../../../../../cite.html">How to cite</a>.</p>
+<p>Built from commit <a href="https://github.com/sarang-kernel/mm3x3-sparse-schemes/tree/8ca745ab15cf83da6acc03a0d02b44e91a723188"><code>8ca745ab15cf</code></a> of <a href="https://github.com/sarang-kernel/mm3x3-sparse-schemes">sarang-kernel/mm3x3-sparse-schemes</a>, committed 16 December 2026, 06:34 UTC. Code is under the MIT licence; data, text and records are under CC BY 4.0. <a href="../../../../../cite.html">How to cite</a>.</p>
 </div>
 </footer>
 </body>

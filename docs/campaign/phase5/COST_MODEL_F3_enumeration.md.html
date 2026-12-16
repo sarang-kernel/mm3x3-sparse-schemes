@@ -23,10 +23,10 @@
 <div class="frame no-side">
 
 <main id="main" class="main">
-<p class="crumbs"><a href="../../index.html">Documents</a> / <a href="../../../files/campaign/index.html">campaign</a> / <a href="../../../files/campaign/phase5/index.html">phase5</a> / COST_MODEL_F3_enumeration.md</p><p class="meta">1.9 KB. <a href="https://github.com/sarang-kernel/mm3x3-sparse-schemes/blob/5148c82b0da3987cf98d650ec33b8c1ebc5b2d24/campaign/phase5/COST_MODEL_F3_enumeration.md">View on GitHub</a>, <a href="https://raw.githubusercontent.com/sarang-kernel/mm3x3-sparse-schemes/5148c82b0da3987cf98d650ec33b8c1ebc5b2d24/campaign/phase5/COST_MODEL_F3_enumeration.md">raw Markdown</a>.</p><article class="doc"><h1 id="cost-model-a-tomar-style-exact-rank-22-decision-over-f_3">Cost model: a Tomar-style exact rank-22 decision over F_3</h1>
+<p class="crumbs"><a href="../../index.html">Documents</a> / <a href="../../../files/campaign/index.html">campaign</a> / <a href="../../../files/campaign/phase5/index.html">phase5</a> / COST_MODEL_F3_enumeration.md</p><p class="meta">1.9 KB. <a href="https://github.com/sarang-kernel/mm3x3-sparse-schemes/blob/8ca745ab15cf83da6acc03a0d02b44e91a723188/campaign/phase5/COST_MODEL_F3_enumeration.md">View on GitHub</a>, <a href="https://raw.githubusercontent.com/sarang-kernel/mm3x3-sparse-schemes/8ca745ab15cf83da6acc03a0d02b44e91a723188/campaign/phase5/COST_MODEL_F3_enumeration.md">raw Markdown</a>.</p><article class="doc"><h1 id="cost-model-a-tomar-style-exact-rank-22-decision-over-f_3">Cost model: a Tomar-style exact rank-22 decision over F_3</h1>
 <p>Reference: Tomar (arXiv 2610.11823) decided rank 22 over F_2 by enumerating all sets of 22 nonzero first factors in F_2^{3×3} (511 candidates) satisfying capacity constraints from the substitution method, up to a symmetry group of order 56,448, then running a completion search on each leaf; ≈478,000 vCPU-h, Lean-checked.</p>
 <p>Over F_3 the first-factor space has 9,841 projective points (3^9 − 1 = 19,682 nonzero matrices, two scalars), the analogous projective symmetry group has order ≈ 63,078,912, and the field has three elements for every coefficient in the completion search.</p>
-<table>
+<div class="tbl-scroll wide"><table class="data md">
 <thead>
 <tr>
 <th>model</th>
@@ -67,14 +67,14 @@
 <td>10^13.4</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <p>Reading: even the most optimistic pruning model (B, depth 3) puts a complete F_3 decision at ~10^9 vCPU-h — a thousand times the F_2 computation, which itself was a cluster-scale, months-long project.  The capacity tables that make the F_2 enumeration tractable also need recomputing over F_3 (Wang-style class tables), which is a research project in its own right.  Conclusion: a Tomar-style F_3 decision is not a compute purchase; it is a new paper, and only its authors can estimate it properly — which is the first question in the outreach note.  Cheaper exact targets over F_3 do exist: symmetric sub-families (track A), neighbourhood rigidity (track R), and the substitution-method <em>lower</em> bound over F_3 (currently 19, Bläser), where raising the bound to 20–21 with Wang's method would be publishable and desktop-feasible for small subspace classes.</p>
 </article>
 </main>
 </div>
 <footer class="foot">
 <div class="foot-inner">
-<p>Built from commit <a href="https://github.com/sarang-kernel/mm3x3-sparse-schemes/tree/5148c82b0da3987cf98d650ec33b8c1ebc5b2d24"><code>5148c82b0da3</code></a> of <a href="https://github.com/sarang-kernel/mm3x3-sparse-schemes">sarang-kernel/mm3x3-sparse-schemes</a>, committed 16 December 2026, 05:33 UTC. Code is under the MIT licence; data, text and records are under CC BY 4.0. <a href="../../../cite.html">How to cite</a>.</p>
+<p>Built from commit <a href="https://github.com/sarang-kernel/mm3x3-sparse-schemes/tree/8ca745ab15cf83da6acc03a0d02b44e91a723188"><code>8ca745ab15cf</code></a> of <a href="https://github.com/sarang-kernel/mm3x3-sparse-schemes">sarang-kernel/mm3x3-sparse-schemes</a>, committed 16 December 2026, 06:34 UTC. Code is under the MIT licence; data, text and records are under CC BY 4.0. <a href="../../../cite.html">How to cite</a>.</p>
 </div>
 </footer>
 </body>

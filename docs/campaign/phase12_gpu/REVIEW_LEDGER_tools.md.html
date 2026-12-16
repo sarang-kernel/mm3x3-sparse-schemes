@@ -26,14 +26,14 @@
 <div class="frame no-side">
 
 <main id="main" class="main">
-<p class="crumbs"><a href="../../index.html">Documents</a> / <a href="../../../files/campaign/index.html">campaign</a> / <a href="../../../files/campaign/phase12_gpu/index.html">phase12_gpu</a> / REVIEW_LEDGER_tools.md</p><p class="meta">77.9 KB. <a href="https://github.com/sarang-kernel/mm3x3-sparse-schemes/blob/5148c82b0da3987cf98d650ec33b8c1ebc5b2d24/campaign/phase12_gpu/REVIEW_LEDGER_tools.md">View on GitHub</a>, <a href="https://raw.githubusercontent.com/sarang-kernel/mm3x3-sparse-schemes/5148c82b0da3987cf98d650ec33b8c1ebc5b2d24/campaign/phase12_gpu/REVIEW_LEDGER_tools.md">raw Markdown</a>.</p><article class="doc"><h1 id="code-review-loop-ledger-phase-12-w2w3-tools-and-the-g02-job-script">Code review loop ledger: Phase 12 W2/W3 tools and the G02 job script</h1>
+<p class="crumbs"><a href="../../index.html">Documents</a> / <a href="../../../files/campaign/index.html">campaign</a> / <a href="../../../files/campaign/phase12_gpu/index.html">phase12_gpu</a> / REVIEW_LEDGER_tools.md</p><p class="meta">77.9 KB. <a href="https://github.com/sarang-kernel/mm3x3-sparse-schemes/blob/8ca745ab15cf83da6acc03a0d02b44e91a723188/campaign/phase12_gpu/REVIEW_LEDGER_tools.md">View on GitHub</a>, <a href="https://raw.githubusercontent.com/sarang-kernel/mm3x3-sparse-schemes/8ca745ab15cf83da6acc03a0d02b44e91a723188/campaign/phase12_gpu/REVIEW_LEDGER_tools.md">raw Markdown</a>.</p><article class="doc"><h1 id="code-review-loop-ledger-phase-12-w2w3-tools-and-the-g02-job-script">Code review loop ledger: Phase 12 W2/W3 tools and the G02 job script</h1>
 <p>Reviewer: code reviewer, read only, single reviewer, at most 3 rounds (sol-loop workflow with a code reviewer).
 Scope: jobs/g02_cmd.sh, w3/m6_estimate/sweep_m6.py, m6worker.py, control_assume.py, w3/bfsdy12.c, audit/ckpt_census.py,
 audit/rec_census.py, w2/w2_lift.py.</p>
 <h2 id="round-1-15-november-2026-verdict-changes-0-blockers-3-should-8-nits">Round 1 (15 November 2026, verdict CHANGES, 0 blockers, 3 should, 8 nits)</h2>
 <p>Declared limits: no C compiler and no Linux in the reviewer's sandbox (bfsdy12 and g02_cmd.sh not run, cadical153 not
 run); the S3 timing comes from the Phase 6 cap 144 log on another machine; ckpt_census tested on one synthetic checkpoint.</p>
-<table>
+<div class="tbl-scroll wide"><table class="data md">
 <thead>
 <tr>
 <th>id</th>
@@ -110,11 +110,11 @@ run); the S3 timing comes from the Phase 6 cap 144 log on another machine; ckpt_
 <td>FIXED: if G02 produced no summary, the sweep is stopped (results persist) and the BFS is killed (own process only)</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <h2 id="round-2-15-november-2026-verdict-changes-0-blockers-2-should-4-nits">Round 2 (15 November 2026, verdict CHANGES, 0 blockers, 2 should, 4 nits)</h2>
 <p>The reviewer confirmed S1 to S3 and N1 to N7 (seed split recomputed as 4 / 9 / 17,376 on the start file) and found the N8
 fix incomplete. Declared limits as in round 1 (no Linux, no C compiler; census timing from 64 synthetic keys).</p>
-<table>
+<div class="tbl-scroll wide"><table class="data md">
 <thead>
 <tr>
 <th>id</th>
@@ -161,7 +161,7 @@ fix incomplete. Declared limits as in round 1 (no Linux, no C compiler; census t
 <td>FIXED: PREREG adds &quot;stopped at the deadline&quot;, reported from the last progress line and dump.txt</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <h2 id="round-3-15-november-2026-verdict-approve-0-blockers-0-should-5-nits">Round 3 (15 November 2026, verdict APPROVE, 0 blockers, 0 should, 5 nits)</h2>
 <p>R2-1 to R2-6 confirmed. Declared limit: nothing executed (bash could not start in the reviewer's sandbox). Nits, all applied
 without a further round (nit fixes need none): F1 the plan file says &quot;stopped&quot; when STOP skipped the BFS; F2 the early
@@ -172,7 +172,7 @@ round 3 with APPROVE.</p>
 <h2 id="round-1-15-november-2026-verdict-changes-0-blockers-1-should-10-nits">Round 1 (15 November 2026, verdict CHANGES, 0 blockers, 1 should, 10 nits)</h2>
 <p>Declared limits: nothing executed (sandbox could not start; no Linux); Hensel correctness checked by derivation (the lead's
 numeric control lifted all 18 R family states); restart count estimate provisional.</p>
-<table>
+<div class="tbl-scroll wide"><table class="data md">
 <thead>
 <tr>
 <th>id</th>
@@ -249,7 +249,7 @@ numeric control lifted all 18 R family states); restart count estimate provision
 <td>FIXED: the last line must parse, have tag final and match steps_per_walk</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <h2 id="round-2-15-november-2026-verdict-approve-0-blockers-0-should-4-nits">Round 2 (15 November 2026, verdict APPROVE, 0 blockers, 0 should, 4 nits)</h2>
 <p>S1 and N1 to N10 confirmed except N6 (wording incomplete, nit). Nits applied without a further round: F1 only restarts that
 wrote summary.json count toward the 36 (the attempt index still sets folder, seed and cap); F2 the persistent checkpoint
@@ -262,7 +262,7 @@ against commit 6d9b8c3e. Reviewer Reviewer A; at most 3 rounds.</p>
 <p>Declared limits: the reviewer's sandbox did not start, so there was no git diff and nothing was executed; the six files were
 read in full. S2 was conditional on gpu-run's exit status, which the reviewer could not see. Run-time estimates are
 provisional.</p>
-<table>
+<div class="tbl-scroll wide"><table class="data md">
 <thead>
 <tr>
 <th>id</th>
@@ -339,7 +339,7 @@ provisional.</p>
 <td>FIXED: set +e first; hitcheck.py added to the hashed inputs. bash -n passes for both scripts on k999</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <h2 id="round-2-15-november-2026-verdict-approve-0-blockers-0-should-3-nits">Round 2 (15 November 2026, verdict APPROVE, 0 blockers, 0 should, 3 nits)</h2>
 <p>S1, S2 and N1 to N9 confirmed; the reviewer also checked that the per-walk BEST_S makes the summary-based hit test complete
 for rank-23 states at 137 or below. Declared limits: sandbox did not start, nothing executed; files read in full. Nits applied
@@ -354,7 +354,7 @@ jobs/g03_cmd.sh, jobs/g04_cmd.sh, PREREG_phase12.md, against commit 96dc0ef3. Re
 <h2 id="round-1-15-november-2026-verdict-changes-0-blockers-1-should-5-nits">Round 1 (15 November 2026, verdict CHANGES, 0 blockers, 1 should, 5 nits)</h2>
 <p>Declared limits: sandbox did not start, nothing executed, no git diff; files read in full. The reviewer checked the
 --max-steps loop bound, the last launch length, the summary fields and the max_steps = 0 path against the unchanged kernel.</p>
-<table>
+<div class="tbl-scroll wide"><table class="data md">
 <thead>
 <tr>
 <th>id</th>
@@ -401,7 +401,7 @@ jobs/g03_cmd.sh, jobs/g04_cmd.sh, PREREG_phase12.md, against commit 96dc0ef3. Re
 <td>FIXED: products, effective rank (three nonzero factors) and rank_mismatch printed; tested on a 22-row state labelled 23 (flagged, invalid)</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <p>Also: the PREREG and both ledgers had CRLF line endings in the parts appended from Python on Windows; normalised to LF.
 bash -n passes for both scripts on k999.</p>
 <h2 id="round-2-15-november-2026-verdict-approve-0-blockers-0-should-4-nits-1">Round 2 (15 November 2026, verdict APPROVE, 0 blockers, 0 should, 4 nits)</h2>
@@ -418,7 +418,7 @@ submitted with this patch before review (otherwise the GPU would have stood idle
 <p>Declared limits: no git diff (sandbox did not start); working-tree files and the host notes read; gpu-run behaviour taken
 from the brief; S2 figures scaled from G01 and provisional. The reviewer confirmed that no path lets a unit start without
 gpu-run's need + 6 GB guard.</p>
-<table>
+<div class="tbl-scroll wide"><table class="data md">
 <thead>
 <tr>
 <th>id</th>
@@ -465,7 +465,7 @@ gpu-run's need + 6 GB guard.</p>
 <td>FIXED: one retry after 300 s when neither a checkpoint nor a summary exists</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <p>bash -n passes for g04_cmd.sh on k999.</p>
 <h2 id="round-2-15-november-2026-verdict-approve-0-blockers-0-should-5-nits">Round 2 (15 November 2026, verdict APPROVE, 0 blockers, 0 should, 5 nits)</h2>
 <p>S1, S2 and N1 to N4 confirmed. Declared limits: nothing executed; files read in full; timeline estimates provisional (nominal
@@ -482,7 +482,7 @@ rules of PREREG_phase12.md. Reviewer Reviewer A; at most 3 rounds.</p>
 <h2 id="round-1-15-november-2026-verdict-changes-1-blocker-4-should-8-nits">Round 1 (15 November 2026, verdict CHANGES, 1 blocker, 4 should, 8 nits)</h2>
 <p>Declared limits: nothing executed (sandbox did not start); files read in full; start supports of hks3, hks1783, hks1784 taken
 from the brief (the lead checked them: support 139, all on K139); the 55-minute unit time is an estimate.</p>
-<table>
+<div class="tbl-scroll wide"><table class="data md">
 <thead>
 <tr>
 <th>id</th>
@@ -571,7 +571,7 @@ from the brief (the lead checked them: support 139, all on K139); the 55-minute 
 <td>FIXED: arguments checked first (exit 4); hitcheck on each failed try before it is renamed; no sleep after try 3</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <p>Tests after the fixes: b2_stat on two synthetic checkpoints (40 strict starts: all levels and events 0; 4 seed walks plus 4
 R-pattern walks on an immobile start index, no summary, spec 0.0005/165: events walks_le138 = 4, levels 0, not ranked);
 b2_decide on five cases (full tie -&gt; reference and futile; a seed-walk event -&gt; event rule, not futile; tied events -&gt; no
@@ -596,7 +596,7 @@ note on storage'), commit c35fd9d5 against 89cdb389. Reason: the registered long
 probe; gpu-run's environment pass-through assumed; timings from the 15 ladder summaries in the repository. The lead then checked
 the node: gpu-run exports its variables and runs the command with taskset and nice, so the environment passes through; env.sh
 sets no CuPy cache. A stub dry run of both scripts was executed on the node (jobs/test_cs7_stub.sh; results in round 2's brief).</p>
-<table>
+<div class="tbl-scroll wide"><table class="data md">
 <thead>
 <tr>
 <th>id</th>
@@ -655,7 +655,7 @@ sets no CuPy cache. A stub dry run of both scripts was executed on the node (job
 <td>CHECKED: ~/.cupy/kernel_cache (252 KB, created in July, shared by the login) holds files dated 14 and 16 November; nothing deleted; the user is told; the long run sets CUPY_CACHE_DIR in its run folder</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <h2 id="round-2-17-november-2026-verdict-approve-0-blockers-0-should-4-nits">Round 2 (17 November 2026, verdict APPROVE, 0 blockers, 0 should, 4 nits)</h2>
 <p>Declared limits: static review (the reviewer's sandbox did not start); node facts and the stub output taken from the brief.
 S1, S2 and N1 to N6 of round 1 confirmed. After the verdict the lead fixed the nits and reran the stub dry run on the node
@@ -663,7 +663,7 @@ S1, S2 and N1 to N6 of round 1 confirmed. After the verdict the lead fixed the n
 final hit exit 7; a hit in a failed first try with a clean retry exit 7 (the final hitcheck reports nothing, so the try-level
 path is isolated); three tries without a checkpoint exit 8 with no call for the next unit; wrapper arguments exit 4; overlap
 refused with exit 5.</p>
-<table>
+<div class="tbl-scroll wide"><table class="data md">
 <thead>
 <tr>
 <th>id</th>
@@ -698,7 +698,7 @@ refused with exit 5.</p>
 <td>FIXED: in mode 3 three tries without a checkpoint stop the job (exit 8); registered</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <h1 id="change-set-8-long-run-reporting-make_report12py-states-build_paper_v9py-pending-analysisharvest_longpy">Change set 8 (long-run reporting: make_report12.py states, build_paper_v9.py pending, analysis/harvest_long.py)</h1>
 <p>Reviewer Reviewer A; at most 3 rounds. Base e902a1c1; diff of the three paths to the working tree (artifact
 cs8_diff.patch). Out of scope: the pinned job scripts and b2_decide.py. The reviewer was asked to read files only, so that
@@ -708,7 +708,7 @@ no extra kernel arms the shared host folder.</p>
 entries 562 to 571 and part of one summary.json read. The lead checked S3, S6, S11 and S13 against the files (the ladder's
 '!!!' lines for VERIFY_FAILED, BAD_SUMMARY and HITCHECK_ERROR; min_recorded_rank in summary.json; positive_control and budget
 in entries 563 and 564; MONTHS at line 59) before fixing.</p>
-<table>
+<div class="tbl-scroll wide"><table class="data md">
 <thead>
 <tr>
 <th>id</th>
@@ -797,7 +797,7 @@ in entries 563 and 564; MONTHS at line 59) before fixing.</p>
 <td>FIXED: removed</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <p>Checks after the fixes (lead): report branches with stand-in files for a futile block, a futile block with a try-level hit,
 a block with events, and a decision over fewer than 36 units (stays 'in progress'); harvest on synthetic archives: normal job
 with the fragment, re-run refused (2), hit on a continuation line with an exact-check alarm on another unit, backslash member
@@ -805,7 +805,7 @@ refused with nothing written, unregistered job refused, run given to another job
 the results, jobs.jsonl unchanged); report and paper regenerate; prose linter 0 problems.</p>
 <h2 id="round-2-17-november-2026-verdict-changes-0-blockers-1-should-5-nits">Round 2 (17 November 2026, verdict CHANGES, 0 blockers, 1 should, 5 nits)</h2>
 <p>Same reviewer, resumed; read files only, changed code and round 1 findings only. S1 to S13 confirmed fixed.</p>
-<table>
+<div class="tbl-scroll wide"><table class="data md">
 <thead>
 <tr>
 <th>id</th>
@@ -852,7 +852,7 @@ the results, jobs.jsonl unchanged); report and paper regenerate; prose linter 0 
 <td>FIXED: computed before extraction, absolute path as fallback</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <p>Checks after the fixes (lead): the round 1 harvest cases again (failure leaves only the hidden folder; a re-run then succeeds);
 the interim sentence with all 36 unit numbers started and three statistics; a paper build from a copy of the report in the
 events state (pending sentences present, the third 17.11 sentence present once); report and paper regenerate unchanged in the
@@ -861,7 +861,7 @@ current state; linter 0 problems.</p>
 <p>Same reviewer, resumed; read files only. S14 to S19 confirmed fixed. Declared limit: whether 'so Phase 12 is not complete'
 occurs elsewhere in the generated report was not read for lines 81 to 171 of make_report12.py; the lead counted it in the
 whole generated report: once.</p>
-<table>
+<div class="tbl-scroll wide"><table class="data md">
 <thead>
 <tr>
 <th>id</th>
@@ -890,7 +890,7 @@ whole generated report: once.</p>
 <td>FIXED: the reason is referred to the harvest.json of each job; the two parentheticals of the sentence are merged</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <p>Change set 8 closed with APPROVE after three rounds.</p>
 <h1 id="change-set-9-release-13-draft-tools-repo_toolsbuild_release_v13py-paperbuild_long_v13py">Change set 9 (release 1.3 draft tools: repo_tools/build_release_v13.py, paper/build_long_v13.py)</h1>
 <p>Reviewer Reviewer A; at most 3 rounds. Base a41d2f06. Intent: build the release archive of version 1.3 (draft) as a
@@ -902,7 +902,7 @@ parts of the paper read. The lead ran those checks: v1.2 members are files of mo
 paths the paper cites with a top-level directory of the archive, 30 are not at the archive root: the 14 that are new in
 version 1.3 all resolve inside the directory of their phase, and the 16 that were already cited in version 1.2 do not
 (follow-up; not introduced here).</p>
-<table>
+<div class="tbl-scroll wide"><table class="data md">
 <thead>
 <tr>
 <th>id</th>
@@ -991,7 +991,7 @@ version 1.3 all resolve inside the directory of their phase, and the 16 that wer
 <td>FIXED: two REPRODUCE sentences</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <p>Also changed by the lead after the cited-path check: paper Section 19.1 (build_paper_v9.py) names the directories of Phases
 9 and 10, says that in Sections 13 to 16 a path without a top-level directory is relative to the directory of its phase,
 and says that files over 2,000,000 bytes are left out apart from two and listed in OMITTED_v13.tsv (61 Phase 12
@@ -1000,7 +1000,7 @@ statements). Checks: candidate rebuilt at bc3e443e (11,316 files, 58 left out, 1
 <h2 id="round-2-18-november-2026-verdict-changes-0-blockers-2-should-2-nits">Round 2 (18 November 2026, verdict CHANGES, 0 blockers, 2 should, 2 nits)</h2>
 <p>Same reviewer, resumed; read files only. S1 to S13 confirmed fixed. The round 2 brief gave the counts of the cited-path check
 the wrong way round; the reviewer was sent the correction (14 new, 16 pre-existing) during the round.</p>
-<table>
+<div class="tbl-scroll wide"><table class="data md">
 <thead>
 <tr>
 <th>id</th>
@@ -1035,12 +1035,12 @@ the wrong way round; the reviewer was sent the correction (14 new, 16 pre-existi
 <td>FIXED: data/schemes for Phases 1 to 8, the phase directories for Phases 9 to 12</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <p>Checks: paper rebuilt (62 Phase 12 statements) and linted; long form rebuilt; committed as 08495ecd; candidate rebuilt there
 (11,316 files, 58 left out, 149 report inputs, ledger count 571); README and REPRODUCE pass the prose linter.</p>
 <h2 id="round-3-18-november-2026-verdict-approve-0-blockers-0-should-1-nit">Round 3 (18 November 2026, verdict APPROVE, 0 blockers, 0 should, 1 nit)</h2>
 <p>Same reviewer, resumed; read files only. S14 to S17 confirmed fixed.</p>
-<table>
+<div class="tbl-scroll wide"><table class="data md">
 <thead>
 <tr>
 <th>id</th>
@@ -1057,7 +1057,7 @@ the wrong way round; the reviewer was sent the correction (14 new, 16 pre-existi
 <td>FIXED: resolved once; git show and git ls-tree use that commit</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <p>Change set 9 closed with APPROVE after three rounds. The candidate archive is built in the workspace and not published;
 artifacts/ still holds version 1.2.</p>
 <h1 id="change-set-10-citations-of-the-paper-against-the-archive-repo_toolscheck_citationspy-build_paper_v9py-citation-edits-build_release_v13py-extra">Change set 10 (citations of the paper against the archive: repo_tools/check_citations.py, build_paper_v9.py citation edits, build_release_v13.py EXTRA)</h1>
@@ -1068,7 +1068,7 @@ cites (473 citations, none missing, on the candidate built at caac8b39).</p>
 <h2 id="round-1-18-november-2026-verdict-changes-0-blockers-5-should-7-nits">Round 1 (18 November 2026, verdict CHANGES, 0 blockers, 5 should, 7 nits)</h2>
 <p>Reviewer read files only (about 650 of the 5,044 lines of the paper, around the changed citations); it did not list the
 archive, so its membership statements rested on the lead's evidence and the checker output.</p>
-<table>
+<div class="tbl-scroll wide"><table class="data md">
 <thead>
 <tr>
 <th>id</th>
@@ -1151,7 +1151,7 @@ archive, so its membership statements rested on the lead's evidence and the chec
 <td>FIXED: the appendices are checked and reported (appendix-unresolved, not a failure; 19.1 says that they name files as the working notes of version 1.2 named them); more extensions; extension-less paths whose first part is a directory name of the archive; globs match part by part; the builder runs the checker on OUT.part before the rename</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <p>The wider checker found 15 further citations of the paper that no file of the archive matched. Six small files that version
 1.2 did not ship were added under its flattened names (data/&lt;run&gt;__control_flip.txt for four runs,
 phase2/logs/components__smirnov139__in_frame_of__hks139_c235e.txt, phase6/build_phase56.py); the paper now says 'not in the
@@ -1171,7 +1171,7 @@ and campaign/phase3/trackP/data/sym_k2_specs.json, from which the discrepancy ma
 <h2 id="round-2-18-november-2026-verdict-changes-0-blockers-3-should-7-nits">Round 2 (18 November 2026, verdict CHANGES, 0 blockers, 3 should, 7 nits)</h2>
 <p>Same reviewer, resumed; read files only (the paper rows of the checker output, not the 3,589 appendix rows; it did not list
 the archive or its bundles, so S13 and S15 were provisional until the lead listed them). S1 to S12 confirmed fixed.</p>
-<table>
+<div class="tbl-scroll wide"><table class="data md">
 <thead>
 <tr>
 <th>id</th>
@@ -1242,7 +1242,7 @@ the archive or its bundles, so S13 and S15 were provisional until the lead liste
 <td>FIXED: README 'and by 7 files of Phases 1 to 6 that the paper cites and version 1.2 did not ship'; docstring 'five run files ... and two programs'</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <p>Also changed by the lead: 19.1 'those four directories' became 'the directories of Phases 9 to 12', since the new sentences
 had moved the antecedent. Checks: paper rebuilt (91 Phase 12 statements) and linted (0 problems); long form rebuilt (64
 appendix findings, as in version 1.2); committed as 0fb76f70; candidate rebuilt there (11,323 files: 2,399 from the new
@@ -1252,7 +1252,7 @@ citations, no failure, 15 elsewhere, 281 appendix names unresolved; README lints
 <p>Same reviewer, resumed; read files only (the paper rows of the checker output, partly; it did not list the archive or
 compare the duplicate copies it named). S13 to S22 confirmed fixed. The code review loop default is three rounds; change set 10
 is the release gate, so a fourth round was run under the five-round allowance for correctness-critical code.</p>
-<table>
+<div class="tbl-scroll wide"><table class="data md">
 <thead>
 <tr>
 <th>id</th>
@@ -1299,7 +1299,7 @@ is the release gate, so a fourth round was run under the five-round allowance fo
 <td>FIXED: a missing id exits 2 with the member named; a token that begins like an HKS label but misses the pattern is a label check and fails as missing</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <p>Checks: paper rebuilt (96 Phase 12 statements) and linted (0 problems); long form rebuilt; committed as 4634a572; candidate
 rebuilt there (11,323 files, 7 extra, 58 left out, 149 report inputs, ledger count 571), the checker of HEAD inside the
 build: 4,690 citations, no failure; for review 16 elsewhere (the 15 of round 2 and the inherited bundle
@@ -1307,7 +1307,7 @@ lane_b_handover.tgz named in Section 4) and 4 ambiguous in the paper (86 in the 
 <h2 id="round-4-18-november-2026-verdict-changes-0-blockers-2-should-4-nits">Round 4 (18 November 2026, verdict CHANGES, 0 blockers, 2 should, 4 nits)</h2>
 <p>Same reviewer, resumed; read files only (parts of the paper rows; it did not list the archive or compare contents). S23 to
 S28 confirmed fixed.</p>
-<table>
+<div class="tbl-scroll wide"><table class="data md">
 <thead>
 <tr>
 <th>id</th>
@@ -1354,7 +1354,7 @@ S28 confirmed fixed.</p>
 <td>FIXED: tokens beginning with classic/ are label candidates and fail when not in the collection</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <p>Also found by the lead: version 1.2 put a documentation header (with File and Identical copies lines) in front of its
 programs, so byte digests made identical copies look different. Contents are now compared with line ends normalised and
 without that header; 19.1 says that such copies count as the same file. With it the paper has 1 ambiguous row (the
@@ -1367,7 +1367,7 @@ differs; 276 appendix names unresolved.</p>
 <p>Same reviewer, resumed; read files only (TSV rows 12-191, 640-699 and 1038-1051; no listing of the archive). S29 to S34
 confirmed fixed, and the partial decline of S33 accepted. The reviewer found that the header rule cannot make copies whose
 code differs compare equal.</p>
-<table>
+<div class="tbl-scroll wide"><table class="data md">
 <thead>
 <tr>
 <th>id</th>
@@ -1414,7 +1414,7 @@ code differs compare equal.</p>
 <td>FIXED: locations keep the chain (outer!inner!member); names are matched on the last part</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <p>Checks: paper rebuilt (100 Phase 12 statements) and linted (0 problems); long form rebuilt; committed as b61a42a5; candidate
 rebuilt there (11,323 files, 7 extra, 58 left out, 149 report inputs, ledger count 571), the checker of HEAD inside the
 build: 4,698 citations, no failure; for review in the paper 17 elsewhere, 1 ambiguous, 9 bundle versions, 16 inherited
@@ -1429,7 +1429,7 @@ comment '# change set 11' in build_paper_v9.py (Sections 6.5.4, 6.9, 7.3.4, 12.4
 <p>Reviewer read files only (the logs, cases.json, gfpbbsym.py, parts of the paper). It recounted all 45 cases by hand and
 confirmed 20 empty without a cap, 10 for every multiplier, 2 only under the cap and 23 open, equal to the cases of track P;
 from the FREEW branch of gfpbbsym.py it confirmed that every standard solution is a gauge-free one.</p>
-<table>
+<div class="tbl-scroll wide"><table class="data md">
 <thead>
 <tr>
 <th>id</th>
@@ -1518,7 +1518,7 @@ from the FREEW branch of gfpbbsym.py it confirmed that every standard solution i
 <td>FIXED: 20.7 cites phase2/code/gfpbbsym.py and states the argument</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <p>Also changed by the lead: ERRATA.md gains Section 7 (corrections made for version 1.3: this count, the files said to be
 absent, the citations); the release takes ERRATA.md from HEAD only if it begins with the errata of version 1.2, and the
 README and the paper's title block say that the corrections to versions 1.0, 1.1 and 1.2 are listed there; 20.7 cites the
@@ -1528,7 +1528,7 @@ checker inside the build: 4,707 citations, no failure.</p>
 <h2 id="round-2-18-november-2026-verdict-changes-0-blockers-1-should-6-nits">Round 2 (18 November 2026, verdict CHANGES, 0 blockers, 1 should, 6 nits)</h2>
 <p>Same reviewer, resumed; read files only. S1 to S13 confirmed fixed; it read the J6 case list and README and found both as
 the paper states.</p>
-<table>
+<div class="tbl-scroll wide"><table class="data md">
 <thead>
 <tr>
 <th>id</th>
@@ -1581,13 +1581,13 @@ the paper states.</p>
 <td>FIXED: rebuilt at f3172bf4</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <p>Checks: paper rebuilt and linted (0 problems); ERRATA lints clean; committed as f3172bf4; candidate rebuilt there with the
 citation check inside the build (no failure), ERRATA.md in the archive equal to HEAD's, README with the new sentence.</p>
 <h2 id="round-3-18-november-2026-verdict-approve-0-blockers-0-should-1-nit-1">Round 3 (18 November 2026, verdict APPROVE, 0 blockers, 0 should, 1 nit)</h2>
 <p>Same reviewer, resumed; read files only. S14 to S20 confirmed fixed; it placed the multiplier-file statement in 17.3.5 and
 found the J6 case list's digest equal to that of track P's cases.json.</p>
-<table>
+<div class="tbl-scroll wide"><table class="data md">
 <thead>
 <tr>
 <th>id</th>
@@ -1604,7 +1604,7 @@ found the J6 case list's digest equal to that of track P's cases.json.</p>
 <td>FIXED: 'Section 19.1 of paper version 1.3'</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <p>Change set 11 closed with APPROVE after three rounds.</p>
 <h1 id="change-set-12-make_report12py-end-of-the-long-run-21-november-2026">Change set 12: make_report12.py, end of the long run (21 November 2026)</h1>
 <p>Change: the generator printed 'The long strict run produced events (Section 3), so Phase 12 is not complete.' for any
@@ -1616,7 +1616,7 @@ a single Phase 12 walk at 138 to G02 where the long-run walk is now also named.<
 <h2 id="round-1-21-november-2026-verdict-approve-score-8-0-blockers-0-should-5-nits">Round 1 (21 November 2026, verdict APPROVE, score 8, 0 blockers, 0 should, 5 nits)</h2>
 <p>Code reviewer read the diff, the registration excerpt, ledger entry 595 and the generated paragraphs, and read the file;
 nothing was executed.</p>
-<table>
+<div class="tbl-scroll wide"><table class="data md">
 <thead>
 <tr>
 <th>id</th>
@@ -1657,10 +1657,10 @@ nothing was executed.</p>
 <td>FIXED: both walks named; 'the first strict 138'; one sentence in Section 2.1</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <h2 id="round-2-21-november-2026-verdict-approve-score-9-0-blockers-0-should-4-new-nits">Round 2 (21 November 2026, verdict APPROVE, score 9, 0 blockers, 0 should, 4 new nits)</h2>
 <p>Same reviewer, resumed; R1 to R5 confirmed resolved; nothing was executed.</p>
-<table>
+<div class="tbl-scroll wide"><table class="data md">
 <thead>
 <tr>
 <th>id</th>
@@ -1695,10 +1695,10 @@ nothing was executed.</p>
 <td>FIXED except (d): 36 is the registered block size, unit 10 is named from ledger 595</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <h2 id="round-3-21-november-2026-verdict-approve-score-9-0-blockers-0-should-2-new-nits">Round 3 (21 November 2026, verdict APPROVE, score 9, 0 blockers, 0 should, 2 new nits)</h2>
 <p>Same reviewer, resumed; R6 to R9 confirmed resolved; nothing was executed.</p>
-<table>
+<div class="tbl-scroll wide"><table class="data md">
 <thead>
 <tr>
 <th>id</th>
@@ -1721,7 +1721,7 @@ nothing was executed.</p>
 <td>FIXED (a): neutral fallback 'and in the long run (Section 3)' when long-run lifts exist but the gate fails; (b) not changed (cost is negligible)</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <p>Change set 12 closed with APPROVE after three rounds. make_report12.py SHA-256 cb053ca6cbc6b57e7ee178f691831eb01644000ebab7f1253fcb86f5d19478f8.</p>
 <h1 id="change-set-14-build_paper_v9py-for-q5-phase-14-and-the-library-results-change-set-13-reviewed-with-it-22-november-2026">Change set 14: build_paper_v9.py for Q5, Phase 14 and the library results; change set 13 reviewed with it (22 November 2026)</h1>
 <p>Change set 14 makes the paper builder read the Q5 harvests (results/Q5/<em>/harvest.json and lc_u</em>/lift_classify.jsonl) and
@@ -1732,7 +1732,7 @@ set 13 (commit 62b57e21: the erratum to entry 449, the second walk at 138, the P
 release) had not been reviewed; it was reviewed in rounds 3 and 4. The reviewer's sandbox could not start a shell or file
 a structured report, so every round was static and the findings came in prose.</p>
 <h2 id="round-1-22-november-2026-verdict-changes-0-blockers-3-should-8-nits">Round 1 (22 November 2026, verdict CHANGES, 0 blockers, 3 should, 8 nits)</h2>
-<table>
+<div class="tbl-scroll wide"><table class="data md">
 <thead>
 <tr>
 <th>id</th>
@@ -1767,10 +1767,10 @@ a structured report, so every round was static and the findings came in prose.</
 <td>FIXED: entry numbers from the ledger by method id; one Q5 test; sentence reworded; registration wording; p14 test; 'from entry 579 on, also for Phases 13 and 14'</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <h2 id="round-2-22-november-2026-verdict-approve-0-blockers-0-should-7-nits">Round 2 (22 November 2026, verdict APPROVE, 0 blockers, 0 should, 7 nits)</h2>
 <p>Same reviewer, resumed; S1 to S3 resolved.</p>
-<table>
+<div class="tbl-scroll wide"><table class="data md">
 <thead>
 <tr>
 <th>id</th>
@@ -1823,10 +1823,10 @@ a structured report, so every round was static and the findings came in prose.</
 <td>FIXED: only the entries of the closed C questions</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <h2 id="round-3-22-november-2026-verdict-changes-0-blockers-2-should-4-nits">Round 3 (22 November 2026, verdict CHANGES, 0 blockers, 2 should, 4 nits)</h2>
 <p>Change set 13 added to the review in this round.</p>
-<table>
+<div class="tbl-scroll wide"><table class="data md">
 <thead>
 <tr>
 <th>id</th>
@@ -1873,9 +1873,9 @@ a structured report, so every round was static and the findings came in prose.</
 <td>FIXED for the reason and the caveat; DECLINED for the counts (16, 19, 4,461: Q0 rows and the Phase 11 report, checked against entries 580 and 581; a follow-up)</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <h2 id="round-4-22-november-2026-verdict-approve-0-blockers-0-should-1-nit">Round 4 (22 November 2026, verdict APPROVE, 0 blockers, 0 should, 1 nit)</h2>
-<table>
+<div class="tbl-scroll wide"><table class="data md">
 <thead>
 <tr>
 <th>id</th>
@@ -1892,7 +1892,7 @@ a structured report, so every round was static and the findings came in prose.</
 <td>FIXED after the round (text only): phase13_patterns and phase14_cores, the ledger's entries of Phases 12 to 14, the size rule for Phases 9 to 14</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <p>Change sets 13 and 14 closed with APPROVE after four rounds.</p>
 <h1 id="change-set-15-build_paper_v9py-and-build_release_v13py-for-phase-15-the-q0-erratum-counts-read-from-data-22-november-2026">Change set 15: build_paper_v9.py and build_release_v13.py for Phase 15; the Q0 erratum counts read from data (22 November 2026)</h1>
 <p>Change set 15 makes the paper builder read the Phase 15 reports (optional ninth argument: hit reports of summarize15.py,
@@ -1903,7 +1903,7 @@ from entry 449 (S18 of change set 14). The release builder adds phase15_lib. Wit
 byte-identical to the change set 14 build. Same reviewer as change set 14, resumed; static review, findings in prose.</p>
 <h2 id="round-1-22-november-2026-verdict-changes-0-blockers-3-should-3-nits">Round 1 (22 November 2026, verdict CHANGES, 0 blockers, 3 should, 3 nits)</h2>
 <p>S18 of change set 14 resolved.</p>
-<table>
+<div class="tbl-scroll wide"><table class="data md">
 <thead>
 <tr>
 <th>id</th>
@@ -1950,10 +1950,10 @@ byte-identical to the change set 14 build. Same reviewer as change set 14, resum
 <td>CHECKED: folders stay in the node tree as for Phases 13 and 14; the 152 HIT files and 142 per-pattern summaries added (results/B3_hit_files_20261122.tgz) with an exact re-check, 152 of 152 valid, rank 23, support 138</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <h2 id="round-2-22-november-2026-verdict-approve-0-blockers-0-should-1-nit">Round 2 (22 November 2026, verdict APPROVE, 0 blockers, 0 should, 1 nit)</h2>
 <p>S20 to S25 resolved.</p>
-<table>
+<div class="tbl-scroll wide"><table class="data md">
 <thead>
 <tr>
 <th>id</th>
@@ -1970,7 +1970,7 @@ byte-identical to the change set 14 build. Same reviewer as change set 14, resum
 <td>FIXED: verb chosen by the count</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <p>Change set 15 closed with APPROVE after two rounds.</p>
 <h1 id="change-set-16-build_paper_v9py-for-phase-15-complete-phase-13-q3-at-its-cap-and-the-phase-16-registration-24-november-2026">Change set 16: build_paper_v9.py for Phase 15 complete, Phase 13 Q3 at its cap and the Phase 16 registration (24 November 2026)</h1>
 <p>Change set 16 makes the paper builder read check_B4_out.json (check_B4.py against the prediction of entry 608) and state
@@ -1979,7 +1979,7 @@ separators in CPU hours; reports Q3 as a sample ended at its CPU cap (entry 613)
 and Phases 13 to 16 in the title block and the ledger sentence; and adds a registration paragraph for Phase 16 from
 entries 609 and 614. Same reviewer, resumed; static review, findings in prose.</p>
 <h2 id="round-1-24-november-2026-verdict-changes-0-blockers-2-should-3-nits">Round 1 (24 November 2026, verdict CHANGES, 0 blockers, 2 should, 3 nits)</h2>
-<table>
+<div class="tbl-scroll wide"><table class="data md">
 <thead>
 <tr>
 <th>id</th>
@@ -2020,10 +2020,10 @@ entries 609 and 614. Same reviewer, resumed; static review, findings in prose.</
 <td>FIXED: 'Phases 13 to 16' when PREREG16.pin exists</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <h2 id="round-2-24-november-2026-verdict-changes-0-blockers-1-should-1-nit">Round 2 (24 November 2026, verdict CHANGES, 0 blockers, 1 should, 1 nit)</h2>
 <p>S27 to S31 resolved.</p>
-<table>
+<div class="tbl-scroll wide"><table class="data md">
 <thead>
 <tr>
 <th>id</th>
@@ -2046,7 +2046,7 @@ entries 609 and 614. Same reviewer, resumed; static review, findings in prose.</
 <td>FIXED: T described as registered, the strata limited to removed support at most 37 within the cap, 38 to 42 named as excluded</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <h2 id="round-3-24-november-2026-verdict-approve-no-findings">Round 3 (24 November 2026, verdict APPROVE, no findings)</h2>
 <p>S32 and S33 resolved. Change set 16 closed with APPROVE after three rounds.</p>
 </article>
@@ -2054,7 +2054,7 @@ entries 609 and 614. Same reviewer, resumed; static review, findings in prose.</
 </div>
 <footer class="foot">
 <div class="foot-inner">
-<p>Built from commit <a href="https://github.com/sarang-kernel/mm3x3-sparse-schemes/tree/5148c82b0da3987cf98d650ec33b8c1ebc5b2d24"><code>5148c82b0da3</code></a> of <a href="https://github.com/sarang-kernel/mm3x3-sparse-schemes">sarang-kernel/mm3x3-sparse-schemes</a>, committed 16 December 2026, 05:33 UTC. Code is under the MIT licence; data, text and records are under CC BY 4.0. <a href="../../../cite.html">How to cite</a>.</p>
+<p>Built from commit <a href="https://github.com/sarang-kernel/mm3x3-sparse-schemes/tree/8ca745ab15cf83da6acc03a0d02b44e91a723188"><code>8ca745ab15cf</code></a> of <a href="https://github.com/sarang-kernel/mm3x3-sparse-schemes">sarang-kernel/mm3x3-sparse-schemes</a>, committed 16 December 2026, 06:34 UTC. Code is under the MIT licence; data, text and records are under CC BY 4.0. <a href="../../../cite.html">How to cite</a>.</p>
 </div>
 </footer>
 </body>

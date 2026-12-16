@@ -64,7 +64,7 @@
 <li><a href="appendix-f.html" data-slug="appendix-f">Appendix F. Scheme files and programs</a></li>
 </ol></aside>
 <main id="main" class="main">
-<p class="crumbs"><a href="index.html">Campaign report, version 1.4.1</a> / 19. Phase 15: support-138 schemes near the library, and five-product rebuilds of the lowest library patterns. Source: <a href="https://github.com/sarang-kernel/mm3x3-sparse-schemes/blob/5148c82b0da3987cf98d650ec33b8c1ebc5b2d24/campaign/phase12_gpu/paper/PAPER.md">campaign/phase12_gpu/paper/PAPER.md</a></p><details class="onpage" open><summary>In this section</summary><ol><li><a href="#sec-19-1">19.1 Why this phase</a></li><li><a href="#sec-19-2">19.2 Questions</a></li><li><a href="#sec-19-3">19.3 Instrument, driver, pilots and controls</a></li><li><a href="#sec-19-4">19.4 Registration and review</a></li><li><a href="#sec-19-5">19.5 Results: B3 and the overlap check</a></li><li><a href="#sec-19-6">19.6 Results: B4</a></li><li><a href="#sec-19-7">19.7 Results: L5</a></li><li><a href="#sec-19-8">19.8 What Phase 15 establishes, and what it does not</a></li><li><a href="#sec-19-9">19.9 Failures, errors and corrections</a></li><li><a href="#sec-19-10">19.10 How Phase 15 led to Phase 16</a></li></ol></details><h2 id="sec-19">19. Phase 15: support-138 schemes near the library, and five-product rebuilds of the lowest library patterns</h2>
+<p class="crumbs"><a href="index.html">Campaign report, version 1.4.1</a> / 19. Phase 15: support-138 schemes near the library, and five-product rebuilds of the lowest library patterns. Source: <a href="https://github.com/sarang-kernel/mm3x3-sparse-schemes/blob/8ca745ab15cf83da6acc03a0d02b44e91a723188/campaign/phase12_gpu/paper/PAPER.md">campaign/phase12_gpu/paper/PAPER.md</a></p><details class="onpage" open><summary>In this section</summary><ol><li><a href="#sec-19-1">19.1 Why this phase</a></li><li><a href="#sec-19-2">19.2 Questions</a></li><li><a href="#sec-19-3">19.3 Instrument, driver, pilots and controls</a></li><li><a href="#sec-19-4">19.4 Registration and review</a></li><li><a href="#sec-19-5">19.5 Results: B3 and the overlap check</a></li><li><a href="#sec-19-6">19.6 Results: B4</a></li><li><a href="#sec-19-7">19.7 Results: L5</a></li><li><a href="#sec-19-8">19.8 What Phase 15 establishes, and what it does not</a></li><li><a href="#sec-19-9">19.9 Failures, errors and corrections</a></li><li><a href="#sec-19-10">19.10 How Phase 15 led to Phase 16</a></li></ol></details><h2 id="sec-19">19. Phase 15: support-138 schemes near the library, and five-product rebuilds of the lowest library patterns</h2>
 <p>Phase 15 was registered on 22 November 2026 and ran from 22 to 24 November 2026 on the shared node, beside Phases 13 and 14. It used the instrument of Phase 14 without change and asked two questions about the library of Section <a class="xref" href="s18.html#sec-18-3">18.3</a>: whether a support-138 scheme off R's pattern keeps the supports of 20 or 19 products of a library pattern, and whether the 27 library patterns of support 139 to 141 are rigid at budget 137 with five freed products. The registration is campaign/phase15_lib/PREREG_phase15.md, pinned in ledger entry 606; the results are entries 607, 608, 610, 611 and 612; the review record is process/REVIEW_phase15.md. Paths in this section are relative to campaign/phase15_lib.</p>
 <h3 id="sec-19-1">19.1 Why this phase</h3>
 <p>Phase 14 completed the library questions at budget 137 with three and four freed products, and its registration named two omissions: budget 138 on library patterns, and five or more freed products (Section <a class="xref" href="s18.html#sec-18-10">18.10</a>). Both have a reason of their own.</p>
@@ -72,7 +72,7 @@
 <p>Five freed products were registered only for the 27 library patterns of support 139 to 141 (L000 to L026). These need the smallest drop of support to reach 137. The registration estimated at least 1,860 CPU-h for the 27 patterns, from a mean of 7.5 CPU-s per freed set (the samples of Section <a class="xref" href="s19.html#sec-19-3">19.3</a> gave 9.0 s on L000 and 6.0 s on L022). It gave the figure as a lower bound because the sampled sets were all UNSAT and sets with admissible patterns cost more; a mean of two samples is not a strict bound. The patterns of support 142 to 145 were left for a later registration.</p>
 <h3 id="sec-19-2">19.2 Questions</h3>
 <p>Table 19.1 lists the questions in run order.</p>
-<table>
+<div class="tbl-scroll wide"><table class="data md">
 <thead>
 <tr>
 <th>id</th>
@@ -109,7 +109,7 @@
 <td>40 CPU-h per pattern; no pattern started after 900 CPU-h in all</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <p>Table 19.1 shows the three questions; L014 is the one pattern of the 27 with two automorphisms.</p>
 <p>A freed set is decided as in Phase 14. At budget 138, a residual pattern for which the pattern solver returns a scheme that <code>t2core.valid_exact</code> accepts with support at most 138 is SOLVED; the scheme is written to the set's HIT file, and the other residual patterns of the set are still decided. The program <a class="path" href="../code/campaign/phase15_lib/summarize15.py.html"><code>summarize15.py</code></a> re-checks every SOLVED scheme exactly and classifies it by its canonical pattern key as R's pattern, the support-139 pattern or new. A SOLVED row counts as &quot;R only&quot; when its enumeration was exhausted (no cap reason), all its SOLVED patterns are valid support-138 schemes with R's key, and every other pattern of the row is refuted. A library pattern is B-complete when every final row is UNSAT, ALL_REFUTED or &quot;R only&quot;, there is no new hit and no contradiction, and every row with cores has the second solver's UNSAT. A contradiction is a SOLVED scheme that fails the re-check, has a support other than 138, or lies on the support-139 pattern. For a B-complete pattern P the statement reads: every scheme of rank at most 23 (freed products may vanish) and support at most 138 over F that keeps the supports of any <span class="math-i">\(23 - k\)</span> products of P has R's support pattern, up to the pattern maps, or &quot;no such scheme exists&quot; when P has no SOLVED row. The L5 statement has the form of Phase 14 with 18 kept products.</p>
 <h3 id="sec-19-3">19.3 Instrument, driver, pilots and controls</h3>
@@ -118,7 +118,7 @@
 <p>The pilots ran from 05:33Z to 05:37Z on 22 November and were not scored. B3 on L000, L003, L030 and L100 decided 7,084 freed sets in 6,551 CPU-s, 0.92 s per set; L000 gave 21 SOLVED sets and L003 one, every SOLVED scheme exact, of support 138 and on R's pattern, and L030 and L100 were all UNSAT. Samples of 64 seeded freed quintuples at budget 137 were all UNSAT on L000 (9.0 s per set) and on L022 (6.0 s per set). A synthetic control (<a class="path" href="../code/campaign/phase15_lib/t15_synth.py.html"><code>t15_synth.py</code></a>) changed five SOLVED rows of a pilot copy, one each into the support-139 scheme, a capped row, a 0/1 pattern file in place of a scheme, an invalid scheme and an undecided extra pattern, and added an invalid HIT file; the report gave the expected verdict (not B-complete, 16 &quot;R only&quot;, 1 new, 1 capped, 4 open, 3 contradictions). On an unchanged copy with a dummy key in place of R's, standing in for a genuine support-138 hit off R's pattern, it reported 21 new hits and no contradiction. A rehearsal of the yield path on L141 wrote a STOP by hand at 07:29:00Z, 41 s after the start; the pass of <code>run_q14.sh</code> ended 10 s later, at 07:29:10Z, with 352 sets done (results/dev/rehearse15.out, which does not record the end times of the shards themselves), and after the STOP was renamed the second pass completed the question (1,771 UNSAT, 0.427 CPU-h). The driver's own yield functions were run by <a class="path" href="../code/campaign/phase15_lib/t15_yield.sh.html"><code>t15_yield.sh</code></a> in 12 checks over six scenarios. A separate planning pilot on the desktop, a focused local search on the Brent equations modulo 3, found no valid rank-23 scheme from random starts even without a support cap (pilots/sls/README.md); no GPU question was registered.</p>
 <h3 id="sec-19-4">19.4 Registration and review</h3>
 <p>The registration went through three review rounds. Table 19.2 gives the verdicts.</p>
-<table>
+<div class="tbl-scroll wide"><table class="data md">
 <thead>
 <tr>
 <th>round</th>
@@ -147,13 +147,13 @@
 <td>APPROVE, 9</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <p>Table 19.2 shows that approval came in the third round. The reviews of round 1 were by reading only: the reviewers did not run the code, and they sent their findings in prose.</p>
 <p>The main changes were these. All three reviewers found that a SOLVED row whose enumeration had stopped at a cap would have counted as &quot;R only&quot;; such rows now count as capped and open. The hand-over of worker slots to Phase 14 was made checkable, with the watcher, the anchored detection of Phase 14's driver and the three-check rule. A support-137 scheme found at budget 138 had no alert or verification rule; it now halts the driver after an alert and follows the verification rule of L5. The caps of L5 and B4 were raised to 3,000 and 900 CPU-h, because the first estimates were not lower bounds. The synthetic control and the dummy-key control were added so that the result-bearing branches of the report had been run, and the yield path was rehearsed on the node. One suggestion was not adopted: re-solving every SOLVED row with the second solver was left as a follow-up.</p>
 <h3 id="sec-19-5">19.5 Results: B3 and the overlap check</h3>
 <p>B3 ran from 08:14:24Z to 09:38:52Z on 22 November and used 65.21 CPU-h. It decided all 248,002 representatives: 247,846 UNSAT, 152 SOLVED and 4 ALL_REFUTED. The 4 cores lie on L001 and L002, and glucose4 confirmed the 4 core-closed sets and a sample of 2,518 UNSAT sets with no disagreement. No pattern reached its cap. The 152 SOLVED sets lie on 12 patterns, L000, L003, L004, L005, L014, L015, L016, L017, L018, L036, L037 and L038, of supports 139 (1 pattern), 140 (3), 141 (5) and 142 (3). Each is a valid support-138 scheme with R's support pattern up to the pattern maps; none is on a new pattern and none on the support-139 pattern. Every pattern is B-complete with field class every field. Hence, for each library pattern P, every scheme of rank at most 23 and support at most 138 over any field that keeps the supports of any 20 products of P has R's support pattern; for the 12 patterns above such schemes exist, and for the other 130 none exists (entry 607; results/hits_B3_20261122T093852Z.json).</p>
 <p>To check B3 independently, we computed on the desktop, from the pattern files alone, how much each library pattern overlaps an image of R's pattern (entry 608; overlap_check.py). The principle is this: a freed set F of a library pattern P has a solution on R's pattern at budget 138 exactly when the products of P outside F all lie in one image of R's pattern. The 1,296 pattern maps give 648 distinct images of R's pattern. Table 19.3 gives the largest overlaps.</p>
-<table>
+<div class="tbl-scroll wide"><table class="data md">
 <thead>
 <tr>
 <th>largest overlap with an image of R's pattern (products)</th>
@@ -182,7 +182,7 @@
 <td>the other 127</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <p>Table 19.3 shows that 15 library patterns share 18 or more products with R's pattern and that the others share at most 13.</p>
 <p>With three freed products, a pattern of overlap 21 has a solution for every freed set that contains its 2 unmatched products and one of the 21 matched ones, 21 sets in all; a pattern of overlap 20 has exactly one, the set of its 3 unmatched products; patterns of lower overlap have none. B3 agrees exactly: SOLVED sets on R's pattern at precisely the 12 patterns of overlap at least 20, 21 orbit representatives for each pattern of overlap 21 and 1 for each pattern of overlap 20 (L014 and L037 have 2 automorphisms), and none elsewhere. Before B4 started, the same computation was written down as a prediction for four freed products: SOLVED sets on R's pattern at exactly 14 patterns, 210 orbit representatives for each of the 7 patterns of overlap 21, 20 for L003, L016 and L017, 11 for L014 and L037, and 1 for L034 and L035, 1,554 in all. Any other count would contradict the solver or the computation. The prediction is an independent positive control of the instrument at budget 138: it states the solutions that the instrument must find.</p>
 <h3 id="sec-19-6">19.6 Results: B4</h3>
@@ -202,7 +202,7 @@
 </div>
 <footer class="foot">
 <div class="foot-inner">
-<p>Built from commit <a href="https://github.com/sarang-kernel/mm3x3-sparse-schemes/tree/5148c82b0da3987cf98d650ec33b8c1ebc5b2d24"><code>5148c82b0da3</code></a> of <a href="https://github.com/sarang-kernel/mm3x3-sparse-schemes">sarang-kernel/mm3x3-sparse-schemes</a>, committed 16 December 2026, 05:33 UTC. Code is under the MIT licence; data, text and records are under CC BY 4.0. <a href="../cite.html">How to cite</a>.</p>
+<p>Built from commit <a href="https://github.com/sarang-kernel/mm3x3-sparse-schemes/tree/8ca745ab15cf83da6acc03a0d02b44e91a723188"><code>8ca745ab15cf</code></a> of <a href="https://github.com/sarang-kernel/mm3x3-sparse-schemes">sarang-kernel/mm3x3-sparse-schemes</a>, committed 16 December 2026, 06:34 UTC. Code is under the MIT licence; data, text and records are under CC BY 4.0. <a href="../cite.html">How to cite</a>.</p>
 </div>
 </footer>
 </body>

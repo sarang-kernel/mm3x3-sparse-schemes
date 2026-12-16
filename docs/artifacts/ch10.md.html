@@ -26,7 +26,7 @@
 <div class="frame no-side">
 
 <main id="main" class="main">
-<p class="crumbs"><a href="../index.html">Documents</a> / <a href="../../files/artifacts/index.html">artifacts</a> / ch10.md</p><p class="meta">62.7 KB. <a href="https://github.com/sarang-kernel/mm3x3-sparse-schemes/blob/5148c82b0da3987cf98d650ec33b8c1ebc5b2d24/artifacts/ch10.md">View on GitHub</a>, <a href="https://raw.githubusercontent.com/sarang-kernel/mm3x3-sparse-schemes/5148c82b0da3987cf98d650ec33b8c1ebc5b2d24/artifacts/ch10.md">raw Markdown</a>.</p><article class="doc"><h2 id="11-phase-6-clues-from-other-fields-barriers-and-the-four-139-classes">11. Phase 6: clues from other fields, barriers and the four 139 classes</h2>
+<p class="crumbs"><a href="../index.html">Documents</a> / <a href="../../files/artifacts/index.html">artifacts</a> / ch10.md</p><p class="meta">62.7 KB. <a href="https://github.com/sarang-kernel/mm3x3-sparse-schemes/blob/8ca745ab15cf83da6acc03a0d02b44e91a723188/artifacts/ch10.md">View on GitHub</a>, <a href="https://raw.githubusercontent.com/sarang-kernel/mm3x3-sparse-schemes/8ca745ab15cf83da6acc03a0d02b44e91a723188/artifacts/ch10.md">raw Markdown</a>.</p><article class="doc"><h2 id="11-phase-6-clues-from-other-fields-barriers-and-the-four-139-classes">11. Phase 6: clues from other fields, barriers and the four 139 classes</h2>
 <h3 id="111-motivation-documents-and-scoring">11.1 Motivation, documents and scoring</h3>
 <p>Phase 6 ran from 20 to 21 October 2026. At its start, Phases 1 to 5 had examined the neighbourhoods of all known schemes with exact solvers, with walkers and with a scored sweep of methods not tried before (Sections 5 to 10). None of this work had produced a rank-23 scheme of support below 138 or any scheme of rank 22, and much of it had been carried out modulo a small prime. Phase 6 began from an analogy. Shortest-vector problems are attacked through semidefinite programming (SDP) relaxations, which replace a hard discrete problem by a convex problem that a standard solver can handle. If a reformulation of this kind, or another idea from physics, quantum physics, biology or chemistry, exposed structure that the finite-field searches could not see, it would open a route that the earlier phases had not tried. We then widened the search for ideas to any field at all, including crafts, arts and games. For every idea we recorded the mechanism in its own field, an honest mapping onto the Brent system, and its yield: a new test, a confirmation of something already known, or nothing. The working question of the phase was which of these ideas could be turned into a well-posed computation.</p>
 <p>Three documents hold the material. The note on clues from the sciences and from SDP reformulations contains one new experiment (results/CLUES_cross_field.md). The wide catalogue records 30 analogies from crafts, arts, games and everyday fields (results/IMAGINATION_catalogue.md). The result file collects every computation of the phase (results/RESULT_phase6.md), and the code and runs are under phase6/. Three analogies became computations: the height of the barrier between basins (Section 11.4), the census of basins (Section 11.5) and a move borrowed from knot theory, which was decided on paper. The census then raised new questions, and these led to the remaining experiments of the phase: an exact classification of the known support-139 schemes, an exact flip search over the dyadic rationals, four-product rebuild certificates, a longer run of irreducible symmetry ansätze at rank 22, an exact theorem about symmetries of order 13, and the completion of a Phase 4 sweep.</p>
@@ -50,7 +50,7 @@
 <p>The gate tested the whole instrument on a case with a known answer. The file new139_flip_of_138.txt holds a support-139 scheme that lies one flip away from the 138. From it, with caps 139 and 141, the excursion search reached the 138 (runs/SUP138_1.txt) with 23 of 23 products matched, in 191 s.</p>
 <h4 id="1142-the-depth-1-and-depth-2-ladders-from-smirnovs-139">11.4.2 The depth-1 and depth-2 ladders from Smirnov's 139</h4>
 <p>We ran a ladder of caps from Smirnov's 139, mod 3, at depth 1 and, for two pairs of caps, at depth 2.</p>
-<table>
+<div class="tbl-scroll wide"><table class="data md">
 <thead>
 <tr>
 <th>CAP/CAP24</th>
@@ -187,7 +187,7 @@
 <td>4729</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <p>The table shows that at every pair of caps and both depths the home set closed, and that no state reached from Smirnov's 139 shares a product with the 138.</p>
 <p>At every rung the home set found with excursions has exactly the size of the pure-flip component at the same cap, as computed by the pure-flip BFS of Phase 5 (method 111 of slice S2, flipbfs.c; Section 9). The excursions therefore return only to states already in the component. Millions of them came back to rank 23 (33,179,880 at the top depth-1 rung alone), and every one landed inside Smirnov's own basin. In total 895,443,394 excursions were tested; this is the sum of the ten rows. None produced a state of support at most 138 or a rank drop, and no reached state shares a single product with the 138. The minimum support reported is 140 at every rung (the start itself has support 139). The barrier between the two basins is therefore higher than every cap tested. For depth-1 excursions it is above support 158, with rank-24 states of support up to 156 allowed, and for depth-2 excursions it is above 143. The barrier runs took 2.7 CPU-h.</p>
 <p>The depth-2 rung at caps 150 and 150 needs a comment, because the archive texts disagree about it. A first depth-2 attempt at these caps exceeded a 50-minute wall, and the summary in the report and the prose of the result file still call this rung open. The table of the result file, however, lists a completed run at this rung. That run was launched detached after the first attempt had failed. It closed with 2,563 home states, 31,568,508 edges, 465,696,498 excursions tested and 31,511,108 returns to rank 23, in 2684 s, and its excursion count is part of the total of 895,443,394. One working-log entry labels the completed run with the settings of the dyadic program described in Section 11.4.3 (denominator 8, numerators at most 64 in absolute value). Its home set of 2,563 states equals the mod-3 component and is far smaller than any exact dyadic component (900,515 states already at cap 144), so we read it as the mod-3 run of the table. On that reading the barrier for depth-2 excursions is also above support 150. A reader who prefers the earlier text should treat that rung as open, since a run that exceeds its wall decides nothing.</p>
@@ -198,7 +198,7 @@
 <p>Arithmetic mod 3 identifies coefficient values that differ over the integers, for example 1 and 4, or 2 and -1. A closed mod-3 component is therefore a statement about F3 and not directly about exact schemes. The 138 has coefficients <span class="math-i">\(\pm 2^k\)</span> with <span class="math-i">\(k\)</span> from -3 to 3, so it lives in <span class="math-i">\(\mathbb{Z}[1/2]\)</span>, the ring of rationals whose denominators are powers of 2 (the dyadic rationals). An exact flip search over <span class="math-i">\(\mathbb{Z}[1/2]\)</span> tests the basin statement in the ring where the 138 actually lives. If the exact component of Smirnov's 139 contained the 138 or a state of lower support that the mod-3 graph had hidden, this search would show it.</p>
 <p>The program flipbfs_dy performs exact flips, and counts rank drops, on a grid in which every coefficient has the form <span class="math-i">\(n/8\)</span> with <span class="math-i">\(|n|\)</span> at most 64. This grid contains every coefficient of the 138, whose absolute values run from 1/8 to 8. Moves that leave the grid, and moves that exceed the cap, are rejected and counted. The machine's RAM limited a run to 1,500,000 states.</p>
 <p>At cap 145 the run was truncated at that limit after 4,127 s, with 25,731,517 edges, 213,252,599 rejections above the cap and 57,378,328 rejections outside the grid. The run was monitored while it ran. After 30 s it had visited 20,480 states, with a frontier of 71,076 states, 771,401 edges and a minimum support of 140. After about 716 s it had visited 413,696 states, with a frontier of 543,033 states and 11,787,219 edges, and the minimum support was still 140. At cap 144 the component closed within the limit: 900,515 states and 12,334,474 edges, in 2,899 s.</p>
-<table>
+<div class="tbl-scroll wide"><table class="data md">
 <thead>
 <tr>
 <th>support</th>
@@ -243,7 +243,7 @@
 <td>not allowed</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <p>The table shows how many states of each support the exact dyadic search reached from Smirnov's 139 at the two caps; the columns add up to 1,500,000 and 900,515 states.</p>
 <p>Neither run produced a state of support at most 138 or a rank drop, and neither reached the 138. The low end of both histograms (one 139, four 140s) coincides with the mod-3 component, which is a cross-check between the exact program and the mod-3 program. The exact graph fans out at support 141 and above because coefficient values that agree mod 3 are now distinguished. At cap 144 the statement over <span class="math-i">\(\mathbb{Z}[1/2]\)</span> is a closure, that is, a proof by complete enumeration within the dyadic grid with denominator 8 and numerators at most 64. At cap 145 the run is a sample and decides nothing beyond the states it saw. Closing cap 145 needs about 10 GB per 4 M states, and it remains an item for a larger machine.</p>
 <h3 id="115-the-basin-census">11.5 The basin census</h3>
@@ -253,7 +253,7 @@
 <p>The census had no separate gate. Two facts check its program: it is the program whose component sizes the excursion ladder reproduced at every cap, and one start, the 138 itself, has a known answer. The component of the 138 at cap 146 closed with 233 states and 1,952 edges and floor 138, as it must.</p>
 <h4 id="1152-results">11.5.2 Results</h4>
 <p>All 318 components closed. None hit the state limit and none hit the wall. The distribution of floors is as follows.</p>
-<table>
+<div class="tbl-scroll wide"><table class="data md">
 <thead>
 <tr>
 <th>floor support</th>
@@ -350,11 +350,11 @@
 <td>1</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <p>The table shows how many of the 318 starts have each floor support; only the 138's own start has a floor below 139.</p>
 <p>There were 0 rank drops over all components. Apart from the 138's own start, 0 starts reach support 138 or less. The maximum number of products shared with the 138 by any state in any other basin is 1. Of the 318 starts, 283 have a component that improves on the start support. Component sizes have median 2513 and maximum 962622 (the HKS class 12a5bde4n, start support 168, cap 175, 694.0 s). Laderman's scheme is isolated: its component at cap 161 has one state and no edges, and so has its cyclic BILR form. The three BILR starts of support 186, 186 and 201 lie above the 175 cap and record one-state components whose floor equals the start. The census used 2.02 CPU-h (phase6/census/).</p>
 <p>Sixteen starts other than the 138 have floor 139: Smirnov's 139, Lane A's 139, c235e and 13 HKS class representatives.</p>
-<table>
+<div class="tbl-scroll wide"><table class="data md">
 <thead>
 <tr>
 <th>start</th>
@@ -529,7 +529,7 @@
 <td>5.6</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <p>The table lists the sixteen starts whose basin floor is 139, with their caps, component sizes and edges; none of these basins shares more than one product with the 138.</p>
 <p>Eight starts have a component whose size equals that of Smirnov's component at the same cap (39, 81, 282, 769, 2,563, 6,231 and 9,733 states at caps 142, 143, 145, 147, 150, 153 and 155). Each is either Smirnov's basin itself or a basin with the same statistics. Identical statistics do not imply equivalence, as Section 11.7 shows: for example 11a4b3dk4n has the same component size as Smirnov's 139 at cap 150 but belongs to a different equivalence class.</p>
 <p>One figure of the phase had a scope error. The plot of floor support against start support (fig11_phase6.png) at first included starts whose support exceeded the cap of their run, such as the three BILR starts above 175, which distorted the picture of which basins reach below 139. We fixed it by keeping only rows whose start support is at most the cap, by stating &quot;within cap&quot; in the title and by marking each cap value on the axis. The rule we took from this is that a plot of capped walks must exclude starts that lie above their cap.</p>
@@ -565,7 +565,7 @@
 <h4 id="1175-four-product-rebuild-certificates-for-the-139-classes">11.7.5 Four-product rebuild certificates for the 139 classes</h4>
 <p>Once the classes were known to be distinct, the certificates that Smirnov's 139 and the 138 already had did not cover Lane A's class, c235e's class or class D. A four-product rebuild keeps 19 of the 23 products of a scheme fixed and uses a SAT solver to search for 4 new products that complete them to a valid rank-23 scheme of total support at most a budget. With budget 138, a satisfiable instance would have been a scheme of support at most 138 close to a 139, that is, a point. An unsatisfiable instance (UNSAT) is a proof that no such completion exists.</p>
 <p>The sweep rebuild4_sweep.py covers all C(23,4) = 8,855 four-subsets of the products (rebuild4/summary.json). Each instance is exact mod 3 and uses the campaign's calibrated encoder gf3lns_span with the solver glucose4 and a conflict budget of <span class="math-i">\(2 \cdot 10^8\)</span>; an instance that exhausts the budget would return LIMIT, which decides nothing. Each run had a gate: Smirnov's 139 with products 0 to 3 removed must be re-completed at budget 139. The gate returned SAT with support 139 and a valid scheme in every run. Midway through the sweeps, 2,348 of the 8,855 subsets for Lane A's 139 and 3,060 for c235e were done, all UNSAT, with medians of 10.305 s and 8.0 s. For class D, the first 32 log entries after 90 s were 31 UNSAT instances and one SAT, which was the gate at support 139 and not a sparser scheme. The class D sweep ran for about 8 hours of wall time (28,889 s).</p>
-<table>
+<div class="tbl-scroll wide"><table class="data md">
 <thead>
 <tr>
 <th>scheme</th>
@@ -602,7 +602,7 @@
 <td>69.35</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <p>The table shows that every four-subset of every new 139 class is UNSAT at budget 138, with no LIMIT verdicts, at a total cost of 65 CPU-h.</p>
 <p>The result is a theorem mod 3: no valid rank-23 scheme of support at most 138 shares 19 or more products with Lane A's 139, with c235e or with the class D representative. It holds also over <span class="math-i">\(\mathbb{Z}[1/2]\)</span> and over <span class="math-i">\(\mathbb{Z}_{(3)}\)</span>, the rationals whose denominators are not divisible by 3, because such schemes can be reduced mod 3. Every known support-139 class is therefore 4-product rigid at budget 138 mod 3. The certificate does not cover schemes that share 18 or fewer products with a 139, nor rings in which 3 is inverted.</p>
 <h3 id="118-rank-22-under-symmetry-and-the-phase-4-leftovers">11.8 Rank 22 under symmetry, and the Phase 4 leftovers</h3>
@@ -614,7 +614,7 @@
 <p>The Singer cycle excluded by an orbit equation. A representation-theoretic argument then settled the <span class="math-i">\(\mathbb{Z}_{13}\)</span> case without a SAT solver, using an exact computation of 140 seconds (phase6/z13_orbit/z13_orbit.py, z13_orbit_result.json). Let g generate the action, simultaneous conjugation by a Singer cycle. On the coordinates of a product it is a block-diagonal 27×27 matrix with three 9×9 blocks <span class="math-i">\(M_u\)</span>, <span class="math-i">\(M_v\)</span>, <span class="math-i">\(M_w\)</span>, each of order 13. The argument has four steps. First, a rank-one product <span class="math-i">\(a \otimes b \otimes c\)</span> fixed by g has each factor an eigenvector of its block, with eigenvalues in <span class="math-i">\(\mathbb{F}_3^* = \{1, -1\}\)</span> whose product is 1. The blocks have odd order, so -1 is not an eigenvalue, and every factor lies in the fixed space <span class="math-i">\(W_s = \mathrm{Fix}(M_s)\)</span>, which has dimension 3. The fixed part of any invariant scheme therefore lies in <span class="math-i">\(W_u \otimes W_v \otimes W_w\)</span>, of dimension 27. Second, every other orbit has size 13, so a scheme of rank below 26 has at most one such orbit. Zero orbits are impossible, because T does not lie in <span class="math-i">\(W^{\otimes 3}\)</span> (456 of its 729 coordinates survive the projection off <span class="math-i">\(W^{\otimes 3}\)</span>). Third, with exactly one orbit <span class="math-i">\(O = \sum_k g^k \cdot (a \otimes b \otimes c)\)</span>, the difference <span class="math-i">\(T - O\)</span> lies in <span class="math-i">\(W^{\otimes 3}\)</span>, which means <span class="math-i">\(\Phi(O) = \Phi(T)\)</span> for <span class="math-i">\(\Phi = I - P_u \otimes P_v \otimes P_w\)</span> with <span class="math-i">\(P_s = \sum_k M_s^k\)</span>. The averaging operator would normally carry a factor 1/13, but 13 is congruent to 1 mod 3, so <span class="math-i">\(P_s\)</span> is itself the projector onto the fixed space. For a fixed <span class="math-i">\(a\)</span> the equation is linear in the 81 unknowns of <span class="math-i">\(Y = b \otimes c\)</span>, and we relax it by letting <span class="math-i">\(Y\)</span> be an arbitrary 9×9 array instead of a rank-one one. Relaxing can only add solutions, so an inconsistent relaxed system proves that no orbit exists for that <span class="math-i">\(a\)</span>. Fourth, we enumerated <span class="math-i">\(a\)</span> over nonzero vectors up to scalars and up to the action of g, which gives 769 representatives, and solved each 729×81 linear system over F3. No <span class="math-i">\(a\)</span> is consistent. The controls behaved as expected. Planted orbit sums are consistent at their own <span class="math-i">\(a\)</span> in 5 of 5 cases. For a random <span class="math-i">\(a\)</span> tested against a planted sum, 6 of 20 systems are consistent, which shows that the relaxation is loose in general and makes its uniform inconsistency for T a stronger finding.</p>
 <p>Theorem (over F3). No decomposition of T of rank below 26 is invariant under simultaneous conjugation by a Singer cycle of order 13. In particular there is no <span class="math-i">\(\mathbb{Z}_{13}\)</span>-symmetric scheme of rank 22 or 23 over F3, and hence none with this symmetry over Z or <span class="math-i">\(\mathbb{Z}[1/2]\)</span>. This settles the instance that CaDiCaL and 48 cubes could not, and it is the first of the symmetric families of Phases 4 and 5 to be closed by structure rather than by search. The related literature on symmetric decompositions includes Jason Yang (ISSAC 2024) and Burichenko (arXiv 2211.03404 and 2211.06485).</p>
 <p>The argument extends to every symmetry of order 13. Elements of order 13 in <span class="math-i">\(GL_3(\mathbb{F}_3)^3 \rtimes S_3\)</span> lie in <span class="math-i">\(GL_3(\mathbb{F}_3)^3\)</span>, since 13 does not divide 6. Up to conjugacy, change of generator, Frobenius maps in each slot and permutation of slots there are exactly 9 classes of the form <span class="math-i">\((g^a, g^b, g^c)\)</span> (z13_all_embeddings.py and its .json output).</p>
-<table>
+<div class="tbl-scroll wide"><table class="data md">
 <thead>
 <tr>
 <th>class (a,b,c)</th>
@@ -689,7 +689,7 @@
 <td>no fixed products, so rank 13 &lt; 19 (Bläser)</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <p>The table lists the nine classes of order-13 symmetries with the dimensions of their fixed spaces, the number of representatives <span class="math-i">\(a\)</span> tested, how many relaxed orbit equations were consistent, and the reason each class is excluded.</p>
 <p>Eight classes have a zero fixed space in some slot. An invariant scheme then has no fixed products, so its rank is a multiple of 13. Rank 13 is below Bläser's bound of 19, which holds over every field, so nothing of rank below 26 exists. For these classes the relaxed orbit equation is loose (676 consistent <span class="math-i">\(a\)</span> for the class (1, 2, 4)), because without fixed products it only tests whether T lies in the span of a 13-fold orbit of <span class="math-i">\(a \otimes Y\)</span> with <span class="math-i">\(Y\)</span> arbitrary; the exclusion rests on Bläser's bound, not on the equation. The ninth class, simultaneous conjugation (1, 1, 1), is the one decided by the orbit equation above. This gives a corollary over F3: no decomposition of T of rank below 26 has a symmetry of order 13. The same reduction applies to any single-orbit symmetry of prime order not divisible by 3, and over F3 that leaves only 13, since the primes dividing <span class="math-i">\(|GL_3(\mathbb{F}_3)| = 2^5 \cdot 3^3 \cdot 13\)</span> are 2, 3 and 13. The <span class="math-i">\(\mathbb{Z}_8\)</span> and <span class="math-i">\(\mathbb{Z}_4\)</span> instances have several orbits, and the <span class="math-i">\(J_3\)</span> and <span class="math-i">\(\mathbb{Z}_3 \times \mathbb{Z}_3\)</span> instances have order divisible by 3, so there is no averaging projector of Maschke type for them. The other ten symmetric instances therefore remain open.</p>
 <p>The Phase 4 rank-rigidity leftovers. Track R of Phase 4 (Section 8) tested rank rigidity: an instance with parameter m removes m products from a known rank-23 scheme and tests whether m minus 1 new products can complete the remaining products to a rank-22 decomposition. Phase 4 had left 25 such instances at TIMEOUT, run with a 120 s wall and a conflict budget of <span class="math-i">\(3 \cdot 10^6\)</span> under full machine load. A timeout decides nothing, so the sweep at m = 5 mod 3 was incomplete, and the instances were cheap to re-run. We re-ran them with a 900 s wall and a conflict budget of <span class="math-i">\(3 \cdot 10^7\)</span> (phase4/trackR/runs/m5_rerun900/). All 22 mod-3 instances are UNSAT, with a median under a minute once the budget was raised. The 3 mod-7 instances at m = 4 (two for the flip-graph 143 and one for the BILR scheme zfzt) still time out. Over all of track R the totals are now TIMEOUT 3 and UNSAT 1,638, and the m = 5 mod-3 sweep is complete for all 15 schemes, with UNSAT 1,591. The result is a theorem over F3, and hence over <span class="math-i">\(\mathbb{Z}[1/2]\)</span> and <span class="math-i">\(\mathbb{Z}_{(3)}\)</span>: no rank-22 decomposition shares 18 or more of the 23 rank-one terms of any of the 15 known rank-23 schemes. Before the re-run the corresponding statement was at 19 shared terms, and the m = 5 sweep was complete for only 9 of the 15 schemes. The re-run cost 1.08 CPU-h.</p>
@@ -701,7 +701,7 @@
 </div>
 <footer class="foot">
 <div class="foot-inner">
-<p>Built from commit <a href="https://github.com/sarang-kernel/mm3x3-sparse-schemes/tree/5148c82b0da3987cf98d650ec33b8c1ebc5b2d24"><code>5148c82b0da3</code></a> of <a href="https://github.com/sarang-kernel/mm3x3-sparse-schemes">sarang-kernel/mm3x3-sparse-schemes</a>, committed 16 December 2026, 05:33 UTC. Code is under the MIT licence; data, text and records are under CC BY 4.0. <a href="../../cite.html">How to cite</a>.</p>
+<p>Built from commit <a href="https://github.com/sarang-kernel/mm3x3-sparse-schemes/tree/8ca745ab15cf83da6acc03a0d02b44e91a723188"><code>8ca745ab15cf</code></a> of <a href="https://github.com/sarang-kernel/mm3x3-sparse-schemes">sarang-kernel/mm3x3-sparse-schemes</a>, committed 16 December 2026, 06:34 UTC. Code is under the MIT licence; data, text and records are under CC BY 4.0. <a href="../../cite.html">How to cite</a>.</p>
 </div>
 </footer>
 </body>

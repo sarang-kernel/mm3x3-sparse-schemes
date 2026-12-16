@@ -23,7 +23,7 @@
 <div class="frame no-side">
 
 <main id="main" class="main">
-<p class="crumbs"><a href="../../index.html">Documents</a> / <a href="../../../files/campaign/index.html">campaign</a> / <a href="../../../files/campaign/phase14_cores/index.html">phase14_cores</a> / PREREG_phase14.md</p><p class="meta">23.8 KB. <a href="https://github.com/sarang-kernel/mm3x3-sparse-schemes/blob/5148c82b0da3987cf98d650ec33b8c1ebc5b2d24/campaign/phase14_cores/PREREG_phase14.md">View on GitHub</a>, <a href="https://raw.githubusercontent.com/sarang-kernel/mm3x3-sparse-schemes/5148c82b0da3987cf98d650ec33b8c1ebc5b2d24/campaign/phase14_cores/PREREG_phase14.md">raw Markdown</a>.</p><article class="doc"><h1 id="phase-14-pre-registration-certificate-core-no-goods-the-open-sets-of-phase-13-and-rebuilds-of-a-library-of-patterns-21-november-2026">Phase 14 pre-registration: certificate-core no-goods, the open sets of Phase 13, and rebuilds of a library of patterns (21 November 2026)</h1>
+<p class="crumbs"><a href="../../index.html">Documents</a> / <a href="../../../files/campaign/index.html">campaign</a> / <a href="../../../files/campaign/phase14_cores/index.html">phase14_cores</a> / PREREG_phase14.md</p><p class="meta">23.8 KB. <a href="https://github.com/sarang-kernel/mm3x3-sparse-schemes/blob/8ca745ab15cf83da6acc03a0d02b44e91a723188/campaign/phase14_cores/PREREG_phase14.md">View on GitHub</a>, <a href="https://raw.githubusercontent.com/sarang-kernel/mm3x3-sparse-schemes/8ca745ab15cf83da6acc03a0d02b44e91a723188/campaign/phase14_cores/PREREG_phase14.md">raw Markdown</a>.</p><article class="doc"><h1 id="phase-14-pre-registration-certificate-core-no-goods-the-open-sets-of-phase-13-and-rebuilds-of-a-library-of-patterns-21-november-2026">Phase 14 pre-registration: certificate-core no-goods, the open sets of Phase 13, and rebuilds of a library of patterns (21 November 2026)</h1>
 <p>Registered before any scored run of this phase. Results are appended to this campaign's records and never replace them.
 The planning pilots named below were run before this text was written and are not results.</p>
 <h2 id="1-background">1. Background</h2>
@@ -57,20 +57,20 @@ sets that no admissible pattern is excluded without its core's certificate, and 
 feasible pattern; k3 and k6 are agreement checks of the same kind, and k6 records that they have little power against a
 core that lacks a binomial cell (Section 3). No control, k7 included, has been shown to fail on a missing binomial cell.</p>
 <p><strong>Pilots</strong> (node; <a class="path" href="../../../files/campaign/phase14_cores/results/pilot/index.html"><code>campaign/phase14_cores/results/pilot</code></a>; not scored; sets chosen as stated, not by the rules below).
-Core pilot (<a class="path" href="https://github.com/sarang-kernel/mm3x3-sparse-schemes/blob/5148c82b0da3987cf98d650ec33b8c1ebc5b2d24/campaign/phase14_cores/results/pilot/pilot.jsonl"><code>pilot.jsonl</code></a>, 10 verification samples per core): each of the four SAT freed sets of R14 (k = 4) gave one
+Core pilot (<a class="path" href="https://github.com/sarang-kernel/mm3x3-sparse-schemes/blob/8ca745ab15cf83da6acc03a0d02b44e91a723188/campaign/phase14_cores/results/pilot/pilot.jsonl"><code>pilot.jsonl</code></a>, 10 verification samples per core): each of the four SAT freed sets of R14 (k = 4) gave one
 pattern, closed by one core of 4 cells; for {3, 8, 16, 22} Phase 13's Q0 had enumerated 16 patterns. The NOT_EXHAUSTED
 set {3, 8, 9, 16, 22} of Q1 gave 7 patterns, closed by 7 cores of 4 cells each, in 48 s; 70 other admissible patterns
 that agree with one of these cores each had the same certificate cell with D = +-1. The feasible pattern of control c1
 gave no core (residual). 40 R k = 5 freed sets (orbit representatives, seed 41): 39 without an admissible pattern and 1
 ({3, 8, 9, 16, 21}) with one pattern closed by a core; Phase 13 Q1 has the same statuses (39 UNSAT, 1 ALL_REFUTED with 1
 pattern). 9 R k = 6 freed sets (seed 43; all 9 finished): 8 without an admissible
-pattern, 31 to 271 s (mean 139 s), and {3, 10, 14, 15, 16, 22} with 4 patterns closed by 4 cores in 586 s. Library pilot (<a class="path" href="https://github.com/sarang-kernel/mm3x3-sparse-schemes/blob/5148c82b0da3987cf98d650ec33b8c1ebc5b2d24/campaign/phase14_cores/results/pilot/libpilot.jsonl"><code>libpilot.jsonl</code></a>, seed 61): 25 freed triples each of L000, L004, L030 and L141, all UNSAT,
+pattern, 31 to 271 s (mean 139 s), and {3, 10, 14, 15, 16, 22} with 4 patterns closed by 4 cores in 586 s. Library pilot (<a class="path" href="https://github.com/sarang-kernel/mm3x3-sparse-schemes/blob/8ca745ab15cf83da6acc03a0d02b44e91a723188/campaign/phase14_cores/results/pilot/libpilot.jsonl"><code>libpilot.jsonl</code></a>, seed 61): 25 freed triples each of L000, L004, L030 and L141, all UNSAT,
 mean 0.61 to 0.63 s (most of it child start-up); 15 freed quadruples each of L000 and L020, all UNSAT, mean 0.89 and 0.78 s.</p>
-<p><strong>Library.</strong> <a class="path" href="https://github.com/sarang-kernel/mm3x3-sparse-schemes/blob/5148c82b0da3987cf98d650ec33b8c1ebc5b2d24/campaign/phase14_cores/library/library.json"><code>library/library.json</code></a> lists 142 support patterns written by <a class="path" href="../../../code/campaign/phase14_cores/build_library.py.html"><code>build_library.py</code></a> from the 370 candidates of
-<a class="path" href="https://github.com/sarang-kernel/mm3x3-sparse-schemes/blob/5148c82b0da3987cf98d650ec33b8c1ebc5b2d24/campaign/phase14_cores/library_candidates.json"><code>library_candidates.json</code></a>, which <a class="path" href="../../../code/campaign/phase14_cores/collect_candidates.py.html"><code>collect_candidates.py</code></a> writes from files of the repository: the patterns of support at
+<p><strong>Library.</strong> <a class="path" href="https://github.com/sarang-kernel/mm3x3-sparse-schemes/blob/8ca745ab15cf83da6acc03a0d02b44e91a723188/campaign/phase14_cores/library/library.json"><code>library/library.json</code></a> lists 142 support patterns written by <a class="path" href="../../../code/campaign/phase14_cores/build_library.py.html"><code>build_library.py</code></a> from the 370 candidates of
+<a class="path" href="https://github.com/sarang-kernel/mm3x3-sparse-schemes/blob/8ca745ab15cf83da6acc03a0d02b44e91a723188/campaign/phase14_cores/library_candidates.json"><code>library_candidates.json</code></a>, which <a class="path" href="../../../code/campaign/phase14_cores/collect_candidates.py.html"><code>collect_candidates.py</code></a> writes from files of the repository: the patterns of support at
 most 145 in the exact flip components of Phase 10 (<code>campaign/phase10_search/states/*/dump.txt</code>; R, Smirnov, Lane A,
 C235e, class D and the HKS components; 222 candidates), the published schemes of the Heule-Kauers-Seidl collection with
-support at most 145 (<a class="path" href="https://github.com/sarang-kernel/mm3x3-sparse-schemes/blob/5148c82b0da3987cf98d650ec33b8c1ebc5b2d24/campaign/phase4/trackB/runs/starts/hks_all.txt"><code>campaign/phase4/trackB/runs/starts/hks_all.txt</code></a>; 121), and the canonical patterns of support at
+support at most 145 (<a class="path" href="https://github.com/sarang-kernel/mm3x3-sparse-schemes/blob/8ca745ab15cf83da6acc03a0d02b44e91a723188/campaign/phase4/trackB/runs/starts/hks_all.txt"><code>campaign/phase4/trackB/runs/starts/hks_all.txt</code></a>; 121), and the canonical patterns of support at
 most 145 off the known patterns that the GPU walks of Phase 12 met (<code>ck/off_known.json</code> of every harvested unit; 27, of
 support 139 to 141; the censuses kept the patterns of these mod-3 states, not their coefficients). Every dump and HKS
 candidate was checked by <a class="path" href="../../../code/campaign/phase14_cores/collect_candidates.py.html"><code>collect_candidates.py</code></a> to be an exact scheme over Q (343 of 343). Patterns are identified up to the pattern maps; R's pattern and the support-139 pattern (shared by
@@ -83,7 +83,7 @@ L026 of support 141) are GPU patterns without an exact scheme. Control k7 uses t
 feasible. The library pilot above was run on the pattern files written before this rebuild; the supports of the piloted
 patterns agree with the index.</p>
 <h2 id="2-questions-in-run-order">2. Questions, in run order</h2>
-<table>
+<div class="tbl-scroll wide"><table class="data md">
 <thead>
 <tr>
 <th>id</th>
@@ -130,7 +130,7 @@ patterns agree with the index.</p>
 <td>the freed sets with an open final row in Phase 13 Q3 and Q4, after they end (below)</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <p>The freed sets of a C question are written by <a class="path" href="../../../code/campaign/phase14_cores/c_sets.py.html"><code>c_sets.py</code></a>: all orbit representatives (or the sets file) of the Phase
 13 question's header, recomputed and checked against the header's sets SHA-256, minus those whose final row
 (summarize13's rule) is UNSAT, ALL_REFUTED or SOLVED; so NOT_EXHAUSTED, UNDECIDED, ERROR and INTERRUPTED rows and
@@ -180,7 +180,7 @@ resume, STOP and deadline, CPU files, HIT files and the summaries are r14x's and
 once to <code>QDIR/HIT_&lt;freed&gt;.json</code>; the value under the key <code>scheme</code> is written to a scheme file, checked with
 <code>verify.check</code> and classified with <a class="path" href="../../../code/campaign/phase11_methods/audit/classify_hits.py.html"><code>classify_hits.py</code></a>, and reported as hit137 or hit_rank22 as in <code>PREREG_phase12.md</code>.
 Nothing stops on a hit.</p>
-<p>Controls (<code>python r14c.py control controls.json</code>; gated: <a class="path" href="../../../code/campaign/phase14_cores/run_q14.sh.html"><code>run_q14.sh</code></a> refuses to start unless <a class="path" href="https://github.com/sarang-kernel/mm3x3-sparse-schemes/blob/5148c82b0da3987cf98d650ec33b8c1ebc5b2d24/campaign/phase14_cores/controls.json"><code>controls.json</code></a> has all_ok,
+<p>Controls (<code>python r14c.py control controls.json</code>; gated: <a class="path" href="../../../code/campaign/phase14_cores/run_q14.sh.html"><code>run_q14.sh</code></a> refuses to start unless <a class="path" href="https://github.com/sarang-kernel/mm3x3-sparse-schemes/blob/8ca745ab15cf83da6acc03a0d02b44e91a723188/campaign/phase14_cores/controls.json"><code>controls.json</code></a> has all_ok,
 the code SHA-256 of the current instrument files with the library, the same interpreter and versions). First the 22
 controls of r14x on the uninstalled module (they check the frozen instrument and the run machinery that r14c shares;
 written to controls.json.r14x.json); then <code>install()</code> and the core controls: k1, the four SAT freed sets of R14 are
@@ -248,7 +248,7 @@ library report, and an error of the CPU sum; after the summary of a question in 
 the Phase 13 driver ends before Q3 and Q4 are DONE. The SHA-256 of each C sets file (its bytes) is in that C question's
 ledger entry, and r14x's hash of its list of sets is in its headers. Every capped question can exceed its cap by about 64
 x 11 minutes, about 12 CPU-h, of monitor delay (a cycle of 600 s plus the monitor's run, with CPU files up to 30 s old).</p>
-<table>
+<div class="tbl-scroll wide"><table class="data md">
 <thead>
 <tr>
 <th>id</th>
@@ -277,7 +277,7 @@ x 11 minutes, about 12 CPU-h, of monitor delay (a cycle of 600 s plus the monito
 <td>cap 40 CPU-h per pattern; no pattern starts once the CPU files of L4 sum to 600 CPU-h, so L4 can exceed 600 CPU-h by one pattern's 40 CPU-h plus the monitor delay above; the shards' start-up CPU before their CPU clocks start is not counted</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <h2 id="5-reporting">5. Reporting</h2>
 <p>Each question gets <a class="path" href="../../../code/campaign/phase13_patterns/summarize13.py.html"><code>summarize13.py</code></a>. <code>summarize14.py lib L3_</code> and <code>lib L4_</code> aggregate the library questions: per pattern
 the final statuses, complete or not, cores, residual patterns, patterns seen, certificate errors and time-outs,
@@ -294,9 +294,9 @@ library pattern are read as a cost, not as a result. For the C questions the com
 Phase 13 statements are written as new ledger entries that name both runs.</p>
 <p>The ledger gets one entry per C question, one for L3 and one for L4, written from the summaries. Before the first scored
 run, the SHA-256 values of this file, <a class="path" href="../../../code/campaign/phase14_cores/r14c.py.html"><code>r14c.py</code></a>, <a class="path" href="../../../code/campaign/phase14_cores/core_nogoods.py.html"><code>core_nogoods.py</code></a>, <a class="path" href="../../../code/campaign/phase14_cores/run_q14.sh.html"><code>run_q14.sh</code></a>, <a class="path" href="../../../code/campaign/phase14_cores/p14_driver.sh.html"><code>p14_driver.sh</code></a>, <a class="path" href="../../../code/campaign/phase14_cores/summarize14.py.html"><code>summarize14.py</code></a>,
-<a class="path" href="../../../code/campaign/phase14_cores/c_sets.py.html"><code>c_sets.py</code></a>, <a class="path" href="../../../code/campaign/phase14_cores/collect_candidates.py.html"><code>collect_candidates.py</code></a>, <a class="path" href="../../../code/campaign/phase14_cores/build_library.py.html"><code>build_library.py</code></a>, <a class="path" href="https://github.com/sarang-kernel/mm3x3-sparse-schemes/blob/5148c82b0da3987cf98d650ec33b8c1ebc5b2d24/campaign/phase14_cores/library_candidates.json"><code>library_candidates.json</code></a>, <a class="path" href="https://github.com/sarang-kernel/mm3x3-sparse-schemes/blob/5148c82b0da3987cf98d650ec33b8c1ebc5b2d24/campaign/phase14_cores/library/library.json"><code>library/library.json</code></a>, the library
+<a class="path" href="../../../code/campaign/phase14_cores/c_sets.py.html"><code>c_sets.py</code></a>, <a class="path" href="../../../code/campaign/phase14_cores/collect_candidates.py.html"><code>collect_candidates.py</code></a>, <a class="path" href="../../../code/campaign/phase14_cores/build_library.py.html"><code>build_library.py</code></a>, <a class="path" href="https://github.com/sarang-kernel/mm3x3-sparse-schemes/blob/8ca745ab15cf83da6acc03a0d02b44e91a723188/campaign/phase14_cores/library_candidates.json"><code>library_candidates.json</code></a>, <a class="path" href="https://github.com/sarang-kernel/mm3x3-sparse-schemes/blob/8ca745ab15cf83da6acc03a0d02b44e91a723188/campaign/phase14_cores/library/library.json"><code>library/library.json</code></a>, the library
 index and pattern files (one hash over them), <a class="path" href="../../../code/campaign/phase14_cores/results/k5_counts.json.html"><code>results/k5_counts.json</code></a>, the two pilot files, the three files each of the second and third development runs of the controls,
-<a class="path" href="https://github.com/sarang-kernel/mm3x3-sparse-schemes/blob/5148c82b0da3987cf98d650ec33b8c1ebc5b2d24/campaign/phase14_cores/controls.json"><code>controls.json</code></a> (with its two parts) and the code SHA-256 in <a class="path" href="https://github.com/sarang-kernel/mm3x3-sparse-schemes/blob/5148c82b0da3987cf98d650ec33b8c1ebc5b2d24/campaign/phase14_cores/controls.json"><code>controls.json</code></a> are appended to the ledger, with the allowance of 96 worker processes.</p>
+<a class="path" href="https://github.com/sarang-kernel/mm3x3-sparse-schemes/blob/8ca745ab15cf83da6acc03a0d02b44e91a723188/campaign/phase14_cores/controls.json"><code>controls.json</code></a> (with its two parts) and the code SHA-256 in <a class="path" href="https://github.com/sarang-kernel/mm3x3-sparse-schemes/blob/8ca745ab15cf83da6acc03a0d02b44e91a723188/campaign/phase14_cores/controls.json"><code>controls.json</code></a> are appended to the ledger, with the allowance of 96 worker processes.</p>
 <h2 id="6-not-in-this-phase">6. Not in this phase</h2>
 <p>Library rebuilds with k of 5 or more; budget 138 on library patterns (a support-138 scheme on a pattern other than R's);
 k = 7 around R or Smirnov's pattern; library patterns of support 146 or more; certificate cells with D other than +-1 as
@@ -306,7 +306,7 @@ cores (they would need the field class per core).</p>
 </div>
 <footer class="foot">
 <div class="foot-inner">
-<p>Built from commit <a href="https://github.com/sarang-kernel/mm3x3-sparse-schemes/tree/5148c82b0da3987cf98d650ec33b8c1ebc5b2d24"><code>5148c82b0da3</code></a> of <a href="https://github.com/sarang-kernel/mm3x3-sparse-schemes">sarang-kernel/mm3x3-sparse-schemes</a>, committed 16 December 2026, 05:33 UTC. Code is under the MIT licence; data, text and records are under CC BY 4.0. <a href="../../../cite.html">How to cite</a>.</p>
+<p>Built from commit <a href="https://github.com/sarang-kernel/mm3x3-sparse-schemes/tree/8ca745ab15cf83da6acc03a0d02b44e91a723188"><code>8ca745ab15cf</code></a> of <a href="https://github.com/sarang-kernel/mm3x3-sparse-schemes">sarang-kernel/mm3x3-sparse-schemes</a>, committed 16 December 2026, 06:34 UTC. Code is under the MIT licence; data, text and records are under CC BY 4.0. <a href="../../../cite.html">How to cite</a>.</p>
 </div>
 </footer>
 </body>

@@ -64,7 +64,7 @@
 <li><a href="appendix-f.html" data-slug="appendix-f">Appendix F. Scheme files and programs</a></li>
 </ol></aside>
 <main id="main" class="main">
-<p class="crumbs"><a href="index.html">Campaign report, version 1.4.1</a> / 6. Phase 2: deeper neighbourhoods, symmetry and deformation. Source: <a href="https://github.com/sarang-kernel/mm3x3-sparse-schemes/blob/5148c82b0da3987cf98d650ec33b8c1ebc5b2d24/campaign/phase12_gpu/paper/PAPER.md">campaign/phase12_gpu/paper/PAPER.md</a></p><details class="onpage" open><summary>In this section</summary><ol><li><a href="#sec-6-1">6.1 Aims, pre-registration and execution</a></li><li><a href="#sec-6-2">6.2 The route from Smirnov&#x27;s 139 to the 138</a></li><li><a href="#sec-6-3">6.3 Mod-5 five-product certificate for the 138</a></li><li><a href="#sec-6-4">6.4 Structured 6- and 7-product neighbourhoods at 24 hours</a></li><li><a href="#sec-6-5">6.5 Mirror-symmetric searches</a></li><li><a href="#sec-6-6">6.6 Symmetry census and the cyclic subspace</a></li><li><a href="#sec-6-7">6.7 Deformations of the 138 and of Smirnov&#x27;s 139</a></li><li><a href="#sec-6-8">6.8 Failures, errors and corrections in Phase 2</a></li><li><a href="#sec-6-9">6.9 Phase 2 synthesis</a></li></ol></details><h2 id="sec-6">6. Phase 2: deeper neighbourhoods, symmetry and deformation</h2>
+<p class="crumbs"><a href="index.html">Campaign report, version 1.4.1</a> / 6. Phase 2: deeper neighbourhoods, symmetry and deformation. Source: <a href="https://github.com/sarang-kernel/mm3x3-sparse-schemes/blob/8ca745ab15cf83da6acc03a0d02b44e91a723188/campaign/phase12_gpu/paper/PAPER.md">campaign/phase12_gpu/paper/PAPER.md</a></p><details class="onpage" open><summary>In this section</summary><ol><li><a href="#sec-6-1">6.1 Aims, pre-registration and execution</a></li><li><a href="#sec-6-2">6.2 The route from Smirnov&#x27;s 139 to the 138</a></li><li><a href="#sec-6-3">6.3 Mod-5 five-product certificate for the 138</a></li><li><a href="#sec-6-4">6.4 Structured 6- and 7-product neighbourhoods at 24 hours</a></li><li><a href="#sec-6-5">6.5 Mirror-symmetric searches</a></li><li><a href="#sec-6-6">6.6 Symmetry census and the cyclic subspace</a></li><li><a href="#sec-6-7">6.7 Deformations of the 138 and of Smirnov&#x27;s 139</a></li><li><a href="#sec-6-8">6.8 Failures, errors and corrections in Phase 2</a></li><li><a href="#sec-6-9">6.9 Phase 2 synthesis</a></li></ol></details><h2 id="sec-6">6. Phase 2: deeper neighbourhoods, symmetry and deformation</h2>
 <h3 id="sec-6-1">6.1 Aims, pre-registration and execution</h3>
 <p>Phase 1 (Section <a class="xref" href="s05.html#sec-5">5</a>) ended with the 138 still the sparsest exact rank-23 scheme we knew. It also ended with a list of unfinished items: instances that had timed out, neighbourhoods that had been designed but not run, and ideas that had not been tested at all. Phase 2 (13 to 18 October 2026) set out to run every one of these items. Each item has its own reason, given in the subsections below, but the reasons share one logic. A timeout decides nothing, so a negative statement that still has open instances is weaker than it looks. Each item therefore either tried to turn open instances into proofs, or tested a different explanation for the absence of a support-137 scheme. The explanations tested were these: a support-137 scheme exists but needs coefficients that the primes already checked cannot see; it exists in a symmetric form; it can be reached by a chain of small valid steps; or it can be reached by a continuous deformation of the 138. One scheme of rank 23 and support at most 137 would have overturned the picture. A clean set of negative results would sharpen it.</p>
 <p>The phase was pre-registered as a whole before any of its instances ran. The declaration is dated 2026-10-12 22:40 (phase2/prereg/PREREG_phase2.md). For every job it fixed the method, the new code needed, the wall-time budget, the calibration gate and the criteria for success or stopping. The hardware was the same desktop machine as before, with 8 cores and 16 GiB of RAM; six solver workers saturate its throughput. All jobs ran from one folder through a sequential queue (queue_runner.py reading queue.json), and a stop file (QUEUE_STOP) could halt the queue between jobs. Every job wrote its own log in JSON Lines format and its own result document. Three rules applied throughout. First, a TIMEOUT or LIMIT was never counted as UNSAT. Second, every job with a known positive control had to pass a calibration gate before its main run. Third, a verified scheme with rank 23 and support at most 137, exact over the rationals or mod p with a successful lift to an exact scheme, would stop the queue and be reported at once. The third rule never fired. The phase used 852 logged CPU-hours and about 5.5 days of wall time, and it produced no scheme below support 138 (reports/REPORT.md).</p>
@@ -81,7 +81,7 @@
 <p>Each instrument was calibrated on routes whose existence we knew. For the planted-step search we used two controls. The 138 with two random flips applied has support 140 and shares 21 products with the 138; the search routed it back to the 138 in 1 step, with the profile of (support, shared count) going from (140, 21) to (138, 23). Smirnov's 139 with three random flips applied has support 148 and shares 17 products with the 139; the search routed it back in 3 steps, with profile (148, 17), (144, 19), (142, 21), (139, 23). Both controls were solved at slack 0, in 12 s in total. The flip walk brought the same two controls to 23 shared products within 23 accepted moves. The pre-registration had described the controls as the 138 against its own one-flip image (distance 1 to 2) and Smirnov's 139 against a copy with 3 products rotated (planted distance 3); the controls actually run used two and three random flips. These gates show that each instrument finds short routes when they exist, so a failure on the real pair is not caused by a broken encoder or walk. They do not show that a long route would be found.</p>
 <h4 id="sec-6-2-3">6.2.3 Small rebuilds</h4>
 <p>The first real runs used the planted-step search with m from 3 to 5 freed products, so that 2 to 4 products are rebuilt around the planted target, at slack up to 16, for 4 h on 6 workers. The driver ran 257 batches over 52 restarts, a total of 18,504 instances. Every instance was UNSAT at step 1, and no instance reached the solver's limit.</p>
-<table>
+<div class="tbl-scroll wide"><table class="data md">
 <thead>
 <tr>
 <th>slack</th>
@@ -128,13 +128,13 @@
 <td>0</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <p>The table shows that not one first step was found at any slack, from 0 up to 16, so the extra room in support did not help at all. Each UNSAT is a proof for its own instance. The run as a whole is a sample, because the driver samples subset and target pairs rather than listing all of them. With slack 16 the support may rise to 155, so the sample covers steps of 3 to 5 changed products with support at most 155.</p>
 <h4 id="sec-6-2-4">6.2.4 Exact enumeration of the first step</h4>
 <p>The small rebuilds suggested that the barrier does not depend on support. The exact enumeration tested this directly, with no support bound, for the smallest step sizes. All 21,660 instances were UNSAT: 3,249 with 2 of Smirnov's products removed and 18,411 with 3 removed. The median solve time was 0.3 s and the maximum 0.6 s. Since the enumeration is complete for these step sizes, the result is a theorem. <strong>Theorem (mod 3).</strong> No valid rank-23 scheme of any support keeps 20 or more of Smirnov's 23 products, in the aligned frame, and contains any of the 19 products of the 138 that Smirnov's scheme lacks. Put differently, any valid scheme that contains even one of these products must differ from Smirnov's 139 in at least 4 products. The theorem holds over F3 and in the aligned frame. It says nothing about steps that change 4 or more products.</p>
 <h4 id="sec-6-2-5">6.2.5 Larger rebuilds in both directions</h4>
 <p>The next step size was the obvious one to test. We ran the planted-step search with m from 6 to 8 freed products (5 to 7 rebuilt), at slacks 8, 16 and 32, with a limit of 20 million conflicts or 20 min per instance, on 2 workers for 10 h. Only 2 workers were used because the run shared the machine with the 6-worker cyclic cleanup (Section <a class="xref" href="s06.html#sec-6-6-6">6.6.6</a>). We also ran the reverse direction, from the 138 towards Smirnov's 139 (job 02d), with 5 to 7 products rebuilt, slacks 8, 16 and 32 and 20 min per instance, on 6 workers for 6 h. The reverse run tests whether the barrier is a property of the 139 alone or of the pair.</p>
-<table>
+<div class="tbl-scroll wide"><table class="data md">
 <thead>
 <tr>
 <th>direction</th>
@@ -179,7 +179,7 @@
 <td>0</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <p>The table shows that larger steps were mostly undecided. Over both directions there were 53 UNSAT instances, 140 timeouts and no SAT. The timeouts decide nothing, so the question for 6 or more changed products remains open. What the runs do show is that no first step was found from either end.</p>
 <h4 id="sec-6-2-6">6.2.6 Directed flip walk</h4>
 <p>The flip walk tests a different kind of step: a long sequence of two-product moves, guided by the count of target products, rather than one large exact rebuild. If a chain of flips through valid schemes led towards the 138, the energy would reward each target product gained. We ran the walk from the aligned 139 for 8 million steps, with weight A = 4, a temperature falling from 3 to 0.5, plus moves on 2% of steps and seed 1; it took 369.4 s. The number of shared products never rose above its starting value of 4. The best support seen for each shared count was 139 at 4 shared, 140 at 2, 142 at 1 and 147 at 0. The walk therefore only lost target products, although the same walk solves the calibration controls within 23 moves. This is a single annealing run, so it is evidence and not proof.</p>
@@ -194,7 +194,7 @@
 <h4 id="sec-6-3-3">6.3.3 Calibration</h4>
 <p>All three gates (Section <a class="xref" href="s04.html#sec-4">4</a>) passed before the sweep started. Gate A rebuilt 5 random five-subsets at budget 138; all 5 were SAT, with support 138 and valid mod 5. Gate B sent 6 Kruskal-certified subsets to the solver at budget 137; all 6 were UNSAT, so the solver and the theorem agree. Gate C used a known improvement: the 138 worsened by one support-raising flip mod 5, which has support 141 and changes products 6 and 15. With those two products and three random others freed at budget 140, all 3 instances were SAT, and each was repaired to support 138. The pre-registration had described Gate C with a support-142 image and its 5 changed products freed at budget 141; the gate actually run used the one-flip image of support 141 described above.</p>
 <h4 id="sec-6-3-4">6.3.4 Result</h4>
-<table>
+<div class="tbl-scroll wide"><table class="data md">
 <thead>
 <tr>
 <th>quantity</th>
@@ -227,7 +227,7 @@
 <td>203 CPU-h over the first launch and the resumption; median 40 s, mean 238 s; 32.9 h wall + 1.7 h</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <p>The table shows that every instance was settled and none was SAT. The first launch ended with 3,058 instances UNSAT and 8 timeouts; its log records 195.6 CPU-h at that point, with a median of 40 s and a maximum of 3600 s. After a resumption (job 03b, declared in LAUNCHES.md before it ran), 6 instances were still unresolved after two 1 h attempts. A follow-up job (03d) ran these 6 with no conflict limit on 18 October, from 14:55 to 16:27 (1.52 h). All six were UNSAT, in times from 4107.2 s to 5477.0 s. They were the subsets [3, 8, 11, 16, 22], [3, 8, 11, 18, 20], [0, 8, 13, 18, 20], [0, 9, 17, 18, 21], [3, 8, 16, 17, 22] and [3, 8, 16, 21, 22]. Instances with two span-restricted slots solve in seconds; the slow tail, with a mean of about 630 s, consists of the instances with a single restricted slot.</p>
 <p>The cost comparison explains why the new encoder was needed. The mod-3 version took 33.9 CPU-h with a median of 18 s; the mod-5 version took 203 CPU-h with a median of 40 s, about 6 times more. That ratio is far below the factor of 16 observed for p = 7 against p = 5 on the symmetric instances, and the span restriction accounts for the difference. The Phase 2 summary in the report quotes 196 CPU-h for this job (reports/REPORT.md); the result document gives 203 CPU-h for the first launch and the resumption together.</p>
 <h4 id="sec-6-3-5">6.3.5 Claim and limits</h4>
@@ -238,7 +238,7 @@
 <h4 id="sec-6-4-2">6.4.2 Method and calibration</h4>
 <p>Each neighbourhood was solved mod 3 at budget 137 by span-restricted exact rebuild, with a 24 h wall and a limit of <span class="math-i">\(2 \cdot 10^9\)</span> conflicts (sweep_nbhd_24h.py; results/RESULT_phase2_nbhd_24h.md). The gate was a known improvement at size 7: the flip-worsened 138, with support 142, with its changed products and five others freed (products 5, 6, 7, 15, 17, 18 and 22, at budget 141). The gate was SAT and repaired the scheme to support 138. A first launch failed this gate with an error rather than a solver verdict; Section <a class="xref" href="s06.html#sec-6-8">6.8</a> describes the cause, a conflict limit too large for the solver interface, and the fix.</p>
 <h4 id="sec-6-4-3">6.4.3 Result</h4>
-<table>
+<div class="tbl-scroll wide"><table class="data md">
 <thead>
 <tr>
 <th>freed products</th>
@@ -309,7 +309,7 @@
 <td>24.0 h</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <p>The table shows a sharp split by size: every 6-product neighbourhood was proven empty in 7 to 14 h, and every 7-product neighbourhood was still open after 24 h. The exact UNSAT times were 25783.5 s, 36520.5 s, 42578.0 s and 48786.2 s, and the timeouts stopped at 86400.3 s. The six open neighbourhoods used 144 CPU-h. The job took 37.67 h of wall time.</p>
 <h4 id="sec-6-4-4">6.4.4 Interpretation</h4>
 <p>All four 6-product structured neighbourhoods are proven empty at support 137 mod 3. The six 7-product neighbourhoods remain open after 24 h each. Their cost grows steeply with size, which agrees with the earlier measurement that exact rebuild stops being practical beyond 7 freed products. The standing of idea 2 is now as follows. Of the 28 structured neighbourhoods, 5 are Kruskal-certified, 4 are proven UNSAT here, 6 are open at 24 h, and 13, of sizes 8 to 12, were not run because the instrument fails its positive control at that size. The open and unrun neighbourhoods are not evidence either way.</p>
@@ -320,7 +320,7 @@
 <p>The k = 2 cases free 3 + 4 = 7 products, and there are 45 of them, one for each choice of two of the ten pairs. An earlier run (ATTEMPT_137_pNE3.md) had tested these 45 cases at p = 5 and budget 137, with a limit of 7 min (420 s) per case and a per-factor shape cap of 3. Three cases were UNSAT and 42 timed out. Two weaknesses made these results worth revisiting. First, the timeouts decide nothing, and the shape cap limits which factors the encoder may use. Job 04 therefore reran the 42 open cases with no shape cap and a 2 h wall. Second, the earlier results fixed the multiplier at <span class="math-i">\((-2)^k\)</span>, so a symmetric 137 for some other admissible multiplier would be missed; we call this the gauge caveat. Job 05 ran the same cases with the multiplier <span class="math-i">\(\lambda\)</span> left free on the W-factor coordinates of the three self-mirror products, so that only the zero pattern is tied there. This is a superset of every scaled mirror that is a tensor symmetry, so UNSAT in this gauge-free variant means UNSAT for every admissible multiplier (results/RESULT_phase2_sym_k2.md). The pre-registration had also listed the k = 1 cases for job 05; the run covered the k = 2 cases.</p>
 <h4 id="sec-6-5-3">6.5.3 Two-pair cases: calibration and result</h4>
 <p>All three gates passed (gates.json). At budget 138, the first case in the standard encoding was SAT with support 138 in 191 s, so the encoder recovers the 138 through a 7-product symmetric rebuild. The same case in the gauge-free encoding was SAT with support 138 in 186 s. At budget 137, a case proven UNSAT in the earlier run was again UNSAT, in 176 s.</p>
-<table>
+<div class="tbl-scroll wide"><table class="data md">
 <thead>
 <tr>
 <th>variant</th>
@@ -346,7 +346,7 @@
 <td>19</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <p>The table shows that fewer than half of the cases were resolved in each variant and that none was SAT. The jobs ran on 6 workers with a 2 h wall per instance until the 16 h cap was reached; the queue entry for the two jobs ran 18.28 h, from 15 October 19:41 to 16 October 13:57. The UNSAT solve times in the standard variant had a median of 2530 s and a maximum of 6825 s. Nine cases were UNSAT in both variants.</p>
 <h4 id="sec-6-5-4">6.5.4 Two-pair cases: interpretation</h4>
 <p>Of the 45 two-pair symmetric neighbourhoods of the 138, 20 are now proven empty at support 137 mod 5 for the <span class="math-i">\((-2)^k\)</span> multiplier without a shape cap: the 18 of job 04, the earlier case that was rerun as a gate, and the case of pairs (1,4) and (14,16), which timed out in job 04 and is UNSAT in job 05. Ten of the 20 are proven empty for every admissible multiplier. Two further cases, pairs (6,11) with (13,15) and (13,15) with (18,21), are UNSAT only in the earlier run with the shape cap of 3, which limits every factor of the seven rebuilt products to at most three nonzeros; these two results exclude only such schemes, and the two cases were not rerun without the cap. The other 23 remain open at 2 h. The counts are computed from the two logs by phase12_gpu/audit/symk2_open_count.py; version 1.2 gave 21 empty and 24 open (Section <a class="xref" href="s29.html#sec-29-7">29.7</a>). The pattern of the earlier mod-3 results and of the mod-5 and mod-7 k = 1 results continues: no mirror-symmetric 137 appears in any resolved neighbourhood. These 7-product symmetric instances are among the hardest of the campaign, with more than half timing out at 2 h. Their cost is dominated by the mod-5 one-hot encoding of 7 free products that only the mirror ties together. Limits of 8 h or more would be needed to close the remaining 23.</p>
@@ -357,7 +357,7 @@
 <p>An earlier lane's job (P12) had enumerated the 120 ways to free the three self-mirror products of the 138 together with 3 of its 10 mirrored pairs, 9 products in all, and had required a mirror-symmetric rebuild at support at most 137 mod 3. Five cases were proven UNSAT, at 3.3 to 14.8 h each; 115 were left open (results/RESULT_phase2_sym9_pilot.md). At that cost the open cases might need far more time than the phase could spend, so the pre-registration made job 07 a pilot. It would run Kruskal's filter on all cases first, because the filter is exact and costs no solver time, then solve 6 cases with a 4 h wall, measure their cost, and launch the full run (job 07b) only if the projected wall time was at most 48 h.</p>
 <h4 id="sec-6-5-7">6.5.7 Nine-product cases: Kruskal filter</h4>
 <p>For each case we computed mod 3 the k-ranks of the U, V and W factors of the 9 freed products. Kruskal's condition <span class="math-i">\(k_U + k_V + k_W \ge 2 \cdot 9 + 2 = 20\)</span> holds for 20 of the 120 cases, with case ids 43, 45, 54, 64, 66, 68, 75, 80, 85, 86, 88, 90, 95, 96, 101, 105, 110, 116, 118 and 119. None of them is among the five already solved. In these cases the sum of the nine freed rank-one tensors has a unique rank-9 decomposition, so no rebuild, symmetric or not, can change the support, and they are UNSAT at 137.</p>
-<table>
+<div class="tbl-scroll wide"><table class="data md">
 <thead>
 <tr>
 <th>k-rank sum</th>
@@ -406,7 +406,7 @@
 <td>7</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <p>The table gives the distribution of k-rank sums over the 120 cases; the twenty cases with sums of 20 or more are certified, and most cases lie far below the threshold. After the filter and the five earlier proofs, 95 cases were open.</p>
 <h4 id="sec-6-5-8">6.5.8 Nine-product cases: solver pilot, decision and standing</h4>
 <p>The pilot used the symmetric encoder gfpbbsym.py at p = 3 with <span class="math-i">\(\lambda \equiv 1\)</span>, no shape cap, a 4 h wall and 6 workers. The gate, case 4 at budget 138, was SAT with support 138 in 69 s. At budget 137, cases 4, 6, 7, 8, 9 and 10 all hit the 4 h wall. With six concurrent workers none of the six cases finished in 4 h, so the cost per case here is at least 4 h; the earlier lane had measured 3.3 to 14.8 h with three workers on its own machine. The 95 open cases would therefore need at least 63 h of wall time at 6 workers, and probably several times that. This exceeds the pre-registered 48 h threshold, so the full run was not launched. The span restriction cannot help here: with 9 freed products every slot flattening has rank at most 9, which equals m, so the restriction is empty. The Kruskal filter had already taken what it could.</p>
@@ -417,7 +417,7 @@
 <h4 id="sec-6-6-2">6.6.2 Census method and control</h4>
 <p>The census covers 17,380 records: the 17,376 published schemes of Heule, Kauers and Seidl (Heule, Kauers and Seidl 2019), plus the 138, Smirnov's 139, a support-144 scheme labelled C01 and a support-143 scheme from a flip-graph search (symcensus.py, symcensus.jsonl). For each scheme S, reduced mod 3, we computed its stabiliser, the set of group elements that map S to itself, in the signed monomial group G, of order 663,552, acting on products up to rescaling of each product. The 1,296 unsigned elements of G are the triples of permutation matrices P, Q and R combined with the 6 maps between the roles of A, B and C. They act as coordinate permutations, which we precomputed. Each was verified to preserve validity: all 1,296 map both Smirnov's 139 and the 138 to valid mod-3 schemes, with no failures, and the precomputed permutation table agrees with the direct transform for all 1,296 elements on the 138. Candidate elements are first filtered by the multiset of support patterns. Then the 256 distinct sign actions, which form the diagonal torus mod 3, are tried for an exact match of the normalised rank-one codes. For the schemes tested, adding the sign actions left the stabiliser sizes unchanged. As a positive control, the census finds the 138's mirror: stabiliser of order 2, generated by the element (role 4, P = 1, Q = 5, R = 1), with no sign twist.</p>
 <h4 id="sec-6-6-3">6.6.3 Census result</h4>
-<table>
+<div class="tbl-scroll wide"><table class="data md">
 <thead>
 <tr>
 <th>stabiliser order</th>
@@ -438,8 +438,8 @@
 <td>2</td>
 </tr>
 </tbody>
-</table>
-<table>
+</table></div>
+<div class="tbl-scroll wide"><table class="data md">
 <thead>
 <tr>
 <th>scheme</th>
@@ -474,7 +474,7 @@
 <td>Z3 cyclic (roles u to v to w)</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <p>The first table shows that all but four of the 17,380 schemes have a trivial stabiliser. The second lists those four: the 138 with its mirror, Laderman's scheme with an order-2 index symmetry, and two Z3-cyclic schemes, of supports 150 and 153, in which the roles of u, v and w are permuted cyclically. Smirnov's 139 as published, the C01 144 and the flip-graph 143 have trivial stabilisers. The two cyclic schemes are the BILR decompositions twofix and lad that the cyclic searches had already used (Section <a class="xref" href="s06.html#sec-6-6-6">6.6.6</a>), so the collection contains no cyclic scheme beyond those already analysed.</p>
 <h4 id="sec-6-6-4">6.6.4 Census interpretation and limits</h4>
 <p>Within their published coordinate frames, almost none of the 17,376 schemes is monomially symmetric. The census does not detect symmetry under a general change of basis, that is, an involution conjugate to a monomial one by an element of <span class="math-i">\(GL_3(F_3)^3\)</span>. Smirnov's 139 shows the gap: it is mirror-symmetric in the frame in which the 138 was built, yet it has a trivial stabiliser as published. A census that is invariant under conjugation would need canonical forms under a group of order about <span class="math-i">\(10^{12}\)</span>, and we did not attempt it. For job 08 the consequence is that the collection contains no symmetric scheme of support below 150, outside Smirnov's mirror class, from which a symmetric neighbourhood search could start. The symmetric exact searches of the campaign, mirror (Section <a class="xref" href="s06.html#sec-6-5">6.5</a>) and cyclic (Section <a class="xref" href="s06.html#sec-6-6-6">6.6.6</a>), therefore already cover every symmetry class for which a low-support symmetric scheme is known.</p>
@@ -483,7 +483,7 @@
 <h4 id="sec-6-6-6">6.6.6 The cyclic subspace: question</h4>
 <p>A Z3-cyclic scheme is unchanged when the roles of u, v and w are permuted cyclically, so its products come in orbits, and the scheme is described by a list of generators from which the orbits are built. The cyclic chain, run under its own pre-registration (PREREG_cyclic) before Phase 2, takes one of the cyclic schemes labelled BILR in the archive, frees k generators, and searches for a cyclic rebuild of lower support. Any SAT result below the support of the level is verified exactly and restarts the level. Two things remained at the start of Phase 2. First, some levels had open instances, either timeouts or instances not yet started, and a level with open instances is not a certificate. Job 01 reran them with a 3 h wall and a limit of <span class="math-i">\(10^9\)</span> conflicts: 8 instances for the 147 at k = 4, 16 timeouts and 16 unstarted instances for the 150 at k = 4, 2 for the 153 at k = 3, and those open at the chain stop for the 153 at k = 4, with caps of 4, 8, 2 and 6 h, 20 h in all. Second, two levels had never run. An amendment declared with the Phase 2 pre-registration deferred them to the end of the queue as job 09: the 186 and the 201 at k = 3. The chain had been stopped at 22:35, after the 153 at k = 4 reached 310 of its 330 instances. The reason given for the deferral was that supports 186 and 201 lie far above every certificate of interest, while the other items had a higher value per CPU-hour; the amendment also stated that the deferred levels would still be run.</p>
 <h4 id="sec-6-6-7">6.6.7 The cyclic subspace: result</h4>
-<table>
+<div class="tbl-scroll wide"><table class="data md">
 <thead>
 <tr>
 <th>scheme</th>
@@ -551,7 +551,7 @@
 <td>0</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <p>The table shows the final state of every level after the cleanup and the deferred runs (RESULT_cyclic.md). No level produced a SAT result. In the cleanup, 4 of the 8 open instances for the 147 at k = 4 were proven UNSAT; the level then ran to completion without improvement, with 4 instances still open. Both open instances for the 153 at k = 3 were proven UNSAT, which completes that level at 165 of 165. For the 150 at k = 4, the cleanup gave 1 UNSAT and 13 timeouts, 18 instances were not reached within the 8 h cap, and the level stopped at its deadline. For the 153 at k = 4, 18 instances were still open at the start of the cleanup; 5 were proven UNSAT and 5 timed out, and the level stopped at its deadline with 13 open.</p>
 <h4 id="sec-6-6-8">6.6.8 The cyclic subspace: interpretation</h4>
 <p>Every 3-generator level is complete for the schemes of supports 147, 150, 153 and 201, and the 186 has one open case. For these complete levels no cyclic rebuild of 3 generators, in the encoding used, lowers the support. The 4-generator levels of the 150 and the 153 keep hard instances open at 3 h, and these are not evidence either way. The open counts at k = 4 are 4, 13 and 31; these instances are open because of timeouts or deadlines, and no search found a solution.</p>
@@ -564,7 +564,7 @@
 <p>To follow the deformation we used a gauge-fixed predictor-corrector continuation along the unique nontrivial zero-preserving direction of the 138. At each point the step is projected orthogonally to the 52 trivial directions, which are recomputed at every point. The correction is a Newton step solved by least squares on the full Jacobian, down to a residual of at most 1e-12. The step length was 0.5, and both orientations of the direction were followed. Along the way we tracked the smallest and largest absolute coefficient, the sign changes, and the second singular value of the nontrivial tangent space. This last quantity detects branching: if it fell to zero, a second direction would appear and the family could split.</p>
 <p>Gauge moves can make coefficients large without changing the scheme in any real sense, so a growing norm along the family could be an artefact of the frame. To rule this out we minimised, at snapshots, the Frobenius norm (the square root of the sum of the squared coefficients) over the 55-parameter group of gauge moves that preserve the support pattern (the rescalings together with the diagonal torus). This is the only freedom that preserves the pattern, and the minimisation is convex in logarithmic coordinates.</p>
 <h4 id="sec-6-7-3">6.7.3 Result: local dimensions</h4>
-<table>
+<div class="tbl-scroll wide"><table class="data md">
 <thead>
 <tr>
 <th>scheme</th>
@@ -596,10 +596,10 @@
 <td>3</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <p>The table shows that the inherited figures are correct: the 138 has exactly 1 nontrivial zero-preserving direction and Smirnov's 139 has 3. In the full coefficient space, where zero coefficients may become nonzero, the 138 has 21 nontrivial directions and the 139 has 17. The ranks of J are exact; the corresponding Jacobian ranks are 530 for the 138 and 534 for the 139 in the full space, and 85 and 84 in the zero-preserving space.</p>
 <h4 id="sec-6-7-4">6.7.4 Result: the 138's one-dimensional family</h4>
-<table>
+<div class="tbl-scroll wide"><table class="data md">
 <thead>
 <tr>
 <th>t</th>
@@ -676,7 +676,7 @@
 <td>0</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <p>The table follows the family in one orientation, with t the arc length; in the reverse orientation the values at t = 104 are a smallest coefficient of 1.00e-06 at variable 574, a largest of 27.44, a norm of 109.1, sv2 of 2e-10 and no sign flips. The second singular value of the nontrivial tangent space stays tiny throughout, from 1e-14 at t = 0 to 3e-09 at t = 104, so the family stays one-dimensional and does not branch. No coefficient changes sign. The smallest coefficient decays roughly exponentially, from 0.125 at t = 0 to below 1e-5 by t = 60, while the norm grows roughly linearly, from 23.2 to 106.1 at t = 100. The logs continue beyond the table. The two traces (trace2_plus.jsonl and trace2_minus.jsonl) stopped on a logged zero-coefficient event at t = 148.0 and t = 160.0, with the smallest coefficient at 1e-07 (variables 499 and 574), the norm at 152.676 and 163.852, and still no sign flips. That event marks a small floating-point value, not an exact zero.</p>
 <p>The growth survives the gauge check. After minimising the norm over the pattern-preserving gauge group at snapshots t = 0, 26, 50 and 76, the norm is 11.4, 30.2, 55.5 and 80.2, while the smallest coefficient falls through 0.50, 3e-4, 1e-5 and 2e-6. In the same gauged snapshots the largest coefficient grows from 1.50 to 20.36, and the residuals stay between 1e-14 and 1e-12, so the points are still valid schemes. A separate inspection of the snapshots logged the sizes of the individual products: they range from 1.027 to 15.376 at t = 0, while at t = 76 the largest has grown to 8326.5.</p>
 <h4 id="sec-6-7-5">6.7.5 Result: Smirnov's three-dimensional family</h4>
@@ -700,7 +700,7 @@
 </div>
 <footer class="foot">
 <div class="foot-inner">
-<p>Built from commit <a href="https://github.com/sarang-kernel/mm3x3-sparse-schemes/tree/5148c82b0da3987cf98d650ec33b8c1ebc5b2d24"><code>5148c82b0da3</code></a> of <a href="https://github.com/sarang-kernel/mm3x3-sparse-schemes">sarang-kernel/mm3x3-sparse-schemes</a>, committed 16 December 2026, 05:33 UTC. Code is under the MIT licence; data, text and records are under CC BY 4.0. <a href="../cite.html">How to cite</a>.</p>
+<p>Built from commit <a href="https://github.com/sarang-kernel/mm3x3-sparse-schemes/tree/8ca745ab15cf83da6acc03a0d02b44e91a723188"><code>8ca745ab15cf</code></a> of <a href="https://github.com/sarang-kernel/mm3x3-sparse-schemes">sarang-kernel/mm3x3-sparse-schemes</a>, committed 16 December 2026, 06:34 UTC. Code is under the MIT licence; data, text and records are under CC BY 4.0. <a href="../cite.html">How to cite</a>.</p>
 </div>
 </footer>
 </body>

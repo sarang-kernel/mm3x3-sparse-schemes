@@ -23,7 +23,7 @@
 <div class="frame no-side">
 
 <main id="main" class="main">
-<p class="crumbs"><a href="../index.html">Documents</a> / <a href="../../files/artifacts/index.html">artifacts</a> / ERRATA.md</p><p class="meta">21.1 KB. <a href="https://github.com/sarang-kernel/mm3x3-sparse-schemes/blob/5148c82b0da3987cf98d650ec33b8c1ebc5b2d24/artifacts/ERRATA.md">View on GitHub</a>, <a href="https://raw.githubusercontent.com/sarang-kernel/mm3x3-sparse-schemes/5148c82b0da3987cf98d650ec33b8c1ebc5b2d24/artifacts/ERRATA.md">raw Markdown</a>.</p><article class="doc"><h1 id="errata">Errata</h1>
+<p class="crumbs"><a href="../index.html">Documents</a> / <a href="../../files/artifacts/index.html">artifacts</a> / ERRATA.md</p><p class="meta">21.1 KB. <a href="https://github.com/sarang-kernel/mm3x3-sparse-schemes/blob/8ca745ab15cf83da6acc03a0d02b44e91a723188/artifacts/ERRATA.md">View on GitHub</a>, <a href="https://raw.githubusercontent.com/sarang-kernel/mm3x3-sparse-schemes/8ca745ab15cf83da6acc03a0d02b44e91a723188/artifacts/ERRATA.md">raw Markdown</a>.</p><article class="doc"><h1 id="errata">Errata</h1>
 <p>This file lists the corrections made to the study on 1 to 3 November 2026, after its release of 30 October. Two errors changed results as stated: the number of exact support-138 schemes, and the identity of the file distributed as Smirnov's support-139 scheme. Both were found by the re-verification in Lean 4 of 1 November (campaign/lean/mm3x3_lean_verification). The re-verification of 2 November traced their consequences, re-checked the remaining claims and corrected a few smaller statements. The re-verification of 3 November re-implemented the flip-graph searches over Z[1/2] and the excursion ladder, and corrected the comments, docstrings and records listed in Section 5. The corrected documents are version 1.1 of the release; the earlier versions remain in the git history and in artifacts/.</p>
 <h2 id="1-the-exact-support-138-schemes-are-two-up-to-symmetry-not-three">1. The exact support-138 schemes are two up to symmetry, not three</h2>
 <p>Phase 8 reported three exact schemes of support 138, R and the dyadic schemes A and B, pairwise inequivalent under every change of basis tested. The statement appears in the abstract, Sections 1, 12, 13 and 14 of the paper, the chapters, the blog, the release README, REPORT §17 and its ledger, RESULT_phase8.md and the campaign README.</p>
@@ -45,7 +45,7 @@
 <p>The lower bound of 87 on the support of any rank-23 scheme (Section 7 and RESULT_phase3_trackT.md) was re-checked by hand and is correct. It has not been formalised, because the Lean project of the re-verification does not include a library of matrix ranks.</p>
 <h2 id="5-discrepancies-in-campaign-records-reported-by-reviews-of-earlier-sessions">5. Discrepancies in campaign records reported by reviews of earlier sessions</h2>
 <p>Reviews of the analysis sessions reported the discrepancies below between programs, records and logs. None changes a conclusion of the paper. Programs and working records are kept as they were run and written, so that each log still matches its code; a discrepancy that reached the paper was corrected there.</p>
-<table>
+<div class="tbl-scroll wide"><table class="data md">
 <thead>
 <tr>
 <th>Review</th>
@@ -308,7 +308,7 @@
 <td>Corrected on 3 November in Section 16.4 of the paper and Section 4 of this file.</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <h2 id="6-the-support-138-schemes-over-the-rationals-form-infinitely-many-classes">6. The support-138 schemes over the rationals form infinitely many classes</h2>
 <p>Phase 9 (3 November 2026, campaign/phase9_more138/RESULT_phase9_more138.md) determined every rational scheme of rank 23 with R's support pattern. Up to rescaling of the products and diagonal changes of basis they are the schemes S(v), v rational and not 0 or 1/2, whose coefficients are R's coefficients times (2v - 1)^a v^b with a and b in {-1, 0, 1}. Two of them are equivalent under the full symmetry group if and only if j(v) = v^2 / (2v - 1) takes the same value, which happens exactly for v and v / (2v - 1). The proof uses a multiset of trace invariants for one direction and an explicit symmetry for the other, both computed exactly (classify138.py). The values of j are infinitely many, so the statement of Section 1 that there are two exact support-138 schemes up to symmetry holds for dyadic coefficients only: among the members of the family, those with coefficients in Z[1/2] up to rescaling and diagonal changes of basis are v = 1, 1/4 and -1/2, that is R and the class of A and B. Twenty further classes with coefficients of height at most 7 are distributed as explicit schemes, checked exactly and pairwise inequivalent by the complete equivalence test. No scheme of support below 138 was found: the family and the four support-139 classes do not degenerate to smaller support, and the flip components over Z[1/6] of R and of six new members contain one scheme of support 138 each up to cap 142. Version 1.2 of the paper and release states the dyadic count; the statements on the number of support-138 schemes in the abstract and Sections 1, 12, 13 and 14 should be read with this section.</p>
 </article>
@@ -316,7 +316,7 @@
 </div>
 <footer class="foot">
 <div class="foot-inner">
-<p>Built from commit <a href="https://github.com/sarang-kernel/mm3x3-sparse-schemes/tree/5148c82b0da3987cf98d650ec33b8c1ebc5b2d24"><code>5148c82b0da3</code></a> of <a href="https://github.com/sarang-kernel/mm3x3-sparse-schemes">sarang-kernel/mm3x3-sparse-schemes</a>, committed 16 December 2026, 05:33 UTC. Code is under the MIT licence; data, text and records are under CC BY 4.0. <a href="../../cite.html">How to cite</a>.</p>
+<p>Built from commit <a href="https://github.com/sarang-kernel/mm3x3-sparse-schemes/tree/8ca745ab15cf83da6acc03a0d02b44e91a723188"><code>8ca745ab15cf</code></a> of <a href="https://github.com/sarang-kernel/mm3x3-sparse-schemes">sarang-kernel/mm3x3-sparse-schemes</a>, committed 16 December 2026, 06:34 UTC. Code is under the MIT licence; data, text and records are under CC BY 4.0. <a href="../../cite.html">How to cite</a>.</p>
 </div>
 </footer>
 </body>

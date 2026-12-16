@@ -64,7 +64,7 @@
 <li><a href="appendix-f.html" data-slug="appendix-f">Appendix F. Scheme files and programs</a></li>
 </ol></aside>
 <main id="main" class="main">
-<p class="crumbs"><a href="index.html">Campaign report, version 1.4.1</a> / 7. Phase 3: checkable proofs and structurally different attacks. Source: <a href="https://github.com/sarang-kernel/mm3x3-sparse-schemes/blob/5148c82b0da3987cf98d650ec33b8c1ebc5b2d24/campaign/phase12_gpu/paper/PAPER.md">campaign/phase12_gpu/paper/PAPER.md</a></p><details class="onpage" open><summary>In this section</summary><ol><li><a href="#sec-7-1">7.1 Connectivity of the low-support flip graph</a></li><li><a href="#sec-7-2">7.2 Track P, part one: checkable proofs for archived UNSAT verdicts</a></li><li><a href="#sec-7-3">7.3 Track P, part two: cube-and-conquer on the open neighbourhoods</a></li><li><a href="#sec-7-4">7.4 Track T: a lower bound on support</a></li><li><a href="#sec-7-5">7.5 Track G: a global, unplanted, support-bounded SAT ladder</a></li><li><a href="#sec-7-6">7.6 Ideas from other fields, assessed</a></li><li><a href="#sec-7-7">7.7 Further checks and smaller failures in the phase records</a></li><li><a href="#sec-7-8">7.8 What Phase 3 changes</a></li></ol></details><h2 id="sec-7">7. Phase 3: checkable proofs and structurally different attacks</h2>
+<p class="crumbs"><a href="index.html">Campaign report, version 1.4.1</a> / 7. Phase 3: checkable proofs and structurally different attacks. Source: <a href="https://github.com/sarang-kernel/mm3x3-sparse-schemes/blob/8ca745ab15cf83da6acc03a0d02b44e91a723188/campaign/phase12_gpu/paper/PAPER.md">campaign/phase12_gpu/paper/PAPER.md</a></p><details class="onpage" open><summary>In this section</summary><ol><li><a href="#sec-7-1">7.1 Connectivity of the low-support flip graph</a></li><li><a href="#sec-7-2">7.2 Track P, part one: checkable proofs for archived UNSAT verdicts</a></li><li><a href="#sec-7-3">7.3 Track P, part two: cube-and-conquer on the open neighbourhoods</a></li><li><a href="#sec-7-4">7.4 Track T: a lower bound on support</a></li><li><a href="#sec-7-5">7.5 Track G: a global, unplanted, support-bounded SAT ladder</a></li><li><a href="#sec-7-6">7.6 Ideas from other fields, assessed</a></li><li><a href="#sec-7-7">7.7 Further checks and smaller failures in the phase records</a></li><li><a href="#sec-7-8">7.8 What Phase 3 changes</a></li></ol></details><h2 id="sec-7">7. Phase 3: checkable proofs and structurally different attacks</h2>
 <p>Phase 3 ran from 18 to 19 October 2026. By the end of Phase 2 almost every search in the campaign had worked by making small changes to one of two schemes, Smirnov's 139 and the 138: flip walks started from them, neighbourhoods that free a few of their products, and symmetric variants built on them. A long series of negative results of that kind says little about schemes that resemble neither. Phase 3 therefore had two aims. The first was to try attacks that do not start from a known scheme at all: a global SAT search with nothing planted, and a lower bound on support proved by hand. The second was to apply two methods from computational mathematics to the evidence the campaign already had: proof logging, which turns a solver's UNSAT verdict into a proof that an independent program can check, and cube-and-conquer, which splits a SAT instance that is too hard for one solver run into many smaller instances. A short study of how the known low-support schemes are connected in the flip graph, run at the close of Phase 2, opens the chapter, because it asks the same structural question from another side (Section <a class="xref" href="s07.html#sec-7-1">7.1</a>).</p>
 <p>The phase was pre-registered in one document, written on 18 October 2026 before any instance ran (prereg/PREREG_phase3.md). It defined three tracks: Track P (checkable proofs and the open cases), Track G (a global search &quot;from below&quot;) and Track T (theory). It also fixed three shared rules. A timeout is never counted as UNSAT. Every claimed SAT result must pass the exact verifier. Any verified scheme of rank at most 23 and support at most 137, exact over the rationals or mod p with a successful lift, halts all tracks and is reported at once. The three tracks ran on the same 8-core, 16 GB desktop with at most 3 solver workers each, for a total of about 34 CPU-h (reports/REPORT.md). Code is kept in phase3/code/ and logs in phase3/logs/. Figure 8 (figures/fig8_phase3.png) summarises the two positive outputs of the phase: the support lower bound of Section <a class="xref" href="s07.html#sec-7-4">7.4</a> (panel a) and the cost of proof checking from Section <a class="xref" href="s07.html#sec-7-2">7.2</a> (panel b).</p>
 <p>A few terms recur throughout the chapter. A SAT solver is a program that decides whether a Boolean formula in conjunctive normal form (CNF: an AND of clauses, each clause an OR of variables or their negations) can be made true. In this campaign a formula encodes the Brent equations mod p for a scheme of rank 23, often with some products fixed to those of a known scheme, together with a cardinality constraint &quot;support at most B&quot;; the number B is called the budget. A SAT verdict comes with a satisfying assignment, from which a scheme is read off and checked. An UNSAT verdict means that no scheme satisfies that formula. A run that is stopped by its time limit is recorded as TIMEOUT, and a timeout decides nothing in either direction.</p>
@@ -77,7 +77,7 @@
 <h4 id="sec-7-1-3">7.1.3 Checks</h4>
 <p>The control pair calibrates the instrument. The 138 and flip139 share 21 products after alignment and are one flip apart, so a working walk must reach 23. It did, in both directions. For the one other connection that was found, we checked the endpoint of the walk independently: it is valid mod 3, has support 139 and is identical, product for product, to Smirnov's scheme written in the frame of c235e (smirnov139__in_frame_of__hks139_c235e.txt).</p>
 <h4 id="sec-7-1-4">7.1.4 Results</h4>
-<table>
+<div class="tbl-scroll wide"><table class="data md">
 <thead>
 <tr>
 <th>pair (first, second)</th>
@@ -148,7 +148,7 @@
 <td>3</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <p>The table gives, for each pair of schemes, the number of shared products after the best alignment and the largest number reached by the capped walk in each direction; a value of 23 means that the walk reached its target.</p>
 <p>Two connections are proven at support at most 150. The first is the control pair, in both directions. The second runs from c235e to Smirnov's 139, in one direction only; along that walk the shared count first rose from 17 to 18 at support 139 and then went on to 23. So lane B2's &quot;new139b&quot;, which was already known to be equivalent to a published scheme under the symmetries, is also flip-connected to Smirnov's 139 at low support. This is expected, because the collection of Heule, Kauers and Seidl was itself generated with flip graphs. No connection was found between the 138 and any of the three 139s with coefficients plus or minus 1: in all six walks the shared count never left 4. Lane A's 139 stayed at 17 or 18 shared products with Smirnov's 139 and with c235e in all four walks.</p>
 <h4 id="sec-7-1-5">7.1.5 Interpretation</h4>
@@ -164,7 +164,7 @@
 <h4 id="sec-7-2-4">7.2.4 Calibration gates</h4>
 <p>Two gates were fixed before the run. The first, the known-SAT gate (called Gate A in the track's records), checks that the pipeline does not produce an accepted proof for a formula that has a solution. Its instance is the 4-product neighbourhood of the 138 with freed products [0, 1, 2, 6] at budget 138, which the 138 itself satisfies. The solver returned SAT, the model was independently valid mod 3 with support 138, and the solver's trace (1,423,139 bytes, with no empty clause) was fed to drat-trim, which answered NOT VERIFIED with the message &quot;no conflict&quot;. This is the desired outcome, so the gate passed. The &quot;NOT VERIFIED&quot; here is not a fault: the checker is built for refutations, and a satisfiable formula has none.</p>
 <p>The second, the corrupted-proof gate (Gate B in the track's records), checks that the checker rejects a damaged proof. Before running it we fixed what &quot;damaged&quot; means: one lemma chosen at random (seed 20261018) is deleted from the core of the proof, that is, from the set of lemmas that drat-trim actually used, in one instance per family chosen with the same seed. A deletion of a random line of the proof was also run, but only for information: DRAT deletion lines are optional and lemmas outside the core are redundant, so such a proof may still be valid. A pilot on instance m4_00 (a proof of 110036 lines with 1130 core lemmas) behaved as intended: the core deletion was rejected, failing at proof line 107787, and the random deletion was accepted, in 7.1 s in all.</p>
-<table>
+<div class="tbl-scroll wide"><table class="data md">
 <thead>
 <tr>
 <th>instance</th>
@@ -218,11 +218,11 @@
 <td>VERIFIED</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <p>The table shows, for one instance per family, the size of the proof and of its core, and the checker's verdict after each kind of damage.</p>
 <p>Five of the six damaged proofs were rejected. The exception, route_14, has a core of a single lemma, the empty clause: its formula is refuted by unit propagation alone (repeatedly setting variables forced by one-literal clauses), so drat-trim accepts it with any proof file, even an empty one, and no damage to the proof can be detected. That is a property of the instance, which is trivially UNSAT, and not a failure of the checker. Judged on the five instances with a non-trivial core, the gate passed with 5 of 5 rejected. Gate B cost 0.29 h.</p>
 <h4 id="sec-7-2-5">7.2.5 Results</h4>
-<table>
+<div class="tbl-scroll wide"><table class="data md">
 <thead>
 <tr>
 <th>family</th>
@@ -311,7 +311,7 @@
 <td>104.3</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <p>The table shows, per family, how many sampled certificates were re-solved as UNSAT and had their proofs accepted, together with solving and checking times and the total size of the proofs.</p>
 <p>Of the 103 sampled certificates, 102 (a fraction of 0.990) are now backed by DRAT proofs that drat-trim accepted. The remaining instance, symk2_00, gave no solver verdict within the 3600 s limit; its proof file had grown to 184 MB. It is reported as not verified, not as a failure. No genuine proof was rejected: drat-trim answered &quot;s VERIFIED&quot; for every checked proof, and &quot;s NOT VERIFIED&quot; never occurred on an undamaged proof. Checking took from 0.3 s to about 1,100 s per instance and is of the same order as solving (Figure 8b). The hardest verified instance, m5p5_08, needed 1441.54 s to solve, 1074.8 s to check and a proof of 141,772,640 bytes; the two symmetric instances that finished needed about 1200 s to solve and about 300 s to check. In total the proofs occupy 0.728 GB and the formulas 0.547 GB. The formula and proof files of track P (proofs/<em>.cnf and proofs/</em>.drat, 104 files of each kind, among them the checked pairs) and a 466 MB bundle of them, trackP_run.tgz, are not in the archive because of their size; they are kept in the project repository. The patched drat-trim source is phase3/code/trackP/drat-trim_patched.c. The proof study used 4.0 process-hours.</p>
 <h4 id="sec-7-2-6">7.2.6 Interpretation</h4>
@@ -327,7 +327,7 @@
 <p>The gate also showed how the split behaves. All 36 cubes whose pattern has a zero in the first entry U[0] were UNSAT, each in at most 2.3 s of solver time, while the cubes with U[0] nonzero gave the 9 timeouts and the SAT cube. Our reading, which is an interpretation and not a computed fact, is that the fixed products leave a remainder that needs a term in A[0,0], so some freed product must have U[0] nonzero, and the ordering puts that product first; cubes without it are refuted at once. A second point matters more for what follows. Cube 100000000 is also consistent with the 138, whose products 7 (pattern 111000000) and 15 (pattern 100000000) tie at first nonzero index 0, yet that cube timed out at 1200 s while cube 111000000 was SAT. A cube that contains a solution can still time out, which is one more reason why a TIMEOUT cube says nothing.</p>
 <h4 id="sec-7-3-4">7.3.4 The six 7-product neighbourhoods</h4>
 <p>The six cases were run by phase3/code/trackP/ccdriver2.py in round-robin order (cube i of every case before cube i+1 of any case), so that all six received equal coverage, with 3 workers, 1200 s per cube and a planned budget of 8.0 h of wall time. This changes only the order in which the pre-registered cubes run, not the cubes, the limits or the rule for UNSAT.</p>
-<table>
+<div class="tbl-scroll wide"><table class="data md">
 <thead>
 <tr>
 <th>case (freed products)</th>
@@ -402,7 +402,7 @@
 <td>1.01</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <p>The table shows, for each of the six neighbourhoods, how many of its 511 cubes were run before the pass was stopped and how they ended.</p>
 <p>The pass was stopped after 3.46 h, with 74 of the 3,066 cubes done: 44 UNSAT, 30 TIMEOUT and 0 SAT, using 10.0 CPU-h. The observed rate was 21.4 cubes per hour with 3 workers, and 30 of the 74 cubes hit the 1200 s wall. At that rate one complete pass over the six cases would need about 143 h on this machine, far beyond the budget, so no case could close, and we stopped the run once this was clear. All six neighbourhoods remain open. Sorted by the first pattern entry, the cubes split as follows: with U[0] zero, 44 UNSAT and 10 TIMEOUT; with U[0] nonzero, 20 TIMEOUT and no UNSAT. Every UNSAT cube took at most 2.2 s of solver time, and every other cube ran into the 1200 s wall. In other words, the split on one product's pattern separates out easy parts of each case but does not make the hard parts easier.</p>
 <p>The symmetric k = 2 cases were prepared but not run, because the pass over the six neighbourhoods had used the available time. The track derived 23 open cases from the Phase 2 log (sym_k2__symk2.jsonl; the 23 are exactly the cases with no UNSAT verdict at budget 137 in either variant, while the rule 'with FREEW unset' that version 1.2 gave here yields 24), whereas the Phase 2 report gives 24. The Phase 2 sweep had covered 43 symmetric specifications, of which 20 were UNSAT at budget 137 in at least one variant and 23 remained open, and its control at budget 138 had returned SAT with support exactly 138. The file phase2/logs/sym_k2__specs.json named in the plan is not in the archive, and version 1.2 left the one-case discrepancy unresolved; the log resolves it. The Phase 2 report counted the cases that job 04 left open, and one of them, pairs (1,4) and (14,16), is UNSAT in the gauge-free job 05, whose UNSAT holds for every admissible multiplier (Sections <a class="xref" href="s06.html#sec-6-5-4">6.5.4</a> and <a class="xref" href="s29.html#sec-29-7">29.7</a>). The 23 cases are listed in cubes/cases.json (phase3/logs/trackP_cubes_cases.json in the archive) with the same split, ready to run. The pilot on the 95 symmetric 9-product cases was not run either.</p>
@@ -420,7 +420,7 @@
 <p>Theorem. For any scheme of rank r over any field, each of <span class="math-i">\(|U|\)</span>, <span class="math-i">\(|V|\)</span> and <span class="math-i">\(|W|\)</span> is at least <span class="math-i">\(36 - \lfloor r/3 \rfloor\)</span>, so the support is at least <span class="math-i">\(108 - 3\lfloor r/3 \rfloor\)</span>. For r = 23, each slot has at least 29 nonzero entries and the support is at least 87. Proof: let Z be the set of A-coordinates with <span class="math-i">\(n_i = 3\)</span> and let z be its size. By the corollary, the 3z products that touch coordinates in Z are pairwise distinct, so <span class="math-i">\(3z \le r\)</span> and <span class="math-i">\(z \le \lfloor r/3 \rfloor\)</span>. Every other coordinate has <span class="math-i">\(n_i \ge 4\)</span>, so <span class="math-i">\(|U| = \sum_i n_i \ge 3z + 4(9 - z) = 36 - z \ge 36 - \lfloor r/3 \rfloor\)</span>. The same argument applies to V and W. For r = 23 we have <span class="math-i">\(\lfloor 23/3 \rfloor = 7\)</span>, which gives 29 per slot and 87 in total.</p>
 <h4 id="sec-7-4-4">7.4.4 Check against the known schemes</h4>
 <p>Before the proof was written up, we tested the structural claim of Lemma 2 on the known schemes (the 138, Smirnov's 139, Lane A's 139, c235e and flip139): whenever a coordinate is touched by exactly three products, the companion factors must lie in the predicted rows. There were 0 violations.</p>
-<table>
+<div class="tbl-scroll wide"><table class="data md">
 <thead>
 <tr>
 <th>scheme</th>
@@ -481,7 +481,7 @@
 <td>1/1/1</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <p>The table shows the number of nonzero entries in each factor slot of the known rank-23 schemes and how many coordinates per slot sit at the minimum of three products.</p>
 <p>Every known rank-23 scheme has between 44 and 51 nonzero entries per slot, far above the bound of 29 (Figure 8a). The low-support schemes have only 2 to 4 coordinates per slot at the minimum <span class="math-i">\(n_i = 3\)</span>, and Laderman's has 1, while the theorem allows up to 7.</p>
 <h4 id="sec-7-4-5">7.4.5 Interpretation</h4>
@@ -496,7 +496,7 @@
 <p>A reduced encoder (gred.py) was tried as well. It encodes only the &quot;big&quot; products, those with support at least 4, and folds the products with one nonzero entry per factor into a count, requiring that the number of big products plus that count is at most 23 and that the support of the big products plus three times the count is at most B. It reproduced Laderman's support mod 2 (B = 153 with 18 big products: SAT, rank 23, support 153, in 58.7 s of wall time) and the 138's support mod 3 (B = 138 with 23 big products: SAT, rank 23, support 138), and it returned UNSAT at B = 152 mod 2 and at B = 137 mod 3 in the same settings. It also returned UNSAT mod 3 at B = 138 with 22 big products, UNSAT mod 2 at B = 153 with 17 big products, and UNSAT mod 2 at B = 160 with 18 big products; the records do not explain the last result, since Laderman's scheme has support below 160. With 17 of Laderman's 18 big products or 22 of the 138's 23 planted, the reduced encoder again found the known schemes, with and without a constraint on the top supports, in all three runs. We also counted how many cubes this reduced formulation would generate for a given budget: 245,995 at B = 69, 599,090 at B = 76, 962,143 at B = 80 and 2,955,895 at B = 90. The count grows combinatorially with B, and the counting program was interrupted after B = 90, so no count exists for the larger budgets.</p>
 <p>Short timing tests at p = 2 and B = 80, in which a cube fixes the support of every product, showed how hard even low rungs are. Of five support patterns, the one with twenty-two products of support 3 and one of support 8 finished UNSAT in 34.4 s (40.0 s wall), the pattern with nineteen products of support 3 and four of support 5 timed out at 600.8 s, and the outcomes of the other three were not recorded. A test at p = 2 and B = 75 in counting mode timed out at 601.5 s.</p>
 <h4 id="sec-7-5-3">7.5.3 The pre-registered gates</h4>
-<table>
+<div class="tbl-scroll wide"><table class="data md">
 <thead>
 <tr>
 <th>gate</th>
@@ -531,11 +531,11 @@
 <td>none</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <p>The table shows the verdicts of the pre-registered gates of Track G, each with a 2 h wall.</p>
 <p>Both find gates timed out, so by the pre-registered rule the instrument is &quot;unable to find&quot;, and only its UNSAT verdicts count. The soundness gate was never reached, so those UNSAT verdicts rest on the soundness of the encoder only by inspection of the code: the identity encoding is the one used throughout the campaign, where it passed soundness gates many times. We record this as a caveat. The shape-constrained variant of gate (1) was cancelled after 20 s; the records tie the cancellation to a queue-order mistake, described in Section <a class="xref" href="s07.html#sec-7-5-6">7.5.6</a>.</p>
 <h4 id="sec-7-5-4">7.5.4 The ladder</h4>
-<table>
+<div class="tbl-scroll wide"><table class="data md">
 <thead>
 <tr>
 <th>prime</th>
@@ -594,7 +594,7 @@
 <td>none</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <p>The table shows each rung of the ladder that was attempted and its verdict.</p>
 <p>The rung B = 69 was UNSAT at both primes in seconds: mod 2 in 11.1 s of solver time (15.0 s wall, 283148 clauses) and mod 3 in 18.5 s (25.0 s wall, 555565 clauses). This is trivial, because support 69 forces every product to have exactly one nonzero entry per factor, such a product covers a single cell of the tensor, and 23 single cells cannot form the 27 cells of T. The ladder for B = 80 (code gladder.py, budgets 80, 90, 100, 110, 120, 130 and 137, a 300 s limit for refining cubes, a 7200 s limit for leaves, a 12 h cap) began with plain runs, which timed out at 30 minutes (1803.7 s mod 2 and 1803.6 s mod 3). The rung was then split into cubes. The root cubes timed out at the 300 s refinement limit (about 301.2 s of wall time), the cubes were re-split twice, and the 300 s sub-cubes still timed out. Mod 2, the log holds 123 cube records for this rung, with 6 UNSAT and 120 TIMEOUT verdicts; these two counts add to 126, three more than the records, and we could not reconcile the difference from the log. Mod 3, the rung was queued behind mod 2; of its 23 cubes, 5 were settled by an arithmetic check and the rest never ran. Across the whole log of 280 records the counters were 144 starts, 123 timeouts, 9 UNSAT verdicts, 3 notes and 1 cancellation. Both B = 80 rungs remain open after 16 CPU-h of logged solver time, and by the stopping rule the climb ended there. The secondary cyclic and symmetric ladders were not started.</p>
 <h4 id="sec-7-5-5">7.5.5 A secondary cyclic encoder and its ordering bug</h4>
@@ -616,7 +616,7 @@
 </div>
 <footer class="foot">
 <div class="foot-inner">
-<p>Built from commit <a href="https://github.com/sarang-kernel/mm3x3-sparse-schemes/tree/5148c82b0da3987cf98d650ec33b8c1ebc5b2d24"><code>5148c82b0da3</code></a> of <a href="https://github.com/sarang-kernel/mm3x3-sparse-schemes">sarang-kernel/mm3x3-sparse-schemes</a>, committed 16 December 2026, 05:33 UTC. Code is under the MIT licence; data, text and records are under CC BY 4.0. <a href="../cite.html">How to cite</a>.</p>
+<p>Built from commit <a href="https://github.com/sarang-kernel/mm3x3-sparse-schemes/tree/8ca745ab15cf83da6acc03a0d02b44e91a723188"><code>8ca745ab15cf</code></a> of <a href="https://github.com/sarang-kernel/mm3x3-sparse-schemes">sarang-kernel/mm3x3-sparse-schemes</a>, committed 16 December 2026, 06:34 UTC. Code is under the MIT licence; data, text and records are under CC BY 4.0. <a href="../cite.html">How to cite</a>.</p>
 </div>
 </footer>
 </body>

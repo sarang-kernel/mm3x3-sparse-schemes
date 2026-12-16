@@ -23,7 +23,7 @@
 <div class="frame no-side">
 
 <main id="main" class="main">
-<p class="crumbs"><a href="../../index.html">Documents</a> / <a href="../../../files/campaign/index.html">campaign</a> / <a href="../../../files/campaign/phase6/index.html">phase6</a> / CLUES_cross_field.md</p><p class="meta">7.6 KB. <a href="https://github.com/sarang-kernel/mm3x3-sparse-schemes/blob/5148c82b0da3987cf98d650ec33b8c1ebc5b2d24/campaign/phase6/CLUES_cross_field.md">View on GitHub</a>, <a href="https://raw.githubusercontent.com/sarang-kernel/mm3x3-sparse-schemes/5148c82b0da3987cf98d650ec33b8c1ebc5b2d24/campaign/phase6/CLUES_cross_field.md">raw Markdown</a>.</p><article class="doc"><h1 id="cross-field-clues-for-the-33-problem--what-transfers-what-cannot-and-one-new-experiment">Cross-field clues for the 3×3 problem — what transfers, what cannot, and one new experiment</h1>
+<p class="crumbs"><a href="../../index.html">Documents</a> / <a href="../../../files/campaign/index.html">campaign</a> / <a href="../../../files/campaign/phase6/index.html">phase6</a> / CLUES_cross_field.md</p><p class="meta">7.6 KB. <a href="https://github.com/sarang-kernel/mm3x3-sparse-schemes/blob/8ca745ab15cf83da6acc03a0d02b44e91a723188/campaign/phase6/CLUES_cross_field.md">View on GitHub</a>, <a href="https://raw.githubusercontent.com/sarang-kernel/mm3x3-sparse-schemes/8ca745ab15cf83da6acc03a0d02b44e91a723188/campaign/phase6/CLUES_cross_field.md">raw Markdown</a>.</p><article class="doc"><h1 id="cross-field-clues-for-the-33-problem--what-transfers-what-cannot-and-one-new-experiment">Cross-field clues for the 3×3 problem — what transfers, what cannot, and one new experiment</h1>
 <p>Prompted by: &quot;solving shortest vector via SDP — could a reformulation from physics, quantum physics, biology or chemistry give us the clue?&quot;  Written 20 Oct 2026.</p>
 <h2 id="1-the-sdp-analogy-taken-seriously--and-why-it-hits-a-wall-here">1. The SDP analogy, taken seriously — and why it hits a wall here</h2>
 <p>Shortest-vector and MaxCut-type problems relax to SDPs because the objective is quadratic and the integrality constraint x_i² = 1 lifts to a PSD matrix X = xxᵀ with X_ii = 1; the relaxation is tight up to a bounded factor and a rounding step recovers a good integer point.  The same move for tensor rank — lift the bilinear Brent system to moment matrices (Shor/Lasserre), or replace rank by a convex surrogate (nuclear norm) — has a structural obstruction that no amount of hierarchy depth removes:</p>
@@ -56,7 +56,7 @@
 <h2 id="6-the-experiment-barrier-height-between-smirnovs-basin-and-the-138s-plus-augmented-bfs-mod-3">6. The experiment: barrier height between Smirnov's basin and the 138's (plus-augmented BFS, mod 3)</h2>
 <p>States: valid rank-23 schemes (home) and rank-24 schemes (excursions); moves: all flips + reductions, and from home states all plus transitions (ordered pairs × 6 role assignments × scalars); caps on support at rank 23 and at rank 24.  Gate: from the 138's one-flip 139 with caps 139/141 the search reaches the 138 (23/23 products matched) in 191 s.  Results from Smirnov are appended below as the cap ladder completes.</p>
 <h3 id="results-from-smirnovs-139-mod-3">Results from Smirnov's 139 (mod 3)</h3>
-<table>
+<div class="tbl-scroll wide"><table class="data md">
 <thead>
 <tr>
 <th>cap (rank 23)</th>
@@ -165,7 +165,7 @@
 <td>381</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <p>Reading: at every cap up to 153 the home set reached with rank-24 excursions is <strong>closed and has exactly the size of the pure-flip component at that cap</strong> (2,563 at cap 150, as in the phase-5 BFS), i.e. millions of excursions were tested and every one that returned to rank 23 landed back inside Smirnov's own basin; no reached state shares even one product with the 138.  So the <strong>barrier between Smirnov's basin and the 138's, for single-flip excursions through rank 24, is above support 153</strong> (depth-2 excursions are exhaustive to cap 143 and open at cap 150).  In the chemistry picture: the transition state, if one exists, lies more than 14 support units above the two minima — far above anything an annealer at useful temperature will cross, which is why every walker in phases 1–5 stayed at 139.  Caps 155 and 158 were still running when this note was written (results in <a class="path" href="../../../files/campaign/phase6/runs/index.html"><code>runs/</code></a>).</p>
 <h3 id="what-this-means-for-the-clue-question">What this means for the &quot;clue&quot; question</h3>
 <p>Three independent facts now point the same way: (i) continuous relaxations are blind to the rank-22/23 gap (border rank ≤ 20); (ii) the discrete landscape mod 3 consists of closed basins with high barriers; (iii) the only route that produced the 138 was a large multi-seed campaign that happened to start in its basin.  The actionable clue is therefore not a new relaxation but a <strong>basin census</strong>: enumerate the closed mod-3 basins of all 17,375 HKS classes and the BILR schemes (each BFS is seconds to minutes at cap ≤ 150), record each basin's minimum support, and look for basins other than the 138's whose minimum falls below 139 — a complete, cheap, and so far unperformed survey of where low support can live at all.</p>
@@ -174,7 +174,7 @@
 </div>
 <footer class="foot">
 <div class="foot-inner">
-<p>Built from commit <a href="https://github.com/sarang-kernel/mm3x3-sparse-schemes/tree/5148c82b0da3987cf98d650ec33b8c1ebc5b2d24"><code>5148c82b0da3</code></a> of <a href="https://github.com/sarang-kernel/mm3x3-sparse-schemes">sarang-kernel/mm3x3-sparse-schemes</a>, committed 16 December 2026, 05:33 UTC. Code is under the MIT licence; data, text and records are under CC BY 4.0. <a href="../../../cite.html">How to cite</a>.</p>
+<p>Built from commit <a href="https://github.com/sarang-kernel/mm3x3-sparse-schemes/tree/8ca745ab15cf83da6acc03a0d02b44e91a723188"><code>8ca745ab15cf</code></a> of <a href="https://github.com/sarang-kernel/mm3x3-sparse-schemes">sarang-kernel/mm3x3-sparse-schemes</a>, committed 16 December 2026, 06:34 UTC. Code is under the MIT licence; data, text and records are under CC BY 4.0. <a href="../../../cite.html">How to cite</a>.</p>
 </div>
 </footer>
 </body>

@@ -23,7 +23,7 @@
 <div class="frame no-side">
 
 <main id="main" class="main">
-<p class="crumbs"><a href="../../../../../../index.html">Documents</a> / <a href="../../../../../../../files/campaign/index.html">campaign</a> / <a href="../../../../../../../files/campaign/phase5/index.html">phase5</a> / <a href="../../../../../../../files/campaign/phase5/S5_ml_reformulations_process/index.html">S5_ml_reformulations_process</a> / <a href="../../../../../../../files/campaign/phase5/S5_ml_reformulations_process/archive/index.html">archive</a> / <a href="../../../../../../../files/campaign/phase5/S5_ml_reformulations_process/archive/mm3x3_campaign_archive/index.html">mm3x3_campaign_archive</a> / <a href="../../../../../../../files/campaign/phase5/S5_ml_reformulations_process/archive/mm3x3_campaign_archive/results/index.html">results</a> / VERIFICATION_REPORT.md</p><p class="meta">8.0 KB. <a href="https://github.com/sarang-kernel/mm3x3-sparse-schemes/blob/5148c82b0da3987cf98d650ec33b8c1ebc5b2d24/campaign/phase5/S5_ml_reformulations_process/archive/mm3x3_campaign_archive/results/VERIFICATION_REPORT.md">View on GitHub</a>, <a href="https://raw.githubusercontent.com/sarang-kernel/mm3x3-sparse-schemes/5148c82b0da3987cf98d650ec33b8c1ebc5b2d24/campaign/phase5/S5_ml_reformulations_process/archive/mm3x3_campaign_archive/results/VERIFICATION_REPORT.md">raw Markdown</a>.</p><article class="doc"><h1 id="verification-report-three-uploaded-archives">Verification report: three uploaded archives</h1>
+<p class="crumbs"><a href="../../../../../../index.html">Documents</a> / <a href="../../../../../../../files/campaign/index.html">campaign</a> / <a href="../../../../../../../files/campaign/phase5/index.html">phase5</a> / <a href="../../../../../../../files/campaign/phase5/S5_ml_reformulations_process/index.html">S5_ml_reformulations_process</a> / <a href="../../../../../../../files/campaign/phase5/S5_ml_reformulations_process/archive/index.html">archive</a> / <a href="../../../../../../../files/campaign/phase5/S5_ml_reformulations_process/archive/mm3x3_campaign_archive/index.html">mm3x3_campaign_archive</a> / <a href="../../../../../../../files/campaign/phase5/S5_ml_reformulations_process/archive/mm3x3_campaign_archive/results/index.html">results</a> / VERIFICATION_REPORT.md</p><p class="meta">8.0 KB. <a href="https://github.com/sarang-kernel/mm3x3-sparse-schemes/blob/8ca745ab15cf83da6acc03a0d02b44e91a723188/campaign/phase5/S5_ml_reformulations_process/archive/mm3x3_campaign_archive/results/VERIFICATION_REPORT.md">View on GitHub</a>, <a href="https://raw.githubusercontent.com/sarang-kernel/mm3x3-sparse-schemes/8ca745ab15cf83da6acc03a0d02b44e91a723188/campaign/phase5/S5_ml_reformulations_process/archive/mm3x3_campaign_archive/results/VERIFICATION_REPORT.md">raw Markdown</a>.</p><article class="doc"><h1 id="verification-report-three-uploaded-archives">Verification report: three uploaded archives</h1>
 <p>Scope: independent verification of <code>laneB_merged_kit.tgz</code>, <code>laneB-sparse-3x3-matmul.zip</code> and
 <code>mm3x3-rank23-support138-v1.0.0.tgz</code>. Every scheme file in all three was re-verified from first
 principles (fresh Brent-identity code over exact rationals), and every numerically checkable claim
@@ -34,7 +34,7 @@ different packagings.</strong> No archive contains a 137, and none of them claim
 <p>The exact 138 appears three times, and in all three places it is <strong>byte-identical</strong> to the
 <code>data/best138_solution.json</code> that came in the original handover bundle -- identical coefficient by
 coefficient, not merely equivalent up to symmetry:</p>
-<table>
+<div class="tbl-scroll wide"><table class="data md">
 <thead>
 <tr>
 <th>file</th>
@@ -55,7 +55,7 @@ coefficient, not merely equivalent up to symmetry:</p>
 <td>yes</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <p>Every mod-p scheme file in the archives is that same scheme reduced (checked as a multiset of
 rank-one product tensors, which is invariant to product order and to the rescaling gauge):
 <code>ours138_mod{3,5,7}.txt</code>, <code>gf3bbsym_s138.txt</code>, <code>gf5lns_s138_1_{0,1}.txt</code> -- all the known 138.</p>
@@ -66,7 +66,7 @@ both fingerprints lie in the known 138's orbit under the 1296-element monomial s
 has 648 distinct fingerprints, so the 138's stabiliser in that group has order exactly 2 -- the
 mirror is its only monomial symmetry, confirming fact 4 from the other side.</p>
 <h2 id="claims-re-run-all-reproducing">Claims re-run, all reproducing</h2>
-<table>
+<div class="tbl-scroll wide"><table class="data md">
 <thead>
 <tr>
 <th>claim (source)</th>
@@ -131,7 +131,7 @@ mirror is its only monomial symmetry, confirming fact 4 from the other side.</p>
 <td>565 <code>A_*.txt</code> files present, A_419 exists</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <p>I found no arithmetic or logical error in any of the three archives. The documentation is unusually
 careful: the mm3x3 README explicitly separates &quot;support&quot; from the addition-count metric that recent
 papers optimise (60 -&gt; 52 for rank 23) and warns the two are not interchangeable, which is the right
@@ -163,7 +163,7 @@ entry. Mode E shows banning any single mirror orbit of the 138's entries drops e
 </ol>
 <h2 id="the-one-gap-still-open">The one gap still open</h2>
 <p><strong>No exact solver in the corpus combines a prime p != 3 with the mirror symmetry.</strong> The coverage is:</p>
-<table>
+<div class="tbl-scroll wide"><table class="data md">
 <thead>
 <tr>
 <th>solver</th>
@@ -192,7 +192,7 @@ entry. Mode E shows banning any single mirror orbit of the 138's entries drops e
 <td>no</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <p>This matters because of last session's result: the 138's mirror symmetry is only a <strong>zero-pattern</strong>
 symmetry over Q. Its exact-value symmetry holds solely mod 3, because the true symmetry is the mirror
 composed with a diagonal basis change whose multiplier is lambda(p) = (-2)^k, and -2 = 1 (mod 3).
@@ -204,8 +204,8 @@ all-ones core planting.</p>
 next step, and it is the one recommendation from last session that these archives do not yet act on.
 The lambda tables are in <code>lane_b_handover.tgz</code> from the previous session.</p>
 <h2 id="provenance----worth-resolving-before-publishing">Provenance -- worth resolving before publishing</h2>
-<p>The <code>mm3x3-rank23-support138</code> package is formatted for release: a <a class="path" href="https://github.com/sarang-kernel/mm3x3-sparse-schemes/blob/5148c82b0da3987cf98d650ec33b8c1ebc5b2d24/CITATION.cff"><code>CITATION.cff</code></a> naming a single
-author, an MIT <a class="path" href="https://github.com/sarang-kernel/mm3x3-sparse-schemes/blob/5148c82b0da3987cf98d650ec33b8c1ebc5b2d24/LICENSE"><code>LICENSE</code></a>, a <code>CHANGELOG</code>, and a README stating &quot;To our knowledge the previous lowest
+<p>The <code>mm3x3-rank23-support138</code> package is formatted for release: a <a class="path" href="https://github.com/sarang-kernel/mm3x3-sparse-schemes/blob/8ca745ab15cf83da6acc03a0d02b44e91a723188/CITATION.cff"><code>CITATION.cff</code></a> naming a single
+author, an MIT <a class="path" href="https://github.com/sarang-kernel/mm3x3-sparse-schemes/blob/8ca745ab15cf83da6acc03a0d02b44e91a723188/LICENSE"><code>LICENSE</code></a>, a <code>CHANGELOG</code>, and a README stating &quot;To our knowledge the previous lowest
 published support for rank 23 was 139 (Smirnov, 2013)&quot; and &quot;cite this repository if you use it&quot;.</p>
 <p>The project's own inherited <code>HANDOVER.md</code> -- preserved inside the laneB-sparse archive -- describes
 this same 138 differently: &quot;Reproduced independently by Lane A from a friend's report
@@ -223,7 +223,7 @@ release, and it is a question only you can answer.</p>
 </div>
 <footer class="foot">
 <div class="foot-inner">
-<p>Built from commit <a href="https://github.com/sarang-kernel/mm3x3-sparse-schemes/tree/5148c82b0da3987cf98d650ec33b8c1ebc5b2d24"><code>5148c82b0da3</code></a> of <a href="https://github.com/sarang-kernel/mm3x3-sparse-schemes">sarang-kernel/mm3x3-sparse-schemes</a>, committed 16 December 2026, 05:33 UTC. Code is under the MIT licence; data, text and records are under CC BY 4.0. <a href="../../../../../../../cite.html">How to cite</a>.</p>
+<p>Built from commit <a href="https://github.com/sarang-kernel/mm3x3-sparse-schemes/tree/8ca745ab15cf83da6acc03a0d02b44e91a723188"><code>8ca745ab15cf</code></a> of <a href="https://github.com/sarang-kernel/mm3x3-sparse-schemes">sarang-kernel/mm3x3-sparse-schemes</a>, committed 16 December 2026, 06:34 UTC. Code is under the MIT licence; data, text and records are under CC BY 4.0. <a href="../../../../../../../cite.html">How to cite</a>.</p>
 </div>
 </footer>
 </body>

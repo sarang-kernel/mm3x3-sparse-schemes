@@ -23,7 +23,7 @@
 <div class="frame no-side">
 
 <main id="main" class="main">
-<p class="crumbs"><a href="../../../../../../../index.html">Documents</a> / <a href="../../../../../../../../files/campaign/index.html">campaign</a> / <a href="../../../../../../../../files/campaign/phase5/index.html">phase5</a> / <a href="../../../../../../../../files/campaign/phase5/S5_ml_reformulations_process/index.html">S5_ml_reformulations_process</a> / <a href="../../../../../../../../files/campaign/phase5/S5_ml_reformulations_process/archive/index.html">archive</a> / <a href="../../../../../../../../files/campaign/phase5/S5_ml_reformulations_process/archive/mm3x3_campaign_archive/index.html">mm3x3_campaign_archive</a> / <a href="../../../../../../../../files/campaign/phase5/S5_ml_reformulations_process/archive/mm3x3_campaign_archive/external/index.html">external</a> / <a href="../../../../../../../../files/campaign/phase5/S5_ml_reformulations_process/archive/mm3x3_campaign_archive/external/laneB1_docs/index.html">laneB1_docs</a> / REPORT.md</p><p class="meta">48.6 KB. <a href="https://github.com/sarang-kernel/mm3x3-sparse-schemes/blob/5148c82b0da3987cf98d650ec33b8c1ebc5b2d24/campaign/phase5/S5_ml_reformulations_process/archive/mm3x3_campaign_archive/external/laneB1_docs/REPORT.md">View on GitHub</a>, <a href="https://raw.githubusercontent.com/sarang-kernel/mm3x3-sparse-schemes/5148c82b0da3987cf98d650ec33b8c1ebc5b2d24/campaign/phase5/S5_ml_reformulations_process/archive/mm3x3_campaign_archive/external/laneB1_docs/REPORT.md">raw Markdown</a>.</p><article class="doc"><h1 id="searching-for-a-support-137-rank-23-algorithm-for-33-matrix-multiplication-methods-exact-negative-results-and-lessons-from-a-compute-constrained-search">Searching for a support-137 rank-23 algorithm for 3×3 matrix multiplication: methods, exact negative results, and lessons from a compute-constrained search</h1>
+<p class="crumbs"><a href="../../../../../../../index.html">Documents</a> / <a href="../../../../../../../../files/campaign/index.html">campaign</a> / <a href="../../../../../../../../files/campaign/phase5/index.html">phase5</a> / <a href="../../../../../../../../files/campaign/phase5/S5_ml_reformulations_process/index.html">S5_ml_reformulations_process</a> / <a href="../../../../../../../../files/campaign/phase5/S5_ml_reformulations_process/archive/index.html">archive</a> / <a href="../../../../../../../../files/campaign/phase5/S5_ml_reformulations_process/archive/mm3x3_campaign_archive/index.html">mm3x3_campaign_archive</a> / <a href="../../../../../../../../files/campaign/phase5/S5_ml_reformulations_process/archive/mm3x3_campaign_archive/external/index.html">external</a> / <a href="../../../../../../../../files/campaign/phase5/S5_ml_reformulations_process/archive/mm3x3_campaign_archive/external/laneB1_docs/index.html">laneB1_docs</a> / REPORT.md</p><p class="meta">48.6 KB. <a href="https://github.com/sarang-kernel/mm3x3-sparse-schemes/blob/8ca745ab15cf83da6acc03a0d02b44e91a723188/campaign/phase5/S5_ml_reformulations_process/archive/mm3x3_campaign_archive/external/laneB1_docs/REPORT.md">View on GitHub</a>, <a href="https://raw.githubusercontent.com/sarang-kernel/mm3x3-sparse-schemes/8ca745ab15cf83da6acc03a0d02b44e91a723188/campaign/phase5/S5_ml_reformulations_process/archive/mm3x3_campaign_archive/external/laneB1_docs/REPORT.md">raw Markdown</a>.</p><article class="doc"><h1 id="searching-for-a-support-137-rank-23-algorithm-for-33-matrix-multiplication-methods-exact-negative-results-and-lessons-from-a-compute-constrained-search">Searching for a support-137 rank-23 algorithm for 3×3 matrix multiplication: methods, exact negative results, and lessons from a compute-constrained search</h1>
 <p><strong>Lane B1 research report — consolidated edition, 14 October 2026</strong></p>
 <p><em>Scope.</em> This report covers all work of the research lane called &quot;B1&quot; between 1 and 14 October 2026, its review of an
 independent parallel lane (&quot;B2&quot;), and the hand-off to B2. It is written to be usable as the basis of a research paper:
@@ -252,7 +252,7 @@ symmetry group × diagonal sign changes (the 138's orbit has 41,472 canonical fo
 512 sign patterns to the 64 that act non-trivially). Schemes differing from the 138 in a few products were dissected.</p>
 <h2 id="6-results">6. Results</h2>
 <h3 id="61-calibrations-all-passed">6.1 Calibrations (all passed)</h3>
-<table>
+<div class="tbl-scroll wide"><table class="data md">
 <thead>
 <tr>
 <th>Check</th>
@@ -297,7 +297,7 @@ symmetry group × diagonal sign changes (the 138's orbit has 41,472 canonical fo
 <td>Section 5.1</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <h3 id="62-basis-changes-cannot-sparsify-exact-mod-3--figure-2">6.2 Basis changes cannot sparsify (exact, mod 3) — Figure 2</h3>
 <p>Only the 48 monomial matrices per side preserve the support of either scheme. Every other one-sided transform raises it:
 for the 138 to at least 153 (P side), 154 (Q), 153 (R), i.e. by ≥ 15; for Smirnov's 139 to at least 148, 148, 143 (≥ 4).
@@ -334,7 +334,7 @@ from 4 to 12. A third mechanism (A_545): the needed cells of a double, and their
 </ul>
 <p><span class="meta">[image not included in the repository: Figure 3]</span></p>
 <h3 id="65-walk-negatives">6.5 Walk negatives</h3>
-<table>
+<div class="tbl-scroll wide"><table class="data md">
 <thead>
 <tr>
 <th>Experiment</th>
@@ -359,7 +359,7 @@ from 4 to 12. A third mechanism (A_545): the needed cells of a double, and their
 <td>never converge (residual 54): the cap is part of the method</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <h3 id="66-frozen-backbone-and-exact-symmetric-sat--figures-5-and-10">6.6 Frozen backbone and exact symmetric SAT — Figures 5 and 10</h3>
 <p>At cap 137, 4 of 5 seeds of the symmetric walk fail on exactly {(7,4,7), (6,1,3), (8,7,2)} (&quot;backbone A&quot;); the fifth on
 {(6,7,5), (3,0,3), (2,8,2)} (&quot;backbone B&quot;). They are not equivalent under the mirror's centraliser (orbit of A: 12
@@ -560,7 +560,7 @@ Lines added after the reset are measured.</p>
 <p><strong>13.1 Other order-2 symmetries.</strong> The 1296-element permutation symmetry group of ⟨3,3,3⟩ has exactly five conjugacy
 classes of involutions (<code>involutions.py</code>; calibration: the stored mirror element with the 138's slot pairing reproduces
 <code>mirror_map.txt</code> exactly):</p>
-<table>
+<div class="tbl-scroll wide"><table class="data md">
 <thead>
 <tr>
 <th>Class</th>
@@ -607,7 +607,7 @@ classes of involutions (<code>involutions.py</code>; calibration: the stored mir
 <td>3 (contains the 138's mirror)</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <p>For each class and s ∈ {1, 3, 5, 7, 9} self-mapped products, random compatible perfect-pairing cores (four disjoint
 doubles) were generated (78 in total; class 3 needs s = 9 because its fixed needed products pairwise share an entry). Screen:
 shape-capped symmetric walk (<code>walk6s</code>, <code>MAXSHAPE=3</code>), cap 139, seeds 70000–70001, one structure per (class, s) first.
@@ -651,7 +651,7 @@ coefficient positions. No positive calibration exists yet: of the rank-23 orbit 
 6 undecided, none SAT.</li>
 </ul>
 <p><strong>Results (rank 22, GF(2)).</strong></p>
-<table>
+<div class="tbl-scroll wide"><table class="data md">
 <thead>
 <tr>
 <th>Symmetry</th>
@@ -686,7 +686,7 @@ coefficient positions. No positive calibration exists yet: of the rank-23 orbit 
 <td><strong>89 UNSAT, 11 undecided at 90 s, 0 SAT</strong></td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <p>The instant UNSATs for 0 or 2 self-mapped products are a parity effect: a mirrored pair contributes the same term twice to
 every needed product the involution fixes, which vanishes mod 2, so those needed products must come from self-mapped
 products. The 0 case follows by hand; these results are likely elementary. Every orbit type without a 6-product orbit is UNSAT. All
@@ -701,7 +701,7 @@ with 4 self-mapped products) are packaged for longer runs.</p>
 </div>
 <footer class="foot">
 <div class="foot-inner">
-<p>Built from commit <a href="https://github.com/sarang-kernel/mm3x3-sparse-schemes/tree/5148c82b0da3987cf98d650ec33b8c1ebc5b2d24"><code>5148c82b0da3</code></a> of <a href="https://github.com/sarang-kernel/mm3x3-sparse-schemes">sarang-kernel/mm3x3-sparse-schemes</a>, committed 16 December 2026, 05:33 UTC. Code is under the MIT licence; data, text and records are under CC BY 4.0. <a href="../../../../../../../../cite.html">How to cite</a>.</p>
+<p>Built from commit <a href="https://github.com/sarang-kernel/mm3x3-sparse-schemes/tree/8ca745ab15cf83da6acc03a0d02b44e91a723188"><code>8ca745ab15cf</code></a> of <a href="https://github.com/sarang-kernel/mm3x3-sparse-schemes">sarang-kernel/mm3x3-sparse-schemes</a>, committed 16 December 2026, 06:34 UTC. Code is under the MIT licence; data, text and records are under CC BY 4.0. <a href="../../../../../../../../cite.html">How to cite</a>.</p>
 </div>
 </footer>
 </body>

@@ -23,7 +23,7 @@
 <div class="frame no-side">
 
 <main id="main" class="main">
-<p class="crumbs"><a href="../../../index.html">Documents</a> / <a href="../../../../files/campaign/index.html">campaign</a> / <a href="../../../../files/campaign/phase21_cert/index.html">phase21_cert</a> / <a href="../../../../files/campaign/phase21_cert/amend1_withdrawn/index.html">amend1_withdrawn</a> / PREREG_phase20_amend1_draft.md</p><p class="meta">34.6 KB. <a href="https://github.com/sarang-kernel/mm3x3-sparse-schemes/blob/5148c82b0da3987cf98d650ec33b8c1ebc5b2d24/campaign/phase21_cert/amend1_withdrawn/PREREG_phase20_amend1_draft.md">View on GitHub</a>, <a href="https://raw.githubusercontent.com/sarang-kernel/mm3x3-sparse-schemes/5148c82b0da3987cf98d650ec33b8c1ebc5b2d24/campaign/phase21_cert/amend1_withdrawn/PREREG_phase20_amend1_draft.md">raw Markdown</a>.</p><article class="doc"><h1 id="phase-20-pre-registration-the-k--6-rebuild-of-r-strata-37-and-38-draft-8-1-december-2026-amendment-1-of-3-december-2026-in-section-13">Phase 20 pre-registration: the k = 6 rebuild of R, strata 37 and 38 (draft 8, 1 December 2026; amendment 1 of 3 December 2026 in Section 13)</h1>
+<p class="crumbs"><a href="../../../index.html">Documents</a> / <a href="../../../../files/campaign/index.html">campaign</a> / <a href="../../../../files/campaign/phase21_cert/index.html">phase21_cert</a> / <a href="../../../../files/campaign/phase21_cert/amend1_withdrawn/index.html">amend1_withdrawn</a> / PREREG_phase20_amend1_draft.md</p><p class="meta">34.6 KB. <a href="https://github.com/sarang-kernel/mm3x3-sparse-schemes/blob/8ca745ab15cf83da6acc03a0d02b44e91a723188/campaign/phase21_cert/amend1_withdrawn/PREREG_phase20_amend1_draft.md">View on GitHub</a>, <a href="https://raw.githubusercontent.com/sarang-kernel/mm3x3-sparse-schemes/8ca745ab15cf83da6acc03a0d02b44e91a723188/campaign/phase21_cert/amend1_withdrawn/PREREG_phase20_amend1_draft.md">raw Markdown</a>.</p><article class="doc"><h1 id="phase-20-pre-registration-the-k--6-rebuild-of-r-strata-37-and-38-draft-8-1-december-2026-amendment-1-of-3-december-2026-in-section-13">Phase 20 pre-registration: the k = 6 rebuild of R, strata 37 and 38 (draft 8, 1 December 2026; amendment 1 of 3 December 2026 in Section 13)</h1>
 <p>Not registered. Follows campaign/phase20_strata/concepts_brief_phase20.md and review rounds 1 (draft 1: Reviewers A, B, C
 CHANGES 7, 6.5, 6.5) and 2 (draft 2: APPROVE with conditions 8.5, 8.5, 8) and 3 (draft 3: A CHANGES 8.5 with a one-line fix, B APPROVE 9, C
 APPROVE 8.5) and 4 (draft 4: APPROVE 9.5, 9.5, 9; two figures corrected in draft 5; the class counts on real rows corrected in draft 6; round 5 on drafts 5 and 6: A APPROVE 9.5, B CHANGES with one sentence, C APPROVE 9;
@@ -36,7 +36,7 @@ Up to R's automorphism group (order 2) there are 50,601 freed sextuples (&quot;s
 supports of the six freed products (R's supports: 7 5 4 7 5 7 5 6 7 6 7 5 7 4 6 4 6 6 7 6 7 7 7). Block T and the strata
 27 to 36 are complete with no hit (ledger 627). The strata 37 to 42 hold 21,501 representatives; 6,537 are decided (by
 credited rows of Phase 13's Q3 and by rows of E16_T, E16_XT and E17_T), 14,964 are not:</p>
-<table>
+<div class="tbl-scroll wide"><table class="data md">
 <thead>
 <tr>
 <th>s</th>
@@ -83,7 +83,7 @@ credited rows of Phase 13's Q3 and by rows of E16_T, E16_XT and E17_T), 14,964 a
 <td>5</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <p>make_sets20.py asserts the first two columns. The known-hard sets are the sets without a deciding row that have a Q3 row
 (NOT_EXHAUSTED, UNDECIDED or INTERRUPTED) or a C2_Q3 row (C2_Q3 reran Q3's 120 open sets, so it adds none); two of Q3's 12
 undecided sets at s = 37 were decided in block T. make_sets20.py records the final counts and the block sizes in manifest20;
@@ -125,7 +125,7 @@ representative of s = 37 to 42 to exactly one category: (a) decided by a credite
 no deciding row. It asserts the table of Section 1, 21,501 representatives in s = 37 to 42 and 29,100 in s = 27 to 36, and
 writes the set files, manifest20.json (categories, known-hard sets with their rows, the roles of every set of E20_CAL, the
 seeds, the digests) and the controls lists below.</p>
-<table>
+<div class="tbl-scroll wide"><table class="data md">
 <thead>
 <tr>
 <th>block</th>
@@ -165,7 +165,7 @@ seeds, the digests) and the controls lists below.</p>
 <td>238</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <p>Order: E20_TC, E20_CAL, E20_S37, E20_S38. E20_CAL runs before S37 because a disagreement anywhere uses no Phase 20 row;
 finishing the controls first protects S37's compute. A stratum whose G20 is inconclusive still runs (its rows search for a hit
 and are reported) but has no statement. Rows are reported by manifest role, not by folder: G20 rows are controls; H37
@@ -335,7 +335,7 @@ statements or undecided lists, the G20 results at 39 to 42); P20.pilot (note). F
 make_cores20.sh, check_cores20.sh, make_sets20.py, p20_driver.sh, summarize20.py, t20_synth.py, t20_dry.sh, pin20.sh,
 cert/, env20.txt, pinned20.sha256, results/).</p>
 <h2 id="12-review-round-1-findings-and-where-they-are-met">12. Review round 1: findings and where they are met</h2>
-<table>
+<div class="tbl-scroll wide"><table class="data md">
 <thead>
 <tr>
 <th>finding</th>
@@ -452,9 +452,9 @@ cert/, env20.txt, pinned20.sha256, results/).</p>
 <td>Sections 5, 6 and 10</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <p>Round 2 (draft 2: A 8.5, B 8.5, C 8, APPROVE with conditions):</p>
-<table>
+<div class="tbl-scroll wide"><table class="data md">
 <thead>
 <tr>
 <th>finding</th>
@@ -523,9 +523,9 @@ cert/, env20.txt, pinned20.sha256, results/).</p>
 <td>Sections 3, 4 and 9</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <p>Round 3 (draft 3: A CHANGES 8.5, B APPROVE 9, C APPROVE 8.5):</p>
-<table>
+<div class="tbl-scroll wide"><table class="data md">
 <thead>
 <tr>
 <th>finding</th>
@@ -574,9 +574,9 @@ cert/, env20.txt, pinned20.sha256, results/).</p>
 <td>5,650 to 7,740, central 6,240 (Section 4)</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <p>Round 4 (draft 4: A APPROVE 9.5, B APPROVE 9.5, C APPROVE 9; nothing blocking):</p>
-<table>
+<div class="tbl-scroll wide"><table class="data md">
 <thead>
 <tr>
 <th>finding</th>
@@ -593,9 +593,9 @@ cert/, env20.txt, pinned20.sha256, results/).</p>
 <td>E20_S37's rule for u and rho (Section 4)</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <p>Draft 6 (found by the real-row test of Section 8 before the pin; the rule is unchanged):</p>
-<table>
+<div class="tbl-scroll wide"><table class="data md">
 <thead>
 <tr>
 <th>finding</th>
@@ -608,12 +608,12 @@ cert/, env20.txt, pinned20.sha256, results/).</p>
 <td>Sections 5 and 8 state the measured counts; V1 contributes 2 rows to the cegar class</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <p>Round 5 (drafts 5 and 6: A APPROVE 9.5, B CHANGES with one Section 7 sentence and then APPROVE 9.5 with no further round, C
 APPROVE 9). The draft-6 counts were taken from a failing run of the real-row test (its expectation was wrong, the rule
 unchanged); the test now holds them as regression values, and they were recounted independently from the raw shard fields
 before the pin (Section 11's pin entry).</p>
-<table>
+<div class="tbl-scroll wide"><table class="data md">
 <thead>
 <tr>
 <th>finding</th>
@@ -630,9 +630,9 @@ before the pin (Section 11's pin entry).</p>
 <td>recorded as regression values; an independent recount from raw shard fields goes into the pin entry</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <p>Draft 8 (code review round 1 of the Phase 20 code; clarifications, no rule changed):</p>
-<table>
+<div class="tbl-scroll wide"><table class="data md">
 <thead>
 <tr>
 <th>finding</th>
@@ -657,7 +657,7 @@ before the pin (Section 11's pin entry).</p>
 <td>not built (LRAT works); controls drawn among closures with core clauses (Section 10)</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <h2 id="13-amendment-1-3-december-2026-process-limit">13. Amendment 1 (3 December 2026): process limit</h2>
 <p>Reason. Phase 21's amendment 1 raises the ceiling of our processes on the node from 96 to 187 (90 % of its 208 cores), of
 which at most 123 outside Phase 20's trees while Phase 20 runs. Section 4's rule &quot;our compute processes on the node number at
@@ -679,7 +679,7 @@ old and new digests.</p>
 </div>
 <footer class="foot">
 <div class="foot-inner">
-<p>Built from commit <a href="https://github.com/sarang-kernel/mm3x3-sparse-schemes/tree/5148c82b0da3987cf98d650ec33b8c1ebc5b2d24"><code>5148c82b0da3</code></a> of <a href="https://github.com/sarang-kernel/mm3x3-sparse-schemes">sarang-kernel/mm3x3-sparse-schemes</a>, committed 16 December 2026, 05:33 UTC. Code is under the MIT licence; data, text and records are under CC BY 4.0. <a href="../../../../cite.html">How to cite</a>.</p>
+<p>Built from commit <a href="https://github.com/sarang-kernel/mm3x3-sparse-schemes/tree/8ca745ab15cf83da6acc03a0d02b44e91a723188"><code>8ca745ab15cf</code></a> of <a href="https://github.com/sarang-kernel/mm3x3-sparse-schemes">sarang-kernel/mm3x3-sparse-schemes</a>, committed 16 December 2026, 06:34 UTC. Code is under the MIT licence; data, text and records are under CC BY 4.0. <a href="../../../../cite.html">How to cite</a>.</p>
 </div>
 </footer>
 </body>

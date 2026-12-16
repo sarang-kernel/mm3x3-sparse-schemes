@@ -64,7 +64,7 @@
 <li><a href="appendix-f.html" data-slug="appendix-f">Appendix F. Scheme files and programs</a></li>
 </ol></aside>
 <main id="main" class="main">
-<p class="crumbs"><a href="index.html">Campaign report, version 1.4.1</a> / 12. Phases 7 and 8: public data, literature audit, the support-138 schemes and their isolation, computations prepared for a cluster. Source: <a href="https://github.com/sarang-kernel/mm3x3-sparse-schemes/blob/5148c82b0da3987cf98d650ec33b8c1ebc5b2d24/campaign/phase12_gpu/paper/PAPER.md">campaign/phase12_gpu/paper/PAPER.md</a></p><details class="onpage" open><summary>In this section</summary><ol><li><a href="#sec-12-1">12.1 Phase 7: answers computed from public data, and the citation and novelty audit</a></li><li><a href="#sec-12-2">12.2 Phase 8: how many exact 138s there are</a></li><li><a href="#sec-12-3">12.3 Phase 8: the 138 is an isolated minimum everywhere we can look</a></li><li><a href="#sec-12-4">12.4 Computations packaged for a cluster</a></li></ol></details><h2 id="sec-12">12. Phases 7 and 8: public data, literature audit, the support-138 schemes and their isolation, computations prepared for a cluster</h2>
+<p class="crumbs"><a href="index.html">Campaign report, version 1.4.1</a> / 12. Phases 7 and 8: public data, literature audit, the support-138 schemes and their isolation, computations prepared for a cluster. Source: <a href="https://github.com/sarang-kernel/mm3x3-sparse-schemes/blob/8ca745ab15cf83da6acc03a0d02b44e91a723188/campaign/phase12_gpu/paper/PAPER.md">campaign/phase12_gpu/paper/PAPER.md</a></p><details class="onpage" open><summary>In this section</summary><ol><li><a href="#sec-12-1">12.1 Phase 7: answers computed from public data, and the citation and novelty audit</a></li><li><a href="#sec-12-2">12.2 Phase 8: how many exact 138s there are</a></li><li><a href="#sec-12-3">12.3 Phase 8: the 138 is an isolated minimum everywhere we can look</a></li><li><a href="#sec-12-4">12.4 Computations packaged for a cluster</a></li></ol></details><h2 id="sec-12">12. Phases 7 and 8: public data, literature audit, the support-138 schemes and their isolation, computations prepared for a cluster</h2>
 <p>This section reports the last two phases of the campaign and the package of computations that we prepared for a cluster. Phase 7 (23 October 2026) ran no new search for schemes. It tested which of the open questions left at the end of Phase 5 could already be answered from published papers, code and data, and it audited every citation in the archive. Phase 8 (23 to 28 October) counted the exact support-138 schemes we hold and tested, in every sense we could enumerate, whether the 138 can be changed locally into a sparser scheme. The cluster package was generated on 22 October 2026, between Phases 6 and 7, and Phase 7 corrected one of its entries. We describe it last because it collects the computations that the campaign could not finish on one desktop machine. The condensed accounts of the two phases are §16 and §17 of the main report (reports/REPORT.md).</p>
 <p>A few terms recur throughout. A decomposition over a ring is a scheme whose coefficients lie in that ring and which satisfies the 729 Brent equations (Section <a class="xref" href="s02.html#sec-2">2</a>) in that ring. A gauge is a change of basis <span class="math-i">\((X, Y, Z)\)</span> in <span class="math-i">\(GL_3\)</span> applied to all products at once, and the slot symmetries permute the roles of A, B and C. The orbit of a scheme is the set of all schemes obtained from it by gauges and slot symmetries. A frame is one element of the gauge group, and a monomial frame is one in which every matrix is a signed permutation matrix. The support pattern of a scheme is the set of positions of its nonzero coefficients. A dyadic coefficient is one of the form <span class="math-i">\(\pm 2^k\)</span>; more generally <span class="math-i">\(\mathbb{Z}[1/2]\)</span> is the ring of rationals whose denominators are powers of 2. Many of the computations use CP-SAT, the constraint solver of OR-Tools (version 9.15.6755 in this phase). Its answer INFEASIBLE is a proof that no solution exists, OPTIMAL means that a solution was found and proved best, and UNKNOWN means that the time limit was reached. UNKNOWN, like a SAT solver's TIMEOUT, decides nothing.</p>
 <h3 id="sec-12-1">12.1 Phase 7: answers computed from public data, and the citation and novelty audit</h3>
@@ -77,7 +77,7 @@
 <p>For an F2 decomposition <span class="math-i">\(D\)</span> we write <span class="math-i">\(m(D)\)</span> for the minimum support over its orbit under <span class="math-i">\(GL_3(\mathbb{F}_2)^3 \rtimes S_3\)</span>, the gauges over F2 combined with the six slot symmetries. We call <span class="math-i">\(m(D)\)</span> the F2 support floor of <span class="math-i">\(D\)</span>. The gauge group has <span class="math-i">\(|GL_3(\mathbb{F}_2)|^3\)</span> = 4,741,632 elements. Support does not change under the six tensor symmetries, so the <span class="math-i">\(S_3\)</span> factor costs nothing. A gauge <span class="math-i">\((G_1, G_2, G_3)\)</span> acts on the three factor matrices of each product by <span class="math-i">\(U \mapsto G_1 U G_2\)</span>, <span class="math-i">\(V \mapsto G_2^{-1} V G_3\)</span> and <span class="math-i">\(W \mapsto G_1^{-T} W G_3^{-T}\)</span>. We tabulated popprod<span class="math-i">\([M, G, H]\)</span>, the number of nonzero entries of <span class="math-i">\(GMH\)</span>, for all 512 matrices <span class="math-i">\(M\)</span> over F2 and all pairs <span class="math-i">\(G, H\)</span> of the 168 invertible matrices (f2_tables.py). With this table the exact minimum took about 0.09 s per scheme, 1.7 CPU-hours in total on six processes (f2_minsup3.py).</p>
 <p>We checked the instrument in four ways. First, before the full run, the orbit minimum of Smirnov's scheme was computed and came out as 139, its published support. Second, a cleaned copy of f2_tables.py was run into a fresh directory, and all three tables it writes (each of shape 512 by 168 by 168) were byte-identical to the ones used in the scan. Third, for 21 recorded minima we applied the recorded group element to the scheme and re-derived the minimum; all 21 spot checks passed. Fourth, random orbit elements were evaluated, and none had support below the stored minimum. The first attempt to parallelise the scan failed: on the Windows machine Python's multiprocessing pool could not create its named pipes (a permission error). We ran the scan instead as six independent worker processes on disjoint slices (every sixth scheme), each writing its own output file, and this became our rule for parallel Python work on that machine.</p>
 <p>The result is that the minimum of <span class="math-i">\(m(D)\)</span> over the whole collection is 139. It is attained by exactly one canonical file (canonic/20x2+49x+4y6+8y4+11y3+2z30+z29/01b5c275.exp) and by smirnov.txt, which together form Smirnov's F2 class (both are files of the collection, which is not in the archive, and the collection's smirnov.txt is not the file data/schemes/smirnov.txt of this archive). No decomposition in the collection has an F2 support floor of 138 or less. The median floor is 160 and the maximum 183. The lowest values are distributed as follows.</p>
-<table>
+<div class="tbl-scroll wide"><table class="data md">
 <thead>
 <tr>
 <th>F2 support floor <span class="math-i">\(m(D)\)</span></th>
@@ -104,10 +104,10 @@
 <td>170</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <p>The table shows that only one F2 class reaches 139 and that the counts grow quickly above it. The nine named schemes have floors 139 (smirnov), 140 (heule4 and heule6), 144 (heule3), 152 (moon), 153 (laderman), 155 (heule2), 158 (heule1) and 162 (courtois); only Smirnov's lies in the minimal class.</p>
 <p>Our four pairwise inequivalent integer support-139 classes from Phase 6 (Section <a class="xref" href="s11.html#sec-11">11</a>) all reduce modulo 2 into that single F2 class. We compared them as product sets against the 648 minimum-support representatives of the class.</p>
-<table>
+<div class="tbl-scroll wide"><table class="data md">
 <thead>
 <tr>
 <th>scheme</th>
@@ -142,7 +142,7 @@
 <td>yes</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <p>The table shows that the four classes that differ over F3 and over the integers are one class over F2.</p>
 <p>These facts give a short argument, which the Phase 7 account states as Proposition 7.1. Let <span class="math-i">\(S\)</span> be a rank-23 decomposition of the 3x3 matrix multiplication tensor with coefficients in <span class="math-i">\(\mathbb{Z}_{(2)}\)</span>, the rationals with odd denominators (for example, any integer scheme). First, <span class="math-i">\(S\)</span> mod 2 is a rank-23 decomposition over F2, because a product that vanished modulo 2 would leave a decomposition of rank at most 22 over F2, which Tomar's theorem excludes. Second, supp<span class="math-i">\((S) \geq\)</span> supp<span class="math-i">\((S \bmod 2) \geq m(S \bmod 2)\)</span>. Third, it follows that if supp<span class="math-i">\((S) \leq 138\)</span>, then <span class="math-i">\(S\)</span> mod 2 lies outside the orbits of all 62,239 decompositions in Kauers' collection, and that if supp<span class="math-i">\((S) = 139\)</span> and <span class="math-i">\(S\)</span> mod 2 lies in one of those orbits, then it is Smirnov's F2 class.</p>
 <p>So a scheme of support 138 or less over <span class="math-i">\(\mathbb{Z}_{(2)}\)</span>, in particular any scheme with coefficients <span class="math-i">\(\pm 1\)</span> or any integer scheme, would have to reduce to a new F2 class, outside every flip-graph component published so far. The 138 escapes this argument because it is not 2-integral: its coefficients run from <span class="math-i">\(\pm 1/8\)</span> to <span class="math-i">\(\pm 4\)</span>, together with <span class="math-i">\(-8\)</span>. This is consistent with the 2-adic analysis of Phase 4 (Section <a class="xref" href="s08.html#sec-8">8</a>). The proposition says nothing about schemes with even denominators, and it covers only the published F2 orbits (script f2_floor_analysis.py, output f2_floor_summary.json).</p>
@@ -155,7 +155,7 @@
 <p>The coefficients in that file are polynomials in <span class="math-i">\(\varepsilon\)</span> and <span class="math-i">\(1/\varepsilon\)</span>. We parsed them and verified the algorithm exactly over Laurent polynomials. The 20 products sum to <span class="math-i">\(T + \sum_k \varepsilon^k E_k\)</span> with no negative powers; the error orders <span class="math-i">\(k\)</span> are 1 to 8 and 10, and every coefficient of every <span class="math-i">\(E_k\)</span> has absolute value at most 2. The degree-0 part equals <span class="math-i">\(T\)</span> exactly. As a control object we also took Smirnov's 139 from the same repository (the file smirnov333-23-139, 1364 bytes, 139 nonzero coefficients in {-1, 0, 1}).</p>
 <p>The test rests on a simple inequality. Write <span class="math-i">\(P_r(\varepsilon)\)</span> for the products and <span class="math-i">\(E(\varepsilon) = \sum_k \varepsilon^k E_k\)</span>. For any subset <span class="math-i">\(J\)</span> of the products and any <span class="math-i">\(\varepsilon \neq 0\)</span>, <span class="math-i">\(T = \sum_{r \notin J} P_r(\varepsilon) + R_J(\varepsilon)\)</span> with <span class="math-i">\(R_J = \sum_{r \in J} P_r(\varepsilon) - E(\varepsilon)\)</span>. Hence rank <span class="math-i">\(T \leq 20 - |J| +\)</span> rank <span class="math-i">\(R_J\)</span>, and rank 22 by this route needs rank <span class="math-i">\(R_J \leq 2 + |J|\)</span>. To bound rank <span class="math-i">\(R_J\)</span> from below we used flattening ranks. A flattening of a tensor on three 9-dimensional spaces is the 9 by 81 matrix obtained by grouping two of the three indices, and the rank of that matrix is a lower bound for the tensor rank. We computed flattening ranks modulo the prime <span class="math-i">\(p\)</span> = 1,000,003. They are lower bounds on the rank over the rationals, because <span class="math-i">\(\varepsilon = 2^{-k}\)</span> is a unit modulo <span class="math-i">\(p\)</span>.</p>
 <p>The first run of this test failed in a way that could have produced a false result. It used a modulus small enough for 64-bit integer arithmetic to overflow, and its identity check <span class="math-i">\(S(t) - E(t) = T\)</span> mod <span class="math-i">\(p\)</span> failed. The flattening ranks it printed (9, 9, 9) were therefore meaningless, even though they looked like the expected generic values. We redid the test with <span class="math-i">\(p\)</span> = 1,000,003, asserted the identity before computing any rank, and made that assertion a fixed step of every such test.</p>
-<table>
+<div class="tbl-scroll wide"><table class="data md">
 <thead>
 <tr>
 <th><span class="math-i">\(\varepsilon\)</span></th>
@@ -210,12 +210,12 @@
 <td>9 (38,760)</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <p>Each entry is the smallest maximum flattening rank of <span class="math-i">\(R_J\)</span> over all subsets <span class="math-i">\(J\)</span> of size <span class="math-i">\(j\)</span>, with the number of subsets in parentheses. The table shows that the residual always has the full flattening rank 9. For <span class="math-i">\(|J| \leq 3\)</span> the same holds for every <span class="math-i">\(\varepsilon = 2^{-k}\)</span> with <span class="math-i">\(k\)</span> = 1 to 24, and the error tensor alone has maximum flattening rank 9 at all 10,006 nonzero values of <span class="math-i">\(\varepsilon\)</span> in the field with 10,007 elements. The run for subsets up to size 6 took 1126 s (smirnov_eps_test.py, smirnov_eps_summary.json).</p>
 <p>No residual reaches flattening rank <span class="math-i">\(2 + |J|\)</span> or less. With rank <span class="math-i">\(R_J \geq 9\)</span> the route gives at best <span class="math-i">\(29 - |J|\)</span> products, that is at least 26 for <span class="math-i">\(|J| \leq 3\)</span> and at least 23 for <span class="math-i">\(|J| \leq 6\)</span>, never 22. For <span class="math-i">\(|J| \geq 7\)</span> the flattening test is vacuous, because then <span class="math-i">\(2 + |J| \geq 9\)</span>, so that range is not decided here. The result answers the Phase 5 question for this construction and this family of <span class="math-i">\(\varepsilon\)</span>; it says nothing about other border algorithms or about absorbing seven or more products.</p>
 <h4 id="sec-12-1-5">12.1.5 The rank-23 schemes in fast-matmul</h4>
 <p>The same repository holds five rank-23 schemes by Grey Ballard. Any of them could have been an unpublished F2 class or could have had a low F2 floor, so we converted all six rank-23 files to the hill layout (phase7/external/fast-matmul/converted_hill27/), verified each exactly against the tensor, and computed the F2 floor of each reduction.</p>
-<table>
+<div class="tbl-scroll wide"><table class="data md">
 <thead>
 <tr>
 <th>scheme</th>
@@ -262,14 +262,14 @@
 <td>yes</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <p>The table shows that all of Ballard's schemes have F2 floors of 140 or more. All six are exact over the integers with coefficients in {-1, 0, 1}. The file eliminated/grey333-23-125 is a common-subexpression form of grey333-23-152, not a scheme of support 125. The conversion loop first stopped early because its mod-<span class="math-i">\(p\)</span> validity check was called without the prime as an argument; after the call was fixed, all six files were converted and verified.</p>
 <h4 id="sec-12-1-6">12.1.6 The provenance of the 138 (unresolved)</h4>
 <p>The 138 was inherited (Section <a class="xref" href="s03.html#sec-3">3</a>) without a record of who found it. It must not be submitted as our work until its origin is known, so we searched for it. We ran web and arXiv searches for the scheme and for the name &quot;C. Sharma et al.&quot;. We read the Sedoglavic catalogue, whose ⟨3×3×3:23⟩ page lists only Laderman and Karunaratne and Idamekorala. We excluded the HKS and Kauers collections on structural grounds: the 138 is not 2-integral, so it cannot appear in a collection over F2. We searched fast-matmul and Perminov's repository. In Perminov's repository a first helper that assumed 27 entries per row crashed on some files; these turned out to use an addition-reduced format with intermediate variables (files named 3x3x3_m23_cr55_cn122_ZT_reduced.json to the cr60_cn97 file, in that repository and not in the archive), which are not plain schemes. Finally, we read the public issue tracker of the OPENMATH-2026 campaign that hosts the hill slot (github.com/grandchallenge/MATHSOLVE): 9 H6 issues, 0 hits for &quot;Sharma&quot;. The contest candidate recorded there as of 1 October 2026 is Laderman's decomposition, with baseline support 153.</p>
 <p>None of these searches found the 138, so its provenance is still unresolved. An email to the maintainer of the hill (E1) is the only outreach item that is needed before any submission.</p>
 <h4 id="sec-12-1-7">12.1.7 The F3 cost model, recomputed from Tomar's own counts</h4>
 <p>Phase 5 had estimated the cost of a Tomar-style exhaustive decision of rank 22 over F3, and that estimate is the first entry of the cluster package (see the subsection on open problems below). The Phase 5 model scaled from Tomar's total of about 478,000 vCPU-hours. Tomar's §8.4 separates that total into parts. His compiled checkers take 1 to 2 ms per node of the rank-22 search, 0.004 to 0.03 ms per node of an enumeration and about 0.02 ms per leaf. The 478,000 vCPU-hours are the Lean machine time for the proof with compiled checks, and the variant of the proof without compiled checks took about 530,000 vCPU-hours to build. The compiled-check time is therefore the closer measure of the search itself. A large change in the estimate could have moved the F3 decision into or out of reach of a cluster allocation, which is why we recomputed it (results/COST_MODEL_F3_addendum.md).</p>
-<table>
+<div class="tbl-scroll wide"><table class="data md">
 <thead>
 <tr>
 <th>item (Tomar's counts)</th>
@@ -310,9 +310,9 @@
 <td>1,931 to 7,455</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <p>The table shows that the computation that decides F2 is about 2,874 CPU-hours or more of compiled checking, against 478,000 vCPU-hours of total Lean machine time. Other enumerations are not itemised in the paper, so 2,874 to 9,342 CPU-hours is the range for the itemised parts, and 478,000 vCPU-hours is an upper bound that includes verification. Re-basing the Phase 5 model B (a pruned search tree whose branching grows with the number of candidate first factors over a fixed number of effective levels) gives the following projections.</p>
-<table>
+<div class="tbl-scroll wide"><table class="data md">
 <thead>
 <tr>
 <th>model B effective depth</th>
@@ -347,7 +347,7 @@
 <td><span class="math-i">\(10^{13.4}\)</span></td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <p>The table shows that the optimistic projection falls from about <span class="math-i">\(10^9\)</span> to about <span class="math-i">\(10^{7.4}\)</span> CPU-hours. For comparison, we also counted the unpruned analogue of Tomar's smallest enumeration over F3: 20 coset representatives out of 3,280 projective cosets of a rank-one point, with stabiliser order 373,248, against 255 and 1,152 over F2. That count is <span class="math-i">\(10^{20.0}\)</span> times larger than over F2, so pruning would have to remove almost all of it.</p>
 <p>The conclusion replaces the Phase 5 one. The optimistic projection is about <span class="math-i">\(10^{7.4}\)</span> CPU-hours rather than about <span class="math-i">\(10^9\)</span>. This is still far beyond a desktop and within reach only of a large allocation. It is also meaningful only if capacity bounds over F3 prune as well as the F2 ones. These capacity bounds come from the substitution method; they are tabulated as <span class="math-i">\(R(S)\)</span> for subspaces <span class="math-i">\(S\)</span> and restrict which sets of first factors the enumeration has to consider. Nobody knows whether they prune comparably until F3 tables of <span class="math-i">\(R(S)\)</span> exist. The tractable first step is to port the matrix module of Wang's framework (MIT licence, currently F2 only) to F3 and to compute <span class="math-i">\(R(S)\)</span> bounds for the low-dimensional subspace classes. That step alone could raise the F3 lower bound above Bläser's 19.</p>
 <h4 id="sec-12-1-8">12.1.8 Citations, novelty and what public data answered</h4>
@@ -357,7 +357,7 @@
 <h4 id="sec-12-2-1">12.2.1 The inventory</h4>
 <p>The re-completion gates of Phase 5 (exact methods, Section <a class="xref" href="s09.html#sec-9">9</a>) had produced several support-138 outputs, which had not been recognised as distinct from R. If some of them were different schemes, the 138 would be one of several objects rather than a single one, and each new 138 would be a new starting point. Counting the 138s was therefore the first step of Phase 8 (results/RESULT_phase8.md, figure figures/fig13_phase8_isolation.png; code in phase8/code/, outputs in phase8/results/, run folders in phase8/runs/, logs in phase8/logs/).</p>
 <p>We scanned every scheme-like file under Documents/mm3x3-sweeps: 5,879 candidates with 1,533 distinct contents. The scan found 71 files with support 138 or less. They are 25 exact rank-23 files, 22 mod-3 files, 16 mod-5 files and 1 mod-7 file; the rest are the rank-27 schoolbook scheme. Nothing has support 137 or less. A first version of the scan, which walked the directory tree in the foreground, was interrupted after a few seconds and was rerun as a background process.</p>
-<table>
+<div class="tbl-scroll wide"><table class="data md">
 <thead>
 <tr>
 <th>exact 138</th>
@@ -387,7 +387,7 @@
 <td>not equivalent to R or A</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <p>The table shows that the exact files hold three different sets of products. All mod-3, mod-5 and mod-7 files are reductions of R or relabelled frames of R. Phase 8 concluded that there are three exact 138s, R, A and B, pairwise inequivalent under every gauge tested below, and one scheme modulo 3. The conclusion about A and B is wrong. The monomial test with slot permutations was run only against R, and A was compared with B only under changes of basis that keep their common mod-3 pairing of products. A slot permutation followed by permutation and diagonal matrices, which pairs the products differently, carries A onto B product for product; the Lean re-verification checked this in the kernel (theorem A_equiv_B). The corrected count is two exact 138s up to symmetry, R and A, with B a copy of A. R and A are inequivalent under the full symmetry group (Section <a class="xref" href="s29.html#sec-29">29</a>), and all three files are one scheme modulo 3. Earlier flip-walk outputs at support 138 had been grouped by their mod-3 fingerprint into two classes of 6 files each; both classes lie in the orbit of R under the 1,296-element monomial group, so they were rediscoveries of R and not new schemes. The new scheme files data/schemes/s138_variantA_exact.txt and s138_variantB_exact.txt, with hill-format solution files, were each verified against all 729 Brent identities over the rationals.</p>
 <h4 id="sec-12-2-2">12.2.2 Testing equivalence</h4>
 <p>Equivalence was tested in stages, because a cheap test that fails can still miss a more general gauge. The first test allowed signed permutations of the indices together with the six slot symmetries. It matched none of the four gate outputs to R. A relaxed test that compared only zero and nonzero patterns matched g_maxsat_m4 and g_rc2_m4 to R. A diagonal-gauge fit then confirmed those two: the residuals of the fit in logarithmic coordinates were <span class="math-i">\(6.3 \times 10^{-15}\)</span> and <span class="math-i">\(7.8 \times 10^{-15}\)</span>, and the signs were consistent. For g_inc_m4 and g_maxsat_m3 the residuals were 0.89 and the signs were inconsistent, so these two are not diagonal-gauge images of R.</p>
@@ -397,7 +397,7 @@
 <h4 id="sec-12-2-3">12.2.3 Complete dyadic enumeration on the pattern</h4>
 <p>A and B had appeared as by-products of the gates. There might be more dyadic schemes on the same pattern, and a complete enumeration answers how many. We enumerated with CP-SAT all exact schemes with R's support pattern whose coefficients are <span class="math-i">\(\pm 2^k\)</span> with <span class="math-i">\(|k| \leq S\)</span> after normalisation. The per-product scalings and the diagonal torus were fixed without loss by a unimodular choice of 6 coordinates, so that every solution stands for a different class, and every solution was re-verified over the rationals.</p>
 <p>The first runs, at <span class="math-i">\(S\)</span> = 3 and 4, did not fix the diagonal torus. Their early counts were 7,984 and 18,288 solutions, and they had reached 32,501 and 22,501 solutions when we stopped them, because almost all of these were gauge copies of each other. Both runs had a wall limit of 3000 s and were stopped early. The fix was the torus gauge described above, and the rule is that residual symmetries are fixed before any enumeration starts.</p>
-<table>
+<div class="tbl-scroll wide"><table class="data md">
 <thead>
 <tr>
 <th><span class="math-i">\(S\)</span></th>
@@ -451,11 +451,11 @@
 <td>292.5 s</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <p>The table shows that the count saturates at 3, namely R, A and B, for <span class="math-i">\(S\)</span> = 5 to 8, that is for coefficients from 1/256 to 256. Every CP-SAT status was OPTIMAL with the enumeration complete, so within this exponent range the pattern carries exactly these three schemes.</p>
 <p>Each of R, A and B has a one-dimensional non-trivial tangent space. The Jacobian of the Brent equations restricted to the 138 nonzero positions has rank 85, and the trivial orbit has dimension 52, which leaves one direction. So each scheme lies on a real one-parameter family of support-138 schemes; Phase 2 traced R's family (Section <a class="xref" href="s06.html#sec-6">6</a>). On this pattern only three points of these families are dyadic. The Jacobian was computed with linear algebra modulo the prime 1,000,003. An earlier entry of the working log subtracted 54 trivial directions instead of 52 and read the 138 as rigid; the final account uses 52, which agrees with the one-parameter family of Phase 2 and with the single non-trivial direction found in the alignment above.</p>
 <p>For comparison, the four support-139 patterns carry many dyadic points. With <span class="math-i">\(|k| \leq 3\)</span> the same enumeration, run to completion in seconds, gave the following counts.</p>
-<table>
+<div class="tbl-scroll wide"><table class="data md">
 <thead>
 <tr>
 <th>139 pattern</th>
@@ -490,7 +490,7 @@
 <td>1.9 s</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <p>The table shows that the 139 patterns hold hundreds of dyadic schemes each, while the 138 pattern holds three. The enumeration is complete only for its pattern and exponent bound; it says nothing about schemes with other patterns or with coefficients that are not powers of 2.</p>
 <h3 id="sec-12-3">12.3 Phase 8: the 138 is an isolated minimum everywhere we can look</h3>
 <h4 id="sec-12-3-1">12.3.1 The gauge orbit over F3, scanned completely</h4>
@@ -499,7 +499,7 @@
 <h4 id="sec-12-3-2">12.3.2 Flip components of R over five fields and over Z[1/2]</h4>
 <p>A flip (Kauers and Moosbauer 2023) is a local move that changes two products of a scheme and gives another decomposition; a rank drop occurs when a product vanishes. The flip graph has schemes as vertices and flips as edges. A support cap restricts the graph to schemes whose support is at most the cap, and the component of a scheme is the set of all schemes reachable from it by flips that stay under the cap. A component is CLOSED when a breadth-first search (BFS) has visited all of it, which is a complete statement within that cap. Earlier phases had closed R's component modulo 3. Flips that are legal over one ring need not be legal over another, so the flip graphs over F5, F7, F11, F13 and the exact ring <span class="math-i">\(\mathbb{Z}[1/2]\)</span> are different objects. A route from R to a 137 that exists over one of them but not over F3 would have shown up here.</p>
 <p>The BFS program (bfsp.c) was calibrated against the Phase 6 census (Section <a class="xref" href="s11.html#sec-11">11</a>), and it reproduced the three reference sizes exactly: 233 states for R modulo 3 at cap 146 (3,904 edges), 769 states for Smirnov at cap 147 and 2,563 states for Smirnov at cap 150. In each of these runs the minimum support was the scheme's own.</p>
-<table>
+<div class="tbl-scroll wide"><table class="data md">
 <thead>
 <tr>
 <th>ring</th>
@@ -570,7 +570,7 @@
 <td>1</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <p>The table shows that in every ring and at every cap run, the component of R (and the components of A and B) is closed and contains exactly one support-138 state, the starting scheme itself. Over F3 the capped component grows only from 952 to 968 states between caps 156 and 158. Over F5 the growth at low caps was 1, 3, 11, 28 and 71 states at caps 138 to 142, and the component had 7,249 states and 269,952 edges at cap 150. The growth is roughly exponential in the cap, and the time per run rose with it. Over <span class="math-i">\(\mathbb{Z}[1/2]\)</span> the coefficients were restricted to a grid: multiples of 1/8 with absolute value at most 8 for the main runs, and multiples of 1/16 and 1/32 with numerator bounds 512 and 2048 for the wider runs. On the wider grids the smallest support other than the start stayed at 139. A and B have their own exact components; each has 3 states at cap 139, and at cap 143 A's component has 62,833 states and 884,574 edges with support histogram 138: 1, 139: 2, 140: 368, 141: 341, 142: 12,719, 143: 49,402.</p>
 <p>One run failed at first. After the dyadic BFS program had been patched to dump its states, the first invocation reported &quot;bad start&quot; at caps 138, 139 and 140. The most likely cause was a mismatch between the fraction format of the start file and what the patched loader expected. A &quot;bad start&quot; message is a loading failure and says nothing about the structure of the component.</p>
 <p>The four 139 classes were run the same way. Their components modulo 5 and modulo 7 have identical sizes and support histograms: 221 and 4,805 states modulo 5, and 409 and 14,817 states modulo 7, at caps 143 and 147, with one 139 each. Identical histograms do not mean identical components, however. A direct check of the dumped mod-5 component of Smirnov at cap 143 (221 states) showed that Lane A, c235e and class D are not present in it as the same normalised states. The closed components say that no flip path under these caps leads from R, A or B to support 137 or less. They do not cover paths that rise above the caps, and they do not cover moves other than flips.</p>
@@ -579,7 +579,7 @@
 <p>The home set closed at every step. It grew from 281 states at cap 146 to 1,951 states at caps 158 and 156, where <span class="math-i">\(1.66 \cdot 10^8\)</span> excursions were tested and the edges numbered about 20.8 million. At caps 150 and 148, for example, the home set had 1,226 states and 460,752 edges; 2,695,758 excursions were tested, 437,208 returned under the cap and 18,157,786 went over it. About 19 million excursions were tested at caps 153 and 151. Throughout, there were zero rank drops and zero schemes of support 137 or less, and the home set held one 138. The ladder closes depth-1 excursions up to these caps. Deeper excursions, and excursions above cap 158, were not tested.</p>
 <h4 id="sec-12-3-4">12.3.4 Inside the patterns: sub-pattern searches</h4>
 <p>A sparser scheme might use only a subset of the positions of a known scheme, with different values. The search space &quot;supported inside the pattern&quot; is finite once the values are restricted, and CP-SAT can decide it. For each start scheme we let every position of its pattern be zero or a dyadic value <span class="math-i">\(\pm 2^k\)</span> with <span class="math-i">\(|k| \leq 4\)</span>, required all Brent equations, and bounded the support by a budget one below the scheme's own support (pattern_sub.py). As positive controls we ran the same model at the schemes' own supports; both solved to proven optimality.</p>
-<table>
+<div class="tbl-scroll wide"><table class="data md">
 <thead>
 <tr>
 <th>start pattern</th>
@@ -644,7 +644,7 @@
 <td>1.0 s</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <p>The table shows that no scheme supported inside the pattern of R, A or B with these coefficients has support 137 or less, and that none inside the patterns of Smirnov, c235e or class D has support 138 or less. These are proofs within the stated coefficient set. Lane A's instance was not decided in 400 s, and that UNKNOWN decides nothing. The Lane A run also exposed a monitoring failure. It was first launched with the other six as background processes, and it never wrote to its log. At least three separate checks showed it as running with an empty log, and the stall went unnoticed for a long time because attention was on the aggregate output of all seven jobs. When we looked closely, the process was gone. We reran it in the foreground (pattern support 139, 95 cells, budget 138, seed 2) with an explicit limit of 400 s, and it ended UNKNOWN after 404 s of wall time. The rule we took from this is that each background process must be seen writing to its log early, and that runs with unreliable process tracking are run in the foreground with a fixed time limit.</p>
 <h4 id="sec-12-3-5">12.3.5 Partial rebuilds: the hybrid method and the re-lift walk</h4>
 <p>Between a pure sub-pattern search and a full flip search lies a hybrid. We patched pattern_sub.py into pattern_rebuild.py, in which a chosen set of products is rebuilt from scratch with any pattern, while all other products keep their pattern with free dyadic values. Freeing product 3 at budget 138 recovered a known solution (FEASIBLE, support 138, valid over the rationals, 120 s), which served as the control. Every attempt at budget 137 timed out: freeing product 3, products 3 and 9, or products 0, 5 and 11 gave UNKNOWN at 120 s (126.2 s for the last), and freeing products 3 and 9 at budget 138 was also UNKNOWN. The total wall time was 628 s. The method was too slow for CP-SAT even with one free product at budget 137, and it is not used as evidence for or against a 137.</p>
@@ -660,7 +660,7 @@
 <p>The verification rules of the campaign are unchanged in the package. Every SAT output is re-verified by tools/verify_scheme.py before it is reported. Every family of instances expected to be UNSAT runs behind a planted gate (each job README names its gate; the gates are defined in Section <a class="xref" href="s04.html#sec-4">4</a>). A TIMEOUT is never read as UNSAT. Results are logged as JSONL next to the job. A rank-22 scheme over F3 would be lifted with common/hensel.py (arguments scheme_mod3.txt 3 12 out.json), which uses Newton steps followed by rational reconstruction with powers of 2. If the lift fails, the scheme is still a new object over F3 and publishable, but not a contest entry.</p>
 <h4 id="sec-12-4-2">12.4.2 The job families and why each was chosen</h4>
 <p>The README orders the nine job families by expected value per core-hour. The following table gives, for each family, the question, what was measured on the desktop and the cluster estimate.</p>
-<table>
+<div class="tbl-scroll wide"><table class="data md">
 <thead>
 <tr>
 <th>job</th>
@@ -725,7 +725,7 @@
 <td>about 10 core-hours</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <p>The table shows the desktop measurement on which each estimate rests; the estimates range from about 10 core-hours (J9) to 70,000 core-hours (J5), and J7 has none. Each family was chosen because an earlier result left a precise question that more compute could settle, and because each possible outcome has a defined meaning.</p>
 <p>J2 comes first because it is a structural question with a short path to an answer. Over <span class="math-i">\(\mathbb{Z}[1/2]\)</span> (denominator 8, numerators of absolute value at most 64) the flip component of Smirnov's 139 closed at cap 144 with 900,515 states and 12,334,474 edges in 2899 s; its support histogram was 139: 1, 140: 4, 141: 1,796, 142: 5,570, 143: 271,946, 144: 621,198, with no 138 and no rank drop (hpc/jobs/J2_dyadic_bfs_closure). At cap 145 the desktop run was truncated at about 1.5 million states (1,187,006 of them at support 145) without reaching the target. Phase 12 closed cap 145 on a larger machine, with no 138 and no rank drop (Section <a class="xref" href="s16.html#sec-16-2-4">16.2.4</a>); caps of 146 and above remain. Closure would need about 2.6 KB per state, more memory than the desktop has. If the 138 is reached at caps 145 to 148, that is a theorem that a route exists over <span class="math-i">\(\mathbb{Z}[1/2]\)</span>; if the components close without it, the negative statement extends to those caps.</p>
 <p>J1 holds the symmetric rank-22 instances: 10 instances with <span class="math-i">\(S_4\)</span> symmetry and the track-A classes over F3 and F5. All timed out on the desktop at 4 hours or 30 minutes, with 19 to 57 thousand variables. The 4-hour rerun of the irreducible-symmetry instances had a setback of its own: the first wave of runs was killed after about 80 minutes by a restart of the computing environment, and the remaining seven instances were relaunched as one second wave, so that every instance still received its full 4 hours. An UNSAT would be a theorem, and a SAT would be a rank-22 scheme over F3, to be lifted, which in the contest scoring is worth 100 points. The README counts 38 track-A classes, while the open-problem list counts 42; the track-A log holds 551 UNSAT, 42 TIMEOUT and 11 SAT entries. One SAT entry, for example, is a planted Laderman-derived test over F5 that solved in 2.1 s at support 153.</p>
@@ -749,7 +749,7 @@
 </div>
 <footer class="foot">
 <div class="foot-inner">
-<p>Built from commit <a href="https://github.com/sarang-kernel/mm3x3-sparse-schemes/tree/5148c82b0da3987cf98d650ec33b8c1ebc5b2d24"><code>5148c82b0da3</code></a> of <a href="https://github.com/sarang-kernel/mm3x3-sparse-schemes">sarang-kernel/mm3x3-sparse-schemes</a>, committed 16 December 2026, 05:33 UTC. Code is under the MIT licence; data, text and records are under CC BY 4.0. <a href="../cite.html">How to cite</a>.</p>
+<p>Built from commit <a href="https://github.com/sarang-kernel/mm3x3-sparse-schemes/tree/8ca745ab15cf83da6acc03a0d02b44e91a723188"><code>8ca745ab15cf</code></a> of <a href="https://github.com/sarang-kernel/mm3x3-sparse-schemes">sarang-kernel/mm3x3-sparse-schemes</a>, committed 16 December 2026, 06:34 UTC. Code is under the MIT licence; data, text and records are under CC BY 4.0. <a href="../cite.html">How to cite</a>.</p>
 </div>
 </footer>
 </body>

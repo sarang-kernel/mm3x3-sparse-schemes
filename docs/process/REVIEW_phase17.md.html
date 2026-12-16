@@ -23,9 +23,9 @@
 <div class="frame no-side">
 
 <main id="main" class="main">
-<p class="crumbs"><a href="../index.html">Documents</a> / <a href="../../files/process/index.html">process</a> / REVIEW_phase17.md</p><p class="meta">21.0 KB. <a href="https://github.com/sarang-kernel/mm3x3-sparse-schemes/blob/5148c82b0da3987cf98d650ec33b8c1ebc5b2d24/process/REVIEW_phase17.md">View on GitHub</a>, <a href="https://raw.githubusercontent.com/sarang-kernel/mm3x3-sparse-schemes/5148c82b0da3987cf98d650ec33b8c1ebc5b2d24/process/REVIEW_phase17.md">raw Markdown</a>.</p><article class="doc"><h1 id="review-record-phase-17-brief">Review record, Phase 17 brief</h1>
+<p class="crumbs"><a href="../index.html">Documents</a> / <a href="../../files/process/index.html">process</a> / REVIEW_phase17.md</p><p class="meta">21.0 KB. <a href="https://github.com/sarang-kernel/mm3x3-sparse-schemes/blob/8ca745ab15cf83da6acc03a0d02b44e91a723188/process/REVIEW_phase17.md">View on GitHub</a>, <a href="https://raw.githubusercontent.com/sarang-kernel/mm3x3-sparse-schemes/8ca745ab15cf83da6acc03a0d02b44e91a723188/process/REVIEW_phase17.md">raw Markdown</a>.</p><article class="doc"><h1 id="review-record-phase-17-brief">Review record, Phase 17 brief</h1>
 <h2 id="brief-round-1-25-november-2026-brief17md-draft-2">Brief round 1 (25 November 2026, brief17.md draft 2)</h2>
-<table>
+<div class="tbl-scroll wide"><table class="data md">
 <thead>
 <tr>
 <th>reviewer</th>
@@ -54,7 +54,7 @@
 <td>check every use of the constants; run_q14.sh calls r14c.py by name and the worker count matches 'r14c.py run '; summarize17 with a manifest and a regression test against summarize16; untested supervision beyond 4 h; cegar: drop or raise now; cap and order from the strata's time-out projection</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <p>Disposition (draft 3): Phase 17 is a closure with its own statements and report script; validations V1 (G0's 11 against
 Q3) and V2 (10 decided near-limit sets and the 3 pilot sets against Phase 16); both limits raised now, to 12 h, with the
 cegar limits scaled together; the instrument is a copy of the Phase 14 folder (campaign/phase17_cores, a sibling, so relative paths resolve) with the same file names (worker count and
@@ -62,7 +62,7 @@ run script unchanged), four constants changed, checked mechanically by the drive
 projection by removed support (T: 0, 0.7, 3.1 and 9.6 per cent at s &lt;= 34, 35, 36, 37); cap 2,500 CPU-h with a gate for
 each block; statements by source with limits, code SHA and list digest; regression test of summarize17.</p>
 <h2 id="brief-round-2-25-november-2026-brief17md-draft-3">Brief round 2 (25 November 2026, brief17.md draft 3)</h2>
-<table>
+<div class="tbl-scroll wide"><table class="data md">
 <thead>
 <tr>
 <th>reviewer</th>
@@ -91,7 +91,7 @@ each block; statements by source with limits, code SHA and list digest; regressi
 <td>the regime above 4 h untested: list every other limit in the run path and rehearse the longest pilot set under the real driver with the 12 h constants; overrun up to about 770 CPU-h and INTERRUPTED rows restarting from zero (no yield source may remain); V2 equality by status; gate details (skip or stop; T's gate from V1's second-solver sets and the pilot); diff against pinned16.sha256; raised reason strings</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <p>Disposition: the direction is approved (GO with changes, 8.5 / 8.5 / 8); the findings go into PREREG_phase17.md draft 1
 and its driver, report script and tests: V2 halts on status only and reports the counts, unless a pre-pin rerun of two
 near-limit sets twice shows equal counts; V1 needs at least 5 of its 7 second-solver sets decided and agreeing, else halt
@@ -103,7 +103,7 @@ from V1's second-solver sets and the pilot rows; the copy compared with the byte
 the set list per representative; pilot sets once in C17, compared with the pilot rows; Phase 16's programme rule on Phase
 16 alone (not met), Phase 17 with its own rule; Phase 16's X runs as registered.</p>
 <h2 id="pre-registration-round-1-26-november-2026-prereg_phase17md-draft-2-and-its-scripts">Pre-registration round 1 (26 November 2026, PREREG_phase17.md draft 2 and its scripts)</h2>
-<table>
+<div class="tbl-scroll wide"><table class="data md">
 <thead>
 <tr>
 <th>reviewer</th>
@@ -132,7 +132,7 @@ the set list per representative; pilot sets once in C17, compared with the pilot
 <td>the INTERRUPTED/ERROR masking; regression check not run, and its folder comparison sees live CPU; labels for interrupted, errored and not-run sets; the reserve is waste insurance, not an overrun allowance, and can skip S36; the yield watcher kills in-flight sets; memory: 64 children of 32 GB address space each, and an xcore memory failure gives second_solver_no_output; no content digest of Phase 16's shard files; counts should never be gated; V1's slow sets delay C17 by up to 28 h; programme rule and limits checks</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <p>Disposition (draft 3): the regression check runs at the first start and halts if not equal (the folders' CPU and the
 statement wording aside); eligibility and replacement use the latest finished Phase 16 row (not INTERRUPTED or ERROR); V2
 compares status only, counts reported (no flag); V2 is the gate before C17, and V1 runs in the background alongside C17
@@ -149,7 +149,7 @@ the test outputs and the rehearsal results; R2 records peak memory (P17W lowered
 node's memory) and R4 runs the raised-limit path with scaled-down limits; Phase 16 is not amended (X's cost is small on
 current data). Tests: t17_synth.py 54 checks SYNTH17_OK; t17_dry.sh rewritten, 38 checks DRY17_OK.</p>
 <h2 id="pre-registration-review-round-2-26-november-2026-draft-3">Pre-registration review, round 2 (26 November 2026, draft 3)</h2>
-<table>
+<div class="tbl-scroll wide"><table class="data md">
 <thead>
 <tr>
 <th>reviewer</th>
@@ -178,7 +178,7 @@ current data). Tests: t17_synth.py 54 checks SYNTH17_OK; t17_dry.sh rewritten, 3
 <td>V1 evaluated only at the end, a halt inside the V1 subshell exits only the subshell, a nonzero wait fatal even with DONE; the programme rule can be met by closures of an unchecked class, no provisional flag on entries, a class with no set counts as checked, V1 &quot;pending&quot; for ever without V1 sets; no dry scenario for exit 6 or a halt with V1 running, or for malformed amendments; V2's rows in the reference; the amendment unbounded and unrecorded; labels for unused Phase 17 rows; R4's criterion; raw rehearsal files not pinned, path mismatch, a safety factor on the memory peak</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <p>Disposition (draft 4). V1 supervision: the background run writes its pid and start time to v1.pid; a start that finds it
 alive adopts it (no second run) and waits for it at the end; a halt or exit 6 leaves it running under its own cap. The
 background run evaluates V1 when it ends (E17_V1/V1RC); its own halts and a failed evaluation write E17_V1/FAILED and a
@@ -204,7 +204,7 @@ failures in the background and among its rows so far, the watcher's check, exit 
 restart adopting it, a V1 run that died, malformed, lowered and too high amendments, committed and non-committed blocks
 that cannot complete, no V1 set, and W after V1.</p>
 <h2 id="pre-registration-review-round-3-26-november-2026-draft-4">Pre-registration review, round 3 (26 November 2026, draft 4)</h2>
-<table>
+<div class="tbl-scroll wide"><table class="data md">
 <thead>
 <tr>
 <th>reviewer</th>
@@ -233,7 +233,7 @@ that cannot complete, no V1 set, and W after V1.</p>
 <td>a block started with W 53 and resumed after V1 ended gets W 64, which the instrument refuses (P18-01); operational V1 failures treated as validation failures (P18-02); a second-solver disagreement judged only in E17_V1 (P18-03); watcher leftovers and a cap STOP replacing a V1 STOP (P18-04); worker figures if P17W is lowered (P18-05); stale current17 and v1.pid (P18-06)</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <h2 id="code-review-round-1-26-november-2026-change-set-17-at-draft-4-p17_driversh-333d22a9-summarize17py-652a07a9">Code review, round 1 (26 November 2026, change set 17 at draft 4: p17_driver.sh 333d22a9..., summarize17.py 652a07a9...)</h2>
 <p>Verdict CHANGES (code reviewer; read only, tests not run): one blocker, S34 (the W of a part-run block recomputed at a
 restart; the instrument refuses a different nshards), and should-fix items S35 (an evaluation exception cached as a V1
@@ -262,7 +262,7 @@ set logged (S44); the ERROR-retry wording corrected (S45); rh17_collect.py judge
 separately, reads the scaled constants and flags R4 (S47, S48). rh17.sh was not changed while the rehearsals ran (S46):
 its rc lines record only successful runs, and rh17_collect.py reads the rows directly.</p>
 <h2 id="pre-registration-review-round-4-confirmation-27-november-2026-draft-4-with-round-3s-changes-p17_driversh-c51e4109-summarize17py-bb71a38e">Pre-registration review, round 4 (confirmation, 27 November 2026; draft 4 with round 3's changes, p17_driver.sh c51e4109..., summarize17.py bb71a38e...)</h2>
-<table>
+<div class="tbl-scroll wide"><table class="data md">
 <thead>
 <tr>
 <th>reviewer</th>
@@ -291,7 +291,7 @@ its rc lines record only successful runs, and rh17_collect.py reads the rows dir
 <td>relabel the draft and state the digests from pinned17.sha256 (P19-01); pin17.sh's self-check is not fatal (P19-02); state that an unclean V1 folder is terminal even for an operational cause, the detection latency of a second-solver disagreement in a block, that R4b covered only the hard cegar limit, and that R2 is a short-cegar set (P19-03 to P19-06); record the rehearsal copy's top-level listing (P19-07)</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <h2 id="code-review-round-2-27-november-2026-same-versions">Code review, round 2 (27 November 2026, same versions)</h2>
 <p>Verdict CHANGES: S34 to S49 resolved or accepted (S46: rh17.sh's rc lines, documented). New: S50 (should; an exception of
 V1's evaluation inside the report makes every later report fail, because v_state evaluates V1 without a guard); nits S51
@@ -326,7 +326,7 @@ the node at 07:04:48Z and waits for Phase 16's driver (S36 running).</p>
 </div>
 <footer class="foot">
 <div class="foot-inner">
-<p>Built from commit <a href="https://github.com/sarang-kernel/mm3x3-sparse-schemes/tree/5148c82b0da3987cf98d650ec33b8c1ebc5b2d24"><code>5148c82b0da3</code></a> of <a href="https://github.com/sarang-kernel/mm3x3-sparse-schemes">sarang-kernel/mm3x3-sparse-schemes</a>, committed 16 December 2026, 05:33 UTC. Code is under the MIT licence; data, text and records are under CC BY 4.0. <a href="../../cite.html">How to cite</a>.</p>
+<p>Built from commit <a href="https://github.com/sarang-kernel/mm3x3-sparse-schemes/tree/8ca745ab15cf83da6acc03a0d02b44e91a723188"><code>8ca745ab15cf</code></a> of <a href="https://github.com/sarang-kernel/mm3x3-sparse-schemes">sarang-kernel/mm3x3-sparse-schemes</a>, committed 16 December 2026, 06:34 UTC. Code is under the MIT licence; data, text and records are under CC BY 4.0. <a href="../../cite.html">How to cite</a>.</p>
 </div>
 </footer>
 </body>

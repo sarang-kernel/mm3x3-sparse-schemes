@@ -23,7 +23,7 @@
 <div class="frame no-side">
 
 <main id="main" class="main">
-<p class="crumbs"><a href="../../../../../../index.html">Documents</a> / <a href="../../../../../../../files/campaign/index.html">campaign</a> / <a href="../../../../../../../files/campaign/phase5/index.html">phase5</a> / <a href="../../../../../../../files/campaign/phase5/S1_exact/index.html">S1_exact</a> / <a href="../../../../../../../files/campaign/phase5/S1_exact/archive/index.html">archive</a> / <a href="../../../../../../../files/campaign/phase5/S1_exact/archive/mm3x3_campaign_archive/index.html">mm3x3_campaign_archive</a> / <a href="../../../../../../../files/campaign/phase5/S1_exact/archive/mm3x3_campaign_archive/results/index.html">results</a> / RESULT_phase3_trackP.md</p><p class="meta">25.7 KB. <a href="https://github.com/sarang-kernel/mm3x3-sparse-schemes/blob/5148c82b0da3987cf98d650ec33b8c1ebc5b2d24/campaign/phase5/S1_exact/archive/mm3x3_campaign_archive/results/RESULT_phase3_trackP.md">View on GitHub</a>, <a href="https://raw.githubusercontent.com/sarang-kernel/mm3x3-sparse-schemes/5148c82b0da3987cf98d650ec33b8c1ebc5b2d24/campaign/phase5/S1_exact/archive/mm3x3_campaign_archive/results/RESULT_phase3_trackP.md">raw Markdown</a>.</p><article class="doc"><h1 id="result--phase-3-track-p-checkable-proofs-drat--drat-trim-and-cube-and-conquer-on-the-open-cases">RESULT — Phase 3, Track P: checkable proofs (DRAT + drat-trim) and cube-and-conquer on the open cases</h1>
+<p class="crumbs"><a href="../../../../../../index.html">Documents</a> / <a href="../../../../../../../files/campaign/index.html">campaign</a> / <a href="../../../../../../../files/campaign/phase5/index.html">phase5</a> / <a href="../../../../../../../files/campaign/phase5/S1_exact/index.html">S1_exact</a> / <a href="../../../../../../../files/campaign/phase5/S1_exact/archive/index.html">archive</a> / <a href="../../../../../../../files/campaign/phase5/S1_exact/archive/mm3x3_campaign_archive/index.html">mm3x3_campaign_archive</a> / <a href="../../../../../../../files/campaign/phase5/S1_exact/archive/mm3x3_campaign_archive/results/index.html">results</a> / RESULT_phase3_trackP.md</p><p class="meta">25.7 KB. <a href="https://github.com/sarang-kernel/mm3x3-sparse-schemes/blob/8ca745ab15cf83da6acc03a0d02b44e91a723188/campaign/phase5/S1_exact/archive/mm3x3_campaign_archive/results/RESULT_phase3_trackP.md">View on GitHub</a>, <a href="https://raw.githubusercontent.com/sarang-kernel/mm3x3-sparse-schemes/8ca745ab15cf83da6acc03a0d02b44e91a723188/campaign/phase5/S1_exact/archive/mm3x3_campaign_archive/results/RESULT_phase3_trackP.md">raw Markdown</a>.</p><article class="doc"><h1 id="result--phase-3-track-p-checkable-proofs-drat--drat-trim-and-cube-and-conquer-on-the-open-cases">RESULT — Phase 3, Track P: checkable proofs (DRAT + drat-trim) and cube-and-conquer on the open cases</h1>
 <p>Generated 2026-10-19 05:49 by <code>code/make_result.py</code> from the run logs in <code>C:\Users\saran\Documents\mm3x3-sweeps\phase3\trackP\</code> (proofs/log.jsonl, proofs/gateB_corrupt.jsonl, cubes/cubes.jsonl).  Pre-registration: PREREG_phase3.md, section <em>Track P</em>.</p>
 <p><strong>Headline.</strong> No SAT cube outside the gates: no scheme with support ≤ 137 was found.  Proof study: 102 of 103 sampled UNSAT certificates re-proved with drat-trim-checked DRAT proofs, 1 timeout, 0 rejected; all gates passed.  Cube-and-conquer: gate passed; the six 7-product neighbourhoods remain open after a partial pass (74 of 3066 cubes).</p>
 <h2 id="questions">Questions</h2>
@@ -45,7 +45,7 @@
 <li><strong>Gate A (known-SAT instance must give SAT and no UNSAT proof):</strong> gate_sat_m4_b138 (set [0, 1, 2, 6] b138): solver verdict <strong>SAT</strong>, model independently valid mod 3 = True, support 138; the solver's trace (1423139 bytes, no empty clause) fed to drat-trim gives <strong>NOT VERIFIED</strong> (<code>c ERROR: no conflict</code>).  → PASS.</li>
 <li><strong>Gate B (corrupted proof must be rejected):</strong> operationalised before running as <em>delete one seeded-random lemma from the drat-trim core</em> (seed 20261018; one instance per family, chosen by the same seed).  A uniformly random line deletion was also run but is informational only — DRAT deletion lines are optional and non-core lemmas are redundant, so such a proof may legitimately still verify.  Results:</li>
 </ul>
-<table>
+<div class="tbl-scroll wide"><table class="data md">
 <thead>
 <tr>
 <th>instance</th>
@@ -113,10 +113,10 @@
 <td>VERIFIED</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <p>5 of 6 core-deleted proofs were rejected.  The exception(s) ['route_14'] have a core of [1] lemma(s) — the empty clause only: the formula is refuted by unit propagation alone, so drat-trim verifies it with <em>any</em> proof file (including the empty proof) and no corruption of the proof can be detected there.  That is a property of the instance (trivially UNSAT), not a checker failure; the gate is judged on the instances with a non-trivial core: 5/5 rejected → <strong>PASS</strong>.</p>
 <h3 id="per-instance-table">Per-instance table</h3>
-<table>
+<div class="tbl-scroll wide"><table class="data md">
 <thead>
 <tr>
 <th>family</th>
@@ -1577,9 +1577,9 @@
 <td>1435.6</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <h3 id="summary">Summary</h3>
-<table>
+<div class="tbl-scroll wide"><table class="data md">
 <thead>
 <tr>
 <th>family</th>
@@ -1675,7 +1675,7 @@
 <td>104.3</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <p><strong>Fraction of sampled certificates independently verified: 102/103 = 0.990</strong> (the remaining 1 gave no solver verdict within the wall limit and are reported as <em>not verified</em>, not as failures: no proof was ever rejected).  Every checked proof was accepted by drat-trim (<code>s VERIFIED</code>); no <code>s NOT VERIFIED</code> occurred on an uncorrupted proof.</p>
 <p>Checker rejections of genuine proofs: 0.</p>
 <h2 id="part-2--cube-and-conquer">Part 2 — cube-and-conquer</h2>
@@ -1685,7 +1685,7 @@
 <p>Observation from the gate: cubes by (U[0] of the pattern, status): {('0', 'UNSAT'): 36, ('1', 'TIMEOUT'): 9, ('1', 'SAT'): 1}; max solver time among UNSAT gate cubes 2.3 s.  Interpretation (not a computed fact): the fixed products appear to leave a residual that needs an A[0,0] term, so some freed product must have U[0] ≠ 0 and the ordering constraint puts it first, which is why U[0]=0 cubes are refuted at once while U[0]≠0 cubes are hard.  Cube <code>100000000</code> (also consistent with the known 138, whose products 7 = <code>111000000</code> and 15 = <code>100000000</code> are tied at first-nonzero index 0) timed out at 1200 s; cube <code>111000000</code> was SAT.</p>
 <h3 id="i-the-six-7-product-neighbourhoods-of-the-138-budget-137-mod-3">(i) The six 7-product neighbourhoods of the 138, budget 137, mod 3</h3>
 <p>Run: <a class="path" href="../../../../../../../code/campaign/phase3/trackP/code/ccdriver2.py.html"><code>code/ccdriver2.py</code></a>, cases round-robin (cube i of every case before cube i+1), 3 workers, 1200 s per cube, planned budget 8.0 h wall; actually stopped after 3.46 h (stopped by lead (driver killed); partial pass) with 74 of 3066 cubes done.  Observed throughput 21.4 cubes/h (3 workers; 30 of the 74 cubes hit the 1200 s wall), i.e. one complete pass over the six cases would need about <strong>143 h</strong> on this machine at this granularity — far beyond the budget, so no case could close; the per-case counts below are a partial pass and are reported as such.</p>
-<table>
+<div class="tbl-scroll wide"><table class="data md">
 <thead>
 <tr>
 <th>case (freed products)</th>
@@ -1774,10 +1774,10 @@
 <td>1.01</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <p>Across the six cases: 74 cubes run, 44 UNSAT, 30 TIMEOUT, 0 SAT; 10.0 CPU-h.  cubes by (U[0] of the pattern, status): {('1', 'TIMEOUT'): 20, ('0', 'UNSAT'): 44, ('0', 'TIMEOUT'): 10}.</p>
 <h3 id="ii-the-open-symmetric-k2-p5-cases">(ii) The open symmetric k=2 p=5 cases</h3>
-<p><strong>Not run.</strong> The pass over (i) consumed the available time at 21.4 cubes/h; the 23 open specs (derived from <code>sym_k2__symk2.jsonl</code>: no UNSAT at budget 137 with FREEW unset; the task text says 24, the log gives 23) are listed in <a class="path" href="https://github.com/sarang-kernel/mm3x3-sparse-schemes/blob/5148c82b0da3987cf98d650ec33b8c1ebc5b2d24/campaign/phase3/trackP/cubes/cases.json"><code>cubes/cases.json</code></a> with the same split ready to run.</p>
+<p><strong>Not run.</strong> The pass over (i) consumed the available time at 21.4 cubes/h; the 23 open specs (derived from <code>sym_k2__symk2.jsonl</code>: no UNSAT at budget 137 with FREEW unset; the task text says 24, the log gives 23) are listed in <a class="path" href="https://github.com/sarang-kernel/mm3x3-sparse-schemes/blob/8ca745ab15cf83da6acc03a0d02b44e91a723188/campaign/phase3/trackP/cubes/cases.json"><code>cubes/cases.json</code></a> with the same split ready to run.</p>
 <h2 id="claims">Claims</h2>
 <ol>
 <li><strong>Proof checking.</strong> 102 of 103 sampled UNSAT certificates (99.0%) are now backed by DRAT proofs accepted by drat-trim; both pre-registered gates passed (Gate A: SAT instance → SAT, trace not accepted as a proof; Gate B: core-lemma deletion rejected on every instance with a non-trivial core).  No proof was rejected.  The checked families cover the mod-3 m=4 exhaustive sweep, the mod-3 m=5 and mod-5 m=5 sweeps, the route-exact first step, the cyclic descent and the symmetric k=2 cases; the sample is 103 of 32352 archived certificates, so this is a spot check of the solver/encoder pipeline, not a re-proof of every instance.</li>
@@ -1787,7 +1787,7 @@
 <h2 id="caveats-and-deviations">Caveats and deviations</h2>
 <ul>
 <li>The symmetric k=2 proof instances are slow with proof logging (the two that finished needed ~1200 s solve + ~300 s check); <code>symk2_00</code> hit the 3600 s per-instance wall in the main run and is reported as TIMEOUT / not verified.</li>
-<li><code>phase2/logs/sym_k2__specs.json</code> named in the task is not in the archive; the open symmetric cases were derived from <code>sym_k2__symk2.jsonl</code> (23 open specs, not 24 as stated in the task) and <a class="path" href="https://github.com/sarang-kernel/mm3x3-sparse-schemes/blob/5148c82b0da3987cf98d650ec33b8c1ebc5b2d24/campaign/phase2/sym_k2/specs.json"><code>specs.json</code></a> from the phase-2 run folder on this machine; <code>control_flip.txt</code> was taken from the phase-2 <code>nbhd_24h</code> run folder on this machine (identical role to the archive's gate C instance).</li>
+<li><code>phase2/logs/sym_k2__specs.json</code> named in the task is not in the archive; the open symmetric cases were derived from <code>sym_k2__symk2.jsonl</code> (23 open specs, not 24 as stated in the task) and <a class="path" href="https://github.com/sarang-kernel/mm3x3-sparse-schemes/blob/8ca745ab15cf83da6acc03a0d02b44e91a723188/campaign/phase2/sym_k2/specs.json"><code>specs.json</code></a> from the phase-2 run folder on this machine; <code>control_flip.txt</code> was taken from the phase-2 <code>nbhd_24h</code> run folder on this machine (identical role to the archive's gate C instance).</li>
 <li>Cube order: the first cube run (<code>ccdriver.py</code>) processed the gate case and was stopped after the SAT cube; the six open cases were then run round-robin (<code>ccdriver2.py</code>) so that all six receive equal coverage within the time budget — this changes only the order in which pre-registered cubes are run, not the cubes, limits or the UNSAT criterion.  The round-robin pass was stopped early on the lead's instruction once the throughput made it clear no case could close; the symmetric k=2 cases (ii) were not started.</li>
 <li>Proof sizes are those of CaDiCaL's binary DRAT; drat-trim was run in default (backward) mode with a 7200 s limit; checks with no verdict: 0.</li>
 <li>The proof-logging run and the cube runs shared the 8-core machine with two other tracks; all times are wall-clock under that load.</li>
@@ -1796,14 +1796,14 @@
 <p>Proof study 4.0 process-hours (3 concurrent), Gate B 0.29 h, cube-and-conquer 13.2 process-hours (gate 3.1 h + six cases 10.0 h); total 17.5 process-hours.</p>
 <h2 id="files">Files</h2>
 <ul>
-<li><a class="path" href="https://github.com/sarang-kernel/mm3x3-sparse-schemes/blob/5148c82b0da3987cf98d650ec33b8c1ebc5b2d24/campaign/phase3/trackP/proofs/specs.jsonl"><code>proofs/specs.jsonl</code></a>, <a class="path" href="https://github.com/sarang-kernel/mm3x3-sparse-schemes/blob/5148c82b0da3987cf98d650ec33b8c1ebc5b2d24/campaign/phase3/trackP/proofs/sample_seed.json"><code>proofs/sample_seed.json</code></a> — the seeded sample; <a class="path" href="https://github.com/sarang-kernel/mm3x3-sparse-schemes/blob/5148c82b0da3987cf98d650ec33b8c1ebc5b2d24/campaign/phase3/trackP/proofs/log.jsonl"><code>proofs/log.jsonl</code></a> — per-instance records; <a class="path" href="https://github.com/sarang-kernel/mm3x3-sparse-schemes/blob/5148c82b0da3987cf98d650ec33b8c1ebc5b2d24/campaign/phase3/trackP/proofs/gateB_corrupt.jsonl"><code>proofs/gateB_corrupt.jsonl</code></a> — Gate B; <code>proofs/*.cnf</code>, <code>proofs/*.drat</code> — the checked CNF/proof pairs; <a class="path" href="https://github.com/sarang-kernel/mm3x3-sparse-schemes/blob/5148c82b0da3987cf98d650ec33b8c1ebc5b2d24/campaign/phase3/trackP/cubes/cases.json"><code>cubes/cases.json</code></a>, <a class="path" href="https://github.com/sarang-kernel/mm3x3-sparse-schemes/blob/5148c82b0da3987cf98d650ec33b8c1ebc5b2d24/campaign/phase3/trackP/cubes/cubes.jsonl"><code>cubes/cubes.jsonl</code></a>, <code>cubes/status*.json</code>, <code>cubes/hit_*.txt</code> — cube-and-conquer; <code>code/</code> — all scripts; <a class="path" href="../../../../../../../code/campaign/phase3/trackP/drat-trim/drat-trim.c.html"><code>drat-trim/drat-trim.c</code></a> (patched) and the binary.</li>
+<li><a class="path" href="https://github.com/sarang-kernel/mm3x3-sparse-schemes/blob/8ca745ab15cf83da6acc03a0d02b44e91a723188/campaign/phase3/trackP/proofs/specs.jsonl"><code>proofs/specs.jsonl</code></a>, <a class="path" href="https://github.com/sarang-kernel/mm3x3-sparse-schemes/blob/8ca745ab15cf83da6acc03a0d02b44e91a723188/campaign/phase3/trackP/proofs/sample_seed.json"><code>proofs/sample_seed.json</code></a> — the seeded sample; <a class="path" href="https://github.com/sarang-kernel/mm3x3-sparse-schemes/blob/8ca745ab15cf83da6acc03a0d02b44e91a723188/campaign/phase3/trackP/proofs/log.jsonl"><code>proofs/log.jsonl</code></a> — per-instance records; <a class="path" href="https://github.com/sarang-kernel/mm3x3-sparse-schemes/blob/8ca745ab15cf83da6acc03a0d02b44e91a723188/campaign/phase3/trackP/proofs/gateB_corrupt.jsonl"><code>proofs/gateB_corrupt.jsonl</code></a> — Gate B; <code>proofs/*.cnf</code>, <code>proofs/*.drat</code> — the checked CNF/proof pairs; <a class="path" href="https://github.com/sarang-kernel/mm3x3-sparse-schemes/blob/8ca745ab15cf83da6acc03a0d02b44e91a723188/campaign/phase3/trackP/cubes/cases.json"><code>cubes/cases.json</code></a>, <a class="path" href="https://github.com/sarang-kernel/mm3x3-sparse-schemes/blob/8ca745ab15cf83da6acc03a0d02b44e91a723188/campaign/phase3/trackP/cubes/cubes.jsonl"><code>cubes/cubes.jsonl</code></a>, <code>cubes/status*.json</code>, <code>cubes/hit_*.txt</code> — cube-and-conquer; <code>code/</code> — all scripts; <a class="path" href="../../../../../../../code/campaign/phase3/trackP/drat-trim/drat-trim.c.html"><code>drat-trim/drat-trim.c</code></a> (patched) and the binary.</li>
 </ul>
 </article>
 </main>
 </div>
 <footer class="foot">
 <div class="foot-inner">
-<p>Built from commit <a href="https://github.com/sarang-kernel/mm3x3-sparse-schemes/tree/5148c82b0da3987cf98d650ec33b8c1ebc5b2d24"><code>5148c82b0da3</code></a> of <a href="https://github.com/sarang-kernel/mm3x3-sparse-schemes">sarang-kernel/mm3x3-sparse-schemes</a>, committed 16 December 2026, 05:33 UTC. Code is under the MIT licence; data, text and records are under CC BY 4.0. <a href="../../../../../../../cite.html">How to cite</a>.</p>
+<p>Built from commit <a href="https://github.com/sarang-kernel/mm3x3-sparse-schemes/tree/8ca745ab15cf83da6acc03a0d02b44e91a723188"><code>8ca745ab15cf</code></a> of <a href="https://github.com/sarang-kernel/mm3x3-sparse-schemes">sarang-kernel/mm3x3-sparse-schemes</a>, committed 16 December 2026, 06:34 UTC. Code is under the MIT licence; data, text and records are under CC BY 4.0. <a href="../../../../../../../cite.html">How to cite</a>.</p>
 </div>
 </footer>
 </body>

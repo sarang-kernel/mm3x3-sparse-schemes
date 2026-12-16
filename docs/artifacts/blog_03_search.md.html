@@ -23,7 +23,7 @@
 <div class="frame no-side">
 
 <main id="main" class="main">
-<p class="crumbs"><a href="../index.html">Documents</a> / <a href="../../files/artifacts/index.html">artifacts</a> / blog_03_search.md</p><p class="meta">3.0 KB. <a href="https://github.com/sarang-kernel/mm3x3-sparse-schemes/blob/5148c82b0da3987cf98d650ec33b8c1ebc5b2d24/artifacts/blog_03_search.md">View on GitHub</a>, <a href="https://raw.githubusercontent.com/sarang-kernel/mm3x3-sparse-schemes/5148c82b0da3987cf98d650ec33b8c1ebc5b2d24/artifacts/blog_03_search.md">raw Markdown</a>.</p><article class="doc"><h1 id="part-3--searching-without-a-map">Part 3 — Searching without a map</h1>
+<p class="crumbs"><a href="../index.html">Documents</a> / <a href="../../files/artifacts/index.html">artifacts</a> / blog_03_search.md</p><p class="meta">3.0 KB. <a href="https://github.com/sarang-kernel/mm3x3-sparse-schemes/blob/8ca745ab15cf83da6acc03a0d02b44e91a723188/artifacts/blog_03_search.md">View on GitHub</a>, <a href="https://raw.githubusercontent.com/sarang-kernel/mm3x3-sparse-schemes/8ca745ab15cf83da6acc03a0d02b44e91a723188/artifacts/blog_03_search.md">raw Markdown</a>.</p><article class="doc"><h1 id="part-3--searching-without-a-map">Part 3 — Searching without a map</h1>
 <p>The earlier lanes' searches all started from Smirnov's scheme or planted its &quot;core&quot; (the 81 coefficients that produce the 27 required terms). We wanted to know whether that anchoring was a choice or a necessity.</p>
 <h2 id="a-flip-graph-walker-that-starts-from-nothing">A flip-graph walker that starts from nothing</h2>
 <p>We wrote a walker over GF(3) whose every state is an exact, valid scheme: <em>flips</em> trade a multiple of one factor between two products that share another factor; <em>merges</em> reduce rank when two products share two factors; <em>plus</em> moves raise rank to escape. Starting from the 27-product schoolbook algorithm, 16 of 28 seeds reached rank 23 unaided — a nice sanity result in itself. Supports after annealing with basis changes: 143, 144, 147, 148, … Ten of sixteen beat Laderman's 153.</p>
@@ -34,13 +34,13 @@
 <h2 id="map-elites">MAP-Elites</h2>
 <p>Quality-diversity search keeps the best scheme in every core class and mutates parents chosen uniformly across classes, so weak classes are not discarded. Two 8-hour runs, about 35,000 flip-walk mutations (17,962 + 17,004), 134 classes in the end (19 of our 21 perfect-pairing classes are absent from the earlier 565). Weak classes improved — 156 → 147, 169 → 151, 178 → 163 — but every class's floor coincided with a scheme that exact search later proved locally optimal: 138 for Smirnov's class, 142 and 142 for the next two, 144 for the next.</p>
 <p><span class="meta">[image not included in the repository: Landscape]</span></p>
-<p><a href="https://github.com/sarang-kernel/mm3x3-sparse-schemes/tree/5148c82b0da3987cf98d650ec33b8c1ebc5b2d24/artifacts">Next: Part 4 — The step is bigger than the net</a></p>
+<p><a href="https://github.com/sarang-kernel/mm3x3-sparse-schemes/tree/8ca745ab15cf83da6acc03a0d02b44e91a723188/artifacts">Next: Part 4 — The step is bigger than the net</a></p>
 </article>
 </main>
 </div>
 <footer class="foot">
 <div class="foot-inner">
-<p>Built from commit <a href="https://github.com/sarang-kernel/mm3x3-sparse-schemes/tree/5148c82b0da3987cf98d650ec33b8c1ebc5b2d24"><code>5148c82b0da3</code></a> of <a href="https://github.com/sarang-kernel/mm3x3-sparse-schemes">sarang-kernel/mm3x3-sparse-schemes</a>, committed 16 December 2026, 05:33 UTC. Code is under the MIT licence; data, text and records are under CC BY 4.0. <a href="../../cite.html">How to cite</a>.</p>
+<p>Built from commit <a href="https://github.com/sarang-kernel/mm3x3-sparse-schemes/tree/8ca745ab15cf83da6acc03a0d02b44e91a723188"><code>8ca745ab15cf</code></a> of <a href="https://github.com/sarang-kernel/mm3x3-sparse-schemes">sarang-kernel/mm3x3-sparse-schemes</a>, committed 16 December 2026, 06:34 UTC. Code is under the MIT licence; data, text and records are under CC BY 4.0. <a href="../../cite.html">How to cite</a>.</p>
 </div>
 </footer>
 </body>

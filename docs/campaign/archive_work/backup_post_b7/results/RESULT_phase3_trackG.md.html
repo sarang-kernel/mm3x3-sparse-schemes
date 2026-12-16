@@ -23,10 +23,10 @@
 <div class="frame no-side">
 
 <main id="main" class="main">
-<p class="crumbs"><a href="../../../../index.html">Documents</a> / <a href="../../../../../files/campaign/index.html">campaign</a> / <a href="../../../../../files/campaign/archive_work/index.html">archive_work</a> / <a href="../../../../../files/campaign/archive_work/backup_post_b7/index.html">backup_post_b7</a> / <a href="../../../../../files/campaign/archive_work/backup_post_b7/results/index.html">results</a> / RESULT_phase3_trackG.md</p><p class="meta">3.5 KB. <a href="https://github.com/sarang-kernel/mm3x3-sparse-schemes/blob/5148c82b0da3987cf98d650ec33b8c1ebc5b2d24/campaign/archive_work/backup_post_b7/results/RESULT_phase3_trackG.md">View on GitHub</a>, <a href="https://raw.githubusercontent.com/sarang-kernel/mm3x3-sparse-schemes/5148c82b0da3987cf98d650ec33b8c1ebc5b2d24/campaign/archive_work/backup_post_b7/results/RESULT_phase3_trackG.md">raw Markdown</a>.</p><article class="doc"><h1 id="result-phase-3-track-g-global-unplanted-support-bounded-sat--search-from-below">RESULT (phase 3, track G): global, unplanted, support-bounded SAT — &quot;search from below&quot;</h1>
+<p class="crumbs"><a href="../../../../index.html">Documents</a> / <a href="../../../../../files/campaign/index.html">campaign</a> / <a href="../../../../../files/campaign/archive_work/index.html">archive_work</a> / <a href="../../../../../files/campaign/archive_work/backup_post_b7/index.html">backup_post_b7</a> / <a href="../../../../../files/campaign/archive_work/backup_post_b7/results/index.html">results</a> / RESULT_phase3_trackG.md</p><p class="meta">3.5 KB. <a href="https://github.com/sarang-kernel/mm3x3-sparse-schemes/blob/8ca745ab15cf83da6acc03a0d02b44e91a723188/campaign/archive_work/backup_post_b7/results/RESULT_phase3_trackG.md">View on GitHub</a>, <a href="https://raw.githubusercontent.com/sarang-kernel/mm3x3-sparse-schemes/8ca745ab15cf83da6acc03a0d02b44e91a723188/campaign/archive_work/backup_post_b7/results/RESULT_phase3_trackG.md">raw Markdown</a>.</p><article class="doc"><h1 id="result-phase-3-track-g-global-unplanted-support-bounded-sat--search-from-below">RESULT (phase 3, track G): global, unplanted, support-bounded SAT — &quot;search from below&quot;</h1>
 <p>Run folder: <code>Documents\mm3x3-sweeps\phase3\trackG\</code> (code <code>code/g*.py</code>: global encoder over F_p with one-hot coefficients, mod-p identity counters, seqcounter cardinality, symmetry breaking; cube-and-conquer runner <code>grun.py</code>/<code>grung.py</code>; log <code>runs/main/log.jsonl</code>, 280 records).  Pre-registered as track G of <code>PREREG_phase3.md</code>.  The worker running this track was stopped by the parent after it blocked for three hours on a package build; the queue was then halted (STOP file) and this document was written from the log.  Logged solver time: 16 CPU-h.</p>
 <h2 id="gates-2-h-wall-each-as-pre-registered">Gates (2 h wall each, as pre-registered)</h2>
-<table>
+<div class="tbl-scroll wide"><table class="data md">
 <thead>
 <tr>
 <th>gate</th>
@@ -61,10 +61,10 @@
 <td>—</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <p>Both find-gates timed out: <strong>the instrument is &quot;unable to find&quot;</strong> in the pre-registered sense.  Only UNSAT verdicts below are usable, and because gate (c) was not run the UNSAT verdicts carry the encoder's soundness only by inspection of the code (the identity encoding is the one used throughout the campaign, where it passed soundness gates many times) — this is recorded as a caveat.</p>
 <h2 id="ladder">Ladder</h2>
-<table>
+<div class="tbl-scroll wide"><table class="data md">
 <thead>
 <tr>
 <th>prime</th>
@@ -123,7 +123,7 @@
 <td></td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <h2 id="reading">Reading</h2>
 <ul>
 <li>The only proven rungs (B = 69, both primes) lie below the analytic lower bound of track T (support ≥ 87 for every rank-23 scheme over any field), so the computational ladder added nothing beyond that theorem.  The B = 80 rung — also below 87, hence known UNSAT by the theorem — could not be settled by the solver in ~16 CPU-h, which calibrates how far global support-bounded SAT is from reaching B ≈ 137 on this machine: the first rung that would improve the bound (B = 90) is out of reach by a wide margin.</li>
@@ -137,7 +137,7 @@
 </div>
 <footer class="foot">
 <div class="foot-inner">
-<p>Built from commit <a href="https://github.com/sarang-kernel/mm3x3-sparse-schemes/tree/5148c82b0da3987cf98d650ec33b8c1ebc5b2d24"><code>5148c82b0da3</code></a> of <a href="https://github.com/sarang-kernel/mm3x3-sparse-schemes">sarang-kernel/mm3x3-sparse-schemes</a>, committed 16 December 2026, 05:33 UTC. Code is under the MIT licence; data, text and records are under CC BY 4.0. <a href="../../../../../cite.html">How to cite</a>.</p>
+<p>Built from commit <a href="https://github.com/sarang-kernel/mm3x3-sparse-schemes/tree/8ca745ab15cf83da6acc03a0d02b44e91a723188"><code>8ca745ab15cf</code></a> of <a href="https://github.com/sarang-kernel/mm3x3-sparse-schemes">sarang-kernel/mm3x3-sparse-schemes</a>, committed 16 December 2026, 06:34 UTC. Code is under the MIT licence; data, text and records are under CC BY 4.0. <a href="../../../../../cite.html">How to cite</a>.</p>
 </div>
 </footer>
 </body>

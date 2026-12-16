@@ -23,12 +23,12 @@
 <div class="frame no-side">
 
 <main id="main" class="main">
-<p class="crumbs"><a href="../index.html">Documents</a> / <a href="../../files/process/index.html">process</a> / REVIEW_phase20.md</p><p class="meta">9.5 KB. <a href="https://github.com/sarang-kernel/mm3x3-sparse-schemes/blob/5148c82b0da3987cf98d650ec33b8c1ebc5b2d24/process/REVIEW_phase20.md">View on GitHub</a>, <a href="https://raw.githubusercontent.com/sarang-kernel/mm3x3-sparse-schemes/5148c82b0da3987cf98d650ec33b8c1ebc5b2d24/process/REVIEW_phase20.md">raw Markdown</a>.</p><article class="doc"><h1 id="review-record-phase-20-k--6-rebuild-of-r-strata-37-to-42">Review record, Phase 20 (k = 6 rebuild of R, strata 37 to 42)</h1>
+<p class="crumbs"><a href="../index.html">Documents</a> / <a href="../../files/process/index.html">process</a> / REVIEW_phase20.md</p><p class="meta">9.5 KB. <a href="https://github.com/sarang-kernel/mm3x3-sparse-schemes/blob/8ca745ab15cf83da6acc03a0d02b44e91a723188/process/REVIEW_phase20.md">View on GitHub</a>, <a href="https://raw.githubusercontent.com/sarang-kernel/mm3x3-sparse-schemes/8ca745ab15cf83da6acc03a0d02b44e91a723188/process/REVIEW_phase20.md">raw Markdown</a>.</p><article class="doc"><h1 id="review-record-phase-20-k--6-rebuild-of-r-strata-37-to-42">Review record, Phase 20 (k = 6 rebuild of R, strata 37 to 42)</h1>
 <h2 id="brainstorm-1-december-2026">Brainstorm (1 December 2026)</h2>
 <p>Input: campaign/phase20_strata/concept20.md. Four Goldfish reviewers in brainstorm mode, each with a fresh context and the
 Phase 16, 17 and 19 records: Zoom out, Inventive catalyst, Design critic, Implementation readiness. Output:
 campaign/phase20_strata/concepts_brief_phase20.md.</p>
-<table>
+<div class="tbl-scroll wide"><table class="data md">
 <thead>
 <tr>
 <th>reviewer</th>
@@ -58,14 +58,14 @@ campaign/phase20_strata/concepts_brief_phase20.md.</p>
 <td>S42 first as a measurement, then ascending; V20 class check</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <p>Disposition: the brief adopts the calibration slice, one pass with a fresh copy of the raised-limit instrument for S37
 and S38, gated S39 to S41, an unscored certificate pilot, the V20 class check, a memory rehearsal, summarize20 with a
 regression, fresh seeds and registered failure rules. Rejected: three passes, pure descending order, one large cap
 without a decidability gate, and a rerun of V1's three sets at higher limits.</p>
 <h2 id="council-review-of-prereg_phase20md-1-december-2026">Council review of PREREG_phase20.md (1 December 2026)</h2>
 <p>Reviewers A, B and C, each with a fresh context; the finding-by-finding dispositions are in PREREG_phase20.md Section 12.</p>
-<table>
+<div class="tbl-scroll wide"><table class="data md">
 <thead>
 <tr>
 <th>round</th>
@@ -106,7 +106,7 @@ without a decidability gate, and a rerun of V1's three sets at higher limits.</p
 <td>draft 7</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <p>Draft 6 came from a failing run of the real-row test before the pin. The test had expected all of E17_T's closures in the
 second-solver class and V1's class counts of Phase 17 reproduced. By the registered time rule 3 of E17_T's 86 closures took
 less than 3,600 s after the cegar step and 2 of V1's 4 decided rows had cegar_s above 6,000 s. The rule was unchanged; the
@@ -117,7 +117,7 @@ neither (2,353, 3,461 and 3,595 s after the cegar step); V1 4 second-solver, 2 a
 17 closures 115 second-solver only, 1 both, 4 neither.</p>
 <h2 id="code-review-code-reviewer">Code review (code reviewer)</h2>
 <p>Round 1 (1 December 2026, static review; the reviewer's sandbox could not run code): CHANGES, 1 blocker, 8 should, 6 nits.</p>
-<table>
+<div class="tbl-scroll wide"><table class="data md">
 <thead>
 <tr>
 <th>finding</th>
@@ -186,9 +186,9 @@ neither (2,353, 3,461 and 3,595 s after the cegar step); V1 4 second-solver, 2 a
 <td>the 120-closure class counts are a regression check of the real test; q18.py's exclusion from the count stated</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <p>Round 2 (static review): W1 to W15 resolved; CHANGES with 4 should and 4 nits.</p>
-<table>
+<div class="tbl-scroll wide"><table class="data md">
 <thead>
 <tr>
 <th>finding</th>
@@ -229,7 +229,7 @@ neither (2,353, 3,461 and 3,595 s after the cegar step); V1 4 second-solver, 2 a
 <td>added to the registered programs in the driver and the pilot</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <p>Round 3 (static review): APPROVE. W16 to W23 resolved; two nits fixed before the pin: W24 (the real test prints the
 digests of the modules it imported, not of fixed paths) and W25 (pin20.sh resolves the control folders under r14x's own
 folder and refuses the shared folder ctl_20261201T170019Z). Condition of the pin: the phase copy's controls rerun alone
@@ -250,7 +250,7 @@ rerun one copy at a time.</p>
 </div>
 <footer class="foot">
 <div class="foot-inner">
-<p>Built from commit <a href="https://github.com/sarang-kernel/mm3x3-sparse-schemes/tree/5148c82b0da3987cf98d650ec33b8c1ebc5b2d24"><code>5148c82b0da3</code></a> of <a href="https://github.com/sarang-kernel/mm3x3-sparse-schemes">sarang-kernel/mm3x3-sparse-schemes</a>, committed 16 December 2026, 05:33 UTC. Code is under the MIT licence; data, text and records are under CC BY 4.0. <a href="../../cite.html">How to cite</a>.</p>
+<p>Built from commit <a href="https://github.com/sarang-kernel/mm3x3-sparse-schemes/tree/8ca745ab15cf83da6acc03a0d02b44e91a723188"><code>8ca745ab15cf</code></a> of <a href="https://github.com/sarang-kernel/mm3x3-sparse-schemes">sarang-kernel/mm3x3-sparse-schemes</a>, committed 16 December 2026, 06:34 UTC. Code is under the MIT licence; data, text and records are under CC BY 4.0. <a href="../../cite.html">How to cite</a>.</p>
 </div>
 </footer>
 </body>

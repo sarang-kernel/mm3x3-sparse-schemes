@@ -23,10 +23,10 @@
 <div class="frame no-side">
 
 <main id="main" class="main">
-<p class="crumbs"><a href="../../index.html">Documents</a> / <a href="../../../files/campaign/index.html">campaign</a> / <a href="../../../files/campaign/phase4/index.html">phase4</a> / 100_WAYS.md</p><p class="meta">32.5 KB. <a href="https://github.com/sarang-kernel/mm3x3-sparse-schemes/blob/5148c82b0da3987cf98d650ec33b8c1ebc5b2d24/campaign/phase4/100_WAYS.md">View on GitHub</a>, <a href="https://raw.githubusercontent.com/sarang-kernel/mm3x3-sparse-schemes/5148c82b0da3987cf98d650ec33b8c1ebc5b2d24/campaign/phase4/100_WAYS.md">raw Markdown</a>.</p><article class="doc"><h1 id="119-ways-to-attack-rank-22--support-137-for-33-matrix-multiplication">119 ways to attack rank 22 / support 137 for 3×3 matrix multiplication</h1>
+<p class="crumbs"><a href="../../index.html">Documents</a> / <a href="../../../files/campaign/index.html">campaign</a> / <a href="../../../files/campaign/phase4/index.html">phase4</a> / 100_WAYS.md</p><p class="meta">32.5 KB. <a href="https://github.com/sarang-kernel/mm3x3-sparse-schemes/blob/8ca745ab15cf83da6acc03a0d02b44e91a723188/campaign/phase4/100_WAYS.md">View on GitHub</a>, <a href="https://raw.githubusercontent.com/sarang-kernel/mm3x3-sparse-schemes/8ca745ab15cf83da6acc03a0d02b44e91a723188/campaign/phase4/100_WAYS.md">raw Markdown</a>.</p><article class="doc"><h1 id="119-ways-to-attack-rank-22--support-137-for-33-matrix-multiplication">119 ways to attack rank 22 / support 137 for 3×3 matrix multiplication</h1>
 <p>Catalogue requested 20 Oct 2026.  Each row: field, approach, mechanism in one line, status (TRIED-HERE = run in this campaign; LITERATURE = done by others or assessed from the literature; UNTRIED = nobody, as far as we know), feasibility on one 8-core desktop (H/M/L), and a 0–5 promise score (our judgement of the chance it changes the answer, not of being interesting).  Companion CSV: <a class="path" href="../../../tables/campaign/phase4/100_ways.csv.html"><code>100_ways.csv</code></a>.</p>
 <h2 id="where-the-count-comes-from">Where the count comes from</h2>
-<table>
+<div class="tbl-scroll wide"><table class="data md">
 <thead>
 <tr>
 <th>field</th>
@@ -115,11 +115,11 @@
 <td><strong>56</strong></td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <h2 id="why-the-results-so-far-are-mod-based--and-what-changes-now">Why the results so far are &quot;mod-based&quot; — and what changes now</h2>
 <p>The campaign ran continuous optimisation (ALS, Levenberg–Marquardt, deformation and degeneration analysis), LP column pricing, a recombination MIP, MAP-Elites, flip graphs, a symmetry census and two analytic theorems.  Only exact finite-field SAT produced <em>certificates</em>; the others produced either pseudo-solutions (continuous methods converge to border-rank degenerations, never to exact schemes) or heuristic negatives.  A certificate over F_p is a theorem about schemes whose denominators avoid p, which is the only kind of exactness a search over an infinite ring admits without a lifting step.  Tomar's F_2 theorem now fixes the ring where a rank-22 scheme can live — Z[1/2] or wider — so the catalogue's most promising untried items are the ones that work in that ring directly (SMT/CP-SAT over dyadic coefficients, exact dyadic flip graphs, LLL/PSLQ lifting of numerical near-solutions, Nullstellensatz certificates in characteristic 0) or that reproduce the one method that ever closed a case (Tomar-style enumeration over F_3, which needs cluster compute).</p>
 <h2 id="shortlist--untried-or-under-used-approaches-worth-running-next-ranked-by-promise-then-feasibility">Shortlist — untried or under-used approaches worth running next (ranked by promise, then feasibility)</h2>
-<table>
+<div class="tbl-scroll wide"><table class="data md">
 <thead>
 <tr>
 <th>rank</th>
@@ -228,9 +228,9 @@
 <td>would give field-independent (char 0) UNSAT certificates; degree may be high</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <h2 id="full-catalogue">Full catalogue</h2>
-<table>
+<div class="tbl-scroll wide"><table class="data md">
 <thead>
 <tr>
 <th>#</th>
@@ -1435,7 +1435,7 @@
 <td>makes the open instances someone else's compute problem</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <h2 id="honest-framing">Honest framing</h2>
 <p>Promise scores above 3 are rare on purpose.  Fifty years of attempts, including DeepMind's reinforcement learning, Smirnov's numerical campaigns, the Linz SAT programme and the 2026 flip-graph frameworks, left 3×3 at rank 23; the 2026 lower-bound results then closed the integer case outright.  Nothing in this list is a method we expect to produce a 22; the shortlist is the set of experiments whose <em>failure</em> would be new information (an exclusion over Z[1/2] rather than over F_3, or a border-rank route decisively ruled out) and whose success, however unlikely, would be exact and verifiable.</p>
 </article>
@@ -1443,7 +1443,7 @@
 </div>
 <footer class="foot">
 <div class="foot-inner">
-<p>Built from commit <a href="https://github.com/sarang-kernel/mm3x3-sparse-schemes/tree/5148c82b0da3987cf98d650ec33b8c1ebc5b2d24"><code>5148c82b0da3</code></a> of <a href="https://github.com/sarang-kernel/mm3x3-sparse-schemes">sarang-kernel/mm3x3-sparse-schemes</a>, committed 16 December 2026, 05:33 UTC. Code is under the MIT licence; data, text and records are under CC BY 4.0. <a href="../../../cite.html">How to cite</a>.</p>
+<p>Built from commit <a href="https://github.com/sarang-kernel/mm3x3-sparse-schemes/tree/8ca745ab15cf83da6acc03a0d02b44e91a723188"><code>8ca745ab15cf</code></a> of <a href="https://github.com/sarang-kernel/mm3x3-sparse-schemes">sarang-kernel/mm3x3-sparse-schemes</a>, committed 16 December 2026, 06:34 UTC. Code is under the MIT licence; data, text and records are under CC BY 4.0. <a href="../../../cite.html">How to cite</a>.</p>
 </div>
 </footer>
 </body>

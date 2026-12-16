@@ -23,7 +23,7 @@
 <div class="frame no-side">
 
 <main id="main" class="main">
-<p class="crumbs"><a href="../../../../../index.html">Documents</a> / <a href="../../../../../../files/campaign/index.html">campaign</a> / <a href="../../../../../../files/campaign/archive_work/index.html">archive_work</a> / <a href="../../../../../../files/campaign/archive_work/mm3x3_campaign_archive/index.html">mm3x3_campaign_archive</a> / <a href="../../../../../../files/campaign/archive_work/mm3x3_campaign_archive/external/index.html">external</a> / <a href="../../../../../../files/campaign/archive_work/mm3x3_campaign_archive/external/sparse3x3_docs/index.html">sparse3x3_docs</a> / REPORT.md</p><p class="meta">65.8 KB. <a href="https://github.com/sarang-kernel/mm3x3-sparse-schemes/blob/5148c82b0da3987cf98d650ec33b8c1ebc5b2d24/campaign/archive_work/mm3x3_campaign_archive/external/sparse3x3_docs/REPORT.md">View on GitHub</a>, <a href="https://raw.githubusercontent.com/sarang-kernel/mm3x3-sparse-schemes/5148c82b0da3987cf98d650ec33b8c1ebc5b2d24/campaign/archive_work/mm3x3_campaign_archive/external/sparse3x3_docs/REPORT.md">raw Markdown</a>.</p><article class="doc"><h1 id="sparse-33-matrix-multiplication-full-project-chronicle-oct-24-2026">Sparse 3×3 Matrix Multiplication: Full Project Chronicle (Oct 2–4, 2026)</h1>
+<p class="crumbs"><a href="../../../../../index.html">Documents</a> / <a href="../../../../../../files/campaign/index.html">campaign</a> / <a href="../../../../../../files/campaign/archive_work/index.html">archive_work</a> / <a href="../../../../../../files/campaign/archive_work/mm3x3_campaign_archive/index.html">mm3x3_campaign_archive</a> / <a href="../../../../../../files/campaign/archive_work/mm3x3_campaign_archive/external/index.html">external</a> / <a href="../../../../../../files/campaign/archive_work/mm3x3_campaign_archive/external/sparse3x3_docs/index.html">sparse3x3_docs</a> / REPORT.md</p><p class="meta">65.8 KB. <a href="https://github.com/sarang-kernel/mm3x3-sparse-schemes/blob/8ca745ab15cf83da6acc03a0d02b44e91a723188/campaign/archive_work/mm3x3_campaign_archive/external/sparse3x3_docs/REPORT.md">View on GitHub</a>, <a href="https://raw.githubusercontent.com/sarang-kernel/mm3x3-sparse-schemes/8ca745ab15cf83da6acc03a0d02b44e91a723188/campaign/archive_work/mm3x3_campaign_archive/external/sparse3x3_docs/REPORT.md">raw Markdown</a>.</p><article class="doc"><h1 id="sparse-33-matrix-multiplication-full-project-chronicle-oct-24-2026">Sparse 3×3 Matrix Multiplication: Full Project Chronicle (Oct 2–4, 2026)</h1>
 <p>As of Oct 4, 2026 (end of day) · Lane B record, written for the project owners. <strong>Part II (at the end) covers the second half of Oct 4 and supersedes the summary, evidence map and next steps of Part I where they differ.</strong> The paper-style write-up is <code>paper/main.pdf</code>. A live, commentable copy exists as an online document. The run-by-run ledger with exact commands is <code>experiments/EXPERIMENTS.md</code>.</p>
 <h2 id="executive-summary">Executive summary</h2>
 <p>No scheme with support 137 was found. The best known 3×3 matrix-multiplication scheme with 23 products still has support 138 (coefficients ±2^k, found by C. Sharma et al. on Sep 30 2026 and reproduced by Lane A). This chronicle covers Lane B's work from Oct 2 to Oct 4, 2026: 26 distinct search methods from seven fields at calibration scale, two new search engines, and a compute campaign of about 7,000 seeds on the user's 8-core machine.</p>
@@ -38,7 +38,7 @@
 <li>Score: rank first (23 products), then <strong>support</strong> = number of nonzero entries in U, V, W (621 positions). Naive additions = support − 55.</li>
 <li>Submission format: <code>solution.json</code> with <code>u</code>, <code>v</code>, <code>w</code> as 23×9 arrays; integers as JSON ints, other rationals as <code>[num, den]</code>, |num|, den ≤ 1,000,000.</li>
 </ul>
-<table>
+<div class="tbl-scroll wide"><table class="data md">
 <thead>
 <tr>
 <th>Scheme</th>
@@ -73,7 +73,7 @@
 <td>Hill baseline; uses non-perfect pairing</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <p>Beating 138 requires a valid rank-23 scheme with at most 137 nonzeros, lifted to exact rationals, passing the independent cross-checks (symbolic noncommutative proof, 2,000 exact random tests), and shown not to be a known scheme in disguise. No lower bound anywhere near 138 is known, so 137 is not excluded by theory.</p>
 <h2 id="formal-setup-and-definitions">Formal setup and definitions</h2>
 <p>Everything below is stated for the tensor form used by all Lane B code (<code>orbit.py</code>), which is equivalent to the hill's statement of the problem.</p>
@@ -103,7 +103,7 @@
 <li>Rigidity: each factor block is determined by the other two; the 138 has one genuine zero-preserving deformation direction.</li>
 </ol>
 <p><strong>Prior attempts and outcomes (Edison's Diary, 48 entries):</strong></p>
-<table>
+<div class="tbl-scroll wide"><table class="data md">
 <thead>
 <tr>
 <th>Approach</th>
@@ -156,13 +156,13 @@
 <td>All failed</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <p>The handover's own diagnosis: all 30+ failures before the 138 shared one hidden assumption, coefficients in {−1, 0, 1}. The 138 came from changing the question, not from more compute.</p>
 <h2 id="phase-log-oct-24-2026">Phase log, Oct 2–4, 2026</h2>
 <p>All Lane B sandbox runs were on one CPU with a 300-second limit per command; background jobs died between commands. Seeds and parameters are given so each line can be reproduced.</p>
 <h3 id="day-1-oct-2-basis-change-search">Day 1 (Oct 2): basis-change search</h3>
 <p>The one gap visible in the handover: every method held the coordinate basis fixed. The group GL₃×GL₃×GL₃ acting by A→XAY⁻¹, B→YBZ⁻¹, C→XCZ⁻¹ maps valid schemes to valid schemes and changes only the support. Lane A's basis scan was mod 2 only (4.7 M elements of GL₃(F₂)³), where the 138 is invisible. This is the chemist's orbital-localization problem (find the basis that makes the objects sparsest).</p>
-<table>
+<div class="tbl-scroll wide"><table class="data md">
 <thead>
 <tr>
 <th>Run</th>
@@ -203,11 +203,11 @@
 <td>floor 139 in all</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <p>Random orbit points have support ≈ 320; descent returns to the start every time. Conclusion: the 138 is the sparsest point of its own sandwiching orbit mod 3, 5 and 7 (not proven: the orbit has ~1.4×10¹² elements mod 3), and Smirnov's orbit never reaches 138. Side result: the 138's per-product shapes (sorted |u|,|v|,|w|) are 3×(1,1,2), 4×(1,2,2), 6×(1,2,3), 3×(1,3,3), 7×(2,2,3); no factor has more than 3 nonzeros, whereas Smirnov's 139 has four products of shape (1,2,4). This became the shape law used on Day 3.</p>
 <h3 id="day-2-oct-3-part-1-belief-propagation">Day 2 (Oct 3, part 1): belief propagation</h3>
 <p>The walks' habit of ending &quot;one identity short&quot; is the signature of a glassy constraint-satisfaction landscape, where message passing can succeed. <code>bp3.py</code> implements loopy BP over GF(3): 621 variables, 16,767 auxiliary product variables m_{t,c} = u·v·w, 729 checks in the Fourier domain over Z₃ (as in non-binary LDPC decoding), a chemical potential μ on nonzeros, the core clamped, then decimation of the most polarized variables. About 60 ms per sweep.</p>
-<table>
+<div class="tbl-scroll wide"><table class="data md">
 <thead>
 <tr>
 <th>Run</th>
@@ -242,11 +242,11 @@
 <td>(6, 132)</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <p>Repair of the (6,132) state: 400,000 targeted walk steps at cap 160 fixed nothing. <code>bpsat.py</code> then freed the 4 products most involved in the violated cells and asked Lane A's exact SAT to rebuild them under budget 145: UNSAT in 5 s. Freeing 6 did not finish in 4 minutes.</p>
 <h3 id="day-2-oct-3-part-2-reinforced-bp-and-the-sat-hybrid">Day 2 (Oct 3, part 2): reinforced BP and the SAT hybrid</h3>
 <p><code>bprein.py</code> replaces hard decimation with soft self-coupling (γ·log belief added to the field, γ ramping to 1.0–1.5 over 400 sweeps, ~65 s per run).</p>
-<table>
+<div class="tbl-scroll wide"><table class="data md">
 <thead>
 <tr>
 <th>μ, γ_max, seed</th>
@@ -291,13 +291,13 @@
 <td>(0, 138) valid, the known 138</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <p>The (3,135) state was tested with <code>bpsat.py</code>: freeing 4 products under budget 150 was UNSAT for three different product choices (4–7 s each). Sparsity in these runs is driven by the check structure, not by μ (0.1 and 0.3 give identical results). Conclusion: BP converges to pseudo-solutions, sparse states that fail few identities but are far from any scheme in rank terms.</p>
 <h3 id="day-3-oct-3-part-3-the-method-battery-and-the-c-engines">Day 3 (Oct 3, part 3): the method battery and the C engines</h3>
 <p>The user asked for many methods per field. <code>battery.py</code> was written with 20 methods behind one interface; 17 ran plus the C engines and prior tools, 26 in total (section below). Engine findings: <code>walk3</code> runs 1 M iterations in about 3 s per seed; <code>walk4</code> with p=5, 7, 11, 13 from Smirnov's core at cap 139 gave 0 hits in 4–6 seeds each; Laderman's core (69 plantable entries) gave 0 hits at cap 150 and 153 in 4–6 seeds; no core gave 0 at cap 145. Laderman was found to have 4 needed cells each computed by 3 products: it is a non-perfect-pairing scheme.</p>
 <h3 id="day-3-oct-3-part-4-the-shape-constraint">Day 3 (Oct 3, part 4): the shape constraint</h3>
 <p>A one-line patch to <code>walk4.c</code> and <code>walk5.c</code> (environment variable <code>MAXSHAPE=3</code>: refuse any move that gives a factor a 4th nonzero) produced the phase's main methodological result. Calibrations on the handover's own tests:</p>
-<table>
+<div class="tbl-scroll wide"><table class="data md">
 <thead>
 <tr>
 <th>Engine, setting</th>
@@ -326,7 +326,7 @@
 <td>0/33, best residual 1 identity</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <p>One mistake here: the <code>out/</code> directory had vanished between commands, and both the original <code>walk4</code> and the patched one segfaulted on <code>fopen</code> returning NULL when writing a hit. This was diagnosed with AddressSanitizer and is why <code>fopen</code> guards were later added to the shipped engines.</p>
 <h3 id="day-34-oct-34-compute-kit-and-campaign">Day 3–4 (Oct 3–4): compute kit and campaign</h3>
 <p>Kit v1 shipped without <code>smirnov_core.txt</code> and <code>mirror_map.txt</code>; every job using them segfaulted on the user's machine. Kit v2 added the files and <code>cannot open</code> errors. Kit v3 added <code>run_all.sh</code>; v4 added job selection (<code>ONLY</code>, <code>NJ1..NJ4</code>, <code>SKIP_SANITY</code>) and a <code>collect</code> mode after the first full run proved far slower than estimated. The campaign itself is in its own section below.</p>
@@ -353,7 +353,7 @@
 <p>Builds both engines, checks all input files exist, runs the sanity test (symmetric engine, cap 138, 20 seeds), writes a job list of 250-seed chunks for the selected jobs with fresh seed ranges, runs the chunks with <code>xargs -P</code> across all cores, appends any <code>SOLVED</code> line with ≤ 137 nonzeros to <code>logs/ALERT_le137.log</code> as soon as a chunk finishes, and finally writes <code>SUMMARY.txt</code> (sanity result, hits per job, all SOLVED lines, dedupe classes) and zips <code>out/</code> and <code>logs/</code>. <code>quick</code> runs a one-minute pipeline test at 60k iterations; <code>collect</code> summarises existing output without running; <code>ONLY</code>, <code>NJ1..NJ4</code>, <code>SCALE</code>, <code>JOBS</code>, <code>SKIP_SANITY</code> select and size the work.</p>
 <h2 id="methods-from-other-fields-the-battery">Methods from other fields: the battery</h2>
 <p>26 distinct methods ran, each with a 30–100 s budget on one CPU. Discrete methods report the best (violated identities, support) seen; real-valued methods report the residual norm and numeric support. No method produced a new valid scheme. Everything that reached low support reached the same pseudo-solutions.</p>
-<table>
+<div class="tbl-scroll wide"><table class="data md">
 <thead>
 <tr>
 <th>Field</th>
@@ -547,7 +547,7 @@
 <td>Needs far more samples</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <p>Written but not run for lack of time: Langevin dynamics with L1 prox, Hadamard-reparametrized gradient descent, rank-1 best response (game theory). Assessed on paper only: SDP relaxations (rigidity leaves no slack for alternating LPs; a Lasserre relaxation of the trilinear system needs ~190,000 monomials), lattice reduction (helps only the Hensel lift, which already works), information-theoretic bounds (hits per nonzero: 1.17 for Smirnov, 1.22 for the 138; a filter, not a bound).</p>
 <p><strong>Pseudo-solutions.</strong> Parallel tempering, population annealing, the GA and both BP variants all settle at support 106–135 with 3–18 violated identities. Freeing the 4 products most involved in the violations and solving exactly under a lavish support budget is UNSAT. These states are local attractors of the landscape, not near-schemes, and &quot;violated identities&quot; is a misleading distance. This reinterprets the handover's &quot;often one identity short&quot;: those walk states should be tested the same way before any further polishing.</p>
 <h2 id="compute-campaign-on-the-users-machine-oct-34">Compute campaign on the user's machine (Oct 3–4)</h2>
@@ -555,7 +555,7 @@
 <p><strong>Runs before the driver existed (Oct 3):</strong> Jobs 5 and 6 ran directly. Laderman core at cap 153: 0 of 200 seeds (best residual 9). No core with shape cap at cap 145: 0 of 500 seeds (best residual 12–16). Jobs 1–4 segfaulted because kit v1 lacked <code>smirnov_core.txt</code>.</p>
 <p><strong>Full run started 16:42 (Oct 3):</strong> sanity 12 of 20 at cap 138. Job 1 (symmetric, cap 137) ran at 176 min per 250-seed chunk, i.e. 42 s per failing seed under 8-way load, versus the 8 s per seed measured on succeeding seeds in the sanity check. My estimate of 35 min per chunk had been calibrated on succeeding seeds, which exit early. Eight chunks (2,000 seeds) finished at 19:41 with 0 hits; the second round was stopped at 21:44.</p>
 <p><strong>Second run started 21:44 (Oct 3):</strong> <code>ONLY=&quot;J2 J3 J4&quot; SKIP_SANITY=1 NJ2=5000</code>. Job 2 chunks took 48 min each (11.6 s per seed). Rounds completed at 22:33 and 23:21. The third round froze from about 23:54 to 10:15 the next morning: the seed timestamps inside the walker logs jump from 1,954 s to 39,356 s with nothing between, the signature of the host going to sleep. The run resumed on wake and was still alive at 10:19 when the user collected an interim zip with <code>./run_all.sh collect</code>.</p>
-<table>
+<div class="tbl-scroll wide"><table class="data md">
 <thead>
 <tr>
 <th>Job</th>
@@ -616,9 +616,9 @@
 <td>0</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <p><strong>Dedupe of all 111 scheme files returned</strong> (<code>dedupe.py</code>, then a product-overlap check): every file is a valid mod-3 scheme. Grouping by exact product set up to scalar factors gives three classes; a later check under the tensor's full symmetry group (E094) shows the two 139 classes are the same scheme, so the harvest contains two distinct schemes.</p>
-<table>
+<div class="tbl-scroll wide"><table class="data md">
 <thead>
 <tr>
 <th>Class</th>
@@ -655,7 +655,7 @@
 <td>21 of 23</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <p>The 139 is a two-product variant of the 138, most likely another point on its one-parameter deformation line reduced mod 3. No new family appeared. From Smirnov's core, under the shape cap, every successful walk ends in the 138's basin.</p>
 <p><strong>Statistical reading of the zeros.</strong> The same engines reach the 138 in about 6% (plain, cap 139) to 60–93% (symmetric, cap 138) of seeds. Zero hits in 6,000 seeds at cap 137 gives, by the rule of three, a per-seed hit rate below 0.05% at 95% confidence. This is not a proof that no 137 exists in the basin, but a 137 there would have to be at least 100× harder to reach than the 138.</p>
 <h2 id="interpretation-of-the-main-findings">Interpretation of the main findings</h2>
@@ -673,7 +673,7 @@
 <li>Mod 3, around the 138: no 137 from the 3 self-mirror products plus any one mirrored pair (10 cases); none from 5 random 4-product sets.</li>
 </ul>
 <p><strong>Searched heavily, not found (this phase and prior):</strong></p>
-<table>
+<div class="tbl-scroll wide"><table class="data md">
 <thead>
 <tr>
 <th>Region</th>
@@ -714,7 +714,7 @@
 <td>0 of 200 at cap 153; the engine cannot recover Laderman's own class</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <p><strong>Untested or barely tested:</strong></p>
 <ul>
 <li>Other perfect-pairing cores (different grouping of the 27 needed products into 23 slots). Every success used Smirnov's core.</li>
@@ -725,7 +725,7 @@
 </ul>
 <p>My reading: the 138 is an isolated local optimum (one deformation direction, orbit-minimal, flip-minimal, every symmetric search returns the identical scheme, and the whole shape-capped landscape from Smirnov's core funnels into it). A 137 would belong to a different family. The three untested directions above are where that family would have to be.</p>
 <h2 id="mistakes-and-lessons">Mistakes and lessons</h2>
-<table>
+<div class="tbl-scroll wide"><table class="data md">
 <thead>
 <tr>
 <th>Mistake</th>
@@ -765,11 +765,11 @@
 <td>Quote ranges; the sanity step in the driver exists for this</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <p>Practices that paid off: calibrating every new method on the known 138 before trusting its silence (BP and both C engines passed only with help, which was the warning); deduplicating every hit against known schemes before celebrating; and keeping proven, not-found and untested claims in separate lists.</p>
 <h2 id="codebase">Codebase</h2>
 <p>Layout: <code>code/</code> (every script and engine, Lane A's and Lane B's), <code>data/</code> (schemes, cores, symmetry maps, exact solutions), <code>docs/</code> (methods, compute jobs, the Oct 1 handover), <code>results/campaign_2026-10-03/</code> (all 111 scheme files found, logs, summary), <code>results/pseudo_solutions/</code> (BP near-misses as test cases), <code>Makefile</code>. <code>make setup</code> copies code and data into <code>work/</code> and builds the C engines; <code>make calibrate</code> runs the three calibration checks. All scripts expect to run inside <code>work/</code>. Per-tool documentation is in <code>docs/METHODS.md</code>.</p>
-<table>
+<div class="tbl-scroll wide"><table class="data md">
 <thead>
 <tr>
 <th>File</th>
@@ -864,7 +864,7 @@
 <td><code>./run_all.sh quick</code></td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <p>Data: <code>best138_solution.json</code> and <code>smirnov139_solution.json</code> (exact rationals), <code>ours138_mod3.txt</code>, <code>ours139.txt</code>, <code>smirnov.txt</code>, <code>laderman.txt</code>, <code>school.txt</code>, <code>smirnov_core.txt</code> (81 planted entries, format <code>t s e v</code>), <code>laderman_core.txt</code> (69 entries), <code>mirror_map.txt</code>, <code>pi.txt</code>.</p>
 <p>Reproducibility: every run in this chronicle names its seeds and parameters; the C engines are deterministic per seed; Python tools fix their RNG seeds. Dependencies: <code>gcc</code>, Python 3.10+, <code>numpy</code>, <code>python-sat</code>; Lane A tools additionally use <code>sympy</code>, <code>scipy</code>, <code>ortools</code>, <code>pycryptosat</code>. No license has been chosen; the bundle is for the project's own use until the owners decide one.</p>
 <h2 id="recommended-next-steps">Recommended next steps</h2>
@@ -916,7 +916,7 @@ F10 calibrations · F11 timeline.</p>
 <p>The project owner supplied a second, independently produced Lane B repository (Oct 1–4, one CPU core). Its logs
 were checked against its report: the 13 GF(5) UNSATs, 5 symmetric k = 2 UNSATs, 15 of 60 k = 3 cases and the
 287-line residual histogram all match.</p>
-<table>
+<div class="tbl-scroll wide"><table class="data md">
 <thead>
 <tr>
 <th>Topic</th>
@@ -975,7 +975,7 @@ were checked against its report: the 13 GF(5) UNSATs, 5 symmetric k = 2 UNSATs, 
 <td>confirmed</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <p>Contributions only the parallel effort has: the 565-class mirror-compatible core classification; symmetric k = 2
 (5) and k = 3 (15 of 60) backbone proofs; 13 GF(5) proofs; the cyclic-symmetry law (a cyclically symmetric scheme
 has support divisible by 3, so no cyclic 137); a full-group symmetry checker. Contributions only this work has: the
@@ -1017,7 +1017,7 @@ and periodically consolidated insights across groups; a formal proof closed it. 
 built blowups for relaxed problems and closed the gaps one condition at a time; its central device was a construction
 whose large terms cancel exactly, leaving a smooth forcing term.</p>
 <p>Translation to this problem:</p>
-<table>
+<div class="tbl-scroll wide"><table class="data md">
 <thead>
 <tr>
 <th>Principle</th>
@@ -1052,7 +1052,7 @@ whose large terms cancel exactly, leaving a smooth forcing term.</p>
 <td>not started</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <h2 id="ii6-relaxation-tests-e108e110">II.6 Relaxation tests (E108–E110)</h2>
 <ul>
 <li><code>walk4s24</code> (24 products), shape cap, cap 137: 2 of 10 seeds reach support 136.</li>
@@ -1066,7 +1066,7 @@ support caps; at more than 23 products the energy is max(support, FLOOR) + κ·�
 coordinates that must change for a pair sharing one factor to share a second. Every saved scheme is verified on all
 729 identities; schemes are deduplicated by a canonical hash within a run.</p>
 <p>Calibration and the four problems found:</p>
-<table>
+<div class="tbl-scroll wide"><table class="data md">
 <thead>
 <tr>
 <th>Step</th>
@@ -1101,12 +1101,12 @@ coordinates that must change for a pair sharing one factor to share a second. Ev
 <td>—</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <p>Campaign kit: <code>kits/laneB_relax_kit.tgz</code> (<code>run_relax.sh</code>, 8 configurations × 12 seeds × 1,800 s ≈ 6 h on 8 cores).</p>
 <h2 id="ii8-sandbox-scale-relax-campaign-and-identification-e121e122">II.8 Sandbox-scale relax campaign and identification (E121–E122)</h2>
 <p>12 jobs (6 configurations × 2 seeds × 120 s, ≈ 0.4 CPU-hours, under 1% of the planned campaign). No alerts.
 34 saved 23-product schemes at support ≤ 139. Identification by symmetry invariants and full orbit tests:</p>
-<table>
+<div class="tbl-scroll wide"><table class="data md">
 <thead>
 <tr>
 <th>Files</th>
@@ -1135,7 +1135,7 @@ coordinates that must change for a pair sharing one factor to share a second. Ev
 <td><strong>new 139b</strong>: ±1, exact over the integers, Smirnov's shape profile and cancellation pattern, 17 of 23 products shared with Smirnov's</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <p>Genuine merges per configuration (2 jobs each): C8 (the 138, T = 2) 994; C1 327; C4 (new 139) 196; C2 150;
 C3 (Smirnov) 23; C5 (24-product start) 0. A sandbox restart killed one background identification run; it was
 repeated in the foreground.</p>
@@ -1157,7 +1157,7 @@ mod-7 walks; probabilistic methods (pseudo-solutions); real-valued optimisation 
 and other coefficient classes; the remaining k = 3 cases and backbone B (merged kit ready); case split by shape
 profile (not started).</p>
 <h2 id="ii11-kits-handed-to-the-8-core-machine">II.11 Kits handed to the 8-core machine</h2>
-<table>
+<div class="tbl-scroll wide"><table class="data md">
 <thead>
 <tr>
 <th>Kit</th>
@@ -1182,7 +1182,7 @@ profile (not started).</p>
 <td>—</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <h2 id="ii12-additional-lessons-from-part-ii">II.12 Additional lessons from Part II</h2>
 <ul>
 <li>A run-time estimate must time the failing case and the loaded machine; our first estimates were 5× optimistic.</li>
@@ -1194,7 +1194,7 @@ reporting anything as new (E094, E121).</li>
 </ul>
 <h2 id="ii13-ideas-from-ancient-mathematics-e123e127">II.13 Ideas from ancient mathematics (E123–E127)</h2>
 <p>Asked to look further afield, including ancient knowledge, we mapped ancient ideas to techniques this project had not used.</p>
-<table>
+<div class="tbl-scroll wide"><table class="data md">
 <thead>
 <tr>
 <th>Ancient idea</th>
@@ -1224,13 +1224,13 @@ reporting anything as new (E094, E121).</li>
 <td>10 consistent cores built (mod 5: 3 + 2 + 1); the mod-5 engine failed calibration, so the null screen is uninformative</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <p>On every known 139 (Smirnov's, Lane A's, the new 139, the new 139b), forcing any two coefficients to zero is UNSAT over GF(3): 38,364 instances. Together: <strong>over GF(3) no scheme with support below 138 has its nonzeros inside the pattern of any known record or near-record scheme; for the 138 the same holds over GF(5) and GF(7).</strong> A 137 must use a zero pattern that is not contained in any of them. The tests take seconds, so they are the cheapest available filter for any future candidate pattern.</p>
 <h2 id="ii14-rank-22-e128e131">II.14 Rank 22 (E128–E131)</h2>
 <p>A 22-product scheme at any support would beat the record outright. The minimum is known only to lie between 19 and 23,
 and large searches modulo 2 have found nothing. We tried three routes modulo 3, where coefficients like 2 and 1/2 are
 visible, each with an explicit calibration.</p>
-<table>
+<div class="tbl-scroll wide"><table class="data md">
 <thead>
 <tr>
 <th>Route</th>
@@ -1259,7 +1259,7 @@ visible, each with an explicit calibration.</p>
 <td>0 of 15 at 22 slots; two cores stop at exactly the same residual in every seed (8 and 9)</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <p>Nothing here is a proof that rank 22 is impossible: the exact tests are local, and the walks are short. The
 22-slot cores freezing at fixed residuals suggests that merging two perfect-pairing slots is not how a 22 would be
 built, if one exists; non-perfect pairing (several products sharing a needed product) is the more natural place to
@@ -1269,7 +1269,7 @@ look, and is now searchable with signed planting (E102).</p>
 </div>
 <footer class="foot">
 <div class="foot-inner">
-<p>Built from commit <a href="https://github.com/sarang-kernel/mm3x3-sparse-schemes/tree/5148c82b0da3987cf98d650ec33b8c1ebc5b2d24"><code>5148c82b0da3</code></a> of <a href="https://github.com/sarang-kernel/mm3x3-sparse-schemes">sarang-kernel/mm3x3-sparse-schemes</a>, committed 16 December 2026, 05:33 UTC. Code is under the MIT licence; data, text and records are under CC BY 4.0. <a href="../../../../../../cite.html">How to cite</a>.</p>
+<p>Built from commit <a href="https://github.com/sarang-kernel/mm3x3-sparse-schemes/tree/8ca745ab15cf83da6acc03a0d02b44e91a723188"><code>8ca745ab15cf</code></a> of <a href="https://github.com/sarang-kernel/mm3x3-sparse-schemes">sarang-kernel/mm3x3-sparse-schemes</a>, committed 16 December 2026, 06:34 UTC. Code is under the MIT licence; data, text and records are under CC BY 4.0. <a href="../../../../../../cite.html">How to cite</a>.</p>
 </div>
 </footer>
 </body>

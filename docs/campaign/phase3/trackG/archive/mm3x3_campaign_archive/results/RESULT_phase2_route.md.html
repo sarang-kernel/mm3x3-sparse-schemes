@@ -23,8 +23,8 @@
 <div class="frame no-side">
 
 <main id="main" class="main">
-<p class="crumbs"><a href="../../../../../../index.html">Documents</a> / <a href="../../../../../../../files/campaign/index.html">campaign</a> / <a href="../../../../../../../files/campaign/phase3/index.html">phase3</a> / <a href="../../../../../../../files/campaign/phase3/trackG/index.html">trackG</a> / <a href="../../../../../../../files/campaign/phase3/trackG/archive/index.html">archive</a> / <a href="../../../../../../../files/campaign/phase3/trackG/archive/mm3x3_campaign_archive/index.html">mm3x3_campaign_archive</a> / <a href="../../../../../../../files/campaign/phase3/trackG/archive/mm3x3_campaign_archive/results/index.html">results</a> / RESULT_phase2_route.md</p><p class="meta">4.4 KB. <a href="https://github.com/sarang-kernel/mm3x3-sparse-schemes/blob/5148c82b0da3987cf98d650ec33b8c1ebc5b2d24/campaign/phase3/trackG/archive/mm3x3_campaign_archive/results/RESULT_phase2_route.md">View on GitHub</a>, <a href="https://raw.githubusercontent.com/sarang-kernel/mm3x3-sparse-schemes/5148c82b0da3987cf98d650ec33b8c1ebc5b2d24/campaign/phase3/trackG/archive/mm3x3_campaign_archive/results/RESULT_phase2_route.md">raw Markdown</a>.</p><article class="doc"><h1 id="result-phase-2-job-02-the-route-from-smirnovs-139-to-the-138">RESULT (phase 2, job 02): the route from Smirnov's 139 to the 138</h1>
-<p>Run folder: <code>Documents\mm3x3-sweeps\phase2\lab\</code> (<code>route.py</code>, <code>route_worker.py</code>, <code>route_exact.py</code>, <code>routewalk.c</code>, logs <a class="path" href="https://github.com/sarang-kernel/mm3x3-sparse-schemes/blob/5148c82b0da3987cf98d650ec33b8c1ebc5b2d24/campaign/phase2/lab/route_fwd.jsonl"><code>route_fwd.jsonl</code></a>, <a class="path" href="https://github.com/sarang-kernel/mm3x3-sparse-schemes/blob/5148c82b0da3987cf98d650ec33b8c1ebc5b2d24/campaign/phase2/lab/route_fwd_big.jsonl"><code>route_fwd_big.jsonl</code></a>, <a class="path" href="https://github.com/sarang-kernel/mm3x3-sparse-schemes/blob/5148c82b0da3987cf98d650ec33b8c1ebc5b2d24/campaign/phase2/lab/route_exact.jsonl"><code>route_exact.jsonl</code></a>, <code>gate_*_status.json</code>, <code>rw/</code>).  Pre-registered as job 02 of <code>PREREG_phase2.md</code>.</p>
+<p class="crumbs"><a href="../../../../../../index.html">Documents</a> / <a href="../../../../../../../files/campaign/index.html">campaign</a> / <a href="../../../../../../../files/campaign/phase3/index.html">phase3</a> / <a href="../../../../../../../files/campaign/phase3/trackG/index.html">trackG</a> / <a href="../../../../../../../files/campaign/phase3/trackG/archive/index.html">archive</a> / <a href="../../../../../../../files/campaign/phase3/trackG/archive/mm3x3_campaign_archive/index.html">mm3x3_campaign_archive</a> / <a href="../../../../../../../files/campaign/phase3/trackG/archive/mm3x3_campaign_archive/results/index.html">results</a> / RESULT_phase2_route.md</p><p class="meta">4.4 KB. <a href="https://github.com/sarang-kernel/mm3x3-sparse-schemes/blob/8ca745ab15cf83da6acc03a0d02b44e91a723188/campaign/phase3/trackG/archive/mm3x3_campaign_archive/results/RESULT_phase2_route.md">View on GitHub</a>, <a href="https://raw.githubusercontent.com/sarang-kernel/mm3x3-sparse-schemes/8ca745ab15cf83da6acc03a0d02b44e91a723188/campaign/phase3/trackG/archive/mm3x3_campaign_archive/results/RESULT_phase2_route.md">raw Markdown</a>.</p><article class="doc"><h1 id="result-phase-2-job-02-the-route-from-smirnovs-139-to-the-138">RESULT (phase 2, job 02): the route from Smirnov's 139 to the 138</h1>
+<p>Run folder: <code>Documents\mm3x3-sweeps\phase2\lab\</code> (<code>route.py</code>, <code>route_worker.py</code>, <code>route_exact.py</code>, <code>routewalk.c</code>, logs <a class="path" href="https://github.com/sarang-kernel/mm3x3-sparse-schemes/blob/8ca745ab15cf83da6acc03a0d02b44e91a723188/campaign/phase2/lab/route_fwd.jsonl"><code>route_fwd.jsonl</code></a>, <a class="path" href="https://github.com/sarang-kernel/mm3x3-sparse-schemes/blob/8ca745ab15cf83da6acc03a0d02b44e91a723188/campaign/phase2/lab/route_fwd_big.jsonl"><code>route_fwd_big.jsonl</code></a>, <a class="path" href="https://github.com/sarang-kernel/mm3x3-sparse-schemes/blob/8ca745ab15cf83da6acc03a0d02b44e91a723188/campaign/phase2/lab/route_exact.jsonl"><code>route_exact.jsonl</code></a>, <code>gate_*_status.json</code>, <code>rw/</code>).  Pre-registered as job 02 of <code>PREREG_phase2.md</code>.</p>
 <h2 id="question">Question</h2>
 <p>The 139 → 138 step changed 19 of 23 products (§6.9 of the report).  Can it be decomposed into smaller valid steps?  Concretely: starting from Smirnov's 139 in the frame that shares 4 products with the 138 (<code>smirnov_aligned.txt</code>, alignment recomputed over all 663,552 signed-monomial symmetries: 4 shared, distance 19), find a sequence of valid mod-3 rank-23 schemes that gains the 138's products one at a time, and record how high the support has to climb along the way.</p>
 <h2 id="instruments">Instruments</h2>
@@ -40,7 +40,7 @@
 </ul>
 <h2 id="results">Results</h2>
 <p><strong>Small rebuilds (m = 3–5 freed, 2–4 rebuilt, slack ≤ 16, 4 h, 6 workers):</strong> 257 batches over 52 restarts, 18504 instances, <strong>all UNSAT at step 1</strong> — no SAT at any slack:</p>
-<table>
+<div class="tbl-scroll wide"><table class="data md">
 <thead>
 <tr>
 <th>slack</th>
@@ -87,7 +87,7 @@
 <td>0</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <p><strong>Exact enumeration, first step, no support bound:</strong> all 21660 instances UNSAT (3249 with 2 Smirnov products removed, 18411 with 3; median 0.3 s, max 0.6 s).  <strong>Theorem (mod 3):</strong> no valid rank-23 scheme of any support keeps 20 or more of Smirnov's 23 products (in the aligned frame) and contains any of the 19 products of the 138 that Smirnov's scheme lacks.</p>
 <p><strong>Large rebuilds (m = 6–8 freed, 5–7 rebuilt, slack 8/16/32, 20 M conflicts / 20 min per instance, 2 workers, 10 h):</strong> slack 8: 36 tried, {'UNSAT': 10, 'TIMEOUT': 26}; slack 16: 33 tried, {'TIMEOUT': 30, 'UNSAT': 3}; slack 32: 1 tried, {'TIMEOUT': 1} — no SAT; the timeouts leave the m ≥ 6 question open.</p>
 <p><strong>Directed flip walk:</strong> from the aligned 139, 8 M steps (A = 4, T 3 → 0.5, 2 % plus moves): the number of shared products never rises above the starting 4; the Pareto front visited is {{shared 4: support 139, 2: 140, 1: 142, 0: 147}}.</p>
@@ -102,7 +102,7 @@
 </div>
 <footer class="foot">
 <div class="foot-inner">
-<p>Built from commit <a href="https://github.com/sarang-kernel/mm3x3-sparse-schemes/tree/5148c82b0da3987cf98d650ec33b8c1ebc5b2d24"><code>5148c82b0da3</code></a> of <a href="https://github.com/sarang-kernel/mm3x3-sparse-schemes">sarang-kernel/mm3x3-sparse-schemes</a>, committed 16 December 2026, 05:33 UTC. Code is under the MIT licence; data, text and records are under CC BY 4.0. <a href="../../../../../../../cite.html">How to cite</a>.</p>
+<p>Built from commit <a href="https://github.com/sarang-kernel/mm3x3-sparse-schemes/tree/8ca745ab15cf83da6acc03a0d02b44e91a723188"><code>8ca745ab15cf</code></a> of <a href="https://github.com/sarang-kernel/mm3x3-sparse-schemes">sarang-kernel/mm3x3-sparse-schemes</a>, committed 16 December 2026, 06:34 UTC. Code is under the MIT licence; data, text and records are under CC BY 4.0. <a href="../../../../../../../cite.html">How to cite</a>.</p>
 </div>
 </footer>
 </body>

@@ -23,12 +23,12 @@
 <div class="frame no-side">
 
 <main id="main" class="main">
-<p class="crumbs"><a href="../../../../../../../index.html">Documents</a> / <a href="../../../../../../../../files/campaign/index.html">campaign</a> / <a href="../../../../../../../../files/campaign/phase5/index.html">phase5</a> / <a href="../../../../../../../../files/campaign/phase5/S2_metaheuristics_physics/index.html">S2_metaheuristics_physics</a> / <a href="../../../../../../../../files/campaign/phase5/S2_metaheuristics_physics/archive/index.html">archive</a> / <a href="../../../../../../../../files/campaign/phase5/S2_metaheuristics_physics/archive/mm3x3_campaign_archive/index.html">mm3x3_campaign_archive</a> / <a href="../../../../../../../../files/campaign/phase5/S2_metaheuristics_physics/archive/mm3x3_campaign_archive/phase2/index.html">phase2</a> / <a href="../../../../../../../../files/campaign/phase5/S2_metaheuristics_physics/archive/mm3x3_campaign_archive/phase2/prereg/index.html">prereg</a> / PREREG_phase2.md</p><p class="meta">5.7 KB. <a href="https://github.com/sarang-kernel/mm3x3-sparse-schemes/blob/5148c82b0da3987cf98d650ec33b8c1ebc5b2d24/campaign/phase5/S2_metaheuristics_physics/archive/mm3x3_campaign_archive/phase2/prereg/PREREG_phase2.md">View on GitHub</a>, <a href="https://raw.githubusercontent.com/sarang-kernel/mm3x3-sparse-schemes/5148c82b0da3987cf98d650ec33b8c1ebc5b2d24/campaign/phase5/S2_metaheuristics_physics/archive/mm3x3_campaign_archive/phase2/prereg/PREREG_phase2.md">raw Markdown</a>.</p><article class="doc"><h1 id="prereg--phase-2-pursue-everything-declared-2026-10-12-2240-before-any-phase-2-instance-ran">PREREG — Phase 2: &quot;pursue everything&quot; (declared 2026-10-12 22:40, before any phase-2 instance ran)</h1>
+<p class="crumbs"><a href="../../../../../../../index.html">Documents</a> / <a href="../../../../../../../../files/campaign/index.html">campaign</a> / <a href="../../../../../../../../files/campaign/phase5/index.html">phase5</a> / <a href="../../../../../../../../files/campaign/phase5/S2_metaheuristics_physics/index.html">S2_metaheuristics_physics</a> / <a href="../../../../../../../../files/campaign/phase5/S2_metaheuristics_physics/archive/index.html">archive</a> / <a href="../../../../../../../../files/campaign/phase5/S2_metaheuristics_physics/archive/mm3x3_campaign_archive/index.html">mm3x3_campaign_archive</a> / <a href="../../../../../../../../files/campaign/phase5/S2_metaheuristics_physics/archive/mm3x3_campaign_archive/phase2/index.html">phase2</a> / <a href="../../../../../../../../files/campaign/phase5/S2_metaheuristics_physics/archive/mm3x3_campaign_archive/phase2/prereg/index.html">prereg</a> / PREREG_phase2.md</p><p class="meta">5.7 KB. <a href="https://github.com/sarang-kernel/mm3x3-sparse-schemes/blob/8ca745ab15cf83da6acc03a0d02b44e91a723188/campaign/phase5/S2_metaheuristics_physics/archive/mm3x3_campaign_archive/phase2/prereg/PREREG_phase2.md">View on GitHub</a>, <a href="https://raw.githubusercontent.com/sarang-kernel/mm3x3-sparse-schemes/8ca745ab15cf83da6acc03a0d02b44e91a723188/campaign/phase5/S2_metaheuristics_physics/archive/mm3x3_campaign_archive/phase2/prereg/PREREG_phase2.md">raw Markdown</a>.</p><article class="doc"><h1 id="prereg--phase-2-pursue-everything-declared-2026-10-12-2240-before-any-phase-2-instance-ran">PREREG — Phase 2: &quot;pursue everything&quot; (declared 2026-10-12 22:40, before any phase-2 instance ran)</h1>
 <p>User instruction: pursue every remaining item; order at my discretion. Hardware unchanged (8 cores, 16 GiB; 6 solver workers saturate throughput). All items run from <code>Documents\mm3x3-sweeps\phase2\</code> through a sequential queue (<code>queue_runner.py</code>, <code>queue.json</code>; <code>QUEUE_STOP</code> halts between jobs). Each job writes its own JSONL log; TIMEOUT/LIMIT are never counted as UNSAT; every job has a calibration gate where a positive control exists.</p>
 <h2 id="amendment-to-prereg_cyclic">Amendment to PREREG_cyclic</h2>
 <p>The chain's remaining levels (addtlone 186 k=3, zfzt 201 k=3) are deferred to the end of the phase-2 queue (<code>STOPALL</code> written 22:35, after 153 k=4 reached 310/330). Reason: supports 186/201 are far above every certificate of interest; the queue's other items have higher value per CPU-hour. They will still be run.</p>
 <h2 id="order-and-budgets">Order and budgets</h2>
-<table>
+<div class="tbl-scroll wide"><table class="data md">
 <thead>
 <tr>
 <th>#</th>
@@ -110,7 +110,7 @@
 <td>Report the deformation dimension (expect 1, matching handover fact 8) and whether any coefficient can vanish along it without another appearing.</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <h2 id="stop-rules">Stop rules</h2>
 <p>A verified scheme with rank 23 and support ≤ 137 (exact over Q, or mod p with a lift check) halts the queue (<code>QUEUE_STOP</code>) and is reported immediately. Otherwise jobs run to their caps. Results are written as <code>RESULT_phase2_&lt;job&gt;.md</code> with per-instance logs.</p>
 </article>
@@ -118,7 +118,7 @@
 </div>
 <footer class="foot">
 <div class="foot-inner">
-<p>Built from commit <a href="https://github.com/sarang-kernel/mm3x3-sparse-schemes/tree/5148c82b0da3987cf98d650ec33b8c1ebc5b2d24"><code>5148c82b0da3</code></a> of <a href="https://github.com/sarang-kernel/mm3x3-sparse-schemes">sarang-kernel/mm3x3-sparse-schemes</a>, committed 16 December 2026, 05:33 UTC. Code is under the MIT licence; data, text and records are under CC BY 4.0. <a href="../../../../../../../../cite.html">How to cite</a>.</p>
+<p>Built from commit <a href="https://github.com/sarang-kernel/mm3x3-sparse-schemes/tree/8ca745ab15cf83da6acc03a0d02b44e91a723188"><code>8ca745ab15cf</code></a> of <a href="https://github.com/sarang-kernel/mm3x3-sparse-schemes">sarang-kernel/mm3x3-sparse-schemes</a>, committed 16 December 2026, 06:34 UTC. Code is under the MIT licence; data, text and records are under CC BY 4.0. <a href="../../../../../../../../cite.html">How to cite</a>.</p>
 </div>
 </footer>
 </body>

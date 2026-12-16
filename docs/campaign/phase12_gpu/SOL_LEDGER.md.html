@@ -23,7 +23,7 @@
 <div class="frame no-side">
 
 <main id="main" class="main">
-<p class="crumbs"><a href="../../index.html">Documents</a> / <a href="../../../files/campaign/index.html">campaign</a> / <a href="../../../files/campaign/phase12_gpu/index.html">phase12_gpu</a> / SOL_LEDGER.md</p><p class="meta">4.7 KB. <a href="https://github.com/sarang-kernel/mm3x3-sparse-schemes/blob/5148c82b0da3987cf98d650ec33b8c1ebc5b2d24/campaign/phase12_gpu/SOL_LEDGER.md">View on GitHub</a>, <a href="https://raw.githubusercontent.com/sarang-kernel/mm3x3-sparse-schemes/5148c82b0da3987cf98d650ec33b8c1ebc5b2d24/campaign/phase12_gpu/SOL_LEDGER.md">raw Markdown</a>.</p><article class="doc"><h1 id="sol-loop-ledger-flipgpu_kernelcu-and-flipgpupy-phase-12">Sol loop ledger: flipgpu_kernel.cu and flipgpu.py (Phase 12)</h1>
+<p class="crumbs"><a href="../../index.html">Documents</a> / <a href="../../../files/campaign/index.html">campaign</a> / <a href="../../../files/campaign/phase12_gpu/index.html">phase12_gpu</a> / SOL_LEDGER.md</p><p class="meta">4.7 KB. <a href="https://github.com/sarang-kernel/mm3x3-sparse-schemes/blob/8ca745ab15cf83da6acc03a0d02b44e91a723188/campaign/phase12_gpu/SOL_LEDGER.md">View on GitHub</a>, <a href="https://raw.githubusercontent.com/sarang-kernel/mm3x3-sparse-schemes/8ca745ab15cf83da6acc03a0d02b44e91a723188/campaign/phase12_gpu/SOL_LEDGER.md">raw Markdown</a>.</p><article class="doc"><h1 id="sol-loop-ledger-flipgpu_kernelcu-and-flipgpupy-phase-12">Sol loop ledger: flipgpu_kernel.cu and flipgpu.py (Phase 12)</h1>
 <p>Reviewer: code reviewer, read only, fresh context per round. Scope: campaign/phase12_gpu/flipgpu_kernel.cu and
 campaign/phase12_gpu/flipgpu.py. Correctness critical code, so up to 5 rounds are allowed; the default is 3.</p>
 <h2 id="round-1-14-november-2026-verdict-changes-0-blockers-4-should-4-nits">Round 1 (14 November 2026, verdict CHANGES, 0 blockers, 4 should, 4 nits)</h2>
@@ -31,7 +31,7 @@ campaign/phase12_gpu/flipgpu.py. Correctness critical code, so up to 5 rounds ar
 vanish events exactly mod p with no failure. Declared limit: the CUDA binary was not compiled or run by the reviewer.
 The lead's GPU test 53b8d1fb (same code, three 3 minute runs on k999) compiled it and verified 4,096 sampled walks per
 run, all best states and all 709,361 recorded states exactly mod 3 with no failure, which covers that limit for P = 3.</p>
-<table>
+<div class="tbl-scroll wide"><table class="data md">
 <thead>
 <tr>
 <th>id</th>
@@ -90,7 +90,7 @@ run, all best states and all 709,361 recorded states exactly mod 3 with no failu
 <td>FIXED: exit code 2 when any verify count falls short</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <p>Lead observation L1 (not a reviewer finding): in ctl_R, host side deduplication of 2.0 million rows at support 138
 used 282 s of wall time for 0.8 s of GPU time. Disposition: scored R track runs record at support &lt;= 137 only; novelty
 at 138 is assessed by the census of the test run (rec_census.py) before any change to recording. Census 1919e484:
@@ -103,7 +103,7 @@ Declared limits: no GPU or CUDA compiler, so NVRTC acceptance of device max(int,
 untested; the start files could not be loaded (the lead checked them: all 17,389 signed strict starts are valid mod 2);
 the port used schoolbook descendants, RMAX 32 and small buffers instead of the production inputs. The G00 controls
 therefore include a P = 2 run.</p>
-<table>
+<div class="tbl-scroll wide"><table class="data md">
 <thead>
 <tr>
 <th>id</th>
@@ -132,7 +132,7 @@ therefore include a P = 2 run.</p>
 <td>FIXED: parameter removed, comment corrected; checkpoint(tag) keeps its label argument</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <p>The loop closes at round 2 with APPROVE. The engine version for Phase 12 is the one that passes the G00 controls.</p>
 <h2 id="driver-change-after-council-round-1-15-november-2026-before-g03">Driver change after council round 1 (15 November 2026, before G03)</h2>
 <p>flipgpu.py only (the kernel is unchanged): checkpoint() appends one line per checkpoint to progress.jsonl (wall and busy
@@ -145,7 +145,7 @@ and G04 (REVIEW_LEDGER_tools.md); the G03 job reruns the 3-minute schoolbook con
 </div>
 <footer class="foot">
 <div class="foot-inner">
-<p>Built from commit <a href="https://github.com/sarang-kernel/mm3x3-sparse-schemes/tree/5148c82b0da3987cf98d650ec33b8c1ebc5b2d24"><code>5148c82b0da3</code></a> of <a href="https://github.com/sarang-kernel/mm3x3-sparse-schemes">sarang-kernel/mm3x3-sparse-schemes</a>, committed 16 December 2026, 05:33 UTC. Code is under the MIT licence; data, text and records are under CC BY 4.0. <a href="../../../cite.html">How to cite</a>.</p>
+<p>Built from commit <a href="https://github.com/sarang-kernel/mm3x3-sparse-schemes/tree/8ca745ab15cf83da6acc03a0d02b44e91a723188"><code>8ca745ab15cf</code></a> of <a href="https://github.com/sarang-kernel/mm3x3-sparse-schemes">sarang-kernel/mm3x3-sparse-schemes</a>, committed 16 December 2026, 06:34 UTC. Code is under the MIT licence; data, text and records are under CC BY 4.0. <a href="../../../cite.html">How to cite</a>.</p>
 </div>
 </footer>
 </body>
