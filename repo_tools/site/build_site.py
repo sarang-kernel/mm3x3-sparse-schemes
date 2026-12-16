@@ -295,6 +295,8 @@ class Linker:
         kind, p = target
         if kind == 'dir':
             return rel(from_url, f'files/{p}/index.html')
+        if p in (REPORT_PATH, REPORT_LONG):
+            return rel(from_url, 'report/index.html')
         if p.lower().endswith('.md'):
             return rel(from_url, f'docs/{p}.html')
         if p.lower().endswith(('.csv', '.tsv')):
@@ -340,6 +342,14 @@ class Linker:
             if t is None:
                 return f'{attr}="{E(R.gh_tree(base_dir) if attr == "href" else u)}"'
             return f'{attr}="{E(t)}"'
+        def img(m):
+            src = html.unescape(m.group(1))
+            if re.match(r'^https?:', src) or (not src.startswith('{{') and target(src)):
+                return m.group(0)
+            alt = re.search(r'alt="([^"]*)"', m.group(0))
+            name = alt.group(1) if alt and alt.group(1) else posixpath.basename(src)
+            return f'<span class="meta">[image not included in the repository: {name}]</span>'
+        h = re.sub(r'<img [^>]*?src="([^"]*)"[^>]*>', img, h)
         return re.sub(r'\b(href|src)="([^"]*)"', sub, h)
 
     def link_code(self, h, base_dir, from_url):
