@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>mm3x3-sparse-schemes · file index</title>
+<style>
+:root{--bg:#f7f6f2;--panel:#fff;--ink:#1d1d1b;--dim:#6b6a64;--line:#e4e2da;--acc:#9a3412;--acc2:#fdf2e9;--mark:#fde68a;--mono:ui-monospace,"Cascadia Code",Consolas,monospace;--sans:"Segoe UI",system-ui,-apple-system,sans-serif}
+@media (prefers-color-scheme:dark){:root{--bg:#161614;--panel:#1f1f1c;--ink:#ecebe6;--dim:#9b9a92;--line:#33322d;--acc:#fb923c;--acc2:#2a1d12;--mark:#7c5d0a}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.45 var(--sans)}
+header{padding:22px 28px 14px;border-bottom:1px solid var(--line)}
+h1{margin:0;font-size:21px;font-weight:650;letter-spacing:-.01em}
+h1 span{color:var(--acc)}
+.meta{color:var(--dim);font-size:12.5px;margin-top:4px}
+.meta code{font-family:var(--mono)}
+.searchbar{position:sticky;top:0;z-index:5;background:var(--bg);padding:12px 28px;border-bottom:1px solid var(--line);display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+#q{flex:1 1 420px;font:15px var(--sans);padding:10px 14px;border:1.5px solid var(--line);border-radius:8px;background:var(--panel);color:var(--ink);outline:none}
+#q:focus{border-color:var(--acc)}
+select{font:13px var(--sans);padding:8px;border:1px solid var(--line);border-radius:7px;background:var(--panel);color:var(--ink)}
+.chips{display:flex;gap:5px;flex-wrap:wrap}
+.chip{font-size:12px;padding:4px 9px;border:1px solid var(--line);border-radius:99px;cursor:pointer;background:var(--panel);user-select:none}
+.chip.on{background:var(--acc);border-color:var(--acc);color:#fff}
+.scope{font-size:12.5px;color:var(--dim);width:100%;display:none}
+.scope b{color:var(--ink);font-family:var(--mono);font-weight:500}
+.scope a{color:var(--acc);cursor:pointer;margin-left:8px}
+main{display:grid;grid-template-columns:minmax(300px,36%) 1fr;gap:0;min-height:70vh}
+@media (max-width:900px){main{grid-template-columns:1fr}}
+aside{border-right:1px solid var(--line);padding:14px 10px 40px 20px;overflow:auto;max-height:calc(100vh - 70px);position:sticky;top:64px}
+section{padding:14px 28px 60px;min-width:0}
+h2{font-size:12px;text-transform:uppercase;letter-spacing:.08em;color:var(--dim);margin:18px 0 8px;font-weight:600}
+h2:first-child{margin-top:4px}
+details{background:var(--panel);border:1px solid var(--line);border-radius:9px;margin-bottom:10px}
+summary{cursor:pointer;padding:10px 14px;font-weight:600}
+details>div{padding:0 14px 12px}
+table{border-collapse:collapse;width:100%;font-size:13px}
+td,th{text-align:left;padding:5px 8px;border-top:1px solid var(--line);vertical-align:top}
+th{color:var(--dim);font-weight:500;font-size:12px}
+a{color:inherit}
+.k a{color:var(--acc);font-family:var(--mono);font-size:12.5px;text-decoration:none}
+.k a:hover{text-decoration:underline}
+.ph a{font-family:var(--mono);font-size:12px;color:var(--acc);cursor:pointer;text-decoration:none;margin-right:6px;white-space:nowrap}
+/* tree */
+.t{list-style:none;margin:0;padding-left:14px}
+aside>.t{padding-left:0}
+.t li{margin:1px 0}
+.row{display:flex;align-items:baseline;gap:5px;padding:2px 4px;border-radius:5px}
+.row:hover{background:var(--acc2)}
+.row.sel{background:var(--acc2);outline:1px solid var(--acc)}
+.car{width:14px;flex:none;color:var(--dim);cursor:pointer;font-size:10px;text-align:center}
+.dn{font-family:var(--mono);font-size:12.5px;cursor:pointer;white-space:nowrap}
+.cnt{color:var(--dim);font-size:11px;white-space:nowrap}
+.note{display:block;color:var(--dim);font-size:12px;margin:0 0 4px 23px;line-height:1.35}
+/* results */
+#count{color:var(--dim);font-size:13px;margin:4px 0 10px}
+.dirhit{background:var(--panel);border:1px solid var(--line);border-left:3px solid var(--acc);border-radius:7px;padding:7px 11px;margin-bottom:6px;cursor:pointer}
+.dirhit .p{font-family:var(--mono);font-size:12.5px;font-weight:600}
+.dirhit .d{color:var(--dim);font-size:12.5px}
+.f{padding:7px 2px;border-bottom:1px solid var(--line);display:grid;grid-template-columns:74px 1fr auto;gap:2px 10px}
+.kd{font-size:10.5px;text-transform:uppercase;letter-spacing:.05em;color:var(--dim);padding-top:2px}
+.pa{font-family:var(--mono);font-size:12.5px;word-break:break-all;text-decoration:none}
+.pa .dir{color:var(--dim)}
+.pa:hover .nm{text-decoration:underline}
+.nm{font-weight:600}
+.sz{color:var(--dim);font-size:12px;white-space:nowrap;text-align:right}
+.ds{grid-column:2/4;color:var(--dim);font-size:12.5px}
+.tag{font-size:10.5px;padding:1px 6px;border-radius:4px;background:var(--acc2);color:var(--acc);margin-left:6px;font-family:var(--sans);font-weight:500}
+mark{background:var(--mark);color:inherit;border-radius:2px}
+#more{margin:16px 0;padding:8px 16px;border:1px solid var(--line);background:var(--panel);color:var(--ink);border-radius:7px;cursor:pointer;display:none}
+.help{color:var(--dim);font-size:12.5px}
+kbd{font-family:var(--mono);font-size:11px;border:1px solid var(--line);border-radius:3px;padding:0 4px}
+</style>
+</head>
+<body>
+<header>
+<h1>mm3x3-sparse-schemes <span>·</span> file index</h1>
+<div class="meta" id="meta"></div>
+</header>
+<div class="searchbar">
+<input id="q" type="search" placeholder="Search every file name, folder and description — e.g.  phase21 result,  ledger,  lrat,  .lean,  smirnov" autofocus>
+<select id="kind"><option value="">All types</option></select>
+<select id="role"><option value="">All roles</option></select>
+<div class="chips" id="chips"></div>
+<div class="scope" id="scope">In folder <b id="scopeP"></b><a id="scopeX">clear</a></div>
+</div>
+<main>
+<aside>
+<h2>Folders</h2>
+<ul class="t" id="tree"></ul>
+</aside>
+<section>
+<div id="intro">
+<h2>Start here</h2>
+<details open><summary>Key documents</summary><div><table class="k" id="keyt"></table></div></details>
+<details><summary>The 21 phases and their folders</summary><div><table class="ph" id="pht"></table></div></details>
+<p class="help">Type in the box above to search all files. Several words must all match (in the path or the description). Click a folder on the left to limit the search to it. Press <kbd>/</kbd> to jump to the search box. Links open the local file; files marked <span class="tag" style="margin:0">LFS</span> are large files stored with Git LFS.</p>
+</div>
+<div id="res"><div id="count"></div><div id="dirhits"></div><div id="list"></div><button id="more">Show more</button></div>
+</section>
+</main>
+<script>
+const D=/*DATA*/null;
+const $=id=>document.getElementById(id);
+const dirs=D.dirs, files=D.files;
+const dirIdx=new Map(dirs.map((d,i)=>[d[0],i]));
+function hs(n){const u=['B','KB','MB','GB'];let i=0;while(n>=1024&&i<3){n/=1024;i++}return (i?n.toFixed(1):n)+' '+u[i]}
+function esc(s){return s.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]))}
+function href(p){return p.split('/').map(encodeURIComponent).join('/')}
+function fpath(f){const d=dirs[f[0]][0];return d==='.'?f[1]:d+'/'+f[1]}
+const nNew=files.filter(f=>f[7]).length;
+$('meta').innerHTML=`${files.length.toLocaleString()} files${nNew?` (${nNew} not yet committed)`:''} in ${dirs.length.toLocaleString()} folders · commit <code>${D.head.slice(0,12)}</code> of ${D.date.slice(0,10)} · built ${D.built} by <code>repo_tools/make_index.py</code>`;
+// key docs & phases
+const exists=new Set(files.map(fpath));
+$('keyt').innerHTML=D.key.map(([p,t])=>`<tr><td>${exists.has(p)?`<a href="${href(p)}">${esc(p)}</a>`:`<span style="color:var(--dim)">${esc(p)}</span>`}</td><td>${esc(t)}</td></tr>`).join('');
+$('pht').innerHTML='<tr><th>#</th><th>Dates</th><th>What</th><th>Folders</th></tr>'+D.phases.map(([n,dt,w,fs])=>`<tr><td>${n}</td><td style="white-space:nowrap">${dt}</td><td>${esc(w)}</td><td>${fs.map(f=>`<a data-d="${f}">${f.replace('campaign/','')}/</a>`).join(' ')}</td></tr>`).join('');
+$('pht').addEventListener('click',e=>{const d=e.target.dataset.d;if(d){setScope(d);revealInTree(d)}});
+// filters
+const kinds=[...new Set(files.map(f=>f[3]))].sort(), roles=[...new Set(files.map(f=>f[5]).filter(Boolean))].sort();
+kinds.forEach(k=>$('kind').add(new Option(k,k)));roles.forEach(r=>$('role').add(new Option(r,r)));
+const area=new Set();let scope='';
+// search haystack
+const hay=files.map(f=>(fpath(f)+' '+f[4]+' '+f[3]+' '+f[5]+(f[6]?' lfs':'')).toLowerCase());
+const dhay=dirs.map(d=>(d[0]+' '+d[3]).toLowerCase());
+let hits=[],shown=0;
+function run(){
+  const q=$('q').value.trim().toLowerCase(), k=$('kind').value, r=$('role').value;
+  const toks=q.split(/\s+/).filter(Boolean);
+  const active=toks.length||k||r||scope;
+  $('intro').style.display=active?'none':'';$('res').style.display=active?'':'none';
+  if(!active)return;
+  const pre=scope&&scope!=='.'?scope+'/':'';
+  hits=[];
+  for(let i=0;i<files.length;i++){
+    const f=files[i];
+    if(k&&f[3]!==k)continue; if(r&&f[5]!==r)continue;
+    const h=hay[i];
+    if(pre&&!h.startsWith(pre.toLowerCase()))continue;
+    let ok=true;for(const t of toks)if(h.indexOf(t)<0){ok=false;break}
+    if(ok)hits.push(i);
+  }
+  // rank: name hits & docs first
+  if(toks.length){const sc=i=>{const f=files[i],n=f[1].toLowerCase();let s=0;for(const t of toks)if(n.includes(t))s+=3;if(f[5])s+=2;{const d=dirs[f[0]][0];if(d==='paper'||d==='schemes'||d==='.')s+=4}if(f[3]==='Document')s+=1;if(dirs[f[0]][0].includes('archive'))s-=2;return -s};hits.sort((a,b)=>sc(a)-sc(b)||a-b)}
+  // folder hits
+  let dh='';
+  if(toks.length&&!k&&!r){const m=[];for(let i=0;i<dirs.length&&m.length<8;i++){if(pre&&!dirs[i][0].startsWith(pre))continue;let ok=true;for(const t of toks)if(dhay[i].indexOf(t)<0){ok=false;break}if(ok&&dirs[i][0]!=='.')m.push(i)}
+    dh=m.map(i=>`<div class="dirhit" data-d="${esc(dirs[i][0])}"><span class="p">${hl(dirs[i][0]+'/',toks)}</span> <span class="cnt">${dirs[i][1].toLocaleString()} files · ${hs(dirs[i][2])}</span>${dirs[i][3]?`<div class="d">${hl(dirs[i][3],toks)}</div>`:''}</div>`).join('')}
+  $('dirhits').innerHTML=dh;
+  $('count').textContent=`${hits.length.toLocaleString()} file${hits.length===1?'':'s'}`+(scope?` in ${scope}/`:'');
+  $('list').innerHTML='';shown=0;more(toks);
+}
+function hl(s,toks){let o=esc(s);for(const t of toks){if(t.length<2)continue;const re=new RegExp('('+esc(t).replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+')','ig');o=o.replace(/(<[^>]*>)|([^<]+)/g,(m,tag,txt)=>tag?tag:txt.replace(re,'<mark>$1</mark>'))}return o}
+function more(toks){toks=toks||$('q').value.trim().toLowerCase().split(/\s+/).filter(Boolean);
+  const out=[];const end=Math.min(hits.length,shown+300);
+  for(let j=shown;j<end;j++){const f=files[hits[j]],d=dirs[f[0]][0],p=fpath(f);
+    out.push(`<div class="f"><div class="kd">${f[3]}</div><a class="pa" href="${href(p)}">${d==='.'?'':`<span class="dir">${hl(d+'/',toks)}</span>`}<span class="nm">${hl(f[1],toks)}</span>${f[5]?`<span class="tag">${f[5]}</span>`:''}${f[6]?'<span class="tag">LFS</span>':''}${f[7]?'<span class="tag">not committed</span>':''}</a><div class="sz">${hs(f[2])}</div>${f[4]?`<div class="ds">${hl(f[4],toks)}</div>`:''}</div>`)}
+  $('list').insertAdjacentHTML('beforeend',out.join(''));shown=end;
+  $('more').style.display=shown<hits.length?'':'none';$('more').textContent=`Show more (${(hits.length-shown).toLocaleString()} left)`}
+$('more').onclick=()=>more();
+let tm;$('q').addEventListener('input',()=>{clearTimeout(tm);tm=setTimeout(run,120)});
+$('kind').onchange=run;$('role').onchange=run;
+$('dirhits').addEventListener('click',e=>{const el=e.target.closest('.dirhit');if(el){setScope(el.dataset.d);revealInTree(el.dataset.d)}});
+document.addEventListener('keydown',e=>{if(e.key==='/'&&document.activeElement!==$('q')){e.preventDefault();$('q').focus()}});
+function setScope(d){scope=d;$('scope').style.display=d?'block':'none';$('scopeP').textContent=d+'/';
+  document.querySelectorAll('.row.sel').forEach(x=>x.classList.remove('sel'));
+  const r=document.querySelector(`.row[data-d="${CSS.escape(d)}"]`);if(r)r.classList.add('sel');run()}
+$('scopeX').onclick=()=>setScope('');
+// tree
+const kids=new Map();dirs.forEach((d,i)=>{if(d[0]==='.')return;const p=d[0].includes('/')?d[0].slice(0,d[0].lastIndexOf('/')):'.';if(!kids.has(p))kids.set(p,[]);kids.get(p).push(i)});
+for(const v of kids.values())v.sort((a,b)=>dirs[a][0].localeCompare(dirs[b][0],undefined,{numeric:true}));
+function node(i){const d=dirs[i],name=d[0].split('/').pop(),has=kids.has(d[0]);
+  return `<li><div class="row" data-d="${esc(d[0])}"><span class="car">${has?'▸':''}</span><span class="dn">${esc(name)}/</span><span class="cnt">${d[1].toLocaleString()} · ${hs(d[2])}</span></div>${d[3]?`<span class="note">${esc(d[3])}</span>`:''}</li>`}
+function expand(li){const row=li.querySelector('.row'),d=row.dataset.d;if(!kids.has(d)||li.querySelector('ul'))return;
+  li.insertAdjacentHTML('beforeend',`<ul class="t">${kids.get(d).map(node).join('')}</ul>`);row.querySelector('.car').textContent='▾'}
+function collapse(li){const u=li.querySelector('ul');if(u){u.remove();li.querySelector('.car').textContent='▸'}}
+$('tree').innerHTML=`<li><div class="row" data-d="."><span class="car"></span><span class="dn">(root)</span><span class="cnt">${dirs[0][1].toLocaleString()} · ${hs(dirs[0][2])}</span></div><span class="note">${esc(dirs[0][3])}</span></li>`+(kids.get('.')||[]).map(node).join('');
+$('tree').addEventListener('click',e=>{const row=e.target.closest('.row');if(!row)return;const li=row.parentElement;
+  if(e.target.classList.contains('car')){li.querySelector('ul')?collapse(li):expand(li);return}
+  if(row.dataset.d==='.'){setScope('');return}
+  expand(li);setScope(row.dataset.d)});
+function revealInTree(d){const parts=d.split('/');for(let k=1;k<=parts.length;k++){const p=parts.slice(0,k).join('/');const r=document.querySelector(`.row[data-d="${CSS.escape(p)}"]`);if(r&&k<parts.length)expand(r.parentElement)}
+  const r=document.querySelector(`.row[data-d="${CSS.escape(d)}"]`);if(r){document.querySelectorAll('.row.sel').forEach(x=>x.classList.remove('sel'));r.classList.add('sel');r.scrollIntoView({block:'center'})}}
+// open campaign by default
+const c=document.querySelector('.row[data-d="campaign"]');if(c)expand(c.parentElement);
+run();
+</script>
+</body>
+</html>

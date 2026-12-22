@@ -1,4 +1,6 @@
-# The LaTeX paper
+# The LaTeX paper (release 1.4.1 version)
+
+**The submission version (16 December 2026, two authors) is in `paper/` at the top of the repository.** This folder keeps the version of 15 December 2026 that release 1.4.1 contains, and the tools that generate the bibliography and figures of both.
 
 This folder holds the short paper "Sparse rank-23 schemes for 3×3 matrix multiplication: certificates around a scheme of support 138" (Sarang Vehale, 12 December 2026, revised 15 December 2026, 14 pages), written on the plain `article` class with `natbib` and `plainnat` so that it can be moved to any publisher's template. The campaign report `../PAPER.md` (version 1.4.1) is the full account; the paper cites its sections as "report, Section n".
 
