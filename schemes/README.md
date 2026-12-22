@@ -13,6 +13,7 @@ python verify_schemes.py          # checks every .txt and .json file in this fol
 |---|---|---|---|---|
 | `R_support138.txt` | 23 | 138 | R, the sparsest scheme known to this work; coefficients ±2^k, -3 ≤ k ≤ 3; equivalent to Sharma's published scheme (next row) | `campaign/archive_work/mm3x3_campaign_archive/hpc/data/schemes/s138_exact_dyadic.txt` |
 | `Sharma2026_support138.txt` | 23 | 138 | the scheme published by C. Sharma (KnotTheory.ai Research Notes, 30 September 2026), transcribed from the post on 22 December 2026; R is carried onto it by a permutation of the bases, diagonal changes of basis by signed powers of 2 and a rescaling of products (checked 22 Dec 2026) | knottheory.ai/blogs/matrix-multiplication-3x3-support-138 |
+| `Perminov2026_support138.txt` | 23 | 138 | the scheme of Perminov, arXiv:2611.31155 (24 Nov 2026), Appendix A, read from the paper on 22 December 2026; also carried onto R by the same kind of support-preserving symmetry (checked 22 Dec 2026) | arxiv.org/abs/2611.31155 |
 | `R_benchmark_submission.json` | 23 | 138 | R in the benchmark (hill) JSON format {u, v, w} | `campaign/archive_work/mm3x3_campaign_archive/hpc/data/schemes/best138_solution.json` |
 | `A_support138.txt` | 23 | 138 | A, from Phase 5; same support pattern as R, inequivalent to R | `artifacts/s138_variantA_exact.txt` |
 | `B_support138.txt` | 23 | 138 | B, the image of A under a symmetry (one class with A) | `artifacts/s138_variantB_exact.txt` |
@@ -42,6 +43,7 @@ ad28bee1a9f45d1d01436785ba4bdccbb682a30cb18adfa1086636809255b87e ClassC235e_supp
 9d2fdca70991500d1d957505632c9cd60aa8a6f95b329a5c3a93bea7d9a0e0e6 ClassD_support139.txt
 78424f990155f723619954d6ca5e3418f5b0cb716148fda02ca4d4d3d88d5534 Laderman_support153.txt
 6397e9fe760cc017c3de724907dc8068a077399fe47d8e5a10f9f5ee72da9d56 LaneA_support139.txt
+d6d3ce04578da3a2910891c472a9b3a408a9b58304e999f82741814074587dcd Perminov2026_support138.txt
 061e5ac9b0dafd09ce9b80e8d46e8009196b9364455dfc29f6642a3dbf5187c2 R_benchmark_submission.json
 810ecb9e9fc9a891f129d35183ada900c55a25a64f36bf9982dc1066c4223a2b R_support138.txt
 a776730f924e800060956a27a4c3482845de2179404051438ffa23ef8c8e1d2b Sharma2026_support138.txt
