@@ -47,23 +47,32 @@ def strata_figure(strata_json, s38_json, out):
         uns.append(u); ref.append(a); reps.append(v["representatives"])
     if sum(reps) != 50601:
         raise SystemExit(f"the strata hold {sum(reps)} representatives, not 50,601")
-    fig, ax = plt.subplots(figsize=(6.3, 2.7))
+    # Two panels (referee request, 25 Dec 2026): (a) counts on a log scale, so that small ALL_REFUTED counts are visible;
+    # (b) the ALL_REFUTED share of each stratum.  The bands are the groups of Table 4 with the phases that decided them.
+    fig, (ax, bx) = plt.subplots(2, 1, figsize=(6.3, 4.2), sharex=True, gridspec_kw=dict(height_ratios=[1.6, 1]))
     x = np.arange(len(S))
-    ax.bar(x, uns, 0.72, color=C_UNSAT, label="no admissible pattern (UNSAT)")
-    ax.bar(x, ref, 0.72, bottom=uns, color=C_REF, label="every admissible pattern refuted (ALL_REFUTED)")
-    ax.set_xticks(x)
-    ax.set_xticklabels([str(s) for s in S])
-    ax.set_xlabel("removed support $s$ (sum of the supports in R of the six freed products)", labelpad=6)
+    ax.bar(x - 0.19, uns, 0.38, color=C_UNSAT, label="no admissible pattern (UNSAT)")
+    ax.bar(x + 0.19, [max(r, 0.8) if r else 0 for r in ref], 0.38, color=C_REF, label="every admissible pattern refuted (ALL_REFUTED)")
+    ax.set_yscale("log")
+    ax.set_ylim(0.8, 3e5)
     ax.set_ylabel("orbit representatives")
     for xi, r in zip(x, reps):
-        ax.text(xi, r + 120, f"{r:,}", ha="center", va="bottom", fontsize=6, rotation=90)
-    ax.set_ylim(0, 10900)
-    for a, b, lab in [(27, 36, "Phases 16 and 17"), (37, 38, "Phases 20, 21"), (39, 42, "Phase 21")]:
-        xa, xb = S.index(a) - 0.4, S.index(b) + 0.4
-        ax.plot([xa, xb], [10150, 10150], color=GREY, lw=0.8, solid_capstyle="butt")
-        ax.text((xa + xb) / 2, 10250, lab, ha="center", va="bottom", fontsize=7, color="#444444")
-    ax.legend(loc="upper left", bbox_to_anchor=(0.0, 0.88), frameon=False)
-    ax.margins(x=0.02)
+        ax.text(xi, r * 1.6, f"{r:,}", ha="center", va="bottom", fontsize=5.5, rotation=90)
+    for a_, b_, lab in [(27, 36, "Phases 13, 16, 17"), (37, 38, "13, 16, 17, 20, 21"), (39, 42, "Phases 13, 21")]:
+        xa, xb = S.index(a_) - 0.4, S.index(b_) + 0.4
+        ax.plot([xa, xb], [1.2e5, 1.2e5], color=GREY, lw=0.8, solid_capstyle="butt")
+        ax.text((xa + xb) / 2, 1.4e5, lab, ha="center", va="bottom", fontsize=6.5, color="#444444")
+    share = [100.0 * r / t for r, t in zip(ref, reps)]
+    bx.bar(x, share, 0.72, color=C_REF)
+    bx.set_ylabel("ALL_REFUTED (%)")
+    bx.set_ylim(0, 100)
+    h, l = ax.get_legend_handles_labels()
+    bx.legend(h, l, loc="upper left", frameon=False)
+    bx.set_xticks(x)
+    bx.set_xticklabels([str(s) for s in S])
+    bx.set_xlabel("removed support $s$ (sum of the supports in R of the six freed products)", labelpad=6)
+    for a_ in (ax, bx):
+        a_.margins(x=0.02)
     fig.tight_layout()
     fig.savefig(out)
     return dict(strata=len(S), representatives=sum(reps), unsat=sum(uns), all_refuted=sum(ref))
