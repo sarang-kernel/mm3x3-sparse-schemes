@@ -5,23 +5,25 @@ type: dataset
 authors:
   - family-names: Vehale
     given-names: Sarang
-version: "1.4.1"
-date-released: 2026-12-15
+    orcid: "https://orcid.org/0009-0001-5911-9503"
+    affiliation: "National Forensic Sciences University"
+version: "1.5.0"
+date-released: 2026-12-28
 repository-code: "https://github.com/sarang-kernel/mm3x3-sparse-schemes"
-license:
-  - MIT
-  - CC-BY-4.0
+license: CC-BY-4.0
 abstract: >-
   Complete record of a computational search, in twenty-one phases from
-  4 October to 12 December 2026, for a bilinear scheme for 3x3 matrix
+  4 October to 12 December 2026 and an audit (Phase 22, 24-28 December 2026), for a bilinear scheme for 3x3 matrix
   multiplication of rank 23 and support at most 137, or of rank 22. None was
   found. The record holds the scheme files (among them two dyadic schemes of
   support 138 up to symmetry and 89 exactly verified classes of the rational
   family that contains them), the certificates that exclude sparser schemes
   from specified neighbourhoods of the known ones, the programs, logs,
   registrations, review records and hash-chained ledger of every phase, the
-  campaign report (version 1.4.1) and a short paper in LaTeX. Code is under
-  the MIT licence; data, text and records are under CC BY 4.0.
+  campaign report (version 1.4.1), the Phase 22 audit with its addendum
+  (keyed sample export, flag register, independent Groebner check of all
+  certificate cores) and standalone checkers. Code is under the MIT licence
+  (LICENSE); data, text and records are under CC BY 4.0 (LICENSE-DATA.md).
 keywords:
   - matrix multiplication
   - bilinear complexity

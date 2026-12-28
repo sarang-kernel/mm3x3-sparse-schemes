@@ -35,5 +35,15 @@ selection of orbit representatives, the rate of false UNSAT answers among the 43
 The audit bounds an error rate; it does not make the unsampled answers proofs, it checks the CNF formulas and not their
 encoding, and it does not cover the 2,100 ALL_REFUTED representatives outside tier (iii).
 
-Disclosure (from the pre-registration): draft 2's rehearsals solved five sample rows before the pin; the pinned run
+Disclosure (from the pre-registration): draft 2's rehearsals started five sample rows before the pin; the pinned run
 solved all 861 again from an empty folder, and the result above is the pinned run's alone.
+
+Correction (28 Dec 2026). "Solved five" above was imprecise. Five eventual sample rows were started during the draft-2
+rehearsals; two completed with verified proofs (keys 1,2,6,7,14,18 and 0,1,6,10,14,15) and three were stopped before
+completion, as ledger entry 645 and REHEARSAL_phase22.md record. Rehearsal results were excluded from the tally; the final
+run processed all 861 sampled rows afresh after the three controls passed. Timing: the launcher logged 16:39:35 UTC on
+24 December, ledger entry 645 is stamped 16:40:03 (host clock, no zone), the last control finished at 16:52:29 UTC and
+the first sample row at 16:53:57 UTC. The ledger is a local hash chain, not an external timestamp.
+The audit's 861 rows and Phase 21's 69 audited rows are disjoint and are two separate audits (930 rows in all); neither
+is a quality score for the 1,233 checked core-closed formulas, which are a different layer of evidence.
+See ADDENDUM_phase22.md for the keyed sample-selection export, the flag register and the independent core check.

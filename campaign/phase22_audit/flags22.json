@@ -1,0 +1,419 @@
+{
+ "n": 18,
+ "by_phase_class": {
+  "17:neither": 4,
+  "17:second_solver+cegar": 1,
+  "20:second_solver+cegar": 7,
+  "21:cegar": 6
+ },
+ "thresholds": {
+  "second_solver_s": 3600,
+  "cegar_s": 6000
+ },
+ "flags": [
+  {
+   "key": "6,10,13,14,17,22",
+   "phase": 17,
+   "block": "E17_S35",
+   "status": "ALL_REFUTED",
+   "cores": 1,
+   "cegar_s": 934.53,
+   "wall_s": 4218.89,
+   "time_after_cegar_s": 3284.3600000000006,
+   "classes": [
+    "neither"
+   ],
+   "rule": "cored row must be in the second-solver class (time after core generation > 3600 s)",
+   "final_formula_certificate": [
+    {
+     "job": "closure:E17_S35:6,10,13,14,17,22:5e0cb18e73e60a0f",
+     "outcome": "checked",
+     "attempt": 1
+    }
+   ],
+   "unresolved_step": "core generation not independently re-derived (no second solver)"
+  },
+  {
+   "key": "0,1,2,8,9,21",
+   "phase": 17,
+   "block": "E17_T",
+   "status": "ALL_REFUTED",
+   "cores": 1,
+   "cegar_s": 795.16,
+   "wall_s": 4255.7,
+   "time_after_cegar_s": 3460.54,
+   "classes": [
+    "neither"
+   ],
+   "rule": "cored row must be in the second-solver class (time after core generation > 3600 s)",
+   "final_formula_certificate": [
+    {
+     "job": "closure:E17_T:0,1,2,8,9,21:5367595f7b59c3ff",
+     "outcome": "checked",
+     "attempt": 1
+    }
+   ],
+   "unresolved_step": "core generation not independently re-derived (no second solver)"
+  },
+  {
+   "key": "1,3,9,10,11,16",
+   "phase": 17,
+   "block": "E17_T",
+   "status": "ALL_REFUTED",
+   "cores": 1,
+   "cegar_s": 666.22,
+   "wall_s": 3019.01,
+   "time_after_cegar_s": 2352.79,
+   "classes": [
+    "neither"
+   ],
+   "rule": "cored row must be in the second-solver class (time after core generation > 3600 s)",
+   "final_formula_certificate": [
+    {
+     "job": "closure:E17_T:1,3,9,10,11,16:47f0fb10884b1045",
+     "outcome": "checked",
+     "attempt": 1
+    }
+   ],
+   "unresolved_step": "core generation not independently re-derived (no second solver)"
+  },
+  {
+   "key": "1,8,9,11,19,20",
+   "phase": 17,
+   "block": "E17_T",
+   "status": "ALL_REFUTED",
+   "cores": 2,
+   "cegar_s": 1293.76,
+   "wall_s": 4889.14,
+   "time_after_cegar_s": 3595.38,
+   "classes": [
+    "neither"
+   ],
+   "rule": "cored row must be in the second-solver class (time after core generation > 3600 s)",
+   "final_formula_certificate": [
+    {
+     "job": "closure:E17_T:1,8,9,11,19,20:1ec6f88b0126cd8f",
+     "outcome": "checked",
+     "attempt": 1
+    }
+   ],
+   "unresolved_step": "core generation not independently re-derived (no second solver)"
+  },
+  {
+   "key": "3,8,11,13,20,22",
+   "phase": 17,
+   "block": "E17_T",
+   "status": "ALL_REFUTED",
+   "cores": 8,
+   "cegar_s": 6961.23,
+   "wall_s": 30939.98,
+   "time_after_cegar_s": 23978.75,
+   "classes": [
+    "second_solver",
+    "cegar"
+   ],
+   "rule": "cored row must be in the second-solver class (time after core generation > 3600 s)",
+   "final_formula_certificate": [
+    {
+     "job": "closure:E17_T:3,8,11,13,20,22:11f7ad52d7575a4d",
+     "outcome": "checked",
+     "attempt": 1
+    }
+   ],
+   "unresolved_step": "core generation exceeded the 6000 s cegar limit; second solver re-derived the refutation"
+  },
+  {
+   "key": "3,11,14,16,20,22",
+   "phase": 20,
+   "block": "E20_S38",
+   "status": "ALL_REFUTED",
+   "cores": 4,
+   "cegar_s": 6882.2,
+   "wall_s": 44393.11,
+   "time_after_cegar_s": 37510.91,
+   "classes": [
+    "second_solver",
+    "cegar"
+   ],
+   "rule": "cegar (core-generation) time must not exceed 6000 s",
+   "final_formula_certificate": [
+    {
+     "job": "closure:E20_S38:3,11,14,16,20,22:2da102eb2a902c58",
+     "outcome": "checked",
+     "attempt": 1
+    }
+   ],
+   "unresolved_step": "cores generated past the registered time limit; cores not independently verified"
+  },
+  {
+   "key": "3,8,11,14,16,18",
+   "phase": 20,
+   "block": "E20_S38",
+   "status": "ALL_REFUTED",
+   "cores": 3,
+   "cegar_s": 6680.27,
+   "wall_s": 44650.37,
+   "time_after_cegar_s": 37970.100000000006,
+   "classes": [
+    "second_solver",
+    "cegar"
+   ],
+   "rule": "cegar (core-generation) time must not exceed 6000 s",
+   "final_formula_certificate": [
+    {
+     "job": "closure:E20_S38:3,8,11,14,16,18:da14b632b2088fc2",
+     "outcome": "checked",
+     "attempt": 1
+    }
+   ],
+   "unresolved_step": "cores generated past the registered time limit; cores not independently verified"
+  },
+  {
+   "key": "3,8,11,14,16,22",
+   "phase": 20,
+   "block": "E20_S38",
+   "status": "ALL_REFUTED",
+   "cores": 29,
+   "cegar_s": 7225.14,
+   "wall_s": 45567.15,
+   "time_after_cegar_s": 38342.01,
+   "classes": [
+    "second_solver",
+    "cegar"
+   ],
+   "rule": "cegar (core-generation) time must not exceed 6000 s",
+   "final_formula_certificate": [
+    {
+     "job": "closure:E20_S38:3,8,11,14,16,22:5f80236e69772c60",
+     "outcome": "checked",
+     "attempt": 1
+    }
+   ],
+   "unresolved_step": "cores generated past the registered time limit; cores not independently verified"
+  },
+  {
+   "key": "3,8,9,10,11,16",
+   "phase": 20,
+   "block": "E20_S38",
+   "status": "ALL_REFUTED",
+   "cores": 2,
+   "cegar_s": 6234.04,
+   "wall_s": 34137.86,
+   "time_after_cegar_s": 27903.82,
+   "classes": [
+    "second_solver",
+    "cegar"
+   ],
+   "rule": "cegar (core-generation) time must not exceed 6000 s",
+   "final_formula_certificate": [
+    {
+     "job": "closure:E20_S38:3,8,9,10,11,16:ab1efe86b92b65af",
+     "outcome": "checked",
+     "attempt": 1
+    }
+   ],
+   "unresolved_step": "cores generated past the registered time limit; cores not independently verified"
+  },
+  {
+   "key": "3,8,9,13,18,22",
+   "phase": 20,
+   "block": "E20_S38",
+   "status": "ALL_REFUTED",
+   "cores": 2,
+   "cegar_s": 6609.19,
+   "wall_s": 30527.26,
+   "time_after_cegar_s": 23918.07,
+   "classes": [
+    "second_solver",
+    "cegar"
+   ],
+   "rule": "cegar (core-generation) time must not exceed 6000 s",
+   "final_formula_certificate": [
+    {
+     "job": "closure:E20_S38:3,8,9,13,18,22:c2a7f1bdb620bf24",
+     "outcome": "checked",
+     "attempt": 1
+    }
+   ],
+   "unresolved_step": "cores generated past the registered time limit; cores not independently verified"
+  },
+  {
+   "key": "3,8,9,13,20,22",
+   "phase": 20,
+   "block": "E20_S38",
+   "status": "ALL_REFUTED",
+   "cores": 6,
+   "cegar_s": 6195.8,
+   "wall_s": 40175.04,
+   "time_after_cegar_s": 33979.24,
+   "classes": [
+    "second_solver",
+    "cegar"
+   ],
+   "rule": "cegar (core-generation) time must not exceed 6000 s",
+   "final_formula_certificate": [
+    {
+     "job": "closure:E20_S38:3,8,9,13,20,22:ee1150a0bbd3548d",
+     "outcome": "checked",
+     "attempt": 1
+    }
+   ],
+   "unresolved_step": "cores generated past the registered time limit; cores not independently verified"
+  },
+  {
+   "key": "8,9,13,18,20,22",
+   "phase": 20,
+   "block": "E20_S38",
+   "status": "ALL_REFUTED",
+   "cores": 1,
+   "cegar_s": 6255.84,
+   "wall_s": 38585.4,
+   "time_after_cegar_s": 32329.56,
+   "classes": [
+    "second_solver",
+    "cegar"
+   ],
+   "rule": "cegar (core-generation) time must not exceed 6000 s",
+   "final_formula_certificate": [
+    {
+     "job": "closure:E20_S38:8,9,13,18,20,22:5c008c7ffc6d8153",
+     "outcome": "checked",
+     "attempt": 1
+    }
+   ],
+   "unresolved_step": "cores generated past the registered time limit; cores not independently verified"
+  },
+  {
+   "key": "3,5,8,13,16,20",
+   "phase": 21,
+   "block": "E21_P20",
+   "status": "ALL_REFUTED",
+   "cores": 7,
+   "cegar_s": 6086.99,
+   "wall_s": 6088.1,
+   "time_after_cegar_s": 1.110000000000582,
+   "classes": [
+    "cegar"
+   ],
+   "rule": "cegar (core-generation) time must not exceed 6000 s",
+   "final_formula_certificate": [
+    {
+     "job": "pending:E21_P20:3,5,8,13,16,20:8bb20980ee772ba2",
+     "outcome": "checked",
+     "attempt": 1
+    }
+   ],
+   "unresolved_step": "cores generated past the registered time limit; cores not independently verified"
+  },
+  {
+   "key": "3,8,13,16,18,20",
+   "phase": 21,
+   "block": "E21_P20",
+   "status": "ALL_REFUTED",
+   "cores": 6,
+   "cegar_s": 6217.55,
+   "wall_s": 6218.59,
+   "time_after_cegar_s": 1.0399999999999636,
+   "classes": [
+    "cegar"
+   ],
+   "rule": "cegar (core-generation) time must not exceed 6000 s",
+   "final_formula_certificate": [
+    {
+     "job": "pending:E21_P20:3,8,13,16,18,20:38616b107896ea1a",
+     "outcome": "checked",
+     "attempt": 1
+    }
+   ],
+   "unresolved_step": "cores generated past the registered time limit; cores not independently verified"
+  },
+  {
+   "key": "3,8,13,16,20,22",
+   "phase": 21,
+   "block": "E21_P20",
+   "status": "ALL_REFUTED",
+   "cores": 28,
+   "cegar_s": 6374.41,
+   "wall_s": 6375.45,
+   "time_after_cegar_s": 1.0399999999999636,
+   "classes": [
+    "cegar"
+   ],
+   "rule": "cegar (core-generation) time must not exceed 6000 s",
+   "final_formula_certificate": [
+    {
+     "job": "pending:E21_P20:3,8,13,16,20,22:9b78948469a301eb",
+     "outcome": "checked",
+     "attempt": 1
+    }
+   ],
+   "unresolved_step": "cores generated past the registered time limit; cores not independently verified"
+  },
+  {
+   "key": "3,8,9,11,14,20",
+   "phase": 21,
+   "block": "E21_P20",
+   "status": "ALL_REFUTED",
+   "cores": 1,
+   "cegar_s": 6107.09,
+   "wall_s": 6108.28,
+   "time_after_cegar_s": 1.1899999999995998,
+   "classes": [
+    "cegar"
+   ],
+   "rule": "cegar (core-generation) time must not exceed 6000 s",
+   "final_formula_certificate": [
+    {
+     "job": "pending:E21_P20:3,8,9,11,14,20:5ef21cd812f42c99",
+     "outcome": "checked",
+     "attempt": 1
+    }
+   ],
+   "unresolved_step": "cores generated past the registered time limit; cores not independently verified"
+  },
+  {
+   "key": "3,8,9,11,16,20",
+   "phase": 21,
+   "block": "E21_P20",
+   "status": "ALL_REFUTED",
+   "cores": 13,
+   "cegar_s": 6965.86,
+   "wall_s": 6966.91,
+   "time_after_cegar_s": 1.050000000000182,
+   "classes": [
+    "cegar"
+   ],
+   "rule": "cegar (core-generation) time must not exceed 6000 s",
+   "final_formula_certificate": [
+    {
+     "job": "pending:E21_P20:3,8,9,11,16,20:16d209b2302234bc",
+     "outcome": "checked",
+     "attempt": 1
+    }
+   ],
+   "unresolved_step": "cores generated past the registered time limit; cores not independently verified"
+  },
+  {
+   "key": "3,8,9,11,16,22",
+   "phase": 21,
+   "block": "E21_P20",
+   "status": "ALL_REFUTED",
+   "cores": 26,
+   "cegar_s": 6595.66,
+   "wall_s": 6596.73,
+   "time_after_cegar_s": 1.069999999999709,
+   "classes": [
+    "cegar"
+   ],
+   "rule": "cegar (core-generation) time must not exceed 6000 s",
+   "final_formula_certificate": [
+    {
+     "job": "pending:E21_P20:3,8,9,11,16,22:41f6ac16090b419b",
+     "outcome": "checked",
+     "attempt": 1
+    }
+   ],
+   "unresolved_step": "cores generated past the registered time limit; cores not independently verified"
+  }
+ ]
+}

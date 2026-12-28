@@ -1,0 +1,32 @@
+{
+  "title": "Searching for sparser rank-23 schemes for 3x3 matrix multiplication: a record of methods, certificates and failures",
+  "upload_type": "dataset",
+  "version": "1.5.0",
+  "publication_date": "2026-12-28",
+  "creators": [
+    {
+      "name": "Vehale, Sarang",
+      "orcid": "0009-0001-5911-9503",
+      "affiliation": "National Forensic Sciences University"
+    }
+  ],
+  "description": "Complete record of a computational search, in twenty-one phases from 4 October to 12 December 2026 and an audit (Phase 22, 24-28 December 2026), for a bilinear scheme for 3x3 matrix multiplication of rank 23 and support at most 137, or of rank 22. None was found. The record holds the scheme files (among them the support-138 scheme R, the two published support-138 schemes with explicit transporters onto R, and 89 exactly verified classes of the rational family S(v)), the certificates that exclude sparser schemes from specified neighbourhoods of the known ones, the programs, logs, registrations, review records and hash-chained ledger of every phase, the campaign report, the Phase 22 audit with its addendum and standalone checkers. Code is under the MIT licence (LICENSE); data, text and records are under CC BY 4.0 (LICENSE-DATA.md). Release 1.5.0 corrects and extends releases 1.4.2 and 1.4.5; see CHANGELOG.md and ERRATA.md.",
+  "license": "cc-by-4.0",
+  "access_right": "open",
+  "keywords": [
+    "matrix multiplication",
+    "bilinear complexity",
+    "tensor decomposition",
+    "Brent equations",
+    "SAT solving",
+    "flip graph",
+    "certificates"
+  ],
+  "related_identifiers": [
+    {
+      "identifier": "https://github.com/sarang-kernel/mm3x3-sparse-schemes/tree/v1.5.0",
+      "relation": "isSupplementTo",
+      "scheme": "url"
+    }
+  ]
+}

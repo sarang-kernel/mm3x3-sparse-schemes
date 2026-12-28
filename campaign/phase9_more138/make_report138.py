@@ -53,9 +53,12 @@ def main():
       f"times (2v - 1)^a v^b with a and b in {{-1, 0, 1}}. R is S(1), and the two Phase 8 siblings A and B are equivalent to S(1/4) and "
       f"S(-1/2). Two members S(v) and S(v') are equivalent under the symmetries of the tensor if and only if j(v) = j(v'), where "
       f"j(v) = v^2 / (2v - 1), which happens exactly when v' = v or v' = v / (2v - 1). The set of values of j is infinite, so there are "
-      f"infinitely many pairwise inequivalent schemes of rank 23 and support 138. Since u and v are ratios of products of "
-      f"coefficients, a member has a representative with coefficients in Z[1/2] only if u and v are signed powers of 2, and "
-      f"u = 2v - 1 then leaves v = {', '.join(dy)}, that is j = {' and '.join(dyj)} (R, and the class of A and B), the Phase 8 count.\n")
+      f"infinitely many pairwise inequivalent schemes of rank 23 and support 138. If some scheme equivalent to S(v) has all its "
+      f"coefficients in D = Z[1/2], all its traces lie in D; the trace multiset is an invariant and contains 2v, 1/(2v), u/(2v) and "
+      f"2v/u, so x = 2v and x - 1 = u are units of D (signed powers of 2). From x - (x - 1) = 1 the only possibilities are "
+      f"x = 2, 1/2, -1, so v = {', '.join(dy)}, that is j = {' and '.join(dyj)} (R, and the class of A and B), the Phase 8 count. "
+      f"(Corrected 28 Dec 2026: the earlier text inferred this from u and v being ratios of products of coefficients, which does "
+      f"not follow, since D is not closed under division.)\n")
     w(f"Twenty new classes with small coefficients (height at most {max(m['height'] for m in mem)}) are saved as explicit schemes in the "
       f"hill format. Each was checked exactly: all {9 ** 3} coefficient identities, rank 23, support 138 and no zero factor. The complete "
       f"equivalence test, run on all {len(pairs)} pairs among R, A and the twenty, returned {verdicts.get('inequivalent', 0)} "

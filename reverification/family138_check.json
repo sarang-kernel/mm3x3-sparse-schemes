@@ -1,0 +1,429 @@
+{
+ "1_brent": {
+  "R": true,
+  "A": true,
+  "B": true,
+  "Sharma2026": true,
+  "Perminov2026": true
+ },
+ "1_support": {
+  "R": 138,
+  "A": 138,
+  "B": 138,
+  "Sharma2026": 138,
+  "Perminov2026": 138
+ },
+ "1_family_matches_R": true,
+ "1_constant_coordinates": 74,
+ "1_exponent_range": [
+  -1,
+  0,
+  1
+ ],
+ "2_cell_shapes": {
+  "target_1terms": 27,
+  "zero_0terms": 633,
+  "zero_2terms": 65,
+  "zero_3terms": 4
+ },
+ "3_brent_identity_on_curve": true,
+ "4_three_term_cells": [
+  {
+   "cell": [
+    6,
+    4,
+    4
+   ],
+   "laurent": {
+    "u^0 v^-1": "-4",
+    "u^0 v^0": "8",
+    "u^1 v^-1": "-4"
+   },
+   "multiple_of_2v_minus_u_minus_1": true
+  },
+  {
+   "cell": [
+    6,
+    7,
+    5
+   ],
+   "laurent": {
+    "u^0 v^-1": "-2",
+    "u^0 v^0": "4",
+    "u^1 v^-1": "-2"
+   },
+   "multiple_of_2v_minus_u_minus_1": true
+  },
+  {
+   "cell": [
+    7,
+    4,
+    7
+   ],
+   "laurent": {
+    "u^0 v^0": "-2",
+    "u^0 v^1": "4",
+    "u^1 v^0": "-2"
+   },
+   "multiple_of_2v_minus_u_minus_1": true
+  },
+  {
+   "cell": [
+    7,
+    7,
+    8
+   ],
+   "laurent": {
+    "u^0 v^0": "-1",
+    "u^0 v^1": "2",
+    "u^1 v^0": "-1"
+   },
+   "multiple_of_2v_minus_u_minus_1": true
+  }
+ ],
+ "5_lattices": {
+  "binomial": {
+   "rank": 84,
+   "unit_pivots_only": true
+  },
+  "rescalings": {
+   "rank": 46,
+   "unit_pivots_only": true
+  },
+  "trivial": {
+   "rank": 52,
+   "unit_pivots_only": true
+  },
+  "trivial_plus_uv": {
+   "rank": 54,
+   "unit_pivots_only": true
+  }
+ },
+ "5_augmented_orthogonal_to_binomial": true,
+ "5_binomial_equations": 92,
+ "6_traces": {
+  "expressions": 1012,
+  "closed_forms_on_curve": {
+   "0": 672,
+   "1": 305,
+   "2v": 2,
+   "-u": 2,
+   "2": 3,
+   "u/(2v)": 11,
+   "1/(2v)": 11,
+   "2v/u": 2,
+   "-1/u": 2,
+   "-1": 2
+  },
+  "unmatched": 0
+ },
+ "7_maps_tested": 1296,
+ "7_pattern_automorphisms": [
+  [
+   "id",
+   [
+    0,
+    1,
+    2
+   ],
+   [
+    0,
+    1,
+    2
+   ],
+   [
+    0,
+    1,
+    2
+   ]
+  ],
+  [
+   "tau",
+   [
+    0,
+    2,
+    1
+   ],
+   [
+    2,
+    1,
+    0
+   ],
+   [
+    0,
+    2,
+    1
+   ]
+  ]
+ ],
+ "7_tau_identity_holds_symbolically": true,
+ "8_j_from_traces": {
+  "R": {
+   "j": "1",
+   "values_ge_11": {
+    "1/2": 22
+   }
+  },
+  "A": {
+   "j": "-1/8",
+   "values_ge_11": {
+    "-1": 15,
+    "2": 16
+   }
+  },
+  "B": {
+   "j": "-1/8",
+   "values_ge_11": {
+    "-1": 15,
+    "2": 16
+   }
+  },
+  "Sharma2026": {
+   "j": "1",
+   "values_ge_11": {
+    "1/2": 22
+   }
+  },
+  "Perminov2026": {
+   "j": "1",
+   "values_ge_11": {
+    "1/2": 22
+   }
+  }
+ },
+ "8_signed_powers_of_2_at_v": {
+  "1": true,
+  "1/4": true,
+  "-1/2": true
+ },
+ "8_89_members": {
+  "members": 89,
+  "brent_and_support_138": 89,
+  "j_matches_label": 89,
+  "distinct_j": 89
+ },
+ "9_transporters": {
+  "Sharma2026": {
+   "slot_map": "id",
+   "base_perms": [
+    [
+     2,
+     0,
+     1
+    ],
+    [
+     1,
+     2,
+     0
+    ],
+    [
+     1,
+     0,
+     2
+    ]
+   ],
+   "product_of_g_R_to_target": [
+    9,
+    22,
+    21,
+    3,
+    8,
+    0,
+    6,
+    20,
+    12,
+    15,
+    5,
+    17,
+    18,
+    16,
+    13,
+    19,
+    10,
+    7,
+    1,
+    4,
+    11,
+    2,
+    14
+   ],
+   "diagonal_P": [
+    "-1/16",
+    "1/8",
+    "1/2"
+   ],
+   "diagonal_Q": [
+    "-1/16",
+    "-1",
+    "1/2"
+   ],
+   "diagonal_R": [
+    "2",
+    "1/4",
+    "1"
+   ],
+   "rescale_A": [
+    "1",
+    "1",
+    "16",
+    "4",
+    "-8",
+    "-32",
+    "8",
+    "4",
+    "-4",
+    "-8",
+    "1",
+    "-2",
+    "-1/2",
+    "4",
+    "-4",
+    "4",
+    "-1/2",
+    "-1/2",
+    "-16",
+    "-8",
+    "1/4",
+    "-8",
+    "1"
+   ],
+   "rescale_B": [
+    "-32",
+    "-16",
+    "-1",
+    "-32",
+    "-4",
+    "1",
+    "-1/4",
+    "4",
+    "1/2",
+    "4",
+    "-32",
+    "-16",
+    "-32",
+    "-32",
+    "-16",
+    "-16",
+    "-4",
+    "-16",
+    "-2",
+    "-1/4",
+    "-1",
+    "1/2",
+    "1"
+   ],
+   "note": "target product perm[t] = rescaled (P A Q^-1 x a_t, Q B R^-1 x b_t, R C P^-1 /(a_t b_t)) of product t of g(R); C stored as C[z][x]; equal entry by entry"
+  },
+  "Perminov2026": {
+   "slot_map": "id",
+   "base_perms": [
+    [
+     2,
+     0,
+     1
+    ],
+    [
+     1,
+     0,
+     2
+    ],
+    [
+     0,
+     1,
+     2
+    ]
+   ],
+   "product_of_g_R_to_target": [
+    9,
+    4,
+    0,
+    19,
+    6,
+    14,
+    7,
+    8,
+    21,
+    12,
+    16,
+    3,
+    11,
+    1,
+    13,
+    2,
+    18,
+    17,
+    15,
+    5,
+    10,
+    20,
+    22
+   ],
+   "diagonal_P": [
+    "2",
+    "1/2",
+    "2"
+   ],
+   "diagonal_Q": [
+    "1/2",
+    "-1",
+    "-1/4"
+   ],
+   "diagonal_R": [
+    "1/4",
+    "1",
+    "1"
+   ],
+   "rescale_A": [
+    "-2",
+    "-1/2",
+    "-2",
+    "-1/2",
+    "1/4",
+    "1",
+    "1",
+    "-2",
+    "1/2",
+    "1/4",
+    "1/4",
+    "1/2",
+    "1",
+    "1",
+    "-1/8",
+    "-1/8",
+    "1",
+    "-1/2",
+    "1",
+    "-1",
+    "-1/2",
+    "-1/2",
+    "1"
+   ],
+   "rescale_B": [
+    "1/2",
+    "-1",
+    "-1/4",
+    "-4",
+    "2",
+    "1",
+    "1/2",
+    "-1/4",
+    "-1",
+    "-2",
+    "2",
+    "1",
+    "2",
+    "2",
+    "4",
+    "4",
+    "1/2",
+    "2",
+    "-4",
+    "-2",
+    "1",
+    "-4",
+    "1"
+   ],
+   "note": "target product perm[t] = rescaled (P A Q^-1 x a_t, Q B R^-1 x b_t, R C P^-1 /(a_t b_t)) of product t of g(R); C stored as C[z][x]; equal entry by entry"
+  }
+ }
+}
