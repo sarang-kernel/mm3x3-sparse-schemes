@@ -1,0 +1,106 @@
+{
+ "reference": "R_support138.txt",
+ "reference_sha256": "810ecb9e9fc9a891f129d35183ada900c55a25a64f36bf9982dc1066c4223a2b",
+ "involution_fixed": [
+  0,
+  2,
+  22
+ ],
+ "involution_pairs": [
+  [
+   1,
+   4
+  ],
+  [
+   3,
+   5
+  ],
+  [
+   6,
+   11
+  ],
+  [
+   7,
+   19
+  ],
+  [
+   8,
+   10
+  ],
+  [
+   9,
+   17
+  ],
+  [
+   12,
+   20
+  ],
+  [
+   13,
+   15
+  ],
+  [
+   14,
+   16
+  ],
+  [
+   18,
+   21
+  ]
+ ],
+ "sweeps": {
+  "m5mod3": {
+   "modulus": 3,
+   "freed": 5,
+   "budget": 137,
+   "subsets": 33649,
+   "by_disposition": {
+    "kruskal": 27538,
+    "solved": 3066,
+    "mirror": 3045
+   },
+   "representatives": 3066,
+   "logged": 3066,
+   "representatives_equal_logged_sets": true,
+   "all_verified": true,
+   "proof_bytes": 60695893062,
+   "manifest": "manifest_m5mod3.csv.gz",
+   "manifest_sha256": "47b0513300de235fed7d0a9465b5ee75741fa449538e73981f4c5449209d52b3"
+  },
+  "m5mod5": {
+   "modulus": 5,
+   "freed": 5,
+   "budget": 137,
+   "subsets": 33649,
+   "by_disposition": {
+    "kruskal": 27538,
+    "solved": 3066,
+    "mirror": 3045
+   },
+   "representatives": 3066,
+   "logged": 3066,
+   "representatives_equal_logged_sets": true,
+   "all_verified": true,
+   "proof_bytes": 165215951770,
+   "manifest": "manifest_m5mod5.csv.gz",
+   "manifest_sha256": "253c068fed99908989a4210864a640112e6d187039b8a0700ba037e856e25683"
+  },
+  "m4mod5": {
+   "modulus": 5,
+   "freed": 4,
+   "budget": 137,
+   "subsets": 8855,
+   "by_disposition": {
+    "solved": 4465,
+    "mirror": 4390
+   },
+   "representatives": 4465,
+   "logged": 4465,
+   "representatives_equal_logged_sets": true,
+   "all_verified": true,
+   "proof_bytes": 78416240896,
+   "manifest": "manifest_m4mod5.csv.gz",
+   "manifest_sha256": "5438fae1470bfedd4cd5d0788c8d2eedbf9fa69f35edb240c97da2fc4ed696a3"
+  }
+ }
+}
