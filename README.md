@@ -2,9 +2,11 @@
 
 This repository holds the complete record of a computational campaign on sparse schemes for 3×3 matrix multiplication. The campaign looked for a rank-22 scheme, or a rank-23 scheme whose total number of nonzero coefficients (its support) is at most 137, the target set by the hill `alejandrozu/matrix-multiplication-tensor-3x3`, which ranks schemes by rank and then by support. It ran in twenty-one phases from 4 October to 12 December 2026 and found neither. The best scheme in hand has rank 23 and support 138; rank 22 is impossible for schemes with integer coefficients by the 2026 theorem that the rank over F2 is 23.
 
+**Archive.** Release 1.5.0 (28 December 2026) is archived at Zenodo: https://doi.org/10.5281/zenodo.25725138 (all versions: https://doi.org/10.5281/zenodo.25725137). Cite it with `CITATION.cff`.
+
 **Start here.** The paper to submit is kept in `paper/` in the local working copy only (excluded from git through `.git/info/exclude`, so it is never pushed before publication). The reference schemes, with an exact verifier, are in `schemes/`. To find any file, open `INDEX.html` in a browser (search over every file name and description) or read `FOLDERS.md` (a plain-text map of the folders and phases); both are rebuilt by `python repo_tools/make_index.py`. The audit of 22 December 2026 is `process/AUDIT_2026-12-22.md`.
 
-The documentation website, https://sarang-kernel.github.io/mm3x3-sparse-schemes/, is offline while the repository is private (since 16 December 2026); when it is published it presents the results with their conditions, the paper, the campaign report section by section, every Markdown document, table and figure of this repository, the run ledger, the reference schemes and an index of every file. It is built from one commit of this repository by `repo_tools/site/build_site.py` and published from the branch `gh-pages`; the footer of each page names the commit it describes.
+The documentation website, https://sarang-kernel.github.io/mm3x3-sparse-schemes/, was built while the repository was private; it presents the results with their conditions, the paper, the campaign report section by section, every Markdown document, table and figure of this repository, the run ledger, the reference schemes and an index of every file. It is built from one commit of this repository by `repo_tools/site/build_site.py` and published from the branch `gh-pages`; the footer of each page names the commit it describes.
 
 ## Results and documents
 
